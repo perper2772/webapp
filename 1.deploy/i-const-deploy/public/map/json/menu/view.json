@@ -1,0 +1,70 @@
+{
+  "logo": "image/male.png",
+  "title": "全息视图",
+  "children": [
+    {
+      "size": 30000.0999999999985448084771633148193359375,
+      "name": "诊断信息",
+      "link": "ListDiagnosisInformation",
+      "sorting": 1
+
+    },
+
+    {
+      "size": 30000.0999999999985448084771633148193359375,
+      "name": "病历列表",
+      "link": "ListPatientDocumentation",
+      "sorting": 98
+    },
+    {
+      "size": 30000,
+      "name": "医嘱信息",
+      "link": "ListDoctorInstruct",
+      "sorting": 5,
+      "children" : [
+        {
+          "size": 30000.0999999999985448084771633148193359375,
+          "name": "医嘱详情",
+          "link": "DoctorOrderDetail",
+          "sorting": 17
+        }
+      ]
+    },
+    {
+      "size": 30000,
+      "name": "用药清单",
+      "link": "ListTestResult",
+      "sorting": 2
+
+
+    },
+
+    {
+      "size": 30000,
+      "name": "医学检查",
+      "link": "ListCheckResult",
+      "sorting": 7,
+      "children": [
+        {
+          "size": 30000.0999999999985448084771633148193359375,
+          "name": "检查报告",
+          "link": "ExaminationResult",
+          "sorting": 21
+        },
+        {
+          "size": 30000.0999999999985448084771633148193359375,
+          "name": "检验报告",
+          "link": "MedicalReport",
+          "sorting": 36
+        },
+        {
+          "size": 30000.0999999999985448084771633148193359375,
+          "name": "检验结果",
+          "link": "InspectionResult",
+          "sorting": 65
+        }
+      ]
+
+    }
+  ]
+}

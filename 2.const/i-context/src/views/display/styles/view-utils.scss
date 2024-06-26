@@ -1,0 +1,55 @@
+.empty-info {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  display: inline-flex;
+  display: -webkit-flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+  font-size: 12px;
+  color: #ccb1ea;
+  letter-spacing: 4px;
+  overflow: hidden;
+}
+.view-panel.no-touch {
+  -ms-touch-action: none;
+  touch-action: none;
+}
+.view-panel.cssTransforms {
+  transition-property: transform;
+  left: 0;
+  right: auto;
+}
+.view-panel-normal {
+  border: 1px solid #1960ff;
+}
+.view-panel-auxiliary {
+  border: 1px solid red;
+}
+.view-disable-userselect {
+  user-select: none;
+}
+.view-panel-border {
+  border: 0.5px solid v-bind('theme.color');
+}
+.flex-row {
+  display: flex;
+  display: inline-flex;
+  display: -webkit-flex; /* Safari */
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+.flex-column {
+  display: flex;
+  display: inline-flex;
+  display: -webkit-flex; /* Safari */
+  flex-direction: column;
+}
+.flex-center {
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+}
