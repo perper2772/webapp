@@ -1,6 +1,6 @@
 packages: 
     - "1.deploy/**"
-    - "2.const/**"
+    - "2.kernel/**"
     - "3.project/**"
     - "4.shared/**"
     - "5.static/**"

@@ -6,7 +6,7 @@ import {
   Index,
   Login,
   ViewWindow
-} from '@e-hci/const--i-context'
+} from '@e-hci/kernel--i-context'
 //ViewManager
 import {useSessionStore} from '@e-hci/shared--stores'
 import { func } from '@e-hci/shared--utils';

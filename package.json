@@ -12,9 +12,9 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@e-hci/const--i-bdp": "workspace:^",
-    "@e-hci/const--i-context": "workspace:^",
-    "@e-hci/const--i-system": "workspace:^",
+    "@e-hci/kernel--i-bdp": "workspace:^",
+    "@e-hci/kernel--i-context": "workspace:^",
+    "@e-hci/kernel--i-system": "workspace:^",
     "@e-hci/shared--constants": "workspace:^",
     "@e-hci/shared--directives": "workspace:^",
     "@e-hci/shared--hooks": "workspace:^",
