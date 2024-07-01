@@ -4,6 +4,7 @@
       <div class="empty-info"> 渲染面板 </div>
     </template>
     <template v-else>
+ 
       <div v-if="state.data.showLabel == 'Y'" class="label flex-row icon-move" :style="{ 'border-color': theme.color, width: '100%' }">
         <v-icon
           :value="state.data.labelIcon"
@@ -15,7 +16,7 @@
       </div>
       <div :style="{height: (state.data.showLabel == 'Y'?'calc(100% - 24px)':'100%'), width: '100%'}"> 
 
-      <template v-if="state.data.appCode.indexOf('basis--') != -1">
+      <template v-if="state.data.appCode.indexOf('kernel--') != -1">
         <component v-if="state.component" :is="state.component"></component>
         <iframe
           v-else
@@ -40,6 +41,7 @@
           :url="state.appUrl"
           iframe
           clear-data
+          :keep-alive="route.meta.keepAlive"
           router-mode="pure"
           @created="handleCreate"
           @beforemount="handleBeforeMount"
@@ -54,6 +56,7 @@
       <view-mask :z-index="state.zIndex"></view-mask>
     </template>
     </div>
+
   </template>
   </div>
 </template>
@@ -85,6 +88,10 @@
   import { useTheme } from '@e-hci/shared--hooks'
   const {theme} =useTheme();
   const ViewStore = useViewStore()
+  import {  useRoute } from 'vue-router'
+    //根据路由获取 keep-alive
+    const route=useRoute()
+   
   const props = defineProps({
     modelValue: {
       type: Object,
@@ -109,12 +116,31 @@
     zIndex: 9, //zIndex 为auto == 0
     microAppId: ''
   })
- 
+
+
+  watch(
+    () => props.modelValue,
+    (newVal, oldVal) => {
+      /*
+      if(newVal.modPath != state.data.modPath){
+        renderComponent()
+      }
+      */
+      state.data = newVal
+    }, { deep: true }
+)
+watch(
+    () => state.data.modPath,
+    (newVal, oldVal) => {
+        renderComponent()
+    }, { deep: true }
+)
+
   const renderComponent = () => {
     console.log(state.data.appCode,state.data.modPath)
     state.path=state.data.modPath
     //基础应用
-    if (!state.data.appCode || state.data.appCode.indexOf('basis--') != '-1') {
+    if (!state.data.appCode || state.data.appCode.indexOf('kernel--') != '-1') {
       //判断是否已导入的vue组件
       const modules = ViewStore.GET_MODULES()
       if (state.path) {

@@ -269,6 +269,7 @@ const onSavePanel=function(){
     if(!config.value.onSubmit()){
         return;
     }
+    
     //判断新增还是修改
     if(state.formType=='add'){
         if(state.parentPanel){
@@ -283,16 +284,18 @@ const onSavePanel=function(){
         //更新
         if(state.parentPanel){
             const index=findIndex(state.parentPanel.children,state.panel.i,'i')
-            state.parentPanel.children[index]=state.panel;
+            state.parentPanel.children.splice(index,1,state.panel)
         }else{
             const index=findIndex(state.view.VIEW_PANEL,state.panel.i,'i')
-            state.view.VIEW_PANEL[index]=state.panel
+            state.view.VIEW_PANEL.splice(index,1,state.panel)
         }
     }
-    state.panelVisible=false;
-    state.parentPanel=null;
     nextTick(function () {
         panelRowClick(state.panel)
+        state.panelVisible=false;
+        state.parentPanel=null;
+        //state.view = Object.assign({}, state.view);
+        //console.log(state.view)
     });
 }
 

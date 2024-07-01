@@ -31,6 +31,9 @@ export function generateRoute(router:any,code:any,keepAlive:boolean) {
           console.log('不存在路由配置:' + code)
       }
       const item:any=menuKV[code];
+      if(item.MENU_KEEP=="Y"){
+        keepAlive=true
+      }
       let route = {
         code: item.MENU_CODE,
         name: item.MENU_CODE,

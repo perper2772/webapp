@@ -43,30 +43,7 @@
           @moved="movedEvent"
         >
         <view-adaptor :data="panel" :z-index="props.zIndex" :render-type="props.renderType"></view-adaptor>
-        <!--
-        <template v-if="panel.showLabel == 'Y'">
-            <div class="flex-column" style="width: 100%; height: 100%">
-                <div
-                    class="label flex-row icon-move"
-                    :style="{ 'border-color': theme.color, width: '100%' }"
-                >
-                    <v-icon
-                    :value="panel.labelIcon"
-                    :size="'14px'"
-                    :color="theme.color"
-                    :style="{ 'margin-right': '4px' }"
-                    />
-                    <span>{{ panel.label }}</span>
-                </div>
-                <div style="height: calc(100% - 24px); width: 100%">
-                    <view-adaptor :data="panel" :z-index="props.zIndex" :render-type="props.renderType"></view-adaptor>
-                </div>
-                </div>
-        </template>
-        <template v-else>
-            <view-adaptor :data="panel" :z-index="props.zIndex" :render-type="props.renderType"></view-adaptor>
-        </template>
-        -->
+       
         </grid-item>
       </grid-layout>
     </template>

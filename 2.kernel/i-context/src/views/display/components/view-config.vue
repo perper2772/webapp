@@ -166,9 +166,7 @@ const {theme} =useTheme();
     state.panel.y=numberProcessor(state.panel.y)
     state.panel.w=numberProcessor(state.panel.w)
     state.panel.h=numberProcessor(state.panel.h)
-    
     emit("update:modelValue", state.panel);
-    
     return true;
   }
 
@@ -178,7 +176,7 @@ const {theme} =useTheme();
   })
   onMounted(() => {
     nextTick(function () {
-        state.panel = props.modelValue
+        state.panel = JSON.parse(JSON.stringify(props.modelValue))
     });
 });
 

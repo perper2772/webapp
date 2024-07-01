@@ -8,15 +8,15 @@ importers:
 
   .:
     dependencies:
-      '@e-hci/const--i-bdp':
+      '@e-hci/kernel--i-bdp':
         specifier: workspace:^
-        version: link:2.const/i-bdp
-      '@e-hci/const--i-context':
+        version: link:2.kernel/i-bdp
+      '@e-hci/kernel--i-context':
         specifier: workspace:^
-        version: link:2.const/i-context
-      '@e-hci/const--i-system':
+        version: link:2.kernel/i-context
+      '@e-hci/kernel--i-system':
         specifier: workspace:^
-        version: link:2.const/i-system
+        version: link:2.kernel/i-system
       '@e-hci/shared--constants':
         specifier: workspace:^
         version: link:4.shared/constants
@@ -243,11 +243,11 @@ importers:
 
   1.deploy/i-const-deploy: {}
 
-  2.const/i-bdp: {}
+  2.kernel/i-bdp: {}
 
-  2.const/i-context: {}
+  2.kernel/i-context: {}
 
-  2.const/i-system: {}
+  2.kernel/i-system: {}
 
   3.project/demo--i-test: {}
 

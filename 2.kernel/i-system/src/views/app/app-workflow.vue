@@ -63,11 +63,14 @@
                         </template>
                     </el-table-column>
                     <el-table-column prop="MENU_NO" label="序号" width="45"></el-table-column>
-                    <el-table-column prop="MENU_ICON" label="图标">
+                    <el-table-column prop="MENU_ICON" label="图标" width="80">
                         <template #default="scope">
                             <v-icon :value="scope.row['MENU_ICON']" size="16px"
                                 :color="theme.color" />
                         </template>
+                    </el-table-column>
+                    <el-table-column prop="MENU_KEEP" label="缓存">
+                        
                     </el-table-column>
                     <el-table-column label="操作" fixed="right" width="120">
                         <template #default="scope">
@@ -211,9 +214,9 @@
                                     </el-form-item>
                                 </el-col>
                                 <el-col :span="8">
-                                    <el-form-item label="生效状态" prop="MENU_STATE">
+                                    <el-form-item label="是否缓存" prop="MENU_KEEP">
                                         <el-switch active-color="#13ce66" inactive-color="#ff4949" active-value="Y"
-                                            inactive-value="N" v-model="state.MENU_Form.MENU_STATE">
+                                            inactive-value="N" v-model="state.MENU_Form.MENU_KEEP">
                                         </el-switch>
                                     </el-form-item>
                                 </el-col>
@@ -225,6 +228,17 @@
                               <el-radio label="应用内窗口" value="WIN" border />
                               <el-radio label="浏览器窗口" value="BRO" border />
                             </el-radio-group>
+                        </el-form-item>
+                        <el-form-item label-width="0px">
+                            <el-row>
+                                <el-col :span="8">
+                                    <el-form-item label="生效状态" prop="MENU_STATE">
+                                        <el-switch active-color="#13ce66" inactive-color="#ff4949" active-value="Y"
+                                            inactive-value="N" v-model="state.MENU_Form.MENU_STATE">
+                                        </el-switch>
+                                    </el-form-item>
+                                </el-col>
+                            </el-row>
                         </el-form-item>
                     </el-form>
               </el-scrollbar>
@@ -278,7 +292,7 @@ const state = reactive({
   Tree1_Ary: [],
   Tree2_Ary:[],
   MENU_Form:{
-      WF_ID:'',MENU_ID:'',MENU_PID:'',MENU_CODE:'',MENU_NAME:'',MENU_NO:'',MENU_ICON:'',MENU_OPEN:'',MENU_STATE:'',VIEW_ID:'',VIEW_NAME:'',
+      WF_ID:'',MENU_ID:'',MENU_PID:'',MENU_CODE:'',MENU_NAME:'',MENU_NO:'',MENU_ICON:'',MENU_OPEN:'',MENU_STATE:'',VIEW_ID:'',VIEW_NAME:'',MENU_KEEP:''
   },
   VIEW_Ary:[],
   VTree_Ary:[]
