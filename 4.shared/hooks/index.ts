@@ -5,11 +5,4 @@ import useTheme from './src/use-theme'
 import useEventBus from './src/use-eventbus'
 import useMicroApp from './src/use-microapp'
 
-export {
-    useFocus,
-    useStorage,
-    useTheme,
-    useEventBus,
-    useMicroApp
-}
-
+export { useFocus, useStorage, useTheme, useEventBus, useMicroApp }

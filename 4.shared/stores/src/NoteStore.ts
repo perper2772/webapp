@@ -1,20 +1,20 @@
-import { defineStore } from 'pinia';
+import { defineStore } from 'pinia'
 declare module 'pinia' {
-    export interface DefineStoreOptionsBase<S, Store> { 
-        persist?: {
-            [key: string]: any
-      }
+  export interface DefineStoreOptionsBase<S, Store> {
+    persist?: {
+      [key: string]: any
     }
+  }
 }
 export const useNoteStore = defineStore({
-    // id 是必填的，并且所有 Store 中唯一。因为Pinia会将它在devtools显示
-    id: 'NoteStore',
-    persist: {
-        enabled: false
-    },
-    state: () => ({
-        note:{
-            /*Pat_Id:'1',
+  // id 是必填的，并且所有 Store 中唯一。因为Pinia会将它在devtools显示
+  id: 'NoteStore',
+  persist: {
+    enabled: false
+  },
+  state: () => ({
+    note: {
+      /*Pat_Id:'1',
             Pat_No:'000000120',
             Pat_Name:'赵云',
             Pat_Sex:'男',
@@ -32,37 +32,33 @@ export const useNoteStore = defineStore({
                 {Diag_Key:'1',Diag_Type:'门诊诊断',Diag_Stage:'初步诊断',Diag_Code:'A0.19.Z',Diag_Desc:'骨折',Diag_Date:'2022-10-18',Diag_Main:'Y',Diag_State:'生效'}
             ]
             */
-        },
-        note_key:''
-    }),
-    /**
+    },
+    note_key: ''
+  }),
+  /**
    * 用来封装计算属性 有缓存功能  类似于computed
    */
-    getters: {
-
-    },
-    /**
+  getters: {},
+  /**
    * 编辑业务逻辑  类似于methods
    */
-    actions: {
-        INIT_NOTE:function (){
-             this.note={
-               
-            };
-        },
-        SET_NOTE:function(note:any){
-            this.note = note
-        },
-        GET_NOTE:function ():Object {
-            return this.note;
-        },
-        SET_NOTE_KEY:function(key:any){
-            this.note_key = key
-        },
-        GET_NOTE_KEY:function(){
-            //通过监听NOTE_KEY 初始化NOTE内容
-            //将NOTE内容放到组件里面去处理
-            return this.note_key
-        },
+  actions: {
+    INIT_NOTE: function () {
+      this.note = {}
+    },
+    SET_NOTE: function (note: any) {
+      this.note = note
+    },
+    GET_NOTE: function (): Object {
+      return this.note
+    },
+    SET_NOTE_KEY: function (key: any) {
+      this.note_key = key
+    },
+    GET_NOTE_KEY: function () {
+      //通过监听NOTE_KEY 初始化NOTE内容
+      //将NOTE内容放到组件里面去处理
+      return this.note_key
     }
+  }
 })

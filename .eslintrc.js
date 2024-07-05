@@ -5,19 +5,19 @@ module.exports = {
     ecmaVersion: 2020,
     sourceType: 'module',
     ecmaFeatures: {
-      jsx: true,
-    },
+      jsx: true
+    }
   },
   globals: {
     Atomics: 'readonly',
     SharedArrayBuffer: 'readonly',
-    process: true,
+    process: true
   },
   extends: [
     'plugin:vue/vue3-recommended',
     'plugin:@typescript-eslint/recommended',
     'prettier/@typescript-eslint',
-    'plugin:prettier/recommended',
+    'plugin:prettier/recommended'
   ],
   rules: {
     '@typescript-eslint/ban-ts-ignore': 'off',
@@ -36,15 +36,15 @@ module.exports = {
       'error',
       {
         argsIgnorePattern: '^h$',
-        varsIgnorePattern: '^h$',
-      },
+        varsIgnorePattern: '^h$'
+      }
     ],
     'no-unused-vars': [
       'error',
       {
         argsIgnorePattern: '^h$',
-        varsIgnorePattern: '^h$',
-      },
+        varsIgnorePattern: '^h$'
+      }
     ],
     'space-before-function-paren': 'off',
 
@@ -63,11 +63,11 @@ module.exports = {
         html: {
           void: 'always',
           normal: 'never',
-          component: 'always',
+          component: 'always'
         },
         svg: 'always',
-        math: 'always',
-      },
-    ],
-  },
-};
+        math: 'always'
+      }
+    ]
+  }
+}

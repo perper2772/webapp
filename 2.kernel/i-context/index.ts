@@ -1,6 +1,5 @@
-
 import Index from './src/views/index/index.vue'
-import Login from './src/views/login/login.vue' 
+import Login from './src/views/login/login.vue'
 import ViewWindow from './src/views/display/view-window.vue'
 
 /*
@@ -22,8 +21,10 @@ import OrganizView from './src/views/home/topicview/OrganizView.vue'
 import SystemView from './src/views/home/topicview/SystemView.vue'
 */
 export {
-    Index,Login,ViewWindow
-    /*RoleCard,Logoncard,MsgCard,ShortCut,
+  Index,
+  Login,
+  ViewWindow
+  /*RoleCard,Logoncard,MsgCard,ShortCut,
     Flow,Executor,Designer,
     ViewModule,
     ViewManager,
@@ -34,5 +35,5 @@ export {
     OperationView,
     OrganizView,
     SystemView,   
-    */ 
-};
+    */
+}

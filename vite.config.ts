@@ -1,2 +1,1 @@
-import { BuildOptions, CSSOptions, UserConfigExport } from 'vite';
-
+import { BuildOptions, CSSOptions, UserConfigExport } from 'vite'

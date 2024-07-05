@@ -9,3 +9,9 @@ pnpm add package --filter @svmp/hosapp
 ```
 pnpm install package -w
 ```
+
+## 代码格式化
+
+```
+npx prettier --write "src/**/*.vue"
+```
