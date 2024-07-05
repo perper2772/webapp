@@ -42,8 +42,7 @@
           @resized="resizedEvent"
           @moved="movedEvent"
         >
-        <view-adaptor :data="panel" :z-index="props.zIndex" :render-type="props.renderType"></view-adaptor>
-       
+          <view-adaptor :data="panel" :z-index="props.zIndex" :render-type="props.renderType"></view-adaptor>
         </grid-item>
       </grid-layout>
     </template>
@@ -56,7 +55,7 @@
   import { getPanel, getPixelPosition, move, resize } from '../scripts/view-utils.js'
   import ViewPanel from './view-panel.vue'
   import ViewAdaptor from './view-adaptor.vue'
-  import {VIcon} from '@e-hci/shared--modules'
+  import { VIcon } from '@e-hci/shared--modules'
   import { dom } from '@e-hci/shared--utils'
   import { useTheme, useEventBus } from '@e-hci/shared--hooks'
   const { theme } = useTheme()
@@ -90,7 +89,7 @@
       colNum: 100,
       margin: [4, 4],
       rowHeight: 1,
-      compact:true,
+      compact: true,
       isDraggable: true,
       isResizable: true
     },
@@ -108,7 +107,7 @@
     if (props.renderType == 'D') {
       $EventBus.emit('panelClick', panel)
     }
-    state.panel=panel;
+    state.panel = panel
     event.preventDefault()
     event.stopPropagation()
     return false
@@ -122,10 +121,10 @@
     return false
   }
   //提供外部选择panel
- $EventBus.on('panelSelect', clickEvent)
+  $EventBus.on('panelSelect', clickEvent)
 
-// 布局组件的生命周期  参数newLayout=> 布局的数据 每个布局数据
-const layoutCreatedEvent = function (newLayout) {
+  // 布局组件的生命周期  参数newLayout=> 布局的数据 每个布局数据
+  const layoutCreatedEvent = function (newLayout) {
     //console.log("1Created");
   }
   const layoutBeforeMountEvent = function (newLayout) {
@@ -160,10 +159,8 @@ const layoutCreatedEvent = function (newLayout) {
   })
   const maxzIndex = computed(() => {
     return dom.getMaxZIndex()
-  });
-  onMounted(() => {
-    
   })
+  onMounted(() => {})
   onBeforeUnmount(() => {
     $EventBus.off('panelSelect', clickEvent)
   })
@@ -197,6 +194,4 @@ const layoutCreatedEvent = function (newLayout) {
     cursor: se-resize;
     // background: url("data:image/svg+xml;base64,PHN2ZyBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjojZmZmZmZmMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjYiIGhlaWdodD0iNiI+PHBhdGggZD0iTTYgNkgwVjQuMmg0LjJWMEg2djZ6IiBvcGFjaXR5PSIuMzAyIi8+PC9zdmc+"), linear-gradient(#f00,#f00);
   }
-
- 
 </style>

@@ -5,7 +5,7 @@
     @dblclick="doubleClickEvent($event)"
     v-outside-click="outsideClickEvent"
     vmt="panel"
-    :class="[classObj,props.class]"
+    :class="[classObj, props.class]"
     :id="state.panel.i"
     :data-key="'view_panel_' + state.panel.i"
     :data-x="state.panel.x"
@@ -24,8 +24,7 @@
       props.style
     ]"
   >
-  <slot></slot>
-   
+    <slot></slot>
   </div>
 </template>
 
@@ -45,13 +44,13 @@
     nextTick
   } from 'vue'
   import elementResizeDetectorMaker from 'element-resize-detector'
-  import { getControlPosition,getPixelPosition} from '../scripts/view-utils.js'
+  import { getControlPosition, getPixelPosition } from '../scripts/view-utils.js'
   import interact from 'interactjs'
   import { dom } from '@e-hci/shared--utils'
 
-  import { useEventBus,useTheme } from '@e-hci/shared--hooks'
+  import { useEventBus, useTheme } from '@e-hci/shared--hooks'
   const { $EventBus } = useEventBus()
-  const {theme} =useTheme();
+  const { theme } = useTheme()
 
   const props = defineProps({
     data: {
@@ -85,13 +84,13 @@
       }
     }
   })
-  let erd = null;
-  let resizeObserver = null;
+  let erd = null
+  let resizeObserver = null
   const state = reactive({
     panel: props.data, //原始数据
     index: props.zIndex,
     useCssTransforms: true,
-    useStyleCursor:true,
+    useStyleCursor: true,
     visible: false,
     dragEventSet: false,
     resizeEventSet: false,
@@ -109,7 +108,7 @@
   watch(
     () => props.data,
     (newVal, oldVal) => {
-      state.panel = newVal 
+      state.panel = newVal
     },
     { deep: true }
   )
@@ -117,10 +116,10 @@
     return {
       'view-panel': true,
       'view-disable-userselect': state.isDragging,
-      'view-panel-normal': (!state.visible)&&(props.renderType=='D'),
-      'view-panel-auxiliary': (state.visible)&&(props.renderType=='D'),
-      'view-panel-render': (props.renderType=='V'),
-      'cssTransforms':state.useCssTransforms
+      'view-panel-normal': !state.visible && props.renderType == 'D',
+      'view-panel-auxiliary': state.visible && props.renderType == 'D',
+      'view-panel-render': props.renderType == 'V',
+      cssTransforms: state.useCssTransforms
     }
   })
 
@@ -130,7 +129,7 @@
     if (interactObj === null || interactObj === undefined) {
       interactObj = interact(panel.value)
       if (!state.useStyleCursor) {
-          interactObj.styleCursor(false);
+        interactObj.styleCursor(false)
       }
     }
     if (draggable) {
@@ -163,7 +162,7 @@
     if (state.isResizing) return
     const position = getControlPosition(event)
     if (position === null) return
-    const { x, y , w, h} = position
+    const { x, y, w, h } = position
     let pos = { x: 0, y: 0 }
     switch (event.type) {
       case 'dragstart': {
@@ -191,14 +190,14 @@
     state.lastX = x
     state.lastY = y
     //通过父组件改变数据
-    $EventBus.emit("dragEvent",{eventType:event.type,i:state.panel.i,x:pos.x,y:pos.y});
+    $EventBus.emit('dragEvent', { eventType: event.type, i: state.panel.i, x: pos.x, y: pos.y })
   }
 
   const makeResizable = function (resizable) {
     if (interactObj === null || interactObj === undefined) {
       interactObj = interact(panel.value)
       if (!state.useStyleCursor) {
-          interactObj.styleCursor(false);
+        interactObj.styleCursor(false)
       }
     }
     if (resizable) {
@@ -236,7 +235,7 @@
   const handleResize = function (event) {
     const position = getControlPosition(event)
     if (position == null) return
-    const { x, y , w, h} = position
+    const { x, y, w, h } = position
     const newSize = { w: 0, h: 0 }
     let pos = { w: 0, h: 0 }
     switch (event.type) {
@@ -263,7 +262,7 @@
     state.lastW = w
     state.lastH = h
     //通过父组件改变数据
-    $EventBus.emit("resizeEvent",{eventType:event.type,i:state.panel.i,w:pos.w,h:pos.h});
+    $EventBus.emit('resizeEvent', { eventType: event.type, i: state.panel.i, w: pos.w, h: pos.h })
   }
 
   const clickEvent = function (event) {
@@ -387,8 +386,8 @@
       })
     })
   }
-  const setRect=function(){
-    state.panel.rect=getPixelPosition(panel.value);
+  const setRect = function () {
+    state.panel.rect = getPixelPosition(panel.value)
   }
 
   /*
@@ -405,35 +404,34 @@
   onMounted(() => {
     nextTick(function () {
       if (typeof ResizeObserver !== 'undefined') {
-            resizeObserver = new ResizeObserver(entries => {
-                entries.forEach(entry => {
-                    setRect();
-                });
-            });
-            resizeObserver.observe(panel.value);
-        }else{
-           
-            erd = elementResizeDetectorMaker({
-                strategy: "scroll",
-                callOnAdd: false,
-            });
-            erd.listenTo(panel.value, function (el) {
-                //const { offsetWidth, offsetHeight } = el;
-                setRect();
-            });
-        }
-        setRect();
-    }); 
+        resizeObserver = new ResizeObserver((entries) => {
+          entries.forEach((entry) => {
+            setRect()
+          })
+        })
+        resizeObserver.observe(panel.value)
+      } else {
+        erd = elementResizeDetectorMaker({
+          strategy: 'scroll',
+          callOnAdd: false
+        })
+        erd.listenTo(panel.value, function (el) {
+          //const { offsetWidth, offsetHeight } = el;
+          setRect()
+        })
+      }
+      setRect()
+    })
   })
   onBeforeUnmount(() => {
     //取消订阅
     $EventBus.off('panelClick', panelClickHandler)
     $EventBus.off('panelSelect', panelSelectHandler)
     if (erd) {
-        erd.uninstall(panel.value);
-     }
-     if (resizeObserver) {
-        resizeObserver.disconnect();
+      erd.uninstall(panel.value)
+    }
+    if (resizeObserver) {
+      resizeObserver.disconnect()
     }
   })
 </script>
@@ -453,13 +451,13 @@
     transition-property: left, top, right;
   }
   .view-panel.no-touch {
-        -ms-touch-action: none;
-        touch-action: none;
+    -ms-touch-action: none;
+    touch-action: none;
   }
   .view-panel.cssTransforms {
-        transition-property: transform;
-        left: 0;
-        right: auto;
+    transition-property: transform;
+    left: 0;
+    right: auto;
   }
   .view-panel-normal {
     border: 1px dashed #1960ff;
@@ -470,7 +468,7 @@
   .view-disable-userselect {
     user-select: none;
   }
-  .view-panel-border{
+  .view-panel-border {
     border: 0.5px solid v-bind('theme.color');
   }
 </style>

@@ -7,59 +7,60 @@
  * @FilePath: /shared/modules/src/components/v-card/src/v-card.vue
 -->
 <template>
-    <div class="v-card" :style="[{ 'width': state.width, 'height': state.height },{...state.style}]"  v-size-change:10="resize">
-        <slot></slot>
-    </div>
+  <div class="v-card" :style="[{ width: state.width, height: state.height }, { ...state.style }]" v-size-change:10="resize">
+    <slot></slot>
+  </div>
 </template>
 <script setup lang="ts">
-import {
+  import {
     //provide,
     reactive,
     //getCurrentInstance,
-    //ComponentInternalInstance, 
+    //ComponentInternalInstance,
     onMounted,
     watch,
-    nextTick,
-} from 'vue';
+    nextTick
+  } from 'vue'
 
-//import {vSizeChange} from '@i-model/shared-directives'
+  //import {vSizeChange} from '@i-model/shared-directives'
 
-//const instance = <ComponentInternalInstance>getCurrentInstance()
-//const { proxy } = getCurrentInstance() as ComponentInternalInstance
-//const _this = instance?.proxy;
-defineOptions({ name: "v-card" });
+  //const instance = <ComponentInternalInstance>getCurrentInstance()
+  //const { proxy } = getCurrentInstance() as ComponentInternalInstance
+  //const _this = instance?.proxy;
+  defineOptions({ name: 'v-card' })
 
-interface Props {
+  interface Props {
     id: string
-    width?: string,
-    height?:string,
-    style?:object
-}
-const props = withDefaults(defineProps<Props>(), {
-  id: () => 'v-card'
-})
+    width?: string
+    height?: string
+    style?: object
+  }
+  const props = withDefaults(defineProps<Props>(), {
+    id: () => 'v-card'
+  })
 
-const state = reactive({
-    id:props.id,
+  const state = reactive({
+    id: props.id,
     width: props.width,
     height: props.height,
     style: props.style,
-    trigger: 0,
-})
+    trigger: 0
+  })
 
-watch(
+  watch(
     () => props,
     () => {
-        init()
-    }, { deep: true }
-)
+      init()
+    },
+    { deep: true }
+  )
 
-const init = function () {
-    state.width=props.width
-    state.height=props.height
-    state.style=props.style
-}
-/*
+  const init = function () {
+    state.width = props.width
+    state.height = props.height
+    state.style = props.style
+  }
+  /*
 const provideData = () =>{
   return {
     'resize': ()=>state.trigger,
@@ -67,21 +68,18 @@ const provideData = () =>{
 }
 provide('provideData',provideData);
 */
-//广播事件
-const resize = function () {
+  //广播事件
+  const resize = function () {
     console.log('自定义指令:size-change')
-    state.trigger++;
+    state.trigger++
     console.log(state.trigger)
-}
+  }
 
-onMounted(() => {
+  onMounted(() => {
     //console.log(_this?.$attrs)
     nextTick(function () {
-        init()
-    });
-});
-
+      init()
+    })
+  })
 </script>
-<style lang="scss" src="./v-card.scss"  scoped>
-
-</style>
+<style lang="scss" src="./v-card.scss" scoped></style>

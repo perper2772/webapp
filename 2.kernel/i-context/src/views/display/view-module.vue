@@ -23,18 +23,8 @@
           :height="'100%'"
         >
           <el-table-column type="index" width="45" label="序号"></el-table-column>
-          <el-table-column
-            prop="APP_CODE"
-            label="应用编码"
-            width="120"
-            show-overflow-tooltip
-          ></el-table-column>
-          <el-table-column
-            prop="APP_NAME"
-            label="应用名称"
-            width="120"
-            show-overflow-tooltip
-          ></el-table-column>
+          <el-table-column prop="APP_CODE" label="应用编码" width="120" show-overflow-tooltip></el-table-column>
+          <el-table-column prop="APP_NAME" label="应用名称" width="120" show-overflow-tooltip></el-table-column>
           <el-table-column prop="APP_STATE" label="生效状态"></el-table-column>
           <el-table-column label="操作" fixed="right" width="80">
             <template #default="scope">
@@ -67,31 +57,17 @@
           </template>
           <div class="flex-column" style="width: 100%; height: 100%">
             <el-scrollbar style="width: 100%; height: calc(100% - 40px); padding: 4px">
-              <el-form
-                :model="state.App_Form"
-                :rules="state.App_FormRules"
-                label-width="0px"
-                class=""
-                onsubmit="return false;"
-              >
+              <el-form :model="state.App_Form" :rules="state.App_FormRules" label-width="0px" class="" onsubmit="return false;">
                 <el-form-item label-width="0px">
                   <el-row style="width: 100%">
                     <el-col :span="12">
                       <el-form-item label="应用编码" prop="APP_CODE" label-width="100px">
-                        <el-input
-                          v-model="state.App_Form.APP_CODE"
-                          size="small"
-                          style="width: 100%"
-                        ></el-input>
+                        <el-input v-model="state.App_Form.APP_CODE" size="small" style="width: 100%"></el-input>
                       </el-form-item>
                     </el-col>
                     <el-col :span="12">
                       <el-form-item label="应用名称" prop="APP_NAME" label-width="100px">
-                        <el-input
-                          v-model="state.App_Form.APP_NAME"
-                          size="small"
-                          style="width: 100%"
-                        ></el-input>
+                        <el-input v-model="state.App_Form.APP_NAME" size="small" style="width: 100%"></el-input>
                       </el-form-item>
                     </el-col>
                   </el-row>
@@ -102,12 +78,12 @@
                 <el-form-item label-width="0px">
                   <el-row style="width: 100%">
                     <el-col :span="12">
-                        <el-form-item label="应用序号" prop="APP_NO" label-width="100px">
+                      <el-form-item label="应用序号" prop="APP_NO" label-width="100px">
                         <el-input v-model="state.App_Form.APP_NO" size="small"></el-input>
                       </el-form-item>
                     </el-col>
                     <el-col :span="12">
-                        <el-form-item label="生效状态" prop="APP_STATE" label-width="100px">
+                      <el-form-item label="生效状态" prop="APP_STATE" label-width="100px">
                         <el-switch
                           active-color="#13ce66"
                           inactive-color="#ff4949"
@@ -121,22 +97,12 @@
                   </el-row>
                 </el-form-item>
                 <el-form-item label="应用图标" label-width="100px">
-                        <v-icon-option
-                          v-model="state.App_Form.APP_ICON"
-                          size="16px"
-                          :color="theme.color"
-                        ></v-icon-option>
-                 </el-form-item>
-
+                  <v-icon-option v-model="state.App_Form.APP_ICON" size="16px" :color="theme.color"></v-icon-option>
+                </el-form-item>
               </el-form>
             </el-scrollbar>
-            <div
-              class="flex-row border-bottom"
-              style="justify-content: center; align-items: center; height: 40px; padding: 5px"
-            >
-              <el-button @click="state.App_FormVisible = false" size="small" style="width: 80px"
-                >取消</el-button
-              >
+            <div class="flex-row border-bottom" style="justify-content: center; align-items: center; height: 40px; padding: 5px">
+              <el-button @click="state.App_FormVisible = false" size="small" style="width: 80px">取消</el-button>
               <el-button type="primary" @click="onSaveApp" size="small" style="width: 80px">保存</el-button>
             </div>
           </div>
@@ -166,35 +132,20 @@
           default-expand-all
           @selection-change="M_SelectionChange"
           highlight-current-row
-          
         >
           <el-table-column type="index" width="45" label="序号"></el-table-column>
           <el-table-column prop="MOD_CODE" label="组件编码" width="200" show-overflow-tooltip></el-table-column>
           <el-table-column prop="MOD_NAME" label="组件名称" width="200" show-overflow-tooltip>
             <template #default="scope">
-              <span :style="{ color: scope.row['MOD_STATE'] === 'Y' ? '#000' : '#F56C6C' }">{{
-                scope.row['MOD_NAME']
-              }}</span>
+              <span :style="{ color: scope.row['MOD_STATE'] === 'Y' ? '#000' : '#F56C6C' }">{{ scope.row['MOD_NAME'] }}</span>
             </template>
           </el-table-column>
           <el-table-column prop="MOD_TYPE" label="组件类型" width="80"></el-table-column>
           <el-table-column prop="MOD_PATH" label="组件路径" show-overflow-tooltip> </el-table-column>
           <el-table-column label="操作" fixed="right" width="80">
             <template #default="scope">
-              <el-button
-                @click="onDelModule(scope.row)"
-                link
-                type="danger"
-                icon="delete"
-                size="small"
-              ></el-button>
-              <el-button
-                @click="onEditModule(scope.row)"
-                link
-                type="primary"
-                icon="edit"
-                size="small"
-              ></el-button>
+              <el-button @click="onDelModule(scope.row)" link type="danger" icon="delete" size="small"></el-button>
+              <el-button @click="onEditModule(scope.row)" link type="primary" icon="edit" size="small"></el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -226,9 +177,9 @@
           <el-scrollbar style="width: 100%; height: calc(100% - 40px); padding: 4px">
             <el-form label-width="80px" onsubmit="return false;">
               <el-form-item label="组件类型" prop="MOD_TYPE">
-                <el-radio-group v-model="state.M_Form.MOD_TYPE" >
-                    <el-radio label="VUE组件" value="vue" border />
-                    <el-radio label="外部地址" value="url" border />
+                <el-radio-group v-model="state.M_Form.MOD_TYPE">
+                  <el-radio label="VUE组件" value="vue" border />
+                  <el-radio label="外部地址" value="url" border />
                 </el-radio-group>
               </el-form-item>
               <el-form-item label="组件编码" prop="MOD_CODE">
@@ -270,13 +221,8 @@
               </el-form-item>
             </el-form>
           </el-scrollbar>
-          <div
-            class="flex-row border-bottom"
-            style="justify-content: center; align-items: center; height: 40px; padding: 5px"
-          >
-            <el-button @click="state.M_FormVisible = false" size="small" style="width: 80px"
-              >取消</el-button
-            >
+          <div class="flex-row border-bottom" style="justify-content: center; align-items: center; height: 40px; padding: 5px">
+            <el-button @click="state.M_FormVisible = false" size="small" style="width: 80px">取消</el-button>
             <el-button type="primary" @click="onSaveModule" size="small" style="width: 80px">保存</el-button>
           </div>
         </div>
@@ -287,15 +233,15 @@
 
 <script setup>
   import { reactive, nextTick, onMounted } from 'vue'
-  import {VWindow,VComboGrid,VIcon,VTitle,VIconOption} from '@e-hci/shared--modules'
+  import { VWindow, VComboGrid, VIcon, VTitle, VIconOption } from '@e-hci/shared--modules'
   import { http, tool } from '@e-hci/shared--utils'
-  import useTheme from "@e-hci/shared--hooks/src/use-theme";
-  const {theme} =useTheme();
+  import useTheme from '@e-hci/shared--hooks/src/use-theme'
+  const { theme } = useTheme()
   const state = reactive({
     LOGON: null,
     wheight1: '400px',
     wwidth1: '400px',
-    CurApp:null,
+    CurApp: null,
     /*应用维护*/
     formInline1: {
       keyword: ''
@@ -377,7 +323,7 @@
     })
   }
   const AppClickEvent = function (row) {
-    state.CurApp=row;
+    state.CurApp = row
     onQueryM()
   }
   const onEditApp = function (row) {
@@ -433,14 +379,14 @@
     state.App_FormVisible = true
   }
   const onAddModule = function () {
-    if(!state.CurApp){
-        tool.message('请选择应用', 'error')
-        return;
+    if (!state.CurApp) {
+      tool.message('请选择应用', 'error')
+      return
     }
     for (var k in state.M_Form) {
       state.M_Form[k] = ''
     }
-    state.M_Form['APP_ID']=state.CurApp.APP_ID;
+    state.M_Form['APP_ID'] = state.CurApp.APP_ID
     state.M_Form['MOD_CODE'] = tool.guid()
     state.M_FormVisible = true
   }
@@ -450,12 +396,12 @@
     http
       .request('post', url, params)
       .then((response) => {
-        if(response.success){
-            tool.message(response.message, 'success')
-            state.App_FormVisible = false
-            onQueryApp()
-        }else{
-            tool.message(response.message, 'error')
+        if (response.success) {
+          tool.message(response.message, 'success')
+          state.App_FormVisible = false
+          onQueryApp()
+        } else {
+          tool.message(response.message, 'error')
         }
       })
       .catch((err) => {
@@ -469,12 +415,12 @@
     http
       .request('post', url, params)
       .then((response) => {
-        if(response.success){
-            tool.message(response.message, 'success')
-            state.M_FormVisible = false
-            onQueryM()
-        }else{
-            tool.message(response.message, 'error')
+        if (response.success) {
+          tool.message(response.message, 'success')
+          state.M_FormVisible = false
+          onQueryM()
+        } else {
+          tool.message(response.message, 'error')
         }
       })
       .catch((err) => {

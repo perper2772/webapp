@@ -1,41 +1,31 @@
 <template>
-    <div class="v-form" :style="[{ /*'border-color': theme.color*/ },state.style]" :class="[state.class]">
-        <slot></slot>
-    </div>
+  <div
+    class="v-form"
+    :style="[
+      {
+        /*'border-color': theme.color*/
+      },
+      state.style
+    ]"
+    :class="[state.class]"
+  >
+    <slot></slot>
+  </div>
 </template>
 <script setup>
-import {
-    reactive,
-    getCurrentInstance,
-    computed,
-    onMounted,
-    onUnmounted,
-} from 'vue';
+  import { reactive, getCurrentInstance, computed, onMounted, onUnmounted } from 'vue'
 
-const props = defineProps({
+  const props = defineProps({})
+  const state = reactive({})
 
-})
-const state = reactive({
-   
+  const init = () => {}
 
-})
+  onMounted(() => {})
 
-const init = () => {
-
-}
-
-
-onMounted(() => {
-
-});
-
-onUnmounted(() => {
-
-})
-
+  onUnmounted(() => {})
 </script>
 <style scoped rel="stylesheet/scss" lang="scss">
-.v-form {
+  .v-form {
     display: flex;
     display: inline-flex;
     display: -webkit-flex;
@@ -47,6 +37,5 @@ onUnmounted(() => {
     border-left: 1px solid #dcdfe6;
     border-top: 1px solid #dcdfe6;
     width: 100%;
-}
-
+  }
 </style>

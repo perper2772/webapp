@@ -1,51 +1,48 @@
 <template>
-    <div class="v-title" :style="[{'border-color':theme.color},props.style]">
-        <div class="v-title-left">
-            <slot name="left"></slot>
-            <v-icon v-if="props.icon" :value="props.icon" :size="(props.size?props.size+'px':'12px')" 
-                :color="theme.color"
-                class="v-title-icon"/>
-            <span v-if="props.text" class="v-title-text" :style="{'font-size':props.size?props.size+'px':'12px'}">{{props.text}}</span>
-        </div>
-        <div class="v-title-right">
-            <slot name="right"></slot>
-        </div>
+  <div class="v-title" :style="[{ 'border-color': theme.color }, props.style]">
+    <div class="v-title-left">
+      <slot name="left"></slot>
+      <v-icon
+        v-if="props.icon"
+        :value="props.icon"
+        :size="props.size ? props.size + 'px' : '12px'"
+        :color="theme.color"
+        class="v-title-icon"
+      />
+      <span v-if="props.text" class="v-title-text" :style="{ 'font-size': props.size ? props.size + 'px' : '12px' }">{{
+        props.text
+      }}</span>
     </div>
+    <div class="v-title-right">
+      <slot name="right"></slot>
+    </div>
+  </div>
 </template>
 <script setup>
-import {
-    onMounted,
-    onUnmounted,
-
-  } from 'vue';
-  defineOptions({ name: "v-title" });
-import {VIcon} from '@e-hci/shared--modules'
-import useTheme from "@e-hci/shared--hooks/src/use-theme";
-const {theme} =useTheme();
-const props = defineProps({
-    text:[String,undefined],
-    icon:{
-        type: String,
-        default: ''
+  import { onMounted, onUnmounted } from 'vue'
+  defineOptions({ name: 'v-title' })
+  import { VIcon } from '@e-hci/shared--modules'
+  import useTheme from '@e-hci/shared--hooks/src/use-theme'
+  const { theme } = useTheme()
+  const props = defineProps({
+    text: [String, undefined],
+    icon: {
+      type: String,
+      default: ''
     },
-    size:[String,Number],
-    style:{
-        type: Object,
-        default: {}
+    size: [String, Number],
+    style: {
+      type: Object,
+      default: {}
     }
-})
+  })
 
-onMounted(() => {
+  onMounted(() => {})
 
-});
-
-onUnmounted(() => {
-   
-})
-
+  onUnmounted(() => {})
 </script>
 <style scoped rel="stylesheet/scss" lang="scss">
-.v-title {
+  .v-title {
     display: flex;
     display: inline-flex;
     display: -webkit-flex;
@@ -59,11 +56,11 @@ onUnmounted(() => {
     height: auto;
     font-size: 12px;
     font-weight: bold;
-    border-bottom: 0.5px solid #409EFF;
+    border-bottom: 0.5px solid #409eff;
     padding-top: 2px;
     padding-bottom: 2px;
-}
-.v-title-left{
+  }
+  .v-title-left {
     display: flex;
     display: inline-flex;
     display: -webkit-flex;
@@ -72,8 +69,8 @@ onUnmounted(() => {
     flex-wrap: wrap;
     justify-content: flex-start;
     align-items: center;
-}
-.v-title-right{
+  }
+  .v-title-right {
     display: flex;
     display: inline-flex;
     display: -webkit-flex;
@@ -82,16 +79,16 @@ onUnmounted(() => {
     flex-wrap: wrap;
     justify-content: flex-start;
     align-items: center;
-}
-.v-title-icon{
+  }
+  .v-title-icon {
     display: inline-block;
     font-size: 12px;
-    color:#409EFF;
+    color: #409eff;
     margin-right: 2px;
-}
-.v-title-text{
+  }
+  .v-title-text {
     display: inline-block;
     font-size: 12px;
-    color:#303133;
-}
+    color: #303133;
+  }
 </style>

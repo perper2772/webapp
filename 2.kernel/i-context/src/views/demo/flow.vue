@@ -1,63 +1,50 @@
 <template>
   <div ref="content" class="flex-row" style="height: 100%; width: 100%">
     <div class="border flex-column" style="width: 300px; height: 100%">
-
       <template v-for="(group, index) in state.MODULE_STORE" :key="index">
-          <div class="toolbar flex-row border-bottom">
-            <div class="flex-row" style="justify-content: flex-start; align-items: center; font-size: 12px">
-              <span style="display: inline-block; font-weight: 700">{{ group.GROUP_NAME }}</span>
-            </div>
+        <div class="toolbar flex-row border-bottom">
+          <div class="flex-row" style="justify-content: flex-start; align-items: center; font-size: 12px">
+            <span style="display: inline-block; font-weight: 700">{{ group.GROUP_NAME }}</span>
           </div>
+        </div>
+        <div
+          class="Module_Container flex-row border-bottom"
+          style="width: 100%; height: auto"
+          v-loading="state.loading1"
+          element-loading-text="loading"
+          element-loading-spinner="el-icon-loading"
+          element-loading-background="rgba(0, 0, 0, 0.8)"
+        >
           <div
-            class="Module_Container flex-row border-bottom"
-            style="width: 100%; height: auto"
-            v-loading="state.loading1"
-            element-loading-text="loading"
-            element-loading-spinner="el-icon-loading"
-            element-loading-background="rgba(0, 0, 0, 0.8)"
+            class="item-inter iteminter"
+            :draggable="false"
+            v-for="(item, index) in group.GROUP_ITEM"
+            :data-key="item.MODULE_CODE"
+            :data-icon="item.MODULE_ICON"
+            :key="item.MODULE_CODE"
           >
             <div
-              class="item-inter iteminter"
-              :draggable="false"
-              v-for="(item, index) in group.GROUP_ITEM"
-              :data-key="item.MODULE_CODE"
-              :data-icon="item.MODULE_ICON"
-              :key="item.MODULE_CODE"
+              class="flex-column item-inter-icon"
+              style="width: 100%; height: 40px; justify-content: center; align-items: center"
             >
-              <div
-                class="flex-column item-inter-icon"
-                style="width: 100%; height: 40px; justify-content: center; align-items: center"
-              >
-                <el-image
-                  style="width: 36px; height: 36px"
-                  :src="'/image/' + item['MODULE_ICON'] + ''"
-                  fit="fill"
-                />
-              </div>
-              <div
-                class="flex-row item-inter-name"
-                style="width: 100%; height: calc(100% - 40px); justify-content: center; align-items: center"
-              >
-                {{ item['MODULE_NAME'] }}
-              </div>
+              <el-image style="width: 36px; height: 36px" :src="'/image/' + item['MODULE_ICON'] + ''" fit="fill" />
+            </div>
+            <div
+              class="flex-row item-inter-name"
+              style="width: 100%; height: calc(100% - 40px); justify-content: center; align-items: center"
+            >
+              {{ item['MODULE_NAME'] }}
             </div>
           </div>
-
+        </div>
       </template>
-
     </div>
     <div class="border flex-column" style="width: calc(100% - 300px); height: 100%">
       <div class="toolbar border-bottom flex-row" style="justify-content: space-between">
         <div class="flex-row" style="justify-content: flex-start; align-items: center; font-size: 12px">
           <span style="display: inline-block; font-weight: 700">版本号:</span>
           <el-select v-model="state.SA_NO" placeholder="请选择版本" @change="setV" size="small">
-            <el-option
-              v-for="(item, index) in state.SAVerAry"
-              :key="index"
-              :label="item.SA_VER"
-              :value="item.SA_NO"
-            >
-            </el-option>
+            <el-option v-for="(item, index) in state.SAVerAry" :key="index" :label="item.SA_VER" :value="item.SA_NO"> </el-option>
           </el-select>
           <span style="display: inline-block; font-weight: 700; margin-left: 4px">序列号:</span>
           <span v-if="state.CurSA" style="display: inline-block; color: red">{{ state.CurSA.SA_NO }}</span>
@@ -92,14 +79,7 @@
       </div>
     </div>
 
-    <el-dialog
-      title="节点配置"
-      destroy-on-close
-      center
-      :show-close="false"
-      v-model="state.EditFormVisible"
-      width="60%"
-    >
+    <el-dialog title="节点配置" destroy-on-close center :show-close="false" v-model="state.EditFormVisible" width="60%">
       <el-scrollbar :style="{ width: '100%', height: state.dialogw }">
         <el-form :model="state.form" label-width="120px" style="width: 98%" onsubmit="return false;">
           <el-form-item label-width="0px">
@@ -233,41 +213,71 @@
   let myPalette = null
 
   const T1_Query = function () {
-    const MODULE_ARY=[
+    const MODULE_ARY = []
 
-    ]
-
-    state.MODULE_STORE=[
+    state.MODULE_STORE = [
       {
-        GROUP_CODE:'G1',
-        GROUP_NAME:'流程组件',
-        GROUP_ITEM:[
-          { MODULE_CODE: 'CHAIN',MODULE_NAME: 'CHAIN',MODULE_ICON: 'module/CHAIN.png',MODULE_DESC: '子流程'},
-          { MODULE_CODE: 'THEN',MODULE_NAME: 'THEN',MODULE_ICON: 'module/THEN.png',MODULE_DESC: '串行编排'},
-          { MODULE_CODE: 'WHEN', MODULE_NAME: 'WHEN', MODULE_ICON: 'module/WHEN.png', MODULE_DESC: '并行编排' },
-          { MODULE_CODE: 'SWITCH', MODULE_NAME: 'SWITCH', MODULE_ICON: 'module/SWITCH.png', MODULE_DESC: '选择编排' },
+        GROUP_CODE: 'G1',
+        GROUP_NAME: '流程组件',
+        GROUP_ITEM: [
+          {
+            MODULE_CODE: 'CHAIN',
+            MODULE_NAME: 'CHAIN',
+            MODULE_ICON: 'module/CHAIN.png',
+            MODULE_DESC: '子流程'
+          },
+          {
+            MODULE_CODE: 'THEN',
+            MODULE_NAME: 'THEN',
+            MODULE_ICON: 'module/THEN.png',
+            MODULE_DESC: '串行编排'
+          },
+          {
+            MODULE_CODE: 'WHEN',
+            MODULE_NAME: 'WHEN',
+            MODULE_ICON: 'module/WHEN.png',
+            MODULE_DESC: '并行编排'
+          },
+          {
+            MODULE_CODE: 'SWITCH',
+            MODULE_NAME: 'SWITCH',
+            MODULE_ICON: 'module/SWITCH.png',
+            MODULE_DESC: '选择编排'
+          },
           { MODULE_CODE: 'IF', MODULE_NAME: 'IF', MODULE_ICON: 'module/IF.png', MODULE_DESC: '条件编排' },
           { MODULE_CODE: 'FOR', MODULE_NAME: 'FOR', MODULE_ICON: 'module/FOR.png', MODULE_DESC: 'FOR循环' },
-          { MODULE_CODE: 'WHILE', MODULE_NAME: 'WHILE', MODULE_ICON: 'module/WHILE.png', MODULE_DESC: 'WHILE循环' },
+          {
+            MODULE_CODE: 'WHILE',
+            MODULE_NAME: 'WHILE',
+            MODULE_ICON: 'module/WHILE.png',
+            MODULE_DESC: 'WHILE循环'
+          },
           { MODULE_CODE: 'AND', MODULE_NAME: 'AND', MODULE_ICON: 'module/AND.png', MODULE_DESC: '并且' },
           { MODULE_CODE: 'OR', MODULE_NAME: 'OR', MODULE_ICON: 'module/OR.png', MODULE_DESC: '或者' },
-          { MODULE_CODE: 'NOT', MODULE_NAME: 'NOT', MODULE_ICON: 'module/NOT.png', MODULE_DESC: '取反'},
-          
+          { MODULE_CODE: 'NOT', MODULE_NAME: 'NOT', MODULE_ICON: 'module/NOT.png', MODULE_DESC: '取反' }
         ]
       },
       {
-        GROUP_CODE:'G2',
-        GROUP_NAME:'功能组件',
-        GROUP_ITEM:[
-          { MODULE_CODE: 'VAR',MODULE_NAME: 'VAR',MODULE_ICON: 'module/VAR.png',MODULE_DESC: '子变量'},
-          { MODULE_CODE: 'API',MODULE_NAME: 'API',MODULE_ICON: 'module/API.png',MODULE_DESC: 'API'},
+        GROUP_CODE: 'G2',
+        GROUP_NAME: '功能组件',
+        GROUP_ITEM: [
+          { MODULE_CODE: 'VAR', MODULE_NAME: 'VAR', MODULE_ICON: 'module/VAR.png', MODULE_DESC: '子变量' },
+          { MODULE_CODE: 'API', MODULE_NAME: 'API', MODULE_ICON: 'module/API.png', MODULE_DESC: 'API' },
           { MODULE_CODE: 'JAVA', MODULE_NAME: 'JAVA', MODULE_ICON: 'module/JAVA.png', MODULE_DESC: 'JAVA' },
           { MODULE_CODE: 'JS', MODULE_NAME: 'JS', MODULE_ICON: 'module/JS.png', MODULE_DESC: 'JS' },
-          { MODULE_CODE: 'GROOVY',MODULE_NAME: 'GROOVY',MODULE_ICON: 'module/GROOVY.png',MODULE_DESC: 'GROOVY'},
-          { MODULE_CODE: 'PYTHON',MODULE_NAME: 'PYTHON',MODULE_ICON: 'module/PYTHON.png',MODULE_DESC: 'PYTHON'},
-          { MODULE_CODE: 'LUA', MODULE_NAME: 'LUA', MODULE_ICON: 'module/LUA.png', MODULE_DESC: 'LUA' },
-          
-          
+          {
+            MODULE_CODE: 'GROOVY',
+            MODULE_NAME: 'GROOVY',
+            MODULE_ICON: 'module/GROOVY.png',
+            MODULE_DESC: 'GROOVY'
+          },
+          {
+            MODULE_CODE: 'PYTHON',
+            MODULE_NAME: 'PYTHON',
+            MODULE_ICON: 'module/PYTHON.png',
+            MODULE_DESC: 'PYTHON'
+          },
+          { MODULE_CODE: 'LUA', MODULE_NAME: 'LUA', MODULE_ICON: 'module/LUA.png', MODULE_DESC: 'LUA' }
         ]
       }
       /*,
@@ -285,7 +295,7 @@
       },
       */
     ]
-    
+
     nextTick(function () {
       MakeDragable()
       MakeDropable()
@@ -593,23 +603,11 @@
           if (e.change === go.ChangedEvent.Property) {
             if (e.modelChange === 'linkFromKey') {
               console.log(
-                evt.propertyName +
-                  ' changed From key of link: ' +
-                  e.object +
-                  ' from: ' +
-                  e.oldValue +
-                  ' to: ' +
-                  e.newValue
+                evt.propertyName + ' changed From key of link: ' + e.object + ' from: ' + e.oldValue + ' to: ' + e.newValue
               )
             } else if (e.modelChange === 'linkToKey') {
               console.log(
-                evt.propertyName +
-                  ' changed To key of link: ' +
-                  e.object +
-                  ' from: ' +
-                  e.oldValue +
-                  ' to: ' +
-                  e.newValue
+                evt.propertyName + ' changed To key of link: ' + e.object + ' from: ' + e.oldValue + ' to: ' + e.newValue
               )
             }
           } else if (e.change === go.ChangedEvent.Insert && e.modelChange === 'linkDataArray') {
@@ -777,9 +775,7 @@
           e.diagram.commandHandler.pasteSelection(e.diagram.toolManager.contextMenuTool.mouseDownPoint)
         },
         function (o) {
-          return o.diagram.commandHandler.canPasteSelection(
-            o.diagram.toolManager.contextMenuTool.mouseDownPoint
-          )
+          return o.diagram.commandHandler.canPasteSelection(o.diagram.toolManager.contextMenuTool.mouseDownPoint)
         }
       ),
       makeButton(
@@ -873,8 +869,8 @@
           go.Panel,
           'Auto',
           {
-            name: 'PANEL'
-            , desiredSize: new go.Size(64, 64)
+            name: 'PANEL',
+            desiredSize: new go.Size(64, 64)
           },
           MAKE(
             go.Shape, //节点形状和背景颜色的设置
@@ -949,9 +945,7 @@
           e.diagram.commandHandler.pasteSelection(e.diagram.toolManager.contextMenuTool.mouseDownPoint)
         },
         function (o) {
-          return o.diagram.commandHandler.canPasteSelection(
-            o.diagram.toolManager.contextMenuTool.mouseDownPoint
-          )
+          return o.diagram.commandHandler.canPasteSelection(o.diagram.toolManager.contextMenuTool.mouseDownPoint)
         }
       ),
       makeButton(

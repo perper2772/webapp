@@ -1,15 +1,10 @@
 <template>
-  <div
-    class="app-title flex-row"
-    :style="[{'background-color': theme.color}]"
-  >
+  <div class="app-title flex-row" :style="[{ 'background-color': theme.color }]">
     <div class="app-logo flex-column">
       <el-image style="width: 36px; height: 36px" :src="state.logo.url" :fit="state.logo.fit" />
     </div>
     <div class="app-name flex-column">
-      <div style="display: inline-block; overflow: hidden; width: 100%; height: 20px">{{
-        state.vname
-      }}</div>
+      <div style="display: inline-block; overflow: hidden; width: 100%; height: 20px">{{ state.vname }}</div>
       <div
         style="
           display: inline-block;
@@ -28,16 +23,16 @@
 </template>
 
 <script setup>
-  import { reactive,onMounted } from 'vue';
-  import useTheme from "@e-hci/shared--hooks/src/use-theme";
-  const {theme} =useTheme();
+  import { reactive, onMounted } from 'vue'
+  import useTheme from '@e-hci/shared--hooks/src/use-theme'
+  const { theme } = useTheme()
   const state = reactive({
     logo: { url: APP_GLOBAL.CONFIG.APP_LOGO, fit: 'fill' },
     vname: APP_GLOBAL.CONFIG.APP_NAME,
-    vname_sub: APP_GLOBAL.CONFIG.APP_NAME_EN,
-  });
+    vname_sub: APP_GLOBAL.CONFIG.APP_NAME_EN
+  })
 
-  onMounted(() => {});
+  onMounted(() => {})
 </script>
 
 <style lang="scss" scoped>

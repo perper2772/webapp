@@ -4,31 +4,22 @@
       <div class="empty-info"> 渲染面板 </div>
     </template>
     <template v-else>
- 
-      <div v-if="state.data.showLabel == 'Y'" class="label flex-row icon-move" :style="{ 'border-color': theme.color, width: '100%' }">
-        <v-icon
-          :value="state.data.labelIcon"
-          :size="'14px'"
-          :color="theme.color"
-          :style="{ 'margin-right': '4px' }"
-        />
+      <div
+        v-if="state.data.showLabel == 'Y'"
+        class="label flex-row icon-move"
+        :style="{ 'border-color': theme.color, width: '100%' }"
+      >
+        <v-icon :value="state.data.labelIcon" :size="'14px'" :color="theme.color" :style="{ 'margin-right': '4px' }" />
         <span>{{ state.data.label }}</span>
       </div>
-      <div :style="{height: (state.data.showLabel == 'Y'?'calc(100% - 24px)':'100%'), width: '100%'}"> 
-
-      <template v-if="state.data.appCode.indexOf('kernel--') != -1">
-        <component v-if="state.component" :is="state.component"></component>
-        <iframe
-          v-else
-          style="border: none"
-          width="100%"
-          height="100%"
-          v-bind:src="state.path"
-        ></iframe>
-      </template>
-      <template v-else>
-        <!-- 集成 micro-app -->
-        <!--
+      <div :style="{ height: state.data.showLabel == 'Y' ? 'calc(100% - 24px)' : '100%', width: '100%' }">
+        <template v-if="state.data.appCode.indexOf('kernel--') != -1">
+          <component v-if="state.component" :is="state.component"></component>
+          <iframe v-else style="border: none" width="100%" height="100%" v-bind:src="state.path"></iframe>
+        </template>
+        <template v-else>
+          <!-- 集成 micro-app -->
+          <!--
                         iframe
                         clear-data
                         keep-alive
@@ -36,45 +27,35 @@
                         fiber 当开启fiber后，micro-app会降低子应用的优先级，通过异步执行子应用的js文件，以减小对主应用的影响，快速响应用户操作
                         router-mode='pure' pure模式是指子应用独立于浏览器进行渲染，即不修改浏览器地址，也不增加路由堆栈，pure模式下的子应用更像是一个组件
                     -->
-        <micro-app
-          :name="state.microAppId"
-          :url="state.appUrl"
-          iframe
-          clear-data
-          :keep-alive="route.meta.keepAlive"
-          router-mode="pure"
-          @created="handleCreate"
-          @beforemount="handleBeforeMount"
-          @mounted="handleMount"
-          @unmount="handleUnmount"
-          @error="handleError"
-        ></micro-app>
-      </template>
-    
-    <!-- 只读模式 -->
-    <template v-if="props.renderType == 'D'">
-      <view-mask :z-index="state.zIndex"></view-mask>
-    </template>
-    </div>
+          <micro-app
+            :name="state.microAppId"
+            :url="state.appUrl"
+            iframe
+            clear-data
+            :keep-alive="route.meta.keepAlive"
+            router-mode="pure"
+            @created="handleCreate"
+            @beforemount="handleBeforeMount"
+            @mounted="handleMount"
+            @unmount="handleUnmount"
+            @error="handleError"
+          ></micro-app>
+        </template>
 
-  </template>
+        <!-- 只读模式 -->
+        <template v-if="props.renderType == 'D'">
+          <view-mask :z-index="state.zIndex"></view-mask>
+        </template>
+      </div>
+    </template>
   </div>
 </template>
 <script setup>
-  import {
-    ref,
-    onMounted,
-    onBeforeUnmount,
-    reactive,
-    markRaw,
-    watch,
-    nextTick,
-    defineAsyncComponent
-  } from 'vue'
+  import { ref, onMounted, onBeforeUnmount, reactive, markRaw, watch, nextTick, defineAsyncComponent } from 'vue'
   import { useViewStore } from '@e-hci/shared--stores'
   import { dom, tool } from '@e-hci/shared--utils'
   import ViewMask from './view-mask.vue'
-  import {VIcon} from '@e-hci/shared--modules'
+  import { VIcon } from '@e-hci/shared--modules'
   import microApp from '@micro-zoe/micro-app'
   import {
     MA_SET_DATA,
@@ -86,12 +67,12 @@
   } from '@e-hci/shared--hooks/src/use-microapp'
 
   import { useTheme } from '@e-hci/shared--hooks'
-  const {theme} =useTheme();
+  const { theme } = useTheme()
   const ViewStore = useViewStore()
-  import {  useRoute } from 'vue-router'
-    //根据路由获取 keep-alive
-    const route=useRoute()
-   
+  import { useRoute } from 'vue-router'
+  //根据路由获取 keep-alive
+  const route = useRoute()
+
   const props = defineProps({
     modelValue: {
       type: Object,
@@ -99,24 +80,23 @@
         return {}
       }
     },
-    renderType:{
-        type: [String],
-        default: function(){
-            return 'V';
-        }
-    },
+    renderType: {
+      type: [String],
+      default: function () {
+        return 'V'
+      }
+    }
   })
   const render = ref(null)
   // 定义初始组件
   let state = reactive({
-    data:props.modelValue,
+    data: props.modelValue,
     path: null,
-    appUrl:null,
+    appUrl: null,
     component: null,
     zIndex: 9, //zIndex 为auto == 0
     microAppId: ''
   })
-
 
   watch(
     () => props.modelValue,
@@ -127,18 +107,20 @@
       }
       */
       state.data = newVal
-    }, { deep: true }
-)
-watch(
+    },
+    { deep: true }
+  )
+  watch(
     () => state.data.modPath,
     (newVal, oldVal) => {
-        renderComponent()
-    }, { deep: true }
-)
+      renderComponent()
+    },
+    { deep: true }
+  )
 
   const renderComponent = () => {
-    console.log(state.data.appCode,state.data.modPath)
-    state.path=state.data.modPath
+    console.log(state.data.appCode, state.data.modPath)
+    state.path = state.data.modPath
     //基础应用
     if (!state.data.appCode || state.data.appCode.indexOf('kernel--') != '-1') {
       //判断是否已导入的vue组件
@@ -156,7 +138,7 @@ watch(
               )
             )
           })
-        } 
+        }
       }
     } else {
       const microAppId = state.data.appCode //'microApp_'+tool.guid(16)
@@ -222,7 +204,7 @@ watch(
   }
 
   onMounted(() => {
-    state.data=props.modelValue
+    state.data = props.modelValue
     renderComponent()
   })
   onBeforeUnmount(() => {})

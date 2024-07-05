@@ -15,43 +15,43 @@
 </template>
 
 <script setup>
-  import { ref, watch, reactive, onMounted, markRaw, computed } from 'vue';
-  import { useViewStore } from '@e-hci/shared--stores';
-  import useTheme from '@e-hci/shared--hooks/src/use-theme';
-  const { theme } = useTheme();
-  import { useRouter, useRoute } from 'vue-router';
+  import { ref, watch, reactive, onMounted, markRaw, computed } from 'vue'
+  import { useViewStore } from '@e-hci/shared--stores'
+  import useTheme from '@e-hci/shared--hooks/src/use-theme'
+  const { theme } = useTheme()
+  import { useRouter, useRoute } from 'vue-router'
 
-  const router = useRouter();
-  const curRoute = useRoute();
-  const levelList = ref([]);
+  const router = useRouter()
+  const curRoute = useRoute()
+  const levelList = ref([])
 
   const targetRoute = (route) => {
     if (route.component) {
-      router.push({ path: route.path });
+      router.push({ path: route.path })
     }
-  };
+  }
   const getBreadcrumb = () => {
-    const ViewStore = useViewStore();
-    const menuKV = ViewStore.GET_KV();
-    let tempAry = [];
+    const ViewStore = useViewStore()
+    const menuKV = ViewStore.GET_KV()
+    let tempAry = []
     if (menuKV[curRoute.name]) {
-      tempAry.push(menuKV[curRoute.name]);
+      tempAry.push(menuKV[curRoute.name])
       //当前父节点
-      const _pid = menuKV[curRoute.name].MENU_PID;
+      const _pid = menuKV[curRoute.name].MENU_PID
       //查找路径
       function fn(data, pid) {
         for (var key in menuKV) {
           if (menuKV[key].MENU_ID + '' === pid + '') {
-            tempAry.push(menuKV[key]);
-            fn(data, menuKV[key].MENU_PID);
+            tempAry.push(menuKV[key])
+            fn(data, menuKV[key].MENU_PID)
           }
         }
       }
-      fn(menuKV, _pid);
+      fn(menuKV, _pid)
     }
     //console.log(tempAry)
     if (tempAry.length > 0) {
-      levelList.value = tempAry.reverse();
+      levelList.value = tempAry.reverse()
     } else {
       //不在菜单里面的路由
       let route = {
@@ -59,24 +59,24 @@
         path: curRoute.path,
         meta: {
           title: curRoute.meta.title,
-          canclose: curRoute.meta.canclose,
-        },
-      };
-      tempAry.push(route);
-      levelList.value = tempAry.reverse();
+          canclose: curRoute.meta.canclose
+        }
+      }
+      tempAry.push(route)
+      levelList.value = tempAry.reverse()
     }
-  };
+  }
   watch(
     () => router.currentRoute.value.path,
     (toPath) => {
-      getBreadcrumb();
+      getBreadcrumb()
     },
     { immediate: true, deep: true }
-  );
+  )
 
   onMounted(() => {
-    getBreadcrumb(router);
-  });
+    getBreadcrumb(router)
+  })
   /*
     export default {
       created() {
@@ -116,7 +116,7 @@
     flex-direction: row;
     justify-content: center;
     align-items: center;
-}
+  }
   .app-navigation.el-breadcrumb {
     display: inline-block;
   }

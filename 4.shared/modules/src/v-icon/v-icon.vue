@@ -1,9 +1,5 @@
 <template>
-  <div
-    class="v-icon"
-    :style="[{ width: state.size, height: state.size }, state.style]"
-    :class="[state.class]"
-  >
+  <div class="v-icon" :style="[{ width: state.size, height: state.size }, state.style]" :class="[state.class]">
     <template v-if="['el', 'element'].indexOf(state.type) != '-1'">
       <el-icon :style="{ color: state.color || '', 'font-size': state.size }">
         <component v-if="state.value" :is="state.value"></component>
@@ -20,36 +16,36 @@
   </div>
 </template>
 <script setup>
-  import { reactive, getCurrentInstance, onMounted, onUnmounted, watch } from 'vue';
-  defineOptions({ name: 'v-icon' });
-  import { Icon } from '@vicons/utils';
-  const { proxy } = getCurrentInstance();
-  const _this = proxy;
+  import { reactive, getCurrentInstance, onMounted, onUnmounted, watch } from 'vue'
+  defineOptions({ name: 'v-icon' })
+  import { Icon } from '@vicons/utils'
+  const { proxy } = getCurrentInstance()
+  const _this = proxy
   const props = defineProps({
     modelValue: {
       type: String,
       default: () => {
-        return '';
-      },
+        return ''
+      }
     },
     value: [String, undefined], // type#code
     size: {
       type: String,
-      default: '14px',
+      default: '14px'
     },
     color: {
       type: String,
-      default: () => null,
+      default: () => null
     },
     style: {
       type: Object,
-      default: () => {},
+      default: () => {}
     },
     class: {
       type: [Object, String],
-      default: () => {},
-    },
-  });
+      default: () => {}
+    }
+  })
   const state = reactive({
     modelValue: props.modelValue || props.value,
     type: '',
@@ -58,41 +54,41 @@
     size: props.size,
     color: props.color,
     style: props.style,
-    class: props.class,
-  });
+    class: props.class
+  })
 
   const init = () => {
     if (state.modelValue) {
-      const _ary = state.modelValue.split('#');
-      if (_ary[0]) state.type = _ary[0];
-      if (_ary[1]) state.value = _ary[1];
+      const _ary = state.modelValue.split('#')
+      if (_ary[0]) state.type = _ary[0]
+      if (_ary[1]) state.value = _ary[1]
     }
     //console.log('------------color---------------')
     //console.log(state.color)
-  };
+  }
   watch(
     () => props,
     (newVal, oldVal) => {
-      state.modelValue = props.modelValue;
+      state.modelValue = props.modelValue
       if (props.value) {
-        state.modelValue = props.value;
+        state.modelValue = props.value
       }
-      state.size = props.size;
-      state.color = props.color;
-      state.style = props.style;
-      state.class = props.class;
-      init();
+      state.size = props.size
+      state.color = props.color
+      state.style = props.style
+      state.class = props.class
+      init()
     },
     { deep: true }
-  );
+  )
 
   onMounted(() => {
     if (props.value) {
-      init();
+      init()
     }
-  });
+  })
 
-  onUnmounted(() => {});
+  onUnmounted(() => {})
 </script>
 <style scoped rel="stylesheet/scss" lang="scss">
   .v-icon {

@@ -28,16 +28,8 @@
         :style="{ 'border-color': theme.color }"
       >
         <div class="flex-column" style="width: 100%; height: 100%">
-          <div
-            class="card-title flex-row icon-move"
-            :style="{ 'border-color': theme.color, width: '100%' }"
-          >
-            <v-icon
-              :value="item.config.icon"
-              :size="'14px'"
-              :color="theme.color"
-              :style="{ 'margin-right': '4px' }"
-            />
+          <div class="card-title flex-row icon-move" :style="{ 'border-color': theme.color, width: '100%' }">
+            <v-icon :value="item.config.icon" :size="'14px'" :color="theme.color" :style="{ 'margin-right': '4px' }" />
             <span>{{ item.config.title }}</span>
           </div>
           <div style="height: calc(100% - 24px); width: 100%">
@@ -67,15 +59,15 @@
 </template>
 
 <script setup>
-  import { inject, reactive, computed, onMounted, watch } from 'vue';
+  import { inject, reactive, computed, onMounted, watch } from 'vue'
 
-  import { useRouter } from 'vue-router';
-  import {VIcon} from '@e-hci/shared--modules'
+  import { useRouter } from 'vue-router'
+  import { VIcon } from '@e-hci/shared--modules'
   import ViewRender from '../display/components/view-render.vue'
-  import {func} from "@e-hci/shared--utils"
-  import useTheme from '@e-hci/shared--hooks/src/use-theme';
-  const { theme } = useTheme();
-  const router = useRouter();
+  import { func } from '@e-hci/shared--utils'
+  import useTheme from '@e-hci/shared--hooks/src/use-theme'
+  const { theme } = useTheme()
+  const router = useRouter()
 
   const state = reactive({
     LOGON: null,
@@ -91,47 +83,47 @@
       rowHeight: 1, // 一行高度
       colWidth: 1,
       isDraggable: true,
-      isResizable: true,
+      isResizable: true
     },
     hoverkey: '',
     selectItem: null,
     menuConfig: {
       visible: false,
       left: 0,
-      top: 0,
-    },
-  });
+      top: 0
+    }
+  })
 
   watch(
     () => state.menuConfig.visible,
     (newValue, oldValue) => {
       if (state.menuConfig.visible) {
-        document.body.addEventListener('click', closeMenu);
+        document.body.addEventListener('click', closeMenu)
       } else {
-        document.body.removeEventListener('click', closeMenu);
+        document.body.removeEventListener('click', closeMenu)
       }
     }
-  );
+  )
   const closeMenu = function ($event) {
-    state.menuConfig.visible = false;
-  };
+    state.menuConfig.visible = false
+  }
   // 右键打开菜单
   const openMenu = function (e) {
-    state.menuConfig.visible = true;
-    var content = document.querySelector('#LayoutContent');
-    state.menuConfig.left = e.clientX - content.getBoundingClientRect().left;
-    state.menuConfig.top = e.clientY - content.getBoundingClientRect().top;
-    e.stopPropagation();
-  };
+    state.menuConfig.visible = true
+    var content = document.querySelector('#LayoutContent')
+    state.menuConfig.left = e.clientX - content.getBoundingClientRect().left
+    state.menuConfig.top = e.clientY - content.getBoundingClientRect().top
+    e.stopPropagation()
+  }
   //会刷新router-view 数据
   const handleRefresh = function () {
-    router.go(0);
-  };
+    router.go(0)
+  }
   const handleReset = function () {
-    state.layout = {};
-    state.layoutData = JSON.parse(JSON.stringify(state.defconfig));
-    savecfg();
-  };
+    state.layout = {}
+    state.layoutData = JSON.parse(JSON.stringify(state.defconfig))
+    savecfg()
+  }
   const InitConfig = () => {
     return new Promise((resolve, reject) => {
       state.defconfig = [
@@ -145,9 +137,9 @@
             icon: 'el#UserFilled',
             title: '登录信息',
             type: 'vue',
-            url: 'basis/i-context/src/views/index/components/logon-card.vue',
+            url: 'basis/i-context/src/views/index/components/logon-card.vue'
           },
-          moved: false,
+          moved: false
         },
         {
           x: 40,
@@ -159,9 +151,9 @@
             icon: 'el#Promotion',
             title: '快捷入口',
             type: 'vue',
-            url: 'basis/i-context/src/views/index/components/short-cut.vue',
+            url: 'basis/i-context/src/views/index/components/short-cut.vue'
           },
-          moved: false,
+          moved: false
         },
         {
           x: 40,
@@ -173,9 +165,9 @@
             icon: 'el#Menu',
             title: '系统视图',
             type: 'vue',
-            url: 'basis/i-context/src/views/home/topicview/SystemView.vue',
+            url: 'basis/i-context/src/views/home/topicview/SystemView.vue'
           },
-          moved: false,
+          moved: false
         },
         {
           x: 0,
@@ -187,9 +179,9 @@
             icon: 'el#Menu',
             title: '用户视图',
             type: 'vue',
-            url: 'basis/i-context/src/views/home/topicview/EmplView.vue',
+            url: 'basis/i-context/src/views/home/topicview/EmplView.vue'
           },
-          moved: false,
+          moved: false
         },
         {
           x: 0,
@@ -201,9 +193,9 @@
             icon: 'el#Menu',
             title: '科室视图',
             type: 'vue',
-            url: 'basis/i-context/src/views/home/topicview/DepView.vue',
+            url: 'basis/i-context/src/views/home/topicview/DepView.vue'
           },
-          moved: false,
+          moved: false
         },
         {
           x: 19,
@@ -215,9 +207,9 @@
             icon: 'el#Menu',
             title: '机构视图',
             type: 'vue',
-            url: 'basis/i-context/src/views/home/topicview/OrganizView.vue',
+            url: 'basis/i-context/src/views/home/topicview/OrganizView.vue'
           },
-          moved: false,
+          moved: false
         },
         {
           x: 40,
@@ -229,114 +221,108 @@
             icon: 'el#Menu',
             title: '运营视图',
             type: 'vue',
-            url: 'basis/i-context/src/views/home/topicview/OperationView.vue',
+            url: 'basis/i-context/src/views/home/topicview/OperationView.vue'
           },
-          moved: false,
-        },
-      ];
-      resolve();
-    });
-  };
+          moved: false
+        }
+      ]
+      resolve()
+    })
+  }
   // 定义初始组件
-  let AsyncCom = reactive({});
+  let AsyncCom = reactive({})
   //初始化全局配置
   const Initializer = function () {
-    state.LOGON = func.GET_LOGON();
-    const layout = window.localStorage.getItem(
-      'homelayout_' + state.LOGON['USER.ID'] + '_' + state.LOGON['ROLE.ID']
-    );
+    state.LOGON = func.GET_LOGON()
+    const layout = window.localStorage.getItem('homelayout_' + state.LOGON['USER.ID'] + '_' + state.LOGON['ROLE.ID'])
     if (layout) {
-      state.layout = JSON.parse(layout);
+      state.layout = JSON.parse(layout)
     }
-    var page = document.querySelector('#LayoutContent');
+    var page = document.querySelector('#LayoutContent')
     if (page) {
-      state.pageW = page.offsetWidth;
-      state.pageH = page.offsetHeight;
+      state.pageW = page.offsetWidth
+      state.pageH = page.offsetHeight
     }
     Promise.resolve()
       .then((res) => {
         //取配置数据
-        return InitConfig();
+        return InitConfig()
       })
       .then(() => {
         //缓存的配置
         let layoutData = [],
           h = 0,
-          defAry = JSON.parse(JSON.stringify(state.defconfig));
+          defAry = JSON.parse(JSON.stringify(state.defconfig))
         if (state.layout && JSON.stringify(state.layout) != '{}') {
           for (let i in defAry) {
             if (state.layout[defAry[i].i]) {
-              let item = { ...defAry[i], ...state.layout[defAry[i].i] };
-              layoutData.push(item);
+              let item = { ...defAry[i], ...state.layout[defAry[i].i] }
+              layoutData.push(item)
               if (item.h > h) {
-                h = item.h;
+                h = item.h
               }
             } else {
-              let item = { ...defAry[i] };
-              item.h = h;
-              layoutData.push(item);
+              let item = { ...defAry[i] }
+              item.h = h
+              layoutData.push(item)
             }
           }
         } else {
-          layoutData = defAry;
+          layoutData = defAry
         }
-        state.layoutData = layoutData;
-      });
-  };
+        state.layoutData = layoutData
+      })
+  }
   const CalWidth = function (w) {
-    const colWidth =
-      (state.pageW - state.layoutConfig.margin[0] * (state.layoutConfig.colNum + 1)) /
-      state.layoutConfig.colNum;
-    const width = Math.round(colWidth * w + Math.max(0, w - 1) * state.layoutConfig.margin[0]);
-    return width;
-  };
+    const colWidth = (state.pageW - state.layoutConfig.margin[0] * (state.layoutConfig.colNum + 1)) / state.layoutConfig.colNum
+    const width = Math.round(colWidth * w + Math.max(0, w - 1) * state.layoutConfig.margin[0])
+    return width
+  }
   const CalHeight = function (h) {
-    const height = Math.round(
-      state.layoutConfig.rowHeight * h + Math.max(0, h - 1) * state.layoutConfig.margin[1]
-    );
-    return height;
-  };
+    const height = Math.round(state.layoutConfig.rowHeight * h + Math.max(0, h - 1) * state.layoutConfig.margin[1])
+    return height
+  }
 
   const handleSelect = function (event, item) {
-    state.selectItem = item;
-  };
+    state.selectItem = item
+  }
   const hoverItem = function (event, item) {
-    state.hoverkey = item.i;
-  };
+    state.hoverkey = item.i
+  }
   const leaveItem = function (event, item) {
-    state.hoverkey = '';
-  };
+    state.hoverkey = ''
+  }
   //保存配置数据
   const savecfg = function () {
     //console.log(JSON.stringify(state.layoutData))
 
-    let homelayout = {};
+    let homelayout = {}
     for (let i in state.layoutData) {
-      const item = state.layoutData[i];
-      homelayout[item.i] = { x: item.x, y: item.y, w: item.w, h: item.h, i: item.i };
+      const item = state.layoutData[i]
+      homelayout[item.i] = { x: item.x, y: item.y, w: item.w, h: item.h, i: item.i }
     }
-    state.layout = homelayout;
+    state.layout = homelayout
     //本地缓存
     window.localStorage.setItem(
       'homelayout_' + state.LOGON['USER.ID'] + '_' + state.LOGON['ROLE.ID'],
       JSON.stringify(state.layout)
-    );
-  };
+    )
+  }
 
   const resizedEvent = function (i, newH, newW, newHPx, newWPx) {
     //console.log("大小改变完了",i, newH, newW, newHPx, newWPx);
     //console.log(JSON.stringify(_this.layoutData))
-    savecfg();
-  };
+    savecfg()
+  }
   const movedEvent = function (i, newX, newY) {
     //console.log("移动结束了", i, newX, newY);
     //console.log(JSON.stringify(_this.layoutData))
-    savecfg();
-  };
+    savecfg()
+  }
 
   onMounted(() => {
-    Initializer();
-  });
+    Initializer()
+  })
 </script>
 
 <style lang="scss" scoped>

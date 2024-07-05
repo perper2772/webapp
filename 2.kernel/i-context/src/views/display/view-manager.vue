@@ -29,9 +29,7 @@
         <el-table-column prop="VIEW_CODE" label="编码" width="220" show-overflow-tooltip></el-table-column>
         <el-table-column prop="VIEW_NAME" label="名称" width="300" show-overflow-tooltip>
           <template #default="scope">
-            <span :style="{ color: scope.row['VIEW_STATE'] === 'Y' ? '#000' : '#F56C6C' }">{{
-              scope.row['VIEW_NAME']
-            }}</span>
+            <span :style="{ color: scope.row['VIEW_STATE'] === 'Y' ? '#000' : '#F56C6C' }">{{ scope.row['VIEW_NAME'] }}</span>
           </template>
         </el-table-column>
         <el-table-column prop="VIEW_DESC" label="说明" show-overflow-tooltip></el-table-column>
@@ -133,7 +131,7 @@
     for (var k in state.VIEW_Form) {
       state.VIEW_Form[k] = ''
     }
-    state.VIEW_Form['VIEW_CODE'] = 'v_'+tool.guid(16)
+    state.VIEW_Form['VIEW_CODE'] = 'v_' + tool.guid(16)
     state.VIEW_Form['VIEW_UNIT'] = []
     state.VIEW_FormVisible = true
   }
@@ -202,7 +200,7 @@
         resize()
       })
       resize()
-      onQuery();
+      onQuery()
     })
   }
   onMounted(() => {

@@ -5,13 +5,7 @@
     :style="[{ width: state.size, height: state.size }, state.style]"
     :class="[state.class]"
   >
-    <el-popover
-      :visible="state.visible"
-      placement="bottom"
-      :width="300"
-      trigger="click"
-      popper-style="padding:0px;"
-    >
+    <el-popover :visible="state.visible" placement="bottom" :width="300" trigger="click" popper-style="padding:0px;">
       <template #reference>
         <v-icon :value="state.value" :size="state.size" :color="state.color" />
       </template>
@@ -31,17 +25,8 @@
           </div>
           <div style="width: 100%; height: calc(100% - 32px)">
             <el-scrollbar wrap-style="width:100%;height:100%;" view-class="flex-row icon-list">
-              <div
-                class="icon-item border"
-                @click="select($event, item)"
-                v-for="(item, index) in state.ICON_Ary"
-                :key="index"
-              >
-                <v-icon
-                  :value="item.type + '#' + item.value"
-                  :size="state.size"
-                  :color="state.color"
-                />
+              <div class="icon-item border" @click="select($event, item)" v-for="(item, index) in state.ICON_Ary" :key="index">
+                <v-icon :value="item.type + '#' + item.value" :size="state.size" :color="state.color" />
               </div>
             </el-scrollbar>
           </div>
@@ -51,37 +36,37 @@
   </div>
 </template>
 <script setup>
-  import { reactive, getCurrentInstance, onMounted, onUnmounted, watch } from 'vue';
-  defineOptions({ name: 'v-icon-option' });
+  import { reactive, getCurrentInstance, onMounted, onUnmounted, watch } from 'vue'
+  defineOptions({ name: 'v-icon-option' })
 
-  import VIcon from './v-icon.vue';
+  import VIcon from './v-icon.vue'
 
-  const { proxy } = getCurrentInstance();
-  const _this = proxy;
+  const { proxy } = getCurrentInstance()
+  const _this = proxy
   const props = defineProps({
     modelValue: {
       type: String,
       default: () => {
-        return '';
-      },
+        return ''
+      }
     },
     size: {
       type: String,
-      default: '14px',
+      default: '14px'
     },
     color: {
       type: String,
-      default: () => null,
+      default: () => null
     },
     style: {
       type: Object,
-      default: () => {},
+      default: () => {}
     },
     class: {
       type: [Object, String],
-      default: () => {},
-    },
-  });
+      default: () => {}
+    }
+  })
   const state = reactive({
     visible: false,
     keyword: '',
@@ -90,51 +75,51 @@
     size: props.size,
     color: props.color,
     style: props.style,
-    class: props.class,
-  });
-  const emits = defineEmits(['update:modelValue', 'click']);
+    class: props.class
+  })
+  const emits = defineEmits(['update:modelValue', 'click'])
   watch(
     () => state.modelValue,
     (value, prevValue) => {
       if (state.modelValue === props.modelValue) {
-        return;
+        return
       }
-      emits('update:modelValue', value);
+      emits('update:modelValue', value)
     }
-  );
+  )
   const filter = () => {
     const newArr = APP_GLOBAL.ICONS.filter((item, i, arr) => {
-      return item.value.toLocaleLowerCase().indexOf(state.keyword.toLocaleLowerCase()) != '-1';
-    });
-    state.ICON_Ary = newArr;
-  };
+      return item.value.toLocaleLowerCase().indexOf(state.keyword.toLocaleLowerCase()) != '-1'
+    })
+    state.ICON_Ary = newArr
+  }
   const select = function (e, item) {
-    state.modelValue = item.type + '#' + item.value;
-    state.visible = false;
-    e.stopPropagation();
-  };
+    state.modelValue = item.type + '#' + item.value
+    state.visible = false
+    e.stopPropagation()
+  }
   const leave = function () {
-    console.log('leave');
-  };
+    console.log('leave')
+  }
   const init = (e) => {
-    state.visible = !state.visible;
-    e.stopPropagation();
-  };
+    state.visible = !state.visible
+    e.stopPropagation()
+  }
   watch(
     () => props,
     (newVal, oldVal) => {
-      state.value = newVal.modelValue;
-      state.size = newVal.size;
-      state.color = newVal.color;
-      state.style = newVal.style;
-      state.class = newVal.class;
+      state.value = newVal.modelValue
+      state.size = newVal.size
+      state.color = newVal.color
+      state.style = newVal.style
+      state.class = newVal.class
     },
     { deep: true }
-  );
+  )
 
-  onMounted(() => {});
+  onMounted(() => {})
 
-  onUnmounted(() => {});
+  onUnmounted(() => {})
 </script>
 <style rel="stylesheet/scss" lang="scss">
   .icon-option {

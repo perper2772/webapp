@@ -1,48 +1,42 @@
 <template>
-    <view-canvas v-model="state.view.VIEW_PANEL" :z-index="state.zIndex" :render-type="state.renderType">
-    </view-canvas>
+  <view-canvas v-model="state.view.VIEW_PANEL" :z-index="state.zIndex" :render-type="state.renderType"> </view-canvas>
 </template>
-    
-<script setup>
-import {
-    reactive,watch,onMounted
-} from 'vue'
-//import {tool} from "@v-model/shared--utils"
-import { conv2Panel} from './scripts/view-gen.js'
-import ViewCanvas from './components/view-canvas.vue';
 
-const props = defineProps({
-    modelValue:{
-        type: [Object,undefined],
-        default:function(){
-            return {}
-        }
+<script setup>
+  import { reactive, watch, onMounted } from 'vue'
+  //import {tool} from "@v-model/shared--utils"
+  import { conv2Panel } from './scripts/view-gen.js'
+  import ViewCanvas from './components/view-canvas.vue'
+
+  const props = defineProps({
+    modelValue: {
+      type: [Object, undefined],
+      default: function () {
+        return {}
+      }
     }
-})
-const state = reactive({
-    zIndex:9,
-    renderType:"V",
-    view:{},
-})
-watch(
+  })
+  const state = reactive({
+    zIndex: 9,
+    renderType: 'V',
+    view: {}
+  })
+  watch(
     () => props.modelValue,
     (newVal, oldVal) => {
-        //state.data = newVal
-    }, { deep: true }
-)
-//生成视图数据
-const generateView=function(data){
+      //state.data = newVal
+    },
+    { deep: true }
+  )
+  //生成视图数据
+  const generateView = function (data) {
     // VIEW_UNIT ==>  VIEW_PANEL
-    state.view['VIEW_PANEL']=conv2Panel(data)
-}
+    state.view['VIEW_PANEL'] = conv2Panel(data)
+  }
 
-onMounted(() => {
-    generateView(props.modelValue);
-});
-
+  onMounted(() => {
+    generateView(props.modelValue)
+  })
 </script>
-    
-<style rel="stylesheet/scss" lang="scss" scoped>
 
-</style>
-    
+<style rel="stylesheet/scss" lang="scss" scoped></style>

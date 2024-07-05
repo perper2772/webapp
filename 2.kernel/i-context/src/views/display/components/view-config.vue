@@ -54,20 +54,27 @@
         </el-form-item>
 
         <template v-if="props.parentPanel && props.parentPanel.layout == 'tabpanel'">
-            <el-form-item label="页签样式" label-width="80px">
-                <el-radio-group v-model="state.panel.banner" size="small">
-                    <el-radio label="普通" value="normal"  border/>
-                    <el-radio label="箭头" value="arrows"  border/>
-                </el-radio-group>
-            </el-form-item>
-        </template><template v-if="props.parentPanel && (props.parentPanel.layout == 'drawpanel'||props.parentPanel.layout == 'gridpanel')">
+          <el-form-item label="页签样式" label-width="80px">
+            <el-radio-group v-model="state.panel.banner" size="small">
+              <el-radio label="普通" value="normal" border />
+              <el-radio label="箭头" value="arrows" border />
+            </el-radio-group>
+          </el-form-item> </template
+        ><template
+          v-if="props.parentPanel && (props.parentPanel.layout == 'drawpanel' || props.parentPanel.layout == 'gridpanel')"
+        >
           <el-form-item label-width="0px">
             <el-row style="width: 100%">
               <el-col :span="12">
                 <el-form-item label="标题显示" label-width="80px">
-                    <el-switch active-color="#13ce66" inactive-color="#ff4949" active-value="Y"
-                      inactive-value="N" v-model="state.panel.showLabel">
-                    </el-switch>
+                  <el-switch
+                    active-color="#13ce66"
+                    inactive-color="#ff4949"
+                    active-value="Y"
+                    inactive-value="N"
+                    v-model="state.panel.showLabel"
+                  >
+                  </el-switch>
                 </el-form-item>
               </el-col>
               <el-col :span="12">
@@ -106,20 +113,13 @@
 </template>
 
 <script setup>
-  import {
-    ref,
-    toRefs,
-    reactive,
-    nextTick,
-    onMounted,   
-    watch
-  } from 'vue'
+  import { ref, toRefs, reactive, nextTick, onMounted, watch } from 'vue'
   //import { tool, dom } from '@e-hci/shared--utils'
-  import {VComboGrid,VIcon,VTitle,VIconOption} from '@e-hci/shared--modules'
-  import {useTheme} from "@e-hci/shared--hooks/";
-  import { numberProcessor} from '../scripts/view-gen.js'
+  import { VComboGrid, VIcon, VTitle, VIconOption } from '@e-hci/shared--modules'
+  import { useTheme } from '@e-hci/shared--hooks/'
+  import { numberProcessor } from '../scripts/view-gen.js'
 
-const {theme} =useTheme();
+  const { theme } = useTheme()
   const props = defineProps({
     modelValue: {
       type: Object,
@@ -128,7 +128,7 @@ const {theme} =useTheme();
       }
     },
     parentPanel: {
-      type: [Object,null],
+      type: [Object, null],
       default: function () {
         return null
       }
@@ -138,11 +138,11 @@ const {theme} =useTheme();
       default: function () {
         return ''
       }
-    },
+    }
   })
   const state = reactive({
-    panel:{},
-    moduleRequestUrl:APP_GLOBAL.API['BASE']['app-module-query'],
+    panel: {},
+    moduleRequestUrl: APP_GLOBAL.API['BASE']['app-module-query']
   })
 
   watch(
@@ -153,21 +153,19 @@ const {theme} =useTheme();
     { deep: true }
   )
 
-  const selectModule=function(row){
-    state.panel['modPath']=row['MOD_PATH']
-    state.panel['appCode']=row['APP_CODE']
+  const selectModule = function (row) {
+    state.panel['modPath'] = row['MOD_PATH']
+    state.panel['appCode'] = row['APP_CODE']
   }
-  const onCancel = () => {
-
-  }
-  const emit = defineEmits(['update:modelValue']);
+  const onCancel = () => {}
+  const emit = defineEmits(['update:modelValue'])
   const onSubmit = () => {
-    state.panel.x=numberProcessor(state.panel.x)
-    state.panel.y=numberProcessor(state.panel.y)
-    state.panel.w=numberProcessor(state.panel.w)
-    state.panel.h=numberProcessor(state.panel.h)
-    emit("update:modelValue", state.panel);
-    return true;
+    state.panel.x = numberProcessor(state.panel.x)
+    state.panel.y = numberProcessor(state.panel.y)
+    state.panel.w = numberProcessor(state.panel.w)
+    state.panel.h = numberProcessor(state.panel.h)
+    emit('update:modelValue', state.panel)
+    return true
   }
 
   defineExpose({
@@ -176,10 +174,9 @@ const {theme} =useTheme();
   })
   onMounted(() => {
     nextTick(function () {
-        state.panel = JSON.parse(JSON.stringify(props.modelValue))
-    });
-});
-
+      state.panel = JSON.parse(JSON.stringify(props.modelValue))
+    })
+  })
 </script>
 <style lang="scss" scoped>
   .flex-row {

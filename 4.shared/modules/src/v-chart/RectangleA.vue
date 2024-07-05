@@ -1,118 +1,119 @@
 <template>
-    <FigureCard
-    :style="[{ 'width': state.width, 'height': state.height }, state.style]"
-    >
+  <FigureCard :style="[{ width: state.width, height: state.height }, state.style]">
     <div class="v-figure-content">
-    
-        <div class="flex-row figure-label" :style="{ 'border-color': state.fontColor }">
-            {{ state.label }}
+      <div class="flex-row figure-label" :style="{ 'border-color': state.fontColor }">
+        {{ state.label }}
+      </div>
+      <div
+        class="flex-row figure-value"
+        :style="{
+          'font-size': state.fontSize + 'px',
+          color: state.fontColor,
+          'padding-bottom': '4px',
+          height: slotFooter ? 'calc(100% - 44px)' : 'calc(100% - 24px)'
+        }"
+      >
+        <div class="figure-value-bar">
+          <span class="figure-value-number" :style="{ color: state.fontColor, 'font-size': state.fontSize + 'px' }">{{
+            state.value
+          }}</span>
+          <span v-show="state.unit" class="figure-value-unit">{{ state.unit }}</span>
         </div>
-        <div class="flex-row figure-value" :style="{ 'font-size':state.fontSize+'px','color': state.fontColor,'padding-bottom':'4px','height':(slotFooter?'calc(100% - 44px)':'calc(100% - 24px)') }">
-            <div class="figure-value-bar">
-                <span class="figure-value-number" :style="{ 'color': state.fontColor,'font-size':state.fontSize+'px', }">{{ state.value }}</span>
-                <span v-show="state.unit" class="figure-value-unit">{{ state.unit }}</span>
-            </div>
-        </div>
-        <div class="flex-row v-figure-footer" v-if="slotFooter">
-            <slot name="footer"></slot>
-        </div>
+      </div>
+      <div class="flex-row v-figure-footer" v-if="slotFooter">
+        <slot name="footer"></slot>
+      </div>
     </div>
-</FigureCard>
+  </FigureCard>
 </template>
 <script setup>
-import {
-    useSlots,
-    reactive,
-    onMounted,
-    watch,
-    nextTick,
-} from 'vue';
-import FigureCard from './FigureCard.vue'
-import useTheme from "@e-hci/shared--hooks/src/use-theme";
-const {theme} =useTheme();
-//判断<slot name="footer"/>是否有传值
-const slotFooter = !!useSlots().footer;
+  import { useSlots, reactive, onMounted, watch, nextTick } from 'vue'
+  import FigureCard from './FigureCard.vue'
+  import useTheme from '@e-hci/shared--hooks/src/use-theme'
+  const { theme } = useTheme()
+  //判断<slot name="footer"/>是否有传值
+  const slotFooter = !!useSlots().footer
 
-const props = defineProps({
+  const props = defineProps({
     width: {
-        type: [String],
-        default: () => '100%'
+      type: [String],
+      default: () => '100%'
     },
     height: {
-        type: [String],
-        default: () => '100%'
+      type: [String],
+      default: () => '100%'
     },
     style: {
-        type: [Object,String],
-        default: () => { }
+      type: [Object, String],
+      default: () => {}
     },
-    fontSize: {//图标大小、数字大小
-        type: [String, Number],
-        default: () => 24
+    fontSize: {
+      //图标大小、数字大小
+      type: [String, Number],
+      default: () => 24
     },
     fontColor: {
-        type: [String],
-        default: () => '#000'
+      type: [String],
+      default: () => '#000'
     },
     label: {
-        type: [String],
-        default: () => ''
+      type: [String],
+      default: () => ''
     },
     value: {
-        type: [String, Number],
-        default: () => '0000'
+      type: [String, Number],
+      default: () => '0000'
     },
     unit: {
-        type: [String],
-        default: () => ''
+      type: [String],
+      default: () => ''
     },
-    icon:{
-        type: [String],
-        default: () => 'el#Histogram'
-    },
-})
+    icon: {
+      type: [String],
+      default: () => 'el#Histogram'
+    }
+  })
 
-const state = reactive({
+  const state = reactive({
     label: props.label,
     value: props.value,
-    unit:props.unit,
-    icon:props.icon,
+    unit: props.unit,
+    icon: props.icon,
     width: props.width,
     height: props.height,
     style: props.style,
     fontSize: props.fontSize,
-    fontColor:props.fontColor,
-})
+    fontColor: props.fontColor
+  })
 
-watch(
+  watch(
     () => props,
     (newVal, oldVal) => {
-        init()
-    }, { deep: true }
-)
-const initModel=function(){
-    state.label=props.label
-    state.value=props.value
-    state.unit=props.unit
-    state.icon=props.icon
-    state.width= props.width
-    state.height= props.height
-    state.style= props.style
-    state.fontSize= props.fontSize
-    state.fontColor=props.fontColor
-}
-const init = function () {
+      init()
+    },
+    { deep: true }
+  )
+  const initModel = function () {
+    state.label = props.label
+    state.value = props.value
+    state.unit = props.unit
+    state.icon = props.icon
+    state.width = props.width
+    state.height = props.height
+    state.style = props.style
+    state.fontSize = props.fontSize
+    state.fontColor = props.fontColor
+  }
+  const init = function () {
     initModel()
-}
+  }
 
-
-onMounted(() => {
+  onMounted(() => {
     init()
-});
-
+  })
 </script>
 <style scoped rel="stylesheet/scss" lang="scss">
-.v-figure-content {
+  .v-figure-content {
     display: flex;
     display: inline-flex;
     display: -webkit-flex;
@@ -123,9 +124,9 @@ onMounted(() => {
     height: 100%;
     justify-content: space-between;
     align-items: flex-start;
-}
+  }
 
-.figure-label{
+  .figure-label {
     font-size: 12px;
     width: 100%;
     height: 24px;
@@ -136,30 +137,30 @@ onMounted(() => {
     border-bottom: 3px solid;
     border-bottom-color: v-bind('theme.color');
     font-weight: bold;
-}
+  }
 
-.figure-value{
+  .figure-value {
     width: 100%;
     height: calc(100% - 24px);
     justify-content: center;
     align-items: center;
-}
-.figure-value-bar{
-    width:100%;
+  }
+  .figure-value-bar {
+    width: 100%;
     text-align: center;
     position: relative;
-}
-.figure-value-number{
+  }
+  .figure-value-number {
     font-family: electronicFont;
     font-weight: 700;
-}
-.figure-value-unit{
+  }
+  .figure-value-unit {
     font-size: 10px;
     position: absolute;
     right: 0;
     bottom: 0;
-}
-.v-figure-footer{
+  }
+  .v-figure-footer {
     display: flex;
     display: inline-flex;
     display: -webkit-flex;
@@ -171,5 +172,5 @@ onMounted(() => {
     border-top: 0.5px solid #dcdfe6;
     justify-content: flex-start;
     align-items: center;
-}
+  }
 </style>
