@@ -7,5 +7,4 @@ declare global {
     APP_GLOBAL: KeyValue
   }
 }
-
 export const APP_GLOBAL = window['APP_GLOBAL']

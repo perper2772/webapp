@@ -10,7 +10,7 @@
           'font-size': state.fontSize + 'px',
           color: state.fontColor,
           'padding-bottom': '4px',
-          height: slotFooter ? 'calc(100% - 44px)' : 'calc(100% - 24px)'
+          height: slotFooter ? 'calc(100% - 44px)' : 'calc(100% - 24px)',
         }"
       >
         <div class="figure-value-bar">
@@ -37,41 +37,41 @@
   const props = defineProps({
     width: {
       type: [String],
-      default: () => '100%'
+      default: () => '100%',
     },
     height: {
       type: [String],
-      default: () => '100%'
+      default: () => '100%',
     },
     style: {
       type: [Object, String],
-      default: () => {}
+      default: () => {},
     },
     fontSize: {
       //图标大小、数字大小
       type: [String, Number],
-      default: () => 24
+      default: () => 24,
     },
     fontColor: {
       type: [String],
-      default: () => '#000'
+      default: () => '#000',
     },
     label: {
       type: [String],
-      default: () => ''
+      default: () => '',
     },
     value: {
       type: [String, Number],
-      default: () => '0000'
+      default: () => '0000',
     },
     unit: {
       type: [String],
-      default: () => ''
+      default: () => '',
     },
     icon: {
       type: [String],
-      default: () => 'el#Histogram'
-    }
+      default: () => 'el#Histogram',
+    },
   })
 
   const state = reactive({
@@ -83,7 +83,7 @@
     height: props.height,
     style: props.style,
     fontSize: props.fontSize,
-    fontColor: props.fontColor
+    fontColor: props.fontColor,
   })
 
   watch(
@@ -127,7 +127,7 @@
   }
 
   .figure-label {
-    font-size: 12px;
+    font-size: var(--v-base-font-size);
     width: 100%;
     height: 24px;
     justify-content: center;

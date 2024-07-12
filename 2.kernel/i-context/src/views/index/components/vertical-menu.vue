@@ -1,57 +1,41 @@
 <template>
   <div class="v-menu">
-    <div class="v-menu-item" v-for="item in state.data" :key="item.MENU_CODE">
+    <div class="v-menu-item" v-for="item in state.data.filter((it) => it.menuState !== 'N')" :key="item.menuCode">
       <div
         class="v-menu-title"
         :style="{
-          color: state.hoverKey == item.MENU_CODE ? state.hoverStyle.color : state.leaveStyle.color,
-          background: state.hoverKey == item.MENU_CODE ? state.hoverStyle.background : state.leaveStyle.background
+          color: state.hoverKey == item.menuCode ? state.hoverStyle.color : state.leaveStyle.color,
+          background: state.hoverKey == item.menuCode ? state.hoverStyle.background : state.leaveStyle.background,
         }"
         @mouseover="hoverMenu($event, item)"
         @mouseleave="leaveMenu($event, item)"
         @click="nodeClick($event, item)"
       >
-        <div class="flex-row v-menu-title-text" :style="{ width: 'calc(100% - ' + state.fontSize + ')' }">
+        <div class="flex-row v-menu-title-text">
           <v-icon
-            :value="item.MENU_ICON"
+            :value="item.menuIcon"
             :size="state.fontSize"
-            :color="state.hoverKey == item.MENU_CODE ? state.hoverStyle.color : state.leaveStyle.color"
+            :color="state.hoverKey == item.menuCode ? state.hoverStyle.color : iconColor"
           />
-          <span
-            style="
-              display: inline-block;
-              cursor: default;
-              margin-left: 2px;
-              white-space: nowrap;
-              overflow: hidden;
-              text-overflow: ellipsis;
-            "
-            >{{ item.MENU_NAME }}</span
-          >
+          <span class="menu-text">{{ item.menuName }}</span>
         </div>
         <span v-if="item.children && item.children.length" :style="{ width: state.fontSize }">
           <v-icon
             value="el#ArrowDown"
             :size="state.fontSize"
-            :color="state.hoverKey == item.MENU_CODE ? state.hoverStyle.color : state.leaveStyle.color"
-            :class="{
-              'negative-rotate': isOpen(item.MENU_CODE),
-              'fc-theme': item.MENU_CODE == state.activeId
-            }"
+            :color="iconColor"
+            :class="{ 'negative-rotate': isOpen(item.menuCode), 'fc-theme': item.menuCode == state.activeId }"
             :style="{ transition: 'transform 0.4s' }"
           />
         </span>
       </div>
-      <div
-        v-if="item.children && item.children.length"
-        v-show="isOpen(item.MENU_CODE)"
-        :style="{ 'padding-left': state.fontSize }"
-      >
+      <div v-if="item.children && item.children.length" v-show="isOpen(item.menuCode)" :style="{ 'padding-left': '14px' }">
         <vertical-menu
           :data="item.children"
           :active-id="state.activeId"
           :text-color="state.textColor"
           :active-color="state.activeColor"
+          :iconColor="iconColor"
           :font-size="state.fontSize"
           :expand="state.expand"
           @node-click="emit('node-click', $event)"
@@ -64,36 +48,38 @@
 
 <script setup>
   import { reactive, getCurrentInstance, watch, computed } from 'vue'
-
   import { VIcon } from '@e-hci/shared--modules'
-
   const { proxy } = getCurrentInstance()
   const _this = proxy
   const props = defineProps({
     data: {
       type: Array,
-      default: () => []
+      default: () => [],
     },
     activeId: {
       type: [Number, String],
-      default: () => ''
+      default: () => '',
     },
     textColor: {
       type: [String],
-      default: () => '#000'
+      default: () => '#000',
     },
     activeColor: {
       type: [String],
-      default: () => '#7460ee'
+      default: () => '#7460ee',
     },
     fontSize: {
       type: String,
-      default: () => '12px'
+      default: () => '',
     },
     expand: {
       type: Array,
-      default: () => []
-    }
+      default: () => [],
+    },
+    iconColor: {
+      type: String,
+      default: '',
+    },
   })
 
   let state = reactive({
@@ -106,12 +92,12 @@
     hoverKey: null,
     hoverStyle: {
       background: props.activeColor,
-      color: '#FFF'
+      color: '#FFF',
     },
     leaveStyle: {
       background: 'transparent',
-      color: props.textColor
-    }
+      color: props.textColor,
+    },
   })
 
   watch(
@@ -133,23 +119,25 @@
       return state.expand.includes(id)
     }
   })
+
   const emit = defineEmits(['node-click'])
+
   const nodeClick = ($event, item) => {
     emit('node-click', item)
     if (item.children && item.children.length > 0) {
-      let index = state.expand.indexOf(item.MENU_CODE)
+      let index = state.expand.indexOf(item.menuCode)
       if (index > -1) {
         // 如果当前节点id存在数组中，则删除
         state.expand.splice(index, 1)
       } else {
         // 如果当前节点id不存在数组中，则添加
-        state.expand.push(item.MENU_CODE)
+        state.expand.push(item.menuCode)
       }
     }
     $event.stopPropagation()
   }
   const hoverMenu = function ($event, item) {
-    state.hoverKey = item.MENU_CODE
+    state.hoverKey = item.menuCode
     state.hoverStyle.background = state.activeColor
     state.hoverStyle.color = '#FFF'
     //$event.currentTarget.style['background'] = state.activeColor;
@@ -164,10 +152,9 @@
     // $event.currentTarget.style['color'] = state.textColor;
   }
 </script>
-<style scoped src="../../../styles/index.scss" lang="scss"></style>
 <style rel="stylesheet/scss" lang="scss" scoped>
   .v-menu {
-    font-size: 12px;
+    font-size: var(--theme-font-size);
     display: flex;
     display: inline-flex;
     display: -webkit-flex; /* Safari */
@@ -189,7 +176,7 @@
     flex-direction: row;
     flex-wrap: wrap;
     padding: 4px;
-    justify-content: flex-start;
+    justify-content: space-between;
     align-items: center;
   }
 
@@ -197,6 +184,19 @@
     flex-wrap: nowrap;
     justify-content: flex-start;
     align-items: center;
+
+    .menu-text {
+      display: inline-block;
+      cursor: default;
+      margin-left: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    :deep(img) {
+      width: 1.4rem;
+    }
   }
 
   .negative-rotate {

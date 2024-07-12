@@ -30,7 +30,7 @@
 <script setup>
   import { inject, toRefs, reactive, onMounted, ref, nextTick, watch, computed, getCurrentInstance } from 'vue'
   import { useRouter, useRoute } from 'vue-router'
-  import { http, tool, func } from '@e-hci/shared--utils'
+  import { http, tool, func, message } from '@e-hci/shared--utils'
   import { useViewStore, useSessionStore } from '@e-hci/shared--stores'
   import { VWindow, VIcon, VTitle } from '@e-hci/shared--modules'
   import useTheme from '@e-hci/shared--hooks/src/use-theme'
@@ -46,9 +46,9 @@
     form: {
       USER_CODE: '',
       USER_PWD: '',
-      UA_ID: ''
+      accId: '',
     },
-    loading: false
+    loading: false,
   })
   const islock = computed(() => {
     return SessionStore.GET_LOCK()
@@ -64,30 +64,21 @@
   const valid = () => {
     state.loading = true
     //验证
-    UA_VERIFY(state.form.USER_CODE, state.form.USER_PWD, state.form.UA_ID)
-      .then((data) => {
-        return new Promise((resolve, reject) => {
-          if (data.ACCESS.length > 0) {
-            const DefAccess = GET_DEFAULT_UA(data.ACCESS)
-            func.SET_TOKEN(data.TOKEN)
-            func.SET_LOGON(UA_FORMAT(data.USER, DefAccess))
-            resolve('验证成功')
-          } else {
-            reject('验证失败')
-          }
-        })
-      })
-      .then((msg) => {
+    UA_VERIFY(state.form.USER_CODE, state.form.USER_PWD, state.form.accId).then((data) => {
+      state.loading = false
+      if (data) {
+        // const DefAccess = GET_DEFAULT_UA(data.ACCESS)
+        func.SET_TOKEN(data.userToken)
+        func.SET_LOGON(UA_FORMAT(data, true))
+        //解锁
+        func.SET_LOCK(data.userId, false)
         state.form.USER_PWD = ''
         //解锁
-        func.SET_LOCK(state.USER_ID, false)
+        func.SET_LOCK(data.USER_ID, false)
         state.loading = false
-        tool.message(msg, 'success')
-      })
-      .catch((msg) => {
-        state.loading = false
-        tool.message(msg, 'error')
-      })
+        tool.message('验证成功', 'success')
+      }
+    })
   }
 
   const logout = () => {
@@ -107,21 +98,28 @@
       })
   }
   onMounted(() => {
-    //setCookie("User.UserCode", state.form.USER_CODE, 7);
-
     let LOGON = func.GET_LOGON()
     if (LOGON && LOGON['USER.ID']) {
-      state.USER_ID = LOGON['USER.ID']
-      state.form.USER_CODE = LOGON['USER.CODE']
+      state.form.userId = LOGON['USER.ID']
+      state.form.USER_CODE = LOGON['USER.NAME']
       state.form.USER_PWD = ''
-      state.form.UA_ID = LOGON['UA.ID']
-      const islock = func.GET_LOCK(state.USER_ID)
-      func.SET_LOCK(state.USER_ID, eval(islock))
+      state.form.accId = LOGON['ACC.ID']
+      const islock = func.GET_LOCK(state.form.userId)
+
+      console.log(`output->state.form.userId`, state.form.userId)
+
+      SessionStore.SET_LOCK(JSON.parse(islock) || '')
     } else {
       state.form.USER_CODE = ''
       state.form.USER_PWD = ''
-      state.form.UA_ID = ''
-      tool.message('用户信息已失效,请重新登录!', 'error')
+      state.form.accId = ''
+
+      message({
+        showClose: true,
+        message: '用户信息已失效,请重新登录',
+        type: 'error',
+        duration: 5000,
+      })
     }
   })
 </script>

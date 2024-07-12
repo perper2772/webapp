@@ -21,7 +21,7 @@
               'font-size': state.fontSize + 'px',
               color: state.fontColor,
               'border-top': '1px solid ' + state.fontColor,
-              height: state.edge_b / 2 + 'px'
+              height: state.edge_b / 2 + 'px',
             }"
           >
             <span class="figure-value-number">{{ state.value }}</span>
@@ -45,41 +45,41 @@
   const props = defineProps({
     width: {
       type: [String],
-      default: () => '100%'
+      default: () => '100%',
     },
     height: {
       type: [String],
-      default: () => '100%'
+      default: () => '100%',
     },
     style: {
       type: [Object, String],
-      default: () => {}
+      default: () => {},
     },
     fontSize: {
       //图标大小、数字大小
       type: [String, Number],
-      default: () => 24
+      default: () => 24,
     },
     fontColor: {
       type: [String],
-      default: () => '#000'
+      default: () => '#000',
     },
     label: {
       type: [String],
-      default: () => ''
+      default: () => '',
     },
     value: {
       type: [String, Number],
-      default: () => '0000'
+      default: () => '0000',
     },
     unit: {
       type: [String],
-      default: () => ''
+      default: () => '',
     },
     icon: {
       type: [String],
-      default: () => 'el#Histogram'
-    }
+      default: () => 'el#Histogram',
+    },
   })
 
   const state = reactive({
@@ -98,7 +98,7 @@
     rectangle_w: '0px',
     rectangle_h: '0px',
     hexagon_w: '0px',
-    hexagon_h: '0px'
+    hexagon_h: '0px',
   })
   watch(
     () => props,
@@ -214,7 +214,7 @@
   }
   .figure-label {
     height: 100%;
-    font-size: 12px;
+    font-size: var(--v-base-font-size);
     justify-content: flex-start;
     align-items: center;
     overflow: hidden;

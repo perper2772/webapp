@@ -1,14 +1,14 @@
 import type { Ref } from 'vue'
-const useFocus = (
+
+export const useFocus = (
   el: Ref<{
     focus: () => void
   } | null>
 ) => {
   return {
     focus: () => {
-      var _a, _b
-      ;(_b = (_a = el.value) == null ? void 0 : _a.focus) == null ? void 0 : _b.call(_a)
-    }
+      el.value?.focus?.()
+    },
   }
 }
 

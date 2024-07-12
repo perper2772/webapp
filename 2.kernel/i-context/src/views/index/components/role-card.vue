@@ -1,14 +1,14 @@
 <template>
   <div class="flex-column" style="height: 100%; width: 100%; justify-content: flex-start">
     <div style="padding: 2px; width: 100%">
-      <v-form>
-        <v-form-item label="关键字" width="50%" label-width="60px">
+      <el-form>
+        <el-form-item label="关键字" width="50%" label-width="60px">
           <el-input v-model="state.formInline.keyword" style="width: 100%" placeholder="关键字" @keyup.enter="onQuery"></el-input>
-        </v-form-item>
-        <v-form-item label="" width="50%" label-width="0px">
+        </el-form-item>
+        <el-form-item label="" width="50%" label-width="0px">
           <el-button type="primary" @click="onQuery">查询</el-button>
-        </v-form-item>
-      </v-form>
+        </el-form-item>
+      </el-form>
     </div>
     <div class="flex-column" style="padding: 2px; width: 100%; height: calc(100% - 40px)">
       <el-table :data="state.UA_Ary" border :height="'100%'" highlight-current-row @current-change="CurrentChange">
@@ -18,7 +18,7 @@
         <el-table-column prop="ROLE_NAME" label="角色/权限"></el-table-column>
         <el-table-column label="操作" fixed="right" width="80">
           <template #default="scope">
-            <el-button @click="checkUA(scope.row)" link type="primary" icon="Link" size="small"></el-button>
+            <el-button @click="checkUA(scope.row)" link type="primary" icon="Link"></el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -46,9 +46,8 @@
     onBeforeMount, // 在组件挂载之前执行的函数
     onMounted,
     onBeforeUpdate, // 在组件修改之前执行的函数
-    onUpdated
+    onUpdated,
   } from 'vue'
-  import { VForm, VFormItem } from '@e-hci/shared--modules'
   import { http, tool, func } from '@e-hci/shared--utils'
   import { useRouter, useRoute } from 'vue-router'
   import { UA_VERIFY, UA_FORMAT, GET_DEFAULT_UA } from '../../login/login.ts'
@@ -57,14 +56,14 @@
   const state = reactive({
     LOGON: null,
     formInline: {
-      keyword: ''
+      keyword: '',
     },
     CurUA: null,
     UA_Ary: [],
     start: 0,
     Total: 1,
     PageSize: 20,
-    CurPage: 1
+    CurPage: 1,
   })
 
   const onQuery = function () {
@@ -75,7 +74,7 @@
         keyword: state.formInline.keyword,
         user_id: LOGON['USER.ID'],
         start: state.start,
-        limit: state.PageSize
+        limit: state.PageSize,
       }
       return http
         .request('post', url, params)
@@ -99,7 +98,7 @@
           {
             USER_ID: state.LOGON['USER.ID'],
             USER_CODE: state.LOGON['USER.CODE'],
-            USER_NAME: state.LOGON['USER.NAME']
+            USER_NAME: state.LOGON['USER.NAME'],
           },
           row
         )

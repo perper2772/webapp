@@ -110,14 +110,13 @@
   import {
     ref,
     reactive,
-    defineEmits,
     onBeforeMount, // 在组件挂载之前执行的函数
     onMounted,
     onBeforeUpdate, // 在组件修改之前执行的函数
     onUpdated,
     onBeforeUnmount, // 在组件卸载之前执行的函数
     watch,
-    nextTick
+    nextTick,
   } from 'vue'
   defineOptions({ name: 'v-combo-grid' })
   import VFollower from '../v-follower/index.vue'
@@ -135,72 +134,72 @@
     valueField: [String, null],
     suffixIcon: {
       type: String,
-      default: 'el#ArrowDown'
+      default: 'el#ArrowDown',
     },
     inputSize: {
       type: String,
-      default: 'small'
+      default: 'small',
     },
     placeholder: {
       type: String,
-      default: ''
+      default: '',
     },
     rowKey: [String, null],
     rowParentKey: [String, null],
     requestUrl: [String, null],
     requestEvent: {
       type: Array,
-      default: ['change', 'enter']
+      default: ['change', 'enter'],
     },
     gridData: {
       type: Array,
-      default: []
+      default: [],
     },
     requestArgs: {
       type: Object,
-      default: {}
+      default: {},
     },
     gridColumn: Array,
     gridWidth: {
       type: [String, Number],
-      default: 300
+      default: 300,
     },
     gridHeight: {
       type: [String, Number],
-      default: 200
+      default: 200,
     },
     pagination: {
       type: [Boolean],
-      default: false
+      default: false,
     },
     pageSizes: {
       type: Array,
-      default: [10, 20, 50, 100]
+      default: [10, 20, 50, 100],
     },
     loading: {
       type: Boolean,
-      default: () => false
+      default: () => false,
     },
     convTree: {
       type: Boolean,
-      default: () => false
+      default: () => false,
     },
     dataFilter: {
       type: Function,
-      default: undefined
+      default: undefined,
     },
     rowClick: {
       type: Function,
-      default: undefined
+      default: undefined,
     },
     rowDblclick: {
       type: Function,
-      default: undefined
+      default: undefined,
     },
     beforeChange: {
       type: Function,
-      default: undefined
-    }
+      default: undefined,
+    },
   })
   const state = reactive({
     modelValue: props.modelValue, // 值
@@ -216,7 +215,7 @@
     curRow: null,
     secectRow: null,
     index: 0,
-    active: true //控制是否执行查询
+    active: true, //控制是否执行查询
   })
 
   const emits = defineEmits(['update:modelValue', 'update:inputText'])

@@ -12,9 +12,9 @@
           height: state.initHeight,
           left: state.initLeft,
           top: state.initTop,
-          'border-color': theme.color
+          'border-color': theme.color,
         },
-        mainStyle
+        mainStyle,
       ]"
     >
       <div class="v-window-title" :style="{ background: theme.color, color: '#fff' }">
@@ -47,24 +47,16 @@
 
 <script setup>
   import {
-    inject,
     ref,
-    toRefs,
     reactive,
-    defineComponent,
-    defineEmits,
     getCurrentInstance,
     computed,
-    defineExpose,
     onBeforeMount, // 在组件挂载之前执行的函数
     onMounted,
     onBeforeUpdate, // 在组件修改之前执行的函数
     onUpdated,
-    onBeforeUnmount, // 在组件卸载之前执行的函数
-    onUnmounted,
-    watch,
     nextTick,
-    provide
+    provide,
   } from 'vue'
   defineOptions({ name: 'v-window' })
   import { tool } from '@e-hci/shared--utils'
@@ -77,55 +69,55 @@
     modelValue: Boolean,
     modal: {
       type: [Boolean, String],
-      default: false
+      default: false,
     },
     mainStyle: Object,
     initWidth: {
       type: String,
-      default: '300px'
+      default: '300px',
     }, //初始宽度
     initHeight: {
       type: String,
-      default: '200px'
+      default: '200px',
     }, //初始高度
     minWidth: {
       type: String,
-      default: '100px'
+      default: '100px',
     },
     minHeight: {
       type: String,
-      default: '100px'
+      default: '100px',
     },
     initLeft: {
-      type: String
+      type: String,
     }, //初始左边距
     initTop: {
-      type: String
+      type: String,
     }, //初始上边距
     closable: {
       type: [Boolean, String],
-      default: true
+      default: true,
     }, //能否关闭
     resizable: {
       type: [Boolean, String],
-      default: true
+      default: true,
     }, //能否缩放
     maxable: {
       type: [Boolean, String],
-      default: true
+      default: true,
     }, //能否缩放
     onClose: {
       type: Function,
-      default: null
+      default: null,
     },
     onResize: {
       type: Function,
-      default: null
+      default: null,
     },
     onFocus: {
       type: Function,
-      default: null
-    }
+      default: null,
+    },
   })
   const state = reactive({
     id: tool.guid(),
@@ -137,7 +129,7 @@
     closable: props.closable,
     maxmize: props.maxable,
     minimize: false,
-    zIndex: 99
+    zIndex: 99,
   })
   const maxzIndex = computed(() => {
     return getMaxZIndex()
@@ -247,7 +239,7 @@
   //传递监听方法给子组件
   const provideData = () => {
     return {
-      close: win_close
+      close: win_close,
     }
   }
   provide('provideData', provideData)

@@ -25,41 +25,41 @@
   const props = defineProps({
     width: {
       type: [String],
-      default: () => '100%'
+      default: () => '100%',
     },
     height: {
       type: [String],
-      default: () => '100%'
+      default: () => '100%',
     },
     style: {
       type: [Object, String],
-      default: () => {}
+      default: () => {},
     },
     fontSize: {
       //图标大小、数字大小
       type: [String, Number],
-      default: () => 24
+      default: () => 24,
     },
     fontColor: {
       type: [String],
-      default: () => '#000'
+      default: () => '#000',
     },
     borderColor: {
       type: [String],
-      default: () => '#000'
+      default: () => '#000',
     },
     label: {
       type: [String],
-      default: () => ''
+      default: () => '',
     },
     value: {
       type: [String, Number],
-      default: () => '00.00'
+      default: () => '00.00',
     },
     outline: {
       type: [Boolean, String],
-      default: () => false
-    }
+      default: () => false,
+    },
   })
 
   const state = reactive({
@@ -72,7 +72,7 @@
     fontSize: props.fontSize,
     fontColor: props.fontColor,
     borderColor: props.borderColor,
-    outline: props.outline
+    outline: props.outline,
   })
 
   watch(
@@ -124,7 +124,7 @@
     myChart = echarts.init(document.getElementById(id))
     let option = {
       title: {
-        show: false
+        show: false,
       },
       series: [
         {
@@ -154,7 +154,7 @@
               return value + '%'
             },
             fontSize: state.fontSize, //文本字号,
-            color: state.fontColor
+            color: state.fontColor,
           },
           outline: {
             show: state.outline, //最外层边框显示控制
@@ -163,13 +163,13 @@
               color: 'none',
               //borderColor: '#87CEEB',
               borderWidth: 8,
-              borderColor: state.borderColor
+              borderColor: state.borderColor,
               // shadowBlur: 20,
               // shadowColor: 'rgba(0, 0, 0, 0.25)'
-            }
-          }
-        }
-      ]
+            },
+          },
+        },
+      ],
     }
 
     if (!state.outline) {
@@ -177,7 +177,7 @@
         borderWidth: 6, //外边框
         borderColor: state.borderColor, //边框颜色
         shadowColor: state.borderColor,
-        shadowBlur: 6
+        shadowBlur: 6,
       }
     }
     myChart.setOption(option, true)
@@ -214,7 +214,7 @@
     align-items: center;
     border-bottom: 1px solid;
     border-bottom-color: v-bind('state.borderColor');
-    font-size: 12px;
+    font-size: var(--v-base-font-size);
     font-weight: 700;
   }
   .v-figure-chart {

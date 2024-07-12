@@ -27,7 +27,7 @@
             />
             <!--
               <el-icon
-                style="font-size: 12px"
+                style=""
                 v-if="tab.meta.canclose == true && state.Curtab && state.Curtab.path===tab.path"
                 @click.prevent.stop="closeSelectedtab(tab) "
               >
@@ -48,24 +48,7 @@
 </template>
 
 <script setup>
-  import {
-    inject,
-    ref,
-    toRefs,
-    reactive,
-    defineComponent,
-    defineEmits,
-    getCurrentInstance,
-    computed,
-    onBeforeMount, // 在组件挂载之前执行的函数
-    onMounted,
-    onBeforeUpdate, // 在组件修改之前执行的函数
-    onUpdated,
-    onBeforeUnmount, // 在组件卸载之前执行的函数
-    onUnmounted,
-    watch,
-    nextTick
-  } from 'vue'
+  import { ref, reactive, computed, watch, nextTick } from 'vue'
   import { useRouter, useRoute } from 'vue-router'
   import { VScrollPane, VIcon } from '@e-hci/shared--modules'
   import { useViewStore } from '@e-hci/shared--stores'
@@ -78,11 +61,12 @@
     top: 0,
     left: 0,
     selectedtab: {},
-    Curtab: null
+    Curtab: null,
   })
   const visitedViews = computed(() => {
-    const ViewStore = useViewStore()
-    return ViewStore.GET_TAB_VIEWS()
+    // const ViewStore = useViewStore()
+    // console.log(`output->ViewStore`, ViewStore)
+    return [] //||  ViewStore.GET_TAB_VIEWS()
   })
 
   const scrollPane = ref(null)
@@ -155,7 +139,7 @@
           }
           router.push({
             path: latestView.path,
-            query: query
+            query: query,
           })
         } else {
           router.push('/index')
@@ -205,7 +189,6 @@
     }
   )
 </script>
-<style scoped src="../../../styles/index.scss" lang="scss"></style>
 <style rel="stylesheet/scss" lang="scss" scoped>
   .tabs-view-container {
     width: 100%;
@@ -234,7 +217,7 @@
         background: rgba(255, 255, 255, 0.8);
         padding-left: 4px;
         padding-right: 4px;
-        font-size: 12px;
+        font-size: var(--theme-font-size);
         margin-left: 4px;
         border-radius: 3px;
         /*
@@ -279,7 +262,7 @@
       list-style-type: none;
       padding: 5px 0;
       border-radius: 4px;
-      font-size: 12px;
+      font-size: var(--theme-font-size);
       font-weight: 400;
       color: #333;
       box-shadow: 2px 2px 3px 0 rgba(0, 0, 0, 0.3);

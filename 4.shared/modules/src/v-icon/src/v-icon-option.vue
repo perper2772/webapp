@@ -15,7 +15,6 @@
             <el-input
               v-model="state.keyword"
               style="width: 100%"
-              size="small"
               suffix-icon="Search"
               placeholder="关键字"
               @keyup.enter="filter"
@@ -48,24 +47,24 @@
       type: String,
       default: () => {
         return ''
-      }
+      },
     },
     size: {
       type: String,
-      default: '14px'
+      default: '14px',
     },
     color: {
       type: String,
-      default: () => null
+      default: () => null,
     },
     style: {
       type: Object,
-      default: () => {}
+      default: () => {},
     },
     class: {
       type: [Object, String],
-      default: () => {}
-    }
+      default: () => {},
+    },
   })
   const state = reactive({
     visible: false,
@@ -75,7 +74,7 @@
     size: props.size,
     color: props.color,
     style: props.style,
-    class: props.class
+    class: props.class,
   })
   const emits = defineEmits(['update:modelValue', 'click'])
   watch(

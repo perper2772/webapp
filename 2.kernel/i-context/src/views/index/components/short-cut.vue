@@ -15,8 +15,8 @@
             height: '34px',
             justifyContent: 'flex-start',
             color: state.hoverKey == item.MENU_CODE ? state.hoverStyle.color : state.leaveStyle.color,
-            background: state.hoverKey == item.MENU_CODE ? state.hoverStyle.background : state.leaveStyle.background
-          }
+            background: state.hoverKey == item.MENU_CODE ? state.hoverStyle.background : state.leaveStyle.background,
+          },
         ]"
       >
         <div style="width: 30px; height: 100%; justify-content: center; align-items: center" class="flex-row">
@@ -38,8 +38,8 @@
         :style="[
           {
             color: state.hoverKey == 'more' ? state.hoverStyle.color : state.leaveStyle.color,
-            background: state.hoverKey == 'more' ? state.hoverStyle.background : state.leaveStyle.background
-          }
+            background: state.hoverKey == 'more' ? state.hoverStyle.background : state.leaveStyle.background,
+          },
         ]"
       >
         <v-icon
@@ -102,8 +102,8 @@
           class="flex-row"
           style="width: 100%; height: 40px; justify-content: center; align-items: center; padding-right: 20px"
         >
-          <el-button @click="state.PFormVisible = false" size="small">取 消</el-button>
-          <el-button @click="onSave" type="primary" size="small">保 存</el-button>
+          <el-button @click="state.PFormVisible = false">取 消</el-button>
+          <el-button @click="onSave" type="primary">保 存</el-button>
         </div>
       </div>
     </VWindow>
@@ -118,7 +118,7 @@
     onBeforeMount, // 在组件挂载之前执行的函数
     onMounted,
     onBeforeUpdate, // 在组件修改之前执行的函数
-    onUpdated
+    onUpdated,
   } from 'vue'
   import { useRouter, useRoute } from 'vue-router'
   import { http, tool, func } from '@e-hci/shared--utils'
@@ -131,7 +131,7 @@
   const props = defineProps({
     width: [String, Number],
     height: [String, Number],
-    title: [String]
+    title: [String],
   })
   //const {global,item,index} = toRefs(props)
 
@@ -150,7 +150,7 @@
     defaultProps: {
       key: 'MENU_ID',
       children: 'children',
-      label: 'MENU_NAME'
+      label: 'MENU_NAME',
     },
     ckkeys: [],
     exkeys: [],
@@ -158,12 +158,12 @@
     wwidth: '400px',
     hoverStyle: {
       background: theme.value.color,
-      color: '#FFF'
+      color: '#FFF',
     },
     leaveStyle: {
       background: 'linear-gradient(#f3f6fb, #f3f6fb)',
-      color: '#000'
-    }
+      color: '#000',
+    },
   })
 
   const menutree = ref(null)
@@ -211,18 +211,10 @@
     let data = []
     var Nodes = menutree.value.getCheckedNodes(false, true)
     for (var i = 0, l = Nodes.length; i < l; i++) {
-      data.push({
-        MENU_ID: Nodes[i].MENU_ID,
-        ROLE_ID: state.LOGON['ROLE.ID'],
-        USER_ID: state.LOGON['USER.ID']
-      })
+      data.push({ MENU_ID: Nodes[i].MENU_ID, ROLE_ID: state.LOGON['ROLE.ID'], USER_ID: state.LOGON['USER.ID'] })
     }
     const url = APP_GLOBAL.API['BASE']['app-role-menu-shortcut-save']
-    const params = {
-      role_id: state.LOGON['ROLE.ID'],
-      user_id: state.LOGON['USER.ID'],
-      data: JSON.stringify(data)
-    }
+    const params = { role_id: state.LOGON['ROLE.ID'], user_id: state.LOGON['USER.ID'], data: JSON.stringify(data) }
     http
       .request('post', url, params)
       .then((res) => {
@@ -244,11 +236,7 @@
     state.exkeys = []
     state.ckkeys = []
     const url = APP_GLOBAL.API['BASE']['app-role-menu-dicquery'] // 有权限的菜单字典
-    const params = {
-      user_id: state.LOGON['USER.ID'],
-      role_id: state.LOGON['ROLE.ID'],
-      wf_id: state.LOGON['ROLE.WF']
-    }
+    const params = { user_id: state.LOGON['USER.ID'], role_id: state.LOGON['ROLE.ID'], wf_id: state.LOGON['ROLE.WF'] }
     http
       .request('post', url, params)
       .then((response) => {

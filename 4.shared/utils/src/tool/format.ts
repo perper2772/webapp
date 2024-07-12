@@ -1,5 +1,9 @@
-export const dateformat = function (date: Date, formatstr: string) {
+import dayjs from 'dayjs'
+
+export const dateformat = function (date: Date = new Date(), formatstr: string) {
   var result = ''
+
+  if (!date) return
   var _year = date.getFullYear() + ''
   var _month = date.getMonth() + 1 + ''
   _month = (_month.length == 1 ? '0' : '') + _month
@@ -55,3 +59,5 @@ export const dateformat = function (date: Date, formatstr: string) {
   }
   return result
 }
+
+export const dayFormat = () => {}

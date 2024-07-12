@@ -1,5 +1,5 @@
 //基础组件
-import { usePinia, useElementPlus, useEcharts, useNaiveUI, useIcons5, useVueGridLayout } from '@e-hci/shared--installs'
+import { usePinia, useElementPlus, useEcharts, useNaiveUI, useIcons5, useVueGridLayout, baseHttp } from '@e-hci/shared--installs'
 //公共模块
 import directives from '@e-hci/shared--directives'
 //应用模块
@@ -25,4 +25,6 @@ export default (app: any) => {
   //注册路由
   app.use(router)
   app.use(useMicroApp)
+  app.config.globalProperties.$http = baseHttp
+  // app.use(useHttp)
 }

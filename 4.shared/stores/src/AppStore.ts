@@ -1,26 +1,22 @@
 import { defineStore } from 'pinia'
-declare module 'pinia' {
-  export interface DefineStoreOptionsBase<S, Store> {
-    persist?: {
-      [key: string]: any
-    }
-  }
-}
 export const useAppStore = defineStore({
   // id 是必填的，并且所有 Store 中唯一。因为Pinia会将它在devtools显示
   id: 'AppStore',
-  persist: {
-    enabled: false
-  },
   state: () => ({
     theme: {
-      color: '#7460ee',
-      'background-color': '#dcdfe6',
-      'border-color': '#dcdfe6'
+      color: '#4a90e2',
     },
     layout: {
-      menuActive: true
-    }
+      asideShow: true,
+    },
+    zoom: 1,
+    AppConfig: {
+      asideShow: true,
+      themeIndex: 0, //配色方案
+      homelayout: {}, //首页布局
+    },
+    ThemeColor: [],
+    cslinkUrl: 'C:/LWEMR/EMR3.0/LWEMR.exe', // 打开cs电子病历本地的路径地址
   }),
   /**
    * 用来封装计算属性 有缓存功能  类似于computed
@@ -33,11 +29,11 @@ export const useAppStore = defineStore({
     GET_DEFAULT: function () {
       return {
         theme: {
-          color: '#7460ee'
+          color: '#4a90e2',
         },
         layout: {
-          menuActive: true
-        }
+          asideShow: true,
+        },
       }
     },
     SET_THEME(theme: any) {
@@ -53,11 +49,24 @@ export const useAppStore = defineStore({
       return this.layout
     },
     SET_CONFIG: function (config: any) {
-      this.theme = config.theme
-      this.layout = config.layout
+      this.theme = config.theme || this.theme
+      this.layout = config.layout || this.layout
+      this.zoom = config.zoom || this.zoom
     },
-    GET_CONFIG: function () {
+    GET_CONFIG: function (): { [key: string]: string } {
       return { layout: this.layout, theme: this.theme }
-    }
-  }
+    },
+    GETCSURL: function (): string {
+      return this.cslinkUrl
+    },
+    SETCSURL: function (url: string): void {
+      this.cslinkUrl = url
+    },
+    GET_ZOOM: function (): number {
+      return this.zoom
+    },
+  },
+  persist: {
+    enabled: true,
+  },
 })

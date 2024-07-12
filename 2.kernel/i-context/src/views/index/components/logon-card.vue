@@ -6,25 +6,26 @@
       </div>
       <div class="flex-row user-action">
         <el-tooltip content="用户信息" placement="bottom">
-          <el-button @click="initUser" :style="{ background: theme.color, color: '#fff', width: '50px', 'margin-left': '0px' }">
+          <el-button @click="initUser" :style="{ color: '#fff', width: '50px', 'margin-left': '0px' }">
             <v-icon value="el#Edit" :size="'12px'" :color="'#fff'" />
           </el-button>
         </el-tooltip>
+
         <el-tooltip content="切换科室" placement="bottom">
-          <el-button @click="initAccess" :style="{ background: theme.color, color: '#fff', width: '50px', 'margin-left': '0px' }">
+          <el-button @click="initAccess" :style="{ color: '#fff', width: '50px', 'margin-left': '0px' }">
             <v-icon value="el#Expand" :size="'12px'" :color="'#fff'" />
           </el-button>
         </el-tooltip>
       </div>
     </div>
     <div class="flex-column" style="width: calc(100% - 120px); padding: 4px">
-      <v-form>
-        <v-form-item :label="item.label" width="50%" label-width="80px" v-for="(item, index) in state.data">
+      <el-form>
+        <el-form-item :label="item.label" width="50%" label-width="80px" v-for="(item, index) in state.data">
           <el-tooltip :content="item.value" placement="bottom">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ item.value }}</span>
           </el-tooltip>
-        </v-form-item>
-      </v-form>
+        </el-form-item>
+      </el-form>
     </div>
 
     <!-- 切换角色窗口 -->
@@ -32,12 +33,10 @@
       v-if="state.AccessVisible"
       v-model="state.AccessVisible"
       modal
-      :init-height="state.wheight"
-      :init-width="state.wwidth"
+      :height="state.wheight"
+      :width="state.wwidth"
+      title="切换科室"
     >
-      <template #head>
-        <div>切换科室</div>
-      </template>
       <div class="flex-column" style="width: 100%; height: 100%">
         <RoleCard />
       </div>
@@ -48,15 +47,13 @@
 <script setup>
   import {
     reactive,
-    getCurrentInstance,
-    computed,
     onBeforeMount, // 在组件挂载之前执行的函数
     onMounted,
     onBeforeUpdate, // 在组件修改之前执行的函数
-    onUpdated
+    onUpdated,
   } from 'vue'
 
-  import { VWindow, VIcon, VForm, VFormItem } from '@e-hci/shared--modules'
+  import { VWindow, VIcon } from '@e-hci/shared--modules'
   import RoleCard from './role-card.vue'
   import { func } from '@e-hci/shared--utils'
   import { useTheme } from '@e-hci/shared--hooks'
@@ -71,7 +68,7 @@
     wheight: '400px',
     wwidth: '400px',
     data: [],
-    LOGON: null
+    LOGON: null,
   })
   const initUser = function () {
     state.UserVisible = true
@@ -90,7 +87,7 @@
         { label: '科室编码', value: state.LOGON['DEP.CODE'] },
         { label: '科室名称', value: state.LOGON['DEP.NAME'] },
         { label: '角色编码', value: state.LOGON['ROLE.CODE'] },
-        { label: '角色名称', value: state.LOGON['ROLE.NAME'] }
+        { label: '角色名称', value: state.LOGON['ROLE.NAME'] },
       ]
     }
   }

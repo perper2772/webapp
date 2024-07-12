@@ -1,33 +1,23 @@
 import { defineStore } from 'pinia'
-declare module 'pinia' {
-  export interface DefineStoreOptionsBase<S, Store> {
-    persist?: {
-      [key: string]: any
-    }
-  }
-}
 export const useViewStore = defineStore({
   // id 是必填的，并且所有 Store 中唯一。因为Pinia会将它在devtools显示
   id: 'ViewStore',
-  persist: {
-    enabled: false
-  },
   state: () => ({
-    TabViews: [] as any[], // 应用内页签
-    WinViews: [] as any[], // 应用内窗口
-    BroViews: [] as any[], //新弹出窗口
+    TagViews: [] as any[], // 应用内页签
+    VWindowViews: [] as any[], // 应用内窗口
+    NWindowViews: [] as any[], //新弹出窗口
     activeMap: {},
     menuAry: [],
     menuTree: [],
     menuKV: {},
-    modules: {}
+    modules: {},
   }),
   getters: {},
   actions: {
     CLEAR_VIEWS: function () {
-      this.TabViews = []
-      this.WinViews = []
-      this.BroViews = []
+      this.TagViews = []
+      this.VWindowViews = []
+      this.NWindowViews = []
       this.activeMap = {}
       this.menuKV = {}
       this.menuAry = []
@@ -67,75 +57,75 @@ export const useViewStore = defineStore({
     CACHE_MODULES(modules: any) {
       this.modules = { ...this.modules, ...modules }
     },
-    GET_TAB_VIEWS: function (): any {
-      return this.TabViews
+    GET_TAG_VIEWS: function (): any {
+      return this.TagViews
     },
-    ADD_TAB_VIEWS: function (view: any) {
-      if (this.TabViews.some((v: any) => v.path === view.path)) return
-      this.TabViews.push(view)
+    ADD_TAG_VIEWS: function (view: any) {
+      if (this.TagViews.some((v: any) => v.path === view.path)) return
+      this.TagViews.push(view)
     },
-    DEL_TAB_VIEWS: function (view: any) {
-      for (const [i, v] of this.TabViews.entries()) {
+    DEL_TAG_VIEWS: function (view: any) {
+      for (const [i, v] of this.TagViews.entries()) {
         if (v.path === view.path) {
-          this.TabViews.splice(i, 1)
+          this.TagViews.splice(i, 1)
           break
         }
       }
       return new Promise((resolve) => {
-        resolve(this.TabViews)
+        resolve(this.TagViews)
       })
     },
-    ADD_WIN_VIEWS: function (view: any) {
-      if (this.WinViews.some((v: any) => v.path === view.path)) return
-      this.WinViews.push(view)
+    ADD_VW_VIEWS: function (view: any) {
+      if (this.VWindowViews.some((v: any) => v.path === view.path)) return
+      this.VWindowViews.push(view)
     },
-    GET_WIN_VIEWS: function (): any {
-      return this.WinViews
+    GET_VW_VIEWS: function (): any {
+      return this.VWindowViews
     },
-    DEL_WIN_VIEWS: function (view: any) {
-      for (const [i, v] of this.WinViews.entries()) {
+    DEL_VW_VIEWS: function (view: any) {
+      for (const [i, v] of this.VWindowViews.entries()) {
         if (v.path === view.path) {
-          this.WinViews.splice(i, 1)
+          this.VWindowViews.splice(i, 1)
           break
         }
       }
       return new Promise((resolve) => {
-        resolve(this.WinViews)
+        resolve(this.VWindowViews)
       })
     },
-    ADD_BRO_VIEWS: function (view: any) {
-      if (this.BroViews.some((v: any) => v.path === view.path)) return
-      this.BroViews.push(view)
+    ADD_NW_VIEWS: function (view: any) {
+      if (this.NWindowViews.some((v: any) => v.path === view.path)) return
+      this.NWindowViews.push(view)
     },
-    GET_BRO_VIEWS: function (): any {
-      return this.BroViews
+    GET_NW_VIEWS: function (): any {
+      return this.NWindowViews
     },
-    DEL_BRO_VIEWS: function (view: any) {
-      for (const [i, v] of this.BroViews.entries()) {
+    DEL_NW_VIEWS: function (view: any) {
+      for (const [i, v] of this.NWindowViews.entries()) {
         if (v.path === view.path) {
-          this.BroViews.splice(i, 1)
+          this.NWindowViews.splice(i, 1)
           break
         }
       }
       return new Promise((resolve) => {
-        resolve(this.BroViews)
+        resolve(this.NWindowViews)
       })
     },
     DEL_ALL_VIEWS: function () {
-      this.TabViews = []
-      this.WinViews = []
-      this.BroViews = []
+      this.TagViews = []
+      this.VWindowViews = []
+      this.NWindowViews = []
     },
     DEL_OTHERS_VIEWS: function (view: any) {
-      for (const [i, v] of this.TabViews.entries()) {
+      for (const [i, v] of this.TagViews.entries()) {
         if (v.path === view.path) {
-          this.TabViews = this.TabViews.slice(i, i + 1)
+          this.TagViews = this.TagViews.slice(i, i + 1)
           break
         }
       }
       return new Promise((resolve) => {
-        resolve(this.TabViews)
+        resolve(this.TagViews)
       })
-    }
-  }
+    },
+  },
 })

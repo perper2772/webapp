@@ -1,21 +1,19 @@
 <template>
-  <div class="app-navigation flex-row">
-    <div class="icon-box">
-      <el-icon :style="{ color: theme.color, 'font-size': '16px' }">
-        <HomeFilled />
-      </el-icon>
-    </div>
-    <el-breadcrumb separator-icon="ArrowRight">
-      <el-breadcrumb-item v-for="(item, index) in levelList" :key="item.path">
-        <span v-if="index == levelList.length - 1" class="no-redirect">{{ item.MENU_NAME }}</span>
-        <span v-else class="redirect" @click="targetRoute(item)">{{ item.MENU_NAME }}</span>
-      </el-breadcrumb-item>
-    </el-breadcrumb>
+  <div class="icon-box">
+    <el-icon :style="{ color: theme.color, 'font-size': '16px' }">
+      <HomeFilled />
+    </el-icon>
   </div>
+  <el-breadcrumb separator-icon="ArrowRight">
+    <el-breadcrumb-item v-for="(item, index) in levelList" :key="item.path">
+      <span v-if="index == levelList.length - 1" class="no-redirect">{{ item.menuName }}</span>
+      <span v-else class="redirect" @click="targetRoute(item)">{{ item.menuName }}</span>
+    </el-breadcrumb-item>
+  </el-breadcrumb>
 </template>
 
 <script setup>
-  import { ref, watch, reactive, onMounted, markRaw, computed } from 'vue'
+  import { ref, watch, onMounted } from 'vue'
   import { useViewStore } from '@e-hci/shared--stores'
   import useTheme from '@e-hci/shared--hooks/src/use-theme'
   const { theme } = useTheme()
@@ -37,13 +35,13 @@
     if (menuKV[curRoute.name]) {
       tempAry.push(menuKV[curRoute.name])
       //当前父节点
-      const _pid = menuKV[curRoute.name].MENU_PID
+      const _pid = menuKV[curRoute.name].menuPid
       //查找路径
       function fn(data, pid) {
         for (var key in menuKV) {
-          if (menuKV[key].MENU_ID + '' === pid + '') {
+          if (menuKV[key].menuId === pid) {
             tempAry.push(menuKV[key])
-            fn(data, menuKV[key].MENU_PID)
+            fn(data, menuKV[key].menuPid)
           }
         }
       }
@@ -59,8 +57,9 @@
         path: curRoute.path,
         meta: {
           title: curRoute.meta.title,
-          canclose: curRoute.meta.canclose
-        }
+          canclose: curRoute.meta.canclose,
+        },
+        component: null,
       }
       tempAry.push(route)
       levelList.value = tempAry.reverse()
@@ -77,29 +76,7 @@
   onMounted(() => {
     getBreadcrumb(router)
   })
-  /*
-    export default {
-      created() {
-        this.getBreadcrumb()
-      },
-      data() {
-        return {
-          levelList: null
-        }
-      },
-      watch: {
-        $route() {
-          this.getBreadcrumb()
-        }
-      },
-      methods: {
-       
-      }
-    }
-   
-     */
 </script>
-<style scoped src="../../../styles/index.scss" lang="scss"></style>
 <style rel="stylesheet/scss" lang="scss" scoped>
   .app-navigation {
     width: 100%;

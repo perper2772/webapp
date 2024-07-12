@@ -1,7 +1,7 @@
 <template>
   <div class="v-icon" :style="[{ width: state.size, height: state.size }, state.style]" :class="[state.class]">
     <template v-if="['el', 'element'].indexOf(state.type) != '-1'">
-      <el-icon :style="{ color: state.color || '', 'font-size': state.size }">
+      <el-icon :style="{ color: state.color || '', fontSize: state.size }">
         <component v-if="state.value" :is="state.value"></component>
       </el-icon>
     </template>
@@ -13,12 +13,20 @@
     <template v-if="['img', 'image'].indexOf(state.type) != '-1'">
       <el-image :style="{ width: state.size, height: state.size }" :src="state.value" fit="fill" />
     </template>
+    <template v-if="['iconfont'].includes(state.type)">
+      <i
+        :class="{ iconfont: true, [state.value]: true }"
+        :title="title"
+        :style="{ color: state.color, fontSize: state.size }"
+      ></i>
+    </template>
   </div>
 </template>
 <script setup>
   import { reactive, getCurrentInstance, onMounted, onUnmounted, watch } from 'vue'
   defineOptions({ name: 'v-icon' })
   import { Icon } from '@vicons/utils'
+
   const { proxy } = getCurrentInstance()
   const _this = proxy
   const props = defineProps({
@@ -26,25 +34,26 @@
       type: String,
       default: () => {
         return ''
-      }
+      },
     },
     value: [String, undefined], // type#code
     size: {
       type: String,
-      default: '14px'
+      default: '',
     },
     color: {
       type: String,
-      default: () => null
+      default: () => null,
     },
     style: {
       type: Object,
-      default: () => {}
+      default: () => {},
     },
     class: {
       type: [Object, String],
-      default: () => {}
-    }
+      default: () => {},
+    },
+    title: String,
   })
   const state = reactive({
     modelValue: props.modelValue || props.value,
@@ -54,12 +63,19 @@
     size: props.size,
     color: props.color,
     style: props.style,
-    class: props.class
+    class: props.class,
   })
 
   const init = () => {
     if (state.modelValue) {
       const _ary = state.modelValue.split('#')
+
+      // 如果只有图标名，则默认显示 elementplus的图标样式
+      if (_ary.length === 1) {
+        state.type = 'el'
+        state.value = _ary[0]
+        return
+      }
       if (_ary[0]) state.type = _ary[0]
       if (_ary[1]) state.value = _ary[1]
     }
@@ -101,5 +117,6 @@
     justify-content: center;
     align-items: center;
     align-content: center;
+    color: var(--v-primary-backgroud-color);
   }
 </style>

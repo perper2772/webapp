@@ -1,0 +1,7 @@
+// export { default as exSelect } from '@/components/select/exSelect.vue'
+// export { default as dictSelect } from '@/components/select/dictSelect.vue'
+// export { default as DepartmentDoctorSelect } from '@/views/bdp/components/department-doctor-select.vue'
+// export { default as MyAreaCascader } from '@/components/MyAreaCascader.vue'
+// export { default as dictRadio } from '@/components/MForm/dictRadio.vue'
+// export { default as dictCheckbox } from '@/components/MForm/dictCheckbox.vue'
+export { VTitle as UnivTitle } from '@e-hci/shared--modules'

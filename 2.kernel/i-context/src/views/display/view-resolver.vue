@@ -4,7 +4,7 @@
 
 <script setup>
   import { reactive, watch, onMounted } from 'vue'
-  //import {tool} from "@v-model/shared--utils"
+  //import {tool} from "@e-hci/shared--utils"
   import { conv2Panel } from './scripts/view-gen.js'
   import ViewCanvas from './components/view-canvas.vue'
 
@@ -13,13 +13,13 @@
       type: [Object, undefined],
       default: function () {
         return {}
-      }
-    }
+      },
+    },
   })
   const state = reactive({
     zIndex: 9,
     renderType: 'V',
-    view: {}
+    view: {},
   })
   watch(
     () => props.modelValue,
