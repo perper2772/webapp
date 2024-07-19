@@ -60,27 +60,13 @@
   </div>
 </template>
 <script setup>
-  import {
-    inject,
-    ref,
-    toRefs,
-    reactive,
-    getCurrentInstance,
-    onMounted,
-    watch,
-    nextTick,
-    defineComponent,
-    computed,
-    markRaw,
-    defineAsyncComponent,
-  } from 'vue'
+  import { ref, reactive, getCurrentInstance, watch, computed } from 'vue'
   import { useRouter } from 'vue-router'
   import { generateMenu, generateRoute } from '../index.ts'
   import { tool, func, dom } from '@e-hci/shared--utils'
   import { useViewStore, useAppStore } from '@e-hci/shared--stores'
   import { VIcon } from '@e-hci/shared--modules'
   import VerticalMenu from './vertical-menu.vue'
-  import useTheme from '@e-hci/shared--hooks/src/use-theme'
   const props = defineProps({
     isCollapse: [String, Boolean],
     minSize: String,
@@ -130,6 +116,7 @@
   const leaveIcon = function ($event, item) {
     state.hoverApp = null
   }
+
   const calIconStyle = (item) => {
     let style = ''
     if (isActive(item)) {
@@ -141,20 +128,13 @@
     }
     return style
   }
+
   const isActive = function (item) {
     return ActiveMap.value && ActiveMap.value.menuCode == item.menuCode
   }
   const setDefault = () => {
     ViewStore.SET_ACT(null)
     initMenudata(menuTree.value)
-    /*
-      for (let key in menuTree.value) {
-        if (menuTree.value.length > 0) {
-          AppClickHandler(menuTree.value[0])
-          break;
-        }
-      }
-      */
   }
 
   const initMenudata = (item) => {
@@ -186,6 +166,8 @@
       const its = data.appView?.appViewUnits[0]
       const path = `./views/` + its.modPath
       const modules = ViewStore.GET_MODULES()
+
+      console.log(`output->modules`, modules)
       const route = {
         name: data.menuCode,
         path: '/' + data.menuCode,
@@ -201,7 +183,7 @@
           modType: its.modType,
           modPath: its.modPath,
         },
-        component: modules[path],
+        // component: modules[path],
       }
 
       ViewStore.ADD_TAG_VIEWS(route)
@@ -211,7 +193,7 @@
       if (router.hasRoute(data.menuCode)) {
         router.push({ name: data.menuCode })
       } else {
-        generateRoute(data.menuCode)
+        generateRoute(data.menuCode, {}, null, router)
       }
     }
     state.curId = data.menuCode

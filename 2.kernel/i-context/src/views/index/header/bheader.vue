@@ -173,11 +173,9 @@
   // import MsgCard from '../../portal/components/MsgCard.vue'
   import RolesCard from '../components/role-card.vue'
   import ChangePassword from './ChangePassword.vue'
-  import storage from '@/utils/public/v_storage.js'
-  import { useAppStore } from '@/store/AppStore'
-  import { useSessionStore } from '@/store/SessionStore'
-  import { useViewStore } from '@/store/ViewStore'
-  import httpSSO from '@/utils/network/v_httpSSO.js'
+  import { useViewStore, useAppStore, useSessionStore } from '@e-hci/shared--stores'
+  import { func } from '@e-hci/shared--utils'
+  // import httpSSO from '@/utils/network/v_httpSSO.js'
   // import Avatar from '@/assets/layout/kzdz.png'
   const props = defineProps({
     asideShow: {
@@ -185,6 +183,7 @@
       default: true,
     },
   })
+
   const emit = defineEmits(['update'])
 
   const { proxy } = getCurrentInstance()
@@ -256,7 +255,7 @@
 
   //锁屏
   const lockwindow = function () {
-    storage.SET_LOCK(LOGON.value['USER.ID'], true)
+    func.SET_LOCK(LOGON.value['USER.ID'], true)
     SessionStore.SET_LOCK(true)
   }
 
@@ -293,14 +292,14 @@
     _this.$util
       .confirm('确认登出?')
       .then(() => {
-        storage.REMOVE_TOKEN()
+        func.REMOVE_TOKEN()
         ViewStore.CLEAR_VIEWS().then(() => {
           _this.$util.message('登出成功!', 'success')
           // 回到第三方
-          const { foreignToken } = storage.GET_ForeignLOGON()
+          const { foreignToken } = func.GET_ForeignLOGON()
           if (foreignToken) {
-            window.location.href = httpSSO.URLSSO + '#/home'
-            storage.SET_ForeignLOGON({}) //置空
+            // window.location.href = httpSSO.URLSSO + '#/home'
+            func.SET_ForeignLOGON({}) //置空
           }
           //跳转到登录
           _this.$router.push({ name: 'login' })

@@ -24,19 +24,20 @@
   watch(
     () => props.modelValue,
     (newVal, oldVal) => {
-      //state.data = newVal
+      // state.view = newVal
+      // console.log('viewviewview,', state.view)
     },
     { deep: true }
   )
   //生成视图数据
   const generateView = function (data) {
     // VIEW_UNIT ==>  VIEW_PANEL
-    state.view['VIEW_PANEL'] = conv2Panel(data)
+    const datas = conv2Panel(data?.appView)
+    state.view['VIEW_PANEL'] = datas
+    // state.view['VIEW_PANEL'] = [data]
   }
 
-  onMounted(() => {
-    generateView(props.modelValue)
-  })
+  generateView(props.modelValue)
 </script>
 
 <style rel="stylesheet/scss" lang="scss" scoped></style>

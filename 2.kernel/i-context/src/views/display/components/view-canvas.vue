@@ -5,7 +5,7 @@
     </template>
     <template v-else>
       <template v-if="props.activePanel == null || props.activePanel == undefined">
-        <view-panel
+        <template
           v-for="(item, index) in state.data"
           :key="item.i"
           :index="index"
@@ -16,7 +16,7 @@
           :style="item.style"
         >
           <view-adaptor :data="item" :z-index="props.zIndex" :render-type="props.renderType"> </view-adaptor>
-        </view-panel>
+        </template>
       </template>
       <template v-else>
         <!-- 适配 tabs -->
@@ -56,26 +56,26 @@
       type: Array,
       default: function () {
         return []
-      }
+      },
     },
     activePanel: {
       type: [String, null, undefined],
       default: function () {
         return null
-      }
+      },
     },
     zIndex: {
       type: [String, Number],
       default: function () {
         return ''
-      }
+      },
     },
     renderType: {
       type: [String],
       default: function () {
         return ''
-      }
-    }
+      },
+    },
   })
   const state = reactive({
     data: props.modelValue,
@@ -83,13 +83,14 @@
       x: 0,
       y: 0,
       w: 0,
-      h: 0
-    }
+      h: 0,
+    },
   })
 
   watch(
     () => props.modelValue,
     (newVal, oldVal) => {
+      console.log('state.data', state.data)
       state.data = newVal
     },
     { deep: true }
@@ -97,7 +98,7 @@
   //多个panel添加边框
   const classObj = computed(() => {
     return {
-      'view-panel-border': props.renderType == 'V' && state.data.length > 1
+      'view-panel-border': props.renderType == 'V' && state.data.length > 1,
     }
   })
 
@@ -123,7 +124,7 @@
   }
   defineExpose({
     state,
-    canvas
+    canvas,
   })
 
   onMounted(() => {
@@ -140,7 +141,7 @@
       } else {
         erd = elementResizeDetectorMaker({
           strategy: 'scroll',
-          callOnAdd: false
+          callOnAdd: false,
         })
         erd.listenTo(canvas.value, function (el) {
           //const { offsetWidth, offsetHeight } = el;

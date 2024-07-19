@@ -199,92 +199,163 @@ export const formationRoute = (item, query = {}) => {
   return route
 }
 
-import { useRouter, useRoute } from 'vue-router'
 //动态生成路由
-export function generateRoute(code: string, query = {}, keepAlive: boolean) {
-  const router = useRouter()
+export function generateRoute(code: string, query = {}, keepAlive: boolean, router: any) {
   const ViewStore = useViewStore()
   const menuKV = ViewStore.GET_KV()
-  if (!menuKV[code]) return console.warn('不存在路由配置:', code)
+  new Promise((resolve, reject) => {
+    if (!menuKV[code]) return console.warn('不存在路由配置:', code)
 
-  const route = formationRoute(menuKV[code], query)
-  if (!route.component) return false
+    const route = formationRoute(menuKV[code], query)
 
-  // 页面是否单独展示
-  if (getUrlParam('system')) {
-    router.addRoute('index', route)
-  }
+    // 页面是否单独展示
+    if (getUrlParam('system')) {
+      router.addRoute('index', route)
+    }
 
-  if (router.hasRoute(code)) {
-    resolveRoute(route, query)
-  } else {
-    //新窗口添加根路由
-    if (route.meta.openType == 'NW') {
-      route.name = 'NewWindow'
-      route.path = '/NewWindow'
-      //route.query={origin:tool.EncryptB64(JSON.stringify(route.meta.view))}
-      router.addRoute(route)
+    if (router.hasRoute(code)) {
+      resolve(route)
     } else {
-      console.log('route', route.meta.viewLplan)
-      if (route.meta.viewLplan && route.meta.viewLplan !== 'single') {
-        router.addRoute('view_render', route)
+      //新窗口添加根路由
+      if (route.meta.openType == 'WIN') {
+        route.name = 'ViewWindow'
+        route.path = '/ViewWindow'
+        router.addRoute(route)
       } else {
         router.addRoute('index', route)
       }
+      resolve(route)
     }
-    resolveRoute(route, query)
-  }
+  })
+    .then((route: any) => {
+      //页签
+      if (route.meta.openType == 'VF') {
+        ViewStore.ADD_TAB_VIEWS(route)
+        router.push({ name: route.code })
+      }
+      //弹窗
+      if (route.meta.openType == 'WIN') {
+        ViewStore.ADD_WIN_VIEWS(route)
+      }
+      //新窗口
+      if (route.meta.openType == 'BRO') {
+        //地址需要处理
+        const url = router.resolve(route)
+        let _url = url.href
+        let _title = route.meta.title
+        let _width = window.screen.availWidth * 0.9
+        let _height = window.screen.availHeight * 0.8
+        let iTop = (window.screen.availHeight - 10 - _height) / 2
+        let iLeft = (window.screen.availWidth - 10 - _width) / 2
+        window.open(
+          _url,
+          _title,
+          'height=' +
+            _height +
+            ',,innerHeight=' +
+            _height +
+            ',width=' +
+            _width +
+            ',innerWidth=' +
+            _width +
+            ',top=' +
+            iTop +
+            ',left=' +
+            iLeft +
+            ',resizable=yes,scrollbars=yes'
+        )
+      }
+    })
+    .catch((err) => {
+      console.log(err)
+    })
 }
 
-const resolveRoute = (route, query) => {
-  const ViewStore = useViewStore()
-  const router = useRouter()
+// //动态生成路由
+// export function generateRoute(code: string, query = {}, keepAlive: boolean, router: any) {
 
-  //页签
-  if (route.meta.openType == 'VF') {
-    // route 就是 当前页面 则无需跳转
-    let _route = router.currentRoute.value
-    if (_route.name === route.name && JSON.stringify(query) === JSON.stringify(_route.query)) return
+//   const ViewStore = useViewStore()
+//   const menuKV = ViewStore.GET_KV()
+//   if (!menuKV[code]) return console.warn('不存在路由配置:', code)
 
-    ViewStore.ADD_TAG_VIEWS(route)
-    const isSystem = getUrlParam('system')
+//   console.log(`outprouterut->r`,router)
+//   console.log(`output->r`,code)
+//   const route = formationRoute(menuKV[code], query)
 
-    if (isSystem) {
-      router.push(_route.fullPath)
-    } else {
-      router.push({ name: route.code, query })
-    }
-  }
-  //弹窗
-  if (route.meta.openType == 'VW') {
-    ViewStore.ADD_VW_VIEWS(route)
-  }
-  //新窗口
-  if (route.meta.openType == 'NW') {
-    //地址需要处理
-    const url = router.resolve(route)
-    let _url = url.href
-    let _title = route.meta.title
-    let _width = window.screen.availWidth * 0.9
-    let _height = window.screen.availHeight * 0.8
-    let iTop = (window.screen.availHeight - 10 - _height) / 2
-    let iLeft = (window.screen.availWidth - 10 - _width) / 2
-    window.open(
-      _url,
-      _title,
-      'height=' +
-        _height +
-        ',,innerHeight=' +
-        _height +
-        ',width=' +
-        _width +
-        ',innerWidth=' +
-        _width +
-        ',top=' +
-        iTop +
-        ',left=' +
-        iLeft +
-        ',resizable=yes,scrollbars=yes'
-    )
-  }
-}
+//   // 页面是否单独展示
+//   if (getUrlParam('system')) {
+//     router.addRoute('index', route)
+//   }
+
+//   if (router.hasRoute(code)) {
+//     resolveRoute(route, query, router)
+//   } else {
+//     //新窗口添加根路由
+//     if (route.meta.openType == 'NW') {
+//       route.name = 'NewWindow'
+//       route.path = '/NewWindow'
+//       //route.query={origin:tool.EncryptB64(JSON.stringify(route.meta.view))}
+//       router.addRoute(route)
+//     } else {
+//       console.log('route', route.meta.viewLplan)
+//       if (route.meta.viewLplan && route.meta.viewLplan !== 'single') {
+//         router.addRoute('view_render', route)
+//       } else {
+//         router.addRoute('index', route)
+//       }
+//     }
+//     resolveRoute(route, query, router)
+//   }
+// }
+
+// const resolveRoute = (route, query, router) => {
+//   const ViewStore = useViewStore()
+
+//   //页签
+//   if (route.meta.openType == 'VF') {
+//     // route 就是 当前页面 则无需跳转
+//     let _route = router.currentRoute.value
+//     if (_route.name === route.name && JSON.stringify(query) === JSON.stringify(_route.query)) return
+
+//     ViewStore.ADD_TAG_VIEWS(route)
+//     const isSystem = getUrlParam('system')
+
+//     if (isSystem) {
+//       router.push(_route.fullPath)
+//     } else {
+//       router.push({ name: route.code, query })
+//     }
+//   }
+//   //弹窗
+//   if (route.meta.openType == 'VW') {
+//     ViewStore.ADD_VW_VIEWS(route)
+//   }
+//   //新窗口
+//   if (route.meta.openType == 'NW') {
+//     //地址需要处理
+//     const url = router.resolve(route)
+//     let _url = url.href
+//     let _title = route.meta.title
+//     let _width = window.screen.availWidth * 0.9
+//     let _height = window.screen.availHeight * 0.8
+//     let iTop = (window.screen.availHeight - 10 - _height) / 2
+//     let iLeft = (window.screen.availWidth - 10 - _width) / 2
+//     window.open(
+//       _url,
+//       _title,
+//       'height=' +
+//         _height +
+//         ',,innerHeight=' +
+//         _height +
+//         ',width=' +
+//         _width +
+//         ',innerWidth=' +
+//         _width +
+//         ',top=' +
+//         iTop +
+//         ',left=' +
+//         iLeft +
+//         ',resizable=yes,scrollbars=yes'
+//     )
+//   }
+// }

@@ -12,8 +12,6 @@
 
 <script setup>
   import { reactive, onMounted } from 'vue'
-  import useTheme from '@e-hci/shared--hooks/src/use-theme'
-  const { theme } = useTheme()
   const state = reactive({
     logo: { url: APP_GLOBAL.CONFIG.APP_LOGO, fit: 'fill' },
     vname: APP_GLOBAL.CONFIG.APP_NAME,

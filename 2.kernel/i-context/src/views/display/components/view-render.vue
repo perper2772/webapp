@@ -4,16 +4,12 @@
       <div class="empty-info"> 渲染面板 </div>
     </template>
     <template v-else>
-      <div
-        v-if="state.data.showLabel == 'Y'"
-        class="label flex-row icon-move"
-        :style="{ 'border-color': theme.color, width: '100%' }"
-      >
-        <v-icon :value="state.data.labelIcon" :size="'14px'" :color="theme.color" :style="{ 'margin-right': '4px' }" />
+      <div v-if="state.data.showLabel == 'Y'" class="label flex-row icon-move">
+        <v-icon :value="state.data.labelIcon" :size="'14px'" :style="{ 'margin-right': '4px' }" />
         <span>{{ state.data.label }}</span>
       </div>
       <div :style="{ height: state.data.showLabel == 'Y' ? 'calc(100% - 24px)' : '100%', width: '100%' }">
-        <template v-if="state.data.appCode.indexOf('kernel--') != -1">
+        <template v-if="state.data.appCode.indexOf('kernel--') !== -1">
           <component v-if="state.component" :is="state.component"></component>
           <iframe v-else style="border: none" width="100%" height="100%" v-bind:src="state.path"></iframe>
         </template>
@@ -63,7 +59,7 @@
     MA_WACTH_DATA,
     MA_SYNC_DATA,
     MA_INIT_ACTION,
-    MA_WACTH_GLOBALSTORE
+    MA_WACTH_GLOBALSTORE,
   } from '@e-hci/shared--hooks/src/use-microapp'
 
   import { useTheme } from '@e-hci/shared--hooks'
@@ -78,14 +74,14 @@
       type: Object,
       default: function () {
         return {}
-      }
+      },
     },
     renderType: {
       type: [String],
       default: function () {
         return 'V'
-      }
-    }
+      },
+    },
   })
   const render = ref(null)
   // 定义初始组件
@@ -95,7 +91,7 @@
     appUrl: null,
     component: null,
     zIndex: 9, //zIndex 为auto == 0
-    microAppId: ''
+    microAppId: '',
   })
 
   watch(
@@ -119,7 +115,6 @@
   )
 
   const renderComponent = () => {
-    console.log(state.data.appCode, state.data.modPath)
     state.path = state.data.modPath
     //基础应用
     if (!state.data.appCode || state.data.appCode.indexOf('kernel--') != '-1') {
@@ -141,7 +136,7 @@
         }
       }
     } else {
-      const microAppId = state.data.appCode //'microApp_'+tool.guid(16)
+      const microAppId = state.data.appCode // 'microApp_'+tool.guid(16)
       if (import.meta.env.DEV) {
         state.appUrl = APP_GLOBAL.ENV.DEV[state.data.appCode]
       } else {
@@ -150,7 +145,7 @@
       state.microAppId = microAppId
     }
     nextTick(function () {
-      state.zIndex = dom.getMaxZIndex()
+      // state.zIndex = dom.getMaxZIndex()
     })
   }
 
@@ -218,6 +213,10 @@
   micro-app-body {
     width: 100%;
     height: 100%;
+  }
+
+  .icon-move {
+    border-color: var(--theme-color);
   }
   .label {
     height: 24px;

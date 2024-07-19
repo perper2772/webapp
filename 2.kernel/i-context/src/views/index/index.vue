@@ -20,12 +20,10 @@
           <!-- component 页面 -->
           <div class="main-container-views">
             <router-view v-slot="{ Component, route }">
-              <template v-if="route.meta.openType == 'TAB'">
-                <keep-alive>
-                  <view-resolver v-model="route.meta.view" :key="route.name" v-if="route.meta.keepAlive"></view-resolver>
-                </keep-alive>
-                <view-resolver v-model="route.meta.view" :key="route.name" v-if="!route.meta.keepAlive"></view-resolver>
-              </template>
+              {{ console.log('route', route) }}
+              <!-- <keep-alive> -->
+              <view-resolver v-model="route.meta.view" :key="route.name"></view-resolver>
+              <!-- </keep-alive> -->
             </router-view>
           </div>
           <!-- 内部弹窗 -->
@@ -125,11 +123,11 @@
   watch(
     () => useViewStore().TagViews,
     (val) => {
-      let list = val.filter((i) => i.meta.keepAlive).map((i) => i.component())
-      Promise.all(list).then((res) => {
-        // 组件名字重复的重新赋值
-        state.cacheRouters = formatterName(res)
-      })
+      // let list = val.filter((i) => i.meta.keepAlive).map((i) => i.component())
+      // Promise.all(list).then((res) => {
+      //   // 组件名字重复的重新赋值
+      //   state.cacheRouters = formatterName(res)
+      // })
     },
     {
       deep: true,

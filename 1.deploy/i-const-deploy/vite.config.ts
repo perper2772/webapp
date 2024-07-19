@@ -17,7 +17,6 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
   //开发环境代理地址
   const PROXY_URL = isEnvProduction ? '/' : env.VITE_BASE_URL
 
-  console.log(`output-PROXY_URL>`, PROXY_URL)
   // vite插件
   const plugins = [
     vue({

@@ -33,8 +33,6 @@
   import { http, tool, func, message } from '@e-hci/shared--utils'
   import { useViewStore, useSessionStore } from '@e-hci/shared--stores'
   import { VWindow, VIcon, VTitle } from '@e-hci/shared--modules'
-  import useTheme from '@e-hci/shared--hooks/src/use-theme'
-  const { theme } = useTheme()
   const SessionStore = useSessionStore()
   const ViewStore = useViewStore()
   const router = useRouter()

@@ -222,25 +222,10 @@
 </template>
 
 <script setup>
-  import {
-    ref,
-    toRefs,
-    reactive,
-    getCurrentInstance,
-    computed,
-    defineComponent,
-    nextTick,
-    onBeforeMount, // 在组件挂载之前执行的函数
-    onMounted,
-    onBeforeUpdate, // 在组件修改之前执行的函数
-    onUpdated,
-    onBeforeUnmount, // 在组件卸载之前执行的函数
-    onUnmounted,
-    watch
-  } from 'vue'
-  import storage from '@/utils/public/v_storage.js'
-  import { useAppStore } from '@/store/AppStore.ts'
+  import { ref, reactive, getCurrentInstance, computed, watch } from 'vue'
+  import { useViewStore, useAppStore, useSessionStore } from '@e-hci/shared--stores'
 
+  import { func } from '@e-hci/shared--utils'
   const AppStore = useAppStore()
   const theme = computed(() => {
     return AppStore.GET_THEME()
@@ -258,7 +243,7 @@
     Tree_Ary: [],
     Org_Ary: [],
     formInline1: {
-      keyword: ''
+      keyword: '',
     },
     WF_Form: { wfId: '', wfCode: '', wfName: '', wfDesc: '', wfState: '' },
     wfId: '',
@@ -269,7 +254,7 @@
     PageSize: 20,
     CurPage: 1,
     formInline2: {
-      keyword: ''
+      keyword: '',
     },
     moduleLoading: false,
     MENU_Ary: [],
@@ -289,10 +274,10 @@
       menuState: '',
       viewId: '',
       VIEW_NAME: '',
-      menuKeepAlive: false
+      menuKeepAlive: false,
     },
     VIEW_Ary: [],
-    VTree_Ary: []
+    VTree_Ary: [],
   })
 
   //------------------------- 工作流维护 ---------------------------//
@@ -440,7 +425,7 @@
 
     state.moduleLoading = true
     let params = {
-      ...state.MENU_Form
+      ...state.MENU_Form,
     }
     if (!params.menuPid) params.menuPid = 0
     _this.$http
@@ -480,7 +465,7 @@
       value: state.formInline2.keyword,
       data: treeArr,
       prop: 'menuName',
-      filter: true
+      filter: true,
     })
   }
 
@@ -490,7 +475,7 @@
       value: state.filterText,
       data: treeArr,
       prop: 'menuName',
-      filter: true
+      filter: true,
     })
   }
   const rowDblclick = function (row) {
@@ -516,12 +501,12 @@
       value: state.MENU_Form['VIEW_NAME'],
       data: treeArr,
       prop: 'VIEW_NAME',
-      filter: true
+      filter: true,
     })
   }
 
   const Initializer = function () {
-    state.LOGON = storage.GET_LOGON()
+    state.LOGON = func.GET_LOGON()
     onQuery()
   }
 

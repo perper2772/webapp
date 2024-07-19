@@ -16,7 +16,7 @@ new JsonStore({
 });
 */
 
-class JsonStore {
+export class JsonStore {
   config: any = {}
   service: string = APP_GLOBAL.API['FUNC']['sqlstore']
   dataSource: string = ''
@@ -27,7 +27,7 @@ class JsonStore {
   cache: any = {
     save: [],
     remove: [],
-    update: []
+    update: [],
   }
   root: any = {}
   count: number = 0
@@ -62,7 +62,7 @@ class JsonStore {
     this.cache = {
       save: [],
       remove: [],
-      update: []
+      update: [],
     }
     if (this.config.data) {
       this.root = this.config.data
@@ -76,7 +76,7 @@ class JsonStore {
         dataSource: this.dataSource,
         limit: this.pageSize,
         start: this.start,
-        root: 'root'
+        root: 'root',
       }
       http
         .request('post', this.service + '/' + this.command, data)
@@ -106,7 +106,7 @@ class JsonStore {
           }
           this.dataSet.settings({
             onUpdate: function () {},
-            onInsert: function () {}
+            onInsert: function () {},
           })
           if (typeof this.config.success == 'function') {
             this.config.success(this)

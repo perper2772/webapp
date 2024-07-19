@@ -1,8 +1,8 @@
 <template>
   <div ref="adaptor" class="v-adaptor">
-    <template v-if="state.data.layout == 'singlepanel'">
-      <view-render v-model="state.data" :render-type="props.renderType"></view-render>
-    </template>
+    <!-- <template v-if="state.data.layout == 'singlepanel'"> -->
+    <view-render v-model="state.data" :render-type="props.renderType"></view-render>
+    <!-- </template> -->
     <template v-if="state.data.layout == 'drawpanel'">
       <view-canvas v-model="state.data.children" :z-index="props.zIndex" :render-type="props.renderType"></view-canvas>
     </template>
@@ -11,7 +11,6 @@
         v-model="state.data.children"
         :z-index="props.zIndex"
         :render-type="props.renderType"
-        :active-color="theme.color"
         width="100%"
         height="100%"
         font-size="12px"
@@ -39,23 +38,23 @@
       type: Object,
       default: function () {
         return {}
-      }
+      },
     },
     zIndex: {
       type: [String, Number],
       default: function () {
         return ''
-      }
+      },
     },
     renderType: {
       type: [String],
       default: function () {
         return ''
-      }
-    }
+      },
+    },
   })
   const state = reactive({
-    data: props.data
+    data: props.data,
   })
 
   watch(
@@ -65,12 +64,6 @@
     },
     { deep: true }
   )
-  const Initializer = function () {
-    nextTick(() => {})
-  }
-  onMounted(() => {
-    Initializer()
-  })
 </script>
 <style lang="scss" scoped>
   .v-adaptor {

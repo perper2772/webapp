@@ -56,8 +56,6 @@
   import { VWindow, VIcon } from '@e-hci/shared--modules'
   import RoleCard from './role-card.vue'
   import { func } from '@e-hci/shared--utils'
-  import { useTheme } from '@e-hci/shared--hooks'
-  const { theme } = useTheme()
 
   const props = defineProps({})
   //const {global,item,index} = toRefs(props)

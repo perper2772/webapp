@@ -4,6 +4,7 @@ export const useViewStore = defineStore({
   id: 'ViewStore',
   state: () => ({
     TagViews: [] as any[], // 应用内页签
+    TabViews: [] as any[], // 应用内页签
     VWindowViews: [] as any[], // 应用内窗口
     NWindowViews: [] as any[], //新弹出窗口
     activeMap: {},
@@ -63,6 +64,24 @@ export const useViewStore = defineStore({
     ADD_TAG_VIEWS: function (view: any) {
       if (this.TagViews.some((v: any) => v.path === view.path)) return
       this.TagViews.push(view)
+    },
+    GET_TAB_VIEWS: function (): any {
+      return this.TabViews
+    },
+    ADD_TAB_VIEWS: function (view: any) {
+      if (this.TabViews.some((v: any) => v.path === view.path)) return
+      this.TabViews.push(view)
+    },
+    DEL_TAB_VIEWS: function (view: any) {
+      for (const [i, v] of this.TabViews.entries()) {
+        if (v.path === view.path) {
+          this.TabViews.splice(i, 1)
+          break
+        }
+      }
+      return new Promise((resolve) => {
+        resolve(this.TabViews)
+      })
     },
     DEL_TAG_VIEWS: function (view: any) {
       for (const [i, v] of this.TagViews.entries()) {

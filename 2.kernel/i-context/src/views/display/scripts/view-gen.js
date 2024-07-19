@@ -1,29 +1,35 @@
 import { tool } from '@e-hci/shared--utils'
 //生成视图数据
 export function conv2Panel(data) {
+  if (!data || (data && Object.keys(data).length === 0)) return
+
   let VIEW_PANEL = []
-  for (let i = 0, len = data['VIEW_UNIT'].length; i < len; i++) {
-    const origin = data['VIEW_UNIT'][i]
-    const panel = {
-      id: origin['UNIT_ID'],
-      i: origin['UNIT_I'],
-      pi: origin['UNIT_PI'],
-      label: origin['UNIT_LABEL'],
-      layout: origin['UNIT_LAYOUT'],
-      x: numberProcessor(origin['UNIT_X']), //适配 vue-grid-layout
-      y: numberProcessor(origin['UNIT_Y']),
-      w: numberProcessor(origin['UNIT_W']),
-      h: numberProcessor(origin['UNIT_H']),
-      banner: origin['UNIT_BAR'],
-      seqno: origin['UNIT_NO'],
-      modId: origin['UNIT_MOD_ID'],
-      modName: origin['MOD_NAME'],
-      modPath: origin['MOD_PATH'],
-      appCode: origin['APP_CODE'],
-      showLabel: origin['UNIT_LABEL_SHOW'],
-      labelIcon: origin['UNIT_LABEL_ICON']
+
+  if (data.appViewUnits) {
+    for (let i = 0, len = data['appViewUnits'].length; i < len; i++) {
+      const origin = data['appViewUnits'][i]
+      console.log(`output->origin`, origin)
+      const panel = {
+        id: origin['unitId'],
+        i: origin['unitI'],
+        pi: origin['UNIT_PI'],
+        label: origin['UNIT_LABEL'],
+        layout: origin['UNIT_LAYOUT'] || 'singlepanel',
+        x: numberProcessor(origin['unitX']), //适配 vue-grid-layout
+        y: numberProcessor(origin['unitY']),
+        w: numberProcessor(origin['unitW']),
+        h: numberProcessor(origin['unitH']),
+        banner: origin['UNIT_BAR'],
+        seqno: origin['unitNo'],
+        modId: origin['modId'],
+        modName: origin['modName'],
+        modPath: origin['modPath'],
+        appCode: origin['APP_CODE'] || 'i-his',
+        showLabel: origin['UNIT_LABEL_SHOW'] || 'Y',
+        labelIcon: origin['UNIT_LABEL_ICON'],
+      }
+      VIEW_PANEL.push(panel)
     }
-    VIEW_PANEL.push(panel)
   }
   return tool.conv2Tree(VIEW_PANEL, 'i', 'pi')
 }
@@ -53,13 +59,13 @@ export function conv2Unit(data) {
       UNIT_LAYOUT: panel.layout /*drawpanel tabpanel singlepanel*/,
       UNIT_PI: panel.pi,
       UNIT_I: panel.i,
-      UNIT_X: panel.x,
-      UNIT_Y: panel.y,
-      UNIT_W: panel.w,
-      UNIT_H: panel.h,
+      unitX: panel.x,
+      unitY: panel.y,
+      unitW: panel.w,
+      unitH: panel.h,
       UNIT_MOD_ID: panel.modId,
       UNIT_NO: panel.seqno,
-      UNIT_BAR: panel.banner
+      UNIT_BAR: panel.banner,
     }
     VIEW_UNIT.push(unit)
   }
