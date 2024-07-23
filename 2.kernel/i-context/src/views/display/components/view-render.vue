@@ -16,13 +16,13 @@
         <template v-else>
           <!-- 集成 micro-app -->
           <!--
-                        iframe
-                        clear-data
-                        keep-alive
-                        router-mode='search/native/native-scope/pure'
-                        fiber 当开启fiber后，micro-app会降低子应用的优先级，通过异步执行子应用的js文件，以减小对主应用的影响，快速响应用户操作
-                        router-mode='pure' pure模式是指子应用独立于浏览器进行渲染，即不修改浏览器地址，也不增加路由堆栈，pure模式下的子应用更像是一个组件
-                    -->
+              iframe
+              clear-data
+              keep-alive
+              router-mode='search/native/native-scope/pure'
+              fiber 当开启fiber后，micro-app会降低子应用的优先级，通过异步执行子应用的js文件，以减小对主应用的影响，快速响应用户操作
+              router-mode='pure' pure模式是指子应用独立于浏览器进行渲染，即不修改浏览器地址，也不增加路由堆栈，pure模式下的子应用更像是一个组件
+          -->
           <micro-app
             :name="state.microAppId"
             :url="state.appUrl"

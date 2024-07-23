@@ -13,27 +13,12 @@
           @mouseleave="leavetab($event, tab)"
         >
           <span class="flex-row tabs-view-item-icon">
-            <v-icon :value="tab.meta.icon" size="12px" :color="calIconColor(tab)" />
+            <v-icon :value="tab.meta.icon" :color="calIconColor(tab)" />
           </span>
-          <span class="flex-row tabs-view-item-label">
-            {{ tab.meta.title }}
-          </span>
-          <span class="flex-row tabs-view-item-action">
-            <v-icon
-              :value="'el#close'"
-              size="12px"
-              v-if="tab.meta.canclose == true && state.Curtab && state.Curtab.path === tab.path"
-              @click.prevent.stop="closeSelectedtab(tab)"
-            />
-            <!--
-              <el-icon
-                style=""
-                v-if="tab.meta.canclose == true && state.Curtab && state.Curtab.path===tab.path"
-                @click.prevent.stop="closeSelectedtab(tab) "
-              >
-                <close />
-              </el-icon>
-              -->
+          <span class="flex-row tabs-view-item-label"> {{ tab.meta.title }} </span>
+          <span class="tabs-view-item-action">
+            <!-- v-if="tab.meta.canclose && state.Curtab && state.Curtab.path === tab.path" -->
+            <v-icon :value="'el#close'" v-if="tab.meta.canclose" @click.prevent.stop="closeSelectedtab(tab)" />
           </span>
         </router-link>
       </template>
@@ -64,9 +49,9 @@
     Curtab: null,
   })
   const visitedViews = computed(() => {
-    // const ViewStore = useViewStore()
-    // console.log(`output->ViewStore`, ViewStore)
-    return [] //||  ViewStore.GET_TAB_VIEWS()
+    const ViewStore = useViewStore()
+    console.log(`output->ViewStore`, ViewStore)
+    return ViewStore.GET_TAB_VIEWS()
   })
 
   const scrollPane = ref(null)
@@ -76,7 +61,7 @@
     state.Curtab = tab
   }
   const leavetab = function ($event, tab) {
-    state.Curtab = null
+    // state.Curtab = null
   }
   const calStyle = (tab) => {
     let style = ''
@@ -154,6 +139,15 @@
       moveToCurrenttab()
     })
   }
+
+  // 刷新当前tab页面
+  const refresh = () => {
+    ViewStore.REFRESH_SET(false)
+    nextTick(() => {
+      ViewStore.REFRESH_SET(true)
+    })
+  }
+
   const closeAlltabs = function () {
     const ViewStore = useViewStore()
     ViewStore.DEL_ALL_VIEWS()
@@ -174,8 +168,7 @@
     (toPath) => {
       addViewtabs()
       moveToCurrenttab()
-    },
-    { immediate: true, deep: true }
+    }
   )
 
   watch(
@@ -193,13 +186,18 @@
   .tabs-view-container {
     width: 100%;
     z-index: 99;
+    display: flex;
     flex-wrap: nowrap;
+    flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    //background: rgba(255, 255, 255, 0.8);
-    //border-bottom: 1px solid #d8dce5;
-    //box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.12), 0 0 3px 0 rgba(0, 0, 0, 0.04);
+    background: rgba(255, 255, 255, 0.8);
+    border-bottom: 1px solid #d8dce5;
+    box-shadow:
+      0 1px 3px 0 rgba(0, 0, 0, 0.12),
+      0 0 3px 0 rgba(0, 0, 0, 0.04);
     height: 34px;
+
     .tabs-view-wrapper {
       display: flex;
       flex-direction: row;
@@ -208,7 +206,10 @@
       height: 100%;
       .tabs-view-item {
         position: relative;
-        flex-wrap: nowrap;
+        display: flex;
+        display: inline-flex;
+        display: -webkit-flex; /* Safari */
+        flex-direction: row;
         justify-content: flex-start;
         align-items: center;
         height: 26px;
@@ -217,52 +218,45 @@
         background: rgba(255, 255, 255, 0.8);
         padding-left: 4px;
         padding-right: 4px;
-        font-size: var(--theme-font-size);
         margin-left: 4px;
         border-radius: 3px;
-        /*
-          &.active {
-            background-color: #409eff; //#409EFF #7460ee
-            color: #fff;
-            border-color: #409eff; //#42b983
-            &::before {
-              content: '';
-              background: #fff;
-              display: inline-block;
-              width: 8px;
-              height: 8px;
-              border-radius: 50%;
-              margin-right: 2px;
-            }
-          };
-          */
+
         .tabs-view-item-icon {
           display: inline-block;
+          margin-right: 0.2rem;
         }
+
         .tabs-view-item-label {
           display: inline-block;
           margin-left: 2px;
         }
+
         .tabs-view-item-action {
-          display: inline-block;
-          margin-left: 2px;
-          width: 12px;
-          &:hover {
-            display: inline-block;
+          margin-left: 0.25rem;
+          width: 1.2rem;
+
+          .v-icon {
+            font-size: 0;
+            color: white;
+          }
+          .v-icon:hover {
             color: red;
           }
+        }
+
+        &:hover .v-icon {
+          font-size: 1.4rem;
         }
       }
     }
     .contextmenu {
       margin: 0;
       background: #fff;
-      z-index: 9999;
+      z-index: 1000;
       position: absolute;
       list-style-type: none;
       padding: 5px 0;
       border-radius: 4px;
-      font-size: var(--theme-font-size);
       font-weight: 400;
       color: #333;
       box-shadow: 2px 2px 3px 0 rgba(0, 0, 0, 0.3);

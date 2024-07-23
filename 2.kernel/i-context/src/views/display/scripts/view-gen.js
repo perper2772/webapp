@@ -25,7 +25,7 @@ export function conv2Panel(data) {
         modName: origin['modName'],
         modPath: origin['modPath'],
         appCode: origin['APP_CODE'] || 'i-his',
-        showLabel: origin['UNIT_LABEL_SHOW'] || 'Y',
+        showLabel: origin['UNIT_LABEL_SHOW'],
         labelIcon: origin['UNIT_LABEL_ICON'],
       }
       VIEW_PANEL.push(panel)
