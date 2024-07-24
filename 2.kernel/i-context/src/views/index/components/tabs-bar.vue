@@ -209,6 +209,7 @@
         display: flex;
         display: inline-flex;
         display: -webkit-flex; /* Safari */
+        flex-wrap: nowrap;
         flex-direction: row;
         justify-content: flex-start;
         align-items: center;
