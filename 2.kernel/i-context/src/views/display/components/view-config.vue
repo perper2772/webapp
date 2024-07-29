@@ -96,7 +96,7 @@
               :grid-width="'400'"
               :grid-column="[
                 { field: 'MOD_NAME', title: '名称' },
-                { field: 'MOD_PATH', title: '地址' }
+                { field: 'MOD_PATH', title: '地址' },
               ]"
               :request-event="['change', 'enter']"
               :request-url="state.moduleRequestUrl"
@@ -115,7 +115,6 @@
 <script setup>
   import { ref, toRefs, reactive, nextTick, onMounted, watch } from 'vue'
   //import { tool, dom } from '@e-hci/shared--utils'
-  import { VComboGrid, VIcon, VTitle, VIconOption } from '@e-hci/shared--modules'
   import { useTheme } from '@e-hci/shared--hooks/'
   import { numberProcessor } from '../scripts/view-gen.js'
 
@@ -125,24 +124,24 @@
       type: Object,
       default: function () {
         return {}
-      }
+      },
     },
     parentPanel: {
       type: [Object, null],
       default: function () {
         return null
-      }
+      },
     },
     formType: {
       type: String,
       default: function () {
         return ''
-      }
-    }
+      },
+    },
   })
   const state = reactive({
     panel: {},
-    moduleRequestUrl: APP_GLOBAL.API['BASE']['app-module-query']
+    moduleRequestUrl: APP_GLOBAL.API['BASE']['app-module-query'],
   })
 
   watch(
@@ -170,7 +169,7 @@
 
   defineExpose({
     onCancel,
-    onSubmit
+    onSubmit,
   })
   onMounted(() => {
     nextTick(function () {

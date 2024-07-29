@@ -49,8 +49,8 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
       __INTLIFY_PROD_DEVTOOLS__: false,
     },
     server: {
-      host: 'localhost',
-      port: 3080,
+      host: '0.0.0.0',
+      port: 3088,
       open: false,
       cors: true,
       strictPort: false,

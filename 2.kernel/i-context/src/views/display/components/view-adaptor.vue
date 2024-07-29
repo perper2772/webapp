@@ -1,8 +1,8 @@
 <template>
   <div ref="adaptor" class="v-adaptor">
-    <!-- <template v-if="state.data.layout == 'singlepanel'"> -->
-    <view-render v-model="state.data" :render-type="props.renderType"></view-render>
-    <!-- </template> -->
+    <template v-if="state.data.layout == 'singlepanel'">
+      <view-render v-model="state.data" :render-type="props.renderType"></view-render>
+    </template>
     <template v-if="state.data.layout == 'drawpanel'">
       <view-canvas v-model="state.data.children" :z-index="props.zIndex" :render-type="props.renderType"></view-canvas>
     </template>

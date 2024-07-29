@@ -147,7 +147,6 @@
 <script setup>
   import { ref, toRefs, reactive, nextTick, watch, onBeforeUnmount, provide, onMounted, computed } from 'vue'
   import { http, tool, func, dom } from '@e-hci/shared--utils'
-  import { VSplitPane, VPane, VWindow, VTitle, VComboGrid } from '@e-hci/shared--modules'
   import { findParent, findChild, findIndex } from '../scripts/view-utils.js'
   import { conv2Panel, conv2Unit } from '../scripts/view-gen.js'
   import ViewCanvas from './view-canvas.vue'
@@ -167,10 +166,10 @@
           VIEW_STATE: '',
           VIEW_DESC: '',
           VIEW_UNIT: [],
-          VIEW_PANEL: []
+          VIEW_PANEL: [],
         }
-      }
-    }
+      },
+    },
   })
 
   const sideMin = '0px'
@@ -204,7 +203,7 @@
       appCode: '',
       showLabel: '',
       labelIcon: '',
-      children: []
+      children: [],
     },
     view: {
       VIEW_ID: '',
@@ -213,8 +212,8 @@
       VIEW_STATE: '',
       VIEW_DESC: '',
       VIEW_UNIT: [],
-      VIEW_PANEL: []
-    }
+      VIEW_PANEL: [],
+    },
   })
   const panelTable = ref(null)
   const config = ref(null)

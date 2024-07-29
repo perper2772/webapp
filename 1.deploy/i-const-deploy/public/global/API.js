@@ -15,15 +15,16 @@ APP_GLOBAL.API = {
     'user-access-delete': APP_GLOBAL.CONFIG.BASE_URL + '/base/user/access/delete', //访问删除
     'user-access-change': APP_GLOBAL.CONFIG.BASE_URL + '/base/user/access/change', //访问权限切换
 
-    'app-store-query': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/store/query', //应用查询
-    'app-store-delete': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/store/delete', //应用删除
-    'app-module-query': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/module/query', //组件查询
-    'app-module-delete': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/module/delete', //组件删除
-    'app-module-save': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/module/save', //组件保存
+    'app-store-query': '/appStore/findListByCondition', //应用查询
+    'app-store-delete': '/appStore/deleteByIds', //应用删除
+    'app-store-save': '/appStore/save', //应用保存
+    'app-store-update': '/appStore/saveOrUpdate', //应用修改
+
+    'app-module-query': '/appModule/pageList', //组件列表分页查询
+    'app-module-save': '/appModule/saveOrUpdate', //组件列表新增或修改
+    'app-module-delete': '/appModule/deleteByIds', //组件列表删除
 
     'app-view-query': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/view/query', //视图查询
-    'app-view-delete': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/view/delete', //视图删除
-    'app-view-save': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/view/save', //视图保存
 
     'work-flow-query': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/workflow/query', //工作流查询
     'work-flow-save': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/workflow/save', //工作流保存
@@ -60,11 +61,6 @@ APP_GLOBAL.API = {
 
     //基础服务
     'get-count': '/base/sysmgr/get-count', //判断数据重复
-
-    'app-store-query': '/appStore/findListByCondition', //应用查询
-    'app-store-delete': '/appStore/deleteByIds', //应用删除
-    'app-store-save': '/appStore/save', //应用保存
-    'app-store-update': '/appStore/saveOrUpdate', //应用修改
 
     'work-flow-menu-delete': '/workFlowMenu/deleteByIds',
     'operateLog-pageList': '/operateLog/pageList',
@@ -140,10 +136,6 @@ APP_GLOBAL.API = {
     'work-unit-save': '/workUnit/save', //工作单元保存
     'work-unit-update': '/workUnit/updateById', //工作单元修改
     'work-unit-delete': '/workUnit/deleteByIds', //工作单元删除
-
-    'app-module-query': '/appModule/pageList', //组件列表分页查询
-    'app-module-save': '/appModule/saveOrUpdate', //组件列表新增或修改
-    'app-module-delete': '/appModule/deleteByIds', //组件列表删除
 
     'work-menu-query': '/workMenu/findListByCondition', //工作单元菜单查询
     'work-menu-save': '/workMenu/save', //工作单元菜单保存
