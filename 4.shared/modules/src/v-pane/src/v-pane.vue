@@ -6,12 +6,12 @@
  * @FilePath: /shared/modules/src/components/v-pane/src/v-pane.vue
 -->
 <template>
-  <div ref="paneRef" class="v-split-pane__pane" @click="onPaneClick($event, props.uid)" :style="state.style">
+  <div ref="paneRef" :id="props.uid" class="v-split-pane__pane" @click="onPaneClick($event, props.uid)" :style="state.style">
     <slot></slot>
   </div>
 </template>
 <script setup lang="ts">
-  import { ref, inject, reactive, onMounted, onBeforeUnmount, computed, watch, watchEffect, nextTick } from 'vue'
+  import { ref, inject, reactive, onMounted, onBeforeUnmount, computed, watch } from 'vue'
   import { tool } from '@e-hci/shared--utils'
 
   defineOptions({ name: 'v-pane' })
@@ -26,9 +26,9 @@
 
   /*--------------------------------types--------------------------------*/
   import {
-    // paneProps,
+    paneProps,
     paneState,
-    // requestUpdate,
+    requestUpdate,
     onPaneAdd,
     onPaneRemove,
     onPaneClick,
@@ -43,7 +43,7 @@
 
   const props = withDefaults(defineProps<paneProps>(), {
     uid: function () {
-      return tool.guid()
+      return tool.guid(null, null)
     },
     size: null,
     minSize: '0%',
@@ -54,30 +54,25 @@
       }
     },
   })
-  //暴露属性
 
   /*--------------------------------state--------------------------------*/
   //const searchRef = ref<InstanceType<typeof Search> | null>(null)
   const paneRef = ref<HTMLElement | null>(null)
 
   const state = reactive(<paneState>{
-    size: props.size,
     style: props.style,
   })
   //const instance = <ComponentInternalInstance>getCurrentInstance()
 
   /*--------------------------------inject--------------------------------*/
 
-  const requestUpdate = inject(requestUpdate_key)
+  const requestUpdate = <requestUpdate>inject(requestUpdate_key)
   const onPaneAdd = <onPaneAdd>inject(onPaneAdd_key)
   const onPaneRemove = <onPaneRemove>inject(onPaneRemove_key)
   const onPaneClick = <onPaneClick>inject(onPaneClick_key)
-  /*--------------------------------defineEmits--------------------------------*/
-  const emits = defineEmits(['update'])
   /*--------------------------------method--------------------------------*/
   const update = (style: object) => {
     state.style = [state.style, { ...style }]
-    emits('update', style)
   }
 
   /*--------------------------------computed--------------------------------*/
@@ -89,19 +84,6 @@
     }
     return _size
   })
-
-  const stop = watchEffect(() => {
-    let _size = null
-    if (props.size) {
-      const sizeObj = formatSize(props.size)
-      _size = sizeObj.value + sizeObj.unit
-      requestUpdate({ uid: props.uid, size: _size })
-    }
-  })
-  nextTick(() => {
-    stop()
-  })
-
   const minSizeNumber = computed(() => {
     let _size = null
     if (props.minSize) {
@@ -110,7 +92,6 @@
     }
     return _size
   })
-
   const maxSizeNumber = computed(() => {
     let _size = null
     if (props.maxSize) {
@@ -119,38 +100,30 @@
     }
     return _size
   })
-
   /*--------------------------------watch--------------------------------*/
 
   watch(
     () => sizeNumber,
     (size) => {
-      requestUpdate({ uid: props.uid, size: size.value })
+      requestUpdate({ uid: props.uid, size })
     },
-    { deep: true, immediate: true }
+    { deep: true }
   )
-
   watch(
     () => minSizeNumber,
     (min) => {
-      requestUpdate({ uid: props.uid, min: min.value })
+      requestUpdate({ uid: props.uid, min })
     },
-    { deep: true, immediate: true }
+    { deep: true }
   )
-
   watch(
     () => maxSizeNumber,
     (max) => {
-      requestUpdate({ uid: props.uid, max: max.value })
+      requestUpdate({ uid: props.uid, max })
     },
-    { deep: true, immediate: true }
+    { deep: true }
   )
-
   /*--------------------------------defineExpose--------------------------------*/
-  const getStyle = () => {
-    return state.style
-  }
-  defineExpose({ getStyle })
 
   /*--------------------------------hook--------------------------------*/
   onMounted(() => {

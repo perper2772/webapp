@@ -7,6 +7,7 @@
 -->
 <template>
   <div
+    :id="state.uid"
     ref="containerRef"
     v-size-change="resetPaneSizes"
     :class="[
@@ -24,20 +25,12 @@
   import { ref, reactive, provide, onMounted, onBeforeUnmount, computed, watch, nextTick } from 'vue'
 
   import { tool } from '@e-hci/shared--utils'
-  import { vSizeChange } from '@e-hci/shared--directives'
 
   defineOptions({ name: 'v-split-pane' })
-  interface splitpaneProps {
-    horizontal?: boolean
-    pushOtherPanes?: boolean
-    dblClickSplitter?: boolean
-    splitterColor?: string
-    activeColor?: string
-    splitterSize?: string
-  }
+
   /*--------------------------------types--------------------------------*/
   import {
-    // splitpaneProps,
+    splitpaneProps,
     KeyValue,
     pane,
     paneSize,
@@ -71,7 +64,7 @@
   const containerRef = ref<HTMLElement | null>(null)
 
   const state = reactive(<splitpaneState>{
-    uid: tool.guid(),
+    uid: tool.guid(null, null),
     horizontal: props.horizontal,
     container: containerRef.value,
     ready: false,
@@ -417,10 +410,11 @@
     })
   }
   const requestUpdate = ({ uid, ...args }: RequestUpdateArgs): void => {
+    console.log(`outputuid->`, uid)
     const pane: pane = indexedPanes.value[uid]
-
     if (!pane || !args) return
     Object.entries(args).forEach(([key, value]) => {
+      //console.log(key,value);
       pane[key] = value
     })
     resetPaneSizes()
@@ -483,7 +477,7 @@
   }
 
   const resetPaneSizes = () => {
-    // initPanesSize()
+    initPanesSize()
     if (state.ready) {
       emits(
         'resized',
@@ -562,11 +556,13 @@
 
   /*--------------------------------hooks--------------------------------*/
   onMounted(() => {
-    state.container = containerRef.value
-    checkChildNodes()
-    redoSplitters()
-    initPanesSize()
-    emits('ready')
+    nextTick(() => {
+      state.container = containerRef.value
+      checkChildNodes()
+      redoSplitters()
+      initPanesSize()
+      emits('ready')
+    })
     state.ready = true
   })
   onBeforeUnmount(() => {
