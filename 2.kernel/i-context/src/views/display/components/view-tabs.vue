@@ -10,7 +10,7 @@
             color: state.active == item[state.activeKey] ? '#FFF' : state.defaultColor,
             'background-color': state.active == item[state.activeKey] ? state.activeColor : '#FFF',
             'border-color': state.active == item[state.activeKey] ? state.activeColor : '#dcdfe6',
-            'border-left': index == 0 ? '1px solid #dcdfe6' : 'none'
+            'border-left': index == 0 ? '1px solid #dcdfe6' : 'none',
           }"
         >
           <span>
@@ -25,7 +25,7 @@
             color: state.active == item[state.activeKey] ? '#FFF' : state.defaultColor,
             'background-color': state.active == item[state.activeKey] ? state.activeColor : '#FFF',
             'border-color': state.active == item[state.activeKey] ? state.activeColor : '#dcdfe6',
-            'border-left': index == 0 ? '1px solid #dcdfe6' : 'none'
+            'border-left': index == 0 ? '1px solid #dcdfe6' : 'none',
           }"
         >
           <span>
@@ -57,40 +57,40 @@
       type: Array,
       default: function () {
         return []
-      }
+      },
     },
     zIndex: {
       type: [String, Number],
       default: function () {
         return ''
-      }
+      },
     },
     renderType: {
       type: [String],
       default: function () {
         return ''
-      }
+      },
     },
     width: {
       type: [String],
-      default: () => '100%'
+      default: () => '100%',
     },
     height: {
       type: [String],
-      default: () => '100%'
+      default: () => '100%',
     },
     fontSize: {
       type: String,
-      default: () => '12px'
+      default: () => '12px',
     },
     activeColor: {
       type: [String],
-      default: () => '#1dd2af'
+      default: () => '#1dd2af',
     },
     defaultColor: {
       type: [String],
-      default: () => '#000'
-    }
+      default: () => '#000',
+    },
   })
   const tabs = ref(null)
   // 定义初始组件
@@ -102,7 +102,7 @@
     fontSize: props.fontSize,
     activeColor: props.activeColor,
     defaultColor: props.defaultColor,
-    activeKey: 'i'
+    activeKey: 'i',
   })
 
   watch(
@@ -135,7 +135,7 @@
       state.active = panel.i
     }
     //父级处理
-    const parentPanel = findParent(view.VIEW_UNIT, panel.i)
+    const parentPanel = findParent(view.appViewUnits, panel.i)
     if (parentPanel) {
       $EventBus.emit('setActiveTab', parentPanel)
     }

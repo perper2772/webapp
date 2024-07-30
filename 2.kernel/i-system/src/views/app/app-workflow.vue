@@ -2,7 +2,7 @@
   <div class="content flex-row" style="height: 100%; width: 100%">
     <div style="width: 45%; height: 100%">
       <div style="padding: 2px">
-        <UnivTitle text="工作流维护" icon="el#Tickets" />
+        <v-title text="工作流维护" icon="el#Tickets" />
         <div class="v-table-toolbar border-bottom">
           <el-input v-model="state.formInline1.keyword" style="width: 200px" placeholder="关键字" @keyup.enter.prevent="onQuery">
           </el-input>
@@ -44,7 +44,7 @@
     </div>
     <div style="width: 55%; height: 100%">
       <div style="padding: 2px">
-        <UnivTitle text="菜单维护" icon="el#Tickets" />
+        <v-title text="菜单维护" icon="el#Tickets" />
         <div class="v-table-toolbar border-bottom">
           <el-input
             v-model="state.formInline2.keyword"
@@ -90,7 +90,6 @@
     <!-- 表单窗口 -->
     <VWindow v-if="state.FormVisible" v-model="state.FormVisible" title="工作流信息" width="460px">
       <el-form :model="state.WF_Form" label-role="right" label-width="50px" onsubmit="return false;">
-        <!--<UnivTitle text="基础信息"  icon="Tickets" style="margin-bottom: 4px;" />-->
         <el-form-item label="编码" prop="wfCode">
           <el-input disabled v-model="state.WF_Form.wfCode"></el-input>
         </el-form-item>
@@ -223,9 +222,12 @@
 
 <script setup>
   import { ref, reactive, getCurrentInstance, computed, watch } from 'vue'
+  import UnivIconOption from './components/UnivIcon/UnivIconOption.vue'
+  import UnivIcon from './components/UnivIcon/UnivIcon.vue'
+
   import { useViewStore, useAppStore, useSessionStore } from '@e-hci/shared--stores'
 
-  import { func } from '@e-hci/shared--utils'
+  import { func, tool } from '@e-hci/shared--utils'
   const AppStore = useAppStore()
   const theme = computed(() => {
     return AppStore.GET_THEME()
@@ -321,7 +323,7 @@
       state.WF_Form[k] = ''
     }
     state.WF_Form.wfState = 'Y'
-    state.WF_Form['wfCode'] = _this.$tool.guid()
+    state.WF_Form['wfCode'] = tool.guid()
   }
 
   // 工作流保存
@@ -373,7 +375,7 @@
       .then((res) => {
         if (res.data) {
           // 树结构生成返回
-          const trees = proxy.$tool.initTree(res.data, 'menuId', 'menuPid')
+          const trees = tool.initTree(res.data, 'menuId', 'menuPid')
           state.MENU_Tree = trees
           state.MENU_Ary = trees
           state.formInline2.keyword = ''
@@ -391,7 +393,7 @@
     state.MENU_Form.menuKeepAlive = false
     state.filterText = ''
     state.MENU_Form['wfId'] = state.wfId
-    state.MENU_Form['menuCode'] = _this.$tool.guid()
+    state.MENU_Form['menuCode'] = tool.guid()
     state.MENU_Form.menuState = 'Y'
     state.MENU_FormVisible = true
   }
@@ -461,22 +463,12 @@
 
   const filterMenu1 = function () {
     let treeArr = JSON.parse(JSON.stringify(state.MENU_Tree))
-    state.MENU_Ary = _this.$tool.filterTree({
-      value: state.formInline2.keyword,
-      data: treeArr,
-      prop: 'menuName',
-      filter: true,
-    })
+    state.MENU_Ary = tool.filterTree({ value: state.formInline2.keyword, data: treeArr, prop: 'menuName', filter: true })
   }
 
   const filterMenu2 = function () {
     let treeArr = JSON.parse(JSON.stringify(state.MENU_Tree))
-    state.Tree2_Ary = _this.$tool.filterTree({
-      value: state.filterText,
-      data: treeArr,
-      prop: 'menuName',
-      filter: true,
-    })
+    state.Tree2_Ary = tool.filterTree({ value: state.filterText, data: treeArr, prop: 'menuName', filter: true })
   }
   const rowDblclick = function (row) {
     if (state.MENU_Form['menuId'] == row['menuId']) {
@@ -497,7 +489,7 @@
 
   const filterView = function () {
     let treeArr = JSON.parse(JSON.stringify(state.VIEW_Ary))
-    state.VTree_Ary = _this.$tool.filterTree({
+    state.VTree_Ary = tool.filterTree({
       value: state.MENU_Form['VIEW_NAME'],
       data: treeArr,
       prop: 'VIEW_NAME',

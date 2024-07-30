@@ -64,7 +64,7 @@
   import { useRouter } from 'vue-router'
   import { generateMenu, generateRoute } from '../index.ts'
   import { tool, func, dom } from '@e-hci/shared--utils'
-  import { useViewStore, useAppStore } from '@e-hci/shared--stores'
+  import { useViewStore, useAppStore, useGlobalStore } from '@e-hci/shared--stores'
   import { VIcon } from '@e-hci/shared--modules'
   import VerticalMenu from './vertical-menu.vue'
   const props = defineProps({
@@ -162,12 +162,12 @@
   }
 
   const menuNodeClick = function (data) {
+    const GlobalStore = useGlobalStore()
     if (data.appView?.appViewUnits?.length > 0) {
       const its = data.appView?.appViewUnits[0]
       const path = `./views/` + its.modPath
       const modules = ViewStore.GET_MODULES()
 
-      console.log(`output->modules`, modules)
       const route = {
         name: data.menuCode,
         path: '/' + data.menuCode,
@@ -190,6 +190,7 @@
       // 设置页签tab打开数量限制
       // if (ViewStore.GET_TAG_VIEWS().length > 15)
       //   return proxy.$message({ type: 'warning', message: '已超过默认打开页签输量，请关闭一些' })
+      GlobalStore.SET_GLOBAL_VAL('route', route)
       if (router.hasRoute(data.menuCode)) {
         router.push({ name: data.menuCode })
       } else {

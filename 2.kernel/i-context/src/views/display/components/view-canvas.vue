@@ -5,7 +5,7 @@
     </template>
     <template v-else>
       <template v-if="props.activePanel == null || props.activePanel == undefined">
-        <view-panel
+        <template
           v-for="(item, index) in state.data"
           :key="item.i"
           :index="index"
@@ -16,7 +16,7 @@
           :style="item.style"
         >
           <view-adaptor :data="item" :z-index="props.zIndex" :render-type="props.renderType"> </view-adaptor>
-        </view-panel>
+        </template>
       </template>
       <template v-else>
         <!-- 适配 tabs -->

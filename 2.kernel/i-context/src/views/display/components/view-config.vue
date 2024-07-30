@@ -79,7 +79,7 @@
               </el-col>
               <el-col :span="12">
                 <el-form-item label="标题图标" label-width="80px">
-                  <v-icon-option v-model="state.panel.labelIcon" size="16px" :color="theme.color"></v-icon-option>
+                  <v-icon-option v-model="state.panel.labelIcon" size="16px"></v-icon-option>
                 </el-form-item>
               </el-col>
             </el-row>
@@ -87,24 +87,25 @@
         </template>
         <template v-if="state.panel && state.panel.layout == 'singlepanel'">
           <el-form-item label="渲染组件">
-            <v-combo-grid
+            <v-combogrid
               v-model="state.panel['modId']"
-              v-model:inputText="state.panel['modName']"
-              :text-field="'MOD_NAME'"
-              :value-field="'MOD_ID'"
-              :grid-height="'300'"
-              :grid-width="'400'"
-              :grid-column="[
-                { field: 'MOD_NAME', title: '名称' },
-                { field: 'MOD_PATH', title: '地址' },
+              v-model:inputlabel="state.panel['modName']"
+              :fields="['modId', 'modName']"
+              :height="'300'"
+              :width="'600'"
+              :columns="[
+                { prop: 'modName', title: '名称' },
+                { prop: 'modCode', title: '编码', width: '100px' },
+                { prop: 'modType', title: '类型', width: '80px' },
+                { prop: 'modPath', title: '地址' },
               ]"
               :request-event="['change', 'enter']"
-              :request-url="state.moduleRequestUrl"
-              :request-args="{ keyword: state.panel['modName'] }"
+              :url="state.moduleRequestUrl"
+              :filterCode="'keyword'"
               :pagination="true"
-              :row-dblclick="selectModule"
+              @rowDblclick="selectModule"
             >
-            </v-combo-grid>
+            </v-combogrid>
           </el-form-item>
         </template>
       </el-form>
@@ -118,7 +119,6 @@
   import { useTheme } from '@e-hci/shared--hooks/'
   import { numberProcessor } from '../scripts/view-gen.js'
 
-  const { theme } = useTheme()
   const props = defineProps({
     modelValue: {
       type: Object,
@@ -153,8 +153,9 @@
   )
 
   const selectModule = function (row) {
-    state.panel['modPath'] = row['MOD_PATH']
-    state.panel['appCode'] = row['APP_CODE']
+    console.log(`outpurowt-row>`, row)
+    state.panel['modPath'] = row['modPath']
+    state.panel['appCode'] = row['appCode']
   }
   const onCancel = () => {}
   const emit = defineEmits(['update:modelValue'])
@@ -171,11 +172,7 @@
     onCancel,
     onSubmit,
   })
-  onMounted(() => {
-    nextTick(function () {
-      state.panel = JSON.parse(JSON.stringify(props.modelValue))
-    })
-  })
+  state.panel = JSON.parse(JSON.stringify(props.modelValue))
 </script>
 <style lang="scss" scoped>
   .flex-row {

@@ -4,11 +4,13 @@ import { usePinia, useElementPlus, useEcharts, useNaiveUI, useIcons5, useVueGrid
 import directives from '@e-hci/shared--directives'
 //应用模块
 import { useIContext, useISystem, useIBdp, useEventBus, useMicroApp } from '@e-hci/shared--installs'
+import VModule from '@e-hci/shared--modules'
 //基础路由
 import router from './router/index.js'
 export default (app: any) => {
   //事件总线
   app.use(useEventBus)
+  app.use(VModule)
   //基础组件
   app.use(usePinia)
   app.use(useElementPlus)

@@ -1,5 +1,5 @@
 <template>
-  <div class="flex-column" style="width: 100%; height: 100%">
+  <div style="width: 100%; height: 100%">
     <template v-if="!state.path">
       <div class="empty-info"> 渲染面板 </div>
     </template>
@@ -9,7 +9,7 @@
         <span>{{ state.data.label }}</span>
       </div>
       <div :style="{ height: state.data.showLabel == 'Y' ? 'calc(100% - 24px)' : '100%', width: '100%' }">
-        <template v-if="state.data.appCode.indexOf('kernel--') !== -1">
+        <template v-if="state.data.appCode && state.data.appCode.indexOf('kernel--') !== -1">
           <component v-if="state.component" :is="state.component"></component>
           <iframe v-else style="border: none" width="100%" height="100%" v-bind:src="state.path"></iframe>
         </template>
@@ -63,7 +63,6 @@
   } from '@e-hci/shared--hooks/src/use-microapp'
 
   import { useTheme } from '@e-hci/shared--hooks'
-  const { theme } = useTheme()
   const ViewStore = useViewStore()
   import { useRoute } from 'vue-router'
   //根据路由获取 keep-alive

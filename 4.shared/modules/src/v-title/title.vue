@@ -2,7 +2,8 @@
   <div class="v-title">
     <div class="v-title-left">
       <div v-if="required" class="v-title-required">*</div>
-      <v-icon :value="props.icon" :size="props.size ? props.size + 'px' : ''" class="v-title-icon" />
+      <slot name="left"></slot>
+      <v-icon v-if="props.icon" :value="props.icon" :size="props.size ? props.size + 'px' : ''" class="v-title-icon" />
       <div v-if="props.text" class="v-title-text" :style="{ 'font-size': props.size ? props.size + 'px' : '' }">{{
         props.text
       }}</div>

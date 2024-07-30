@@ -1,5 +1,5 @@
 import { baseHttp } from '@e-hci/shared--installs'
-import { useViewStore } from '@e-hci/shared--stores'
+import { useViewStore, useGlobalStore } from '@e-hci/shared--stores'
 import { tool, GET_LOGON, GET_APP_CONFIG, func, message, getUrlParam } from '@e-hci/shared--utils'
 import { themeConfigSet } from '../login/Initializer'
 
@@ -64,79 +64,12 @@ export const generateMenu = async (menuAry) => {
   const ViewStore = useViewStore()
   ViewStore.SET_MENU(menuAry)
 
-  // menuAry = TransformObjectToRoute()
-
   const menuTree = generateTree(menuAry, '')
   // const menuTree = generateTree(menuAry, 'menuId', 'menuPid', '') //generateTree(menuAry, '')
 
   const menuKV = generateKV(menuAry)
   ViewStore.SET_TREE(menuTree)
   ViewStore.SET_KV(menuKV)
-}
-
-const forappView = (item, it) => {
-  const ViewStore = useViewStore()
-  const modules = ViewStore.GET_MODULES()
-  return new Promise((resolve, reject) => {
-    //query为动态生成诊疗页面
-    let canclose = true
-    const { pathId, titleName } = it.query || {}
-    const path = `./views/` + it.modPath
-    let route = {
-      code: item.menuCode + (pathId || ''),
-      name: item.menuCode + (pathId || ''),
-      path: '/' + item.menuCode + (pathId ? '/' + pathId : ''),
-      meta: {
-        title: (titleName || '') + item.menuName,
-        icon: item.menuIcon,
-        url: it.modPath,
-        canclose: canclose,
-        openType: item.menuOpen,
-        visible: true,
-        view: item,
-        modType: it.modType,
-        keepAlive: item.menuKeepAlive,
-        modPath: it.modPath,
-        viewLplan: it.appView?.viewLplan,
-      },
-      component: modules[path],
-    }
-
-    if (modules[path]) {
-      modules[path]().then((mod) => {
-        const file = mod.default
-        route.component = markRaw(file)
-        resolve(route)
-      })
-    } else {
-      // route.component = () => import('@/views/base/assembly/components/404.vue')
-      resolve(route)
-    }
-  })
-}
-
-export const TransformObjectToRoute = () => {
-  const ViewStore = useViewStore()
-  const RouterList = ViewStore.GET_MENU()
-
-  if (!RouterList) return
-
-  RouterList.forEach((item: any) => {
-    item.appView?.appViewUnits?.forEach((it) => {
-      if (!router.hasRoute(item.menuCode)) {
-        forappView(item, it).then((rout) => {
-          if (rout) {
-            if (item.appView?.viewLplan !== 'single') {
-              router.addRoute('view_render', rout)
-            } else {
-              router.addRoute('index', rout)
-            }
-          }
-        })
-      }
-    })
-  })
-  return RouterList
 }
 
 const generateTree = (data: [], pid: string | number) => {
@@ -186,14 +119,14 @@ export const formationRoute = (item, query = {}) => {
       icon: item.menuIcon,
       url: item.appView?.appViewUnits[0].modPath,
       canclose: canclose,
-      keepAlive: item.menuKeepAlive,
+      keepAlive: true, // item.menuKeepAlive,
       openType: item.menuOpen,
       visible: true,
       view: item,
       viewLplan: item.appView?.viewLplan,
       ...query,
     },
-    component: modules[path],
+    component: () => import('../display/view-resolver.vue'),
   }
 
   return route

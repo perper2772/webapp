@@ -1,29 +1,20 @@
 <template>
   <div class="content flex-column" style="width: 100%; height: 100%">
-    <v-split-pane
-      style="height: 100%; width: 100%"
-      :splitter-color="theme['border-color']"
-      :active-color="theme['background-color']"
-    >
+    <v-split-pane style="height: 100%; width: 100%">
       <v-pane @update="SideResized" :size="state.sideWidth" :min-size="state.sideMin" :max-size="state.sideMax">
-        <v-split-pane
-          horizontal
-          splitter-size="0px"
-          :splitter-color="theme['border-color']"
-          :active-color="theme['background-color']"
-        >
+        <v-split-pane horizontal splitter-size="0px">
           <v-pane size="30px" min-size="30px" max-size="30px">
             <v-title text="基础设置" size="12" style="height: 30px">
               <template #left>
-                <el-button @click="onStretch()" link :style="{ color: theme['color'] }" icon="Fold" size="small"></el-button>
+                <!-- <el-button @click="onStretch()" link icon="Fold" size="small"></el-button> -->
               </template>
             </v-title>
           </v-pane>
           <v-pane size="200px" min-size="200px" max-size="200px">
             <el-scrollbar style="width: 100%; height: 100%; padding: 2px">
               <el-form :model="state.view" label-width="80px" onsubmit="return false;">
-                <el-form-item label="视图编码" prop="VIEW_CODE">
-                  <el-input disabled v-model="state.view.VIEW_CODE">
+                <el-form-item label="视图编码" prop="viewCode" required>
+                  <el-input disabled v-model="state.view.viewCode">
                     <template #suffix>
                       <el-icon class="el-input__icon">
                         <edit />
@@ -31,8 +22,8 @@
                     </template>
                   </el-input>
                 </el-form-item>
-                <el-form-item label="视图名称" prop="VIEW_NAME">
-                  <el-input v-model="state.view.VIEW_NAME">
+                <el-form-item label="视图名称" prop="viewName" required>
+                  <el-input v-model="state.view.viewName">
                     <template #suffix>
                       <el-icon class="el-input__icon">
                         <edit />
@@ -40,16 +31,16 @@
                     </template>
                   </el-input>
                 </el-form-item>
-                <el-form-item label="视图说明" prop="VIEW_DESC">
-                  <el-input type="textarea" :autosize="{ minRows: 2, maxRows: 2 }" v-model="state.view.VIEW_DESC"></el-input>
+                <el-form-item label="视图说明" prop="viewDesc">
+                  <el-input type="textarea" :autosize="{ minRows: 2, maxRows: 2 }" v-model="state.view.viewDesc"></el-input>
                 </el-form-item>
-                <el-form-item label="生效状态" prop="VIEW_STATE">
+                <el-form-item label="生效状态" prop="viewState">
                   <el-switch
                     active-color="#13ce66"
                     inactive-color="#ff4949"
                     active-value="Y"
                     inactive-value="N"
-                    v-model="state.view.VIEW_STATE"
+                    v-model="state.view.viewState"
                   >
                   </el-switch>
                 </el-form-item>
@@ -78,7 +69,7 @@
             >
               <el-table-column prop="i" label="编码" width="150" show-overflow-tooltip />
               <!--<el-table-column prop="layout" label="类型" width="80" show-overflow-tooltip/>-->
-              <el-table-column prop="label" label="名称" show-overflow-tooltip> </el-table-column>
+              <el-table-column prop="modName" label="名称" show-overflow-tooltip> </el-table-column>
               <el-table-column label="操作" fixed="right" width="100">
                 <template #default="scope">
                   <el-button @click="onDelPanel(scope.row)" link type="danger" icon="delete" size="small"></el-button>
@@ -113,25 +104,19 @@
         </v-split-pane>
       </v-pane>
       <v-pane>
-        <v-split-pane
-          horizontal
-          splitter-size="0px"
-          :splitter-color="theme['border-color']"
-          :active-color="theme['background-color']"
-        >
+        <v-split-pane horizontal splitter-size="0px">
           <v-pane size="30px" min-size="30px" max-size="30px">
-            <v-title text="视图设计" size="12" style="height: 30px">
+            <v-title text="视图设计" style="height: 30px">
               <template #left>
                 <el-button
-                  @click="onStretch()"
+                  @click="onStretch"
                   link
-                  :style="{ color: theme['color'] }"
                   :icon="state.sideWidth === state.sideMax ? 'Fold' : 'Expand'"
                   size="small"
                 ></el-button>
               </template>
               <template #right>
-                <el-button @click="onSave()" type="primary" icon="UploadFilled" size="small">保存</el-button>
+                <el-button @click="onSave" type="primary" icon="UploadFilled">保存</el-button>
               </template>
             </v-title>
           </v-pane>
@@ -145,14 +130,13 @@
 </template>
 
 <script setup>
-  import { ref, toRefs, reactive, nextTick, watch, onBeforeUnmount, provide, onMounted, computed } from 'vue'
+  import { ref, reactive, nextTick, onBeforeUnmount, provide, onMounted } from 'vue'
   import { http, tool, func, dom } from '@e-hci/shared--utils'
-  import { findParent, findChild, findIndex } from '../scripts/view-utils.js'
+  import { findParent, findIndex } from '../scripts/view-utils.js'
   import { conv2Panel, conv2Unit } from '../scripts/view-gen.js'
   import ViewCanvas from './view-canvas.vue'
   import ViewConfig from './view-config.vue'
-  import { useTheme, useEventBus } from '@e-hci/shared--hooks'
-  const { theme } = useTheme()
+  import { useEventBus } from '@e-hci/shared--hooks'
   const { $EventBus } = useEventBus()
 
   const props = defineProps({
@@ -160,12 +144,12 @@
       type: Object,
       default: function () {
         return {
-          VIEW_ID: '',
-          VIEW_CODE: '',
-          VIEW_NAME: '',
-          VIEW_STATE: '',
-          VIEW_DESC: '',
-          VIEW_UNIT: [],
+          viewId: '',
+          viewCode: '',
+          viewName: '',
+          viewState: '',
+          viewDesc: '',
+          appViewUnits: [],
           VIEW_PANEL: [],
         }
       },
@@ -206,12 +190,12 @@
       children: [],
     },
     view: {
-      VIEW_ID: '',
-      VIEW_CODE: '',
-      VIEW_NAME: '',
-      VIEW_STATE: '',
-      VIEW_DESC: '',
-      VIEW_UNIT: [],
+      viewId: '',
+      viewCode: '',
+      viewName: '',
+      viewState: '',
+      viewDesc: '',
+      appViewUnits: [],
       VIEW_PANEL: [],
     },
   })
@@ -224,14 +208,14 @@
   //生成视图数据
   const generateView = function (data) {
     for (var k in state.view) {
-      if (k == 'VIEW_UNIT' || k == 'VIEW_PANEL') {
+      if (k == 'appViewUnits' || k == 'VIEW_PANEL') {
         continue
       }
       if (data[k]) {
         state.view[k] = data[k]
       }
     }
-    // VIEW_UNIT ==>  VIEW_PANEL
+    // appViewUnits ==>  VIEW_PANEL
     state.view['VIEW_PANEL'] = conv2Panel(data)
   }
 
@@ -312,6 +296,7 @@
       return
     }
 
+    console.log(`output->state.`, state.panel)
     //判断新增还是修改
     if (state.formType == 'add') {
       if (state.parentPanel) {
@@ -354,13 +339,16 @@
   const onSave = function () {
     let view = {}
     for (var k in state.view) {
-      if (k == 'VIEW_UNIT' || k == 'VIEW_PANEL') {
+      if (k == 'appViewUnits' || k == 'VIEW_PANEL') {
         continue
       }
       view[k] = state.view[k]
     }
-    // VIEW_PANEL ==> VIEW_UNIT
-    view['VIEW_UNIT'] = conv2Unit(state.view)
+    console.log(`output->de`, state.parentPanel)
+    // VIEW_PANEL ==> appViewUnits
+    view['appViewUnits'] = conv2Unit(state.view)
+
+    console.log(`output->view`, view)
     //调父组件保存
     emit('save', view)
   }
@@ -369,11 +357,7 @@
     generateView(props.modelValue)
   }
 
-  onMounted(() => {
-    nextTick(function () {
-      Initializer()
-    })
-  })
+  Initializer()
   onBeforeUnmount(() => {
     //取消订阅
     $EventBus.off('panelClick', panelClickHandler)

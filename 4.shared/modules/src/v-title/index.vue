@@ -28,13 +28,13 @@
     text: [String, undefined],
     icon: {
       type: String,
-      default: ''
+      default: '',
     },
     size: [String, Number],
     style: {
       type: Object,
-      default: {}
-    }
+      default: {},
+    },
   })
 
   onMounted(() => {})

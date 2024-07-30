@@ -8,25 +8,24 @@ export function conv2Panel(data) {
   if (data.appViewUnits) {
     for (let i = 0, len = data['appViewUnits'].length; i < len; i++) {
       const origin = data['appViewUnits'][i]
-      console.log(`output->origin`, origin)
       const panel = {
         id: origin['unitId'],
         i: origin['unitI'],
-        pi: origin['UNIT_PI'],
-        label: origin['UNIT_LABEL'],
-        layout: origin['UNIT_LAYOUT'] || 'singlepanel',
+        pi: origin['unitPi'],
+        label: origin['unitLabel'],
+        layout: origin['unitLayout'] || 'singlepanel',
         x: numberProcessor(origin['unitX']), //适配 vue-grid-layout
         y: numberProcessor(origin['unitY']),
         w: numberProcessor(origin['unitW']),
         h: numberProcessor(origin['unitH']),
-        banner: origin['UNIT_BAR'],
+        banner: origin['unitBar'],
         seqno: origin['unitNo'],
         modId: origin['modId'],
         modName: origin['modName'],
         modPath: origin['modPath'],
-        appCode: origin['APP_CODE'] || 'i-his',
-        showLabel: origin['UNIT_LABEL_SHOW'],
-        labelIcon: origin['UNIT_LABEL_ICON'],
+        appCode: origin['appCode'],
+        showLabel: origin['unitLabelShow'],
+        labelIcon: origin['unitLabelIcon'],
       }
       VIEW_PANEL.push(panel)
     }
@@ -37,6 +36,7 @@ export function isNum(num) {
   return !isNaN(parseFloat(num)) && isFinite(num)
 }
 export function numberProcessor(val) {
+  if (!val) return
   if (isNum(val)) {
     val = parseFloat(val)
   }
@@ -47,27 +47,27 @@ export function numberProcessor(val) {
 export function conv2Unit(data) {
   const panelAry = tool.tree2List(JSON.parse(JSON.stringify(data['VIEW_PANEL'])))
   //转换成对应表字段
-  const VIEW_UNIT = []
+  const appViewUnits = []
   for (let i = 0; i < panelAry.length; i++) {
     const panel = panelAry[i]
     const unit = {
-      UNIT_VIEW_CODE: data['VIEW_CODE'], //使用VIEW_CODE关联
-      UNIT_ID: panel.id,
-      UNIT_LABEL: panel.label,
-      UNIT_LABEL_SHOW: panel.showLabel,
-      UNIT_LABEL_ICON: panel.labelIcon,
-      UNIT_LAYOUT: panel.layout /*drawpanel tabpanel singlepanel*/,
-      UNIT_PI: panel.pi,
-      UNIT_I: panel.i,
+      viewCode: data['viewCode'], //使用VIEW_CODE关联
+      unitId: panel.id,
+      unitLabel: panel.label,
+      unitLabelShow: panel.showLabel,
+      unitLabelIcon: panel.labelIcon,
+      unitLayout: panel.layout /*drawpanel tabpanel singlepanel*/,
+      unitPi: panel.pi,
+      unitI: panel.i,
       unitX: panel.x,
       unitY: panel.y,
       unitW: panel.w,
       unitH: panel.h,
-      UNIT_MOD_ID: panel.modId,
-      UNIT_NO: panel.seqno,
-      UNIT_BAR: panel.banner,
+      modId: panel.modId,
+      unitNo: panel.seqno,
+      unitBar: panel.banner,
     }
-    VIEW_UNIT.push(unit)
+    appViewUnits.push(unit)
   }
-  return VIEW_UNIT
+  return appViewUnits
 }

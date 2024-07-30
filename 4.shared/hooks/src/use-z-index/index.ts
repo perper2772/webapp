@@ -4,7 +4,7 @@ import { computed, getCurrentInstance, inject, ref, unref } from 'vue'
 import type { InjectionKey, Ref } from 'vue'
 
 const zIndex = ref(0)
-export const defaultInitialZIndex = 2000
+export const defaultInitialZIndex = 200
 
 export const zIndexContextKey: InjectionKey<Ref<number | undefined>> = Symbol('zIndexContextKey')
 

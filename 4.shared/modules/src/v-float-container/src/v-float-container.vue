@@ -1,11 +1,12 @@
 <template>
-  <div ref="float" class="v-float-container flex-column" :target="state.target" :style="state.fix" id="v-float-container">
+  <div ref="float" class="v-float-container flex-column" :style="state.fix" id="v-float-container">
     <slot></slot>
   </div>
 </template>
 
 <script setup>
   import { ref, reactive, getCurrentInstance, onMounted, onUnmounted, watch, nextTick } from 'vue'
+  import { useZIndex } from '@e-hci/shared--hooks'
 
   defineOptions({ name: 'v-float-container' })
 
@@ -21,6 +22,11 @@
     target: props.target,
     fix: { left: '0px', top: '45px', width: props.width + 'px', height: props.height + 'px' },
   })
+
+  const { nextZIndex } = useZIndex()
+
+  const zIndex = ref(nextZIndex())
+
   watch(
     () => props.target,
     (value, prevValue) => {
@@ -152,14 +158,18 @@
   })
 
   onUnmounted(() => {})
+  console.log('nextZIndex', zIndex)
 </script>
 
 <style scoped rel="stylesheet/scss" lang="scss">
   .v-float-container {
     background-color: #fff;
     position: absolute;
-    z-index: 100;
+    z-index: v-bind('zIndex');
     box-shadow: 0px 0px 4px rgb(0 0 0 / 35%);
     border-radius: 4px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
   }
 </style>
