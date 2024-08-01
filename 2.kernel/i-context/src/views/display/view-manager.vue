@@ -132,16 +132,16 @@
   }
 
   const onDel = function (row) {
-    _this.$tool
+    tool
       .confirm('确定删除')
       .then(() => {
         const url = APP_GLOBAL.API['BASE']['app-view-delete']
         _this.$http.requestJSON('post', url, [row.viewId]).then((res) => {
           if (res.data) {
-            _this.$tool.message(res.message, 'success')
+            tool.message(res.message, 'success')
             onQuery()
           } else {
-            _this.$tool.message(res.message, 'error')
+            tool.message(res.message, 'error')
           }
         })
       })
