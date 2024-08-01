@@ -53,6 +53,7 @@
   import ViewMask from './view-mask.vue'
   import { VIcon } from '@e-hci/shared--modules'
   import microApp from '@micro-zoe/micro-app'
+  import { ElMessage } from 'element-plus'
   import {
     MA_SET_DATA,
     MA_SET_NAV,
@@ -132,6 +133,8 @@
               )
             )
           })
+        } else {
+          ElMessage.warning(`请先配置子应用的 appCode`)
         }
       }
     } else {
@@ -142,6 +145,7 @@
         state.appUrl = APP_GLOBAL.ENV.PRO[state.data.appCode]
       }
       state.microAppId = microAppId
+      if (!microAppId) ElMessage.warning(`请先配置子应用的 appCode`)
     }
     nextTick(function () {
       // state.zIndex = dom.getMaxZIndex()
@@ -197,10 +201,8 @@
     console.log(state.data.appCode + '加载出错了')
   }
 
-  onMounted(() => {
-    state.data = props.modelValue
-    renderComponent()
-  })
+  state.data = props.modelValue
+  renderComponent()
   onBeforeUnmount(() => {})
 </script>
 <style lang="scss" scoped>

@@ -332,7 +332,7 @@
 
     _this.$http.requestJSON('post', url, state.WF_Form).then((response) => {
       if (response.data) {
-        _this.$util.message(response.message, 'success')
+        tool.message(response.message, 'success')
         state.FormVisible = false
         onQuery()
       }
@@ -340,14 +340,14 @@
   }
 
   const onDelete = function (row) {
-    _this.$util
+    tool
       .confirm('确定删除')
       .then(() => {
         const url = APP_GLOBAL.API['BASE']['work-flow-delete']
 
         _this.$http.requestJSON('post', url, [row.wfId]).then((res) => {
           if (res.data) {
-            _this.$util.message(res.message, 'success')
+            tool.message(res.message, 'success')
             onQuery()
           }
         })
@@ -434,7 +434,7 @@
       .requestJSON('post', url, params)
       .then((res) => {
         if (res.data) {
-          _this.$util.message(res.message, 'success')
+          tool.message(res.message, 'success')
           state.MENU_FormVisible = false
           onQueryM()
         }
@@ -445,13 +445,13 @@
   }
 
   const onDelM = function (row) {
-    _this.$util
+    tool
       .confirm('确定删除')
       .then(() => {
         const url = APP_GLOBAL.API['BASE']['work-flow-menu-delete']
         _this.$http.requestJSON('post', url, [row.menuId]).then((res) => {
           if (res.data) {
-            _this.$util.message(res.message, 'success')
+            tool.message(res.message, 'success')
             onQueryM()
           }
         })
@@ -472,7 +472,7 @@
   }
   const rowDblclick = function (row) {
     if (state.MENU_Form['menuId'] == row['menuId']) {
-      _this.$util.message('父级菜单不能为当前编辑菜单', 'error')
+      tool.message('父级菜单不能为当前编辑菜单', 'error')
       return
     }
     state.MENU_Form['menuPid'] = row['menuId']

@@ -31,6 +31,7 @@
   import ViewTabs from './view-tabs.vue'
   import ViewGrid from './view-grid.vue'
   import { useTheme } from '@e-hci/shared--hooks'
+  import { useGlobalStore } from '@e-hci/shared--stores'
   const { theme } = useTheme()
   const adaptor = ref(null)
   const props = defineProps({
@@ -57,12 +58,16 @@
     data: props.data,
   })
 
+  const GlobalStore = useGlobalStore()
+  // 派发当前页面数据给子应用
   watch(
     () => props.data,
     (newVal, oldVal) => {
       state.data = newVal
+
+      GlobalStore.SET_GLOBAL_VAL('route', JSON.parse(JSON.stringify(state.data)))
     },
-    { deep: true }
+    { deep: true, immediate: true }
   )
 </script>
 <style lang="scss" scoped>

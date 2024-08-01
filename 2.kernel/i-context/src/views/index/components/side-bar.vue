@@ -162,42 +162,16 @@
   }
 
   const menuNodeClick = function (data) {
+    state.curId = data.menuCode
     const GlobalStore = useGlobalStore()
     if (data.appView?.appViewUnits?.length > 0) {
-      const its = data.appView?.appViewUnits[0]
-      const path = `./views/` + its.modPath
-      const modules = ViewStore.GET_MODULES()
-
-      const route = {
-        name: data.menuCode,
-        path: '/' + data.menuCode,
-        meta: {
-          title: data.menuName,
-          icon: data.menuIcon,
-          url: its.modPath,
-          canclose: true,
-          openType: data.menuOpen,
-          visible: true,
-          keepAlive: data.menuKeepAlive,
-          view: data,
-          modType: its.modType,
-          modPath: its.modPath,
-        },
-        // component: modules[path],
-      }
-
-      ViewStore.ADD_TAG_VIEWS(route)
       // 设置页签tab打开数量限制
-      // if (ViewStore.GET_TAG_VIEWS().length > 15)
+      // if (ViewStore.GET_TAB_VIEWS().length > 15)
       //   return proxy.$message({ type: 'warning', message: '已超过默认打开页签输量，请关闭一些' })
-      GlobalStore.SET_GLOBAL_VAL('route', route)
-      if (router.hasRoute(data.menuCode)) {
-        router.push({ name: data.menuCode })
-      } else {
-        generateRoute(data.menuCode, {}, null, router)
-      }
+      // GlobalStore.SET_GLOBAL_VAL('route', route)
+
+      generateRoute(data.menuCode, {}, null, router)
     }
-    state.curId = data.menuCode
   }
 
   const filterText = ref()
