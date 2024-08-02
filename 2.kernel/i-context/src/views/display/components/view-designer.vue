@@ -12,8 +12,8 @@
           </v-pane>
           <v-pane size="200px" min-size="200px" max-size="200px">
             <el-scrollbar style="width: 100%; height: 100%; padding: 2px">
-              <el-form :model="state.view" label-width="80px" onsubmit="return false;">
-                <el-form-item label="视图编码" prop="viewCode" required>
+              <el-form ref="viewForm" :model="state.view" label-width="80px" :rules="state.rules">
+                <el-form-item label="视图编码" prop="viewCode">
                   <el-input disabled v-model="state.view.viewCode">
                     <template #suffix>
                       <el-icon class="el-input__icon">
@@ -22,7 +22,7 @@
                     </template>
                   </el-input>
                 </el-form-item>
-                <el-form-item label="视图名称" prop="viewName" required>
+                <el-form-item label="视图名称" prop="viewName">
                   <el-input v-model="state.view.viewName">
                     <template #suffix>
                       <el-icon class="el-input__icon">
@@ -156,6 +156,8 @@
     },
   })
 
+  const viewForm = ref(null)
+
   const sideMin = '0px'
   const sideMax = '400px'
   const sideWidth = '400px'
@@ -169,6 +171,10 @@
     panelVisible: false,
     panel: {},
     parentPanel: null,
+    rules: {
+      viewName: [{ required: true, message: '不能为空', trigger: 'blur,change' }],
+      viewCode: [{ required: true, message: '不能为空', trigger: 'blur,change' }],
+    },
     definePanel: {
       id: '',
       label: '',
@@ -290,13 +296,10 @@
     return false
   }
 
-  const onSavePanel = function () {
+  const onSavePanel = async function () {
     //通过update:modelValue 更新
-    if (!config.value.onSubmit()) {
-      return
-    }
+    if (!(await config.value.onSubmit())) return
 
-    console.log(`output->state.`, state.panel)
     //判断新增还是修改
     if (state.formType == 'add') {
       if (state.parentPanel) {
@@ -337,20 +340,24 @@
   const panelRowChange = function (val) {}
 
   const onSave = function () {
-    let view = {}
-    for (var k in state.view) {
-      if (k == 'appViewUnits' || k == 'VIEW_PANEL') {
-        continue
-      }
-      view[k] = state.view[k]
-    }
-    console.log(`output->de`, state.parentPanel)
-    // VIEW_PANEL ==> appViewUnits
-    view['appViewUnits'] = conv2Unit(state.view)
+    viewForm.value.validate((valid, fields) => {
+      if (valid) {
+        let view = {}
+        for (var k in state.view) {
+          if (k == 'appViewUnits' || k == 'VIEW_PANEL') {
+            continue
+          }
+          view[k] = state.view[k]
+        }
+        // VIEW_PANEL ==> appViewUnits
+        view['appViewUnits'] = conv2Unit(state.view)
 
-    console.log(`output->view`, view)
-    //调父组件保存
-    emit('save', view)
+        //调父组件保存
+        emit('save', view)
+      } else {
+        console.log('error submit!', fields)
+      }
+    })
   }
 
   const Initializer = function () {
