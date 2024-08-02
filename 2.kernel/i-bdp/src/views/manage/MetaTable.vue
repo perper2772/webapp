@@ -216,7 +216,6 @@
 
 <script setup>
   import { reactive, getCurrentInstance, nextTick, onMounted } from 'vue'
-  import { VComboGrid, VWindow } from '@e-hci/shared--modules'
   import { func } from '@e-hci/shared--utils'
   import { JsonStore } from '@e-hci/shared--plugins'
   import MetaTableColumn from './components/MetaTableColumn.vue'
@@ -234,7 +233,7 @@
     wtop: '100px',
     wleft: '100px',
     formInline1: {
-      keyword: ''
+      keyword: '',
     },
     Cur_SC: '',
     SC_Ary: [],
@@ -242,13 +241,13 @@
     SCForm: { SC_ID: '', SC_PID: '', SC_CODE: '', SC_NAME: '' },
     formInline2: {
       keyword: '',
-      TAB_DB: ''
+      TAB_DB: '',
     },
     DB_Ary: [],
     TBForm: { TAB_ID: '', TAB_SC: '', TAB_NAME: '', TAB_CODE: '', TAB_DB: '', TAB_KEY: '', TAB_STATE: '' },
     rules: {
       TAB_NAME: [{ required: true, message: '请输入描述', trigger: 'blur' }],
-      TAB_CODE: [{ required: true, message: '请输入表名', trigger: 'blur' }]
+      TAB_CODE: [{ required: true, message: '请输入表名', trigger: 'blur' }],
     },
     C_Selection: [],
     FormVisible: false,
@@ -260,7 +259,7 @@
     MCFormVisible: false,
     TAB_ID: '',
     filterText: '',
-    Temp_Ary: []
+    Temp_Ary: [],
   })
   const C_SelectionChange = function (selection) {
     state.C_Selection = selection
@@ -297,7 +296,7 @@
         state.ds_sc = ds
         state.SC_Ary = state.ds_sc.root
         state.SC_Tree = tool.conv2Tree(state.SC_Ary, 'SC_ID', 'SC_PID')
-      }
+      },
     })
   }
   const onAddS = function () {
@@ -369,7 +368,7 @@
           } else {
             resolve(false)
           }
-        }
+        },
       })
     })
   }
@@ -420,7 +419,7 @@
       value: state.filterText,
       data: treeArr,
       prop: 'SC_NAME',
-      filter: true
+      filter: true,
     })
   }
   //做数据校验
@@ -445,7 +444,7 @@
       success: function (ds) {
         //store对象
         state.DB_Ary = ds.root
-      }
+      },
     })
   }
   const onQuery = function () {
@@ -471,7 +470,7 @@
         state.TAB_Ary = state.ds_tb.root
         state.D_Total = state.ds_tb.totalCount
         state.CurPage = ds.page //异步处理分页
-      }
+      },
     })
   }
   const onAdd = function () {
@@ -510,7 +509,7 @@
           } else {
             resolve(true)
           }
-        }
+        },
       })
     }).then(
       (response) => {
@@ -557,7 +556,7 @@
         const TAB_ID = row['TAB_ID']
         var sqlAry = [
           "DELETE FROM meta_table_master WHERE TAB_ID ='" + ID + "'",
-          "DELETE FROM meta_table_column WHERE TAB_ID ='" + ID + "'"
+          "DELETE FROM meta_table_column WHERE TAB_ID ='" + ID + "'",
         ]
         _this.$func.executeSQL(sqlAry).then((response) => {
           _this.$util.message(response.message, 'success')

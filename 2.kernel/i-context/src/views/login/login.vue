@@ -106,7 +106,6 @@
   import { User, Lock } from '@element-plus/icons-vue'
   import { vFocus } from '@e-hci/shared--directives'
   import { debounce } from 'lodash-es' //防抖
-  import { VCombogrid } from '@e-hci/shared--modules'
   const router = useRouter()
 
   const { VITE_APP_NAME, VITE_APP_NAME_EN } = import.meta.env
