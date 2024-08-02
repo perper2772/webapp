@@ -7,7 +7,7 @@
             v-model="state.formInline1.keyword"
             style="width: 150px"
             placeholder="关键字"
-            @keyup.enter="onQueryApp()"
+            @keyup.enter="onQueryApp"
           ></el-input>
           <el-button type="primary" style="margin-left: 15px" @click="onQueryApp">查 询</el-button>
           <el-button type="primary" @click="onAddApp">新 增</el-button>
@@ -42,12 +42,12 @@
               <el-form :model="state.App_Form" ref="appform" :rules="state.APP_FormRules" label-width="70px">
                 <el-form-item label="应用编码" prop="appCode">
                   <el-input v-model="state.App_Form.appCode">
-                    <template #suffix> <UnivIcon :value="'el#edit'" /> </template>
+                    <template #suffix> <v-title :value="'el#edit'" /> </template>
                   </el-input>
                 </el-form-item>
                 <el-form-item label="应用名称" prop="appName">
                   <el-input v-model="state.App_Form.appName">
-                    <template #suffix> <UnivIcon :value="'el#edit'" /> </template>
+                    <template #suffix> <v-title :value="'el#edit'" /> </template>
                   </el-input>
                 </el-form-item>
                 <el-form-item label="应用说明" prop="appDesc">
@@ -58,12 +58,12 @@
                     show-word-limit
                     :autosize="{ minRows: 3, maxRows: 3 }"
                   >
-                    <template #suffix> <UnivIcon :value="'el#edit'" /> </template>
+                    <template #suffix> <v-title :value="'el#edit'" /> </template>
                   </el-input>
                 </el-form-item>
                 <el-form-item label="应用排序" prop="appNo">
                   <el-input v-model="state.App_Form.appNo">
-                    <template #suffix> <UnivIcon :value="'el#edit'" /> </template>
+                    <template #suffix> <v-title :value="'el#edit'" /> </template>
                   </el-input>
                 </el-form-item>
                 <el-form-item label="生效状态" prop="appState">
@@ -152,21 +152,21 @@
               <el-form-item label="组件编码" prop="modCode">
                 <el-input disabled v-model="state.Module_Form.modCode">
                   <template #suffix>
-                    <UnivIcon :value="'el#edit'" />
+                    <v-title :value="'el#edit'" />
                   </template>
                 </el-input>
               </el-form-item>
               <el-form-item label="组件名称" prop="modName">
                 <el-input v-model="state.Module_Form.modName">
                   <template #suffix>
-                    <UnivIcon :value="'el#edit'" />
+                    <v-title :value="'el#edit'" />
                   </template>
                 </el-input>
               </el-form-item>
               <el-form-item label="组件路径" prop="modPath">
                 <el-input v-model="state.Module_Form.modPath">
                   <template #suffix>
-                    <UnivIcon :value="'el#edit'" />
+                    <v-title :value="'el#edit'" />
                   </template>
                 </el-input>
               </el-form-item>

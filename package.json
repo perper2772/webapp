@@ -7,6 +7,7 @@
     "preinstall": "npx only-allow pnpm",
     "build": "pnpm --dir ./1.deploy/i-const-deploy run build",
     "dev": "pnpm --dir ./1.deploy/i-const-deploy dev",
+    "build:his": "pnpm --dir ./3.project/i-his run build",
     "prepare": "husky install",
     "lint": "lint-staged --allow-empty"
   },
