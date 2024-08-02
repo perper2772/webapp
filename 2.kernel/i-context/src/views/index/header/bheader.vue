@@ -136,12 +136,12 @@
 
     <!-- 应用设置窗口 -->
     <el-drawer :with-header="false" v-model="state.drawer_change_theme" direction="rtl" size="400px">
-      <AppSetting></AppSetting>
+      <!-- <AppSetting></AppSetting> -->
     </el-drawer>
 
     <!-- 切换角色窗口 -->
     <VWindow v-if="state.UaVisible" v-model="state.UaVisible" title="角色切换" width="45vw">
-      <RolesCard @reset="state.UaVisible = false" />
+      <!-- <RolesCard @reset="state.UaVisible = false" /> -->
     </VWindow>
 
     <!--  修改密码窗口  -->
@@ -169,9 +169,9 @@
   import { ref, computed, reactive, getCurrentInstance, onMounted, nextTick } from 'vue'
   import { useRouter } from 'vue-router'
   import screenfull from 'screenfull'
-  import AppSetting from '../components/AppSetting.vue'
+  // import AppSetting from '../components/AppSetting.vue'
   // import MsgCard from '../../portal/components/MsgCard.vue'
-  import RolesCard from '../components/role-card.vue'
+  // import RolesCard from '../components/role-card.vue'
   import ChangePassword from './ChangePassword.vue'
   import { useViewStore, useAppStore, useSessionStore } from '@e-hci/shared--stores'
   import { func } from '@e-hci/shared--utils'
