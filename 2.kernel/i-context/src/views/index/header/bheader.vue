@@ -136,6 +136,7 @@
 
     <!-- 应用设置窗口 -->
     <el-drawer :with-header="false" v-model="state.drawer_change_theme" direction="rtl" size="400px">
+      666 333333333333333333
       <AppSetting></AppSetting>
     </el-drawer>
 
@@ -172,7 +173,7 @@
   import AppSetting from '../components/AppSetting.vue'
   // import MsgCard from '../../portal/components/MsgCard.vue'
   import RolesCard from '../components/role-card.vue'
-  import ChangePassword from './ChangePassword.vue'
+  import ChangePassword from './components/ChangePassword.vue'
   import { useViewStore, useAppStore, useSessionStore } from '@e-hci/shared--stores'
   import { func } from '@e-hci/shared--utils'
   // import httpSSO from '@/utils/network/v_httpSSO.js'

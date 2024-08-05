@@ -16,8 +16,7 @@ nameSpace('APP_GLOBAL')
 //基础配置
 APP_GLOBAL.CONFIG = {
   NEED_TOKEN: 'N',
-  // BASE_URL: 'http://139.155.74.96:8080/dev/kzkj/hos',
-  BASE_URL: 'http://127.0.0.1:8020/vframe',
+  BASE_URL: 'http://192.168.110.75:9000/kzkj/hos',
   FILE_URL: 'http://127.0.0.1:8020/vframe',
   ORG_CODE: 'X00000000000000',
   ORG_NAME: '四川大学华西医院',

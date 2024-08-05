@@ -3,7 +3,6 @@ import Login from './src/views/login/login.vue'
 import ViewWindow from './src/views/display/view-window.vue'
 
 // 系统框架样式
-export * as layoutScss from './src/styles/index.scss'
 
 /*
 import Flow from './src/views/demo/flow.vue' 

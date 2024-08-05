@@ -63,8 +63,7 @@
 
 <script setup lang="ts">
   import { ref, watch, reactive, onMounted, computed } from 'vue'
-  import { useRouter, useRoute } from 'vue-router'
-  import { VSplitPane, VPane, VWindow } from '@e-hci/shared--modules'
+  import { useRouter } from 'vue-router'
   import { tool, func, getUrlParam } from '@e-hci/shared--utils'
   import { APP_GLOBAL } from '@e-hci/shared--constants'
   import { useViewStore, useAppStore, useSessionStore } from '@e-hci/shared--stores'
@@ -72,8 +71,7 @@
   import SideBar from './components/side-bar.vue'
   import TabsBar from './components/tabs-bar.vue'
   import ViewResolver from '../display/view-resolver.vue'
-  import useTheme from '@e-hci/shared--hooks/src/use-theme'
-  import { generateMenu, generateRoute, initApp } from './index.ts'
+  import { initApp } from './index.ts'
   import { baseHttp } from '@e-hci/shared--installs'
   import Header from './header/header.vue'
 
@@ -185,7 +183,10 @@
     initApp()
   }
 
-  Initializer()
+  onMounted(() => {
+    //初始化全局配置
+    Initializer()
+  })
 </script>
 
 <style lang="scss" scoped>

@@ -1,25 +1,12 @@
 <template>
   <div class="tool-bar flex-row">
     <div class="tool-bar-box">
-      <el-popover placement="bottom" :width="600" trigger="hover">
-        <template #reference>
-          <el-badge is-dot>
-            <el-button :style="{ background: theme.color, color: '#fff' }">
-              <v-icon value="el#Message" :size="'12px'" :color="'#fff'" />
-            </el-button>
-          </el-badge>
-        </template>
-        <div>
-          <MsgCard />
-        </div>
-      </el-popover>
+      <MessageRecord />
     </div>
     <div class="tool-bar-box">
-      <el-popover placement="bottom" :width="600" trigger="hover">
+      <el-popover placement="bottom-end" :width="600" trigger="hover">
         <template #reference>
-          <el-button :style="{ background: theme.color, color: '#fff' }">
-            <v-icon value="el#UserFilled" :size="'12px'" :color="'#fff'" />
-          </el-button>
+          <div class="headers-avatar" :style="{ backgroundImage: 'url(' + state.avatar + ')' }"></div>
         </template>
         <div>
           <LogonCard />
@@ -53,13 +40,10 @@
 
     <!-- 应用设置窗口 -->
     <el-drawer :with-header="false" v-model="state.drawer_change_theme" direction="rtl" size="400px">
-      <!--<AppSetting :height="state.vh"></AppSetting>-->
+      <!-- <AppSetting :height="state.vh"></AppSetting> -->
     </el-drawer>
     <!-- 切换角色窗口 -->
-    <v-window v-if="state.UaVisible" v-model="state.UaVisible" modal :init-height="state.wheight" :init-width="state.wwidth">
-      <template #head>
-        <div>角色切换</div>
-      </template>
+    <v-window v-if="state.UaVisible" v-model="state.UaVisible" height="400px" width="400px" title="角色切换">
       <div class="flex-column" style="width: 100%; height: 100%">
         <RoleCard />
       </div>
@@ -75,8 +59,9 @@
   import useTheme from '@e-hci/shared--hooks/src/use-theme'
   const { theme } = useTheme()
   import { useRouter, useRoute } from 'vue-router'
-
+  // import AppSetting from './AppSetting.vue'
   import LogonCard from './logon-card.vue'
+  import MessageRecord from './messageRecord.vue'
   import MsgCard from './msg-card.vue'
   import RoleCard from './role-card.vue'
 
@@ -90,9 +75,7 @@
     UaVisible: false,
     isFullscreen: false,
     isLock: false,
-    vh: 600,
-    wheight: '400px',
-    wwidth: '400px'
+    vh: '100%',
   })
 
   //锁屏
@@ -117,23 +100,8 @@
         tool.message('已取消!', 'info')
       })
   }
-  const resize = function () {
-    //设置表格和表单高度
-    //获取窗口高度
-    var height = window.innerHeight * 0.6
-    var width = window.innerWidth * 0.5
-    state.wheight = height + 'px'
-    state.wwidth = width + 'px'
-    state.vh = '100%' //window.innerHeight;
-  }
-  onMounted(() => {
-    nextTick(function () {
-      resize()
-    })
-  })
 </script>
-<style scoped src="../../../styles/index.scss" lang="scss"></style>
-<style rel="stylesheet/scss" lang="scss" scoped>
+<style lang="scss" scoped>
   .tool-bar {
     width: 100%;
     height: 100%;
