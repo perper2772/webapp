@@ -106,7 +106,7 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
     },
     build: {
       target: 'esnext',
-      outDir: 'dist',
+      outDir: buildPath || 'dist',
       assetsDir: 'static',
       assetsInlineLimit: 2048,
       cssCodeSplit: true,
