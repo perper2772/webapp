@@ -86,7 +86,7 @@ APP_GLOBAL.ENV.DEV = {
 APP_GLOBAL.ENV.PRO = {
   'basis--i-context': 'http://localhost:4004',
   'demo--i-test': 'http://localhost:4005',
-  'i-his': 'http://localhost:3000',
+  'i-his': 'http://192.168.110.75/base/hos/',
 }
 //注册全局方法
 APP_GLOBAL.FUNC = {}
