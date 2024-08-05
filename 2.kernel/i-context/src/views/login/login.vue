@@ -27,8 +27,7 @@
       <div class="login flex-column">
         <div class="login-title flex-row" :style="{ backgroundImage: 'url(' + state.fromLogo + ')' }"> </div>
         <el-input
-          class="login_input"
-          :style="{ backgroundImage: '../../assets/icon/user.png' }"
+          class="login_input account-user"
           type="text"
           v-model="state.form.USER_CODE"
           placeholder="账号"
@@ -44,7 +43,6 @@
         <!-- @keyup.enter.prevent="handlePsw(3)" -->
         <el-input
           class="login_input password"
-          :style="{ backgroundImage: 'url(' + state.formIcon.pwdIcon + ')' }"
           type="text"
           v-model="state.form.USER_PWD"
           clearable
@@ -67,7 +65,7 @@
           :data="state.UA_Ary"
           :height="250"
           :width="460"
-          :grid-inputIcon="state.formIcon.roleIcon"
+          class="logon-roles"
           autoSelect
           :columns="[
             { prop: 'deptName', title: '科室', width: '120' },
@@ -117,7 +115,6 @@
     initialIndex: 0,
     foucs: null,
     bgAry: APP_GLOBAL.CAROUSEL,
-    logo: APP_GLOBAL.CONFIG.APP_LOGIN_LOGO,
     formIcon: APP_GLOBAL.APP_LOGIN_ICON,
     fromLogo: APP_GLOBAL.CONFIG.APP_NAME_ICON,
     cookieUser: false,
@@ -459,8 +456,17 @@
     }
   }
 
+  .account-user {
+    background-image: url('../../assets/icon/user.png');
+  }
+
   .password {
     -webkit-text-security: disc;
+    background-image: url('../../assets/icon/pwd.png');
+  }
+
+  :deep(.logon-roles .v-com-input-icon) {
+    background-image: url('../../assets/icon/pwd.png');
   }
 
   :deep(.el-input__wrapper) {

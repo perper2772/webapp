@@ -14,8 +14,7 @@
       @input="enterInput"
       :disabled="disabled"
       v-bind="$attrs"
-      class="login_input"
-      :style="{ backgroundImage: 'url(' + state.gridInputIcon + ')' }"
+      class="v-com-input-icon"
     >
       <template #prefix>
         <slot name="prefix"></slot>
@@ -520,6 +519,17 @@
     width: 100%;
     position: relative;
   }
+
+  .v-com-input-icon {
+    background-repeat: no-repeat;
+    background-size: 12px;
+    background-position: 10px center;
+    background-color: #f5f7fa;
+    border-radius: 4px;
+    padding: 4px;
+    background-image: url(v-bind('state.gridInputIcon'));
+  }
+
   .arrow-up {
     transform: rotate(180deg);
   }
@@ -532,14 +542,6 @@
     padding: 4px;
     display: flex;
     justify-content: flex-end;
-  }
-  .login_input {
-    background-repeat: no-repeat;
-    background-size: 12px;
-    background-position: 10px center;
-    background-color: #f5f7fa;
-    border-radius: 4px;
-    padding: 4px;
   }
 
   :deep(.active-row) {
