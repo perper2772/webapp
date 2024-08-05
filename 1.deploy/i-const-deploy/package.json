@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "npm-run-all --parallel dev-main dev-child:*",
     "dev-main": "vite",
+    "dev-child:demo": "pnpm --dir ../../3.project/demo--i-test run dev",
+    "dev-child:his": "pnpm --dir ../../3.project/i-his run dev",
     "build": "vite build",
     "preview": "vite preview"
   }
