@@ -70,3 +70,8 @@ export function addUnit(value?: string | number, defaultUnit = 'px') {
   }
   debugWarn(SCOPE, 'binding value must be a string or number')
 }
+
+export function getMaxZIndex() {
+  let arr = [...document.all].map((e) => +window.getComputedStyle(e).zIndex || 0)
+  return arr.length ? Math.max(...arr) + 1 : 0
+}

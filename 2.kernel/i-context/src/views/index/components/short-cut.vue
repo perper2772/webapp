@@ -22,7 +22,6 @@
         <div style="width: 30px; height: 100%; justify-content: center; align-items: center" class="flex-row">
           <v-icon
             :value="item.MENU_ICON"
-            :size="'12px'"
             :color="state.hoverKey == item.MENU_CODE ? state.hoverStyle.color : state.leaveStyle.color"
           />
         </div>

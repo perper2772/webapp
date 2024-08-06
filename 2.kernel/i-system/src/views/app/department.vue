@@ -143,8 +143,8 @@
                 <el-form-item prop="deptIsOutpatientService">
                   <el-checkbox
                     v-model="state.DepForm.deptIsOutpatientService"
-                    true-label="true"
-                    false-label="false"
+                    true-value="true"
+                    false-value="false"
                     :checked="state.DepForm.deptIsOutpatientService == 'true' ? true : false"
                     class="remember"
                     >门诊
@@ -155,8 +155,8 @@
                 <el-form-item prop="deptIsEmergencyTreatment">
                   <el-checkbox
                     v-model="state.DepForm.deptIsEmergencyTreatment"
-                    true-label="true"
-                    false-label="false"
+                    true-value="true"
+                    false-value="false"
                     :checked="state.DepForm.deptIsEmergencyTreatment == 'true' ? true : false"
                     class="remember"
                     >急诊
@@ -167,8 +167,8 @@
                 <el-form-item prop="deptIsPhysicalExamination">
                   <el-checkbox
                     v-model="state.DepForm.deptIsPhysicalExamination"
-                    true-label="true"
-                    false-label="false"
+                    true-value="true"
+                    false-value="false"
                     :checked="state.DepForm.deptIsPhysicalExamination == 'true' ? true : false"
                     class="remember"
                     >体检
@@ -179,8 +179,8 @@
                 <el-form-item prop="deptIsBeHospitalized">
                   <el-checkbox
                     v-model="state.DepForm.deptIsBeHospitalized"
-                    true-label="true"
-                    false-label="false"
+                    true-value="true"
+                    false-value="false"
                     :checked="state.DepForm.deptIsBeHospitalized == 'true' ? true : false"
                     class="remember"
                     >住院
@@ -207,7 +207,7 @@
             <el-row style="width: 100%">
               <el-col :span="6">
                 <el-form-item prop="isAllLimitsAuthority">
-                  <el-checkbox v-model="state.DepForm.isAllLimitsAuthority" :true-label="1" :false-label="0" class="remember">
+                  <el-checkbox v-model="state.DepForm.isAllLimitsAuthority" :true-value="1" :false-value="0" class="remember">
                   </el-checkbox>
                 </el-form-item>
               </el-col>

@@ -20,8 +20,8 @@ export function MA_INIT_MAIN() {
     //iframeSrc: location.origin, // 设置iframe沙箱中iframe的src地址，默认为子应用所在页面地址
     customProxyDocumentProps: new Map([
       //忽略 document.title 执行
-      ['title', (value) => {}]
-    ])
+      ['title', (value) => {}],
+    ]),
   })
 }
 //初始化子应用数据
@@ -31,7 +31,7 @@ export function MA_SYNC_DATA(microAppId: string) {
     const store = useGlobalStore()
     const data = {
       key: 'SET_GLOBALSTORE',
-      value: store.GET_GLOBAL()
+      value: store.GET_GLOBAL(),
     }
     MA_SET_DATA(microAppId, data, null).then((res) => {
       resolve(res)
@@ -54,7 +54,7 @@ export function MA_SET_NAV(microAppId: string, path: string) {
   return new Promise((resolve, reject) => {
     const data = {
       key: 'SET_NAV_PATH',
-      value: path
+      value: path,
     }
     MA_SET_DATA(microAppId, data, null).then((res) => {
       resolve(res)
@@ -89,7 +89,7 @@ export function MA_WACTH_GLOBALSTORE(microAppId: string) {
     (mutation, state) => {
       const data = {
         key: 'SET_GLOBALSTORE',
-        value: state.GLOBAL
+        value: state.GLOBAL,
       }
       MA_SET_DATA(microAppId, data, null)
     },
@@ -105,5 +105,5 @@ export default {
   MA_SET_NAV,
   MA_WACTH_DATA,
   MA_INIT_ACTION,
-  MA_WACTH_GLOBALSTORE
+  MA_WACTH_GLOBALSTORE,
 }

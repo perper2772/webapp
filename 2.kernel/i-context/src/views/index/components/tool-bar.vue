@@ -40,7 +40,7 @@
 
     <!-- 应用设置窗口 -->
     <el-drawer :with-header="false" v-model="state.drawer_change_theme" direction="rtl" size="400px">
-      <!-- <AppSetting :height="state.vh"></AppSetting> -->
+      <AppSetting :height="state.vh"></AppSetting>
     </el-drawer>
     <!-- 切换角色窗口 -->
     <v-window v-if="state.UaVisible" v-model="state.UaVisible" height="400px" width="400px" title="角色切换">
@@ -59,7 +59,7 @@
   import useTheme from '@e-hci/shared--hooks/src/use-theme'
   const { theme } = useTheme()
   import { useRouter, useRoute } from 'vue-router'
-  // import AppSetting from './AppSetting.vue'
+  import AppSetting from './AppSetting.vue'
   import LogonCard from './logon-card.vue'
   import MessageRecord from './messageRecord.vue'
   import MsgCard from './msg-card.vue'
