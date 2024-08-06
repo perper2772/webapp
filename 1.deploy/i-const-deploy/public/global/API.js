@@ -62,6 +62,21 @@ APP_GLOBAL.API = {
     //基础服务
     'get-count': '/base/sysmgr/get-count', //判断数据重复
 
+    'organiz-query': '/organization/pageList',
+    'organiz-save': '/organization/save',
+    'organiz-delete': '/organization/deleteByIds',
+    'organiz-update': '/organization/updateById',
+    'department-findListByCondition': '/department/findListByCondition', //部门查询
+    'department-listByCondition': '/department/listByCondition', //病区查询（可根据就诊类型、科室属性（临床）查科室）
+    'department-pageByDeptId': '/department/pageByDeptId', //根据科室id查关联病区
+    'department-query': '/department/pageList',
+    'department-getById': '/department/getById', //根据id查询
+    'department-list': '/department/findListByCondition',
+    'department-save': '/department/save',
+    'department-update': '/department/update', //科室信息修改(可修改上级科室)
+    'department-delete': '/department/deleteByIds',
+    'dict-query': '/basic/dictDictionary/getItemList', //字典表查询
+
     'work-flow-menu-delete': '/workFlowMenu/deleteByIds',
     'operateLog-pageList': '/operateLog/pageList',
     'metadata-directory': '/metadataManager/getMetadataDirectory',
@@ -158,7 +173,7 @@ APP_GLOBAL.API = {
     'dyn-module-query': '/base/portal/dyn-module-query', //动态组件查询
     'dyn-module-save': '/base/portal/dyn-module-save', //动态组件保存
     'dyn-module-delete': '/base/portal/dyn-module-delete', //动态组件删除
-    login: '/sysUser/login', // 登录
+
     'login-out': '/sysUser/loginOut', // 登出
     'user-role-query': '/sysUser/getRoleList', // 查询当前用户角色列表
     'user-role-login': '/sysUser/changeDeptLogin', // 切换用户登录
