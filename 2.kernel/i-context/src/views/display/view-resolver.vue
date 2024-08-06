@@ -21,14 +21,13 @@
     renderType: 'V',
     view: {},
   })
-  watch(
-    () => props.modelValue,
-    (newVal, oldVal) => {
-      // state.view = newVal
-      // console.log('viewviewview,', state.view)
-    },
-    { deep: true }
-  )
+  // watch(
+  //   () => props.modelValue,
+  //   (newVal, oldVal) => {
+  //     // state.view = newVal
+  //   },
+  //   { deep: true }
+  // )
   //生成视图数据
   const generateView = function (data) {
     // VIEW_UNIT ==>  VIEW_PANEL

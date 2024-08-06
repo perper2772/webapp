@@ -47,7 +47,7 @@
   </div>
 </template>
 <script setup>
-  import { ref, onMounted, onBeforeUnmount, reactive, markRaw, watch, nextTick, defineAsyncComponent } from 'vue'
+  import { ref, onMounted, onBeforeUnmount, reactive, markRaw, watch, nextTick, defineAsyncComponent, watchEffect } from 'vue'
   import { useViewStore } from '@e-hci/shared--stores'
   import { dom, tool } from '@e-hci/shared--utils'
   import ViewMask from './view-mask.vue'
@@ -104,17 +104,28 @@
       */
       state.data = newVal
     },
-    { deep: true }
+    { immediate: true }
   )
   watch(
     () => state.data.modPath,
     (newVal, oldVal) => {
       renderComponent()
     },
-    { deep: true }
+    { immediate: true }
   )
 
-  const renderComponent = () => {
+  watch(
+    () => route.path,
+    (n, b) => {
+      renderComponent()
+    }
+  )
+
+  // watchEffect(() => {
+  //   console.log(`output->route`, route)
+  // })
+
+  function renderComponent() {
     state.path = state.data.modPath
     //基础应用
     if (!state.data.appCode || state.data.appCode.indexOf('kernel--') != '-1') {
@@ -144,6 +155,12 @@
       } else {
         state.appUrl = APP_GLOBAL.ENV.PRO[state.data.appCode]
       }
+      const items = route.meta.view.appView.appViewUnits.find((it) => it.modPath === state.path)
+
+      console.log(`output->items`, items)
+      // 向子应用发送数据
+      if (items && items.modPath) MA_SET_NAV(state.microAppId, items.modPath)
+
       state.microAppId = microAppId
       if (!microAppId) ElMessage.warning(`请先配置子应用的 appCode`)
     }
@@ -201,7 +218,6 @@
     console.log(state.data.appCode + '加载出错了')
   }
 
-  state.data = props.modelValue
   renderComponent()
   onBeforeUnmount(() => {})
 </script>

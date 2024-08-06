@@ -64,8 +64,6 @@
     () => props.data,
     (newVal, oldVal) => {
       state.data = newVal
-
-      GlobalStore.SET_GLOBAL_VAL('route', JSON.parse(JSON.stringify(state.data)))
     },
     { deep: true, immediate: true }
   )
