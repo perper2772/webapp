@@ -226,14 +226,14 @@
     onUpdated,
     onBeforeUnmount, // 在组件卸载之前执行的函数
     onUnmounted,
-    watch
+    watch,
   } from 'vue'
 
   import { VWindow } from '@e-hci/shared--modules'
   import { http, tool, func } from '@e-hci/shared--utils'
 
   const props = defineProps({
-    User: Object
+    User: Object,
   })
   const { proxy } = getCurrentInstance()
   const _this = proxy
@@ -245,7 +245,7 @@
     C_Selection: [],
     User: props.User,
     formInline: {
-      keyword: ''
+      keyword: '',
     },
     UA_Ary: [],
     UA_Total: 0,
@@ -262,7 +262,7 @@
       AUDIT_CODE: '',
       VALID_DATE: '',
       INVALID_DATE: '',
-      ISDEFAULT: ''
+      ISDEFAULT: '',
     },
     OrgAry: [],
     RoleAry: [],
@@ -271,8 +271,8 @@
     StateAry: [
       { CODE: 'A', NAME: '待审' },
       { CODE: 'V', NAME: '有效' },
-      { CODE: 'I', NAME: '无效' }
-    ] //A/V/I
+      { CODE: 'I', NAME: '无效' },
+    ], //A/V/I
   })
   watch(
     () => props.User,
@@ -290,7 +290,7 @@
     return new Promise((resolve, reject) => {
       const url = APP_GLOBAL.API['BDP']['org-master-query']
       const params = { keyword: '', start: 0, limit: '-1' }
-      return http
+      return _this.$http
         .request('post', url, params)
         .then((response) => {
           state.OrgAry = response.root
@@ -307,7 +307,7 @@
     return new Promise((resolve, reject) => {
       const url = APP_GLOBAL.API['BDP']['org-department-query']
       const params = { keyword: '', org_id: ORG_ID, start: 0, limit: '-1' }
-      http
+      _this.$http
         .request('post', url, params)
         .then((response) => {
           state.DepAry = response.root
@@ -324,7 +324,7 @@
     return new Promise((resolve, reject) => {
       const url = APP_GLOBAL.API['BDP']['org-employee-query']
       const params = { keyword: '', org_id: ORG_ID, start: 0, limit: '-1' }
-      http
+      _this.$http
         .request('post', url, params)
         .then((response) => {
           state.EmplAry = response.root
@@ -340,7 +340,7 @@
   const initRoles = function () {
     const url = APP_GLOBAL.API['BASE']['app-role-query']
     const params = { keyword: '', start: 0, limit: '-1' }
-    return http
+    return _this.$http
       .request('post', url, params)
       .then((response) => {
         state.RoleAry = response.root
@@ -354,7 +354,7 @@
   const onQuery = function () {
     const url = APP_GLOBAL.API['BASE']['user-access-query']
     const params = { user_id: state.User.USER_ID, keyword: state.formInline.keyword, start: 0, limit: '-1' }
-    return http
+    return _this.$http
       .request('post', url, params)
       .then((response) => {
         state.UA_Ary = response.root
@@ -382,7 +382,7 @@
   const onSaveUA = function () {
     const url = APP_GLOBAL.API['BASE']['user-access-save']
     const params = { data: JSON.stringify([state.UAform]) }
-    http
+    _this.$http
       .request('post', url, params)
       .then((res) => {
         if (res.success == true) {
@@ -405,7 +405,7 @@
         let data = [row]
         const url = APP_GLOBAL.API['BASE']['user-access-delete']
         const params = { data: JSON.stringify(data) }
-        http
+        _this.$http
           .request('post', url, params)
           .then((res) => {
             if (res.success == true) {

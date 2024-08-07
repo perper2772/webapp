@@ -77,6 +77,29 @@ APP_GLOBAL.API = {
     'department-delete': '/department/deleteByIds',
     'dict-query': '/basic/dictDictionary/getItemList', //字典表查询
 
+    // deptId = 当前登录科室empType = FH0005.01-医生 FH0005.02-护士
+    'worker-findListByCondition': '/sysWorker/listByCondition', //人员列表（所有医生和护士都可查,公共）
+    'worker-query': '/sysWorker/pageList', //人员列表
+    'worker-pageByCondition': '/sysWorker/pageByCondition', //根据条件分页查询医护信息
+    'worker-update': '/sysWorker/updateById', //人员更新
+    'worker-save': '/sysWorker/saveSysWorker', //人员新增
+    'worker-delete': '/sysWorker/deleteByIds', //人员删除
+
+    'position-query': '/sysPosition/pageList', //职位列表
+    'position-save': '/sysPosition/save', //职位保存
+    'position-update': '/sysPosition/updateById', //职位保存
+    'position-delete': '/sysPosition/deleteByIds', //职位删除
+    'station-query': '/sysStation/pageList', //岗位列表
+    'station-save': '/sysStation/save', //岗位保存
+    'station-update': '/sysStation/updateById', //岗位保存
+    'station-delete': '/sysStation/deleteByIds', //岗位删除
+
+    //职称维护
+    'title-query': '/basic/doctorTitle/getDoctorTitlePage',
+    'title-save': '/basic/doctorTitle/saveDoctorTitle',
+    'title-update': '/basic/doctorTitle/updateDoctorTitle',
+    'title-delete': '/basic/doctorTitle/removeDoctorTitle',
+
     'work-flow-menu-delete': '/workFlowMenu/deleteByIds',
     'operateLog-pageList': '/operateLog/pageList',
     'metadata-directory': '/metadataManager/getMetadataDirectory',
