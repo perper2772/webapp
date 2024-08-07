@@ -81,12 +81,14 @@ APP_GLOBAL.ENV.DEV = {
   'basis--i-context': 'http://localhost:3080',
   'demo--i-test': 'http://localhost:3081',
   'i-his': 'http://localhost:3098',
+  'i-emr': 'http://localhost:3099',
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {
   'basis--i-context': 'http://localhost:4004',
   'demo--i-test': 'http://localhost:4005',
   'i-his': 'http://192.168.110.75/base/hos/',
+  'i-emr': 'http://192.168.110.75/cadev/',
 }
 //注册全局方法
 APP_GLOBAL.FUNC = {}
