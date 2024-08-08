@@ -95,7 +95,7 @@
                     align-items: center;
                   "
                 >
-                  <UnivIcon :value="node.data.menuIcon" />
+                  <v-icon :value="node.data.menuIcon" />
                   <span style="display: inline-block; width: 2px"></span>
                   <span style="display: inline-block">{{ node.data.menuName }}</span>
                 </div>

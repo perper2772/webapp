@@ -75,7 +75,7 @@
           <el-table-column prop="menuNo" label="序号" width="60"></el-table-column>
           <el-table-column prop="menuIcon" label="图标">
             <template #default="scope">
-              <UnivIcon :value="scope.row['menuIcon']" size="16px" :color="theme.color" />
+              <v-icon :value="scope.row['menuIcon']" size="16px" :color="theme.color" />
             </template>
           </el-table-column>
           <el-table-column label="操作" fixed="right" width="120">

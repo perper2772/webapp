@@ -7,7 +7,7 @@
   >
     <el-popover :visible="state.visible" placement="bottom" :width="300" trigger="click" popper-style="padding:0px;">
       <template #reference>
-        <UnivIcon :value="state.value" :size="state.size" :color="state.color" />
+        <v-icon :value="state.value" :size="state.size" :color="state.color" />
       </template>
       <template #default>
         <div class="flex-column" style="width: 100%; max-height: 320px; height: auto">
@@ -24,7 +24,7 @@
           </div>
           <div style="width: 100%; height: calc(100% - 32px)" class="flex-row icon-list">
             <div class="icon-item border" @click="select($event, item)" v-for="(item, index) in state.ICON_Ary" :key="index">
-              <UnivIcon :value="item.type + '#' + item.value" :size="state.size" :color="state.color" :title="item.name" />
+              <v-icon :value="item.type + '#' + item.value" :size="state.size" :color="state.color" :title="item.name" />
             </div>
           </div>
         </div>

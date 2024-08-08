@@ -32,9 +32,7 @@ npx prettier --write "src/**/*.vue"
 
 ```
  cd 3.project
- mkdir i-his
- cd i-his
- git clone git@github.com/i-his.git
+ git clone git@github.com/I-HOS.git
 ```
 
 ```
