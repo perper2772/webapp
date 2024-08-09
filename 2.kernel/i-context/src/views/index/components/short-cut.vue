@@ -122,7 +122,7 @@
   import { useRouter, useRoute } from 'vue-router'
   import { http, tool, func } from '@e-hci/shared--utils'
   import { VWindow, VIcon } from '@e-hci/shared--modules'
-  import { generateRoute } from '../index.ts'
+  import { generateRoute } from '../../../router/index'
   import useTheme from '@e-hci/shared--hooks/src/use-theme'
   const { theme } = useTheme()
   const router = useRouter()

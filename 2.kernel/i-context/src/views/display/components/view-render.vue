@@ -63,9 +63,9 @@
     MA_WACTH_GLOBALSTORE,
   } from '@e-hci/shared--hooks/src/use-microapp'
 
-  import { useTheme } from '@e-hci/shared--hooks'
   const ViewStore = useViewStore()
   import { useRoute } from 'vue-router'
+  import { routeJump } from '../../../router'
   //根据路由获取 keep-alive
   const route = useRoute()
 
@@ -94,18 +94,6 @@
     microAppId: '',
   })
 
-  watch(
-    () => props.modelValue,
-    (newVal, oldVal) => {
-      /*
-      if(newVal.modPath != state.data.modPath){
-        renderComponent()
-      }
-      */
-      state.data = newVal
-    },
-    { immediate: true }
-  )
   watch(
     () => state.data.modPath,
     (newVal, oldVal) => {
@@ -145,7 +133,7 @@
             )
           })
         } else {
-          ElMessage.warning(`请先配置子应用的 appCode`)
+          // ElMessage.warning(`请先配置子应用的 appCode`)
         }
       }
     } else {
@@ -200,6 +188,10 @@
   //监听子应用发送的数据
   const dataListener = function (data) {
     console.log('来自' + state.data.appCode + '的数据', data)
+
+    if (data.type === 'ROUTEJUMP') {
+      routeJump(data.value)
+    }
   }
 
   const handleUnmount = function () {
