@@ -101,194 +101,72 @@ const generateKV = (data: []) => {
   return kv
 }
 
-export const formationRoute = (item, query = {}) => {
-  const ViewStore = useViewStore()
-  const modules = ViewStore.GET_MODULES()
-
-  // query为动态生成诊疗页面
-  let canclose = true
-  const { pathId, titleName } = query || {}
-
-  const path = `./views/` + item.appView?.appViewUnits[0].modPath
-  let route = {
-    code: item.menuCode + (pathId || ''),
-    name: item.menuCode + (pathId || ''),
-    path: '/' + item.menuCode + (pathId ? '/' + pathId : ''),
-    meta: {
-      title: (titleName || '') + item.menuName,
-      icon: item.menuIcon,
-      url: item.appView?.appViewUnits[0].modPath,
-      canclose: canclose,
-      keepAlive: true, // item.menuKeepAlive,
-      openType: item.menuOpen,
-      visible: true,
-      view: item,
-      viewLplan: item.appView?.viewLplan,
-      ...query,
-    },
-    component: () => import('../display/view-resolver.vue'),
-  }
-
-  return route
+/**
+ * 根据用户系统配置，设置配置
+ * 主题颜色
+ */
+export function themeColorSet(color) {
+  if (!color) return
+  const root = document.documentElement
+  // 修改 --theme-color 变量的值
+  root.style.setProperty('--theme-color', color)
+  root.style.setProperty('--v-primary-backgroud-color', color)
+  // element-plus 主题颜色
+  root.style.setProperty('--el-color-primary', color)
 }
 
-//动态生成路由
-export function generateRoute(code: string, query = {}, keepAlive: boolean, router: any) {
-  const ViewStore = useViewStore()
-  const menuKV = ViewStore.GET_KV()
-  new Promise((resolve, reject) => {
-    if (!menuKV[code]) return console.warn('不存在路由配置:', code)
+/**
+ * 根据用户系统配置，设置字体大小
+ */
+export function themeFontSizeSet(fontSize) {
+  if (!fontSize) return
+  console.log(`output->fontSize`, fontSize)
+  const root = document.documentElement
+  root.style.setProperty('--theme-font-size', fontSize)
+  root.style.setProperty('--el-font-size-extra-small', fontSize)
+  root.style.setProperty('--el-font-size-extra-small', fontSize)
+  root.style.setProperty('--el-font-size-base', fontSize)
+  root.style.setProperty('--v-base-font-size', fontSize)
 
-    const route = formationRoute(menuKV[code], query)
-
-    // 页面是否单独展示
-    if (getUrlParam('system')) {
-      router.addRoute('index', route)
-    }
-
-    if (router.hasRoute(code)) {
-      resolve(route)
-    } else {
-      //新窗口添加根路由
-      if (route.meta.openType == 'WIN') {
-        route.name = 'ViewWindow'
-        route.path = '/ViewWindow'
-        router.addRoute(route)
-      } else {
-        router.addRoute('index', route)
-      }
-      resolve(route)
-    }
-  })
-    .then((route: any) => {
-      //页签
-      if (route.meta.openType == 'VF') {
-        ViewStore.ADD_TAB_VIEWS(route)
-        router.push({ name: route.code })
-      }
-      //弹窗
-      if (route.meta.openType == 'WIN') {
-        ViewStore.ADD_WIN_VIEWS(route)
-      }
-      //新窗口
-      if (route.meta.openType == 'BRO') {
-        //地址需要处理
-        const url = router.resolve(route)
-        let _url = url.href
-        let _title = route.meta.title
-        let _width = window.screen.availWidth * 0.9
-        let _height = window.screen.availHeight * 0.8
-        let iTop = (window.screen.availHeight - 10 - _height) / 2
-        let iLeft = (window.screen.availWidth - 10 - _width) / 2
-        window.open(
-          _url,
-          _title,
-          'height=' +
-            _height +
-            ',,innerHeight=' +
-            _height +
-            ',width=' +
-            _width +
-            ',innerWidth=' +
-            _width +
-            ',top=' +
-            iTop +
-            ',left=' +
-            iLeft +
-            ',resizable=yes,scrollbars=yes'
-        )
-      }
-    })
-    .catch((err) => {
-      console.log(err)
-    })
+  root.style.setProperty('--el-component-size-large', `calc(${fontSize} * 1.8)`)
 }
 
-// //动态生成路由
-// export function generateRoute(code: string, query = {}, keepAlive: boolean, router: any) {
+/**
+ * 根据用户系统配置，设置主题
+ */
+export function themeConfigSet(theme) {
+  // 设置主题色
+  themeColorSet(theme?.color)
 
-//   const ViewStore = useViewStore()
-//   const menuKV = ViewStore.GET_KV()
-//   if (!menuKV[code]) return console.warn('不存在路由配置:', code)
+  // 设置字体大小
+  themeFontSizeSet(theme?.fontSize)
+}
 
-//   console.log(`outprouterut->r`,router)
-//   console.log(`output->r`,code)
-//   const route = formationRoute(menuKV[code], query)
+/**
+ *
+ * @param {evnet} e
+ * 系统离开弹框
+ * @returns
+ */
+export function unloadFunction(e) {
+  // Cancel the unload process
+  e.preventDefault()
+  // Standard-compliant browsers
+  e.returnValue = ''
+  // For older browsers
+  return ''
+}
 
-//   // 页面是否单独展示
-//   if (getUrlParam('system')) {
-//     router.addRoute('index', route)
-//   }
+/**
+ * 新增系统取消弹框
+ */
+export function addUnloadEvent() {
+  window.addEventListener('beforeunload', unloadFunction)
+}
 
-//   if (router.hasRoute(code)) {
-//     resolveRoute(route, query, router)
-//   } else {
-//     //新窗口添加根路由
-//     if (route.meta.openType == 'NW') {
-//       route.name = 'NewWindow'
-//       route.path = '/NewWindow'
-//       //route.query={origin:tool.EncryptB64(JSON.stringify(route.meta.view))}
-//       router.addRoute(route)
-//     } else {
-//       console.log('route', route.meta.viewLplan)
-//       if (route.meta.viewLplan && route.meta.viewLplan !== 'single') {
-//         router.addRoute('view_render', route)
-//       } else {
-//         router.addRoute('index', route)
-//       }
-//     }
-//     resolveRoute(route, query, router)
-//   }
-// }
-
-// const resolveRoute = (route, query, router) => {
-//   const ViewStore = useViewStore()
-
-//   //页签
-//   if (route.meta.openType == 'VF') {
-//     // route 就是 当前页面 则无需跳转
-//     let _route = router.currentRoute.value
-//     if (_route.name === route.name && JSON.stringify(query) === JSON.stringify(_route.query)) return
-
-//     ViewStore.ADD_TAG_VIEWS(route)
-//     const isSystem = getUrlParam('system')
-
-//     if (isSystem) {
-//       router.push(_route.fullPath)
-//     } else {
-//       router.push({ name: route.code, query })
-//     }
-//   }
-//   //弹窗
-//   if (route.meta.openType == 'VW') {
-//     ViewStore.ADD_VW_VIEWS(route)
-//   }
-//   //新窗口
-//   if (route.meta.openType == 'NW') {
-//     //地址需要处理
-//     const url = router.resolve(route)
-//     let _url = url.href
-//     let _title = route.meta.title
-//     let _width = window.screen.availWidth * 0.9
-//     let _height = window.screen.availHeight * 0.8
-//     let iTop = (window.screen.availHeight - 10 - _height) / 2
-//     let iLeft = (window.screen.availWidth - 10 - _width) / 2
-//     window.open(
-//       _url,
-//       _title,
-//       'height=' +
-//         _height +
-//         ',,innerHeight=' +
-//         _height +
-//         ',width=' +
-//         _width +
-//         ',innerWidth=' +
-//         _width +
-//         ',top=' +
-//         iTop +
-//         ',left=' +
-//         iLeft +
-//         ',resizable=yes,scrollbars=yes'
-//     )
-//   }
-// }
+/**
+ * 注销系统取消弹框事件
+ */
+export function removeLoadEvent() {
+  window.removeEventListener('beforeunload', unloadFunction)
+}

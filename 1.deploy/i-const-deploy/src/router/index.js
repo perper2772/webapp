@@ -6,20 +6,24 @@ import { Index, Login, ViewWindow } from '@e-hci/kernel--i-context'
 //ViewManager
 import { useSessionStore } from '@e-hci/shared--stores'
 import { func } from '@e-hci/shared--utils'
+import { createBaseRouter } from '@e-hci/kernel--i-context'
+
+const login = Login //Login ViewManager
 
 // 简单配置  进度条
 NProgress.inc(0.2)
 NProgress.configure({ easing: 'ease', speed: 500, showSpinner: true })
+const router = createBaseRouter()
 const constRouter = [
   {
     path: '',
     name: 'index',
-    redirect: '/index' //默认
+    redirect: '/index', // 默认
   },
   {
     path: '/login',
     name: 'login',
-    component: Login //Login ViewManager
+    component: login, //Login ViewManager
   },
   {
     path: '/index',
@@ -36,18 +40,17 @@ const constRouter = [
         }
       }
       */
-    ]
+    ],
   },
   {
     path: '/ViewWindow', //新窗口需要一个能匹配的路由
     name: 'ViewWindow',
-    component: ViewWindow
-  }
+    component: ViewWindow,
+  },
 ]
 
-const router = createRouter({
-  history: createWebHashHistory(),
-  routes: constRouter
+constRouter.forEach((item) => {
+  router.addRoute(item.name, item)
 })
 
 router.beforeEach((to, from, next) => {

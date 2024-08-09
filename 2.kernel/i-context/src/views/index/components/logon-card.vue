@@ -7,24 +7,24 @@
       <div class="flex-row user-action">
         <el-tooltip content="用户信息" placement="bottom">
           <el-button @click="initUser" :style="{ color: '#fff', width: '50px', 'margin-left': '0px' }">
-            <v-icon value="el#Edit" :color="'#fff'" />
+            <v-icon value="el#Edit" />
           </el-button>
         </el-tooltip>
         <el-tooltip content="切换科室" placement="bottom">
           <el-button @click="initAccess" :style="{ color: '#fff', width: '50px', 'margin-left': '0px' }">
-            <v-icon value="el#Expand" :color="'#fff'" />
+            <v-icon value="el#Expand" />
           </el-button>
         </el-tooltip>
       </div>
     </div>
     <div class="flex-column" style="width: calc(100% - 120px); padding: 4px">
-      <el-row :gutter="20">
-        <el-col :label="item.label" :span="12" label-width="100px" v-for="(item, index) in state.data">
+      <vunivForm>
+        <vunivFormItem :label="item.label" width="50%" label-width="80px" v-for="(item, index) in state.data">
           <el-tooltip :content="item.value" placement="bottom">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ item.value }}</span>
           </el-tooltip>
-        </el-col>
-      </el-row>
+        </vunivFormItem>
+      </vunivForm>
     </div>
     <!-- 切换角色窗口 -->
     <VWindow v-if="state.AccessVisible" v-model="state.AccessVisible" height="400px" width="888px" title="切换科室">
@@ -99,5 +99,22 @@
     justify-content: space-around;
     align-items: flex-start;
     flex-wrap: wrap;
+  }
+  .el-border {
+    border: 1px solid var(--thene-color);
+  }
+  .el-border:hover {
+    border: 1px solid var(--primary-color);
+  }
+  .el-border:active {
+    border: 1px solid var(--primary-color);
+  }
+  .el-border:disabled {
+    border: 1px solid var(--thene-color);
+  }
+  .el-border:disabled:hover {
+    border: 1px solid var(--thene-color);
+  }
+  .el-border:disabled:active {
   }
 </style>
