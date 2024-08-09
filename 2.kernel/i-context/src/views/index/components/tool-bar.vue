@@ -58,7 +58,7 @@
     >
       <div class="headers-right-box">
         <el-tooltip content="切换角色" placement="left-start">
-          <el-button text @click="initUA" :style="{ color: theme.color, padding: '0' }">
+          <el-button text @click="initUA" :style="{ padding: '0' }">
             <v-icon value="el#UserFilled" :size="'18px'" />
             <span class="headers-right-box-msg">切换角色</span>
           </el-button>
@@ -67,7 +67,7 @@
       <!-- 应用设置 -->
       <div class="headers-right-box">
         <el-tooltip content="应用设置" placement="left-start">
-          <el-button text @click="state.drawer_change_theme = true" :style="{ color: theme.color, padding: '0' }">
+          <el-button text @click="state.drawer_change_theme = true" :style="{ padding: '0' }">
             <v-icon value="el#Setting" :size="'18px'" />
             <span class="headers-right-box-msg">应用设置</span>
           </el-button>
@@ -76,11 +76,11 @@
       <!-- 用户锁屏 -->
       <div class="headers-right-box">
         <el-tooltip content="用户锁屏" placement="left-start">
-          <el-button text v-if="state.isLock == false" @click="lockwindow" :style="{ color: theme.color, padding: '0' }">
+          <el-button text v-if="state.isLock == false" @click="lockwindow" :style="{ padding: '0' }">
             <v-icon value="el#Unlock" :size="'18px'" />
             <span class="headers-right-box-msg">用户锁屏</span>
           </el-button>
-          <el-button text v-if="state.isLock == true" @click="lockwindow" :style="{ color: theme.color, padding: '0' }">
+          <el-button text v-if="state.isLock == true" @click="lockwindow" :style="{ padding: '0' }">
             <v-icon value="el#Lock" :size="'18px'" />
             <span class="headers-right-box-msg">用户解屏</span>
           </el-button>
@@ -90,7 +90,7 @@
       <!-- 修改密码 -->
       <div class="headers-right-box">
         <el-tooltip content="修改密码" placement="left-start">
-          <el-button text @click="state.isChangePassword = true" :style="{ color: theme.color, padding: '0' }">
+          <el-button text @click="state.isChangePassword = true" :style="{ padding: '0' }">
             <v-icon value="el#Lock" :size="'18px'" />
             <span class="headers-right-box-msg">修改密码</span>
           </el-button>
@@ -99,7 +99,7 @@
       <!-- 计算器 -->
       <div class="headers-right-box">
         <el-tooltip content="计算器" placement="left-start">
-          <el-button text @click="state.calcVisible = true" :style="{ color: theme.color, padding: '0' }">
+          <el-button text @click="state.calcVisible = true" :style="{ padding: '0' }">
             <v-icon value="el#Tickets" :size="'18px'" />
             <span class="headers-right-box-msg" style="padding-right: 13px">计算器</span>
           </el-button>
@@ -127,6 +127,21 @@
         <RoleCard />
       </div>
     </v-window>
+
+    <!--  修改密码窗口  -->
+    <VWindow v-if="state.isChangePassword" v-model="state.isChangePassword" title="修改密码">
+      <ChangePassword @hideChangePassword="state.isChangePassword = false"></ChangePassword>
+    </VWindow>
+
+    <!-- 计算器 -->
+    <v-calc
+      :visible="state.calcVisible"
+      @closeCalculator="
+        (flag) => {
+          state.calcVisible = flag
+        }
+      "
+    />
   </div>
 </template>
 
@@ -143,6 +158,7 @@
   import MessageRecord from './messageRecord.vue'
   import MsgCard from './msg-card.vue'
   import RoleCard from './role-card.vue'
+  import ChangePassword from './ChangePassword.vue'
 
   const router = useRouter()
   const curRoute = useRoute()
@@ -155,8 +171,12 @@
     isFullscreen: false,
     isLock: false,
     vh: '100%',
+    isChangePassword: false,
     isHeadDropDown: false,
+    isLock: false,
     avatar: APP_GLOBAL.CONFIG.AVATAR,
+    isHeadDropDown: false,
+    calcVisible: false,
   })
 
   const LOGON = computed(() => func.GET_LOGON())
