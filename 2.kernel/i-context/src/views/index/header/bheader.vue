@@ -46,7 +46,7 @@
           marginRight: '10px',
         }"
       >
-        <UnivIcon value="el#arrow-down" :size="'12px'" color="#606266" />
+        <v-icon value="el#arrow-down" :size="'12px'" color="#606266" />
       </el-button>
     </div>
 
@@ -64,7 +64,7 @@
         <el-popover placement="left-start" :width="600" trigger="hover">
           <template #reference>
             <el-button text :style="{ color: theme.color, padding: '0' }">
-              <UnivIcon value="el#UserFilled" :size="'18px'" :color="theme.color" />
+              <v-icon value="el#UserFilled" :size="'18px'" :color="theme.color" />
               <span class="headers-right-box-msg">切换角色</span>
             </el-button>
           </template>
@@ -76,7 +76,7 @@
       <div class="headers-right-box">
         <el-tooltip content="切换角色" placement="left-start">
           <el-button text @click="initUA" :style="{ color: theme.color, padding: '0' }">
-            <UnivIcon value="el#UserFilled" :size="'18px'" :color="theme.color" />
+            <v-icon value="el#UserFilled" :size="'18px'" :color="theme.color" />
             <span class="headers-right-box-msg">切换角色</span>
           </el-button>
         </el-tooltip>
@@ -85,7 +85,7 @@
       <div class="headers-right-box">
         <el-tooltip content="应用设置" placement="left-start">
           <el-button text @click="state.drawer_change_theme = true" :style="{ color: theme.color, padding: '0' }">
-            <UnivIcon value="el#Setting" :size="'18px'" :color="theme.color" />
+            <v-icon value="el#Setting" :size="'18px'" :color="theme.color" />
             <span class="headers-right-box-msg">应用设置</span>
           </el-button>
         </el-tooltip>
@@ -94,11 +94,11 @@
       <div class="headers-right-box">
         <el-tooltip content="用户锁屏" placement="left-start">
           <el-button text v-if="state.isLock == false" @click="lockwindow" :style="{ color: theme.color, padding: '0' }">
-            <UnivIcon value="el#Unlock" :size="'18px'" :color="theme.color" />
+            <v-icon value="el#Unlock" :size="'18px'" :color="theme.color" />
             <span class="headers-right-box-msg">用户锁屏</span>
           </el-button>
           <el-button text v-if="state.isLock == true" @click="lockwindow" :style="{ color: theme.color, padding: '0' }">
-            <UnivIcon value="el#Lock" :size="'18px'" :color="theme.color" />
+            <v-icon value="el#Lock" :size="'18px'" :color="theme.color" />
             <span class="headers-right-box-msg">用户解屏</span>
           </el-button>
         </el-tooltip>
@@ -108,7 +108,7 @@
       <div class="headers-right-box">
         <el-tooltip content="修改密码" placement="left-start">
           <el-button text @click="state.isChangePassword = true" :style="{ color: theme.color, padding: '0' }">
-            <UnivIcon value="el#Lock" :size="'18px'" :color="theme.color" />
+            <v-icon value="el#Lock" :size="'18px'" :color="theme.color" />
             <span class="headers-right-box-msg">修改密码</span>
           </el-button>
         </el-tooltip>
@@ -117,7 +117,7 @@
       <div class="headers-right-box">
         <el-tooltip content="计算器" placement="left-start">
           <el-button text @click="state.calcVisible = true" :style="{ color: theme.color, padding: '0' }">
-            <UnivIcon value="el#Tickets" :size="'18px'" :color="theme.color" />
+            <v-icon value="el#Tickets" :size="'18px'" :color="theme.color" />
             <span class="headers-right-box-msg" style="padding-right: 13px">计算器</span>
           </el-button>
         </el-tooltip>
@@ -127,7 +127,7 @@
       <div class="headers-right-box">
         <el-tooltip content="退出系统" placement="left-start">
           <el-button text @click="logout" :style="{ color: theme.color, padding: '0' }">
-            <UnivIcon value="el#SwitchButton" :size="'18px'" :color="theme.color" />
+            <v-icon value="el#SwitchButton" :size="'18px'" :color="theme.color" />
             <span class="headers-right-box-msg">退出系统</span>
           </el-button>
         </el-tooltip>

@@ -7,6 +7,7 @@ import useTheme from './src/use-storage'
 import useEventBus from './src/use-eventbus'
 import useMicroApp from './src/use-microapp'
 
+export * from './src/use-microapp/index.ts'
 export * from './src/use-namespace'
 export * from './src/use-z-index'
 export * from './src/use-id'

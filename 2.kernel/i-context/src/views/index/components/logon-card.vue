@@ -7,64 +7,50 @@
       <div class="flex-row user-action">
         <el-tooltip content="用户信息" placement="bottom">
           <el-button @click="initUser" :style="{ color: '#fff', width: '50px', 'margin-left': '0px' }">
-            <v-icon value="el#Edit" :size="'12px'" :color="'#fff'" />
+            <v-icon value="el#Edit" :color="'#fff'" />
           </el-button>
         </el-tooltip>
-
         <el-tooltip content="切换科室" placement="bottom">
           <el-button @click="initAccess" :style="{ color: '#fff', width: '50px', 'margin-left': '0px' }">
-            <v-icon value="el#Expand" :size="'12px'" :color="'#fff'" />
+            <v-icon value="el#Expand" :color="'#fff'" />
           </el-button>
         </el-tooltip>
       </div>
     </div>
     <div class="flex-column" style="width: calc(100% - 120px); padding: 4px">
-      <el-form>
-        <el-form-item :label="item.label" width="50%" label-width="80px" v-for="(item, index) in state.data">
+      <el-row :gutter="20">
+        <el-col :label="item.label" :span="12" label-width="100px" v-for="(item, index) in state.data">
           <el-tooltip :content="item.value" placement="bottom">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ item.value }}</span>
           </el-tooltip>
-        </el-form-item>
-      </el-form>
+        </el-col>
+      </el-row>
     </div>
-
     <!-- 切换角色窗口 -->
-    <VWindow
-      v-if="state.AccessVisible"
-      v-model="state.AccessVisible"
-      modal
-      :height="state.wheight"
-      :width="state.wwidth"
-      title="切换科室"
-    >
+    <VWindow v-if="state.AccessVisible" v-model="state.AccessVisible" height="400px" width="888px" title="切换科室">
       <div class="flex-column" style="width: 100%; height: 100%">
-        <RoleCard />
+        <RolesCard @reset="Initializer()" />
       </div>
     </VWindow>
   </div>
 </template>
 
 <script setup>
-  import {
-    reactive,
-    onBeforeMount, // 在组件挂载之前执行的函数
-    onMounted,
-    onBeforeUpdate, // 在组件修改之前执行的函数
-    onUpdated,
-  } from 'vue'
-
-  import { VWindow, VIcon } from '@e-hci/shared--modules'
-  import RoleCard from './role-card.vue'
-  import { func } from '@e-hci/shared--utils'
-
+  import { reactive, getCurrentInstance, computed, watch } from 'vue'
+  import { http, tool, func } from '@e-hci/shared--utils'
+  import RolesCard from './role-card.vue'
+  import { useViewStore, useSessionStore } from '@e-hci/shared--stores'
+  const { proxy } = getCurrentInstance()
+  const _this = proxy
   const props = defineProps({})
+  const emits = defineEmits(['resetHeader'])
   //const {global,item,index} = toRefs(props)
+  const SessionStore = useSessionStore()
+
   const state = reactive({
     Avatar: '/image/avatar/Avatar.jpg',
     UserVisible: false,
     AccessVisible: false,
-    wheight: '400px',
-    wwidth: '400px',
     data: [],
     LOGON: null,
   })
@@ -74,6 +60,9 @@
   const initAccess = function () {
     state.AccessVisible = true
   }
+
+  const LOGON = computed(() => SessionStore.GET_LOGON())
+
   const Initializer = function () {
     state.LOGON = func.GET_LOGON()
     if (state.LOGON) {
@@ -89,22 +78,13 @@
       ]
     }
   }
-
-  const resize = function () {
-    //设置表格和表单高度
-    //获取窗口高度
-    var height = window.innerHeight * 0.6
-    var width = window.innerWidth * 0.5
-    state.wheight = height + 'px'
-    state.wwidth = width + 'px'
-  }
-  onBeforeMount(() => {})
-  onMounted(() => {
-    resize()
-    Initializer()
-  })
-  onBeforeUpdate(() => {})
-  onUpdated(() => {})
+  watch(
+    () => SessionStore.GET_LOGON(),
+    () => {
+      Initializer()
+    }
+  )
+  Initializer()
 </script>
 
 <style rel="stylesheet/scss" lang="scss" scoped>

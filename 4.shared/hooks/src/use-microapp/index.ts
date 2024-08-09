@@ -98,6 +98,14 @@ export function MA_WACTH_GLOBALSTORE(microAppId: string) {
   return subscribe
 }
 
+// 子应用触发主应用路由跳转
+export const MA_ROUTEJUMP = (value: string) => {
+  window?.microApp.forceDispatch({
+    type: 'ROUTEJUMP',
+    value,
+  })
+}
+
 export default {
   MA_INIT_MAIN,
   MA_SYNC_DATA,
@@ -106,4 +114,5 @@ export default {
   MA_WACTH_DATA,
   MA_INIT_ACTION,
   MA_WACTH_GLOBALSTORE,
+  MA_ROUTEJUMP,
 }

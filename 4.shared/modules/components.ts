@@ -15,6 +15,7 @@ import { VSelect } from './src/v-select'
 import { VOverlay } from './src/overlay'
 import { VCalc } from './src/v-calc'
 import { VTabs } from './src/v-tabs'
+import { VunivForm, VunivFormItem } from './src/vunivForm'
 
 export default [
   VCard,
@@ -33,4 +34,6 @@ export default [
   VOverlay,
   VCalc,
   VTabs,
+  VunivForm,
+  VunivFormItem,
 ] as Plugin[]

@@ -84,32 +84,13 @@
             :default-checked-keys="state.ckkeys"
           >
             <template v-slot="node">
-              <div style="flex: 1; display: flex; align-items: center; justify-content: space-between">
-                <div
-                  style="
-                    display: flex;
-                    display: inline-flex;
-                    display: -webkit-flex;
-                    flex-direction: row;
-                    justify-content: flex-start;
-                    align-items: center;
-                  "
-                >
+              <div class="tree-node">
+                <div class="tree-node-left">
                   <v-icon :value="node.data.menuIcon" />
                   <span style="display: inline-block; width: 2px"></span>
                   <span style="display: inline-block">{{ node.data.menuName }}</span>
                 </div>
-                <div
-                  style="
-                    display: flex;
-                    display: inline-flex;
-                    display: -webkit-flex;
-                    flex-direction: row;
-                    justify-content: flex-start;
-                    align-items: center;
-                    padding-right: 10px;
-                  "
-                >
+                <div class="tree-node-right">
                   <span
                     v-if="state.CurRole && node.data.menuCode == state.CurRole['home']"
                     style="display: inline-block; color: red; margin-left: 2px"
@@ -615,5 +596,39 @@
   .right-tree {
     overflow-y: auto;
     height: 100%;
+
+    .tree-node {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex: 1;
+
+      .tree-node-left {
+        display: flex;
+        display: inline-flex;
+        display: -webkit-flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+
+        .v-icon {
+          width: var(--theme-font-size);
+        }
+
+        .tree-node-label {
+          font-size: var(--theme-font-size);
+        }
+      }
+
+      .tree-node-right {
+        display: flex;
+        display: inline-flex;
+        display: -webkit-flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        padding-right: 10px;
+      }
+    }
   }
 </style>

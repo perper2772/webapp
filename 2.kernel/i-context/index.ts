@@ -22,10 +22,14 @@ import OperationView from './src/views/home/topicview/OperationView.vue'
 import OrganizView from './src/views/home/topicview/OrganizView.vue'
 import SystemView from './src/views/home/topicview/SystemView.vue'
 */
+import { createBaseRouter, routeJump } from './src/router/index'
 export {
+  createBaseRouter,
+  routeJump,
   Index,
   Login,
   ViewWindow,
+
   /*RoleCard,Logoncard,MsgCard,ShortCut,
     Flow,Executor,Designer,
     ViewModule,

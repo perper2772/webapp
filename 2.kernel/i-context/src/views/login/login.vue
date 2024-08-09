@@ -99,7 +99,7 @@
   import { reactive, onMounted, getCurrentInstance, nextTick } from 'vue'
   import { SET_TOKEN, SET_LOGON } from '@e-hci/shared--utils'
   import { setCookie, getCookie, EncryptB64 } from '@e-hci/shared--utils'
-  import { UA_VERIFY, UA_FORMAT, GET_DEFAULT_UA } from './login'
+  import { UA_VERIFY, UA_FORMAT } from './login'
   import { useRouter } from 'vue-router'
   import { User, Lock } from '@element-plus/icons-vue'
   import { vFocus } from '@e-hci/shared--directives'

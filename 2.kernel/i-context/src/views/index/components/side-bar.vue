@@ -62,7 +62,7 @@
 <script setup>
   import { ref, reactive, getCurrentInstance, watch, computed } from 'vue'
   import { useRouter } from 'vue-router'
-  import { generateMenu, generateRoute } from '../index.ts'
+  import { generateRoute } from '../../../router/index.ts'
   import { tool, func, dom } from '@e-hci/shared--utils'
   import { useViewStore, useAppStore, useGlobalStore } from '@e-hci/shared--stores'
   import { VIcon } from '@e-hci/shared--modules'
