@@ -4,7 +4,7 @@
       <MessageRecord />
     </div>
     <div class="tool-bar-box">
-      <el-popover placement="bottom-end" :width="600" trigger="click">
+      <el-popover placement="bottom-end" :width="600" trigger="hover">
         <template #reference>
           <div class="headers-avatar" :style="{ backgroundImage: 'url(' + state.avatar + ')' }"></div>
         </template>
