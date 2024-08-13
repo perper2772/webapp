@@ -99,10 +99,11 @@ export function MA_WACTH_GLOBALSTORE(microAppId: string) {
 }
 
 // 子应用触发主应用路由跳转
-export const MA_ROUTEJUMP = (value: string) => {
+export const routeJump = (value: string, query: any = {}) => {
   window?.microApp.forceDispatch({
     type: 'ROUTEJUMP',
     value,
+    query,
   })
 }
 
@@ -114,5 +115,5 @@ export default {
   MA_WACTH_DATA,
   MA_INIT_ACTION,
   MA_WACTH_GLOBALSTORE,
-  MA_ROUTEJUMP,
+  routeJump,
 }

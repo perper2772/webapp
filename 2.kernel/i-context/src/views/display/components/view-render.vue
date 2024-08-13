@@ -190,7 +190,7 @@
     console.log('来自' + state.data.appCode + '的数据', data)
 
     if (data.type === 'ROUTEJUMP') {
-      routeJump(data.value)
+      routeJump(data.value, data.query)
     }
   }
 

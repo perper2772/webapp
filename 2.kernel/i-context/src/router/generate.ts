@@ -36,9 +36,7 @@ export const formationRoute = (item: any, query = {}) => {
 export function generateRoute(code: string, query = {}, keepAlive?: boolean, router?: any) {
   const ViewStore = useViewStore()
 
-  console.log(`output->@e-hci/shared--stores`, ViewStore)
   const menuKV = ViewStore.GET_KV()
-  console.log(`menuKV`, menuKV)
   new Promise((resolve, reject) => {
     if (!menuKV[code]) return console.warn('不存在路由配置:', code)
 
