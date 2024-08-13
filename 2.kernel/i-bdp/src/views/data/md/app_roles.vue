@@ -113,10 +113,7 @@
     </vMain>
 
     <!-- 表单窗口 -->
-    <VWindow v-if="state.FormVisible" v-model="state.FormVisible" modal :init-height="state.wheight" :init-width="state.wwidth">
-      <template #head>
-        <div>角色信息</div>
-      </template>
+    <VWindow v-if="state.FormVisible" v-model="state.FormVisible" title="角色信息">
       <div class="flex-column" style="width: 100%; height: 100%">
         <el-scrollbar style="width: 100%; height: calc(100% - 40px); padding: 4px">
           <el-form
@@ -189,9 +186,6 @@
   const _this = proxy
   const state = reactive({
     LOGON: null,
-    tableH: 400,
-    wheight: '450px',
-    wwidth: '450px',
     Org_Ary: [],
     viewQueryLoading: false,
     viewSaveLoading: false,
@@ -564,30 +558,16 @@
     })
   }
 
-  const resize = function () {
-    //设置表格和表单高度
-    state.tableH = window.innerHeight - 180
-    var height = window.innerHeight * 0.3
-    var width = window.innerWidth * 0.4
-    state.wheight = height + 'px'
-    state.wwidth = width + 'px'
-  }
   const Initializer = function () {
     state.LOGON = func.GET_LOGON()
-    window.addEventListener('resize', resize)
-    resize()
     initWorkFlow().then(() => {
       onQuery(0, state.PageSize)
     })
   }
   Initializer()
-
-  onBeforeUnmount(() => {
-    document.removeEventListener('resize', resize)
-  })
 </script>
 
-<style rel="stylesheet/scss" lang="scss" scoped>
+<style lang="scss" scoped>
   .content {
     height: 100%;
     width: 100%;

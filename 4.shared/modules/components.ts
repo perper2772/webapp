@@ -14,7 +14,7 @@ import { VWindow } from './src/v-window'
 import { VSelect } from './src/v-select'
 import { VOverlay } from './src/overlay'
 import { VCalc } from './src/v-calc'
-import { VTabs } from './src/v-tabs'
+import { VTabs, VTabsPane } from './src/v-tabs'
 import { VunivForm, VunivFormItem } from './src/vunivForm'
 
 export default [

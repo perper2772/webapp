@@ -9,7 +9,7 @@
                 v-model="state.formInline.deptId"
                 clearable
                 filterable
-                @change="queryUser()"
+                @change="queryUser"
                 placeholder="请选择科室"
                 style="width: 160px"
               >
@@ -24,7 +24,7 @@
                 filterable
                 placeholder="请选择角色"
                 style="width: 160px"
-                @change="queryUser()"
+                @change="queryUser"
               >
                 <el-option v-for="item in state.Role_Ary" :key="item.roleId" :label="item.roleName" :value="item.roleId">
                 </el-option>
@@ -34,7 +34,7 @@
               <el-input
                 placeholder="根据名称模糊匹配"
                 v-model="state.formInline.keyword"
-                @keyup.enter.prevent="queryUser()"
+                @keyup.enter.prevent="queryUser"
                 style="width: 160px"
               >
               </el-input>
@@ -76,11 +76,9 @@
       </vMain>
     </div>
     <div style="width: 70%; height: 100%; padding: 2px">
-      <UnivTab :active-name="state.ActiveName" width="100%" height="100%" @tabClick="tabclick" ref="tabs">
-        <UnivTabPane label="访问设置" name="user_access" banner="normal">
-          <user_access :User="state.curuser"></user_access>
-        </UnivTabPane>
-      </UnivTab>
+      <v-tabs :data="[{ name: '访问设置' }]" :active-name="'访问设置'" width="100%" height="100%" @tabClick="tabclick" ref="tabs">
+        <user_access :User="state.curuser"></user_access>
+      </v-tabs>
     </div>
   </div>
 </template>
@@ -95,8 +93,6 @@
   const state = reactive({
     loading: false,
     wloading: false,
-    tableH: 400,
-    w_height: 400,
     formInline: {
       orgId: '',
       keyword: '',

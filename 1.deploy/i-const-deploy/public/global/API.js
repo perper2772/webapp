@@ -11,8 +11,6 @@ APP_GLOBAL.API = {
     'user-delete': APP_GLOBAL.CONFIG.BASE_URL + '/base/user/delete', //用户删除
     'user-save': APP_GLOBAL.CONFIG.BASE_URL + '/base/user/save', //用户保存
     'user-access-query': APP_GLOBAL.CONFIG.BASE_URL + '/base/user/access/query', //访问设置查询
-    'user-access-save': APP_GLOBAL.CONFIG.BASE_URL + '/base/user/access/save', //访问设置保存
-    'user-access-delete': APP_GLOBAL.CONFIG.BASE_URL + '/base/user/access/delete', //访问删除
     'user-access-change': APP_GLOBAL.CONFIG.BASE_URL + '/base/user/access/change', //访问权限切换
 
     'app-store-query': '/appStore/findListByCondition', //应用查询
@@ -75,6 +73,9 @@ APP_GLOBAL.API = {
     'department-save': '/department/save',
     'department-update': '/department/update', //科室信息修改(可修改上级科室)
     'department-delete': '/department/deleteByIds',
+    'dict-query': '/basic/dictDictionary/getItemList', //字典表查询
+    'access-role-query': '/sysRole/queryConfigPageList', //配置页面角色列表查询
+    'access-worker-query': '/sysWorker/queryAccessWorkerList', //配置页面职工列表查询
     'dict-query': '/basic/dictDictionary/getItemList', //字典表查询
 
     // deptId = 当前登录科室empType = FH0005.01-医生 FH0005.02-护士

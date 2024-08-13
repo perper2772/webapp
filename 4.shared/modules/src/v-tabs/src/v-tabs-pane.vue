@@ -34,7 +34,7 @@
     provideData().setTabBar({ label: state.label, name: state.name, banner: state.banner })
   })
 </script>
-<style scoped rel="stylesheet/scss" lang="scss">
+<style scoped lang="scss">
   .v-tabs-pane {
     width: 100%;
     height: 100%;

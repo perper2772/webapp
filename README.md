@@ -36,6 +36,5 @@ npx prettier --write "src/**/*.vue"
 ```
 
 ```
-
 执行 `pnpm install` 安装依赖
 ```
