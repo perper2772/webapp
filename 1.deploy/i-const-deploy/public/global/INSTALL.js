@@ -75,6 +75,9 @@ APP_GLOBAL.ICONS = [
   { type: 'image', value: 'avatar', value: '/image/avatar/Avatar.jpg' }, //图片
 ]
 
+// 登录页面配置
+APP_GLOBAL.LOGIN = ''
+
 //应用地址--开发
 APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {

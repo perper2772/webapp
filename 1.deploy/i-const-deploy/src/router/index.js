@@ -8,7 +8,7 @@ import { useSessionStore } from '@e-hci/shared--stores'
 import { func } from '@e-hci/shared--utils'
 import { createBaseRouter } from '@e-hci/kernel--i-context'
 
-const login = Login //Login ViewManager
+const login = window.APP_GLOBAL.LOGIN ? test1 : Login //Login ViewManager
 
 // 简单配置  进度条
 NProgress.inc(0.2)
