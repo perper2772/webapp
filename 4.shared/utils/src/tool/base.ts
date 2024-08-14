@@ -56,9 +56,8 @@ export const deepClone = function (obj) {
  * 获取url参数值
  * @param {String} name 参数名称(不传则返回一个全部参数对象)
  */
-export const getUrlParam = function (name) {
-  let href = window.location.href,
-    i = href.indexOf('?')
+export const getUrlParam = function (name, href = window.location.href) {
+  let i = href.indexOf('?')
   if (i < 0) return null
   let str = href.slice(i)
   if (!str) return null
@@ -68,7 +67,7 @@ export const getUrlParam = function (name) {
   arr.forEach((v) => {
     let temp = v.split('=')
     if (temp.length > 0) {
-      obj[temp[0]] = temp[1]
+      obj[temp[0]] = decodeURI(temp[1])
     }
   })
   if (name) return obj[name]
