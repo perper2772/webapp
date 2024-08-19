@@ -50,7 +50,6 @@
   })
   const visitedViews = computed(() => {
     const ViewStore = useViewStore()
-    console.log(`output->ViewStore`, ViewStore)
     return ViewStore.GET_TAB_VIEWS()
   })
 

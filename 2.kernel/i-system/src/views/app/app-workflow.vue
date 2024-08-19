@@ -75,7 +75,7 @@
           <el-table-column prop="menuNo" label="序号" width="60"></el-table-column>
           <el-table-column prop="menuIcon" label="图标">
             <template #default="scope">
-              <v-icon :value="scope.row['menuIcon']" size="16px" :color="theme.color" />
+              <v-icon :value="scope.row['menuIcon']" size="16px" />
             </template>
           </el-table-column>
           <el-table-column label="操作" fixed="right" width="120">
@@ -180,7 +180,7 @@
           </el-col>
           <el-col :span="8">
             <el-form-item label="菜单图标" prop="menuIcon">
-              <UnivIconOption v-model="state.MENU_Form.menuIcon" size="16px" :color="theme.color"></UnivIconOption>
+              <UnivIconOption v-model="state.MENU_Form.menuIcon" size="16px"></UnivIconOption>
             </el-form-item>
           </el-col>
           <el-col :span="8">
@@ -210,6 +210,9 @@
             <el-radio :label="true">是</el-radio>
             <el-radio :label="false">否</el-radio>
           </el-radio-group>
+        </el-form-item>
+        <el-form-item label="url参数" prop="extensionFields">
+          <el-input v-model="state.MENU_Form.extensionFields.urlParams" maxlength="300"> </el-input>
         </el-form-item>
       </el-form>
       <div class="flex-row" style="justify-content: center; align-items: center; height: 40px; padding: 5px">
@@ -277,6 +280,7 @@
       viewId: '',
       VIEW_NAME: '',
       menuKeepAlive: false,
+      extensionFields: {},
     },
     VIEW_Ary: [],
     VTree_Ary: [],
