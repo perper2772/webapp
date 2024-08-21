@@ -8,6 +8,8 @@
   import { conv2Panel } from './scripts/view-gen.js'
   import ViewCanvas from './components/view-canvas.vue'
 
+  defineOptions({ name: 'view-resolver' })
+
   const props = defineProps({
     modelValue: {
       type: [Object, undefined],
