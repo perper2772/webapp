@@ -120,7 +120,7 @@
 
 <script setup>
   import { reactive, getCurrentInstance, nextTick, onMounted } from 'vue'
-  import { func } from '@e-hci/shared--utils'
+  import { func, tool } from '@e-hci/shared--utils'
 
   const { proxy } = getCurrentInstance()
   const _this = proxy
@@ -310,7 +310,7 @@
         ...state.Data_Form,
         // 密码加密
         userLoginPassword: state.Data_Form.userLoginPassword
-          ? _this.$tool.EncryptB64(state.Data_Form.userLoginPassword)
+          ? tool.EncryptB64(state.Data_Form.userLoginPassword)
           : state.Data_Form.userLoginPassword,
       })
       .then((res) => {
