@@ -28,9 +28,18 @@
 
   defineOptions({ name: 'v-split-pane' })
 
+  interface splitpaneProps {
+    horizontal?: boolean
+    pushOtherPanes?: boolean
+    dblClickSplitter?: boolean
+    splitterColor?: string
+    activeColor?: string
+    splitterSize?: string
+  }
+
   /*--------------------------------types--------------------------------*/
   import {
-    splitpaneProps,
+    // splitpaneProps,
     KeyValue,
     pane,
     paneSize,
@@ -50,7 +59,6 @@
   import { formatSize } from './util'
 
   /*--------------------------------props--------------------------------*/
-
   const props = withDefaults(defineProps<splitpaneProps>(), {
     horizontal: false,
     pushOtherPanes: false,

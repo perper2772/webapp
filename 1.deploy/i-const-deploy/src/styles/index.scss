@@ -5,7 +5,7 @@
 :root {
   --theme-font-size: 12px;
   --theme-color: #4a90e2;
-  --theme-small-padding: 4px;
+  --small-padding: 4px;
   --text-color: #2c3e50;
   --bg-color: #fff;
   --border-color: #eaecef;
@@ -34,7 +34,7 @@
   --theme-default-padding: 12px 8px;
   --theme-small-padding: 6px 4px;
   --theme-list-margin: 4px 0;
-  --theme-list-padding: var(--theme-small-padding) 0;
+  --theme-list-padding: var(--small-padding) 0;
 }
 
 // 修改 element 大 主题时样式

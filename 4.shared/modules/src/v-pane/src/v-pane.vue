@@ -26,7 +26,7 @@
 
   /*--------------------------------types--------------------------------*/
   import {
-    paneProps,
+    // paneProps,
     paneState,
     requestUpdate,
     onPaneAdd,
