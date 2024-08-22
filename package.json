@@ -1,5 +1,5 @@
 {
-  "name": "v-model",
+  "name": "e-hci",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
@@ -9,7 +9,8 @@
     "dev": "pnpm --dir ./1.deploy/i-const-deploy dev",
     "build:his": "pnpm --dir ./3.project/i-his run build",
     "prepare": "husky install",
-    "lint": "lint-staged --allow-empty"
+    "lint": "lint-staged --allow-empty",
+    "docs": "pnpm -C docs dev"
   },
   "keywords": [],
   "author": "",
@@ -31,6 +32,7 @@
     "@micro-zoe/micro-app": "1.0.0-rc.5",
     "@vicons/ionicons5": "^0.12.0",
     "@vicons/utils": "^0.1.4",
+    "@vue/runtime-dom": "^3.4.38",
     "@vue/shared": "^3.4.27",
     "@vueuse/core": "^9.1.0",
     "axios": "^1.7.2",

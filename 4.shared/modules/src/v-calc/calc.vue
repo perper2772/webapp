@@ -197,7 +197,6 @@
   .calcMain {
     --button-width: 60px;
     --button-height: 60px;
-    --white: #fff;
     --black: #333;
 
     position: fixed;
