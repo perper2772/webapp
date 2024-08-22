@@ -1,17 +1,15 @@
 <template>
   <div class="content flex-row" style="height: 100%; width: 100%">
     <div style="width: 35%; height: 100%">
-      <div style="padding: 2px">
-        <div class="v-table-toolbar border-bottom">
-          <el-input
-            v-model="state.formInline1.keyword"
-            style="width: 150px"
-            placeholder="关键字"
-            @keyup.enter="onQueryApp"
-          ></el-input>
-          <el-button type="primary" style="margin-left: 15px" @click="onQueryApp">查 询</el-button>
-          <el-button type="primary" @click="onAddApp">新 增</el-button>
-        </div>
+      <div class="v-table-toolbar border-bottom">
+        <el-input
+          v-model="state.formInline1.keyword"
+          style="width: 150px"
+          placeholder="关键字"
+          @keyup.enter="onQueryApp"
+        ></el-input>
+        <el-button type="primary" style="margin-left: 15px" @click="onQueryApp">查 询</el-button>
+        <el-button type="primary" @click="onAddApp">新 增</el-button>
       </div>
       <div class="flex-column" style="padding: 2px; height: calc(100% - 36px)">
         <el-table
@@ -87,57 +85,63 @@
       </div>
     </div>
     <div style="width: 65%; height: 100%">
-      <div style="padding: 2px">
-        <div class="v-table-toolbar border-bottom">
-          <el-input
-            v-model="state.modulekeyword"
-            size="small"
-            style="width: 150px"
-            placeholder="关键字"
-            @keyup.enter="onQueryM"
-          ></el-input>
-          <el-button type="primary" style="margin-left: 4px" size="small" @click="onQueryM">查询</el-button>
-          <el-button type="primary" size="small" @click="onAddModule">新增</el-button>
-        </div>
-      </div>
-      <div class="flex-column" style="padding: 2px; height: calc(100% - 36px)">
-        <el-table
-          :data="state.Module_Ary"
-          row-key="menuId"
-          :height="'100%'"
-          border
-          default-expand-all
-          @selection-change="M_SelectionChange"
-          highlight-current-row
-        >
-          <el-table-column type="index" width="45" label="序号"></el-table-column>
-          <el-table-column prop="modName" label="名称" width="200" show-overflow-tooltip>
-            <template #default="scope">
-              <span :style="{ color: scope.row['modState'] === 'Y' ? '#000' : '#F56C6C' }">{{ scope.row['modName'] }}</span>
-            </template>
-          </el-table-column>
-          <el-table-column prop="modCode" label="组件编码" width="200" show-overflow-tooltip></el-table-column>
-          <el-table-column prop="modType" label="组件类型" width="80"></el-table-column>
-          <el-table-column prop="modPath" label="组件路径" show-overflow-tooltip> </el-table-column>
-          <el-table-column label="操作" fixed="right" width="80">
-            <template #default="scope">
-              <el-button @click="onDelModule(scope.row)" link type="danger" icon="delete" size="small"></el-button>
-              <el-button @click="onEditModule(scope.row)" link type="primary" icon="edit" size="small"></el-button>
-            </template>
-          </el-table-column>
-        </el-table>
-        <el-pagination
-          small
-          v-model:current-page="pageNum"
-          v-model:page-size="pageSize"
-          :page-sizes="pageSizes"
-          background
-          :layout="layout"
-          :total="total"
-          @size-change="handleSizeChange"
-          @current-change="handleCurrentChange"
-        />
-      </div>
+      <vMain style="padding-top: 0">
+        <template #header>
+          <div class="v-table-toolbar border-bottom">
+            <el-input
+              v-model="state.modulekeyword"
+              size="small"
+              style="width: 150px"
+              placeholder="关键字"
+              @keyup.enter="onQueryM"
+            ></el-input>
+            <el-button type="primary" style="margin-left: 4px" size="small" @click="onQueryM">查询</el-button>
+            <el-button type="primary" size="small" @click="onAddModule">新增</el-button>
+          </div>
+        </template>
+        <template #default>
+          <el-table
+            :data="state.Module_Ary"
+            row-key="menuId"
+            :height="'100%'"
+            border
+            default-expand-all
+            @selection-change="M_SelectionChange"
+            highlight-current-row
+            style="margin-top: 2px"
+          >
+            <el-table-column type="index" width="45" label="序号"></el-table-column>
+            <el-table-column prop="modName" label="名称" width="200" show-overflow-tooltip>
+              <template #default="scope">
+                <span :style="{ color: scope.row['modState'] === 'Y' ? '#000' : '#F56C6C' }">{{ scope.row['modName'] }}</span>
+              </template>
+            </el-table-column>
+            <el-table-column prop="modCode" label="组件编码" width="200" show-overflow-tooltip></el-table-column>
+            <el-table-column prop="modType" label="组件类型" width="80"></el-table-column>
+            <el-table-column prop="modPath" label="组件路径" show-overflow-tooltip> </el-table-column>
+            <el-table-column label="操作" fixed="right" width="80">
+              <template #default="scope">
+                <el-button @click="onDelModule(scope.row)" link type="danger" icon="delete" size="small"></el-button>
+                <el-button @click="onEditModule(scope.row)" link type="primary" icon="edit" size="small"></el-button>
+              </template>
+            </el-table-column>
+          </el-table>
+        </template>
+        <template #pageFooter>
+          <el-pagination
+            small
+            v-model:current-page="pageNum"
+            v-model:page-size="pageSize"
+            :page-sizes="pageSizes"
+            background
+            :layout="layout"
+            :total="total"
+            @size-change="handleSizeChange"
+            @current-change="handleCurrentChange"
+          />
+        </template>
+      </vMain>
+
       <!-- 表单窗口 -->
       <v-window v-if="state.M_FormVisible" v-model="state.M_FormVisible" title="组件配置">
         <div class="flex-column" style="width: 100%; height: 100%">
