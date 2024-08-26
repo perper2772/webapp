@@ -157,8 +157,8 @@
                 <el-col :span="12">
                   <el-form-item label="默认登录" prop="accLogonDefault">
                     <el-radio-group v-model="state.UAform.accLogonDefault">
-                      <el-radio :label="'1'">是</el-radio>
-                      <el-radio :label="'0'">否</el-radio>
+                      <el-radio :value="'1'">是</el-radio>
+                      <el-radio :value="'0'">否</el-radio>
                     </el-radio-group>
                   </el-form-item>
                 </el-col>

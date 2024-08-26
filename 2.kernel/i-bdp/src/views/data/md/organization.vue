@@ -54,7 +54,6 @@
     </template>
     <template #pageFooter>
       <el-pagination
-        small
         background
         @size-change="OrgSizeChange"
         @current-change="OrgCurChange"

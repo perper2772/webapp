@@ -4,7 +4,6 @@
  * @return "String","Object","Array"...
  */
 export const getType = function (value) {
-  console.log('getType', Object.prototype.toString)
   return Object.prototype.toString.call(value).slice(8, -1)
 }
 

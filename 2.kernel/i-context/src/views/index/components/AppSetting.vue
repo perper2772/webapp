@@ -7,8 +7,8 @@
       <el-form :model="state.layout" label-width="80px" class="" onsubmit="return false;">
         <el-form-item label="菜单设置" prop="color">
           <el-radio-group v-model="state.layout.asideShow">
-            <el-radio :label="true" border>展开</el-radio>
-            <el-radio :label="false" border>折叠</el-radio>
+            <el-radio :value="true" border>展开</el-radio>
+            <el-radio :value="false" border>折叠</el-radio>
           </el-radio-group>
         </el-form-item>
       </el-form>

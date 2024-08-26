@@ -20,7 +20,7 @@
           </el-form-item>
           <el-form-item label="状态" prop="messageStatus">
             <el-radio-group v-model="state.queryForm.messageStatus">
-              <el-radio :label="item.value" v-for="item in MessageStatus" :key="item.value">{{ item.label }}</el-radio>
+              <el-radio :value="item.value" v-for="item in MessageStatus" :key="item.value">{{ item.label }}</el-radio>
             </el-radio-group>
           </el-form-item>
           <el-form-item>

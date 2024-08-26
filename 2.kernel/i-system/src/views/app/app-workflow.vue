@@ -207,8 +207,8 @@
 
         <el-form-item label="是否缓存" prop="menuKeepAlive">
           <el-radio-group v-model="state.MENU_Form.menuKeepAlive">
-            <el-radio :label="true">是</el-radio>
-            <el-radio :label="false">否</el-radio>
+            <el-radio :value="true">是</el-radio>
+            <el-radio :value="false">否</el-radio>
           </el-radio-group>
         </el-form-item>
         <el-form-item label="url参数" prop="extensionFields">

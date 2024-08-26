@@ -52,9 +52,9 @@
           <span style="display: inline-block; font-weight: 700; margin-left: 40px">双击节点编辑配置</span>
         </div>
         <div class="flex-row">
-          <el-radio-group v-model="state.V_TYPE" @change="changeView" size="small" style="margin-left: 5px">
-            <el-radio label="view" border>视图</el-radio>
-            <el-radio label="code" border>数据</el-radio>
+          <el-radio-group v-model="state.V_TYPE" @change="changeView">
+            <el-radio value="view" border>视图</el-radio>
+            <el-radio value="code" border>数据</el-radio>
           </el-radio-group>
           <el-button type="primary" size="small" icon="DeleteFilled" @click="clearGraph">清空</el-button>
           <el-button type="primary" size="small" icon="delete" @click="delCode">删除</el-button>

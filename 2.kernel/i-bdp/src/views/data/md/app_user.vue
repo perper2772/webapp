@@ -32,7 +32,6 @@
     </template>
     <template #pageFooter>
       <el-pagination
-        small
         background
         @size-change="SizeChange"
         @current-change="CurChange"
