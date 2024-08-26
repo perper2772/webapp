@@ -63,7 +63,6 @@
     </div>
     <div class="flex-column" style="padding: 2px; height: 24px">
       <el-pagination
-        small
         background
         @size-change="SizeChange"
         @current-change="CurChange"
@@ -240,7 +239,7 @@
     Station_Ary: [],
     formInline: {
       ORG_ID: '',
-      keyword: ''
+      keyword: '',
     },
     EMPL_Form: {
       EMPL_ID: '',
@@ -252,11 +251,11 @@
       EMPL_STATE: '',
       EMPL_ABOUT: '',
       EMPL_POSITION: '',
-      EMPL_STATION: ''
+      EMPL_STATION: '',
     },
     rules: {
       EMPL_CODE: [{ required: true, message: '请输入编码', trigger: 'blur' }],
-      EMPL_NAME: [{ required: true, message: '请输入名称', trigger: 'blur' }]
+      EMPL_NAME: [{ required: true, message: '请输入名称', trigger: 'blur' }],
     },
     C_Selection: [],
     FormVisible: false,
@@ -268,14 +267,14 @@
     Sex_Ary: [
       { CODE: '1', NAME: '男' },
       { CODE: '0', NAME: '女' },
-      { CODE: '2', NAME: '未知' }
+      { CODE: '2', NAME: '未知' },
     ],
     Type_Ary: [
       { CODE: '1', NAME: '医生' },
       { CODE: '2', NAME: '护士' },
       { CODE: '3', NAME: '技师' },
-      { CODE: '4', NAME: '其他' }
-    ]
+      { CODE: '4', NAME: '其他' },
+    ],
   })
 
   const formatter_wtype = function (row, column) {
@@ -363,7 +362,7 @@
       keyword: state.formInline.keyword,
       org_id: state.formInline.ORG_ID,
       start: state.start,
-      limit: state.PageSize
+      limit: state.PageSize,
     }
     return http
       .request('post', url, params)

@@ -48,7 +48,6 @@
         </el-table-column>
       </el-table>
       <el-pagination
-        small
         background
         @size-change="SizeChange"
         @current-change="CurChange"
@@ -157,7 +156,7 @@
     wwidth: '400px',
     Org_Ary: [],
     formInline: {
-      keyword: ''
+      keyword: '',
     },
     Data_Form: {
       USER_ID: '',
@@ -168,11 +167,11 @@
       USER_PWD: '',
       USER_STATE: 'Y',
       USER_IDNO: '',
-      USER_EMAIL: ''
+      USER_EMAIL: '',
     },
     rules: {
       USER_CODE: [{ required: true, message: '请输入编码', trigger: 'blur' }],
-      USER_NAME: [{ required: true, message: '请输入名称', trigger: 'blur' }]
+      USER_NAME: [{ required: true, message: '请输入名称', trigger: 'blur' }],
     },
     C_Selection: [],
     FormVisible: false,
@@ -184,8 +183,8 @@
     Sex_Ary: [
       { CODE: '1', NAME: '男' },
       { CODE: '0', NAME: '女' },
-      { CODE: '2', NAME: '未知' }
-    ]
+      { CODE: '2', NAME: '未知' },
+    ],
   })
 
   const formatter_sex = function (row, column) {

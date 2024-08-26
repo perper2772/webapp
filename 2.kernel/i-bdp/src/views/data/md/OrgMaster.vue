@@ -71,7 +71,6 @@
     </div>
     <div class="flex-column" style="padding: 2px; height: 24px">
       <el-pagination
-        small
         background
         @size-change="OrgSizeChange"
         @current-change="OrgCurChange"

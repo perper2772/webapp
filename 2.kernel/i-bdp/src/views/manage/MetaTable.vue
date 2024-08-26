@@ -128,7 +128,6 @@
           </el-table-column>
         </el-table>
         <el-pagination
-          small
           background
           @size-change="SizeChange"
           @current-change="CurChange"

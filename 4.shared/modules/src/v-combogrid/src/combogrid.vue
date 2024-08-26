@@ -80,7 +80,6 @@
       <el-pagination
         v-if="props.pagination"
         class="pg-right"
-        small
         background
         v-model:current-page="pageNum"
         v-model:page-size="pageSize"
@@ -527,7 +526,6 @@
     background-color: #f5f7fa;
     border-radius: 4px;
     padding: 4px;
-    background-image: url(v-bind('state.gridInputIcon'));
   }
 
   .arrow-up {

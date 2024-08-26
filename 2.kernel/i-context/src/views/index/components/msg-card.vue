@@ -27,7 +27,6 @@
         <el-table-column prop="MSG_DATE" label="发布时间" width="140"></el-table-column>
       </el-table>
       <el-pagination
-        small
         background
         @size-change="SizeChange"
         @current-change="CurChange"

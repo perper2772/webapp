@@ -20,7 +20,6 @@
           <el-table-column prop="USER_NAME" label="名称"></el-table-column>
         </el-table>
         <el-pagination
-          small
           background
           @current-change="UserCurChange"
           :current-page="state.CurPage"

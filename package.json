@@ -10,7 +10,8 @@
     "build:his": "pnpm --dir ./3.project/i-his run build",
     "prepare": "husky install",
     "lint": "lint-staged --allow-empty",
-    "docs": "pnpm -C docs dev"
+    "docs": "pnpm -C docs dev",
+    "docs:build": "pnpm -C docs build"
   },
   "keywords": [],
   "author": "",
@@ -44,7 +45,7 @@
     "echarts": "^5.5.0",
     "echarts-liquidfill": "^3.1.0",
     "echarts-wordcloud": "^2.1.0",
-    "element-plus": "^2.7.5",
+    "element-plus": "^2.8.1",
     "element-resize-detector": "^1.2.4",
     "exports-loader": "^5.0.0",
     "git-revision-webpack-plugin": "^5.0.0",
@@ -64,7 +65,7 @@
     "screenfull": "^6.0.2",
     "sm-crypto": "^0.3.13",
     "ts-md5": "^1.3.1",
-    "vue": "3.4.27",
+    "vue": "3.4.38",
     "vue-draggable-next": "^2.2.1",
     "vue-grid-layout": "3.0.0-beta1",
     "vue-router": "^4.3.3"

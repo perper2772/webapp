@@ -14,7 +14,7 @@ import { useComponents } from './useComponents'
 import svmp from '@e-hci/shared--modules'
 // import svmp from '../../../shared/modules/dist/svmp.es.js'
 // import svmps from 'svmp'
-import '../../public/css/index.css'
+// import '../../public/css/index.css'
 
 export default {
   ...DefaultTheme,

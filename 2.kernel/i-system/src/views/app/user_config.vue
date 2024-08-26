@@ -61,7 +61,6 @@
         </template>
         <template #pageFooter>
           <el-pagination
-            small
             background
             @size-change="UserSizeChange"
             @current-change="UserCurChange"
