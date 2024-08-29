@@ -5,7 +5,6 @@ import { reactive, defineAsyncComponent, markRaw, onMounted, onBeforeUnmount } f
 export default function useApp() {
   const { VITE_APP_CODE } = import.meta.env
 
-  console.log(`output->VITE_APP_CODE111111`, VITE_APP_CODE)
   const state = reactive({
     modules: {},
     path: null,
@@ -27,7 +26,7 @@ export default function useApp() {
           }
           break
         default:
-          console.log(data)
+          console.log('dataListener => default', data)
           break
       }
     }
@@ -41,7 +40,6 @@ export default function useApp() {
     }
     state.path = path
 
-    console.log(`outstate.modulesput->`, state.modules)
     if (state.modules[path]) {
       //已访问缓存
       // if (!state.visited[path]) {

@@ -1,19 +1,47 @@
 import { useViewStore } from '@e-hci/shared--stores'
-import { getUrlParam } from '@e-hci/shared--utils'
+import { getUrlParam, GET_LOGON } from '@e-hci/shared--utils'
+
+// 设置浏览器标题
+export const formatTilte = (route) => {
+  const logon = GET_LOGON()
+
+  if (!logon || !logon['USER.NAME']) return (document.title = APP_GLOBAL.CONFIG.APP_NAME)
+  try {
+    document.title = `${logon['EMP.NAME']} ${!!logon.deptName ? logon.deptName : logon['DEP.NAME']} ${logon['ROLE.NAME']}`
+  } catch (err) {
+    console.warn('获取信息失败', err)
+    document.title = APP_GLOBAL.CONFIG.APP_NAME
+  }
+}
+
+export const generateQuery = (urParams: string) => {
+  // item.extensionFields.urlParams.includes('?') ? item.extensionFields.urlParams ? generateQuery(item.extensionFields.urlParams) : {}
+  const urlParams = getUrlParam('', urParams)
+  return { ...urlParams }
+}
 
 export const formationRoute = (item: any, query = {}) => {
-  const ViewStore = useViewStore()
-  const modules = ViewStore.GET_MODULES()
-
   // query为动态生成诊疗页面
   let canclose = true
   const { pathId, titleName }: { pathId?: string; titleName?: string } = query || {}
 
-  const path = `./views/` + item.appView?.appViewUnits[0].modPath
+  // query 参数
+  let queryParams = item.extensionFields.urlParams ? generateQuery(item.extensionFields.urlParams) : {}
+
+  // 路由path
+  const path = '/' + item.menuCode + (pathId ? '/' + pathId : '')
+
+  if (item.extensionFields.urlParams?.includes('?')) {
+    queryParams = item.extensionFields.urlParams ? generateQuery(item.extensionFields.urlParams) : {}
+  }
+
+  // 当有 pathId 时， 为路由url传参， 不需要 加入到 query,页面获取路由参数即可
+  const isResolveQuery = pathId ? { ...queryParams } : { ...queryParams, ...query }
+
   let route = {
     code: item.menuCode + (pathId || ''),
     name: item.menuCode + (pathId || ''),
-    path: '/' + item.menuCode + (pathId ? '/' + pathId : ''),
+    path: path,
     meta: {
       title: (titleName || '') + item.menuName,
       icon: item.menuIcon,
@@ -24,6 +52,7 @@ export const formationRoute = (item: any, query = {}) => {
       visible: true,
       view: item,
       viewLplan: item.appView?.viewLplan,
+      query: isResolveQuery,
       ...query,
     },
     component: () => import('../views/display/view-resolver.vue'),
@@ -65,7 +94,7 @@ export function generateRoute(code: string, query = {}, keepAlive?: boolean, rou
       //页签
       if (route.meta.openType == 'VF') {
         ViewStore.ADD_TAB_VIEWS(route)
-        router.push({ name: route.code })
+        router.push({ path: route.path, query: route.meta.query })
       }
       //弹窗
       if (route.meta.openType == 'WIN') {
