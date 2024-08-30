@@ -31,7 +31,7 @@ export class http {
 			"Access-Control-Allow-Origin":"*",
 			"Content-Type": "application/x-www-form-urlencoded"
 		},
-		transformRequest: [function transformRequest(data,headers) {
+		transformRequest: [function transformRequest(data:any,headers:any) {
 		return qs.stringify(data);
 		}] 
 	};
@@ -44,7 +44,8 @@ export class http {
         const TOKEN = GET_TOKEN()
         if (TOKEN) {
           //console.log(config)
-          this.instance.defaults.headers.common[GET_TOKEN_KEY()] = TOKEN
+          config.headers[GET_TOKEN_KEY()] = TOKEN;
+          //this.instance.defaults.headers.common[GET_TOKEN_KEY()] = TOKEN
         }
         return config;
       },
