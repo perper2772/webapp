@@ -52,6 +52,10 @@
     let offsetTop = 0
     const pos = el.getBoundingClientRect()
     offsetTop = pos.top + document.documentElement.scrollTop
+
+    if (document.microAppElement) {
+      offsetTop -= document.documentElement.offsetHeight - document.microAppElement.offsetHeight
+    }
     /*
   while (el && el.tagName !== 'BODY') {
     offsetTop += el.offsetTop
@@ -64,6 +68,10 @@
     let offsetLeft = 0
     const pos = el.getBoundingClientRect()
     offsetLeft = pos.left + document.documentElement.scrollLeft
+
+    if (document.microAppElement) {
+      offsetLeft -= document.documentElement.offsetWidth - document.microAppElement.offsetWidth
+    }
     /*
   while (el && el.tagName !== 'BODY') {
     offsetLeft += el.offsetLeft
