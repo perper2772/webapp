@@ -6,8 +6,6 @@
 <script setup>
   import { provide, reactive, onMounted, watch, nextTick } from 'vue'
   import { tool } from '@e-hci/shared--utils'
-  import useTheme from '@e-hci/shared--hooks/src/use-theme'
-  const { theme } = useTheme()
 
   const props = defineProps({
     id: {
@@ -71,14 +69,14 @@
     })
   })
 </script>
-<style scoped rel="stylesheet/scss" lang="scss">
+<style scoped lang="scss">
   .v-figure-card {
     padding: 4px;
     border: 1px solid #dcdfe6;
     border-radius: 4px;
   }
   .v-figure-card:hover {
-    border-color: v-bind('theme.color');
+    border-color: var(--theme-color);
     box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.4);
   }
 </style>

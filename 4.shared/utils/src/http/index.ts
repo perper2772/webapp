@@ -1,7 +1,7 @@
 // import qs from 'qs'
 import axios from 'axios'
 import type { AxiosInstance, AxiosRequestConfig, InternalAxiosRequestConfig, AxiosResponse, AxiosError } from 'axios'
-import { GET_TOKEN, GET_TOKEN_KEY } from '../func/storage'
+import { GET_TOKEN_KEY } from '../func/storage'
 import { ElMessage } from 'element-plus'
 import { AutoAxiosRequestConfig, Result, ErrorCodes, AutoConfig } from './http.d'
 import * as Qs from 'qs'
@@ -60,7 +60,7 @@ export class http {
 
     this.instance.interceptors.request.use(
       (config: InternalAxiosRequestConfig) => {
-        const TOKEN = GET_TOKEN()
+        const TOKEN = sessionStorage && sessionStorage.getItem(GET_TOKEN_KEY())
 
         config.headers[GET_TOKEN_KEY()] = TOKEN || ''
 

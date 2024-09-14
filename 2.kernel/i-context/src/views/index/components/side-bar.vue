@@ -1,6 +1,6 @@
 <template>
   <div
-    :class="['sidebar', 'flex-row', props.isCollapse ? 'lay-sider-expansion' : 'lay-sider-colapse']"
+    :class="['v-menu-sidebar', 'flex-row', props.isCollapse ? 'lay-sider-expansion' : 'lay-sider-colapse']"
     v-click-outside="onClickOutside"
   >
     <div class="flex-column" :style="{ width: '34px', height: '100%', 'border-right': '1px solid #d8dce5' }">
@@ -253,7 +253,7 @@
   Initializer()
 </script>
 <style rel="stylesheet/scss" lang="scss" scoped>
-  .sidebar {
+  .v-menu-sidebar {
     height: 100%;
   }
 

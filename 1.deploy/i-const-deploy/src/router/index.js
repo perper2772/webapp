@@ -7,8 +7,9 @@ import { Index, Login, ViewWindow } from '@e-hci/kernel--i-context'
 import { useSessionStore } from '@e-hci/shared--stores'
 import { func } from '@e-hci/shared--utils'
 import { createBaseRouter } from '@e-hci/kernel--i-context'
+import { formatTilte } from '@e-hci/kernel--i-context'
 
-const login = window.APP_GLOBAL.LOGIN ? test1 : Login //Login ViewManager
+const login = window.APP_GLOBAL.LOGIN ? 'test1' : Login //Login ViewManager
 
 // 简单配置  进度条
 NProgress.inc(0.2)
@@ -55,6 +56,10 @@ constRouter.forEach((item) => {
 
 router.beforeEach((to, from, next) => {
   NProgress.start()
+
+  // 设置浏览器标题
+  formatTilte(to)
+
   const SessionStore = useSessionStore()
   if (SessionStore.GET_LOCK() && to.name !== 'login') {
     console.log('页面已锁定,无法跳转')
