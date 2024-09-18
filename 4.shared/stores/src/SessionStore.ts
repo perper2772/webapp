@@ -1,9 +1,9 @@
 import { defineStore } from 'pinia'
-export const useSessionStore = defineStore({
+export const useSessionStore = defineStore('SessionStore', {
   // id 是必填的，并且所有 Store 中唯一。因为Pinia会将它在devtools显示
-  id: 'SessionStore',
   state: () => ({
     TOKEN: '',
+    INDUSTRIAL_INJURY_TOKEN: '',
     LOGON: {
       /*'ORG.ID':'1',//组织ID
             'ORG.CODE':'H-01',//组织编码
@@ -64,5 +64,9 @@ export const useSessionStore = defineStore({
     GET_LOCK: function (): Boolean {
       return this.LOCK
     },
+  },
+  persist: {
+    storage: sessionStorage,
+    pick: ['LOGON'],
   },
 })
