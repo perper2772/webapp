@@ -11,6 +11,8 @@ export function MA_INIT_MAIN() {
     inline: false, // 全局开启内联script模式运行js，默认为false
     destroy: false, // 全局开启destroy模式，卸载时强制删除缓存资源，默认为false
     ssr: false, // 全局开启ssr模式，默认为false
+    disableScopecss: false, // 全局禁用样式隔离，默认为false
+    disableSandbox: false, // 全局禁用沙箱，默认为false
     'disable-scopecss': false, // 全局禁用样式隔离，默认为false
     'disable-sandbox': false, // 全局禁用沙箱，默认为false
     'keep-alive': false, // 全局开启保活模式，默认为false
@@ -100,11 +102,13 @@ export function MA_WACTH_GLOBALSTORE(microAppId: string) {
 
 // 子应用触发主应用路由跳转
 export const routeJump = (value: string, query: any = {}) => {
-  window?.microApp.forceDispatch({
-    type: 'ROUTEJUMP',
-    value,
-    query,
-  })
+  if (window) {
+    window?.microApp.forceDispatch({
+      type: 'ROUTEJUMP',
+      value,
+      query,
+    })
+  }
 }
 
 export default {

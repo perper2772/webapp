@@ -6,10 +6,10 @@ import hexagonA from './src/HexagonA.vue'
 import hexagonB from './src/HexagonA.vue'
 import rectangleA from './src/RectangleA.vue'
 
-export const Hydrograph = withInstall(hydrograph)
+export const Hydrograph = withInstall(hydrograph) // 打包文档会报错
 export const FigureCard = withInstall(figureCard)
 export const HexagonA = withInstall(hexagonA)
 export const HexagonB = withInstall(hexagonB)
 export const RectangleA = withInstall(rectangleA)
 
-export default Hydrograph
+export default FigureCard
