@@ -7,7 +7,7 @@ import resizable from './src/v-resizable'
 import draggable from './src/v-draggable'
 import outsideClick from './src/v-outside-click'
 
-export { vSizeChange, vFocus, vSetColor }
+export { vSizeChange, vFocus, vSetColor, outsideClick, sizeChange, resizable, draggable }
 export const directives = { vSizeChange, vSetColor }
 
 //提供自动注册

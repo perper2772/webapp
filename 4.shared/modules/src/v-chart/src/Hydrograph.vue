@@ -195,7 +195,7 @@
     })
   })
 </script>
-<style scoped rel="stylesheet/scss" lang="scss">
+<style scoped lang="scss">
   .v-figure-content {
     display: flex;
     display: inline-flex;

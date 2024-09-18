@@ -1,4 +1,4 @@
-@use './mixins' as *;
+@use "./mixins" as *;
 
 .sub-nav {
   @include with-border;
@@ -27,7 +27,7 @@
     }
   }
 
-  @include respond-to('lg') {
+  @include respond-to("lg") {
     display: none !important;
   }
 }

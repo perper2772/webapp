@@ -1,8 +1,8 @@
-@use './mixins' as *;
+@use "./mixins" as *;
 
 // import components
 
-@use './nav/menu';
+@use "./nav/menu";
 
 .navbar-wrapper {
   position: relative;
@@ -15,11 +15,11 @@
   -webkit-backdrop-filter: saturate(50%) blur(4px);
   top: 0;
 
-  @include respond-to('md') {
+  @include respond-to("md") {
     padding: 0 12px 0 32px;
   }
 
-  @include respond-to('xlg') {
+  @include respond-to("xlg") {
     padding: 0 32px;
   }
 
@@ -35,17 +35,17 @@
       flex-grow: 1;
     }
 
-    @include respond-to('xxl') {
+    @include respond-to("xxl") {
       max-width: calc(var(--vp-screen-max-width));
     }
 
-    @include respond-to('max') {
+    @include respond-to("max") {
       // 36 = 2 * 18 for each side.
       max-width: calc(var(--vp-screen-max-width));
     }
   }
 
-  @include respond-to('md') {
+  @include respond-to("md") {
     .content {
       padding-top: 1px;
     }
@@ -58,7 +58,7 @@
   position: relative;
   z-index: var(--nav-z-index);
 
-  @include respond-to('lg') {
+  @include respond-to("lg") {
     position: sticky;
     width: 100%;
   }
