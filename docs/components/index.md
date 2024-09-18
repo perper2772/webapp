@@ -1,6 +1,6 @@
 ### 快速上手
 
-::: tip 提示
+<!-- ::: tip 提示
 
 svmp 基于 vue3 + ts + Element-plus 再次封装的基础组件
 
@@ -36,6 +36,7 @@ compilerOptions：{
 }
 
 ```
+ -->
 
 ### docs 文档结构目录
 

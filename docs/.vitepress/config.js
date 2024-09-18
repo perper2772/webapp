@@ -60,10 +60,10 @@ export default defineConfig({
         },
       ],
       '/docs/': [
-        { text: '主体框架', link: '/docs/system/index.md' },
         { text: '兼容', link: '/docs/index.md' },
         { text: 'lodop 设计模式', link: '/docs/lodopdesign.md' },
       ],
+      '/docs/system/': [{ text: '基础系统', link: '/docs/system/index.md' }],
     },
   },
   markdown: {

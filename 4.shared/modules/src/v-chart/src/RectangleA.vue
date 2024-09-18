@@ -29,8 +29,6 @@
 <script setup>
   import { useSlots, reactive, onMounted, watch, nextTick } from 'vue'
   import FigureCard from './FigureCard.vue'
-  import useTheme from '@e-hci/shared--hooks/src/use-theme'
-  const { theme } = useTheme()
   //判断<slot name="footer"/>是否有传值
   const slotFooter = !!useSlots().footer
 
@@ -135,7 +133,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     border-bottom: 3px solid;
-    border-bottom-color: v-bind('theme.color');
+    border-bottom-color: var(--theme-color);
     font-weight: bold;
   }
 

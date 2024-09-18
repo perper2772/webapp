@@ -1,10 +1,81 @@
-### 如何开始
+## 系统使用
 
-#### 主应用
+### 前端主应用
 
-先拉取主框架 `webApp` , 所有基础组件、公共方法都在主程序下，主应用是所有项目的入口
+先拉取主框架 `webApp` （http://124.239.143.69:7010/E-HCI-SE/BASIS/webapp.git）, 所有基础组件、公共方法都在主程序下，主应用是所有项目的入口， 切换到 `dev`分支。
+
+```javascript
+├─1.deploy
+│  └─i-const-deploy              // 应用发布包
+├─2.kernel                       // 主框架应用内核
+│  ├─i-bdp                       // 基础数据
+│  ├─i-context                   // web框架
+│  └─i-system                    // 系统管理
+├─3.project                      // 应用模块包  业务项目
+│  └─I-HOS                       // his系统
+│  └─I-EMR                       // emr系统
+├─4.shared                       // 共享资源
+│  ├─constants                   // 常量
+│  ├─directives                  // vue指令
+│  ├─hooks                       // vue hook钩子
+│  ├─installs                    // 安装命令包
+│  ├─modules                     // 公共组件
+│  ├─plugins                     // 插件
+│  ├─stores                      // 状态管理
+│  ├─typings                     // 类型定义
+│  └─utils                       // 工具函数    http、 tool
+├─5.static
+└─docs                           // 文档
+```
+
+### 子应用
+
+进入 `3.project` 目录，在产品文件夹下直接拉取子应用，不需要建文件夹。子应用是业务模块，主应用会根据路由加载子程序
+
+如
+
+```
+ cd 3.project
+ git clone http://124.239.143.69:7010/E-HCI-SE/HIS/I-HOS.git
+```
 
 执行 `pnpm install` 安装依赖
+
+依赖安装完后 `npm run dev`
+
+### 启动服务
+
+启动服务后会有几个地址。主应用入口是 `http://localhost:3088`，负责基础的路由和组件加载，就是系统外面这个‘壳子’， 代码在 `1.deploy/i-const-deploy` 下。 菜单等基础的数据连接的是 `dz-sit / his_sys_dev`。 所以前端 .env 下的后端地址一般不要修改。
+
+主系统管理登录账号是 `system`，密码是 `123456`，HIS 系统管理员账号 `admin `, 密码 `ca2023`
+
+**主应用和子应用后端服务室分开的**。
+
+HIS系统如果需要修改后端链接地址在 `3.project/I-HOS` 目录下 修改 `.env`文件后端连接地址就行
+
+执行 `pnpm install` 安装依赖
+
+### 如何配置 npm run dev 启动服务
+
+`npm run dev` 命令会执行 `1.deploy/i-const-deploy`下package.json中dev命令，该命令会执行 `npm-run-all --parallel dev-main dev-child:*`，即同时执行 `dev-main` 和 `dev-child:*` 命令, 新加一个项目直接在 `dev-child:*` 下添加一个项目就行，如 `dev-child:his`
+
+```
+    {
+      "name": "@v-hci/i-const-deploy",
+      "private": true,
+      "version": "0.0.0",
+      "scripts": {
+        "dev": "npm-run-all --parallel dev-main dev-child:*",
+        "dev-main": "vite",
+        "dev-child:his": "pnpm --dir ../../3.project/I-HOS run dev", // 业务系统启动命令配置
+        "build": "vite build",
+        "preview": "vite preview"
+      }
+    }
+
+```
+
+`dev-child:xx`是业务系统项目，如 `dev-child:his` 是 HIS 系统项目
 
 #### 子应用
 
