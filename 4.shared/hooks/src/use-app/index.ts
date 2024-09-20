@@ -44,7 +44,7 @@ export default function useApp() {
       //已访问缓存
       // if (!state.visited[path]) {
       state.modules[path]().then((mod) => {
-        const component = markRaw(defineAsyncComponent(() => Promise.resolve(mod.default)))
+        const component = markRaw(mod.default)
         state.visited[path] = component
       })
       // } else {

@@ -21,9 +21,9 @@
           <div class="main-container-views">
             <router-view v-slot="{ Component, route }">
               <keep-alive>
-                <view-resolver v-model="route.meta.view" :key="route.name" v-if="route.meta.keepAlive"></view-resolver>
+                <component :is="Component" v-model="route.meta.view" :key="route.name" v-show="route.meta.keepAlive"></component>
               </keep-alive>
-              <view-resolver v-model="route.meta.view" :key="route.name" v-if="!route.meta.keepAlive"></view-resolver>
+              <component :is="Component" v-model="route.meta.view" :key="route.name" v-if="!route.meta.keepAlive"></component>
             </router-view>
           </div>
           <!-- 内部弹窗 -->

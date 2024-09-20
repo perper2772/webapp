@@ -123,14 +123,14 @@
         //是否注册过的组件
         if (modules[state.path]) {
           modules[state.path]().then((mod) => {
-            state.component = markRaw(
-              defineAsyncComponent(
-                () =>
-                  new Promise((resolve, reject) => {
-                    resolve(mod.default)
-                  })
-              )
-            )
+            state.component = markRaw(mod.default)
+            // defineAsyncComponent 方法会影响缓存
+            // defineAsyncComponent(
+            //   () =>
+            //     new Promise((resolve, reject) => {
+            //       resolve(mod.default)
+            //     })
+            // )
           })
         } else {
           // ElMessage.warning(`请先配置子应用的 appCode`)
