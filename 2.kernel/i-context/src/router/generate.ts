@@ -1,16 +1,17 @@
-import { useViewStore } from '@e-hci/shared--stores'
+import { useViewStore, useSessionStore } from '@e-hci/shared--stores'
 import { getUrlParam, GET_LOGON } from '@e-hci/shared--utils'
 
 // 设置浏览器标题
 export const formatTilte = (route) => {
-  const logon = GET_LOGON()
-
-  if (!logon || !logon['USER.NAME']) return (document.title = APP_GLOBAL.CONFIG.APP_NAME)
+  const SessionStore = useSessionStore()
+  if (!SessionStore.GET_LOGON()['USER.NAME']) return (document.title = APP_GLOBAL?.CONFIG.APP_NAME)
   try {
-    document.title = `${logon['EMP.NAME']} ${!!logon.deptName ? logon.deptName : logon['DEP.NAME']} ${logon['ROLE.NAME']}`
+    document.title = `${SessionStore?.GET_LOGON()['EMP.NAME']} ${
+      !!SessionStore.GET_LOGON().deptName ? SessionStore.GET_LOGON().deptName : SessionStore.GET_LOGON()['DEP.NAME']
+    } ${SessionStore.GET_LOGON()['ROLE.NAME']}`
   } catch (err) {
     console.warn('获取信息失败', err)
-    document.title = APP_GLOBAL.CONFIG.APP_NAME
+    document.title = APP_GLOBAL?.CONFIG.APP_NAME
   }
 }
 
@@ -47,7 +48,7 @@ export const formationRoute = (item: any, query = {}) => {
       icon: item.menuIcon,
       url: item.appView?.appViewUnits[0].modPath,
       canclose: canclose,
-      keepAlive: true, // item.menuKeepAlive,
+      keepAlive: item.menuKeepAlive, // item.menuKeepAlive,
       openType: item.menuOpen,
       visible: true,
       view: item,
@@ -70,11 +71,6 @@ export function generateRoute(code: string, query = {}, keepAlive?: boolean, rou
     if (!menuKV[code]) return console.warn('不存在路由配置:', code)
 
     const route = formationRoute(menuKV[code], query)
-
-    // 页面是否单独展示
-    if (getUrlParam('system')) {
-      router.addRoute('index', route)
-    }
 
     if (router.hasRoute(code)) {
       resolve(route)

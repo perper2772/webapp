@@ -104,8 +104,6 @@
       state.form.accId = LOGON['ACC.ID']
       const islock = func.GET_LOCK(state.form.userId)
 
-      console.log(`output->state.form.userId`, state.form.userId)
-
       SessionStore.SET_LOCK(JSON.parse(islock) || '')
     } else {
       state.form.USER_CODE = ''

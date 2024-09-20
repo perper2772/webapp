@@ -9,7 +9,5 @@ export default function install(app: App) {
       })) //将插件添加到 pinia 实例上
     */
   pinia.use(piniaPluginPersistedstate)
-  console.log(`333333333333333`, piniaPluginPersistedstate)
-  console.log(`output->app`, pinia)
   app.use(pinia)
 }

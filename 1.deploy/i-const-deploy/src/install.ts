@@ -7,6 +7,7 @@ import { useIContext, useISystem, useIBdp, useEventBus, useMicroApp } from '@e-h
 import VModule from '@e-hci/shared--modules'
 //基础路由
 import router from './router/index.js'
+
 export default (app: any) => {
   //事件总线
   app.use(useEventBus)

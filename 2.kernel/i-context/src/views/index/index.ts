@@ -1,7 +1,6 @@
 import { baseHttp } from '@e-hci/shared--installs'
 import { useViewStore, useGlobalStore } from '@e-hci/shared--stores'
 import { tool, GET_LOGON, GET_APP_CONFIG, func, message, getUrlParam } from '@e-hci/shared--utils'
-import { themeConfigSet } from '../login/Initializer'
 
 // 获取系统配置信息
 const GetAppConfig = function () {
@@ -30,6 +29,7 @@ const GetAppConfig = function () {
   })
 }
 
+// 系统初始化操作
 export const initApp = () => {
   const ViewStore = useViewStore()
 
@@ -52,6 +52,8 @@ export const initApp = () => {
   return baseHttp.request('post', url, params).then((response) => {
     const Menu_Ary = response.data
     generateMenu(Menu_Ary)
+
+    otherToken()
 
     // 当 tab 没有标签时，跳转设置的首页
     if (!ViewStore.GET_TAG_VIEWS().length) {
@@ -169,4 +171,17 @@ export function addUnloadEvent() {
  */
 export function removeLoadEvent() {
   window.removeEventListener('beforeunload', unloadFunction)
+}
+
+export const otherToken = () => {
+  // 获取查询参数对象
+  if (getUrlParam('redirect')) {
+    // storage.SET_TOKEN(getUrlParam('token'))
+    // UA_VERIFY('admin', '123456', '54').then((data) => {
+    //   storage.SET_TOKEN(data.userToken)
+    //   storage.SET_LOGON(UA_FORMAT(data, true))
+    //   initApp()
+    //   // router.push({ name: 'index' })
+    // })
+  }
 }
