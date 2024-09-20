@@ -7,7 +7,7 @@ import useTheme from './src/use-storage'
 import useEventBus from './src/use-eventbus'
 import useMicroApp from './src/use-microapp' // 文档打包存在问题
 import useApp from './src/use-app'
-import { usePopper } from './src/use-popper'
+// import { usePopper } from './src/use-popper'
 
 export * from './src/use-microapp/index.ts' // 文档打包存在问题
 export * from './src/use-namespace'
