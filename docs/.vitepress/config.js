@@ -63,7 +63,10 @@ export default defineConfig({
         { text: '兼容', link: '/docs/index.md' },
         { text: 'lodop 设计模式', link: '/docs/lodopdesign.md' },
       ],
-      '/docs/system/': [{ text: '基础系统', link: '/docs/system/index.md' }],
+      '/docs/system/': [
+        { text: '基础系统', link: '/docs/system/index.md' },
+        { text: 'css样式', link: '/docs/system/css.md' },
+      ],
     },
   },
   markdown: {

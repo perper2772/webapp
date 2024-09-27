@@ -57,6 +57,11 @@ HIS系统如果需要修改后端链接地址在 `3.project/I-HOS` 目录下 修
 
 ### 如何配置 npm run dev 启动服务
 
+1. 在产品目录下vite.config.ts中配置子应用服务
+2. 1.deploy/i-const-deploy/public/global/INSTALL.js 中配置子应用服务
+3. 配置 `1.deploy/i-const-deploy` 下package.json中dev命令
+4. 修改产品目录下 `.env` 中 `VITE_APP_CODE`， 与组件维护中的应用编码保持一致
+
 `npm run dev` 命令会执行 `1.deploy/i-const-deploy`下package.json中dev命令，该命令会执行 `npm-run-all --parallel dev-main dev-child:*`，即同时执行 `dev-main` 和 `dev-child:*` 命令, 新加一个项目直接在 `dev-child:*` 下添加一个项目就行，如 `dev-child:his`
 
 ```

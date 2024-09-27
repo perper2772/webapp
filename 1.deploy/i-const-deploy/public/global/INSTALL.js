@@ -85,6 +85,13 @@ APP_GLOBAL.ENV.DEV = {
   'demo--i-test': 'http://localhost:3081',
   'i-his': 'http://localhost:3098',
   'i-emr': 'http://localhost:3099',
+  'i-hos-dts': 'http://localhost:3068', // 医生工作站
+  'i-hos-nurse': 'http://localhost:3069', // 护士工作站
+  'i-hos-pharmacy': 'http://localhost:3070', // 药房药库
+  'i-hos-bill': 'http://localhost:3071', // 账单计费
+  'i-hos-pay': 'http://localhost:3072', // 支付
+  'i-hos-material': 'http://localhost:3074', // 材料
+  'i-hos-report': 'http://localhost:3075', // 报表
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {
