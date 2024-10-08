@@ -27,6 +27,10 @@ export default defineConfig({
         link: '/docs/',
       },
       {
+        text: '开发规范',
+        link: '/docs/guide/',
+      },
+      {
         text: '基础组件',
         link: '/components/',
       },
@@ -59,9 +63,19 @@ export default defineConfig({
           ],
         },
       ],
-      '/docs/': [
-        { text: '兼容', link: '/docs/index.md' },
-        { text: 'lodop 设计模式', link: '/docs/lodopdesign.md' },
+      // '/docs/': [
+      //   { text: '兼容', link: '/docs/index.md' },
+      //   { text: 'lodop 设计模式', link: '/docs/lodopdesign.md' },
+      // ],
+      '/docs/guide/': [
+        {
+          text: 'html规范',
+          items: [{ text: '代码规范', link: '/docs/guide/html/code.md' }],
+        },
+        {
+          text: 'css规范',
+          items: [{ text: '代码规范', link: '/docs/guide/css/norm.md' }],
+        },
       ],
       '/docs/system/': [
         { text: '基础系统', link: '/docs/system/index.md' },

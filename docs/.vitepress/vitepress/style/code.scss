@@ -530,6 +530,15 @@ div[class*="language-"].line-numbers-mode {
   background-color: #fff6;
 }
 
+.VPSidebarItem {
+  h2 {
+    margin: 0 auto;
+  }
+  .text {
+    line-height: normal;
+  }
+}
+
 .sub-nav {
   border-bottom: 1px solid var(--border-color);
   background-color: var(--bg-color);
