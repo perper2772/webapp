@@ -16,7 +16,7 @@ export * from './src/use-id'
 export * from './src/use-escape-keydown'
 export * from './src/use-pagin'
 export * from './src/use-app'
-export * from './src/use-popper'
+// export * from './src/use-popper'
 
 // export { useDraggable, useFocus, useStorage, useTheme, useEventBus, useSameTarget, useApp, usePopper }
 export { useDraggable, useFocus, useStorage, useTheme, useEventBus, useMicroApp, useSameTarget, useApp }

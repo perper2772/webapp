@@ -12,7 +12,15 @@
 │  ├─i-context                   // web框架
 │  └─i-system                    // 系统管理
 ├─3.project                      // 应用模块包  业务项目
-│  └─I-HOS                       // his系统
+│  └─i-hos-base                  // his基础模块
+│  └─i-hos-dts                   // his诊疗模块
+│  └─i-hos-pharmacy              // his药房模块
+│  └─i-hos-nurse                 // his护士工作站
+│  └─i-hos-bill                  // his账单计费
+│  └─i-hos-path                  // 临床路径
+│  └─i-hos-report                // 报表
+│  └─i-hos-material              // 材料
+│  └─i-hos-pay                   // 支付模块
 │  └─I-EMR                       // emr系统
 ├─4.shared                       // 共享资源
 │  ├─constants                   // 常量

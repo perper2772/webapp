@@ -83,7 +83,7 @@ APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
   'basis--i-context': 'http://localhost:3080',
   'demo--i-test': 'http://localhost:3081',
-  'i-his': 'http://localhost:3098',
+  'i-hos-base': 'http://localhost:3098',
   'i-emr': 'http://localhost:3099',
   'i-hos-dts': 'http://localhost:3068', // 医生工作站
   'i-hos-nurse': 'http://localhost:3069', // 护士工作站
