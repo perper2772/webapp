@@ -44,8 +44,10 @@
 
 ```
  cd 3.project
- git clone http://124.239.143.69:7010/E-HCI-SE/HIS/I-HOS.git
+ git clone http://124.239.143.69:7010/E-HCI-SE/HIS/I_HOS/i-hos-base.git
 ```
+
+其他模块也是通过 `git` 拉下来
 
 执行 `pnpm install` 安装依赖
 
@@ -59,7 +61,7 @@
 
 **主应用和子应用后端服务室分开的**。
 
-HIS系统如果需要修改后端链接地址在 `3.project/I-HOS` 目录下 修改 `.env`文件后端连接地址就行
+HIS系统如果需要修改后端链接地址在 `3.project/i-hos-base` 目录下 修改 `.env`文件后端连接地址就行
 
 执行 `pnpm install` 安装依赖
 
@@ -73,22 +75,22 @@ HIS系统如果需要修改后端链接地址在 `3.project/I-HOS` 目录下 修
 `npm run dev` 命令会执行 `1.deploy/i-const-deploy`下package.json中dev命令，该命令会执行 `npm-run-all --parallel dev-main dev-child:*`，即同时执行 `dev-main` 和 `dev-child:*` 命令, 新加一个项目直接在 `dev-child:*` 下添加一个项目就行，如 `dev-child:his`
 
 ```
-    {
-      "name": "@v-hci/i-const-deploy",
-      "private": true,
-      "version": "0.0.0",
-      "scripts": {
-        "dev": "npm-run-all --parallel dev-main dev-child:*",
-        "dev-main": "vite",
-        "dev-child:his": "pnpm --dir ../../3.project/I-HOS run dev", // 业务系统启动命令配置
-        "build": "vite build",
-        "preview": "vite preview"
-      }
-    }
+  {
+  "name": "@v-hci/i-const-deploy",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "npm-run-all --parallel dev-main dev-child:*",
+    "dev-main": "vite",
+    "dev-child:his": "pnpm --dir ../../3.project/I-HOS run dev", // 业务系统启动命令配置
+    "build": "vite build",
+    "preview": "vite preview"
+  }
+}
 
 ```
 
-`dev-child:xx`是业务系统项目，如 `dev-child:his` 是 HIS 系统项目
+`dev-child:xx`是业务系统项目，如 `dev-child:base` 是 HIS 系统基础配置
 
 #### 子应用
 
@@ -98,7 +100,7 @@ HIS系统如果需要修改后端链接地址在 `3.project/I-HOS` 目录下 修
 
 ```shell
 cd 3.project
-git clone git@github.com/I-HOS.git
+git clone http://124.239.143.69:7010/E-HCI-SE/HIS/I_HOS/i-hos-base.git
 
 执行 `pnpm install` 安装依赖
 ```
