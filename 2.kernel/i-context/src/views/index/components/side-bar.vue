@@ -174,7 +174,7 @@
     }
   }
 
-  const filterText = ref()
+  const filterText = ref('')
   watch(
     () => filterText,
     (newValue, oldValue) => {
@@ -190,7 +190,7 @@
   const filterTree = () => {
     let treeArr = JSON.parse(JSON.stringify(state.tree))
     let keywords = filterText.value
-    let filterData = _this.$tool.filterTree({
+    let filterData = tool.filterTree({
       value: keywords,
       data: treeArr,
       prop: 'menuName',
