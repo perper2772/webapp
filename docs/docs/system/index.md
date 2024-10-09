@@ -47,7 +47,7 @@
  git clone http://124.239.143.69:7010/E-HCI-SE/HIS/I_HOS/i-hos-base.git
 ```
 
-其他模块也是通过 `git` 拉下来
+其他模块也是通过 `git` 拉下来，放在 `3.project` 下
 
 执行 `pnpm install` 安装依赖
 
@@ -62,8 +62,6 @@
 **主应用和子应用后端服务室分开的**。
 
 HIS系统如果需要修改后端链接地址在 `3.project/i-hos-base` 目录下 修改 `.env`文件后端连接地址就行
-
-执行 `pnpm install` 安装依赖
 
 ### 如何配置 npm run dev 启动服务
 

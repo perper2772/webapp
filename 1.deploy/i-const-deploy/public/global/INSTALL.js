@@ -92,6 +92,7 @@ APP_GLOBAL.ENV.DEV = {
   'i-hos-pay': 'http://localhost:3072', // 支付
   'i-hos-material': 'http://localhost:3074', // 材料
   'i-hos-report': 'http://localhost:3075', // 报表
+  'i-hos-path': 'http://localhost:3076', // 临床路径
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {
