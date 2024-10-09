@@ -13,7 +13,7 @@
     "dev-child:pay": "pnpm --dir ../../3.project/i-hos-pay run dev",
     "dev-child:material": "pnpm --dir ../../3.project/i-hos-material run dev",
     "dev-child:bill": "pnpm --dir ../../3.project/i-hos-bill run dev",
-    "dev-child:pathology": "pnpm --dir ../../3.project/i-hos-path run dev",
+    "dev-child:path": "pnpm --dir ../../3.project/i-hos-path run dev",
     "build": "vite build",
     "preview": "vite preview"
   }
