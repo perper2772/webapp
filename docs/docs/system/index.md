@@ -55,7 +55,7 @@
 
 ### 启动服务
 
-启动服务后会有几个地址。主应用入口是 `http://localhost:3088`，负责基础的路由和组件加载，就是系统外面这个‘壳子’， 代码在 `1.deploy/i-const-deploy` 下。 菜单等基础的数据连接的是 `dz-sit / his_sys_dev`。 所以前端 .env 下的后端地址一般不要修改。
+启动服务后会有几个地址。主应用入口是 `http://localhost:3088`，负责基础的路由和组件加载，就是系统外面这个‘壳子’， 代码在 `1.deploy/i-const-deploy` 下。 菜单等基础的数据连接的是公司测试环境 ` 192.168.110.72  his_sys_dev`。 所以前端 .env 下的后端地址一般不要修改。
 
 主系统管理登录账号是 `system`，密码是 `123456`，HIS 系统管理员账号 `admin `, 密码 `ca2023`
 
@@ -90,18 +90,39 @@ HIS系统如果需要修改后端链接地址在 `3.project/i-hos-base` 目录�
 
 `dev-child:xx`是业务系统项目，如 `dev-child:base` 是 HIS 系统基础配置
 
-#### 子应用
+#### 如何只启动某个子应用
 
-进入 `project` 目录，建产品文件夹，在产品文件夹下拉取子应用 ，子应用是业务模块，主应用会根据路由加载子程序
+在 `1.deploy/i-const-deploy` 下package.json中配置 `dev` 命令，
 
-如
-
-```shell
-cd 3.project
-git clone http://124.239.143.69:7010/E-HCI-SE/HIS/I_HOS/i-hos-base.git
-
-执行 `pnpm install` 安装依赖
 ```
+{
+  "name": "@v-hci/i-const-deploy",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "npm-run-all --parallel dev-main dev-child:*",
+    "dev-main": "vite",
+    "dev-child:base": "pnpm --dir ../../3.project/i-hos-base run dev",
+    "dev-child:dts": "pnpm --dir ../../3.project/i-hos-dts run dev",
+    "dev-child:nurse": "pnpm --dir ../../3.project/i-hos-nurse run dev",
+    "dev-child:pharmacy": "pnpm --dir ../../3.project/i-hos-pharmacy run dev",
+    "dev-child:report": "pnpm --dir ../../3.project/i-hos-report run dev",
+    "dev-child:pay": "pnpm --dir ../../3.project/i-hos-pay run dev",
+    "dev-child:material": "pnpm --dir ../../3.project/i-hos-material run dev",
+    "dev-child:bill": "pnpm --dir ../../3.project/i-hos-bill run dev",
+    "dev-child:path": "pnpm --dir ../../3.project/i-hos-path run dev",
+    "build": "vite build",
+    "preview": "vite preview"
+  }
+}
+
+```
+
+如只启动 住院医生站 `dts` 则把除了 `"dev-child:dts": "pnpm --dir ../../3.project/i-hos-dts run dev"` 命令的其他 `dev-child:*` 命令删除即可，但不要提交到代码库中。
+
+### 启动报错
+
+启动报错类似于这种是因为 `3.project/i-hos-base` 下没有 对应模块仓库，这种情况可以直接拉取对应仓库代码，也可以执行上述操作将对应启动命令删除。 ![error](../assets/error1.png)
 
 ### 业务系统路由跳转
 

@@ -1,5 +1,10 @@
 <template>
   <div style="width: 100%; height: 100%">
+    <div style="position: absolute; left: 0; top: -10px">
+      <p
+        >点前应用：{{ state.microAppId }} <span style="margin-left: 20px">{{ state.path }}</span></p
+      >
+    </div>
     <template v-if="!state.path">
       <div class="empty-info"> 渲染面板 </div>
     </template>
@@ -207,7 +212,7 @@
   }
 
   const handleError = function () {
-    console.log(state.data.appCode + '加载出错了')
+    ElMessage.warning(`加载子应用${state.data.appCode}失败，请检查${state.data.appCode}服务是否启动！！！`)
   }
 
   renderComponent()
