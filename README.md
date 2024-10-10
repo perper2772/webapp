@@ -1,21 +1,3 @@
-# vm manage
-
-```
-pnpm add package --filter @svmp/hosapp
-```
-
-## 如果想把它安装到根目录下，执行命令时需要增加-w 标识（或者 --workspace-root）
-
-```
-pnpm install package -w
-```
-
-## 代码格式化
-
-```
-npx prettier --write "src/**/*.vue"
-```
-
 ## 系统使用
 
 ### 前端主应用
@@ -30,7 +12,15 @@ npx prettier --write "src/**/*.vue"
 │  ├─i-context                   // web框架
 │  └─i-system                    // 系统管理
 ├─3.project                      // 应用模块包  业务项目
-│  └─I-HOS                       // his系统
+│  └─i-hos-base                  // his基础模块
+│  └─i-hos-dts                   // his诊疗模块
+│  └─i-hos-pharmacy              // his药房模块
+│  └─i-hos-nurse                 // his护士工作站
+│  └─i-hos-bill                  // his账单计费
+│  └─i-hos-path                  // 临床路径
+│  └─i-hos-report                // 报表
+│  └─i-hos-material              // 材料
+│  └─i-hos-pay                   // 支付模块
 │  └─I-EMR                       // emr系统
 ├─4.shared                       // 共享资源
 │  ├─constants                   // 常量
@@ -54,8 +44,10 @@ npx prettier --write "src/**/*.vue"
 
 ```
  cd 3.project
- git clone http://124.239.143.69:7010/E-HCI-SE/HIS/I-HOS.git
+ git clone http://124.239.143.69:7010/E-HCI-SE/HIS/I_HOS/i-hos-base.git
 ```
+
+其他模块也是通过 `git` 拉下来，放在 `3.project` 下
 
 执行 `pnpm install` 安装依赖
 
@@ -63,50 +55,74 @@ npx prettier --write "src/**/*.vue"
 
 ### 启动服务
 
-启动服务后会有几个地址。主应用入口是 `http://localhost:3088`，负责基础的路由和组件加载，就是系统外面这个‘壳子’， 代码在 `1.deploy/i-const-deploy` 下。 菜单等基础的数据连接的是 `dz-sit / his_sys_dev`。 所以前端 .env 下的后端地址一般不要修改。
+启动服务后会有几个地址。主应用入口是 `http://localhost:3088`，负责基础的路由和组件加载，就是系统外面这个‘壳子’， 代码在 `1.deploy/i-const-deploy` 下。 菜单等基础的数据连接的是公司测试环境 ` 192.168.110.72  his_sys_dev`。 所以前端 .env 下的后端地址一般不要修改。
 
 主系统管理登录账号是 `system`，密码是 `123456`，HIS 系统管理员账号 `admin `, 密码 `ca2023`
 
 **主应用和子应用后端服务室分开的**。
 
-HIS系统如果需要修改后端链接地址在 `3.project/I-HOS` 目录下 修改 `.env`文件后端连接地址就行
-
-执行 `pnpm install` 安装依赖
+HIS系统如果需要修改后端链接地址在 `3.project/i-hos-base` 目录下 修改 `.env`文件后端连接地址就行
 
 ### 如何配置 npm run dev 启动服务
+
+1. 在产品目录下vite.config.ts中配置子应用服务
+2. 1.deploy/i-const-deploy/public/global/INSTALL.js 中配置子应用服务
+3. 配置 `1.deploy/i-const-deploy` 下package.json中dev命令
+4. 修改产品目录下 `.env` 中 `VITE_APP_CODE`， 与组件维护中的应用编码保持一致
 
 `npm run dev` 命令会执行 `1.deploy/i-const-deploy`下package.json中dev命令，该命令会执行 `npm-run-all --parallel dev-main dev-child:*`，即同时执行 `dev-main` 和 `dev-child:*` 命令, 新加一个项目直接在 `dev-child:*` 下添加一个项目就行，如 `dev-child:his`
 
 ```
-    {
-      "name": "@v-hci/i-const-deploy",
-      "private": true,
-      "version": "0.0.0",
-      "scripts": {
-        "dev": "npm-run-all --parallel dev-main dev-child:*",
-        "dev-main": "vite",
-        "dev-child:his": "pnpm --dir ../../3.project/I-HOS run dev",
-        "build": "vite build",
-        "preview": "vite preview"
-      }
-    }
+  {
+  "name": "@v-hci/i-const-deploy",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "npm-run-all --parallel dev-main dev-child:*",
+    "dev-main": "vite",
+    "dev-child:his": "pnpm --dir ../../3.project/I-HOS run dev", // 业务系统启动命令配置
+    "build": "vite build",
+    "preview": "vite preview"
+  }
+}
 
 ```
 
-`dev-child:xx`是业务系统项目，如 `dev-child:his` 是 HIS 系统项目
+`dev-child:xx`是业务系统项目，如 `dev-child:base` 是 HIS 系统基础配置
 
-#### 子应用
+#### 如何只启动某个子应用
 
-进入 `project` 目录，建产品文件夹，在产品文件夹下拉取子应用 ，子应用是业务模块，主应用会根据路由加载子程序
+在 `1.deploy/i-const-deploy` 下package.json中配置 `dev` 命令，
 
-如
-
-```shell
-cd 3.project
-git clone git@github.com/I-HOS.git
-
-执行 `pnpm install` 安装依赖
 ```
+{
+  "name": "@v-hci/i-const-deploy",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "npm-run-all --parallel dev-main dev-child:*",
+    "dev-main": "vite",
+    "dev-child:base": "pnpm --dir ../../3.project/i-hos-base run dev",
+    "dev-child:dts": "pnpm --dir ../../3.project/i-hos-dts run dev",
+    "dev-child:nurse": "pnpm --dir ../../3.project/i-hos-nurse run dev",
+    "dev-child:pharmacy": "pnpm --dir ../../3.project/i-hos-pharmacy run dev",
+    "dev-child:report": "pnpm --dir ../../3.project/i-hos-report run dev",
+    "dev-child:pay": "pnpm --dir ../../3.project/i-hos-pay run dev",
+    "dev-child:material": "pnpm --dir ../../3.project/i-hos-material run dev",
+    "dev-child:bill": "pnpm --dir ../../3.project/i-hos-bill run dev",
+    "dev-child:path": "pnpm --dir ../../3.project/i-hos-path run dev",
+    "build": "vite build",
+    "preview": "vite preview"
+  }
+}
+
+```
+
+如只启动 住院医生站 `dts` 则把除了 `"dev-child:dts": "pnpm --dir ../../3.project/i-hos-dts run dev"` 命令的其他 `dev-child:*` 命令删除即可，但不要提交到代码库中。
+
+### 启动报错
+
+启动报错类似于这种是因为 `3.project/i-hos-base` 下没有 对应模块仓库，这种情况可以直接拉取对应仓库代码，也可以执行上述操作将对应启动命令删除。 ![error](../assets/error1.png)
 
 ### 业务系统路由跳转
 
