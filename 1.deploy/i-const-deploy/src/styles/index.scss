@@ -105,6 +105,17 @@ html {
   overflow: hidden;
 }
 
+// 框架 app-body 下的盒子大小设置
+micro-app-body {
+  height: 100%;
+  overflow: hidden;
+
+  & > div {
+    height: 100%;
+    overflow: hidden;
+  }
+}
+
 *,
 *:before,
 *:after {
