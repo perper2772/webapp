@@ -42,7 +42,7 @@
           </el-table-column>
           <el-table-column fixed="right" label="操作" align="center" width="80">
             <template #default="{ row }">
-              <el-button type="primary" @click="readFun(row)" :loading="state.loading" :link="link">知晓</el-button>
+              <el-button type="primary" @click="readFun(row)" :loading="state.loading">知晓</el-button>
             </template>
           </el-table-column>
         </el-table>

@@ -110,7 +110,7 @@ micro-app-body {
   height: 100%;
   overflow: hidden;
 
-  & > div {
+  & > div[id*="i-hos-"] {
     height: 100%;
     overflow: hidden;
   }
