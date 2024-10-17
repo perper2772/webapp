@@ -13,9 +13,7 @@
             'border-left': index == 0 ? '1px solid #dcdfe6' : 'none',
           }"
         >
-          <span>
-            {{ item.label }}
-          </span>
+          <span>{{ item.label }}</span>
         </div>
         <div
           v-if="item.banner === 'arrows' && index != state.data.length - 1"
@@ -28,9 +26,7 @@
             'border-left': index == 0 ? '1px solid #dcdfe6' : 'none',
           }"
         >
-          <span>
-            {{ item.label }}
-          </span>
+          <span>{{ item.label }}</span>
         </div>
       </template>
     </div>

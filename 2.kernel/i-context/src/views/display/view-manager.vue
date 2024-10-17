@@ -13,7 +13,7 @@
       </div>
       <el-table :data="state.VIEW_Ary" row-key="VIEW_ID" border default-expand-all highlight-current-row>
         <el-table-column type="index" width="45"></el-table-column>
-        <el-table-column prop="viewCode" label="编码" width="220" show-overflow-tooltip></el-table-column>
+        <el-table-column prop="viewCode" label="编码" width="260" show-overflow-tooltip></el-table-column>
         <el-table-column prop="viewName" label="名称" width="250" show-overflow-tooltip>
           <template #default="scope">
             <span :style="{ color: scope.row['viewState'] === 'Y' ? '#000' : '#F56C6C' }">{{ scope.row['viewName'] }}</span>
