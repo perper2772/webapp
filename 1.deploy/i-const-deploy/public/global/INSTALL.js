@@ -93,6 +93,7 @@ APP_GLOBAL.ENV.DEV = {
   'i-hos-material': 'http://localhost:3074', // 材料
   'i-hos-report': 'http://localhost:3075', // 报表
   'i-hos-path': 'http://localhost:3076', // 临床路径
+  'i-hos-peis': 'http://localhost:3077', // 体检
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {

@@ -127,9 +127,8 @@
 </template>
 
 <script setup>
-  import { ref, toRefs, reactive, nextTick, onMounted, watch } from 'vue'
+  import { ref, reactive, watch } from 'vue'
   //import { tool, dom } from '@e-hci/shared--utils'
-  import { useTheme } from '@e-hci/shared--hooks/'
   import { numberProcessor } from '../scripts/view-gen.js'
 
   const props = defineProps({

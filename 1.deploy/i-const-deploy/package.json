@@ -14,6 +14,7 @@
     "dev-child:material": "pnpm --dir ../../3.project/i-hos-material run dev",
     "dev-child:bill": "pnpm --dir ../../3.project/i-hos-bill run dev",
     "dev-child:path": "pnpm --dir ../../3.project/i-hos-path run dev",
+    "dev-child:peis": "pnpm --dir ../../3.project/i-hos-peis run dev",
     "build": "vite build",
     "preview": "vite preview"
   }
