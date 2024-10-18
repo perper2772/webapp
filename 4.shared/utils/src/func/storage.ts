@@ -3,6 +3,9 @@ import { useAppStore, useNoteStore, useSessionStore } from '@e-hci/shared--store
 const __TokenKey__ = 'Authorization'
 const __UserKey__ = 'AuthUser'
 const __ConfigKey__ = 'AppConfig'
+const __foreignUserKey__ = 'foreignUser'
+const __ThemeKey__ = 'theme'
+const __NoteKey__ = 'Note'
 
 export function GET_TOKEN_KEY() {
   return __TokenKey__
@@ -62,10 +65,10 @@ export function GET_LOCK(USER_ID: string) {
 export function SET_NOTE(note: any) {
   const NoteStore = useNoteStore()
   NoteStore.SET_NOTE(note)
-  return sessionStorage.setItem('__Note__', JSON.stringify(note))
+  return sessionStorage.setItem(__NoteKey__, JSON.stringify(note))
 }
 export function GET_NOTE() {
-  const note = sessionStorage.getItem('__Note__')
+  const note = sessionStorage.getItem(__NoteKey__)
   if (note) {
     return JSON.parse(note)
   } else {

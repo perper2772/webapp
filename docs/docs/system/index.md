@@ -166,3 +166,17 @@ const id = getUrlParam('id')
 4. 保存后点击操作按钮，给对应的tabs父菜单配置tabs页面 ![alt text](../assets/system/image-3.png)
 5. 点击组件面板新增页面 ![alt text](../assets/system/image-4.png)
 6. 新增的tabs是页面和tab有关联关系，然后点击保存。 ![alt text](../assets/system/image-5.png)
+
+### 系统内获取登录用户信息
+
+1. 使用 `GET_LOGON` 获取登录用户信息
+
+```js
+// 方法一
+import { func } from '@e-hci/shared--utils'
+const GET_LOGON = func.GET_LOGON()
+
+// 方法二
+import { GET_LOGON } from '@e-hci/shared--utils'
+const GET_LOGON = GET_LOGON()
+```

@@ -150,7 +150,6 @@
       }
       const items = route.meta.view.appView.appViewUnits.find((it) => it.modPath === state.path)
 
-      console.log(`output->items`, items)
       // 向子应用发送数据
       if (items && items.modPath) MA_SET_NAV(state.microAppId, items.modPath)
 
@@ -211,7 +210,8 @@
     }
   }
 
-  const handleError = function () {
+  const handleError = function (err) {
+    console.log(`handleError->err`, err)
     ElMessage.warning(`加载子应用${state.data.appCode}失败，请检查${state.data.appCode}服务是否启动！！！`)
   }
 

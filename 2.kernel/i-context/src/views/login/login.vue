@@ -101,7 +101,6 @@
   import { setCookie, getCookie, EncryptB64 } from '@e-hci/shared--utils'
   import { UA_VERIFY, UA_FORMAT } from './login'
   import { useRouter } from 'vue-router'
-  import { User, Lock } from '@element-plus/icons-vue'
   import { vFocus } from '@e-hci/shared--directives'
   import { debounce } from 'lodash-es' //防抖
   const router = useRouter()

@@ -3,7 +3,7 @@
     <vMain>
       <template #header>
         <el-form :inline="true" :model="state.formInline" @submit.prevent>
-          <el-form-item label="科室名称">
+          <el-form-item label="科室名称" style="width: 180px">
             <el-select
               v-model="state.formInline.deptId"
               clearable
@@ -59,10 +59,7 @@
     </vMain>
 
     <!-- 表单窗口 -->
-    <VWindow v-if="state.FormVisible" v-model="state.FormVisible" modal :init-height="state.wheight" :init-width="state.wwidth">
-      <template #head>
-        <div>人员信息</div>
-      </template>
+    <VWindow v-if="state.FormVisible" v-model="state.FormVisible" title="人员信息" height="400px" width="580px">
       <div class="flex-column" style="width: 100%; height: 100%">
         <el-scrollbar style="width: 100%; height: calc(100% - 40px); padding: 4px">
           <el-form
@@ -439,7 +436,6 @@
   const state = reactive({
     orgId: LOGON['ORG.ID'],
     LOGON: null,
-    tableH: 400,
     wheight: '400px',
     wwidth: '400px',
     Org_Ary: [],
@@ -732,7 +728,7 @@
   const initOrgAry = function () {
     const url = APP_GLOBAL.API['BASE']['organiz-query']
     const params = {
-      pageNum: 0,
+      pageNum: 1,
       pageSize: 1000,
     }
     return _this.$http
@@ -764,7 +760,7 @@
     return _this.$http
       .requestJSON('post', url, params)
       .then((response) => {
-        state.DepAry = response.data
+        state.DepAry = response.data || []
         state.DepFilterAry = response.data
         state.defaultDeptList = response.data
         state.Dept_Ary = response.data
@@ -816,6 +812,7 @@
     for (var k in state.WForm) {
       state.WForm[k] = ''
     }
+    state.WForm.deptIdList = []
     state.WForm['orgId'] = state.formInline.orgId
     state.WForm['deptId'] = state.formInline.deptId
     state.WForm['empStatus'] = '1'
@@ -944,31 +941,14 @@
     })
   }
 
-  const resize = function () {
-    //设置表格和表单高度
-    //获取窗口高度
-    var wh = window.innerHeight - 70
-    var wW = window.innerWidth - 70
-    state.tableH = wh - 100
-    var height = window.innerHeight * 0.6
-    var width = window.innerWidth * 0.3
-    state.wheight = height + 'px'
-    state.wwidth = width + 'px'
-  }
   const Initializer = function () {
     state.LOGON = func.GET_LOGON()
     state.formInline.orgId = state.LOGON['ORG.ID']
-    nextTick(function () {
-      window.addEventListener('resize', function () {
-        resize()
-      })
-      resize()
-      initDictSex().then(() => {
-        initDictWorkerType().then(() => {
-          initDep().then(() => {
-            initDicttitleAry()
-            onQuery(0, state.PageSize)
-          })
+    initDictSex().then(() => {
+      initDictWorkerType().then(() => {
+        initDep().then(() => {
+          initDicttitleAry()
+          onQuery(0, state.PageSize)
         })
       })
     })
@@ -978,7 +958,7 @@
   })
 </script>
 
-<style rel="stylesheet/scss" lang="scss" scoped>
+<style lang="scss" scoped>
   .content {
     height: 100%;
     width: 100%;
