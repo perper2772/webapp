@@ -22,10 +22,10 @@ export default defineConfig({
         text: '主体框架',
         link: '/docs/system/',
       },
-      {
-        text: '基础文档',
-        link: '/docs/',
-      },
+      // {
+      //   text: '基础文档',
+      //   link: '/docs/',
+      // },
       {
         text: '开发规范',
         link: '/docs/guide/',
@@ -78,7 +78,9 @@ export default defineConfig({
         },
       ],
       '/docs/system/': [
-        { text: '基础系统', link: '/docs/system/index.md' },
+        { text: '基础服务', link: '/docs/system/index.md' },
+        { text: '系统配置', link: '/docs/system/sysconfig.md' },
+        { text: '公共方法', link: '/docs/system/func.md' },
         { text: 'css样式', link: '/docs/system/css.md' },
       ],
     },
