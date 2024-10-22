@@ -17,26 +17,30 @@ npm i -g hexo-cli
 1. Fork 源码[o2team/mac].
 2. 克隆Fork后的仓库至你的电脑，安装依赖包。
 
-   {% code %} $ git clone https://github.com/<username>/mac.git $ cd mac $ npm install {% endcode %}
+```bash
+git clone https://github.com/<username>/mac.git $ cd mac $ npm install 
+```
 
 3. 创建一个特性分支.
+4. 
+```bash
+  git checkout -b new_feature 
+```
 
-   {% code %} $ git checkout -b new_feature {% endcode %}
+1. 启动hexo服务，预览文档
 
-4. 启动hexo服务，预览文档
-
-   ```bash
-   hexo s -watch
-   ```
+```bash
+hexo s -watch
+```
 
    关于hexo更多的用法，请参考hexo官网。
 
-5. 用你喜爱的编辑器在本地电脑进行文档的修改.
-6. 提交分支:
-
-   {% code %} $ git push origin new_feature {% endcode %}
-
-7. 创建PR（pull request） 并描述具体的改动.
+2. 用你喜爱的编辑器在本地电脑进行文档的修改.
+3. 提交分支:
+```bash
+  git push origin new_feature 
+```
+4. 创建PR（pull request） 并描述具体的改动.
 
 ### 注意事项
 
@@ -45,13 +49,3 @@ npm i -g hexo-cli
 
 ## 问题反馈
 
-在使用`全栈MAC装机指南`过程中碰到任何问题，可以到 [GitHub](https://github.com/o2team/mac/issues) 上留言提问。
-
-[o2team/mac]: https://github.com/o2team/mac
-
-## 贡献者
-
-排名不分先后。
-
-- [mamboer](https://github.com/mamboer)
-- [cnt1992](https://github.com/cnt1992)

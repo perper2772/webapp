@@ -138,21 +138,25 @@ HTML元素共有以下5种：
 
 _推荐：_
 
+```html
     <div>
     	<h1>我是h1标题</h1>
     	<p>我是一段文字，我有始有终，浏览器能正确解析</p>
     </div>
 
     <br>
+```
 
 _不推荐：_
 
+```html
     <div>
     	<h1>我是h1标题</h1>
     	<p>我是一段文字，我有始无终，浏览器亦能正确解析
     </div>
 
     <br/>
+```
 
 更多关于元素及标签关闭：[#Elements](http://www.w3.org/TR/html5/syntax.html#elements-0)
 
@@ -164,16 +168,21 @@ HTML标签名、类名、标签属性和大部分属性值统一用小写
 
 _推荐：_
 
+```html
     <div class="demo"></div>
+```
 
 _不推荐：_
 
+```html
     <div class="DEMO"></div>
 
     <DIV CLASS="DEMO"></DIV>
+```
 
 HTML文本、CDATA、JavaScript、meta标签某些属性等内容可大小写混合 <!-- 优先使用 IE 最新版本和 Chrome Frame --> <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
 
+```html
     <!-- HTML文本内容 -->
     <h1>I AM WHAT I AM </h1>
 
@@ -184,9 +193,12 @@ HTML文本、CDATA、JavaScript、meta标签某些属性等内容可大小写混
     </script>
 
     <!-- CDATA 内容 -->
-    <script type="text/javascript"><![CDATA[
-    ...
-    ]]></script>
+    <script type="text/javascript">
+      <![CDATA[
+      ...
+      ]]>
+    </script>
+```
 
 ##### 类型属性
 
@@ -194,13 +206,17 @@ HTML文本、CDATA、JavaScript、meta标签某些属性等内容可大小写混
 
 _推荐：_
 
-    <link rel="stylesheet" href="" >
+```html
+    <link rel="stylesheet" href="" />
     <script src=""></script>
+```
 
 _不推荐：_
 
-    <link rel="stylesheet" type="text/css" href="" >
-    <script type="text/javascript" src="" ></script>
+```html
+    <link rel="stylesheet" type="text/css" href="" />
+    <script type="text/javascript" src=""></script>
+```
 
 ##### 元素属性
 
@@ -209,16 +225,20 @@ _不推荐：_
 
 _推荐：_
 
-    <input type="text">
+```html
+    <input type="text"/>
 
-    <input type="radio" name="name" checked="checked" >
+    <input type="radio" name="name" checked="checked" />
+```
 
 _不推荐：_
 
-    <input type=text>
-    <input type='text'>
+```html
+    <input type=text/>
+    <input type='text'/>
 
-    <input type="radio" name="name" checked >
+    <input type="radio" name="name" checked />
+```
 
 更多关于元素属性：[#Attributes](http://www.w3.org/TR/html5/syntax.html#attributes-0)
 
@@ -244,13 +264,13 @@ _不推荐：_
 
 统一使用四个空格进行代码缩进，使得各编辑器表现一致（各编辑器有相关配置）
 
-    <div class="jdc">
+    <div class="jdc"/>
 
 <a href="#"></a> </div>
 
 ##### 纯数字输入框
 
-使用 type="tel" 而不是 type="number" <input type="tel">
+使用 type="tel" 而不是 type="number" <input type="tel"/>
 
 ##### 代码嵌套
 
@@ -258,14 +278,17 @@ _不推荐：_
 
 _推荐：_
 
+```html
     <div>
     	<h1></h1>
     	<p></p>
     </div>
     <p><span></span><span></span></p>
+```
 
 _不推荐：_
 
+```html
     <div>
     	<h1></h1><p></p>
     </div>
@@ -273,6 +296,7 @@ _不推荐：_
     	<span></span>
     	<span></span>
     </p>
+```
 
 段落元素与标题元素只能嵌套内联元素
 
@@ -298,10 +322,13 @@ HTML注释规范写法应该遵循以下标准：
 
 标准写法：
 
+```html
     <!--Comment Text-->
+```
 
 错误的写法：
 
+```html
     <!-->The Wrong Comment Text-->
 
     <!--->The Wrong Comment Text-->
@@ -309,6 +336,7 @@ HTML注释规范写法应该遵循以下标准：
     <!--The--Wrong--Comment Text-->
 
     <!--The Wrong Comment Text--->
+```
 
 参考 www.w3.org [#Comments](http://www.w3.org/TR/2014/REC-html5-20141028/syntax.html#comments)
 
@@ -322,8 +350,10 @@ HTML注释规范写法应该遵循以下标准：
 
 _推荐：_
 
+```html
     <!-- Comment Text -->
     <div>...</div>
+```
 
 _不推荐：_ <div>...</div><!-- Comment Text --> <div><!-- Comment Text --> ... </div>
 
@@ -335,6 +365,7 @@ _不推荐：_ <div>...</div><!-- Comment Text --> <div><!-- Comment Text --> ..
 
 _推荐写法：_
 
+```html
     <!-- S Comment Text A -->
     <div class="mod_a">
     	...
@@ -346,9 +377,11 @@ _推荐写法：_
     	...
     </div>
     <!-- E Comment Text B -->
+```
 
 _不推荐写法：_
 
+```html
     <!-- S Comment Text A -->
     <div class="mod_a">
     	...
@@ -359,20 +392,26 @@ _不推荐写法：_
     	...
     </div>
     <!-- E Comment Text B -->
+```
 
 ##### 嵌套模块注释
 
 当模块注释内再出现模块注释的时候，为了突出主要模块，嵌套模块不再使用
 
+```html
     <!-- S Comment Text -->
     <!-- E Comment Text -->
+```
 
 而改用
 
+```html
     <!-- /Comment Text -->
+```
 
 注释写在模块结尾标签底部，单独一行。
 
+```html
     <!-- S Comment Text A -->
     <div class="mod_a">
 
@@ -388,6 +427,7 @@ _不推荐写法：_
 
     </div>
     <!-- E Comment Text A -->
+```
 
 ### WebApp Meta 标签设置(iOS)
 
@@ -480,6 +520,7 @@ HTML模版指的是团队使用的初始化HTML文件，里面会根据不同平
 
 #### HTML5最简结构标准模版：
 
+```html
     <!DOCTYPE html>
     <html lang="zh-CN">
     <head>
@@ -490,11 +531,13 @@ HTML模版指的是团队使用的初始化HTML文件，里面会根据不同平
 
     </body>
     </html>
+```
 
 #### 团队约定的HTML模版
 
 ##### 移动端
 
+```html
     <!DOCTYPE html>
     <html lang="zh-CN">
     <head>
@@ -525,10 +568,12 @@ HTML模版指的是团队使用的初始化HTML文件，里面会根据不同平
 
     </body>
     </html>
+```
 
 
 ##### PC端
 
+```html
     <!DOCTYPE html>
     <html lang="zh-CN">
     <head>
@@ -562,3 +607,4 @@ HTML模版指的是团队使用的初始化HTML文件，里面会根据不同平
 
     </body>
     </html>
+```
