@@ -21,7 +21,7 @@ routeJump('18aed4c9fa0f19befe527b89ce542c85', query)
 之前系统是根据 `$route.query` 获取 url参数，现在需要根据 `getUrlParam` 获取 url 参数, `getUrlParam` 方法在 `@e-hci/kernel--i-context` 中
 
 ```js
-import { getUrlParam } from '@e-hci/kernel--i-context'
+import { getUrlParam } from '@e-hci/shared--utils'
 
 // 获取获取所有参数
 const params = getUrlParam()
