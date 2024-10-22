@@ -25,7 +25,7 @@
 <script setup>
   import { reactive, getCurrentInstance, onMounted, onUnmounted, watch } from 'vue'
   defineOptions({ name: 'v-icon' })
-  import { Icon } from '@vicons/utils' // 打包文档报错
+  // import { Icon } from '@vicons/utils' // 打包文档报错
 
   const { proxy } = getCurrentInstance()
   const _this = proxy

@@ -1,7 +1,6 @@
 // import qs from 'qs'
 import axios from 'axios'
 import type { AxiosInstance, AxiosRequestConfig, InternalAxiosRequestConfig, AxiosResponse, AxiosError } from 'axios'
-import { GET_TOKEN_KEY } from '../func/storage'
 import { ElMessage } from 'element-plus'
 import { AutoAxiosRequestConfig, Result, ErrorCodes, AutoConfig } from './http.d'
 import * as Qs from 'qs'
@@ -60,15 +59,22 @@ export class http {
 
     this.instance.interceptors.request.use(
       (config: InternalAxiosRequestConfig) => {
-        const TOKEN = sessionStorage && sessionStorage.getItem(GET_TOKEN_KEY())
+        const TOKEN = window.sessionStorage
 
-        config.headers[GET_TOKEN_KEY()] = TOKEN || ''
+        config.headers['GET_TOKEN_KEY()'] = TOKEN || ''
 
         // 取消重复请求
         if (config?.clearRequest) {
           removePendingRequest(config)
           addPendingRequest(config)
         }
+
+        // 使用系统实例化时自定义请求头方法
+        // if (!config?.autopathHeader) {
+        //   // config.autopathHeader(config)
+        //   config.headers.rootPath = config.url
+        //   config.url = '/proc/doChain'
+        // }
         return config
       },
       (error: any) => {
