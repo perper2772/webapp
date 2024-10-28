@@ -197,7 +197,7 @@
 
 <script setup>
   import { reactive, nextTick, onMounted, ref, getCurrentInstance } from 'vue'
-  import { http, tool } from '@e-hci/shared--utils'
+  import { confirm, tool } from '@e-hci/shared--utils'
   import { usePagin } from '@e-hci/shared--hooks'
 
   const { proxy } = getCurrentInstance()
@@ -320,19 +320,21 @@
       cancelButtonText: '取消',
       type: 'warning',
       callback: function (action) {
-        const url = APP_GLOBAL.API['BASE']['app-store-delete']
-        _this.$http.requestJSON('post', url, [row.appId]).then((res) => {
-          if (res.data) {
-            tool.message(res.message, 'success')
-            onQueryApp()
-          }
-        })
+        if (action === 'confirm') {
+          const url = APP_GLOBAL.API['BASE']['app-store-delete']
+          _this.$http.requestJSON('post', url, [row.appId]).then((res) => {
+            if (res.data) {
+              tool.message(res.message, 'success')
+              onQueryApp()
+            }
+          })
+        }
       },
     })
   }
 
   const onDelModule = function (row) {
-    _this.$util.confirm('确定删除').then(() => {
+    confirm('确定删除').then(() => {
       const url = APP_GLOBAL.API['BASE']['app-module-delete']
       _this.$http.requestJSON('post', url, [row.modId]).then((response) => {
         tool.message(response.message, 'success')

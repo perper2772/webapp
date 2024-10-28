@@ -35,6 +35,22 @@ export function GET_LOGON() {
     return null
   }
 }
+
+export function SET_ForeignLOGON(ForeignLOGON) {
+  const SessionStore = useSessionStore()
+  SessionStore.SET_LOGON(ForeignLOGON)
+  return sessionStorage.setItem(__foreignUserKey__, JSON.stringify(ForeignLOGON))
+}
+
+export function GET_ForeignLOGON() {
+  const ForeignLOGON = sessionStorage.getItem(__foreignUserKey__)
+  if (ForeignLOGON) {
+    return JSON.parse(ForeignLOGON)
+  } else {
+    return {}
+  }
+}
+
 export function SET_APP_CONFIG(USER_ID: string, ROLE_ID: string, APP_CONFIG: any) {
   const AppStore = useAppStore()
   if (!APP_CONFIG) {

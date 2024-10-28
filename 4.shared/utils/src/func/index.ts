@@ -14,6 +14,8 @@ import {
   GET_NOTE,
   SET_NOTE_KEY,
   GET_NOTE_KEY,
+  SET_ForeignLOGON,
+  GET_ForeignLOGON,
 } from './storage'
 
 export {
@@ -31,4 +33,6 @@ export {
   GET_NOTE,
   SET_NOTE_KEY,
   GET_NOTE_KEY,
+  SET_ForeignLOGON,
+  GET_ForeignLOGON,
 }
