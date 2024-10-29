@@ -198,9 +198,9 @@
 
         <el-form-item label="打开方式" prop="menuOpen">
           <el-radio-group v-model="state.MENU_Form.menuOpen">
-            <el-radio label="VF">应用内页签</el-radio>
-            <el-radio label="VW">应用内窗口</el-radio>
-            <el-radio label="NW">浏览器窗口</el-radio>
+            <el-radio value="VF">应用内页签</el-radio>
+            <el-radio value="VW">应用内窗口</el-radio>
+            <el-radio value="NW">浏览器窗口</el-radio>
           </el-radio-group>
         </el-form-item>
 
@@ -227,9 +227,9 @@
   import UnivIconOption from './components/UnivIcon/UnivIconOption.vue'
   import UnivIcon from './components/UnivIcon/UnivIcon.vue'
 
-  import { useViewStore, useAppStore, useSessionStore } from '@e-hci/shared--stores'
+  import { useAppStore } from '@e-hci/shared--stores'
 
-  import { func, tool } from '@e-hci/shared--utils'
+  import { func, isObject, tool } from '@e-hci/shared--utils'
   const AppStore = useAppStore()
   const theme = computed(() => {
     return AppStore.GET_THEME()
@@ -421,6 +421,11 @@
 
   const onEditM = function (row) {
     state.MENU_Form = { ...row }
+    if (!row.extensionFields) {
+      state.MENU_Form.extensionFields = { urlParams: '' }
+    } else {
+      state.MENU_Form.extensionFields = isObject(row.extensionFields) ? row.extensionFields : JSON.parse(row.extensionFields)
+    }
     state.MENU_FormVisible = true
   }
 
