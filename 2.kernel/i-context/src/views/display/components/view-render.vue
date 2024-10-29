@@ -1,10 +1,5 @@
 <template>
   <div style="width: 100%; height: 100%">
-    <div style="position: absolute; left: 0; top: -10px">
-      <p
-        >点前应用：{{ state.microAppId }} <span style="margin-left: 20px">{{ state.path }}</span></p
-      >
-    </div>
     <template v-if="!state.path">
       <div class="empty-info"> 渲染面板 </div>
     </template>
