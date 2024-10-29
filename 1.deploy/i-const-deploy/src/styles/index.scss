@@ -353,3 +353,9 @@ div:focus {
 .emr_color_picker .el-color-predefine .el-color-predefine__colors .el-color-predefine__color-selector {
   border: 1px solid #dcdfe6;
 }
+
+.query-header .el-form--inline {
+  .el-form-item {
+    min-width: 176px;
+  }
+}
