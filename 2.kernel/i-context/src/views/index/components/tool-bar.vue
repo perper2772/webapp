@@ -1,7 +1,7 @@
 <template>
   <div class="tool-bar flex-row">
     <div class="tool-bar-box">
-      <MessageRecord />
+      <!-- <MessageRecord /> -->
     </div>
     <div class="tool-bar-box">
       <el-popover placement="bottom-end" :width="600" trigger="hover">
