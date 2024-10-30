@@ -388,13 +388,13 @@
         state.menuloading = false
       })
   }
-
   const onAddM = function (row) {
     for (var k in state.MENU_Form) {
       state.MENU_Form[k] = ''
     }
     state.MENU_Form.menuKeepAlive = false
     state.filterText = ''
+    state.MENU_Form.extensionFields = {}
     state.MENU_Form['wfId'] = state.wfId
     state.MENU_Form['menuCode'] = tool.guid()
     state.MENU_Form.menuState = 'Y'
