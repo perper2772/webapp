@@ -23,7 +23,7 @@ APP_GLOBAL.CONFIG = {
   APP_LOGO: '/image/logo/kzdz.png',
   APP_NAME: '医院信息管理系统',
   APP_NAME_EN: 'Hospital Information System',
-  APP_NAME_ICON: '/image/logo/from_title.png',
+  APP_NAME_ICON: './image/logo/from_title.png',
   AVATAR: '../image/avatar/Avatar_02.gif',
   //   PAY_URL: 'http://192.168.110.75/dev/kzkj/hos/pay',
   //   FILE_URL: 'http://localhost:8080/dev/kzkj/hos',
@@ -36,7 +36,7 @@ APP_GLOBAL.CONFIG = {
 }
 
 //登录页轮播图,后期做配置
-APP_GLOBAL.CAROUSEL = [{ fit: 'fill', url: '/image/carousel/login_bg_01.png' }]
+APP_GLOBAL.CAROUSEL = [{ fit: 'fill', url: './image/carousel/login_bg_01.png' }]
 
 APP_GLOBAL.APP_LOGIN_ICON = {
   userIcon: '../image/icon/user.png',
