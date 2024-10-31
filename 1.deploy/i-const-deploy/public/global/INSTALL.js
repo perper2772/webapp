@@ -20,11 +20,11 @@ APP_GLOBAL.CONFIG = {
   FILE_URL: 'http://127.0.0.1:8020/vframe',
   ORG_CODE: 'X00000000000000',
   ORG_NAME: '四川大学华西医院',
-  APP_LOGO: '/image/logo/kzdz.png',
+  APP_LOGO: './image/logo/kzdz.png',
   APP_NAME: '医院信息管理系统',
   APP_NAME_EN: 'Hospital Information System',
   APP_NAME_ICON: './image/logo/from_title.png',
-  AVATAR: '../image/avatar/Avatar_02.gif',
+  AVATAR: './image/avatar/Avatar_02.gif',
   //   PAY_URL: 'http://192.168.110.75/dev/kzkj/hos/pay',
   //   FILE_URL: 'http://localhost:8080/dev/kzkj/hos',
   //   WEB_SOCKET_URL: 'http://192.168.10.103:8083/pro/kzkj/hos',
@@ -39,9 +39,9 @@ APP_GLOBAL.CONFIG = {
 APP_GLOBAL.CAROUSEL = [{ fit: 'fill', url: './image/carousel/login_bg_01.png' }]
 
 APP_GLOBAL.APP_LOGIN_ICON = {
-  userIcon: '../image/icon/user.png',
-  pwdIcon: '../image/icon/pwd.png',
-  roleIcon: '../image/icon/role.png',
+  userIcon: './image/icon/user.png',
+  pwdIcon: './image/icon/pwd.png',
+  roleIcon: './image/icon/role.png',
 }
 
 APP_GLOBAL.ICONS = [
@@ -72,7 +72,7 @@ APP_GLOBAL.ICONS = [
   { type: 'el', label: 'BellFilled', value: 'BellFilled' },
   { type: 'el', label: 'Printer', value: 'Printer' },
   { type: 'el', label: 'Phone', value: 'Phone' },
-  { type: 'image', value: 'avatar', value: '/image/avatar/Avatar.jpg' }, //图片
+  { type: 'image', value: 'avatar', value: './image/avatar/Avatar.jpg' }, //图片
 ]
 
 // 登录页面配置
