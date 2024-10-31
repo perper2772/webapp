@@ -1,3 +1,7 @@
+## 技术背景
+
+前端技术使用的是[微前端](https://micro-zoe.github.io/micro-app/docs.html#/)
+
 ## 系统使用
 
 ### 前端主应用
