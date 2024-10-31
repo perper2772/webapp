@@ -23,7 +23,7 @@ import OrganizView from './src/views/home/topicview/OrganizView.vue'
 import SystemView from './src/views/home/topicview/SystemView.vue'
 */
 
-import { createBaseRouter, routeJump, formatTilte } from './src/router/index'
+import { createBaseRouter, routeJump, formatTilte, refreshDirection } from './src/router/index'
 
 // 版本管理
 import { isNewVersion, updateAsync } from './src/utils'
@@ -37,6 +37,7 @@ export {
   formatTilte,
   isNewVersion,
   updateAsync,
+  refreshDirection,
   /*RoleCard,Logoncard,MsgCard,ShortCut,
     Flow,Executor,Designer,
     ViewModule,

@@ -147,4 +147,8 @@ export const useViewStore = defineStore({
       })
     },
   },
+  persist: {
+    enabled: true,
+    strategies: [{ key: 'ViewStores', storage: sessionStorage, paths: ['menuAry', 'menuKV'] }],
+  },
 })

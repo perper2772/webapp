@@ -1,4 +1,4 @@
-import { generateRoute, formatTilte } from './generate.ts'
+import { generateRoute, formatTilte, refreshDirection } from './generate.ts'
 import { useViewStore } from '@e-hci/shared--stores'
 import { createRouter, createWebHashHistory } from 'vue-router'
 
@@ -39,4 +39,4 @@ export const routeJump = (keyCode: string, params: any) => {
   generateRoute(menuCode, params, menuItem.menuKeepAlive, baseRouter)
 }
 
-export { generateRoute, formatTilte }
+export { generateRoute, formatTilte, refreshDirection }
