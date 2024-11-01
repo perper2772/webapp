@@ -109,9 +109,12 @@
     }
   )
 
+  console.log(`output->route`, route)
+  ViewStore.ADDROUTEVIEWS(route)
   // watchEffect(() => {
   //   console.log(`output->route`, route)
   // })
+  console.log(`GETROUTEVIEWS->GETROUTEVIEWSGETROUTEVIEWSGETROUTEVIEWS`, ViewStore.GETROUTEVIEWS())
 
   function renderComponent() {
     state.path = state.data.modPath
