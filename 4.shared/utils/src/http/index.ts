@@ -156,7 +156,7 @@ export class http {
       case 'delete':
         return this.delete(url, { params: data })
       case 'put':
-        return this.put(url, data)
+        return this.put(url, data, jsonConfig)
       default:
         console.log(`不明的 method: ${method}`)
     }
