@@ -129,3 +129,19 @@ export function generateRoute(code: string, query = {}, keepAlive?: boolean, rou
       console.log(err)
     })
 }
+
+// 刷新后重新定向到 url 地址上的 路由
+export const refreshDirection = (router) => {
+  const ViewStore = useViewStore()
+  const menuKV = ViewStore.GET_KV()
+
+  const path = window.location.hash.substring(2)
+
+  const route = menuKV[path]
+  const flag = generateRoute(path, {}, route?.menuKeepAlive || false, router)
+
+  // 没有找到时，返回到首页
+  if (flag === false) return router.push({ name: 'index' })
+
+  return !!route
+}

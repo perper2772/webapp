@@ -12,6 +12,7 @@ export const useViewStore = defineStore({
     menuTree: [],
     menuKV: {},
     modules: {},
+    routeViews: {},
   }),
   getters: {},
   actions: {
@@ -146,5 +147,16 @@ export const useViewStore = defineStore({
         resolve(this.TagViews)
       })
     },
+    ADDROUTEVIEWS: function (view: any) {
+      this.routeViews = view
+      console.log('ViewsViews RouteViewsRouteViews', this.routeViews)
+    },
+    GETROUTEVIEWS: function (): any {
+      return this.routeViews
+    },
+  },
+  persist: {
+    enabled: true,
+    strategies: [{ key: 'ViewStores', storage: sessionStorage, paths: ['menuAry', 'menuKV'] }],
   },
 })
