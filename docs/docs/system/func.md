@@ -130,6 +130,17 @@ notify('您有新的患者！', 'warning')
 
 ## 系统 format 模块
 
+### `dateformat`日期格格式化
+
+参数一：date 传需处理成日期格式的数据，默认当前日期
+
+参数二：formatstr 传需处理成日期格式的字符串，默认`yyyymmdd`,格式如下： `yyyy-mm-dd`、`y-m-d`、`yyyy-mm`、`dd/mm/yyyy`、`mm/dd/yyyy`、`mm/dd/yyyy hh:mm:ss`、`yyyy-mm-dd hh:mm:ss`、 `hh:mm:ss`、`yyyymm`、`yyyymmddhhmmss`、`yymm`、`yyyy`、`yyyymmdd`
+
+```js
+const time = '2024-12-12 12:00:00'
+dateformat(time, 'yyyy-mm-dd') // 返回 2024-12-12
+```
+
 ## 系统 func 模块
 
 ### 业务系统路由跳转
@@ -161,3 +172,23 @@ const GET_LOGON = func.GET_LOGON()
 import { GET_LOGON } from '@e-hci/shared--utils'
 const GET_LOGON = GET_LOGON()
 ```
+
+## 系统 utils 模块
+
+### `mergeColumnMethod`列单元格合并
+
+参数一：table 列表数据
+
+参数二：要合并的字段 ['name','age']
+
+el-table :span-method 方法 回调参数 { row, column, rowIndex, columnIndex }
+
+### `sumTotalMethod`表格合计
+
+参数一：{ columns, data } :summary-method 回调
+
+参数二：columnKeys 要合计列的 key ['amountTotal','number']，如果是空的默认计算所有 column
+
+参数三：sumKey 要在那列展示 '总计' 默认第一个
+
+参数四：sumText 显示摘要行第一列的文本 默认总计
