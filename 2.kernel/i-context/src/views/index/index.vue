@@ -238,6 +238,10 @@
     /* background-image: linear-gradient(#1AB8B8,#FF9500,#E5038F, #7234B2, #ED1E23); */
     transition: all 0.2s;
     border-right: 0.5px solid var(--theme-color);
+    position: absolute;
+    top: 40px;
+    left: 0;
+    z-index: 100;
   }
 
   .main-container {
