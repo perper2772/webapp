@@ -8,7 +8,10 @@
         <v-icon :value="state.data.labelIcon" :size="'14px'" :style="{ 'margin-right': '4px' }" />
         <span>{{ state.data.label }}</span>
       </div>
-      <div :style="{ height: state.data.showLabel == 'Y' ? 'calc(100% - 24px)' : '100%', width: '100%' }">
+      <div
+        :class="[AppConfig.layout?.asideShow ? 'p-main-expansion' : 'p-main-collapse']"
+        :style="{ height: state.data.showLabel == 'Y' ? 'calc(100% - 24px)' : '100%' }"
+      >
         <template v-if="state.data.appCode && state.data.appCode.indexOf('kernel--') !== -1">
           <component v-if="state.component" :is="state.component"></component>
           <iframe v-else style="border: none" width="100%" height="100%" v-bind:src="state.path"></iframe>
@@ -47,9 +50,8 @@
   </div>
 </template>
 <script setup>
-  import { ref, onMounted, onBeforeUnmount, reactive, markRaw, watch, nextTick, defineAsyncComponent, watchEffect } from 'vue'
-  import { useViewStore } from '@e-hci/shared--stores'
-  import { dom, tool } from '@e-hci/shared--utils'
+  import { ref, computed, onBeforeUnmount, reactive, markRaw, watch, nextTick, defineAsyncComponent, watchEffect } from 'vue'
+  import { useViewStore, useAppStore } from '@e-hci/shared--stores'
   import ViewMask from './view-mask.vue'
   import { VIcon } from '@e-hci/shared--modules'
   import microApp from '@micro-zoe/micro-app'
@@ -68,6 +70,9 @@
   import { routeJump } from '../../../router'
   //根据路由获取 keep-alive
   const route = useRoute()
+
+  const AppStore = useAppStore()
+  const AppConfig = computed(() => AppStore.GET_CONFIG())
 
   const props = defineProps({
     modelValue: {

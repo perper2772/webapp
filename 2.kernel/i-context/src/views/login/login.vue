@@ -203,7 +203,6 @@
     })
   }
   const getRoleList = async function () {
-    console.log(state.form.USER_PWD, state.form.USER_CODE, '跳转类型')
     const url = APP_GLOBAL.API['BASE']['before-role-list-query']
     if (state.form.USER_PWD && state.form.USER_CODE) {
       const params = {

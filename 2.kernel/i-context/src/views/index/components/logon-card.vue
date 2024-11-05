@@ -48,7 +48,7 @@
   const SessionStore = useSessionStore()
 
   const state = reactive({
-    Avatar: '/image/avatar/Avatar.jpg',
+    Avatar: './image/avatar/Avatar.jpg',
     UserVisible: false,
     AccessVisible: false,
     data: [],

@@ -1,5 +1,5 @@
 <template>
-  <div class="flex-row tabs-view-container">
+  <div class="tabs-view-container">
     <v-scroll-pane class="tabs-view-wrapper" ref="scrollPane">
       <template v-for="tab in Array.from(visitedViews)" :key="tab.path">
         <router-link
@@ -40,6 +40,7 @@
   import useTheme from '@e-hci/shared--hooks/src/use-theme'
   const { theme } = useTheme()
   const router = useRouter()
+
   const curRoute = useRoute()
   const state = reactive({
     visible: false,
@@ -183,7 +184,7 @@
 </script>
 <style rel="stylesheet/scss" lang="scss" scoped>
   .tabs-view-container {
-    width: 100%;
+    // width: 100%;
     z-index: 99;
     display: flex;
     flex-wrap: nowrap;
