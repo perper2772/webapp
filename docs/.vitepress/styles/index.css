@@ -21,7 +21,8 @@ html.dark {
 }
 
 .vp-doc .header-anchor {
-  left: 0;
+  position: absolute;
+  left: -1rem;
 }
 
 a.header-anchor {
@@ -84,9 +85,6 @@ a.header-anchor {
 }
 .VPSidebar.open {
   z-index: 42 !important;
-}
-.VPContent .VPDoc.has-aside .content-container {
-  max-width: 1200px;
 }
 
 /* pre{

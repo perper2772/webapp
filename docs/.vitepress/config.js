@@ -16,7 +16,6 @@ export default defineConfig({
     siteTitle: '基础文档',
     outline: 3,
     socialLinks: [{ icon: 'github', link: '/' }],
-
     nav: [
       {
         text: '主体框架',
@@ -33,6 +32,10 @@ export default defineConfig({
       {
         text: '基础组件',
         link: '/components/',
+      },
+      {
+        text: '资源下载',
+        link: '/docs/resources/',
       },
     ],
     sidebar: {

@@ -194,6 +194,15 @@ li > ol {
   margin: 0;
 }
 
+.VPContent .VPDoc.has-aside .content-container {
+  max-width: 1200px;
+}
+
+.vp-doc .header-anchor {
+  position: absolute;
+  left: -0.2rem;
+}
+
 .doc-content > div .vp-table {
   width: 100%;
   overflow-y: hidden;

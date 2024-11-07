@@ -181,7 +181,7 @@ const GET_LOGON = GET_LOGON()
 
 参数二：要合并的字段 ['name','age']
 
-el-table :span-method 方法 回调参数 { row, column, rowIndex, columnIndex }
+el-table的span-method 方法 回调参数 `{ row, column, rowIndex, columnIndex }`
 
 ### `sumTotalMethod`表格合计
 
