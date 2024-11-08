@@ -12,33 +12,15 @@
 </template>
 
 <script setup>
-  import { VSplitPane, VPane, VWindow } from '@e-hci/shared--modules'
   import AppTitle from '../components/app-title.vue'
   import NavigationBar from '../components/navigation-bar.vue'
   import ToolBar from '../components/tool-bar.vue'
 </script>
 
 <style lang="scss" scoped>
-  .flex-row {
-    display: flex;
-    display: inline-flex;
-    display: -webkit-flex;
-    /* Safari */
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-
-  .flex-column {
-    display: flex;
-    display: inline-flex;
-    display: -webkit-flex;
-    /* Safari */
-    flex-direction: column;
-  }
-
   .headers {
     width: 100%;
-    height: 40px;
+    height: var(--header-height);
     display: flex;
     justify-content: space-between;
     align-content: center;

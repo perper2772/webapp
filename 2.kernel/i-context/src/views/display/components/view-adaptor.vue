@@ -7,15 +7,7 @@
       <view-canvas v-model="state.data.children" :z-index="props.zIndex" :render-type="props.renderType"></view-canvas>
     </template>
     <template v-if="state.data.layout == 'tabpanel'">
-      <view-tabs
-        v-model="state.data.children"
-        :z-index="props.zIndex"
-        :render-type="props.renderType"
-        width="100%"
-        height="100%"
-        font-size="12px"
-      >
-      </view-tabs>
+      <view-tabs v-model="state.data.children" :z-index="props.zIndex" :render-type="props.renderType"> </view-tabs>
     </template>
     <template v-if="state.data.layout == 'gridpanel'">
       <view-grid v-model="state.data.children" :z-index="props.zIndex" :render-type="props.renderType"> </view-grid>

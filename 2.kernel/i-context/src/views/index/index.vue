@@ -13,24 +13,14 @@
           <side-bar :isCollapse="AppConfig.layout?.asideShow" @targetIcon="targetIcon"></side-bar>
         </div>
         <div :class="['main-container', AppConfig.layout?.asideShow ? 'lay-expansion-container' : 'lay-colapse-container']">
-          <tabs-bar :class="[AppConfig.layout?.asideShow ? 'p-main-expansion' : 'p-main-collapse']"></tabs-bar>
+          <tabs-bar></tabs-bar>
           <!-- component 页面 -->
           <div class="main-container-views">
             <router-view v-slot="{ Component, route }">
               <keep-alive>
-                <view-resolver
-                  :is="Component"
-                  v-model="route.meta.view"
-                  :key="route.name"
-                  v-if="route.meta.keepAlive"
-                ></view-resolver>
+                <view-resolver v-model="route.meta.view" :key="route.name" v-if="route.meta.keepAlive"></view-resolver>
               </keep-alive>
-              <view-resolver
-                :is="Component"
-                v-model="route.meta.view"
-                :key="route.name"
-                v-if="!route.meta.keepAlive"
-              ></view-resolver>
+              <view-resolver v-model="route.meta.view" :key="route.name" v-if="!route.meta.keepAlive"></view-resolver>
             </router-view>
           </div>
           <!-- 内部弹窗 -->
@@ -79,7 +69,6 @@
   import TabsBar from './components/tabs-bar.vue'
   import ViewResolver from '../display/view-resolver.vue'
   import { initApp } from './index.ts'
-  import { baseHttp } from '@e-hci/shared--installs'
   import Header from './header/header.vue'
 
   //const route=useRoute();

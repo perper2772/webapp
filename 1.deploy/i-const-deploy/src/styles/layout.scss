@@ -1,6 +1,7 @@
 :root {
-  --lay-default: 18vw;
-  --side-collapse-width: 34px;
+  --lay-default: 18vw; // 左侧菜单栏默认宽度
+  --side-collapse-width: 34px; // 左侧菜单栏收起宽度
+  --header-height: 40px; // header高度
 }
 
 .lay-sider-default {
@@ -8,6 +9,7 @@
 }
 
 .lay-sider-expansion {
+  transition: 0.3s;
   width: 18vw;
 }
 
@@ -20,24 +22,24 @@
 }
 
 .lay-colapse-container {
+  transition: 0.3s;
   width: calc(100% - var(--side-collapse-width));
 }
-
-// .tabs-view-container {
-//   margin-left: 34px;
-// }
 
 .float-menu {
   width: calc(var(--lay-default) - 35px);
 }
 
-.p-main-collapse {
+// 右边内容展开和缩小，      tab条和 内容区域
+.main-container > .p-main-collapse,
+.v-canvas > .v-adaptor > .p-main-collapse {
   transition: 0.3s;
   margin-left: var(--side-collapse-width);
   width: calc(100% - var(--side-collapse-width));
 }
 
-.p-main-expansion {
+.main-container > .p-main-expansion,
+.v-canvas > .v-adaptor > .p-main-expansion {
   margin-left: 18vw;
   width: calc(100% - 18vw);
 }
@@ -49,7 +51,9 @@
     width: 210px;
   }
 
-  .p-main-expansion {
+  .main-container > .p-main-expansion,
+  .v-canvas > .v-adaptor > .p-main-expansion {
+    transition: 0.3s;
     margin-left: 210px;
     width: calc(100% - 210px) !important;
   }
@@ -61,11 +65,6 @@
   .lay-expansion-container {
     width: calc(100% - 210px);
   }
-
-  // .container-render-view,
-  // .tabs-view-container {
-  //   margin-left: 210px;
-  // }
 }
 
 // 低分率下间距变小

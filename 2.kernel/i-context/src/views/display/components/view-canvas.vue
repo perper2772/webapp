@@ -1,5 +1,5 @@
 <template>
-  <div ref="canvas" class="v-canvas v-layout">
+  <div ref="canvas" class="v-canvas">
     <template v-if="!state.data.length">
       <div class="empty-info"> 布局面板 </div>
     </template>
@@ -39,14 +39,12 @@
 </template>
 
 <script setup>
-  import { ref, toRefs, computed, reactive, nextTick, onMounted, onBeforeUnmount, watch } from 'vue'
+  import { ref, computed, reactive, nextTick, onMounted, onBeforeUnmount, watch } from 'vue'
   import elementResizeDetectorMaker from 'element-resize-detector'
   import { getPanel, getPixelPosition, move, resize } from '../scripts/view-utils.js'
   import ViewPanel from './view-panel.vue'
   import ViewAdaptor from './view-adaptor.vue'
-
-  import { useTheme, useEventBus } from '@e-hci/shared--hooks'
-  const { theme } = useTheme()
+  import { useEventBus } from '@e-hci/shared--hooks'
   const { $EventBus } = useEventBus()
   const canvas = ref(null)
   let erd = null

@@ -184,7 +184,7 @@
     flex-wrap: nowrap;
     justify-content: flex-start;
     align-items: center;
-
+    margin-left: var(--small-padding);
     .menu-text {
       display: inline-block;
       cursor: default;

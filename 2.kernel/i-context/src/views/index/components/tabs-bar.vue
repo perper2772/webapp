@@ -1,5 +1,5 @@
 <template>
-  <div class="tabs-view-container">
+  <div :class="['tabs-view-container', computedLayout]">
     <v-scroll-pane class="tabs-view-wrapper" ref="scrollPane">
       <template v-for="tab in Array.from(visitedViews)" :key="tab.path">
         <router-link
@@ -38,6 +38,7 @@
   import { VScrollPane, VIcon } from '@e-hci/shared--modules'
   import { useViewStore } from '@e-hci/shared--stores'
   import useTheme from '@e-hci/shared--hooks/src/use-theme'
+  import { computedLayout } from '../../display/computedLayout.js'
   const { theme } = useTheme()
   const router = useRouter()
 
@@ -182,9 +183,8 @@
     }
   )
 </script>
-<style rel="stylesheet/scss" lang="scss" scoped>
+<style lang="scss" scoped>
   .tabs-view-container {
-    // width: 100%;
     z-index: 99;
     display: flex;
     flex-wrap: nowrap;
@@ -237,7 +237,7 @@
           width: 1.2rem;
 
           .v-icon {
-            font-size: 0;
+            font-size: 1.2rem;
             color: white;
           }
           .v-icon:hover {
@@ -245,9 +245,9 @@
           }
         }
 
-        &:hover .v-icon {
-          font-size: 1.4rem;
-        }
+        // &:hover .v-icon {
+        // font-size: 1.4rem;
+        // }
       }
     }
     .contextmenu {

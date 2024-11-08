@@ -1,5 +1,5 @@
 <template>
-  <div style="width: 100%; height: 100%">
+  <div :class="computedLayout" :style="{ height: state.data.showLabel == 'Y' ? 'calc(100% - 24px)' : '100%' }">
     <template v-if="!state.path">
       <div class="empty-info"> 渲染面板 </div>
     </template>
@@ -8,10 +8,7 @@
         <v-icon :value="state.data.labelIcon" :size="'14px'" :style="{ 'margin-right': '4px' }" />
         <span>{{ state.data.label }}</span>
       </div>
-      <div
-        :class="[AppConfig.layout?.asideShow ? 'p-main-expansion' : 'p-main-collapse']"
-        :style="{ height: state.data.showLabel == 'Y' ? 'calc(100% - 24px)' : '100%' }"
-      >
+      <div class="cover-all">
         <template v-if="state.data.appCode && state.data.appCode.indexOf('kernel--') !== -1">
           <component v-if="state.component" :is="state.component"></component>
           <iframe v-else style="border: none" width="100%" height="100%" v-bind:src="state.path"></iframe>
@@ -50,7 +47,7 @@
   </div>
 </template>
 <script setup>
-  import { ref, computed, onBeforeUnmount, reactive, markRaw, watch, nextTick, defineAsyncComponent, watchEffect } from 'vue'
+  import { ref, computed, onBeforeUnmount, reactive, markRaw, watch, nextTick } from 'vue'
   import { useViewStore, useAppStore } from '@e-hci/shared--stores'
   import ViewMask from './view-mask.vue'
   import { VIcon } from '@e-hci/shared--modules'
@@ -68,6 +65,8 @@
   const ViewStore = useViewStore()
   import { useRoute } from 'vue-router'
   import { routeJump } from '../../../router'
+  import { computedLayout } from '../computedLayout.js'
+
   //根据路由获取 keep-alive
   const route = useRoute()
 

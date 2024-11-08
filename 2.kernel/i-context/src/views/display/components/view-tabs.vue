@@ -1,5 +1,5 @@
 <template>
-  <div class="v-tabs-content" :style="{ 'font-size': state.fontSize, width: state.width, height: state.height }">
+  <div :class="['v-tabs-content', 'cover-all', computedLayout]" :style="style">
     <div class="v-tabs-banner">
       <template v-for="(item, index) in state.data" :key="index">
         <div
@@ -42,11 +42,12 @@
   </div>
 </template>
 <script setup>
-  import { ref, toRefs, reactive, nextTick, inject, onMounted, onBeforeUnmount, watch } from 'vue'
-  import { findParent, findChild } from '../scripts/view-utils.js'
+  import { ref, reactive, computed, inject, onBeforeUnmount, watch } from 'vue'
+  import { findParent } from '../scripts/view-utils.js'
   import ViewCanvas from './view-canvas.vue'
-  import { useTheme, useEventBus } from '@e-hci/shared--hooks'
-  const { theme } = useTheme()
+  import { useEventBus } from '@e-hci/shared--hooks'
+  import { computedLayout } from '../computedLayout.js'
+
   const { $EventBus } = useEventBus()
   const props = defineProps({
     modelValue: {
@@ -105,14 +106,17 @@
     () => props,
     (newVal, oldVal) => {
       state.data = props.modelValue
-      state.width = props.width
-      state.height = props.height
-      state.fontSize = props.fontSize
       state.activeColor = props.activeColor
       state.defaultColor = props.defaultColor
     },
     { deep: true }
   )
+
+  const style = computed(() => {
+    const style = { 'font-size': props.fontSize, width: props.width, height: props.height }
+
+    return style
+  })
 
   const view = inject('view')
 
@@ -142,9 +146,7 @@
 
   //初始化全局配置
   const Initializer = function () {}
-  onMounted(() => {
-    Initializer()
-  })
+  Initializer()
   onBeforeUnmount(() => {
     //取消订阅
     $EventBus.off('setActiveTab', handleSetActive)

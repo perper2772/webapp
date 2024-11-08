@@ -37,6 +37,11 @@
   --theme-list-padding: var(--small-padding) 0;
 }
 
+.cover-all {
+  width: 100%;
+  height: 100%;
+}
+
 // 修改 element 大 主题时样式
 .el-button--large {
   --el-button-size: 1.2rem;

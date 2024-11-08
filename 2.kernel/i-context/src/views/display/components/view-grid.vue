@@ -1,5 +1,5 @@
 <template>
-  <div ref="grid" class="v-grid v-layout">
+  <div ref="grid" :class="['v-grid', 'v-layout', computedLayout]">
     <template v-if="!state.data.length">
       <div class="empty-info"> 流式面板 </div>
     </template>
@@ -35,7 +35,7 @@
           :class="{
             'view-panel': true,
             'view-panel-normal': state.panel == null || (state.panel && state.panel.i != panel.i),
-            'view-panel-auxiliary': state.panel != null && state.panel.i == panel.i
+            'view-panel-auxiliary': state.panel != null && state.panel.i == panel.i,
           }"
           @resize="resizeEvent"
           @move="moveEvent"
@@ -57,8 +57,9 @@
   import ViewAdaptor from './view-adaptor.vue'
   import { VIcon } from '@e-hci/shared--modules'
   import { dom } from '@e-hci/shared--utils'
-  import { useTheme, useEventBus } from '@e-hci/shared--hooks'
-  const { theme } = useTheme()
+  import { useEventBus } from '@e-hci/shared--hooks'
+  import { computedLayout } from '../computedLayout.js'
+
   const { $EventBus } = useEventBus()
   const grid = ref(null)
   let erd = null
@@ -68,20 +69,20 @@
       type: Array,
       default: function () {
         return []
-      }
+      },
     },
     zIndex: {
       type: [String, Number],
       default: function () {
         return ''
-      }
+      },
     },
     renderType: {
       type: [String],
       default: function () {
         return ''
-      }
-    }
+      },
+    },
   })
   const state = reactive({
     data: props.modelValue,
@@ -91,9 +92,9 @@
       rowHeight: 1,
       compact: true,
       isDraggable: true,
-      isResizable: true
+      isResizable: true,
     },
-    panel: null
+    panel: null,
   })
 
   watch(
@@ -155,7 +156,7 @@
 
   defineExpose({
     state,
-    grid
+    grid,
   })
   const maxzIndex = computed(() => {
     return dom.getMaxZIndex()

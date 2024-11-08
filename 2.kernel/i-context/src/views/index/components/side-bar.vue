@@ -3,45 +3,43 @@
     :class="['v-menu-sidebar', 'flex-row', props.isCollapse ? 'lay-sider-expansion' : 'lay-sider-colapse']"
     v-click-outside="onClickOutside"
   >
-    <div class="flex-column" :style="{ width: '34px', height: '100%', 'border-right': '1px solid #d8dce5' }">
-      <div class="menu-contrl" style="width: 100%; height: 34px">
+    <div class="v-menu-box">
+      <div class="menu-contrl">
         <span class="arrow-left-box" :class="props.isCollapse === false ? 'arrow-left-active' : ''" @click="targetIcon">
-          <el-icon :style="{ color: theme.color, 'font-size': '16px' }">
+          <el-icon>
             <Fold />
           </el-icon>
         </span>
+        <div class="menu-query" v-if="props.isCollapse">
+          <input placeholder="请输入" v-model="filterText" @keyup.enter.prevent="filterTree" @input="filterTree" />
+        </div>
       </div>
-      <el-scrollbar style="width: 100%; height: calc(100% - 34px)">
+      <el-scrollbar>
         <div
+          v-if="!props.isCollapse"
           v-for="(item, index) in menuTree"
           @click="AppClickHandler(item)"
-          class="flex-column app-icon"
+          :class="['app-icon', item.menuCode === state.hoverApp ? 'app-icon-active' : '']"
           :key="index"
-          :style="calIconStyle(item)"
-          @mouseover="hoverIcon($event, item)"
-          @mouseleave="leaveIcon($event, item)"
         >
           <el-tooltip :content="item.menuName" placement="right">
-            <v-icon :value="item.menuIcon" :color="item.menuCode === state.hoverApp?.menuCode ? theme.color : ''" />
+            <v-icon :value="item.menuIcon" :color="item.menuCode === state.hoverApp ? 'white' : ''" />
           </el-tooltip>
         </div>
+
+        <el-scrollbar v-else>
+          <vertical-menu
+            :data="state.menudata"
+            :active-id="state.curId"
+            :text-color="'#606266'"
+            :active-color="theme.color"
+            :expand="state.openeds"
+            @node-click="menuNodeClick"
+          />
+        </el-scrollbar>
       </el-scrollbar>
     </div>
-    <div class="flex-column" v-show="props.isCollapse" style="width: calc(100% - 34px); height: 100%">
-      <div class="menu-query">
-        <input placeholder="请输入" v-model="filterText" @keyup.enter.prevent="filterTree" @input="filterTree" />
-      </div>
-      <el-scrollbar style="width: 100%; height: calc(100% - 34px)">
-        <vertical-menu
-          :data="state.menudata"
-          :active-id="state.curId"
-          :text-color="'#606266'"
-          :active-color="theme.color"
-          :expand="state.openeds"
-          @node-click="menuNodeClick"
-        />
-      </el-scrollbar>
-    </div>
+
     <div v-show="state.FloatMenu" class="float-menu lay-sider-default">
       <div class="menu-query">
         <input placeholder="请输入" v-model="filterText" @keyup.enter.prevent="filterTree()" @input="filterTree()" />
@@ -110,28 +108,6 @@
     { deep: true }
   )
 
-  const hoverIcon = function ($event, item) {
-    state.hoverApp = item
-  }
-  const leaveIcon = function ($event, item) {
-    state.hoverApp = null
-  }
-
-  const calIconStyle = (item) => {
-    let style = ''
-    if (isActive(item)) {
-      style = 'color:#fff;background:' + theme.value.color + ';'
-    } else {
-      if (state.hoverApp && item.menuCode == state.hoverApp.menuCode) {
-        style = 'color:' + theme.value.color + ';border-color:' + theme.value.color + ';'
-      }
-    }
-    return style
-  }
-
-  const isActive = function (item) {
-    return ActiveMap.value && ActiveMap.value.menuCode == item.menuCode
-  }
   const setDefault = () => {
     ViewStore.SET_ACT(null)
     initMenudata(menuTree.value)
@@ -146,6 +122,8 @@
     return activeMap
   })
   const AppClickHandler = (item) => {
+    state.hoverApp = item.menuCode
+
     //再次点击 取消选中 显示全部菜单
     if (ActiveMap.value && ActiveMap.value.menuCode == item.menuCode) {
       ViewStore.SET_ACT(null)
@@ -245,6 +223,7 @@
 
   const onClickOutside = (el) => {
     state.FloatMenu = false
+    state.hoverApp = null
   }
   const Initializer = function () {
     state.LOGON = func.GET_LOGON()
@@ -252,12 +231,24 @@
   }
   Initializer()
 </script>
-<style rel="stylesheet/scss" lang="scss" scoped>
+<style lang="scss" scoped>
   .v-menu-sidebar {
     height: 100%;
   }
 
+  .v-menu-box {
+    width: 100%;
+    height: 100%;
+    border-right: 1px solid #d8dce5;
+  }
+
+  :deep(.v-menu-box .el-scrollbar) {
+    height: calc(100% - 34px - var(--header-height));
+  }
+
   .menu-contrl {
+    width: 100%;
+    height: 34px;
     display: flex;
     flex-direction: row;
     justify-content: center;
@@ -271,8 +262,15 @@
     justify-content: center;
     align-items: center;
     border: 1px solid #d8dce5;
-    margin-top: 4px;
+    margin: 4px 0 0 4px;
     border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .app-icon-active {
+    color: var(--theme-color);
+    background: var(--theme-color);
   }
 
   .menu-query {
@@ -288,7 +286,7 @@
     border-radius: 0;
     width: calc(100% - 2px);
     height: calc(100% - 2px);
-    padding-left: 10px;
+    padding-left: 0px;
     padding-right: 10px;
     font-size: var(--theme-font-size);
     height: 34px;
@@ -313,6 +311,12 @@
     flex-direction: row;
     justify-content: center;
     align-items: center;
+    width: 34px;
+
+    .el-icon {
+      color: var(--theme-color);
+      font-size: 18px;
+    }
   }
 
   .arrow-left-active {
@@ -324,7 +328,7 @@
     z-index: 999;
     position: absolute;
     left: 34px;
-    top: 50px;
+    top: 0;
     background: transparent;
     background-color: rgba(0, 0, 0, 0.5);
   }
