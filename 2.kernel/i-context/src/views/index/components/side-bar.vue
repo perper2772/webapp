@@ -94,6 +94,10 @@
   })
   const emit = defineEmits(['targetIcon'])
   const targetIcon = function () {
+    // 点击折叠按钮展示所有菜单
+    ViewStore.SET_ACT(null)
+    initMenudata(menuTree.value)
+
     emit('targetIcon', !props.isCollapse)
     //关闭悬浮菜单
     state.FloatMenu = false
