@@ -1,3 +1,9 @@
+### npm 镜像地址设置
+
+```javascript
+npm config set registry https://registry.npmmirror.com
+```
+
 ### 谷歌浏览器历史版本下载地址
 
 1. [npmmirror](https://registry.npmmirror.com/binary.html?path=chromedriver)

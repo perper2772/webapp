@@ -143,6 +143,14 @@ dateformat(time, 'yyyy-mm-dd') // 返回 2024-12-12
 
 ## 系统 func 模块
 
+### 获取主应用传入子应用的数据
+
+此方法不需要通过 import 导入，直接使用 window.microAppData 获取数据
+
+```js
+window.microAppData.getData()
+```
+
 ### 业务系统路由跳转
 
 `routeJump` 路由跳转方法，可接收两个参数，

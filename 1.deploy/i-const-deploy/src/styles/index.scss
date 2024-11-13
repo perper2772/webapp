@@ -14,12 +14,17 @@
   --black: #000;
   --dark-grey: #666;
   --light-grey: #999;
+  --theme-padding: var(--theme-default-padding);
+  --theme-margin: var(--theme-default-margin);
   --white: #fff;
   --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans",
     "Droid Sans", "Helvetica Neue", STHeiti, "Microsoft YaHei", SimSun, sans-serif;
   --font-family-fancy: Georgia Pro, Crimson, Georgia, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
     Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", STHeiti, "Microsoft YaHei", SimSun, sans-serif;
   --font-family-code: Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
+  --success-color: var(--el-color-success);
+  --warning-color: var(--el-color-warning);
+  --danger-color: var(--el-color-danger);
   --color-transition: 0.3s ease;
   --transform-transition: 0.3s ease;
   --text-color-light: #3a5169;

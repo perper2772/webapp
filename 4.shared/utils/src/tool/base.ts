@@ -123,3 +123,33 @@ export const deepAssignObj = (target, source) => {
     }
   }
 }
+
+/***
+ * 根据系统字体计算宽度
+ * @param {size} size px 、 %  、 rem
+ * @returns
+ */
+export const sizeCalc = (size: number | string) => {
+  const themFontSize: number | string = window.sessionStorage.getItem('fontSize') || ''
+  const baseFont = parseInt(themFontSize) || ''
+
+  if (!baseFont) return size
+  let formatNum // 设置长度的数字值
+  let lastPrex // 长度单位 px 、 %  、 rem 、
+
+  // 当为字符串时拆分单位
+  if (typeof size === 'string') {
+    formatNum = parseInt(size)
+    lastPrex = size.substring(formatNum.toString().length)
+  }
+
+  //
+  if (typeof size === 'number') formatNum = size
+
+  if (formatNum) {
+    // 根据当前主题字体比例设置相对大小
+    const calcSize = Math.round((baseFont / 12) * formatNum)
+    return lastPrex ? `${calcSize}${lastPrex}` : calcSize
+  }
+  return size
+}

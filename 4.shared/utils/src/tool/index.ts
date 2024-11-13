@@ -3,7 +3,7 @@ import { guid } from './generate'
 import { dateformat } from './format'
 import { conv2Tree, filterTree, initTree, toNodeTree, formatNodeTree, tree2List } from './tree'
 import { setCookie, getCookie, delCookie, setSessionStorage, getSessionStorage, setLocalStorage, getLocalStorage } from './cookie'
-import { getType, isDef, isNumberStr, deepClone, getUrlParam, isParent, convert2Tree, deepAssignObj } from './base'
+import { getType, isDef, isNumberStr, deepClone, getUrlParam, isParent, convert2Tree, deepAssignObj, sizeCalc } from './base'
 import { message, confirm, notify } from './feedback'
 
 export {
@@ -33,6 +33,7 @@ export {
   isParent,
   convert2Tree,
   deepAssignObj,
+  sizeCalc,
   message,
   confirm,
   notify,
