@@ -53,9 +53,9 @@ APP_GLOBAL.API = {
     'role-menu-query': '/sysUser/getMenuByUserId', //角色菜单查询
     'app-role-menu-shortcut-query': '/sysUser/findListByUserIdAndRoleId', // 获取用户快捷菜单信息
     'app-role-menu-shortcut-save': '/workFlowMenuShortcut/save', // 快捷菜单保存
-    'before-role-list-query': '/sysUser/beforeLoginGetRoleList', //角色菜单查询
+    'before-role-list-query': '/system/sysUser/sysUserBeforeLoginGetRoleList', //角色菜单查询
     'before-login-getName': '/sysUser/beforeLoginGetUserName', //登录根据账号查用户名
-    login: '/sysUser/login', // 登录
+    login: '/system/sysUser/sysUserLogin', // 登录
 
     //基础服务
     'get-count': '/base/sysmgr/get-count', //判断数据重复
@@ -191,7 +191,7 @@ APP_GLOBAL.API = {
     'role-menu-query': '/sysUser/getMenuByUserId', //角色菜单查询
     'app-role-menu-shortcut-query': '/sysUser/findListByUserIdAndRoleId', // 获取用户快捷菜单信息
     'app-role-menu-shortcut-save': '/workFlowMenuShortcut/save', // 快捷菜单保存
-    'before-role-list-query': '/sysUser/beforeLoginGetRoleList', //角色菜单查询
+    'before-role-list-query': '/system/sysUser/sysUserBeforeLoginGetRoleList', //角色菜单查询
     'before-login-getName': '/sysUser/beforeLoginGetUserName', //登录根据账号查用户名
 
     'dyn-module-query': '/base/portal/dyn-module-query', //动态组件查询
