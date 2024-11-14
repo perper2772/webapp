@@ -14,7 +14,7 @@
           <input placeholder="请输入" v-model="filterText" @keyup.enter.prevent="filterTree" @input="filterTree" />
         </div>
       </div>
-      <el-scrollbar>
+      <el-scrollbar class="menu-scrollbars">
         <div
           v-if="!props.isCollapse"
           v-for="(item, index) in menuTree"
@@ -25,6 +25,7 @@
           <el-tooltip :content="item.menuName" placement="right">
             <v-icon :value="item.menuIcon" :color="item.menuCode === state.hoverApp ? 'white' : ''" />
           </el-tooltip>
+          <span>{{ item.menuName }}</span>
         </div>
 
         <el-scrollbar v-else>
@@ -260,21 +261,45 @@
     border-bottom: 1px solid #d8dce5;
   }
 
+  .menu-scrollbars {
+    text-align: center;
+  }
+
   .app-icon {
-    width: 26px;
-    height: 26px;
+    width: 100%;
     justify-content: center;
     align-items: center;
-    border: 1px solid #d8dce5;
-    margin: 4px 0 0 4px;
-    border-radius: 4px;
-    display: flex;
+    border-bottom: 1px solid #d8dce5;
+    padding: 8px 0;
     flex-direction: column;
+    padding: 8px 6px;
+    text-align: center;
+
+    & > span {
+      display: block;
+      padding: 4px 0;
+      color: var(--text-color);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  :deep(.app-icon .v-icon) {
+    i {
+      font-size: 1.6rem;
+    }
+    .el-image {
+      width: 2rem;
+    }
   }
 
   .app-icon-active {
     color: var(--theme-color);
     background: var(--theme-color);
+    & > span {
+      color: #fff;
+    }
   }
 
   .menu-query {
@@ -331,9 +356,9 @@
     height: calc(100% - 50px);
     z-index: 999;
     position: absolute;
-    left: 34px;
+    left: var(--side-collapse-width);
     top: 0;
     background: transparent;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: rgba(0, 0, 0, 0.6);
   }
 </style>

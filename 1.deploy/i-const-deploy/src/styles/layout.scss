@@ -1,6 +1,6 @@
 :root {
   --lay-default: 18vw; // 左侧菜单栏默认宽度
-  --side-collapse-width: 34px; // 左侧菜单栏收起宽度
+  --side-collapse-width: 68px; // 左侧菜单栏收起宽度
   --header-height: 40px; // header高度
 }
 
@@ -27,7 +27,7 @@
 }
 
 .float-menu {
-  width: calc(var(--lay-default) - 35px);
+  width: calc(var(--lay-default) - var(--side-collapse-width));
 }
 
 // 右边内容展开和缩小，      tab条和 内容区域
@@ -59,7 +59,7 @@
   }
 
   .float-menu {
-    width: calc(210px - 35px);
+    width: calc(210px - var(--side-collapse-width));
   }
 
   .lay-expansion-container {

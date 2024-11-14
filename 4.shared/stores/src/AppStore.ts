@@ -32,7 +32,7 @@ export const useAppStore = defineStore({
           color: '#4a90e2',
         },
         layout: {
-          asideShow: true,
+          asideShow: false,
         },
       }
     },
