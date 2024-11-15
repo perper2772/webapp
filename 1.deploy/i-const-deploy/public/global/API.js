@@ -50,11 +50,11 @@ APP_GLOBAL.API = {
 
     'kernel-execute': APP_GLOBAL.CONFIG.BASE_URL + '/kernel/execute',
 
-    'role-menu-query': '/sysUser/getMenuByUserId', //角色菜单查询
-    'app-role-menu-shortcut-query': '/sysUser/findListByUserIdAndRoleId', // 获取用户快捷菜单信息
+    'role-menu-query': '/system/sysUser/sysUserGetMenuByUserId', //角色菜单查询
+    'app-role-menu-shortcut-query': '/system/sysUser/sysUserFindListByUserIdAndRoleId', // 获取用户快捷菜单信息
     'app-role-menu-shortcut-save': '/workFlowMenuShortcut/save', // 快捷菜单保存
     'before-role-list-query': '/system/sysUser/sysUserBeforeLoginGetRoleList', //角色菜单查询
-    'before-login-getName': '/sysUser/beforeLoginGetUserName', //登录根据账号查用户名
+    'before-login-getName': '/system/sysUser/sysUserBeforeLoginGetUserName', //登录根据账号查用户名
     login: '/system/sysUser/sysUserLogin', // 登录
 
     //基础服务
@@ -188,7 +188,7 @@ APP_GLOBAL.API = {
     'message-record-query-list': '/messageRecord/pageListUnMessage',
     'message-record-status': '/messageRecord/updateMessageRecordStatus',
 
-    'role-menu-query': '/sysUser/getMenuByUserId', //角色菜单查询
+    'role-menu-query': '/system/sysUser/sysUserGetMenuByUserId', //角色菜单查询
     'app-role-menu-shortcut-query': '/sysUser/findListByUserIdAndRoleId', // 获取用户快捷菜单信息
     'app-role-menu-shortcut-save': '/workFlowMenuShortcut/save', // 快捷菜单保存
     'before-role-list-query': '/system/sysUser/sysUserBeforeLoginGetRoleList', //角色菜单查询
