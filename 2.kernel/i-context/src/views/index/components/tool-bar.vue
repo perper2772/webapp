@@ -122,7 +122,7 @@
       <AppSetting :height="state.vh"></AppSetting>
     </el-drawer>
     <!-- 切换角色窗口 -->
-    <v-window v-if="state.UaVisible" v-model="state.UaVisible" height="400px" width="900px" title="角色切换">
+    <v-window v-if="state.UaVisible" v-model="state.UaVisible" width="900px" title="角色切换">
       <div class="flex-column" style="width: 100%; height: 100%">
         <RoleCard />
       </div>

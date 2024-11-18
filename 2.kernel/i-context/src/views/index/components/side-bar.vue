@@ -142,6 +142,21 @@
     if (!props.isCollapse && !state.FloatMenu) {
       state.FloatMenu = true
     }
+
+    state.openeds = []
+    // 展开默认菜单
+    const expandTree = (data) => {
+      if (data && data.length > 0) {
+        for (let inde = 0, len = data.length; inde < len; inde++) {
+          const menutr = data[inde]
+          if (menutr.children && menutr.children.length > 0) {
+            expandTree(menutr.children)
+            state.openeds.push(menutr.menuCode)
+          }
+        }
+      }
+    }
+    expandTree(state.menudata)
   }
 
   const menuNodeClick = function (data) {
@@ -292,6 +307,26 @@
     .el-image {
       width: 2rem;
     }
+    padding: 6px 6px 4px;
+    text-align: center;
+
+    & > span {
+      display: block;
+      padding: 4px 0;
+      color: var(--text-color);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  :deep(.app-icon .v-icon) {
+    i {
+      font-size: 1.6rem;
+    }
+    .el-image {
+      width: 2rem;
+    }
   }
 
   .app-icon-active {
@@ -353,10 +388,10 @@
   }
 
   .float-menu {
-    height: calc(100% - 50px);
+    height: calc(100% - 45px);
     z-index: 999;
     position: absolute;
-    left: var(--side-collapse-width);
+    left: calc(var(--side-collapse-width) - 3px);
     top: 0;
     background: transparent;
     background-color: rgba(0, 0, 0, 0.6);
