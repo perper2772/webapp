@@ -4,7 +4,7 @@ import 'nprogress/nprogress.css'
 
 import { Index, Login, ViewWindow } from '@e-hci/kernel--i-context'
 //ViewManager
-import { useSessionStore } from '@e-hci/shared--stores'
+import { useAppStore, useNoteStore, useSessionStore, useViewStore } from '@e-hci/shared--stores'
 import { func } from '@e-hci/shared--utils'
 import { createBaseRouter } from '@e-hci/kernel--i-context'
 import { formatTilte, refreshDirection } from '@e-hci/kernel--i-context'
@@ -12,8 +12,8 @@ import { formatTilte, refreshDirection } from '@e-hci/kernel--i-context'
 const login = window.APP_GLOBAL.LOGIN ? 'test1' : Login //Login ViewManager
 
 // 简单配置  进度条
-NProgress.inc(0.2)
-NProgress.configure({ easing: 'ease', speed: 500, showSpinner: true })
+// NProgress.inc(0.2)
+// NProgress.configure({ easing: 'ease', speed: 500, showSpinner: true })
 const router = createRouter({
   history: createWebHashHistory(),
   routes: [
@@ -53,10 +53,15 @@ const router = createRouter({
 })
 
 router.beforeEach((to, from, next) => {
-  NProgress.start()
+  // NProgress.start()
 
   // 设置浏览器标题
   formatTilte(to)
+
+  if (to.name == 'login') {
+    //登录页面重置 Pinia 默认值  清除本地存储值
+    resetPinia()
+  }
 
   const SessionStore = useSessionStore()
   if (SessionStore.GET_LOCK() && to.name !== 'login') {
@@ -78,7 +83,20 @@ router.beforeEach((to, from, next) => {
   }
 })
 router.afterEach(() => {
-  NProgress.done()
+  // NProgress.done()
 })
+
+function resetPinia() {
+  useSessionStore().$reset()
+  useViewStore().$reset()
+  useAppStore().$reset()
+  useNoteStore().$reset()
+  localStorage.clear()
+
+  // 不清空 版本信息
+  const version = sessionStorage.getItem('version') || ''
+  sessionStorage.clear()
+  sessionStorage.setItem('version', version)
+}
 
 export default router
