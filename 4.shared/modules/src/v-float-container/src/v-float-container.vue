@@ -69,9 +69,9 @@
     const pos = el.getBoundingClientRect()
     offsetLeft = pos.left + document.documentElement.scrollLeft
 
-    if (document.microAppElement) {
-      offsetLeft -= document.documentElement.offsetWidth - document.microAppElement.offsetWidth
-    }
+    // if (document.microAppElement) {
+    //   offsetLeft -= document.documentElement.offsetWidth - document.microAppElement.offsetWidth
+    // }
     /*
   while (el && el.tagName !== 'BODY') {
     offsetLeft += el.offsetLeft

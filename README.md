@@ -139,3 +139,21 @@ routeJump('dts/clinic/doctorAdvice/expenseEntry/expenseEntry.vue', query)
 
 routeJump('18aed4c9fa0f19befe527b89ce542c85', query)
 ```
+
+```
+pnpm add package --filter @v-model/project--i-his
+
+```
+
+## 如果想把它安装到根目录下，执行命令时需要增加-w 标识（或者 --workspace-root）
+
+```
+pnpm install package -w
+```
+
+## 代码格式化
+
+```
+npx prettier --write "src/**/*.vue"
+
+```

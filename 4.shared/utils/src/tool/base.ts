@@ -52,6 +52,121 @@ export const deepClone = function (obj) {
 }
 
 /**
+ * 身份证出生日期正则判断
+ * @param val
+ * @returns {boolean}
+ */
+export const IsIdCard = function (val) {
+  var pattern = /^(18|19|20)\d{2}((0[1-9])|(1[0-2]))(([0-2][1-9])|10|20|30|31)$/
+  if (pattern.test(val)) {
+    var year = val.substring(0, 4)
+    var month = val.substring(4, 6)
+    var date = val.substring(6, 8)
+    var date2 = new Date(year + '-' + month + '-' + date)
+    if (date2 && date2.getMonth() == parseInt(month) - 1) {
+      return true
+    }
+  }
+  return false
+}
+
+/**
+ * 身份证后几位正则判断
+ * @param val
+ * @returns {boolean}
+ */
+export const checkCode = function (val) {
+  var p = /^[1-9]\d{5}(18|19|20)\d{2}((0[1-9])|(1[0-2]))(([0-2][1-9])|10|20|30|31)\d{3}[0-9Xx]$/
+  var factor = [7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2]
+  var parity = [1, 0, 'X', 9, 8, 7, 6, 5, 4, 3, 2]
+  var code = val.substring(17)
+  if (p.test(val)) {
+    var sum = 0
+    for (var i = 0; i < 17; i++) {
+      sum += val[i] * factor[i]
+    }
+    if (parity[sum % 11] == code.toUpperCase()) {
+      return true
+    }
+  }
+  return false
+}
+
+/**
+ * 身份证获取年龄
+ * @param idCard 身份证号
+ */
+export const idCardToAge = (idCard) => {
+  var reg = /^\d{17}[\dXx]$/
+
+  if (!reg.test(idCard)) return
+  // 获取出生日期
+  const yearBirth = idCard.substring(6, 10)
+  const monthBirth = idCard.substring(10, 12)
+  const dayBirth = idCard.substring(12, 14)
+
+  // 获取当前年月日并计算年龄
+  const myDate = new Date()
+  const monthNow = myDate.getMonth() + 1
+  const dayNow = myDate.getDate()
+  let age = myDate.getFullYear() - yearBirth
+
+  if (monthNow < monthBirth || (monthNow == monthBirth && dayNow < dayBirth)) {
+    age--
+  }
+
+  return age
+}
+
+/**
+   * 
+  
+   *
+   * @param birthDay 出身日期
+   * @returns {string} 年龄 大于1年显示x岁，小于一年显示x月x天
+   */
+export const birthdayToAge = (birthday) => {
+  if (birthday) {
+    birthday = new Date(birthday.replace(/-/g, '/'))
+    birthday = [birthday.getFullYear(), birthday.getMonth() + 1, birthday.getDate()]
+    // 新建日期对象
+    let date = new Date()
+    // 今天日期，数组，同 birthday
+    let today = [date.getFullYear(), date.getMonth() + 1, date.getDate()]
+    // 分别计算年月日差值
+    let age = today.map((val, index) => {
+      return val - birthday[index]
+    })
+    // 当天数为负数时，月减 1，天数加上月总天数
+    if (age[2] < 0) {
+      // 简单获取上个月总天数的方法，不会错
+      let lastMonth = new Date(today[0], today[1], 0)
+      age[1]--
+      age[2] += lastMonth.getDate()
+    }
+    // 当月数为负数时，年减 1，月数加上 12
+    if (age[1] < 0) {
+      age[0]--
+      age[1] += 12
+    }
+    var fullAge = ''
+    // 大于一年显示多少岁
+    if (age[0]) {
+      fullAge = age[0] + '岁'
+      return fullAge
+    }
+    // 小于一年显示多少个月多少天
+    if (age[1]) {
+      fullAge = age[1] + '月'
+    }
+    if (age[2]) {
+      fullAge += age[2] + '天'
+    }
+    return fullAge
+  }
+}
+
+/**
  * 获取url参数值
  * @param {String} name 参数名称(不传则返回一个全部参数对象)
  */

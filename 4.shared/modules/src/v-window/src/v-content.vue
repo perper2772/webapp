@@ -49,7 +49,7 @@
   useDraggable(dialogRef, headerRef, draggable)
 </script>
 
-<style lang="scss" scoped>
+<style lang="scss">
   .v-window-title {
     height: 30px;
     user-select: none;
@@ -89,7 +89,7 @@
     justify-content: center;
     align-items: center;
     margin-right: 8px;
-
+    margin-bottom: var(--large-space);
     button {
       min-width: 80px;
     }

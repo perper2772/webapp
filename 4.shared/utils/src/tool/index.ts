@@ -1,9 +1,22 @@
 import { md5, EncryptB64, DecryptB64 } from './encrypt'
 import { guid } from './generate'
-import { dateformat } from './format'
+import { dateformat, pointer, appointDay, dictName } from './format'
 import { conv2Tree, filterTree, initTree, toNodeTree, formatNodeTree, tree2List } from './tree'
 import { setCookie, getCookie, delCookie, setSessionStorage, getSessionStorage, setLocalStorage, getLocalStorage } from './cookie'
-import { getType, isDef, isNumberStr, deepClone, getUrlParam, isParent, convert2Tree, deepAssignObj, sizeCalc } from './base'
+import {
+  getType,
+  isDef,
+  isNumberStr,
+  deepClone,
+  getUrlParam,
+  isParent,
+  convert2Tree,
+  deepAssignObj,
+  sizeCalc,
+  idCardToAge,
+  birthdayToAge,
+  IsIdCard,
+} from './base'
 import { message, confirm, notify } from './feedback'
 
 export {
@@ -37,4 +50,7 @@ export {
   message,
   confirm,
   notify,
+  IsIdCard,
+  idCardToAge,
+  birthdayToAge,
 }

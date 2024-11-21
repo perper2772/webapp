@@ -21,6 +21,10 @@ import http from './src/http'
 /*------------------vue-----------------*/
 import { withInstall } from './src/vue/install'
 
+// micro
+
+export * from './src/microEnv'
+
 export { dom, tool, util, func, http, withInstall }
 
 export * from './src/http/http.d'

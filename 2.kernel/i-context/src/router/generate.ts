@@ -27,13 +27,13 @@ export const formationRoute = (item: any, query = {}) => {
   const { pathId, titleName }: { pathId?: string; titleName?: string } = query || {}
 
   // query 参数
-  let queryParams = item.extensionFields.urlParams ? generateQuery(item.extensionFields.urlParams) : {}
+  let queryParams = item.extensionFields?.urlParams ? generateQuery(item.extensionFields?.urlParams) : {}
 
   // 路由path
   const path = '/' + item.menuCode + (pathId ? '/' + pathId : '')
 
-  if (item.extensionFields.urlParams?.includes('?')) {
-    queryParams = item.extensionFields.urlParams ? generateQuery(item.extensionFields.urlParams) : {}
+  if (item.extensionFields?.urlParams?.includes('?')) {
+    queryParams = item.extensionFields?.urlParams ? generateQuery(item.extensionFields?.urlParams) : {}
   }
 
   // 当有 pathId 时， 为路由url传参， 不需要 加入到 query,页面获取路由参数即可
@@ -90,7 +90,11 @@ export function generateRoute(code: string, query = {}, keepAlive?: boolean, rou
       //页签
       if (route.meta.openType == 'VF') {
         ViewStore.ADD_TAB_VIEWS(route)
-        router.push({ path: route.path, query: route.meta.query })
+
+        if (!window.__MICRO_APP_ENVIRONMENT__) {
+          router.push({ path: route.path, query: route.meta.query })
+          return
+        }
       }
       //弹窗
       if (route.meta.openType == 'WIN') {

@@ -65,6 +65,13 @@ export default defineConfig({
             },
           ],
         },
+        {
+          text: '示例',
+          items: [
+            { text: '页面增删改查', link: '/components/demo/index.md' },
+            // { text: 'Button组件', link: '/components/TButton/base.md' },
+          ],
+        },
       ],
       // '/docs/': [
       //   { text: '兼容', link: '/docs/index.md' },
@@ -85,6 +92,7 @@ export default defineConfig({
         { text: '系统配置', link: '/docs/system/sysconfig.md' },
         { text: '公共方法', link: '/docs/system/func.md' },
         { text: 'css样式', link: '/docs/system/css.md' },
+        { text: '子、主应用交互', link: '/docs/system/communicate.md' },
       ],
     },
   },

@@ -152,7 +152,7 @@
     // $event.currentTarget.style['color'] = state.textColor;
   }
 </script>
-<style rel="stylesheet/scss" lang="scss" scoped>
+<style lang="scss" scoped>
   .v-menu {
     font-size: var(--theme-font-size);
     display: flex;
@@ -169,6 +169,7 @@
     display: -webkit-flex; /* Safari */
     flex-direction: column;
   }
+
   .v-menu-title {
     display: flex;
     display: inline-flex;
@@ -178,6 +179,10 @@
     padding: 4px;
     justify-content: space-between;
     align-items: center;
+  }
+
+  :deep(.v-menu-title-text .iconfont) {
+    font-size: 1.2rem;
   }
 
   .v-menu-title-text {

@@ -1,5 +1,3 @@
-import dayjs from 'dayjs'
-
 export const dateformat = function (date: Date = new Date(), formatstr: string) {
   var result = ''
 
@@ -61,3 +59,56 @@ export const dateformat = function (date: Date = new Date(), formatstr: string) 
 }
 
 export const dayFormat = () => {}
+/**
+ * 对象取值
+ * @param obj obj对象
+ */
+export const pointer = (obj, path = []) => {
+  return new Proxy(() => {}, {
+    get(target, property) {
+      return pointer(obj, path.concat(property))
+    },
+    apply(target, self, args) {
+      let val = obj
+      let parent
+      for (let i = 0; i < path.length; i++) {
+        if (val === null || val === undefined) break
+        parent = val
+        val = val[path[i]]
+      }
+      if (val === null || val === undefined) {
+        val = args[0]
+      }
+      return val
+    },
+  })
+}
+
+/**
+ * 返回当前指定日期天数
+ * @param num 指定天 1 1天前, -2 2天后
+ * @param startEnd start 起始时间 end结束时间
+ * @param date 当前时间 默认当天
+ */
+
+export const appointDay = (num = 0, startEnd = '', date = null) => {
+  let defaultDateFormat = 'YYYY-MM-DD'
+  // let dates = moment(date ? date : new Date())
+  //   .subtract(num, 'days')
+  //   .format(defaultDateFormat)
+  // if (startEnd == 'start') {
+  //   dates += ' 00:00:00'
+  // } else if (startEnd == 'end') {
+  //   dates += ' 23:59:59'
+  // }
+  // return dates
+}
+
+/**
+ *  公共字典根据 code 编码返回公共字典文本显示内容
+ */
+export const dictName = (code) => {
+  if (!code) return
+  // const DictStore = useDictStore()
+  // return DictStore.GET_NAME(code)
+}

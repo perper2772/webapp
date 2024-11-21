@@ -69,6 +69,7 @@ export class http {
           removePendingRequest(config)
           addPendingRequest(config)
         }
+
         return config
       },
       (error: any) => {

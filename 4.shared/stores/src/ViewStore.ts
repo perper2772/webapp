@@ -45,6 +45,11 @@ export const useViewStore = defineStore({
       this.menuKV = menuKV
     },
     GET_KV: function (): any {
+      // 微前端调用
+      if (window.__MICRO_APP_ENVIRONMENT__) {
+        const { menuKV } = window.microApp.getData()
+        return menuKV
+      }
       return this.menuKV
     },
     SET_ACT: function (map: any) {
@@ -60,16 +65,21 @@ export const useViewStore = defineStore({
       this.modules = { ...this.modules, ...modules }
     },
     GET_TAG_VIEWS: function (): any {
-      return this.TagViews
+      return this.TabViews
     },
     ADD_TAG_VIEWS: function (view: any) {
-      if (this.TagViews.some((v: any) => v.path === view.path)) return
-      this.TagViews.push(view)
+      if (this.TabViews.some((v: any) => v.path === view.path)) return
+      this.TabViews.push(view)
     },
     GET_TAB_VIEWS: function (): any {
       return this.TabViews
     },
     ADD_TAB_VIEWS: function (view: any) {
+      // 微前端调用
+      if (window.__MICRO_APP_ENVIRONMENT__) {
+        window.microApp.dispatch({ view: view })
+        return
+      }
       if (this.TabViews.some((v: any) => v.path === view.path)) return
       this.TabViews.push(view)
     },
@@ -85,14 +95,14 @@ export const useViewStore = defineStore({
       })
     },
     DEL_TAG_VIEWS: function (view: any) {
-      for (const [i, v] of this.TagViews.entries()) {
+      for (const [i, v] of this.TabViews.entries()) {
         if (v.path === view.path) {
-          this.TagViews.splice(i, 1)
+          this.TabViews.splice(i, 1)
           break
         }
       }
       return new Promise((resolve) => {
-        resolve(this.TagViews)
+        resolve(this.TabViews)
       })
     },
     ADD_VW_VIEWS: function (view: any) {
@@ -132,19 +142,19 @@ export const useViewStore = defineStore({
       })
     },
     DEL_ALL_VIEWS: function () {
-      this.TagViews = []
+      this.TabViews = []
       this.VWindowViews = []
       this.NWindowViews = []
     },
     DEL_OTHERS_VIEWS: function (view: any) {
-      for (const [i, v] of this.TagViews.entries()) {
+      for (const [i, v] of this.TabViews.entries()) {
         if (v.path === view.path) {
-          this.TagViews = this.TagViews.slice(i, i + 1)
+          this.TabViews = this.TabViews.slice(i, i + 1)
           break
         }
       }
       return new Promise((resolve) => {
-        resolve(this.TagViews)
+        resolve(this.TabViews)
       })
     },
     ADDROUTEVIEWS: function (view: any) {

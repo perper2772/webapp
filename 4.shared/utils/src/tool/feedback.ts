@@ -1,10 +1,13 @@
 import { ElMessageBox, ElMessage, ElNotification } from 'element-plus'
 
-export const message = function (msg: any, type?: any) {
+export const message = function (msg: any, type?: any = 'success') {
+  // 成功时默认显示3秒，失败时手动关闭
+  const duration = type === 'success' ? 3000 : 0
   ElMessage({
     showClose: true,
     message: msg || '消息',
-    type: type || 'success',
+    type: type,
+    duration,
   })
 }
 export const confirm = function (text: string) {

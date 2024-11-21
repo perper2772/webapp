@@ -12,6 +12,12 @@ export default function useApp() {
     visited: {},
   })
 
+  if (window.microApp) {
+    const data = window?.microApp.getData()
+    // console.log(`output->data`,data)
+    // console.log('state.rendata', window?.microApp.getData())
+  }
+
   // 监听函数
   function dataListener(data) {
     console.log('来自主应用的数据', data)
@@ -55,12 +61,10 @@ export default function useApp() {
   }
 
   const SET_GLOBALSTORE = function (global) {
-    GlobalStore.SET_GLOBAL(ref(global))
+    // GlobalStore.SET_GLOBAL(ref(global))
   }
 
-  onMounted(() => {
-    console.log('--onMounted----', document.getElementsByTagName('body'))
-  })
+  onMounted(() => {})
 
   return {
     state,

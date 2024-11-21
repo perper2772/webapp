@@ -167,20 +167,6 @@ routeJump('dts/clinic/doctorAdvice/expenseEntry/expenseEntry.vue', query)
 routeJump('18aed4c9fa0f19befe527b89ce542c85', query)
 ```
 
-### 系统内获取登录用户信息
-
-1. 使用 `GET_LOGON` 获取登录用户信息
-
-```js
-// 方法一
-import { func } from '@e-hci/shared--utils'
-const GET_LOGON = func.GET_LOGON()
-
-// 方法二
-import { GET_LOGON } from '@e-hci/shared--utils'
-const GET_LOGON = GET_LOGON()
-```
-
 ## 系统 utils 模块
 
 ### `mergeColumnMethod`列单元格合并

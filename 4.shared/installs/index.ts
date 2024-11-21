@@ -3,6 +3,7 @@ import usePinia from './src/usePinia.ts'
 import useEcharts from './src/useEcharts.ts'
 import useNaiveUI from './src/useNaiveUI.ts'
 import useIcons5 from './src/useIcons5'
+import useAppInstall from './src/useAppInstall.ts'
 
 import useVueGridLayout from './src/useVueGridLayout.ts'
 import baseHttp from './src/utils/baseHttp.js'
@@ -29,5 +30,6 @@ export {
   useISystem,
   useIBdp,
   useMicroApp,
+  useAppInstall,
   baseHttp,
 }

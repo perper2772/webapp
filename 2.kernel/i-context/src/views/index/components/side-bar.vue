@@ -49,7 +49,6 @@
         <vertical-menu
           :data="state.menudata"
           :active-id="state.curId"
-          :text-color="'#FFF'"
           :active-color="theme.color"
           :expand="state.openeds"
           @node-click="menuNodeClick"
@@ -164,11 +163,14 @@
     const GlobalStore = useGlobalStore()
     if (data.appView?.appViewUnits?.length > 0) {
       // 设置页签tab打开数量限制
-      // if (ViewStore.GET_TAB_VIEWS().length > 15)
+      // if (ViewStore.GET_TAG_VIEWS().length > 15)
       //   return proxy.$message({ type: 'warning', message: '已超过默认打开页签输量，请关闭一些' })
       // GlobalStore.SET_GLOBAL_VAL('route', route)
 
       generateRoute(data.menuCode, {}, null, router)
+    }
+    if (!data.children) {
+      state.FloatMenu = false
     }
   }
 
@@ -280,10 +282,17 @@
     text-align: center;
   }
 
+  .menu-scrollbars {
+    text-align: center;
+  }
+
   .app-icon {
+    width: 100%;
     width: 100%;
     justify-content: center;
     align-items: center;
+    border-bottom: 1px solid #d8dce5;
+    padding: 8px 0;
     border-bottom: 1px solid #d8dce5;
     padding: 8px 0;
     flex-direction: column;
@@ -332,6 +341,9 @@
   .app-icon-active {
     color: var(--theme-color);
     background: var(--theme-color);
+    & > span {
+      color: #fff;
+    }
     & > span {
       color: #fff;
     }
@@ -394,6 +406,7 @@
     left: calc(var(--side-collapse-width) - 3px);
     top: 0;
     background: transparent;
-    background-color: rgba(0, 0, 0, 0.6);
+    background-color: var(--white);
+    box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
   }
 </style>
