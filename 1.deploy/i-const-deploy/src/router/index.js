@@ -88,7 +88,7 @@ router.afterEach(() => {
 
 function resetPinia() {
   useSessionStore().$reset()
-  useViewStore().$reset()
+  useViewStore().DEL_ALL_VIEWS()
   useAppStore().$reset()
   useNoteStore().$reset()
   localStorage.clear()
