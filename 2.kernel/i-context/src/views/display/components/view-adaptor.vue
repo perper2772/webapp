@@ -1,16 +1,16 @@
 <template>
   <div ref="adaptor" class="v-adaptor">
-    <template v-if="state.data.layout == 'singlepanel'">
-      <view-render v-model="state.data" :render-type="props.renderType"></view-render>
+    <template v-if="props.data.layout == 'singlepanel'">
+      <view-render v-model="props.data" :render-type="props.renderType"></view-render>
     </template>
-    <template v-if="state.data.layout == 'drawpanel'">
-      <view-canvas v-model="state.data.children" :z-index="props.zIndex" :render-type="props.renderType"></view-canvas>
+    <template v-if="props.data.layout == 'drawpanel'">
+      <view-canvas v-model="props.data.children" :z-index="props.zIndex" :render-type="props.renderType"></view-canvas>
     </template>
-    <template v-if="state.data.layout == 'tabpanel'">
-      <view-tabs v-model="state.data.children" :z-index="props.zIndex" :render-type="props.renderType"> </view-tabs>
+    <template v-if="props.data.layout == 'tabpanel'">
+      <view-tabs v-model="props.data.children" :z-index="props.zIndex" :render-type="props.renderType"> </view-tabs>
     </template>
-    <template v-if="state.data.layout == 'gridpanel'">
-      <view-grid v-model="state.data.children" :z-index="props.zIndex" :render-type="props.renderType"> </view-grid>
+    <template v-if="props.data.layout == 'gridpanel'">
+      <view-grid v-model="props.data.children" :z-index="props.zIndex" :render-type="props.renderType"> </view-grid>
     </template>
   </div>
 </template>
@@ -49,14 +49,6 @@
   })
 
   const GlobalStore = useGlobalStore()
-  // 派发当前页面数据给子应用
-  watch(
-    () => props.data,
-    (newVal, oldVal) => {
-      state.data = newVal
-    },
-    { deep: true, immediate: true }
-  )
 </script>
 <style lang="scss" scoped>
   .v-adaptor {

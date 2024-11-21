@@ -35,6 +35,7 @@
             @mounted="handleMount"
             @unmount="handleUnmount"
             @error="handleError"
+            :data="state.microData"
           ></micro-app>
         </template>
 
@@ -63,7 +64,7 @@
   } from '@e-hci/shared--hooks/src/use-microapp'
 
   const ViewStore = useViewStore()
-  import { useRoute } from 'vue-router'
+  import { useRoute, useRouter } from 'vue-router'
   import { routeJump } from '../../../router'
   import { computedLayout } from '../computedLayout.js'
 
@@ -96,29 +97,39 @@
     component: null,
     zIndex: 9, //zIndex 为auto == 0
     microAppId: '',
+    // 传给子应用的数据
+    microData: {
+      route: '',
+      router: '',
+      menuKV: [],
+    },
   })
 
   watch(
-    () => state.data.modPath,
+    () => props.modelValue.modPath,
     (newVal, oldVal) => {
+      state.data = props.modelValue
       renderComponent()
-    },
-    { immediate: true }
+    }
   )
 
   watch(
     () => route.path,
     (n, b) => {
+      // 设置 路由信息给子应用
+      state.microData.route = route
       renderComponent()
     }
   )
 
-  console.log(`output->route`, route)
-  ViewStore.ADDROUTEVIEWS(route)
-  // watchEffect(() => {
-  //   console.log(`output->route`, route)
-  // })
-  console.log(`GETROUTEVIEWS->GETROUTEVIEWSGETROUTEVIEWSGETROUTEVIEWS`, ViewStore.GETROUTEVIEWS())
+  // 初始化传入子应用的数据
+  function initMicroData() {
+    const router = useRouter()
+    state.microData.route = route
+    state.microData.router = router
+    state.microData.menuKV = useViewStore().GET_KV()
+    state.microData.routeJump = routeJump
+  }
 
   function renderComponent() {
     state.path = state.data.modPath
@@ -144,6 +155,8 @@
         }
       }
     } else {
+      initMicroData()
+
       const microAppId = state.data.appCode // 'microApp_'+tool.guid(16)
       if (import.meta.env.DEV) {
         state.appUrl = APP_GLOBAL.ENV.DEV[state.data.appCode]
@@ -172,9 +185,15 @@
     //初始化
     MA_INIT_ACTION(state.microAppId)
   }
+
+  import NProgress from 'nprogress'
+  import 'nprogress/nprogress.css'
   let subscribeAry = []
+
   const handleMount = function () {
     console.log(state.data.appCode + '已经渲染完成')
+    NProgress.done()
+
     Promise.resolve()
       .then((res) => {
         //初始化子应用数据

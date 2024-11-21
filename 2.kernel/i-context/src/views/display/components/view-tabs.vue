@@ -1,15 +1,15 @@
 <template>
   <div :class="['v-tabs-content', 'cover-all', computedLayout]" :style="style">
     <div class="v-tabs-banner">
-      <template v-for="(item, index) in state.data" :key="index">
+      <template v-for="(item, index) in state.data" :key="item.i">
         <div
           v-if="!item.banner || item.banner === 'normal' || index == state.data.length - 1"
           class="v-tabs-item v-tabs-label-normal"
           @click="tabClickHandler($event, item)"
           :style="{
-            color: state.active == item[state.activeKey] ? '#FFF' : state.defaultColor,
-            'background-color': state.active == item[state.activeKey] ? state.activeColor : '#FFF',
-            'border-color': state.active == item[state.activeKey] ? state.activeColor : '#dcdfe6',
+            color: state.active == item[state.activeKey] ? '#FFF' : defaultColor,
+            'background-color': state.active == item[state.activeKey] ? activeColor : '#FFF',
+            'border-color': state.active == item[state.activeKey] ? activeColor : '#dcdfe6',
             'border-left': index == 0 ? '1px solid #dcdfe6' : 'none',
           }"
         >
@@ -20,9 +20,9 @@
           class="v-tabs-item v-tabs-label-arrows"
           @click="tabClickHandler($event, item)"
           :style="{
-            color: state.active == item[state.activeKey] ? '#FFF' : state.defaultColor,
-            'background-color': state.active == item[state.activeKey] ? state.activeColor : '#FFF',
-            'border-color': state.active == item[state.activeKey] ? state.activeColor : '#dcdfe6',
+            color: state.active == item[state.activeKey] ? '#FFF' : defaultColor,
+            'background-color': state.active == item[state.activeKey] ? activeColor : '#FFF',
+            'border-color': state.active == item[state.activeKey] ? activeColor : '#dcdfe6',
             'border-left': index == 0 ? '1px solid #dcdfe6' : 'none',
           }"
         >
@@ -35,8 +35,9 @@
         <div class="empty-info"> 页签面板 </div>
       </template>
       <template v-else>
-        <view-canvas v-model="state.data" :z-index="props.zIndex" :render-type="props.renderType" :active-panel="state.active">
-        </view-canvas>
+        <!-- <view-adaptor v-model="state.data" :z-index="props.zIndex" :render-type="props.renderType" :active-panel="state.active">
+        </view-adaptor>  -->
+        <view-adaptor :data="activeTabsId" :z-index="props.zIndex" :render-type="props.renderType"> </view-adaptor>
       </template>
     </div>
   </div>
@@ -47,6 +48,7 @@
   import ViewCanvas from './view-canvas.vue'
   import { useEventBus } from '@e-hci/shared--hooks'
   import { computedLayout } from '../computedLayout.js'
+  import ViewAdaptor from './view-adaptor.vue'
 
   const { $EventBus } = useEventBus()
   const props = defineProps({
@@ -70,15 +72,15 @@
     },
     width: {
       type: [String],
-      default: () => '100%',
+      default: () => '',
     },
     height: {
       type: [String],
-      default: () => '100%',
+      default: () => '',
     },
     fontSize: {
       type: String,
-      default: () => '12px',
+      default: () => '',
     },
     activeColor: {
       type: [String],
@@ -97,24 +99,24 @@
     width: props.width,
     height: props.height,
     fontSize: props.fontSize,
-    activeColor: props.activeColor,
-    defaultColor: props.defaultColor,
     activeKey: 'i',
   })
 
+  // 默认展示第一个tab内容
+  state.active = state.data.length ? state.data[0].i : ''
+
+  const activeTabsId = computed(() => state.data.find((it) => it.i === state.active))
+
   watch(
-    () => props,
+    () => props.modelValue,
     (newVal, oldVal) => {
       state.data = props.modelValue
-      state.activeColor = props.activeColor
-      state.defaultColor = props.defaultColor
     },
     { deep: true }
   )
 
   const style = computed(() => {
     const style = { 'font-size': props.fontSize, width: props.width, height: props.height }
-
     return style
   })
 
