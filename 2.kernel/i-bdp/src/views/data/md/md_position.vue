@@ -198,7 +198,9 @@
   const formatter_status = function (row, column) {
     row.posStatus = row.posStatus + ''
     if (state.statusAry && row.posStatus) {
-      return state.statusAry.filter((data) => data.code == row.posStatus)[0].name
+      if (row.posStatus) {
+        return state.statusAry.filter((data) => data.code == row.posStatus).name
+      }
     }
     return ''
   }

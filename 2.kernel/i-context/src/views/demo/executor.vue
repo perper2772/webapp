@@ -22,9 +22,9 @@
     LOGON: null,
     chainId: 'chain1',
     args: {
-      P1: '123'
+      P1: '123',
     },
-    response: {}
+    response: {},
   })
 
   const execute = function () {

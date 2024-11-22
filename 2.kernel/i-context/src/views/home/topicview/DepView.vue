@@ -57,7 +57,7 @@
     onBeforeMount, // 在组件挂载之前执行的函数
     onMounted,
     onBeforeUpdate, // 在组件修改之前执行的函数
-    onUpdated
+    onUpdated,
   } from 'vue'
   import useTheme from '@e-hci/shared--hooks/src/use-theme'
   const { theme } = useTheme()
@@ -73,13 +73,13 @@
       { value: 15, name: '副主任医师' },
       { value: 20, name: '主治医师' },
       { value: 70, name: '护士' },
-      { value: 20, name: '技师' }
+      { value: 20, name: '技师' },
     ],
     BED: {
       TOTAL: 1024,
       USAGE: 260,
-      USAGE_PRO: 0.2556
-    }
+      USAGE_PRO: 0.2556,
+    },
   })
 
   const initEmplST = function () {
@@ -98,8 +98,8 @@
         left: 'left',
         textStyle: {
           color: '#000',
-          fontSize: 10
-        }
+          fontSize: 10,
+        },
       },
       color: ['#4050FF', '#D8EB0A', '#16F171', '#05FBEA', '#FF00FF', '#409EFF', '#680AE3'],
       tooltip: {
@@ -107,8 +107,8 @@
         formatter: '{b} : {c} ({d}%)',
         textStyle: {
           color: '#000',
-          fontSize: 10
-        }
+          fontSize: 10,
+        },
       },
       legend: {
         show: false,
@@ -116,8 +116,8 @@
         top: 'top',
         textStyle: {
           color: '#000',
-          fontSize: 10
-        }
+          fontSize: 10,
+        },
       },
       series: [
         {
@@ -137,18 +137,18 @@
             rich: {
               name: {
                 fontSize: 10,
-                color: '#000'
+                color: '#000',
               },
               value: {
                 fontSize: 10,
-                color: '#000'
-              }
-            }
+                color: '#000',
+              },
+            },
           },
           labelLine: {
             length: 20,
             length2: 0,
-            maxSurfaceAngle: 80
+            maxSurfaceAngle: 80,
           },
           labelLayout: function (params) {
             const isLeft = params.labelRect.x < dom.offsetWidth / 2
@@ -156,7 +156,7 @@
             points[2][0] = isLeft ? params.labelRect.x : params.labelRect.x + params.labelRect.width
             return {
               verticalAlign: 'bottom',
-              labelLinePoints: points
+              labelLinePoints: points,
             }
           },
 
@@ -164,11 +164,11 @@
             itemStyle: {
               shadowBlur: 10,
               shadowOffsetX: 0,
-              shadowColor: 'rgba(0, 0, 0, 0.5)'
-            }
-          }
-        }
-      ]
+              shadowColor: 'rgba(0, 0, 0, 0.5)',
+            },
+          },
+        },
+      ],
     }
     chart.setOption(option, true)
     myChartAry[id] = chart

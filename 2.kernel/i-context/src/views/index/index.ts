@@ -1,6 +1,7 @@
 import { baseHttp } from '@e-hci/shared--installs'
 import { useViewStore, useGlobalStore } from '@e-hci/shared--stores'
 import { tool, GET_LOGON, GET_APP_CONFIG, func, message, getUrlParam } from '@e-hci/shared--utils'
+import { useDictStore } from '@e-hci/shared--stores'
 
 // 获取系统配置信息
 const GetAppConfig = function () {
@@ -29,31 +30,32 @@ const GetAppConfig = function () {
   })
 }
 
+import adminMenu from './adminMenu.json' // admin 菜单
 // 系统初始化操作
 export const initApp = () => {
   const ViewStore = useViewStore()
 
-  const LOGON = func.GET_LOGON()
+  const LOGON = GET_LOGON()
   let home = ''
   if (LOGON) {
     home = LOGON['ROLE.HOME']
   }
-  GetAppConfig()
-
-  //初始化无数据使用该内置配置维护数据
+  GetAppConfig() //初始化无数据使用该内置配置维护数据
   //generateMenu(Menu_Ary);
   //打开首页
   //if (home) generateRoute(home,true)
-
   // 使用缓存的数据
   // if (ViewStore.GET_MENU().length) return
+
   const url = APP_GLOBAL.API['BASE']['role-menu-query']
   const params = { role_id: LOGON['ROLE.ID'], wf_id: LOGON['ROLE.WF'] }
-  return baseHttp.request('post', url, params).then((response) => {
+  return baseHttp.requestJSON('post', url, params).then((response) => {
     const Menu_Ary = response.data
     generateMenu(Menu_Ary)
 
-    otherToken()
+    otherToken() // 当 tab 没有标签时，跳转设置的首页
+    // 获取公共字典
+    getDictsCommons()
 
     // 当 tab 没有标签时，跳转设置的首页
     if (!ViewStore.GET_TAG_VIEWS().length) {
@@ -184,4 +186,61 @@ export const otherToken = () => {
     //   // router.push({ name: 'index' })
     // })
   }
+}
+
+/**
+ * 获取系统参数,缓存所有系统参数
+ */
+export const paramter = () => {
+  const DictStore = useDictStore()
+
+  // 先清空 系统参数
+  DictStore.SYSTEM_CLEAR()
+
+  const url = APP_GLOBAL.API['BASE']['parameter-table-list']
+
+  baseHttp.requestJSON('post', url, {}).then((response) => {
+    if (response.data) {
+      const data = response.data
+      data.map((item: any) => {
+        if (useDictStore()?.GET_SYSTEM(item.parameterTypeName)) {
+          const arr = useDictStore()?.GET_SYSTEM(item.parameterTypeName)
+          arr.push(item)
+          DictStore.SET_SYSTEM(item.parameterTypeName, arr)
+        } else {
+          DictStore.SET_SYSTEM(item.parameterTypeName, [item])
+        }
+      })
+    }
+  })
+
+  // paramsByType({}).then((res: any) => {
+  //   const data = res.data
+  //   data.map((item) => {
+  //     if (useDictStore()?.GET_SYSTEM(item.parameterTypeName)) {
+  //       const arr = useDictStore()?.GET_SYSTEM(item.parameterTypeName)
+  //       arr.push(item)
+  //       DictStore.SET_SYSTEM(item.parameterTypeName, arr)
+  //     } else {
+  //       DictStore.SET_SYSTEM(item.parameterTypeName, [item])
+  //     }
+  //   })
+  // })
+}
+// 获取公共字典的数据
+export const getDictsCommons = () => {
+  paramter()
+
+  const params = {
+    orgId: GET_LOGON()['ORG.ID'],
+    pageNum: 1,
+    pageSize: 10000,
+  }
+
+  baseHttp.requestJSON('post', '/base/basicDictDictionary/basicDictDictionaryPageItem', params).then((res) => {
+    if (res.data) {
+      const DictStore = useDictStore()
+      DictStore.SET_DICTS(res.data.records)
+    }
+  })
 }

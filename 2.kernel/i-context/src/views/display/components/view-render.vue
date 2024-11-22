@@ -193,7 +193,6 @@
   const handleMount = function () {
     console.log(state.data.appCode + '已经渲染完成')
     NProgress.done()
-
     Promise.resolve()
       .then((res) => {
         //初始化子应用数据

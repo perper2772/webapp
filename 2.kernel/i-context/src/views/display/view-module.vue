@@ -367,7 +367,8 @@
       if (!valid) return
 
       state.sloading = true
-      const url = APP_GLOBAL.API['BASE'][!state.App_Form.appId ? 'app-store-save' : 'app-store-update']
+      // const url = APP_GLOBAL.API['BASE'][!state.App_Form.appId ? 'app-store-save' : 'app-store-update']
+      const url = APP_GLOBAL.API['BASE']['app-store-update']
       _this.$http
         .requestJSON('post', url, state.App_Form)
         .then((response) => {

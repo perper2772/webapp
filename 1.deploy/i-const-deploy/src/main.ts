@@ -1,6 +1,8 @@
 import { createApp } from 'vue'
 import App from './App.vue'
-import '@/styles/index.scss'
+
+// 公共css样式
+import '@e-hci/kernel--i-context/styles/index.scss'
 
 //依赖安装
 import install from './install'

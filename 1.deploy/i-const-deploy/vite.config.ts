@@ -75,12 +75,6 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
       strictPort: false,
       https: false,
       proxy: {
-        '/pass': {
-          target: env.VITE_PASS_URL || '/',
-          changeOrigin: true,
-          timeout: 6 * 60000,
-          rewrite: (path) => path.replace(/\/api\/pass/, ''), //路径重写
-        },
         '/api': {
           target: PROXY_URL,
           changeOrigin: true,

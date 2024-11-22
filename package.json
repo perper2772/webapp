@@ -6,8 +6,11 @@
   "scripts": {
     "preinstall": "npx only-allow pnpm",
     "build": "pnpm --dir ./1.deploy/i-const-deploy run build",
-    "dev": "pnpm --dir ./1.deploy/i-const-deploy dev",
-    "build:his": "pnpm --dir ./3.project/i-his run build",
+    "dev": "node run-dev.js",
+    "dev:i-const-deploy": "pnpm --dir ./1.deploy/i-const-deploy dev",
+    "dev:i-his-deploy": "pnpm --dir ./1.deploy/i-his-deploy dev",
+    "build:i-const-deploy": "pnpm --dir ./1.deploy/i-const-deploy run build",
+    "build:i-his-deploy": "pnpm --dir ./1.deploy/i-his-deploy run build",
     "prepare": "husky install",
     "lint": "lint-staged --allow-empty",
     "docs": "pnpm -C docs dev",

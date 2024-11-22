@@ -1,0 +1,21 @@
+{
+  "name": "@v-hci/i-const-deploy",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "npm-run-all --parallel dev-main dev-child:*",
+    "dev-main": "vite",
+    "dev-child:base": "pnpm --dir ../../3.project/i-hos-base run dev",
+    "dev-child:dts": "pnpm --dir ../../3.project/i-hos-dts run dev",
+    "dev-child:nurse": "pnpm --dir ../../3.project/i-hos-nurse run dev",
+    "dev-child:pharmacy": "pnpm --dir ../../3.project/i-hos-pharmacy run dev",
+    "dev-child:report": "pnpm --dir ../../3.project/i-hos-report run dev",
+    "dev-child:pay": "pnpm --dir ../../3.project/i-hos-pay run dev",
+    "dev-child:material": "pnpm --dir ../../3.project/i-hos-material run dev",
+    "dev-child:bill": "pnpm --dir ../../3.project/i-hos-bill run dev",
+    "dev-child:path": "pnpm --dir ../../3.project/i-hos-path run dev",
+    "dev-child:peis": "pnpm --dir ../../3.project/i-hos-peis run dev",
+    "build": "vite build",
+    "preview": "vite preview"
+  }
+}

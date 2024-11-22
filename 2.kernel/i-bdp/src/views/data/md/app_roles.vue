@@ -29,7 +29,7 @@
             <el-table-column prop="roleCode" label="角色编码"></el-table-column>
             <el-table-column label="角色名称" show-overflow-tooltip>
               <template #default="scope">
-                <span :style="{ color: scope.row['roleStatus'] === '1' ? '#000' : '#F56C6C' }">{{ scope.row['roleName'] }}</span>
+                <span :style="{ color: scope.row['roleStatus'] ? '#000' : '#F56C6C' }">{{ scope.row['roleName'] }}</span>
               </template>
             </el-table-column>
             <el-table-column prop="workFlowName" label="工作流"></el-table-column>
@@ -162,22 +162,7 @@
 </template>
 
 <script setup>
-  import {
-    inject,
-    ref,
-    toRefs,
-    reactive,
-    getCurrentInstance,
-    computed,
-    defineComponent,
-    nextTick,
-    onBeforeMount, // 在组件挂载之前执行的函数
-    onMounted,
-    onBeforeUpdate, // 在组件修改之前执行的函数
-    onUpdated,
-    onBeforeUnmount, // 在组件卸载之前执行的函数
-    onUnmounted,
-  } from 'vue'
+  import { ref, reactive, getCurrentInstance } from 'vue'
   import { func, tool, toNodeTree } from '@e-hci/shared--utils'
 
   const { proxy } = getCurrentInstance()
@@ -237,16 +222,6 @@
     },
     ckkeys: [],
     exkeys: [],
-    statusAry: [
-      {
-        code: '0',
-        name: '不生效',
-      },
-      {
-        code: '1',
-        name: '生效',
-      },
-    ],
   })
   const formatter_flow = function (row, column) {
     if (state.WFAry && row.workFlowId) {
@@ -258,12 +233,9 @@
     return ''
   }
   const formatter_status = function (row, column) {
-    row.roleStatus = row.roleStatus + ''
-    if (state.statusAry && row.roleStatus) {
-      return state.statusAry.filter((data) => data.code == row.roleStatus)[0].name
-    }
-    return ''
+    return row.roleStatus ? '生效' : '不生效'
   }
+
   const message = function (msg, type) {
     _this.$message({
       showClose: true,

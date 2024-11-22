@@ -544,8 +544,10 @@
     state.viewSaveLoading = true
     const url = APP_GLOBAL.API['BASE']['user-access-save']
     state.UAform.userId = state.User.userId
+    const list = []
+    list.push(state.UAform)
     _this.$http
-      .requestJSON('post', url, state.UAform)
+      .requestJSON('post', url, list)
       .then((res) => {
         if (res.code == 'KZ0000') {
           message(res.message, 'success')

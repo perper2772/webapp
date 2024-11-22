@@ -5,28 +5,8 @@
         <template #header>
           <el-form :inline="true" :model="state.formInline" @submit.prevent>
             <el-form-item label="科室名称">
-              <el-select
-                v-model="state.formInline.deptId"
-                clearable
-                filterable
-                @change="queryUser"
-                placeholder="请选择科室"
-                style="width: 160px"
-              >
+              <el-select v-model="state.formInline.deptId" clearable filterable @change="queryUser" placeholder="请选择科室">
                 <el-option v-for="item in state.Dept_Ary" :key="item.deptId" :label="item.deptName" :value="item.deptId">
-                </el-option>
-              </el-select>
-            </el-form-item>
-            <el-form-item label="角色">
-              <el-select
-                v-model="state.formInline.roleId"
-                clearable
-                filterable
-                placeholder="请选择角色"
-                style="width: 160px"
-                @change="queryUser"
-              >
-                <el-option v-for="item in state.Role_Ary" :key="item.roleId" :label="item.roleName" :value="item.roleId">
                 </el-option>
               </el-select>
             </el-form-item>
@@ -35,10 +15,17 @@
                 placeholder="根据名称模糊匹配"
                 v-model="state.formInline.keyword"
                 @keyup.enter.prevent="queryUser"
-                style="width: 160px"
+                style="width: 120px"
               >
               </el-input>
             </el-form-item>
+            <el-form-item label="角色">
+              <el-select v-model="state.formInline.roleId" clearable filterable placeholder="请选择角色" @change="queryUser">
+                <el-option v-for="item in state.Role_Ary" :key="item.roleId" :label="item.roleName" :value="item.roleId">
+                </el-option>
+              </el-select>
+            </el-form-item>
+
             <el-form-item>
               <el-button type="primary" @click="queryUser">查询</el-button>
               <el-button @click="reset">重置</el-button>

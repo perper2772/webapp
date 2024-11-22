@@ -11,6 +11,12 @@ export function createBaseRouter(constRouter: []) {
 }
 
 export const routeJump = (keyCode: string, params: any) => {
+  // 微前端环境使用此方法调用主应用的方法
+  if (window.__MICRO_APP_ENVIRONMENT__) {
+    const { routeJump } = window.microApp.getData()
+    routeJump(keyCode, params)
+    return
+  }
   // 动态匹配workUnitCode，以防workUnitCode改变
   const menuKV = useViewStore().GET_KV()
   let menuItem = { menuKeepAlive: false }

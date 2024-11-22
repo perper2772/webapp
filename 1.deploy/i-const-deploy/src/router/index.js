@@ -9,30 +9,27 @@ import { func } from '@e-hci/shared--utils'
 import { createBaseRouter } from '@e-hci/kernel--i-context'
 import { formatTilte, refreshDirection } from '@e-hci/kernel--i-context'
 
-const login = window.APP_GLOBAL.LOGIN ? 'test1' : Login //Login ViewManager
-
 // 简单配置  进度条
 // NProgress.inc(0.2)
 // NProgress.configure({ easing: 'ease', speed: 500, showSpinner: true })
-const router = createRouter({
-  history: createWebHashHistory(),
-  routes: [
-    {
-      path: '',
-      name: 'index',
-      redirect: '/index', // 默认
-    },
-    {
-      path: '/login',
-      name: 'login',
-      component: login, //Login ViewManager
-    },
-    {
-      path: '/index',
-      component: Index, //应用布局页
-      name: 'index',
-      children: [
-        /*{
+const router = createBaseRouter()
+const constRouter = [
+  {
+    path: '',
+    name: 'index',
+    redirect: '/index', // 默认
+  },
+  {
+    path: '/login',
+    name: 'login',
+    component: Login, //Login ViewManager
+  },
+  {
+    path: '/index',
+    component: Index, //应用布局页
+    name: 'index',
+    children: [
+      /*{
           path: '/home',//走配置
           component: Home,
           name: 'home',
@@ -42,14 +39,17 @@ const router = createRouter({
           }
         }
         */
-      ],
-    },
-    {
-      path: '/ViewWindow', //新窗口需要一个能匹配的路由
-      name: 'ViewWindow',
-      component: ViewWindow,
-    },
-  ],
+    ],
+  },
+  {
+    path: '/ViewWindow', //新窗口需要一个能匹配的路由
+    name: 'ViewWindow',
+    component: ViewWindow,
+  },
+]
+
+constRouter.forEach((item) => {
+  router.addRoute(item)
 })
 
 router.beforeEach((to, from, next) => {

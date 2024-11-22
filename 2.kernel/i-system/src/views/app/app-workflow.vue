@@ -121,119 +121,21 @@
       </div>
     </VWindow>
     <!-- 表单窗口 -->
-    <VWindow v-if="state.MENU_FormVisible" title="菜单配置" v-model="state.MENU_FormVisible" width="460px">
-      <el-form :model="state.MENU_Form" label-width="96" onsubmit="return false;">
-        <el-form-item label="菜单编码" prop="menuCode">
-          <el-input disabled v-model="state.MENU_Form.menuCode">
-            <template #suffix>
-              <el-icon class="el-input__icon">
-                <edit />
-              </el-icon>
-            </template>
-          </el-input>
-        </el-form-item>
-        <el-form-item label="父级菜单" prop="menuPid">
-          <v-combogrid
-            v-model="state.MENU_Form.menuPid"
-            :row-key="'menuId'"
-            :data="state.MENU_Ary"
-            :fields="['menuId', 'menuName']"
-            :pid="'menuPid'"
-            :height="'300'"
-            :width="'400'"
-            :columns="[{ prop: 'menuName', title: '名称' }]"
-            :requestJSON-event="['change', 'enter']"
-          ></v-combogrid>
-        </el-form-item>
-        <el-form-item label="菜单名称" prop="menuName">
-          <el-input v-model="state.MENU_Form.menuName" maxlength="30">
-            <template #suffix>
-              <el-icon class="el-input__icon">
-                <edit />
-              </el-icon>
-            </template>
-          </el-input>
-        </el-form-item>
 
-        <el-form-item label="关联视图" prop="viewId">
-          <v-combogrid
-            v-model="state.MENU_Form.viewId"
-            v-model:inputlabel="state.MENU_Form.viewName"
-            :url="'/appView/pageList'"
-            pagination
-            filterCode="keyword"
-            :pageSizes="[10, 20, 50, 100]"
-            :fields="['viewId', 'viewName']"
-            :width="'460'"
-            :height="'300'"
-            :columns="[{ prop: 'viewName', title: '名称' }]"
-            :requestJSON-event="['change', 'enter']"
-          ></v-combogrid>
-        </el-form-item>
-
-        <el-row>
-          <el-col :span="8">
-            <el-form-item label="菜单序号" prop="menuNo">
-              <el-input v-model="state.MENU_Form.menuNo"></el-input>
-            </el-form-item>
-          </el-col>
-          <el-col :span="8">
-            <el-form-item label="菜单图标" prop="menuIcon">
-              <UnivIconOption v-model="state.MENU_Form.menuIcon" size="16px"></UnivIconOption>
-            </el-form-item>
-          </el-col>
-          <el-col :span="8">
-            <el-form-item label="生效状态" prop="menuState">
-              <el-switch
-                active-color="#13ce66"
-                inactive-color="#ff4949"
-                active-value="Y"
-                inactive-value="N"
-                v-model="state.MENU_Form.menuState"
-              >
-              </el-switch>
-            </el-form-item>
-          </el-col>
-        </el-row>
-
-        <el-form-item label="打开方式" prop="menuOpen">
-          <el-radio-group v-model="state.MENU_Form.menuOpen">
-            <el-radio value="VF">应用内页签</el-radio>
-            <el-radio value="VW">应用内窗口</el-radio>
-            <el-radio value="NW">浏览器窗口</el-radio>
-          </el-radio-group>
-        </el-form-item>
-
-        <el-form-item label="是否缓存" prop="menuKeepAlive">
-          <el-radio-group v-model="state.MENU_Form.menuKeepAlive">
-            <el-radio :value="true">是</el-radio>
-            <el-radio :value="false">否</el-radio>
-          </el-radio-group>
-        </el-form-item>
-        <el-form-item label="url参数" prop="extensionFields">
-          <el-input v-model="state.MENU_Form.extensionFields.urlParams" maxlength="300"> </el-input>
-        </el-form-item>
-      </el-form>
-      <div class="flex-row" style="justify-content: center; align-items: center; height: 40px; padding: 5px">
-        <el-button type="primary" @click="onSaveM" :loading="state.moduleLoading" style="width: 80px">保存</el-button>
-        <el-button @click="state.MENU_FormVisible = false" style="width: 80px">取消</el-button>
-      </div>
-    </VWindow>
+    <menuDialog
+      v-if="state.menuFormVisible"
+      v-model="state.menuFormVisible"
+      :form="state.menuForm"
+      :MENU_Ary="state.MENU_Ary"
+      @done="onQueryM"
+    />
   </div>
 </template>
 
 <script setup>
   import { ref, reactive, getCurrentInstance, computed, watch } from 'vue'
-  import UnivIconOption from './components/UnivIcon/UnivIconOption.vue'
-  import UnivIcon from './components/UnivIcon/UnivIcon.vue'
-
-  import { useAppStore } from '@e-hci/shared--stores'
-
-  import { func, isObject, tool } from '@e-hci/shared--utils'
-  const AppStore = useAppStore()
-  const theme = computed(() => {
-    return AppStore.GET_THEME()
-  })
+  import { GET_LOGON, isObject, tool } from '@e-hci/shared--utils'
+  import menuDialog from './components/workflowDialog.vue'
 
   const { proxy } = getCurrentInstance()
   const _this = proxy
@@ -263,24 +165,10 @@
     moduleLoading: false,
     MENU_Ary: [],
     MENU_Tree: [],
-    MENU_FormVisible: false,
+    menuFormVisible: false,
     Tree1_Ary: [],
     Tree2_Ary: [],
-    MENU_Form: {
-      wfId: '',
-      menuId: '',
-      menuPid: '',
-      menuCode: '',
-      menuName: '',
-      menuNo: '',
-      menuIcon: '',
-      menuOpen: '',
-      menuState: '',
-      viewId: '',
-      VIEW_NAME: '',
-      menuKeepAlive: false,
-      extensionFields: {},
-    },
+    menuForm: {},
     VIEW_Ary: [],
     VTree_Ary: [],
   })
@@ -331,7 +219,7 @@
 
   // 工作流保存
   const onSave = function () {
-    const url = APP_GLOBAL.API['BASE'][state.WF_Form.wfId ? 'work-flow-update' : 'work-flow-save']
+    const url = APP_GLOBAL.API['BASE'][state.WF_Form.wfId ? 'work-flow-saveOrUpdate' : 'work-flow-save']
 
     _this.$http.requestJSON('post', url, state.WF_Form).then((response) => {
       if (response.data) {
@@ -388,68 +276,59 @@
         state.menuloading = false
       })
   }
+
+  // 定义菜单表单数据
+  const menuFormData = () => ({
+    wfId: state.wfId,
+    menuId: '',
+    menuPid: '',
+    menuCode: tool.guid(),
+    menuName: '',
+    menuNo: '',
+    menuIcon: '',
+    menuOpen: '',
+    menuState: 'Y',
+    viewId: '',
+    VIEW_NAME: '',
+    menuKeepAlive: false,
+    extensionFields: {
+      urlParams: '',
+    },
+  })
+
+  // 新增方法
   const onAddM = function (row) {
-    for (var k in state.MENU_Form) {
-      state.MENU_Form[k] = ''
-    }
-    state.MENU_Form.menuKeepAlive = false
-    state.filterText = ''
-    state.MENU_Form.extensionFields = {}
-    state.MENU_Form['wfId'] = state.wfId
-    state.MENU_Form['menuCode'] = tool.guid()
-    state.MENU_Form.menuState = 'Y'
-    state.MENU_FormVisible = true
+    // 调用方法重置数据
+    state.menuForm = menuFormData()
+    state.menuFormVisible = true
   }
 
   watch(
     () => state.filterText,
     (value, prevValue) => {
       if (value == '') {
-        state.MENU_Form['menuPid'] = ''
+        state.menuForm['menuPid'] = ''
       }
     }
   )
   //删除了关联视图
   watch(
-    () => state.MENU_Form.viewName,
+    () => state.menuForm.viewName,
     (value, prevValue) => {
       if (value == '') {
-        state.MENU_Form.viewId = ''
+        state.menuForm.viewId = ''
       }
     }
   )
 
   const onEditM = function (row) {
-    state.MENU_Form = { ...row }
+    state.menuForm = { ...row }
     if (!row.extensionFields) {
-      state.MENU_Form.extensionFields = { urlParams: '' }
+      state.menuForm.extensionFields = { urlParams: '' }
     } else {
-      state.MENU_Form.extensionFields = isObject(row.extensionFields) ? row.extensionFields : JSON.parse(row.extensionFields)
+      state.menuForm.extensionFields = isObject(row.extensionFields) ? row.extensionFields : JSON.parse(row.extensionFields)
     }
-    state.MENU_FormVisible = true
-  }
-
-  const onSaveM = function (data) {
-    // 新增修改Api 调用方法
-    const url = APP_GLOBAL.API['BASE']['work-flow-menu-save']
-
-    state.moduleLoading = true
-    let params = {
-      ...state.MENU_Form,
-    }
-    if (!params.menuPid) params.menuPid = 0
-    _this.$http
-      .requestJSON('post', url, params)
-      .then((res) => {
-        if (res.data) {
-          tool.message(res.message, 'success')
-          state.MENU_FormVisible = false
-          onQueryM()
-        }
-      })
-      .finally(() => {
-        state.moduleLoading = false
-      })
+    state.menuFormVisible = true
   }
 
   const onDelM = function (row) {
@@ -474,46 +353,15 @@
     state.MENU_Ary = tool.filterTree({ value: state.formInline2.keyword, data: treeArr, prop: 'menuName', filter: true })
   }
 
-  const filterMenu2 = function () {
-    let treeArr = JSON.parse(JSON.stringify(state.MENU_Tree))
-    state.Tree2_Ary = tool.filterTree({ value: state.filterText, data: treeArr, prop: 'menuName', filter: true })
-  }
-  const rowDblclick = function (row) {
-    if (state.MENU_Form['menuId'] == row['menuId']) {
-      tool.message('父级菜单不能为当前编辑菜单', 'error')
-      return
-    }
-    state.MENU_Form['menuPid'] = row['menuId']
-    state.filterText = row['menuName']
-  }
-
-  const initViewAry = () => {
-    const url = APP_GLOBAL.API['BASE']['app-view-query']
-    const params = { keyword: '', start: 0, limit: '-1' }
-    _this.$http.requestJSON('post', url, params).then((response) => {
-      state.VIEW_Ary = response.records
-    })
-  }
-
-  const filterView = function () {
-    let treeArr = JSON.parse(JSON.stringify(state.VIEW_Ary))
-    state.VTree_Ary = tool.filterTree({
-      value: state.MENU_Form['VIEW_NAME'],
-      data: treeArr,
-      prop: 'VIEW_NAME',
-      filter: true,
-    })
-  }
-
   const Initializer = function () {
-    state.LOGON = func.GET_LOGON()
+    state.LOGON = GET_LOGON()
     onQuery()
   }
 
   Initializer()
 </script>
 
-<style rel="stylesheet/scss" lang="scss" scoped>
+<style lang="scss" scoped>
   .content {
     height: 100%;
     width: 100%;

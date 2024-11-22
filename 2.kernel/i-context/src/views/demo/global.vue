@@ -26,14 +26,14 @@
     onBeforeUpdate, // 在组件修改之前执行的函数
     onUpdated,
     onBeforeUnmount, // 在组件卸载之前执行的函数
-    onUnmounted
+    onUnmounted,
   } from 'vue'
   import { useGlobalStore } from '@e-hci/shared--stores'
   //import {func} from "@e-hci/shared--utils"
   //import {useTheme} from "@e-hci/shared--hooks";
   //const {theme} =useTheme();
   const state = reactive({
-    val: ''
+    val: '',
   })
   const GlobalStore = useGlobalStore()
   const execute = function () {

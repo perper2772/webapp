@@ -619,7 +619,7 @@
         _this.$http
           .requestJSON('post', url, params)
           .then((res) => {
-            if (res.data == true) {
+            if (res.code == 'KZ0000') {
               message(res.message, 'success')
               state.FormVisible = false
               onQuery(0, state.PageSize)

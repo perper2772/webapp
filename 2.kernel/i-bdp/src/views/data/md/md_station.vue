@@ -295,10 +295,6 @@
     onQuery((page - 1) * state.PageSize, state.PageSize)
   }
   const onAdd = function () {
-    if (!state.formInline.deptId) {
-      message('请选择科室！', 'error')
-      return
-    }
     state.FormVisible = true
     for (var k in state.Data_Form) {
       state.Data_Form[k] = ''
