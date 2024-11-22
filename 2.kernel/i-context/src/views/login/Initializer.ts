@@ -1,9 +1,9 @@
 import router from '@/router'
 // import generateRoute from '@/router/generate'
 // import { useViewStore } from '@/store/ViewStore'
-import { useViewStore } from '@e-hci/shared--stores'
-import { baseHttp } from '@e-hci/shared--installs'
-import { EncryptB64, getUrlParam, func } from '@e-hci/shared--utils'
+import { useViewStore } from '@e-hit/shared--stores'
+import { baseHttp } from '@e-hit/shared--installs'
+import { EncryptB64, getUrlParam, func } from '@e-hit/shared--utils'
 import { markRaw } from 'vue'
 
 export const otherToken = () => {

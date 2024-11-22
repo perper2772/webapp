@@ -1,4 +1,4 @@
-import { buildProps, iconPropType } from '@e-hci/shared--utils'
+import { buildProps, iconPropType } from '@e-hit/shared--utils'
 
 export const vContentProps = buildProps({
   /**

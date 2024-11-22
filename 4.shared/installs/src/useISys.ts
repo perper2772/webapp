@@ -1,6 +1,6 @@
 // import { App, markRaw } from 'vue'
-// import { useViewStore } from '@e-hci/shared--stores'
-// import * as modules from '@e-hci/project--i-sys'
+// import { useViewStore } from '@e-hit/shared--stores'
+// import * as modules from '@e-hit/project--i-sys'
 // export default function install(app: App) {
 //   //缓存组件信息
 //   const ViewStore = useViewStore()

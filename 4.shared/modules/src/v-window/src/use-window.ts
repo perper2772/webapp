@@ -1,9 +1,9 @@
 import { ref, computed, getCurrentInstance, watch, nextTick, onMounted } from 'vue'
 import { VWindowProps, DialogEmits, UPDATE_MODEL_EVENT } from './vwindowProps'
 import type { CSSProperties, Ref, SetupContext } from 'vue'
-import { addUnit } from '@e-hci/shared--utils'
+import { addUnit } from '@e-hit/shared--utils'
 import { useTimeoutFn } from '@vueuse/core'
-import { defaultNamespace, useId, useZIndex } from '@e-hci/shared--hooks'
+import { defaultNamespace, useId, useZIndex } from '@e-hit/shared--hooks'
 // import { useGlobalConfig } from '../../config-provider'
 
 declare const isClient: boolean

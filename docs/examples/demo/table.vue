@@ -44,7 +44,7 @@
 
 <script setup>
   import { reactive, ref } from 'vue'
-  import { usePagin } from '@e-hci/shared--hooks'
+  import { usePagin } from '@e-hit/shared--hooks'
   import baseDialog from './tableDialog.vue'
 
   const formRef = ref()

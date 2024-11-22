@@ -41,9 +41,9 @@
   import elementResizeDetectorMaker from 'element-resize-detector'
   import { getControlPosition, getPixelPosition } from '../scripts/view-utils.js'
   import interact from 'interactjs'
-  import { dom } from '@e-hci/shared--utils'
+  import { dom } from '@e-hit/shared--utils'
 
-  import { useEventBus, useTheme } from '@e-hci/shared--hooks'
+  import { useEventBus, useTheme } from '@e-hit/shared--hooks'
   const { $EventBus } = useEventBus()
   const { theme } = useTheme()
 

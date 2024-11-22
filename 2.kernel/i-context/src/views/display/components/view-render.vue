@@ -49,9 +49,9 @@
 </template>
 <script setup>
   import { ref, computed, onBeforeUnmount, reactive, markRaw, watch, nextTick } from 'vue'
-  import { useViewStore, useAppStore } from '@e-hci/shared--stores'
+  import { useViewStore, useAppStore } from '@e-hit/shared--stores'
   import ViewMask from './view-mask.vue'
-  import { VIcon } from '@e-hci/shared--modules'
+  import { VIcon } from '@e-hit/shared--modules'
   import microApp from '@micro-zoe/micro-app'
   import { ElMessage } from 'element-plus'
   import {
@@ -61,7 +61,7 @@
     MA_SYNC_DATA,
     MA_INIT_ACTION,
     MA_WACTH_GLOBALSTORE,
-  } from '@e-hci/shared--hooks/src/use-microapp'
+  } from '@e-hit/shared--hooks/src/use-microapp'
 
   const ViewStore = useViewStore()
   import { useRoute, useRouter } from 'vue-router'

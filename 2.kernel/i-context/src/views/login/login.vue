@@ -97,11 +97,11 @@
 </template>
 <script setup>
   import { reactive, onMounted, getCurrentInstance, nextTick } from 'vue'
-  import { SET_TOKEN, SET_LOGON } from '@e-hci/shared--utils'
-  import { setCookie, getCookie, EncryptB64 } from '@e-hci/shared--utils'
+  import { SET_TOKEN, SET_LOGON } from '@e-hit/shared--utils'
+  import { setCookie, getCookie, EncryptB64 } from '@e-hit/shared--utils'
   import { UA_VERIFY, UA_FORMAT } from './login'
   import { useRouter } from 'vue-router'
-  import { vFocus } from '@e-hci/shared--directives'
+  import { vFocus } from '@e-hit/shared--directives'
   import { debounce } from 'lodash-es' //防抖
   const router = useRouter()
 

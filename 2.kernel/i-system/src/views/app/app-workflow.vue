@@ -134,7 +134,7 @@
 
 <script setup>
   import { ref, reactive, getCurrentInstance, computed, watch } from 'vue'
-  import { GET_LOGON, isObject, tool } from '@e-hci/shared--utils'
+  import { GET_LOGON, isObject, tool } from '@e-hit/shared--utils'
   import menuDialog from './components/workflowDialog.vue'
 
   const { proxy } = getCurrentInstance()

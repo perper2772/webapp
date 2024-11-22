@@ -1,6 +1,6 @@
 import { App } from 'vue'
 import type { Plugin } from 'vue'
-import { withInstall } from '@e-hci/shared--utils'
+import { withInstall } from '@e-hit/shared--utils'
 import components from './components'
 import './src/styles/index.scss'
 export * from './src/index'

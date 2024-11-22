@@ -3,7 +3,7 @@
 引入方法无特殊说明，都参考如下引入：
 
 ```js
-import { getType } from '@e-hci/shared--utils'
+import { getType } from '@e-hit/shared--utils'
 ```
 
 ## 系统 base 模块
@@ -46,10 +46,10 @@ deepAssignObj(target, source)
 
 ### `getUrlParam`获取 url 参数
 
-之前系统是根据 `$route.query` 获取 url 参数，现在需要根据 `getUrlParam` 获取 url 参数, `getUrlParam` 方法在 `@e-hci/shared--utils` 中
+之前系统是根据 `$route.query` 获取 url 参数，现在需要根据 `getUrlParam` 获取 url 参数, `getUrlParam` 方法在 `@e-hit/shared--utils` 中
 
 ```js
-import { getUrlParam } from '@e-hci/shared--utils'
+import { getUrlParam } from '@e-hit/shared--utils'
 
 // 获取获取所有参数
 const params = getUrlParam()
@@ -160,7 +160,7 @@ window.microAppData.getData()
 第二个参数为路由参数, 该参数会传给 route query
 
 ```js
-import { routeJump } from '@e-hci/kernel--i-context'
+import { routeJump } from '@e-hit/kernel--i-context'
 
 routeJump('dts/clinic/doctorAdvice/expenseEntry/expenseEntry.vue', query)
 

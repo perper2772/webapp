@@ -1,6 +1,6 @@
 import { createVNode, defineComponent, h, renderSlot } from 'vue'
-import { PatchFlags, definePropType, buildProps } from '@e-hci/shared--utils'
-import { useSameTarget } from '@e-hci/shared--hooks'
+import { PatchFlags, definePropType, buildProps } from '@e-hit/shared--utils'
+import { useSameTarget } from '@e-hit/shared--hooks'
 
 import type { CSSProperties, ExtractPropTypes } from 'vue'
 

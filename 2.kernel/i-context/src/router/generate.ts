@@ -1,5 +1,5 @@
-import { useViewStore, useSessionStore } from '@e-hci/shared--stores'
-import { getUrlParam, GET_LOGON } from '@e-hci/shared--utils'
+import { useViewStore, useSessionStore } from '@e-hit/shared--stores'
+import { getUrlParam, GET_LOGON } from '@e-hit/shared--utils'
 
 // 设置浏览器标题
 export const formatTilte = (route) => {

@@ -1,4 +1,4 @@
-import { withInstall } from '@e-hci/shared--utils'
+import { withInstall } from '@e-hit/shared--utils'
 
 import v_icon from './src/v-icon.vue'
 import v_icon_option from './src/v-icon-option.vue'

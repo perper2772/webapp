@@ -1,4 +1,4 @@
-import { http } from '@e-hci/shared--utils'
+import { http } from '@e-hit/shared--utils'
 import { autoResponse } from './autoRequest'
 
 const isEnvProduction = process.env.NODE_ENV === 'production'

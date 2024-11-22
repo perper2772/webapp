@@ -1,4 +1,4 @@
-import { buildProps } from '@e-hci/shared--utils'
+import { buildProps } from '@e-hit/shared--utils'
 import { type ExtractPropTypes } from 'vue'
 
 export const combogridProps = buildProps({

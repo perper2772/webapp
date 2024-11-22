@@ -46,7 +46,7 @@
   import { ref, reactive, computed, inject, onBeforeUnmount, watch } from 'vue'
   import { findParent } from '../scripts/view-utils.js'
   import ViewCanvas from './view-canvas.vue'
-  import { useEventBus } from '@e-hci/shared--hooks'
+  import { useEventBus } from '@e-hit/shared--hooks'
   import { computedLayout } from '../computedLayout.js'
   import ViewAdaptor from './view-adaptor.vue'
 

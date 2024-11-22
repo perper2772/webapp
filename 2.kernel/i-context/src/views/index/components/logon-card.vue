@@ -37,9 +37,9 @@
 
 <script setup>
   import { reactive, getCurrentInstance, computed, watch } from 'vue'
-  import { http, tool, func } from '@e-hci/shared--utils'
+  import { http, tool, func } from '@e-hit/shared--utils'
   import RolesCard from './role-card.vue'
-  import { useViewStore, useSessionStore } from '@e-hci/shared--stores'
+  import { useViewStore, useSessionStore } from '@e-hit/shared--stores'
   const { proxy } = getCurrentInstance()
   const _this = proxy
   const props = defineProps({})

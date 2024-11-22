@@ -41,9 +41,9 @@
 
 <script setup>
   import { inject, reactive, getCurrentInstance, computed } from 'vue'
-  import { useAppStore, useViewStore } from '@e-hci/shared--stores'
+  import { useAppStore, useViewStore } from '@e-hit/shared--stores'
   import { useRouter } from 'vue-router'
-  import { func } from '@e-hci/shared--utils'
+  import { func } from '@e-hit/shared--utils'
   import { UA_FORMAT } from '../../login/login'
   import { removeLoadEvent } from '../index.ts'
   const router = useRouter()

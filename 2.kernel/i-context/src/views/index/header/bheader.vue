@@ -162,7 +162,7 @@
 </template>
 
 <script setup>
-  import { VSplitPane, VPane, VWindow } from '@e-hci/shared--modules'
+  import { VSplitPane, VPane, VWindow } from '@e-hit/shared--modules'
   import AppTitle from '../components/app-title.vue'
   import NavigationBar from '../components/navigation-bar.vue'
   import ToolBar from '../components/tool-bar.vue'
@@ -174,8 +174,8 @@
   // import MsgCard from '../../portal/components/MsgCard.vue'
   import RolesCard from '../components/role-card.vue'
   import ChangePassword from './components/ChangePassword.vue'
-  import { useViewStore, useAppStore, useSessionStore } from '@e-hci/shared--stores'
-  import { func } from '@e-hci/shared--utils'
+  import { useViewStore, useAppStore, useSessionStore } from '@e-hit/shared--stores'
+  import { func } from '@e-hit/shared--utils'
   // import httpSSO from '@/utils/network/v_httpSSO.js'
   // import Avatar from '@/assets/layout/kzdz.png'
   const props = defineProps({

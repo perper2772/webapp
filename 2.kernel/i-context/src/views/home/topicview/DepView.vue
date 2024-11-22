@@ -59,9 +59,9 @@
     onBeforeUpdate, // 在组件修改之前执行的函数
     onUpdated,
   } from 'vue'
-  import useTheme from '@e-hci/shared--hooks/src/use-theme'
+  import useTheme from '@e-hit/shared--hooks/src/use-theme'
   const { theme } = useTheme()
-  import { Hydrograph, HexagonB, VIcon } from '@e-hci/shared--modules'
+  import { Hydrograph, HexagonB, VIcon } from '@e-hit/shared--modules'
   import * as echarts from 'echarts'
   import 'echarts-liquidfill'
 

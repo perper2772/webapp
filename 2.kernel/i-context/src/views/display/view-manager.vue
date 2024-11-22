@@ -53,7 +53,7 @@
 <script setup>
   import { reactive, getCurrentInstance } from 'vue'
   import ViewDesigner from './components/view-designer.vue'
-  import { tool } from '@e-hci/shared--utils'
+  import { tool } from '@e-hit/shared--utils'
 
   const { proxy } = getCurrentInstance()
   const _this = proxy

@@ -10,10 +10,10 @@ window.microAppData.getData()
 
 ### 子应用获取主应用数据
 
-以下方法都在 `@e-hci/shared--utils` 中，都是引入可以直接使用
+以下方法都在 `@e-hit/shared--utils` 中，都是引入可以直接使用
 
 ```js
-import { GET_LOGON } from '@e-hci/shared--utils'
+import { GET_LOGON } from '@e-hit/shared--utils'
 ```
 
 #### 系统内获取登录用户信息
@@ -21,7 +21,7 @@ import { GET_LOGON } from '@e-hci/shared--utils'
 使用 `GET_LOGON` 获取登录用户信息
 
 ```js
-import { GET_LOGON } from '@e-hci/shared--utils'
+import { GET_LOGON } from '@e-hit/shared--utils'
 const GET_LOGON = GET_LOGON()
 ```
 
@@ -30,6 +30,6 @@ const GET_LOGON = GET_LOGON()
 `getMicRoute`和 useRoute 是一样的
 
 ```js
-import { getMicRoute } from '@e-hci/shared--utils'
+import { getMicRoute } from '@e-hit/shared--utils'
 const route = getMicRoute()
 ```

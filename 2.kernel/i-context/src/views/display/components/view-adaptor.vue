@@ -22,7 +22,7 @@
   import ViewRender from './view-render.vue'
   import ViewTabs from './view-tabs.vue'
   import ViewGrid from './view-grid.vue'
-  import { useGlobalStore } from '@e-hci/shared--stores'
+  import { useGlobalStore } from '@e-hit/shared--stores'
   const adaptor = ref(null)
   const props = defineProps({
     data: {

@@ -1,5 +1,5 @@
 import { defineComponent, h, type VNode, type Component, withDirectives, resolveComponent, isVNode } from 'vue'
-import { vFocus } from '@e-hci/shared--directives'
+import { vFocus } from '@e-hit/shared--directives'
 
 export interface IconProps {
   is: string

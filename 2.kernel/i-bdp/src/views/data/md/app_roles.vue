@@ -163,7 +163,7 @@
 
 <script setup>
   import { ref, reactive, getCurrentInstance } from 'vue'
-  import { func, tool, toNodeTree } from '@e-hci/shared--utils'
+  import { func, tool, toNodeTree } from '@e-hit/shared--utils'
 
   const { proxy } = getCurrentInstance()
   const leftTable = ref()

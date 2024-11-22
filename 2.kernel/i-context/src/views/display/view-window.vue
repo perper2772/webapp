@@ -4,7 +4,7 @@
 
 <script setup>
   import { reactive, watch, onMounted } from 'vue'
-  import { tool } from '@e-hci/shared--utils'
+  import { tool } from '@e-hit/shared--utils'
   import { useRouter, useRoute } from 'vue-router'
   import ViewResolver from './view-resolver.vue'
   const router = useRouter()

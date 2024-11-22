@@ -1,4 +1,4 @@
-import { withInstall } from '@e-hci/shared--utils'
+import { withInstall } from '@e-hit/shared--utils'
 
 import v_Float from './src/v-float-container.vue'
 

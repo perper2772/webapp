@@ -1,5 +1,5 @@
 import { onBeforeUnmount, onMounted } from 'vue'
-import { EVENT_CODE } from '@e-hci/shared--constants'
+import { EVENT_CODE } from '@e-hit/shared--constants'
 import { isClient } from '@vueuse/core'
 
 let registeredEscapeHandlers: ((e: KeyboardEvent) => void)[] = []

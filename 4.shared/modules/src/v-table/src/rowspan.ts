@@ -1,6 +1,6 @@
 import type { SetupContext } from 'vue'
 import { getCurrentInstance, nextTick } from 'vue'
-import { mergeColumnMethod } from '@e-hci/shared--utils'
+import { mergeColumnMethod } from '@e-hit/shared--utils'
 import { VTableProps, VtableEmits } from './vtableProps'
 import type { Ref } from 'vue'
 import { VTableRef } from './table'

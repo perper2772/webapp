@@ -149,9 +149,9 @@
 
 <script>
   import { ref, toRefs, reactive, getCurrentInstance, defineComponent, onMounted, watch } from 'vue'
-  //import {VWindow} from '@e-hci/shared--modules'
-  import { JsonStore } from '@e-hci/shared--plugins'
-  //import {http,tool,func} from "@e-hci/shared--utils"
+  //import {VWindow} from '@e-hit/shared--modules'
+  import { JsonStore } from '@e-hit/shared--plugins'
+  //import {http,tool,func} from "@e-hit/shared--utils"
 
   export default defineComponent({
     components: {},

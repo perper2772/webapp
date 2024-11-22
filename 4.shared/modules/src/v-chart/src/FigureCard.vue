@@ -5,7 +5,7 @@
 </template>
 <script setup>
   import { provide, reactive, onMounted, watch, nextTick } from 'vue'
-  import { tool } from '@e-hci/shared--utils'
+  import { tool } from '@e-hit/shared--utils'
 
   const props = defineProps({
     id: {

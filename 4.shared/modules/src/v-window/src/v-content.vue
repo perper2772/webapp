@@ -32,7 +32,7 @@
   import { computed, inject, ref } from 'vue'
   import { dialogInjectionKey } from './constants'
   import { windowProps } from './vwindowProps'
-  import { useDraggable } from '@e-hci/shared--hooks'
+  import { useDraggable } from '@e-hit/shared--hooks'
   import { useVwindow } from './use-window'
   import { dialogContentEmits } from './v-content'
 

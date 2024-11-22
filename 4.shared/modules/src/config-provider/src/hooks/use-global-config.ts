@@ -14,8 +14,8 @@ import {
   useZIndex,
   zIndexContextKey,
   namespaceContextKey,
-} from '@e-hci/shared--hooks'
-import { debugWarn } from '@e-hci/shared--utils/error'
+} from '@e-hit/shared--hooks'
+import { debugWarn } from '@e-hit/shared--utils/error'
 
 // this is meant to fix global methods like `ElMessage(opts)`, this way we can inject current locale
 // into the component as default injection value.

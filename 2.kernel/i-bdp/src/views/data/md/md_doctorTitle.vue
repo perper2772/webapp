@@ -308,7 +308,7 @@
     onBeforeUnmount, // 在组件卸载之前执行的函数
     onUnmounted,
   } from 'vue'
-  import { func, tool } from '@e-hci/shared--utils'
+  import { func, tool } from '@e-hit/shared--utils'
 
   const { proxy } = getCurrentInstance()
   const _this = proxy

@@ -1,4 +1,4 @@
-import { useAppStore } from '@e-hci/shared--stores'
+import { useAppStore } from '@e-hit/shared--stores'
 import { computed } from 'vue'
 
 // 根据菜单展开收缩设置页面布局

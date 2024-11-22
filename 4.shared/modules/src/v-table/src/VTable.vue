@@ -94,7 +94,7 @@
   import { getCurrentInstance, ref, watch, nextTick, watchEffect } from 'vue'
   import type { FormValidateCallback } from 'element-plus'
   import AutoComponents from './autoComponents'
-  import { vFocus } from '@e-hci/shared--directives'
+  import { vFocus } from '@e-hit/shared--directives'
   import { rowspan } from './rowspan'
   // import { Tableref } from './reactiveMtable'
   import { hasSelected, setFoucskey } from './rowspan'

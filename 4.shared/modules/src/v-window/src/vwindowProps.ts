@@ -1,4 +1,4 @@
-import { buildProps, definePropType, isBoolean } from '@e-hci/shared--utils'
+import { buildProps, definePropType, isBoolean } from '@e-hit/shared--utils'
 import { type ExtractPropTypes } from 'vue'
 import { vContentProps } from './v-content'
 

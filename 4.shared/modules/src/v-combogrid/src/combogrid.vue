@@ -115,13 +115,13 @@
   } from 'vue'
 
   import VFloatContainer from '../../v-float-container/index'
-  import { usePagin } from '@e-hci/shared--hooks'
+  import { usePagin } from '@e-hit/shared--hooks'
   import { Avatar } from '@element-plus/icons-vue'
   // import { debounce } from 'lodash-es'
   // import vClickOutside from '@/directive/vClickOutside'
-  // import { http, tool } from '@e-hci/shared--utils'
-  import { http, tool, initTree, filterTree } from '@e-hci/shared--utils'
-  import { VIcon } from '@e-hci/shared--modules'
+  // import { http, tool } from '@e-hit/shared--utils'
+  import { http, tool, initTree, filterTree } from '@e-hit/shared--utils'
+  import { VIcon } from '@e-hit/shared--modules'
   import { useSlots } from 'vue'
   import vTable from '../../v-table'
 

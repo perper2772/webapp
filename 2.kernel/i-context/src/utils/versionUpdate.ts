@@ -3,7 +3,7 @@ import { ElMessageBox } from 'element-plus'
 import { ref } from 'vue'
 
 import { removeLoadEvent } from '../views/index/index'
-import { baseHttp } from '@e-hci/shared--installs'
+import { baseHttp } from '@e-hit/shared--installs'
 
 // 只是在生产环境才请求
 const { VITE_BASE_ENV } = import.meta.env

@@ -6,7 +6,7 @@
 
 <script setup>
   import { ref, reactive, getCurrentInstance, onMounted, onUnmounted, watch, nextTick } from 'vue'
-  import { useZIndex } from '@e-hci/shared--hooks'
+  import { useZIndex } from '@e-hit/shared--hooks'
 
   defineOptions({ name: 'v-float-container' })
 

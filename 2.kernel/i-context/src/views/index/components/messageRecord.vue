@@ -66,7 +66,7 @@
   import { reactive, getCurrentInstance, ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
   import { MessageStatus, NotifyType, getEnumKey } from '../../../enum/enumApi'
 
-  import { usePagin } from '@e-hci/shared--hooks'
+  import { usePagin } from '@e-hit/shared--hooks'
   const { proxy } = getCurrentInstance()
   const queryFormRef = ref()
 

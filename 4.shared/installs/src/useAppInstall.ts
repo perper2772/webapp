@@ -1,7 +1,7 @@
-import utils from '@e-hci/shared--utils'
-import VModule from '@e-hci/shared--modules'
+import utils from '@e-hit/shared--utils'
+import VModule from '@e-hit/shared--modules'
 
-import { VTitle as UnivTitle, VForm as MForm, VTable as MTable, VMain } from '@e-hci/shared--modules'
+import { VTitle as UnivTitle, VForm as MForm, VTable as MTable, VMain } from '@e-hit/shared--modules'
 
 //提供自动注册
 export default {

@@ -61,9 +61,9 @@
 <script setup lang="ts">
   import { ref, watch, reactive, onMounted, computed } from 'vue'
   import { useRouter } from 'vue-router'
-  import { tool, func, getUrlParam } from '@e-hci/shared--utils'
-  import { APP_GLOBAL } from '@e-hci/shared--constants'
-  import { useViewStore, useAppStore, useSessionStore } from '@e-hci/shared--stores'
+  import { tool, func, getUrlParam } from '@e-hit/shared--utils'
+  import { APP_GLOBAL } from '@e-hit/shared--constants'
+  import { useViewStore, useAppStore, useSessionStore } from '@e-hit/shared--stores'
   import LockWin from './components/lock-win.vue'
   import SideBar from './components/side-bar.vue'
   import TabsBar from './components/tabs-bar.vue'

@@ -48,7 +48,7 @@
 
 <script setup>
   import { reactive, getCurrentInstance, watch, computed } from 'vue'
-  import { VIcon } from '@e-hci/shared--modules'
+  import { VIcon } from '@e-hit/shared--modules'
   const { proxy } = getCurrentInstance()
   const _this = proxy
   const props = defineProps({

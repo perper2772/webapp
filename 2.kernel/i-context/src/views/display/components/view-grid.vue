@@ -55,9 +55,9 @@
   import { getPanel, getPixelPosition, move, resize } from '../scripts/view-utils.js'
   import ViewPanel from './view-panel.vue'
   import ViewAdaptor from './view-adaptor.vue'
-  import { VIcon } from '@e-hci/shared--modules'
-  import { dom } from '@e-hci/shared--utils'
-  import { useEventBus } from '@e-hci/shared--hooks'
+  import { VIcon } from '@e-hit/shared--modules'
+  import { dom } from '@e-hit/shared--utils'
+  import { useEventBus } from '@e-hit/shared--hooks'
   import { computedLayout } from '../computedLayout.js'
 
   const { $EventBus } = useEventBus()

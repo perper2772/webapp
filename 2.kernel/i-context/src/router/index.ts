@@ -1,5 +1,5 @@
 import { generateRoute, formatTilte, refreshDirection } from './generate.ts'
-import { useViewStore } from '@e-hci/shared--stores'
+import { useViewStore } from '@e-hit/shared--stores'
 import { createRouter, createWebHashHistory } from 'vue-router'
 
 let baseRouter: any = createRouter({

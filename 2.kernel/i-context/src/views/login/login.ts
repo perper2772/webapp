@@ -1,6 +1,6 @@
-import { tool, func } from '@e-hci/shared--utils'
-import { baseHttp } from '@e-hci/shared--installs'
-import { APP_GLOBAL } from '@e-hci/shared--constants'
+import { tool, func } from '@e-hit/shared--utils'
+import { baseHttp } from '@e-hit/shared--installs'
+import { APP_GLOBAL } from '@e-hit/shared--constants'
 //用户登录验证
 export const UA_VERIFY = (USER_CODE: string, USER_PWD: string, UA_ID: string, paramObj: any) => {
   return new Promise((resolve, reject) => {

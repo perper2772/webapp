@@ -318,7 +318,7 @@
   import { reactive, getCurrentInstance } from 'vue'
 
   import { useRouter, useRoute } from 'vue-router'
-  import { tool, func } from '@e-hci/shared--utils'
+  import { tool, func } from '@e-hit/shared--utils'
 
   const router = useRouter()
   const route = useRoute()

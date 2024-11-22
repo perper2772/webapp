@@ -12,7 +12,7 @@
 </template>
 <script setup lang="ts">
   import { ref, inject, reactive, onMounted, onBeforeUnmount, computed, watch } from 'vue'
-  import { tool } from '@e-hci/shared--utils'
+  import { tool } from '@e-hit/shared--utils'
 
   defineOptions({ name: 'v-pane' })
 

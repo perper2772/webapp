@@ -18,7 +18,7 @@
 <script lang="ts" setup>
   import { reactive, ref, getCurrentInstance, ComponentInternalInstance } from 'vue'
   import type { FormInstance, FormRules } from 'element-plus'
-  import { tool } from '@e-hci/shared--utils'
+  import { tool } from '@e-hit/shared--utils'
   const { proxy } = getCurrentInstance() as ComponentInternalInstance
   const _this = proxy
 

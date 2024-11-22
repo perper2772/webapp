@@ -3,7 +3,7 @@ import { ElPagination } from 'element-plus'
 import { defineComponent, onMounted, ref, h } from 'vue'
 import type { VNode, FunctionalComponent, EmitsOptions } from 'vue'
 import type { Slots } from './index'
-import { usePagin } from '@e-hci/shared--hooks'
+import { usePagin } from '@e-hit/shared--hooks'
 
 import './main.scss'
 

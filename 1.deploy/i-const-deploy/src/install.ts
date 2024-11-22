@@ -1,10 +1,10 @@
 //基础组件
-import { usePinia, useElementPlus, useEcharts, useNaiveUI, useIcons5, useVueGridLayout, baseHttp } from '@e-hci/shared--installs'
+import { usePinia, useElementPlus, useEcharts, useNaiveUI, useIcons5, useVueGridLayout, baseHttp } from '@e-hit/shared--installs'
 //公共模块
-import directives from '@e-hci/shared--directives'
+import directives from '@e-hit/shared--directives'
 //应用模块
-import { useIContext, useISystem, useIBdp, useEventBus, useMicroApp } from '@e-hci/shared--installs'
-import VModule from '@e-hci/shared--modules'
+import { useIContext, useISystem, useIBdp, useEventBus, useMicroApp } from '@e-hit/shared--installs'
+import VModule from '@e-hit/shared--modules'
 //基础路由
 import router from './router/index.js'
 

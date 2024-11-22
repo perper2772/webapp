@@ -194,7 +194,7 @@
     watch,
   } from 'vue'
 
-  import { tool, func, dateformat } from '@e-hci/shared--utils'
+  import { tool, func, dateformat } from '@e-hit/shared--utils'
 
   const props = defineProps({
     User: Object,

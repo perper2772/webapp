@@ -13,8 +13,8 @@
 
 <script lang="ts" setup>
   import { getCurrentInstance, reactive, computed } from 'vue'
-  import { useDictStore } from '@e-hci/shared--stores'
-  import { GET_LOGON } from '@e-hci/shared--utils'
+  import { useDictStore } from '@e-hit/shared--stores'
+  import { GET_LOGON } from '@e-hit/shared--utils'
 
   const DictStore = useDictStore()
 

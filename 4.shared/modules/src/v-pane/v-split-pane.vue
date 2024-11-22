@@ -14,8 +14,8 @@
       'v-split-pane',
       `v-split-pane--${props.horizontal ? 'horizontal' : 'vertical'}`,
       {
-        'v-split-pane--dragging': state.touch.dragging
-      }
+        'v-split-pane--dragging': state.touch.dragging,
+      },
     ]"
   >
     <slot></slot>
@@ -24,7 +24,7 @@
 <script setup lang="ts">
   import { ref, reactive, provide, onMounted, onBeforeUnmount, computed, watch, nextTick } from 'vue'
 
-  import { tool } from '@e-hci/shared--utils'
+  import { tool } from '@e-hit/shared--utils'
 
   defineOptions({ name: 'v-split-pane' })
 
@@ -43,7 +43,7 @@
     requestUpdate_key,
     onPaneRemove_key,
     onPaneAdd_key,
-    onPaneClick_key
+    onPaneClick_key,
   } from './type'
 
   /*--------------------------------utils--------------------------------*/
@@ -57,7 +57,7 @@
     dblClickSplitter: true,
     splitterColor: () => '#dcdfe6',
     activeColor: () => '#7460ee',
-    splitterSize: () => '1px'
+    splitterSize: () => '1px',
   })
 
   /*--------------------------------state--------------------------------*/
@@ -72,15 +72,15 @@
     touch: {
       mouseDown: false,
       dragging: false,
-      activeSplitter: null
+      activeSplitter: null,
     },
     splitterTaps: {
       splitter: null,
-      timeoutId: null
+      timeoutId: null,
     },
     splitterColor: props.splitterColor,
     activeColor: props.activeColor,
-    splitterSize: props.splitterSize
+    splitterSize: props.splitterSize,
   })
 
   /*--------------------------------computed--------------------------------*/
@@ -128,7 +128,7 @@
       //console.log(indexedPanes.value)
       //调用子组件方法
       pane.update({
-        [state.horizontal ? 'height' : 'width']: `${indexedPanes.value[pane.uid].size}`
+        [state.horizontal ? 'height' : 'width']: `${indexedPanes.value[pane.uid].size}`,
       })
     })
   }
@@ -176,7 +176,7 @@
     const { clientX, clientY } = 'ontouchstart' in window && evt.touches ? evt.touches[0] : (event as MouseEvent)
     return {
       x: clientX - rect.left,
-      y: clientY - rect.top
+      y: clientY - rect.top,
     }
   }
   function onMouseMove(event: Event): any {
@@ -294,7 +294,7 @@
       prevPanesSize: sumPrevPanesSize(splitterIndex), //之前所有pane大小
       nextPanesSize: sumNextPanesSize(splitterIndex), //之后所有pane大小
       prevReachedMinPanes: 0,
-      nextReachedMinPanes: 0
+      nextReachedMinPanes: 0,
     }
     let allocate_abs = getClientSize() - getAllSplitterSize()
 
@@ -431,7 +431,7 @@
       max: !pane.maxSize ? '100%' : pane.maxSize,
       size: pane.size === null ? null : pane.size,
       givenSize: pane.size, //初始大小
-      update: pane.update
+      update: pane.update,
     }
     state.panes.splice(index, 0, _pane)
 
@@ -450,8 +450,8 @@
           panes: state.panes.map((pane: pane) => ({
             min: pane.min,
             max: pane.max,
-            size: pane.size
-          }))
+            size: pane.size,
+          })),
         })
       })
     }
@@ -469,7 +469,7 @@
       // 4. Fire `pane-remove` event.
       emits('pane-remove', {
         removed,
-        panes: state.panes.map((pane: pane) => ({ min: pane.min, max: pane.max, size: pane.size }))
+        panes: state.panes.map((pane: pane) => ({ min: pane.min, max: pane.max, size: pane.size })),
       })
     })
   }
@@ -539,7 +539,7 @@
     'pane-maximize',
     'pane-add',
     'pane-remove',
-    'splitter-click'
+    'splitter-click',
   ])
 
   /*--------------------------------provide--------------------------------*/

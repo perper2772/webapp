@@ -2,7 +2,7 @@ import { computed, getCurrentInstance, inject, unref } from 'vue'
 import { useGetDerivedNamespace } from '../use-namespace'
 import type { InjectionKey, Ref } from 'vue'
 import { isClient, type MaybeRef } from '@vueuse/core'
-import { debugWarn } from '@e-hci/shared--utils'
+import { debugWarn } from '@e-hit/shared--utils'
 
 export type ElIdInjectionContext = {
   prefix: number

@@ -44,7 +44,7 @@
   import { getPanel, getPixelPosition, move, resize } from '../scripts/view-utils.js'
   import ViewPanel from './view-panel.vue'
   import ViewAdaptor from './view-adaptor.vue'
-  import { useEventBus } from '@e-hci/shared--hooks'
+  import { useEventBus } from '@e-hit/shared--hooks'
   const { $EventBus } = useEventBus()
   const canvas = ref(null)
   let erd = null

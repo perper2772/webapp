@@ -197,8 +197,8 @@
 
 <script setup>
   import { reactive, nextTick, onMounted, ref, getCurrentInstance } from 'vue'
-  import { confirm, tool } from '@e-hci/shared--utils'
-  import { usePagin } from '@e-hci/shared--hooks'
+  import { confirm, tool } from '@e-hit/shared--utils'
+  import { usePagin } from '@e-hit/shared--hooks'
 
   const { proxy } = getCurrentInstance()
   const _this = proxy

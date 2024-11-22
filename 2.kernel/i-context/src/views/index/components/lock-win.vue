@@ -30,9 +30,9 @@
 <script setup>
   import { inject, toRefs, reactive, onMounted, ref, nextTick, watch, computed, getCurrentInstance } from 'vue'
   import { useRouter, useRoute } from 'vue-router'
-  import { http, tool, func, message } from '@e-hci/shared--utils'
-  import { useViewStore, useSessionStore } from '@e-hci/shared--stores'
-  import { VWindow, VIcon, VTitle } from '@e-hci/shared--modules'
+  import { http, tool, func, message } from '@e-hit/shared--utils'
+  import { useViewStore, useSessionStore } from '@e-hit/shared--stores'
+  import { VWindow, VIcon, VTitle } from '@e-hit/shared--modules'
   const SessionStore = useSessionStore()
   const ViewStore = useViewStore()
   const router = useRouter()

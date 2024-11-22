@@ -1,7 +1,7 @@
-import { baseHttp } from '@e-hci/shared--installs'
-import { useViewStore, useGlobalStore } from '@e-hci/shared--stores'
-import { tool, GET_LOGON, GET_APP_CONFIG, func, message, getUrlParam } from '@e-hci/shared--utils'
-import { useDictStore } from '@e-hci/shared--stores'
+import { baseHttp } from '@e-hit/shared--installs'
+import { useViewStore, useGlobalStore } from '@e-hit/shared--stores'
+import { tool, GET_LOGON, GET_APP_CONFIG, func, message, getUrlParam } from '@e-hit/shared--utils'
+import { useDictStore } from '@e-hit/shared--stores'
 
 // 获取系统配置信息
 const GetAppConfig = function () {

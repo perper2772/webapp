@@ -1,4 +1,4 @@
-import { tool } from '@e-hci/shared--utils'
+import { tool } from '@e-hit/shared--utils'
 //生成视图数据
 export function conv2Panel(data) {
   if (!data || (data && Object.keys(data).length === 0)) return

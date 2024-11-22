@@ -1,4 +1,4 @@
-import { useAppStore, useNoteStore, useSessionStore } from '@e-hci/shared--stores'
+import { useAppStore, useNoteStore, useSessionStore } from '@e-hit/shared--stores'
 
 const __TokenKey__ = 'Authorization'
 const __UserKey__ = 'AuthUser'

@@ -2,12 +2,12 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 import NProgress from 'nprogress'
 import 'nprogress/nprogress.css'
 
-import { Index, Login, ViewWindow } from '@e-hci/kernel--i-context'
+import { Index, Login, ViewWindow } from '@e-hit/kernel--i-context'
 //ViewManager
-import { useAppStore, useNoteStore, useSessionStore, useViewStore } from '@e-hci/shared--stores'
-import { func } from '@e-hci/shared--utils'
-import { createBaseRouter } from '@e-hci/kernel--i-context'
-import { formatTilte, refreshDirection } from '@e-hci/kernel--i-context'
+import { useAppStore, useNoteStore, useSessionStore, useViewStore } from '@e-hit/shared--stores'
+import { func } from '@e-hit/shared--utils'
+import { createBaseRouter } from '@e-hit/kernel--i-context'
+import { formatTilte, refreshDirection } from '@e-hit/kernel--i-context'
 
 // 简单配置  进度条
 // NProgress.inc(0.2)

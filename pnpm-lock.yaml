@@ -4,37 +4,37 @@ importers:
 
   .:
     dependencies:
-      '@e-hci/kernel--i-bdp':
+      '@e-hit/kernel--i-bdp':
         specifier: workspace:^
         version: link:2.kernel/i-bdp
-      '@e-hci/kernel--i-context':
+      '@e-hit/kernel--i-context':
         specifier: workspace:^
         version: link:2.kernel/i-context
-      '@e-hci/kernel--i-system':
+      '@e-hit/kernel--i-system':
         specifier: workspace:^
         version: link:2.kernel/i-system
-      '@e-hci/shared--constants':
+      '@e-hit/shared--constants':
         specifier: workspace:^
         version: link:4.shared/constants
-      '@e-hci/shared--directives':
+      '@e-hit/shared--directives':
         specifier: workspace:^
         version: link:4.shared/directives
-      '@e-hci/shared--hooks':
+      '@e-hit/shared--hooks':
         specifier: workspace:^
         version: link:4.shared/hooks
-      '@e-hci/shared--installs':
+      '@e-hit/shared--installs':
         specifier: workspace:^
         version: link:4.shared/installs
-      '@e-hci/shared--modules':
+      '@e-hit/shared--modules':
         specifier: workspace:^
         version: link:4.shared/modules
-      '@e-hci/shared--plugins':
+      '@e-hit/shared--plugins':
         specifier: workspace:^
         version: link:4.shared/plugins
-      '@e-hci/shared--stores':
+      '@e-hit/shared--stores':
         specifier: workspace:^
         version: link:4.shared/stores
-      '@e-hci/shared--utils':
+      '@e-hit/shared--utils':
         specifier: workspace:^
         version: link:4.shared/utils
       '@element-plus/icons-vue':

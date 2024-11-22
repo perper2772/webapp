@@ -1,6 +1,6 @@
 import { computed } from 'vue'
 
-import { useAppStore } from '@e-hci/shared--stores'
+import { useAppStore } from '@e-hit/shared--stores'
 
 export default function useTheme(namespace?: string | undefined) {
   const AppStore = useAppStore()

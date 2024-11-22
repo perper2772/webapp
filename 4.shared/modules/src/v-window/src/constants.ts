@@ -1,4 +1,4 @@
-import { UseNamespaceReturn } from '@e-hci/shared--hooks'
+import { UseNamespaceReturn } from '@e-hit/shared--hooks'
 import type { CSSProperties, ComputedRef, InjectionKey, Ref } from 'vue'
 
 export type DialogContext = {

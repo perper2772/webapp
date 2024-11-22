@@ -61,9 +61,9 @@
   import { ref, reactive, getCurrentInstance, watch, computed } from 'vue'
   import { useRouter } from 'vue-router'
   import { generateRoute } from '../../../router/index.ts'
-  import { tool, func, dom } from '@e-hci/shared--utils'
-  import { useViewStore, useAppStore, useGlobalStore } from '@e-hci/shared--stores'
-  import { VIcon } from '@e-hci/shared--modules'
+  import { tool, func, dom } from '@e-hit/shared--utils'
+  import { useViewStore, useAppStore, useGlobalStore } from '@e-hit/shared--stores'
+  import { VIcon } from '@e-hit/shared--modules'
   import VerticalMenu from './vertical-menu.vue'
   const props = defineProps({
     isCollapse: [String, Boolean],

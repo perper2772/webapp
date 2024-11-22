@@ -1,4 +1,4 @@
-import { withInstall } from '@e-hci/shared--utils'
+import { withInstall } from '@e-hit/shared--utils'
 
 import v_card from './src/v-card.vue'
 

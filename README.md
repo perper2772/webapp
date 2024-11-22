@@ -133,7 +133,7 @@ HIS系统如果需要修改后端链接地址在 `3.project/i-hos-base` 目录�
 第二个参数为路由参数, 该参数会传给 route query
 
 ```js
-import { routeJump } from '@e-hci/kernel--i-context'
+import { routeJump } from '@e-hit/kernel--i-context'
 
 routeJump('dts/clinic/doctorAdvice/expenseEntry/expenseEntry.vue', query)
 

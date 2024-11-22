@@ -130,12 +130,12 @@
 
 <script setup>
   import { ref, reactive, nextTick, onBeforeUnmount, provide, onMounted } from 'vue'
-  import { http, tool, func, dom } from '@e-hci/shared--utils'
+  import { http, tool, func, dom } from '@e-hit/shared--utils'
   import { findParent, findIndex } from '../scripts/view-utils.js'
   import { conv2Panel, conv2Unit } from '../scripts/view-gen.js'
   import ViewCanvas from './view-canvas.vue'
   import ViewConfig from './view-config.vue'
-  import { useEventBus } from '@e-hci/shared--hooks'
+  import { useEventBus } from '@e-hit/shared--hooks'
   const { $EventBus } = useEventBus()
 
   const props = defineProps({

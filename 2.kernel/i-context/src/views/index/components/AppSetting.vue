@@ -50,9 +50,9 @@
 <script setup>
   import { ref, reactive, getCurrentInstance } from 'vue'
   // import { removeLoadEvent } from '@/Initializer.js'
-  import { useAppStore } from '@e-hci/shared--stores'
+  import { useAppStore } from '@e-hit/shared--stores'
   import { themeConfigSet } from '../index'
-  import { func } from '@e-hci/shared--utils'
+  import { func } from '@e-hit/shared--utils'
   const AppStore = useAppStore()
   const predefineColors = ref(['#7460ee', '#6F36B4', '#4a90e2', '#4ac959', '#23d3d6', '#1e90ff'])
 

@@ -1,4 +1,4 @@
-import { withInstall } from '@e-hci/shared--utils'
+import { withInstall } from '@e-hit/shared--utils'
 
 import v_split_pane from './src/v-split-pane.vue'
 import v_pane from './src/v-pane.vue'

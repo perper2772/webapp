@@ -62,10 +62,10 @@
   import { inject, reactive, computed, onMounted, watch } from 'vue'
 
   import { useRouter } from 'vue-router'
-  import { VIcon } from '@e-hci/shared--modules'
+  import { VIcon } from '@e-hit/shared--modules'
   import ViewRender from '../display/components/view-render.vue'
-  import { func } from '@e-hci/shared--utils'
-  import useTheme from '@e-hci/shared--hooks/src/use-theme'
+  import { func } from '@e-hit/shared--utils'
+  import useTheme from '@e-hit/shared--hooks/src/use-theme'
   const { theme } = useTheme()
   const router = useRouter()
 

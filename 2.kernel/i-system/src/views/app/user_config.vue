@@ -72,7 +72,7 @@
 <script setup>
   import { reactive, getCurrentInstance, onMounted } from 'vue'
   import user_access from './components/user-access.vue'
-  import { func } from '@e-hci/shared--utils'
+  import { func } from '@e-hit/shared--utils'
 
   const { proxy } = getCurrentInstance()
   const _this = proxy

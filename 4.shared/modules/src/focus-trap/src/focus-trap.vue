@@ -4,10 +4,10 @@
 <script lang="ts">
   import { defineComponent, nextTick, onBeforeUnmount, onMounted, provide, ref, unref, watch } from 'vue'
   import { isNil } from 'lodash-unified'
-  import { EVENT_CODE } from '@e-hci/shared--constants'
-  import { useEscapeKeydown } from '@e-hci/shared--hooks'
+  import { EVENT_CODE } from '@e-hit/shared--constants'
+  import { useEscapeKeydown } from '@e-hit/shared--hooks'
 
-  import { isString } from '@e-hci/shared--utils'
+  import { isString } from '@e-hit/shared--utils'
   import {
     createFocusOutPreventedEvent,
     focusFirstDescendant,

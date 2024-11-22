@@ -1,4 +1,4 @@
-import { withInstall } from '@e-hci/shared--utils'
+import { withInstall } from '@e-hit/shared--utils'
 
 import univForm from './src/vunivForm.vue'
 import vunivformItem from './src/vunivFormItem.vue'

@@ -3,7 +3,7 @@ import { onBeforeUnmount, onMounted, watchEffect } from 'vue'
 //import { ref, onMounted, onUnmounted,onBeforeUnmount } from "vue";
 //import {dom} from '@i-model/shared-utils';
 import type { ComputedRef, Ref } from 'vue'
-import { addUnit } from '@e-hci/shared--utils'
+import { addUnit } from '@e-hit/shared--utils'
 
 export const useDraggable = (
   targetRef: Ref<HTMLElement | undefined>,

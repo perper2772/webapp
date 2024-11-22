@@ -128,7 +128,7 @@
 
 <script setup>
   import { ref, reactive, watch } from 'vue'
-  //import { tool, dom } from '@e-hci/shared--utils'
+  //import { tool, dom } from '@e-hit/shared--utils'
   import { numberProcessor } from '../scripts/view-gen.js'
 
   const props = defineProps({

@@ -65,8 +65,8 @@
     onBeforeUpdate, // 在组件修改之前执行的函数
     onUpdated,
   } from 'vue'
-  import { VWindow } from '@e-hci/shared--modules'
-  import { func } from '@e-hci/shared--utils'
+  import { VWindow } from '@e-hit/shared--modules'
+  import { func } from '@e-hit/shared--utils'
 
   const props = defineProps({})
   //const {global,item,index} = toRefs(props)

@@ -103,7 +103,7 @@
   import UnivIconOption from './UnivIcon/UnivIconOption.vue'
   import UnivIcon from './UnivIcon/UnivIcon.vue'
   import { reactive, computed, getCurrentInstance } from 'vue'
-  import { message } from '@e-hci/shared--utils'
+  import { message } from '@e-hit/shared--utils'
 
   const { proxy } = getCurrentInstance()
   const _this = proxy

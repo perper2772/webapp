@@ -56,12 +56,12 @@
 <script lang="ts" setup>
   import { ref, reactive, computed, getCurrentInstance, provide, nextTick } from 'vue'
   import { windowProps } from './vwindowProps'
-  import { useSameTarget } from '@e-hci/shared--hooks'
+  import { useSameTarget } from '@e-hit/shared--hooks'
   import { useVwindow } from './use-window'
   import { dialogInjectionKey } from './constants'
   import VContent from './v-content.vue'
   import VFocusTrap from '../../focus-trap/src/focus-trap.vue'
-  import { composeRefs } from '@e-hci/shared--utils'
+  import { composeRefs } from '@e-hit/shared--utils'
   // import { vElementSize } from '@vueuse/components'
 
   defineOptions({

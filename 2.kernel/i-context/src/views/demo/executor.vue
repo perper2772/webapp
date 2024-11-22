@@ -16,7 +16,7 @@
 
 <script setup>
   import { ref, reactive, nextTick, onMounted } from 'vue'
-  import { http, tool, func } from '@e-hci/shared--utils'
+  import { http, tool, func } from '@e-hit/shared--utils'
 
   const state = reactive({
     LOGON: null,
