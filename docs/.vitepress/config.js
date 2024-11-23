@@ -79,12 +79,20 @@ export default defineConfig({
       // ],
       '/docs/guide/': [
         {
-          text: 'html规范',
-          items: [{ text: '代码规范', link: '/docs/guide/html/code.md' }],
+          text: '规范',
+          items: [
+            { text: '代码规范', link: '/docs/guide/html/code.md' },
+            { text: 'JS规范', link: '/docs/guide/html/js.md' },
+          ],
         },
         {
           text: 'css规范',
-          items: [{ text: '代码规范', link: '/docs/guide/css/norm.md' }],
+          items: [
+            { text: '代码规范', link: '/docs/guide/css/norm.md' },
+            { text: 'SASS规范', link: '/docs/guide/css/sass.md' },
+            { text: '移动端', link: '/docs/guide/css/webkit.md' },
+            { text: '常见样式', link: '/docs/guide/css/query.md' },
+          ],
         },
       ],
       '/docs/system/': [

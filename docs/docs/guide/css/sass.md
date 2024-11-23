@@ -1,4 +1,4 @@
-## title: SASS规范
+## SASS规范
 
 ## 语法选用
 
