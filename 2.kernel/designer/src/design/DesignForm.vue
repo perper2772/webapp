@@ -10,19 +10,13 @@
       <header border="0 b solid gray-200" flex gap-2 items-center justify-end h-11 py-0 px-2>
         <slot />
         <el-button v-if="generateJson" type="text" @click="handleGenerateJson">
-          <template #icon>
-            <i class="ep:edit" /> </template
-          >修改
+          <template #icon> <i class="ep:edit" /> </template>修改
         </el-button>
         <el-button v-if="clearable" type="text" @click="handleClearable">
-          <template #icon>
-            <i class="custom:clearable" /> </template
-          >清空
+          <template #icon> <i class="custom:clearable" /> </template>清空
         </el-button>
         <el-button v-if="preview" type="text" @click="previewVisible = true">
-          <template #icon>
-            <i class="custom:preview" /> </template
-          >预览
+          <template #icon> <i class="custom:preview" /> </template>预览
         </el-button>
       </header>
 
