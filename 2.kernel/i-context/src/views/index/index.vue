@@ -69,6 +69,7 @@
   import TabsBar from './components/tabs-bar.vue'
   import ViewResolver from '../display/view-resolver.vue'
   import { initApp } from './index.ts'
+  import { baseHttp } from '@e-hit/shared--installs'
   import Header from './header/header.vue'
 
   //const route=useRoute();
