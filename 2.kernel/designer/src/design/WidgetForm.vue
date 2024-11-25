@@ -1,7 +1,6 @@
 <template>
   <div class="widget-form-container">
     <div v-if="!widgetForm.list" class="form-empty">从左侧拖拽来添加字段</div>
-    widgetForm {{ widgetForm }}
     <el-form
       label-suffix=":"
       :size="widgetForm.config.size"
@@ -15,7 +14,7 @@
         ghostClass="ghost"
         handle=".drag-widget"
         :animation="200"
-        :group="{ name: 'people' }"
+        :group="{ name: 'form-design' }"
         :list="widgetForm.list"
         @add="handleMoveAdd"
       >
@@ -40,7 +39,7 @@
                     ghostClass="ghost"
                     handle=".drag-widget"
                     :animation="200"
-                    :group="{ name: 'people' }"
+                    :group="{ name: 'form-design' }"
                     :no-transition-on-drag="true"
                     :list="col.list"
                     @add="handleColMoveAdd($event, element, colIndex)"
@@ -203,6 +202,7 @@
       }
 
       const handleMoveAdd = (event: any) => {
+        console.log('流程引擎流程引擎流程引擎', event)
         const { newIndex } = event
 
         const key = v4().replaceAll('-', '')
@@ -239,6 +239,7 @@
       }
 
       const handleColMoveAdd = (event: any, row: any, index: string | number | symbol) => {
+        console.log('listlistlistlistlistlistlist', event)
         const { newIndex, oldIndex, item } = event
         const list = JSON.parse(JSON.stringify(props.widgetForm.list))
 

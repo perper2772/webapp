@@ -4,7 +4,7 @@
       <el-main class="fc-main">
         <el-container>
           <el-aside width="250px">
-            <div class="components">
+            <div class="v-sider">
               <ComponentGroup title="基础字段" :fields="basicFields" :list="element.basicComponents" />
               <ComponentGroup title="高级字段" :fields="advanceFields" :list="element.advanceComponents" />
               <ComponentGroup title="布局字段" :fields="layoutFields" :list="element.layoutComponents" />
