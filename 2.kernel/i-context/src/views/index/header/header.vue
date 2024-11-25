@@ -12,7 +12,6 @@
 </template>
 
 <script setup>
-  import { VSplitPane, VPane, VWindow } from '@e-hit/shared--modules'
   import AppTitle from '../components/app-title.vue'
   import NavigationBar from '../components/navigation-bar.vue'
   import ToolBar from '../components/tool-bar.vue'

@@ -26,7 +26,7 @@
   import { defineComponent, reactive, toRefs, watch } from 'vue'
   import { ElMessage } from 'element-plus'
   import GenerateFormItem from './GenerateFormItem.vue'
-  import { getWidgetForm } from '@/config'
+  import { getWidgetForm } from '../config'
 
   export default defineComponent({
     name: 'FormGenerate',

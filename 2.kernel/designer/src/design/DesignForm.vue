@@ -1,180 +1,279 @@
 <template>
-  <section h-full bg-white flex>
-    <aside pt-2 w-62>
-      <ComponentGroup title="基础字段" :fields="basicFields" :list="basicComponents" />
-      <ComponentGroup title="高级字段" :fields="advanceFields" :list="advanceComponents" />
-      <ComponentGroup title="布局字段" :fields="layoutFields" :list="layoutComponents" />
-    </aside>
+  <div class="v-hit-designer">
+    <el-container class="fc-container">
+      <el-main class="fc-main">
+        <el-container>
+          <el-aside width="250px">
+            <div class="components">
+              <ComponentGroup title="基础字段" :fields="basicFields" :list="element.basicComponents" />
+              <ComponentGroup title="高级字段" :fields="advanceFields" :list="element.advanceComponents" />
+              <ComponentGroup title="布局字段" :fields="layoutFields" :list="element.layoutComponents" />
+            </div>
+          </el-aside>
+          <el-main class="center-container">
+            <ElCustomHeader
+              v-bind="$props"
+              @preview="() => (previewVisible = true)"
+              @uploadJson="() => (uploadJsonVisible = true)"
+              @generateJson="handleGenerateJson"
+              @generateCode="handleGenerateCode"
+              @clearable="handleClearable"
+            >
+              <slot name="header"></slot>
+            </ElCustomHeader>
+            <el-main :class="{ 'widget-empty': widgetForm.list }">
+              <ElWidgetForm ref="widgetFormRef" v-model:widgetForm="widgetForm" v-model:widgetFormSelect="widgetFormSelect" />
+            </el-main>
+          </el-main>
+          <el-aside class="widget-config-container" width="300px">
+            <el-container>
+              <el-header>
+                <div class="config-tab" :class="{ active: configTab === 'widget' }" @click="configTab = 'widget'"> 字段属性 </div>
+                <div class="config-tab" :class="{ active: configTab === 'form' }" @click="configTab = 'form'"> 表单属性 </div>
+              </el-header>
+              <el-main class="config-content">
+                <ElWidgetConfig v-show="configTab === 'widget'" v-model:select="widgetFormSelect" />
+                <ElFormConfig v-show="configTab === 'form'" v-model:config="widgetForm.config" />
+              </el-main>
+            </el-container>
+          </el-aside>
+        </el-container>
+      </el-main>
 
-    <main border="0 x solid gray-200" flex="~ 1 col nowrap">
-      <header border="0 b solid gray-200" flex gap-2 items-center justify-end h-11 py-0 px-2>
-        <slot />
-        <el-button v-if="generateJson" type="text" @click="handleGenerateJson">
-          <template #icon> <i class="ep:edit" /> </template>修改
-        </el-button>
-        <el-button v-if="clearable" type="text" @click="handleClearable">
-          <template #icon> <i class="custom:clearable" /> </template>清空
-        </el-button>
-        <el-button v-if="preview" type="text" @click="previewVisible = true">
-          <template #icon> <i class="custom:preview" /> </template>预览
-        </el-button>
-      </header>
+      <el-dialog v-model="uploadJsonVisible" title="导入JSON" :width="800">
+        <el-alert type="info" title="JSON格式如下，直接复制生成的json覆盖此处代码点击确定即可" style="margin-bottom: 10px" />
+        <CodeEditor v-model:value="jsonEg" language="json" />
+        <template #footer>
+          <el-button @click="() => (uploadJsonVisible = false)">取消</el-button>
+          <el-button type="primary" @click="handleUploadJson">导入</el-button>
+        </template>
+      </el-dialog>
 
-      <WidgetFormVue ref="widgetFormRef" v-bind="widgetForm" v-model:selectWidget="selectWidget" />
-    </main>
+      <el-dialog v-model="previewVisible" title="预览" :width="800">
+        <ElGenerateForm ref="generateFormRef" v-if="previewVisible" :data="widgetForm" />
+        <template #footer>
+          <el-button @click="handleReset">重置</el-button>
+          <el-button type="primary" @click="handleGetData">获取数据</el-button>
+        </template>
 
-    <aside relative w-75 flex="~ col">
-      <header border="0 b-1 gray-200" grid="~ cols-2" min-h-11 px-2>
-        <div :class="[{ active: !tab }, 'config-tab']" @click="tab = 0"> 字段属性 </div>
-        <div :class="[{ active: tab }, 'config-tab']" @click="tab = 1"> 表单属性 </div>
-      </header>
+        <el-dialog v-model="dataJsonVisible" title="获取数据" :width="800">
+          <CodeEditor :value="dataJsonTemplate" language="json" readonly />
 
-      <WidgetConfig v-show="!tab" v-model:select="selectWidget" />
-      <FormConfig v-show="tab" v-model:config="widgetForm.config" />
-    </aside>
+          <template #footer>
+            <el-button @click="() => (dataJsonVisible = false)">取消</el-button>
+            <el-button type="primary" @click="handleCopyClick(dataJsonTemplate)">Copy</el-button>
+          </template>
+        </el-dialog>
+      </el-dialog>
 
-    <el-dialog v-model="previewVisible" destroy-on-close title="预览" :z-index="2000" :width="800" @close="dataVisible = false">
-      <CodeEditor v-show="dataVisible" v-model="generateJsonTemplate" />
-      <GenerateForm v-show="!dataVisible" ref="generateFormRef" :request="request" :data="widgetForm" />
+      <el-dialog v-model="generateJsonVisible" title="生成JSON" :width="800">
+        <CodeEditor :value="generateJsonTemplate" language="json" readonly />
 
-      <template #footer>
-        <el-button @click="dataVisible ? handleCopyClick(generateJsonTemplate) : handleReset()">
-          {{ dataVisible ? '复制' : '重置' }}
-        </el-button>
-        <el-button type="primary" @click="handleGetData">
-          {{ dataVisible ? '返回预览' : '获取数据' }}
-        </el-button>
-      </template>
-    </el-dialog>
+        <template #footer>
+          <el-button @click="() => (generateJsonVisible = false)">取消</el-button>
+          <el-button type="primary" @click="handleCopyClick(generateJsonTemplate)">Copy</el-button>
+        </template>
+      </el-dialog>
 
-    <el-dialog v-model="generateJsonVisible" append-to-body title="修改JSON" :z-index="2000" :width="800">
-      <CodeEditor v-model="generateJsonTemplate" />
+      <el-dialog v-model="dataCodeVisible" title="生产代码" :width="800">
+        <el-tabs type="card" v-model="codeLanguage" :tabBarStyle="{ margin: 0 }">
+          <el-tab-pane label="Vue Component" :name="codeType.Vue">
+            <CodeEditor :value="dataCodeTemplate" language="html" readonly />
+          </el-tab-pane>
+          <el-tab-pane label="HTML" :name="codeType.Html">
+            <CodeEditor :value="dataCodeTemplate" language="html" readonly />
+          </el-tab-pane>
+        </el-tabs>
 
-      <template #footer>
-        <el-button @click="handleCopyClick(generateJsonTemplate)"> 复制 </el-button>
-        <el-button type="primary" @click="handleUploadJson"> 确认修改 </el-button>
-      </template>
-    </el-dialog>
-  </section>
+        <template #footer>
+          <el-button @click="() => (dataCodeVisible = false)">取消</el-button>
+          <el-button type="primary" @click="handleCopyClick(dataCodeTemplate)">Copy</el-button>
+        </template>
+      </el-dialog>
+    </el-container>
+  </div>
 </template>
 
-<script lang="ts" setup>
-  import type { PropType } from 'vue'
+<script lang="ts">
+  import { defineComponent, reactive, PropType, toRefs, watchEffect } from 'vue'
   import { ElMessage } from 'element-plus'
-  // eslint-disable-next-line @typescript-eslint/consistent-type-imports
-  import GenerateForm from '../generate/GenerateForm.vue'
-  import WidgetFormVue from './WidgetForm.vue'
-  import WidgetConfig from './WidgetConfig.vue'
-  import FormConfig from './FormConfig.vue'
-  import ComponentGroup from '@/components/ComponentGroup.vue'
-  import CodeEditor from '@/components/CodeEditor.vue'
-  import type { WidgetForm } from '@/config'
-  import {
-    advanceComponents,
-    advanceFields,
-    basicComponents,
-    basicFields,
-    getWidgetForm,
-    layoutComponents,
-    layoutFields,
-  } from '@/config'
+  import { defaultsDeep } from 'lodash'
+  import CodeEditor from '../components/CodeEditor.vue'
+  import ComponentGroup from '../components/ComponentGroup.vue'
+  import ElCustomHeader from './CustomHeader.vue'
+  import ElWidgetForm from './WidgetForm.vue'
+  import ElGenerateForm from './GenerateForm.vue'
+  import ElWidgetConfig from './WidgetConfig.vue'
+  import ElFormConfig from './FormConfig.vue'
+  import * as element from '../config'
+  import { copy } from '../utils'
+  import generateCode from '../utils/generateCode'
+  import { WidgetForm } from '../config'
+  console.log('elementelement', element)
+  import '../styles/index.scss'
 
-  defineOptions({ name: 'DesignForm' })
-
-  defineProps({
-    preview: {
-      type: Boolean,
-      default: true,
+  export default defineComponent({
+    name: 'ElDesignForm',
+    components: {
+      ElCustomHeader,
+      ComponentGroup,
+      CodeEditor,
+      ElWidgetForm,
+      ElGenerateForm,
+      ElWidgetConfig,
+      ElFormConfig,
     },
-    generateJson: {
-      type: Boolean,
-      default: true,
+    props: {
+      preview: {
+        type: Boolean,
+        default: true,
+      },
+      generateCode: {
+        type: Boolean,
+        default: true,
+      },
+      generateJson: {
+        type: Boolean,
+        default: true,
+      },
+      uploadJson: {
+        type: Boolean,
+        default: true,
+      },
+      clearable: {
+        type: Boolean,
+        default: true,
+      },
+      basicFields: {
+        type: Array as PropType<Array<string>>,
+        default: () => [
+          'input',
+          'password',
+          'textarea',
+          'number',
+          'radio',
+          'checkbox',
+          'time',
+          'date',
+          'rate',
+          'select',
+          'switch',
+          'slider',
+          'text',
+        ],
+      },
+      advanceFields: {
+        type: Array as PropType<Array<string>>,
+        default: () => ['img-upload', 'richtext-editor', 'cascader'],
+      },
+      layoutFields: {
+        type: Array as PropType<Array<string>>,
+        default: () => ['grid'],
+      },
     },
-    clearable: {
-      type: Boolean,
-      default: true,
+    setup() {
+      enum CodeType {
+        Vue = 'vue',
+        Html = 'html',
+      }
+      const state = reactive({
+        element,
+        codeType: CodeType,
+        widgetForm: JSON.parse(JSON.stringify(element.widgetForm)),
+        widgetFormSelect: undefined,
+        generateFormRef: null as any,
+        configTab: 'widget',
+        previewVisible: false,
+        uploadJsonVisible: false,
+        dataJsonVisible: false,
+        dataCodeVisible: false,
+        generateJsonVisible: false,
+        generateCodeVisible: false,
+        generateJsonTemplate: JSON.stringify(element.widgetForm, null, 2),
+        dataJsonTemplate: '',
+        dataCodeTemplate: '',
+        codeLanguage: CodeType.Vue,
+        jsonEg: JSON.stringify(element.widgetForm, null, 2),
+      })
+
+      const handleUploadJson = () => {
+        try {
+          state.widgetForm.list = []
+          defaultsDeep(state.widgetForm, JSON.parse(state.jsonEg))
+
+          if (state.widgetForm.list) {
+            state.widgetFormSelect = state.widgetForm.list[0]
+          }
+
+          state.uploadJsonVisible = false
+          ElMessage.success('上传成功')
+        } catch (error) {
+          ElMessage.error('上传失败')
+        }
+      }
+
+      const handleCopyClick = (text: string) => {
+        copy(text)
+        ElMessage.success('Copy成功')
+      }
+
+      const handleGetData = () => {
+        state.generateFormRef.getData().then((res: any) => {
+          state.dataJsonTemplate = JSON.stringify(res, null, 2)
+          state.dataJsonVisible = true
+        })
+      }
+
+      const handleGenerateJson = () =>
+        (state.generateJsonTemplate = JSON.stringify(state.widgetForm, null, 2)) && (state.generateJsonVisible = true)
+
+      const handleGenerateCode = () => {
+        state.codeLanguage = CodeType.Vue
+        state.dataCodeVisible = true
+      }
+
+      watchEffect(() => {
+        if (state.dataCodeVisible) {
+          state.dataCodeTemplate = generateCode(state.widgetForm)!
+        }
+      })
+
+      const handleClearable = () => {
+        state.widgetForm.list = []
+        defaultsDeep(state.widgetForm, JSON.parse(JSON.stringify(element.widgetForm)))
+        state.widgetFormSelect = undefined
+      }
+
+      const handleReset = () => state.generateFormRef.reset()
+
+      const getJson = () => state.widgetForm
+
+      const setJson = (json: WidgetForm) => {
+        state.widgetForm.list = []
+        defaultsDeep(state.widgetForm, json)
+        if (json.list.length) {
+          state.widgetFormSelect = json.list[0]
+        }
+      }
+
+      const getTemplate = (codeType: CodeType) => generateCode(state.widgetForm, codeType, 'Element')
+
+      const clear = () => handleClearable()
+
+      return {
+        ...toRefs(state),
+        handleUploadJson,
+        handleCopyClick,
+        handleGetData,
+        handleGenerateJson,
+        handleGenerateCode,
+        handleClearable,
+        handleReset,
+        getJson,
+        setJson,
+        getTemplate,
+        clear,
+      }
     },
-    basicFields: {
-      type: Array as PropType<typeof basicFields>,
-      default: () => basicFields,
-    },
-    advanceFields: {
-      type: Array as PropType<typeof advanceFields>,
-      default: () => advanceFields,
-    },
-    layoutFields: {
-      type: Array as PropType<typeof layoutFields>,
-      default: () => layoutFields,
-    },
-    request: {
-      type: Function,
-    },
-  })
-
-  let tab = $ref(0)
-  let selectWidget = $ref<any>()
-  watch(
-    () => selectWidget,
-    (val) => {
-      tab = val ? 0 : 1
-    }
-  )
-
-  let widgetForm = $ref(getWidgetForm())
-  let generateJsonVisible = $ref(false)
-  let generateJsonTemplate = $ref(JSON.stringify(getWidgetForm(), null, 2))
-  const handleUploadJson = () => {
-    try {
-      widgetForm = JSON.parse(generateJsonTemplate)
-      selectWidget = widgetForm.list?.[0]
-      generateJsonVisible = false
-      ElMessage.success('修改成功')
-    } catch (error) {
-      ElMessage.error('修改失败，请检查JSON格式是否正确。')
-    }
-  }
-
-  const handleGenerateJson = () => (generateJsonTemplate = JSON.stringify(widgetForm, null, 2)) && (generateJsonVisible = true)
-
-  const handleClearable = () => {
-    widgetForm = getWidgetForm()
-    selectWidget = undefined
-  }
-
-  let dataVisible = $ref(false)
-  const generateFormRef = $ref<InstanceType<typeof GenerateForm> | null>(null)
-  const handleGetData = async () => {
-    dataVisible = !dataVisible
-    if (!dataVisible) return
-    const res = await generateFormRef?.getData()
-    generateJsonTemplate = JSON.stringify(res, null, 2)
-  }
-  const handleReset = () => generateFormRef?.reset()
-
-  const handleCopyClick = (text: string) => {
-    navigator.clipboard.writeText(text)
-    ElMessage.success({ message: 'Copy成功' })
-  }
-
-  const previewVisible = $ref(false)
-
-  defineExpose({
-    getJson: () => $$(widgetForm).value,
-    setJson: (json: WidgetForm) => {
-      widgetForm = json
-      selectWidget = json.list?.[0]
-    },
-    clear: handleClearable,
   })
 </script>
-<style lang="scss">
-  .config-tab {
-    @apply cursor-pointer text-sm text-gray-700
-      flex items-center justify-center
-      border-0 border-b-2 border-white;
-
-    &.active {
-      @apply border-blue-500;
-    }
-  }
-</style>
