@@ -13,7 +13,7 @@ export interface Rules {
 export interface WidgetForm {
   list: any[]
   config: {
-    size: '' | 'default' | 'small' | 'large'
+    size: string
     hideRequiredAsterisk: boolean
     labelWidth: number
     labelPosition: string
@@ -32,7 +32,7 @@ const rules: Rules = {
   type: 'any',
 }
 
-export const getWidgetForm = (): WidgetForm => ({
+export const widgetForm: WidgetForm = {
   list: [],
   config: {
     size: 'default',
@@ -40,12 +40,12 @@ export const getWidgetForm = (): WidgetForm => ({
     labelWidth: 100,
     labelPosition: 'right',
   },
-})
+}
 
 export const basicComponents = [
   {
     label: '单行文本',
-    type: 'input' as const,
+    type: 'input',
     options: {
       width: '100%',
       defaultValue: '',
@@ -63,7 +63,7 @@ export const basicComponents = [
   },
   {
     label: '密码框',
-    type: 'password' as const,
+    type: 'password',
     options: {
       width: '100%',
       defaultValue: '',
@@ -82,7 +82,7 @@ export const basicComponents = [
   },
   {
     label: '多行文本',
-    type: 'textarea' as const,
+    type: 'textarea',
     options: {
       width: '100%',
       defaultValue: '',
@@ -99,7 +99,7 @@ export const basicComponents = [
   },
   {
     label: '计数器',
-    type: 'number' as const,
+    type: 'number',
     options: {
       width: '',
       defaultValue: 0,
@@ -112,13 +112,13 @@ export const basicComponents = [
   },
   {
     label: '单选框组',
-    type: 'radio' as const,
+    type: 'radio',
     options: {
       defaultValue: '',
       width: '',
       inline: true,
       remote: false,
-      showLabel: true,
+      showLabel: false,
       remoteFunc: 'https://raw.githubusercontent.com/fuchengwei/vue-form-create/master/mock/mock.json',
       options: [
         {
@@ -145,13 +145,13 @@ export const basicComponents = [
   },
   {
     label: '多选框组',
-    type: 'checkbox' as const,
+    type: 'checkbox',
     options: {
       defaultValue: [],
       width: '',
       inline: true,
       remote: false,
-      showLabel: true,
+      showLabel: false,
       remoteFunc: 'https://raw.githubusercontent.com/fuchengwei/vue-form-create/master/mock/mock.json',
       options: [
         {
@@ -178,7 +178,7 @@ export const basicComponents = [
   },
   {
     label: '时间选择器',
-    type: 'time' as const,
+    type: 'time',
     options: {
       defaultValue: '',
       width: '',
@@ -194,7 +194,7 @@ export const basicComponents = [
   },
   {
     label: '日期选择器',
-    type: 'date' as const,
+    type: 'date',
     options: {
       defaultValue: '',
       width: '',
@@ -209,7 +209,7 @@ export const basicComponents = [
   },
   {
     label: '评分',
-    type: 'rate' as const,
+    type: 'rate',
     options: {
       defaultValue: 0,
       max: 5,
@@ -220,14 +220,14 @@ export const basicComponents = [
   },
   {
     label: '下拉选择框',
-    type: 'select' as const,
+    type: 'select',
     options: {
       defaultValue: '',
       width: '200px',
       multiple: false,
       placeholder: '',
       remote: false,
-      showLabel: true,
+      showLabel: false,
       filterable: false,
       clearable: false,
       disabled: false,
@@ -256,7 +256,7 @@ export const basicComponents = [
   },
   {
     label: '开关',
-    type: 'switch' as const,
+    type: 'switch',
     options: {
       defaultValue: false,
       disabled: false,
@@ -267,7 +267,7 @@ export const basicComponents = [
   },
   {
     label: '滑块',
-    type: 'slider' as const,
+    type: 'slider',
     options: {
       defaultValue: 0,
       width: '',
@@ -281,19 +281,17 @@ export const basicComponents = [
   },
   {
     label: '文字',
-    type: 'text' as const,
+    type: 'text',
     options: {
       defaultValue: 'This is a text',
     },
   },
 ]
 
-export const basicFields = basicComponents.map((i) => i.type)
-
 export const advanceComponents = [
   {
     label: '图片',
-    type: 'img-upload' as const,
+    type: 'img-upload',
     options: {
       defaultValue: [],
       name: 'file',
@@ -301,24 +299,24 @@ export const advanceComponents = [
       method: 'post',
       listType: 'text',
       accept: 'image/*',
-      limit: 1,
+      limit: 3,
       multiple: false,
-      disabled: true,
+      disabled: false,
       rules,
     },
   },
   {
-    label: '下载',
-    type: 'download' as const,
-    labelWidth: 'auto',
+    label: '富文本编辑器',
+    type: 'richtext-editor',
     options: {
       defaultValue: '',
-      name: 'file',
+      width: '',
+      disabled: false,
     },
   },
   {
     label: '级联选择器',
-    type: 'cascader' as const,
+    type: 'cascader',
     options: {
       defaultValue: [],
       width: '200px',
@@ -339,8 +337,6 @@ export const advanceComponents = [
   },
 ]
 
-export const advanceFields = advanceComponents.map((i) => i.type)
-
 export const layoutComponents = [
   {
     label: '栅格布局',
@@ -357,28 +353,8 @@ export const layoutComponents = [
     ],
     options: {
       gutter: 0,
-      align: 'initial',
+      justify: 'start',
+      align: 'top',
     },
-  },
-  {
-    label: '数据表格',
-    type: 'table',
-    columns: [
-      { label: '名称', prop: 'name' },
-      { label: '创建时间', prop: 'createTime' },
-    ],
-    options: {
-      defaultValue: [],
-      disabled: false,
-      size: '',
-      align: 'center',
-    },
-  },
-  {
-    label: '分割线',
-    type: 'divider',
-    options: {},
   },
 ]
-
-export const layoutFields = layoutComponents.map((i) => i.type)

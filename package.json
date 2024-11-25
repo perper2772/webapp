@@ -26,6 +26,7 @@
     "@e-hit/kernel--i-context": "workspace:^",
     "@e-hit/kernel--i-system": "workspace:^",
     "@e-hit/shared--constants": "workspace:^",
+    "@e-hit/shared--designer": "workspace:^",
     "@e-hit/shared--directives": "workspace:^",
     "@e-hit/shared--hooks": "workspace:^",
     "@e-hit/shared--installs": "workspace:^",

@@ -12,7 +12,7 @@
     "release": "npx bumpp --commit --tag --push"
   },
   "keywords": [
-    "form-design"
+    "designer"
   ],
   "homepage": "https://github.com/lfange/form-design#readme",
   "bugs": {
@@ -26,7 +26,7 @@
   },
   "funding": "https://github.com/sponsors/lfange",
   "main": "dist/index.umd.js",
-  "module": "dist/index.es.js",
+  "module": "src/index.ts",
   "types": "dist/index.d.ts",
   "files": [
     "dist"

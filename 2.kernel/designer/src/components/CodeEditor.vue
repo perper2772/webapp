@@ -14,6 +14,7 @@
 </template>
 
 <script lang="ts" setup>
+  import { computed } from 'vue'
   import { PrismEditor } from 'vue-prism-editor'
   import 'vue-prism-editor/dist/prismeditor.min.css'
 
@@ -35,7 +36,7 @@
   }>()
   const emit = defineEmits(['update:modelValue'])
 
-  const code = $computed<string>({
+  const code = computed<string>({
     get() {
       return modelValue
     },
