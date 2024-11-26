@@ -73,6 +73,14 @@ APP_GLOBAL.ICONS = [
   { type: 'el', label: 'Printer', value: 'Printer' },
   { type: 'el', label: 'Phone', value: 'Phone' },
   { type: 'image', value: 'avatar', value: './image/avatar/Avatar.jpg' }, //图片
+  { type: 'image', value: 'pharmacy', value: './image/module/pharmacy.png' }, // 药房
+  { type: 'image', value: 'material', value: './image/module/material.png' }, // 物资
+  { type: 'image', value: 'nurse', value: './image/module/nurse.png' }, // 输液护士 .png
+  { type: 'image', value: 'inspect', value: './image/module/inspect.png' }, // 检验
+  { type: 'image', value: 'cailiao', value: './image/module/cailiao.png' }, // 材料
+  { type: 'image', value: 'information', value: './image/module/information.png' }, // 信息科
+  { type: 'image', value: 'information', value: './image/module/information.png' }, // 信息科
+  { type: 'image', value: 'chinmedica', value: './image/module/chinmedica.png' }, // 中药
 ]
 
 // 登录页面配置
