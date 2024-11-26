@@ -147,12 +147,16 @@
 
       // 是否设置单独行验证规则
       const formattRules = (item: any) => {
-        let rules =
-          item.subOptions?.rules || item.required
-            ? [{ required: true, trigger: ['change', 'blur'], message: `${item.label}不能为空` }]
-            : null
+        let isRequired = item.required ? [{ required: true, trigger: ['change', 'blur'], message: `${item.label}不能为空` }] : []
+        let isRules = item.subOptions?.rules || []
+        // let rules =
+        //   item.subOptions?.rules || item.required
+        //     ? [{ required: true, trigger: ['change', 'blur'], message: `${item.label}不能为空` }]
+        //     : null
+        // return rules
+        let res = isRequired.concat(isRules)
 
-        return rules
+        return res.length ? res : null
       }
 
       function resetFields() {
