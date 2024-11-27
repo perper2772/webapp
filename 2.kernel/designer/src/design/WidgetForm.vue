@@ -17,9 +17,64 @@
         :group="{ name: 'form-design' }"
         :list="widgetForm.list"
         @add="handleMoveAdd"
+        @end="positionMoveEnd"
+        @start="positionMoveStart"
       >
         <template #item="{ element, index }">
-          <transition-group name="fade" tag="div">
+          <transition-group
+            name="fade"
+            tag="div"
+            v-if="element.type === 'position'"
+            style="display: inline-block; position: absolute"
+            :style="{
+              width: element.options.width,
+              'min-height': element.options.height,
+              top: element.options.top,
+              left: element.options.left,
+            }"
+            :gutter="element.options.gutter ?? 0"
+            :justify="element.options.justify"
+            :align="element.options.align"
+            class="widget-col widget-view"
+            :class="{ active: widgetFormSelect?.key === element.key }"
+            @click="handleItemClick(element)"
+          >
+            <template v-for="(col, colIndex) of element.columns" :key="colIndex">
+              <Draggable
+                class="widget-col-list"
+                item-key="key"
+                ghostClass="ghost"
+                handle=".drag-widget"
+                :animation="200"
+                :group="{ name: 'form-design' }"
+                :no-transition-on-drag="true"
+                :list="col.list"
+                @add="positionMoveAdd($event, element, colIndex)"
+              >
+                <template #item="{ element, index }">
+                  <transition-group name="fade" tag="div">
+                    <ElWidgetFormItem
+                      v-if="element.key"
+                      :key="element.key"
+                      :element="element"
+                      :config="widgetForm.config"
+                      :selectWidget="widgetFormSelect"
+                      @click.stop="handleItemClick(element)"
+                      @copy="handleCopyClick(index, col.list)"
+                      @delete="handleDeleteClick(index, col.list)"
+                    />
+                  </transition-group>
+                </template>
+              </Draggable>
+            </template>
+            <div class="widget-view-action widget-col-action" v-if="widgetFormSelect?.key === element.key">
+              <SvgIcon iconClass="delete" @click.stop="handleDeleteClick(index, widgetForm.list)" />
+            </div>
+            <div class="widget-view-drag widget-col-drag" v-if="widgetFormSelect?.key === element.key">
+              <SvgIcon iconClass="move" className="drag-widget" />
+            </div>
+          </transition-group>
+          <transition-group name="fade" tag="div" v-else>
             <template v-if="element.type === 'grid'">
               <el-row
                 class="widget-col widget-view"
@@ -203,8 +258,11 @@
 
       const handleMoveAdd = (event: any) => {
         console.log('流程引擎流程引擎流程引擎', event)
+        if (event.item._underlying_vm_.type == 'position') {
+          event.item._underlying_vm_.options.top = event.originalEvent.offsetY + 'px'
+          event.item._underlying_vm_.options.left = event.originalEvent.offsetX + 'px'
+        }
         const { newIndex } = event
-
         const key = v4().replaceAll('-', '')
         const list = JSON.parse(JSON.stringify(props.widgetForm.list))
 
@@ -237,7 +295,18 @@
 
         context.emit('update:widgetFormSelect', list[newIndex])
       }
-
+      const positionMoveAdd = (event: any, row: any, index: string | number | symbol) => {
+        console.log('position...add', event, row, index)
+      }
+      const positionMoveStart = (event: any) => {
+        console.log('position..start', event)
+      }
+      const positionMoveEnd = (event: any) => {
+        if (event.item._underlying_vm_.type == 'position') {
+          event.item._underlying_vm_.options.top = event.originalEvent.offsetY + 'px'
+          event.item._underlying_vm_.options.left = event.originalEvent.offsetX + 'px'
+        }
+      }
       const handleColMoveAdd = (event: any, row: any, index: string | number | symbol) => {
         console.log('listlistlistlistlistlistlist', event)
         const { newIndex, oldIndex, item } = event
@@ -281,6 +350,9 @@
         handleDeleteClick,
         handleMoveAdd,
         handleColMoveAdd,
+        positionMoveAdd,
+        positionMoveStart,
+        positionMoveEnd,
       }
     },
   })

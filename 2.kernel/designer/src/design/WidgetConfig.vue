@@ -1,10 +1,10 @@
 <template>
   <el-form label-position="top" v-if="data" :key="data.key">
-    <el-form-item label="字段标识" v-if="data.type !== 'grid'">
+    <el-form-item label="字段标识" v-if="data.type !== 'grid' && data.type !== 'position'">
       <el-input v-model="data.model" />
     </el-form-item>
 
-    <el-form-item label="标题" v-if="data.type !== 'grid'">
+    <el-form-item label="标题" v-if="data.type !== 'grid' && data.type !== 'position'">
       <el-input v-model="data.label" />
     </el-form-item>
 
