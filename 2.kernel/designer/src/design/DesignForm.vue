@@ -168,7 +168,7 @@
       },
       layoutFields: {
         type: Array as PropType<Array<string>>,
-        default: () => ['grid'],
+        default: () => ['grid', 'position'],
       },
     },
     setup() {
