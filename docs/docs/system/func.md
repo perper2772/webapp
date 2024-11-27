@@ -100,16 +100,6 @@ DecryptB64(textString)
 
 ## 系统 feedback 模块
 
-### `message`消息提示
-
-参数一：`msg`提示内容，字符串，必传
-
-参数二：`type`类型，默认`success`，可选值：`success`、`warning`、`error`等
-
-```js
-message('提示信息', 'warning')
-```
-
 ### `confirm`确认框
 
 参数一：`text`提示内容，字符串，必传

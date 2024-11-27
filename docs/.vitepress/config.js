@@ -63,6 +63,10 @@ export default defineConfig({
               text: '弹框',
               link: '/components/vwindow/vwindow.md',
             },
+            {
+              text: '通用方法',
+              link: '/components/utils/index.md',
+            },
           ],
         },
         {

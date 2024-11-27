@@ -1,14 +1,41 @@
 import { ElMessageBox, ElMessage, ElNotification } from 'element-plus'
 
-export const message = function (msg: any, type?: any = 'success') {
+export enum MessageType {
+  success = 'success',
+  warning = 'warning',
+  info = 'info',
+  error = 'error',
+}
+
+interface MessageParams {
+  msg: any
+  type?: MessageType
+}
+
+export const message = function (msg: String, type: String = MessageType.success) {
   // 成功时默认显示3秒，失败时手动关闭
-  const duration = type === 'success' ? 3000 : 0
-  ElMessage({
-    showClose: true,
-    message: msg || '消息',
-    type: type,
-    duration,
-  })
+  const duration = type === MessageType.success ? 3000 : 0
+
+  if (type === MessageType.success || type === MessageType.info) {
+    ElMessage({
+      type: type,
+      dangerouslyUseHTMLString: true,
+      customClass: 'tip-message-box',
+      message: `${msg}`,
+    })
+  } else {
+    ElMessage({
+      showClose: true,
+      dangerouslyUseHTMLString: true,
+      type: type,
+      duration,
+      customClass: 'tip-message-box',
+      message: `<div>
+                  <div class="err-msg-header">提示</div>
+                  <div>${msg}</div>
+                </div>`,
+    })
+  }
 }
 export const confirm = function (text: string) {
   return ElMessageBox.confirm(text, '提示', {
