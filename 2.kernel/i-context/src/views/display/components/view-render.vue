@@ -49,7 +49,7 @@
 </template>
 <script setup>
   import { ref, computed, onBeforeUnmount, reactive, markRaw, watch, nextTick } from 'vue'
-  import { useViewStore, useAppStore } from '@e-hit/shared--stores'
+  import { useViewStore, useAppStore, useDictStore } from '@e-hit/shared--stores'
   import ViewMask from './view-mask.vue'
   import { VIcon } from '@e-hit/shared--modules'
   import microApp from '@micro-zoe/micro-app'
@@ -102,6 +102,7 @@
       route: '',
       router: '',
       menuKV: [],
+      dict: [],
     },
   })
 
@@ -129,6 +130,7 @@
     state.microData.router = router
     state.microData.menuKV = useViewStore().GET_KV()
     state.microData.routeJump = routeJump
+    state.microData.dict = useDictStore().GET_DICTS() // 字典
   }
 
   function renderComponent() {

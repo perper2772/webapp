@@ -26,6 +26,12 @@ const DictStore = defineStore({
       this.baseDict = list
     },
     GET_DICTS(): DictItem[] {
+      // 微前端调用
+      if (window.__MICRO_APP_ENVIRONMENT__) {
+        const { dict } = window.microApp.getData()
+        this.baseDict = dict
+        return dict
+      }
       return this.baseDict
     },
     GET_NAME(code: string): string | undefined {
