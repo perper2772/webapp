@@ -382,6 +382,19 @@
     background-position: 50%;
   }
 }
+
+.svg-icon {
+  width: 1.4rem;
+  height: 1.4rem;
+  font-size: 1.4rem;
+  color: rgb(121.3, 187.1, 255);
+  .el-icon,
+  svg {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+}
+
 .v-hit-designer *,
 .v-hit-designer :after,
 .v-hit-designer :before {

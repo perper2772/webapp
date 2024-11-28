@@ -1,14 +1,17 @@
 <template>
   <div v-if="isExternal" :style="styleExternalIcon" class="svg-external-icon svg-icon" v-on="$attrs" />
-  <svg v-else :class="svgClass" arig-hidden="true" v-on="$attrs">
-    <use :href="iconName" />
+  <!-- <v-icon v-else :value="iconName" class="svg-icon" /> -->
+  <img v-else :src="getSvgUrl()" alt="logo" class="svg-icon" />
+  <!-- <svg v-else :class="getSvgUrl()" arig-hidden="true" v-on="$attrs">
+    <use :href="getSvgUrl()" />
   </svg>
+  <v-icon /> -->
 </template>
 
 <script lang="ts">
   import { defineComponent, computed } from 'vue'
   import * as utils from '../utils'
-
+  // import { vIcon } from '@e-hit/shared--modules'
   export default defineComponent({
     name: 'SvgIcon',
     props: {
@@ -36,27 +39,18 @@
         '-webkit-mask': `url(${props.iconClass}) no-repeat 50% 50%`,
       }))
 
+      function getSvgUrl() {
+        // 请注意，这不包括子目录中的文件
+        return new URL(`../icons/svg/${props.iconClass}.svg`, import.meta.url).href
+      }
+
       return {
         isExternal,
         iconName,
         svgClass,
         styleExternalIcon,
+        getSvgUrl,
       }
     },
   })
 </script>
-
-<style lang="scss" scoped>
-  .svg-icon {
-    width: 1em;
-    height: 1em;
-    vertical-align: -0.15em;
-    fill: currentColor;
-    overflow: hidden;
-  }
-  .svg-external-icon {
-    background-color: currentColor;
-    mask-size: cover !important;
-    display: inline-block;
-  }
-</style>

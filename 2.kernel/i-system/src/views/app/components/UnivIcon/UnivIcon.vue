@@ -20,24 +20,7 @@
   </div>
 </template>
 <script setup>
-  import {
-    inject,
-    ref,
-    unref,
-    toRefs,
-    reactive,
-    defineComponent,
-    getCurrentInstance,
-    computed,
-    onBeforeMount, // 在组件挂载之前执行的函数
-    onMounted,
-    onBeforeUpdate, // 在组件修改之前执行的函数
-    onUpdated,
-    onBeforeUnmount, // 在组件卸载之前执行的函数
-    onUnmounted,
-    watch,
-    nextTick,
-  } from 'vue'
+  import { reactive, getCurrentInstance, onMounted, onUnmounted, watch } from 'vue'
   import { Icon } from '@vicons/utils'
   const { proxy } = getCurrentInstance()
   const _this = proxy

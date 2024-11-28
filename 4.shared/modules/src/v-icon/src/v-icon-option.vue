@@ -120,7 +120,7 @@
 
   onUnmounted(() => {})
 </script>
-<style rel="stylesheet/scss" lang="scss">
+<style lang="scss">
   .icon-option {
     display: flex;
     display: inline-flex;
