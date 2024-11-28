@@ -1,17 +1,11 @@
 <template>
   <div v-if="isExternal" :style="styleExternalIcon" class="svg-external-icon svg-icon" v-on="$attrs" />
-  <!-- <v-icon v-else :value="iconName" class="svg-icon" /> -->
   <img v-else :src="getSvgUrl()" alt="logo" class="svg-icon" />
-  <!-- <svg v-else :class="getSvgUrl()" arig-hidden="true" v-on="$attrs">
-    <use :href="getSvgUrl()" />
-  </svg>
-  <v-icon /> -->
 </template>
 
 <script lang="ts">
   import { defineComponent, computed } from 'vue'
   import * as utils from '../utils'
-  // import { vIcon } from '@e-hit/shared--modules'
   export default defineComponent({
     name: 'SvgIcon',
     props: {
