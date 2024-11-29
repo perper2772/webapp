@@ -1,6 +1,6 @@
 import { md5, EncryptB64, DecryptB64 } from './encrypt'
 import { guid } from './generate'
-import { dateformat, pointer, appointDay, dictName } from './format'
+import { dateformat, pointer, appointDay, dictName, numberToFixed } from './format'
 import { conv2Tree, filterTree, initTree, toNodeTree, formatNodeTree, tree2List } from './tree'
 import { setCookie, getCookie, delCookie, setSessionStorage, getSessionStorage, setLocalStorage, getLocalStorage } from './cookie'
 import {
@@ -40,6 +40,7 @@ export {
   tree2List,
   getType,
   isDef,
+  appointDay,
   isNumberStr,
   deepClone,
   getUrlParam,
@@ -53,4 +54,7 @@ export {
   IsIdCard,
   idCardToAge,
   birthdayToAge,
+  pointer,
+  numberToFixed,
+  dictName,
 }
