@@ -357,4 +357,22 @@ export const layoutComponents = [
       align: 'top',
     },
   },
+  {
+    label: '定位',
+    type: 'position',
+    columns: [
+      {
+        list: [],
+      },
+    ],
+    options: {
+      gutter: 0,
+      width: '400px',
+      height: '30px',
+      top: '500px',
+      left: '500px',
+      justify: 'start',
+      align: 'top',
+    },
+  },
 ]
