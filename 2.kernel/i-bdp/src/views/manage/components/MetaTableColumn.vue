@@ -151,7 +151,7 @@
   import { ref, toRefs, reactive, getCurrentInstance, defineComponent, onMounted, watch } from 'vue'
   //import {VWindow} from '@e-hit/shared--modules'
   import { JsonStore } from '@e-hit/shared--plugins'
-  //import {http,tool,func} from "@e-hit/shared--utils"
+  //import { http, tool, func, GET_LOGON } from '@e-hit/shared--utils';
 
   export default defineComponent({
     components: {},
@@ -475,7 +475,7 @@
       }
       InitDBAry()
       const Initializer = function () {
-        state.User = storage.GET_LOGON()
+        state.User = GET_LOGON()
         initTB()
         window.addEventListener('resize', function () {
           _this.resize()

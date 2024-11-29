@@ -51,7 +51,7 @@ export const autoResponse = async (response: AxiosResponse) => {
       //如从第三方跳转过来，则跳转回去
       // const { foreignToken } = storage.GET_ForeignLOGON()
       // if (foreignToken) {
-      //   const rileCode = storage.GET_LOGON()['ROLE.CODE']
+      //   const rileCode = GET_LOGON()['ROLE.CODE']
       //   const ourUrl = window.location.href //当前页面地址
       //   // window.location.href = httpSSO.URLSSO + '#/login' + '?client=' + rileCode + '&redirectUrl=' + ourUrl
       // }

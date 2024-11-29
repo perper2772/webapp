@@ -1,3 +1,4 @@
+import { useDictStore } from '@e-hit/shared--stores'
 export const dateformat = function (date: Date = new Date(), formatstr: string) {
   var result = ''
 
@@ -84,6 +85,10 @@ export const pointer = (obj, path = []) => {
   })
 }
 
+export const numberToFixed = (value, fixed = 2) => {
+  return isNumber(value) ? value.toFixed(fixed) : value
+}
+
 /**
  * 返回当前指定日期天数
  * @param num 指定天 1 1天前, -2 2天后
@@ -109,6 +114,6 @@ export const appointDay = (num = 0, startEnd = '', date = null) => {
  */
 export const dictName = (code) => {
   if (!code) return
-  // const DictStore = useDictStore()
-  // return DictStore.GET_NAME(code)
+  const DictStore = useDictStore()
+  return DictStore.GET_NAME(code)
 }
