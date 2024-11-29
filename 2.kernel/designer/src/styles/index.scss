@@ -11,6 +11,8 @@
     border-left: 1px solid #e0e0e0;
     border-right: 1px solid #e0e0e0;
     .btn-bar {
+      display: flex;
+      justify-content:space-between;
       height: 45px !important;
       line-height: 45px;
       font-size: 18px;
@@ -21,6 +23,17 @@
       .svg-icon {
         font-size: 16px;
         margin-right: 5px;
+      }
+    }
+    .flex-row {
+      display: flex;
+      align-items: center;
+      margin-right: 10px;
+      .el-checkbox {
+        margin: 0 0 0 15px;
+      }
+      :deep(.el-select) {
+        margin-left: 15px;
       }
     }
   }
