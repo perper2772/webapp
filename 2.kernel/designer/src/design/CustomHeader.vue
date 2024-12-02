@@ -10,25 +10,25 @@
       </el-button>
       <el-button v-if="$attrs.clearable" type="text" @click="$emit('clearable')">
         <template #icon>
-          <SvgIcon iconClass="clearable" />
+          <SvgIcon iconClass="Delete" />
         </template>
         清空
       </el-button>
       <el-button v-if="$attrs.preview" type="text" @click="$emit('preview')">
         <template #icon>
-          <SvgIcon iconClass="preview" />
+          <SvgIcon iconClass="View" />
         </template>
         预览
       </el-button>
       <el-button v-if="$attrs.generateJson" type="text" @click="$emit('generateJson')">
         <template #icon>
-          <SvgIcon iconClass="generate-json" />
+          <SvgIcon iconClass="Document" />
         </template>
         生成JSON
       </el-button>
       <el-button v-if="$attrs.generateCode" type="text" @click="$emit('generateCode')">
         <template #icon>
-          <SvgIcon iconClass="generate-code" />
+          <SvgIcon iconClass="DocumentChecked" />
         </template>
         生成代码
       </el-button>

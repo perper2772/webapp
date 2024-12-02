@@ -71,7 +71,7 @@
               <SvgIcon iconClass="delete" @click.stop="handleDeleteClick(index, widgetForm.list)" />
             </div>
             <div class="widget-view-drag widget-col-drag" v-if="widgetFormSelect?.key === element.key">
-              <SvgIcon iconClass="move" className="drag-widget" />
+              <SvgIcon iconClass="Rank" className="drag-widget" />
             </div>
           </transition-group>
           <transition-group name="fade" tag="div" v-else>
@@ -120,7 +120,7 @@
                 </div>
 
                 <div class="widget-view-drag widget-col-drag" v-if="widgetFormSelect?.key === element.key">
-                  <SvgIcon iconClass="move" className="drag-widget" />
+                  <SvgIcon iconClass="Rank" className="drag-widget" />
                 </div>
               </el-row>
             </template>
@@ -302,6 +302,7 @@
         console.log('position..start', event)
       }
       const positionMoveEnd = (event: any) => {
+        console.log('position..end', event)
         if (event.item._underlying_vm_.type == 'position') {
           event.item._underlying_vm_.options.top = event.originalEvent.offsetY + 'px'
           event.item._underlying_vm_.options.left = event.originalEvent.offsetX + 'px'

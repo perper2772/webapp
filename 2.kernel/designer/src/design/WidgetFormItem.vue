@@ -246,7 +246,7 @@
     </div>
 
     <div class="widget-view-drag" v-if="selectWidget?.key === element.key">
-      <SvgIcon iconClass="move" className="drag-widget" />
+      <SvgIcon iconClass="Rank" className="drag-widget" />
     </div>
   </div>
 </template>

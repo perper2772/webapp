@@ -1,6 +1,10 @@
 <template>
-  <div v-if="isExternal" :style="styleExternalIcon" class="svg-external-icon svg-icon" v-on="$attrs" />
-  <img v-else :src="getSvgUrl()" alt="logo" class="svg-icon" />
+  <!-- <div v-if="isExternal" :style="styleExternalIcon" class="svg-external-icon svg-icon" v-on="$attrs" />
+  <img  v-else :src="getSvgUrl()" alt="logo" class="svg-icon" /> -->
+  <el-icon v-if="isExternal" style="" class="svg-external-icon svg-icon"><Rank /></el-icon>
+  <el-icon v-else class="svg-icon">
+    <component :is="iconName" />
+  </el-icon>
 </template>
 
 <script lang="ts">
@@ -20,7 +24,7 @@
     },
     setup(props) {
       const isExternal = computed(() => utils.isExternal(props.iconClass))
-      const iconName = computed(() => `#icon-${props.iconClass}`)
+      const iconName = computed(() => `${props.iconClass}`)
       const svgClass = computed(() => {
         if (props.className) {
           return `svg-icon ${props.className}`
@@ -35,7 +39,8 @@
 
       function getSvgUrl() {
         // 请注意，这不包括子目录中的文件
-        return new URL(`../icons/svg/${props.iconClass}.svg`, import.meta.url).href
+        // return new URL(`../icons/svg/${props.iconClass}.svg`, import.meta.url).href
+        return props.iconClass
       }
 
       return {
