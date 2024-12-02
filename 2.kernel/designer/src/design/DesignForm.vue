@@ -71,7 +71,11 @@
             </ElCustomHeader>
             <el-main
               :class="{ 'widget-empty': widgetForm.list }"
-              :style="{ width: pageWidth + 'mm', height: pageHeight + 'mm', margin: 'auto' }"
+              :style="{
+                width: pageWidth == 0 ? '' : pageWidth + 'mm',
+                height: pageHeight == 0 ? '' : pageHeight + 'mm',
+                margin: 'auto',
+              }"
             >
               <ElWidgetForm ref="widgetFormRef" v-model:widgetForm="widgetForm" v-model:widgetFormSelect="widgetFormSelect" />
             </el-main>
@@ -248,13 +252,13 @@
       })
       // 初始化默认选中纸张信息
       let checkedPaper = reactive({
-        pageWidth: 210, // A4纸张宽度 （单位：毫米）
-        pageHeight: 297, // A4纸张高度 （单位：毫米）
+        pageWidth: 0, // A4纸张宽度 （单位：毫米）
+        pageHeight: 0, // A4纸张高度 （单位：毫米）
         pageOrientation: 1, // 打印方向：1-纵向，2-横向
         pageName: 'A4', // 纸张名称
         pageNumberSite: '', // 纸张页码显示位置以及显示不显示
         paperName: [
-          { value: 'A4', label: 'A4', className: 'active' },
+          { value: 'A4', label: 'A4', className: '' },
           { value: 'A5', label: 'A5', className: '' },
           { value: '自定义纸张大小', label: 'custom', className: '' },
         ],
