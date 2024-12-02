@@ -223,7 +223,7 @@
         </template>
 
         <div style="margin-top: 5px">
-          <el-button type="text" @click="handleInsertOption">添加选项</el-button>
+          <el-button link @click="handleInsertOption">添加选项</el-button>
         </div>
       </template>
     </el-form-item>
@@ -334,13 +334,13 @@
         </Draggable>
 
         <div>
-          <el-button type="text" @click="handleInsertColumn"> 添加列 </el-button>
+          <el-button link @click="handleInsertColumn"> 添加列 </el-button>
         </div>
       </el-form-item>
 
       <el-form-item label="垂直对齐方式">
         <el-radio-group v-model="data.options.align">
-          <el-radio-button label="top">顶部对齐</el-radio-button>
+          <el-radio-button value="top">顶部对齐</el-radio-button>
           <el-radio-button label="middle">居中对齐</el-radio-button>
           <el-radio-button label="bottom">底部对齐</el-radio-button>
         </el-radio-group>

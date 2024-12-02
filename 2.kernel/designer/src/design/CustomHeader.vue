@@ -2,31 +2,31 @@
   <el-header class="btn-bar">
     <slot></slot>
     <div class="btn-bar-dispose">
-      <el-button v-if="$attrs.uploadJson" type="text" @click="$emit('uploadJson')">
+      <el-button v-if="$attrs.uploadJson" link @click="$emit('uploadJson')">
         <template #icon>
           <SvgIcon iconClass="upload" />
         </template>
         导入JSON
       </el-button>
-      <el-button v-if="$attrs.clearable" type="text" @click="$emit('clearable')">
+      <el-button v-if="$attrs.clearable" link @click="$emit('clearable')">
         <template #icon>
           <SvgIcon iconClass="Delete" />
         </template>
         清空
       </el-button>
-      <el-button v-if="$attrs.preview" type="text" @click="$emit('preview')">
+      <el-button v-if="$attrs.preview" link @click="$emit('preview')">
         <template #icon>
           <SvgIcon iconClass="View" />
         </template>
         预览
       </el-button>
-      <el-button v-if="$attrs.generateJson" type="text" @click="$emit('generateJson')">
+      <el-button v-if="$attrs.generateJson" link @click="$emit('generateJson')">
         <template #icon>
           <SvgIcon iconClass="Document" />
         </template>
         生成JSON
       </el-button>
-      <el-button v-if="$attrs.generateCode" type="text" @click="$emit('generateCode')">
+      <el-button v-if="$attrs.generateCode" link @click="$emit('generateCode')">
         <template #icon>
           <SvgIcon iconClass="DocumentChecked" />
         </template>

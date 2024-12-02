@@ -252,9 +252,7 @@
       </a>
     </template>
     <template v-if="element.type === 'download'">
-      <el-button style="margin-top: -4px" type="text" @click="download(element.options.defaultValue, element.label)">
-        下载
-      </el-button>
+      <el-button style="margin-top: -4px" link @click="download(element.options.defaultValue, element.label)"> 下载 </el-button>
     </template>
 
     <template v-if="element.type === 'cascader'">

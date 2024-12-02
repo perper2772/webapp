@@ -46,6 +46,7 @@ export const basicComponents = [
   {
     label: '单行文本',
     type: 'input',
+    modulePath: '../v_modules/v-input.vue',
     options: {
       width: '100%',
       defaultValue: '',
