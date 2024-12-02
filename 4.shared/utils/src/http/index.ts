@@ -5,6 +5,7 @@ import { GET_TOKEN_KEY } from '../func/storage'
 import { ElMessage } from 'element-plus'
 import { AutoAxiosRequestConfig, Result, ErrorCodes, AutoConfig } from './http.d'
 import * as Qs from 'qs'
+import { message } from '../tool'
 
 // 1、根据当前请求信息生成请求key
 function generateReqKey(config) {
@@ -105,14 +106,10 @@ export class http {
         }
         const Status = error?.response?.status || 0
 
-        const message = errorMsg[Status] || `${error.message}`
+        const MSG = errorMsg[Status] || `${error.message}`
         // 这里错误消息可以使用全局弹框展示出来
         // 这里是AxiosError类型，所以一般我们只reject我们需要的响应即可
-        ElMessage({
-          type: 'error',
-          message: `${message}`,
-          duration: 5000,
-        })
+        message(MSG, 'error')
         return Promise.reject(error.response)
       }
     )
