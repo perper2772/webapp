@@ -1,6 +1,8 @@
 <template>
   <div class="widget-item-container">
-    <component :is="component" :module="element"></component>
+    <el-form-item :label="element.label">
+      <component :is="component" :module="element"></component>
+    </el-form-item>
 
     <div class="widget-view-action" v-if="selectWidget?.key === element.key">
       <SvgIcon iconClass="copy" @click.stop="$emit('copy')" />
