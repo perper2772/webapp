@@ -1,8 +1,8 @@
 <template>
   <!-- <div v-if="isExternal" :style="styleExternalIcon" class="svg-external-icon svg-icon" v-on="$attrs" />
   <img  v-else :src="getSvgUrl()" alt="logo" class="svg-icon" /> -->
-  <el-icon v-if="isExternal" style="" class="svg-external-icon svg-icon"><Rank /></el-icon>
-  <el-icon v-else class="svg-icon">
+  <el-icon v-if="isExternal" style="" class="svg-external-icon svg-icon" :class="svgClass"><Rank /></el-icon>
+  <el-icon v-else class="svg-icon" :class="svgClass">
     <component :is="iconName" />
   </el-icon>
 </template>
