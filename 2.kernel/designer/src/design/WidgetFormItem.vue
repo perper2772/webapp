@@ -15,7 +15,7 @@
 </template>
 
 <script lang="ts">
-  import { defineAsyncComponent, defineComponent, PropType } from 'vue'
+  import { defineAsyncComponent, defineComponent, inject, markRaw, PropType, ref } from 'vue'
   import SvgIcon from '../components/SvgIcon.vue'
   import RichTextEditor from '../components/RichTextEditor.vue'
   import { WidgetForm } from '../config/element'
@@ -41,10 +41,16 @@
     },
     emits: ['copy', 'delete'],
     setup(props) {
-      console.log('element', props.element)
+      const Modules = inject('Modules')
+      const component = ref()
 
-      const component = defineAsyncComponent(() => import(props.element.modulePath))
-      console.log('v-input.vue', component)
+      if (typeof props.element.modulePath === 'string') {
+        const path = `../v_modules/${props.element.modulePath}`
+
+        Modules[path]().then((mod) => {
+          component.value = markRaw(mod.default)
+        })
+      }
       return {
         component,
       }
