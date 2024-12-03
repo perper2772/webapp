@@ -1,0 +1,12 @@
+{
+  "name": "@v-hci/i-const-deploy",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "npm-run-all --parallel dev-main dev-child:*",
+    "dev-main": "vite",
+    "dev-child:base": "pnpm --dir ../../3.project/i-hos-base run dev",
+    "build": "vite build",
+    "preview": "vite preview"
+  }
+}
