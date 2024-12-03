@@ -427,7 +427,7 @@
 </template>
 
 <script lang="ts">
-  import { defineComponent, ref, watch, markRaw, inject } from 'vue'
+  import { defineComponent, defineAsyncComponent, ref, watch, markRaw, inject } from 'vue'
   import Draggable from 'vuedraggable'
   import SvgIcon from '../components/SvgIcon.vue'
 
@@ -457,10 +457,15 @@
           if (props.select && typeof props.select.modulePath === 'string') {
             const fileName = props.select.modulePath?.split('.') || []
             const path = `../widgetConfig/${fileName[0]}_config.vue`
-            if (ModulesConfig[path]) {
-              ModulesConfig[path]().then((mod) => {
-                component.value = markRaw(mod.default)
-              })
+            // 开发环境直接本地动态引入
+            if (import.meta.env.DEV) {
+              component.value = markRaw(defineAsyncComponent(() => import(path)))
+            } else {
+              if (ModulesConfig[path]) {
+                ModulesConfig[path]().then((mod) => {
+                  component.value = markRaw(mod.default)
+                })
+              }
             }
           }
         }
