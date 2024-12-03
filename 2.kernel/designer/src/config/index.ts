@@ -65,6 +65,7 @@ export const basicComponents = [
   {
     label: '密码框',
     type: 'password',
+    modulePath: 'v_input.vue',
     options: {
       width: '100%',
       defaultValue: '',
@@ -84,12 +85,13 @@ export const basicComponents = [
   {
     label: '多行文本',
     type: 'textarea',
+    modulePath: 'v_input.vue',
     options: {
       width: '100%',
       defaultValue: '',
       placeholder: '',
       maxlength: null,
-      rows: 4,
+      rows: 3,
       autosize: false,
       showWordLimit: false,
       disabled: false,
@@ -101,9 +103,11 @@ export const basicComponents = [
   {
     label: '计数器',
     type: 'number',
+    modulePath: 'v_inputNumber.vue',
     options: {
-      width: '',
+      width: '100%',
       defaultValue: 0,
+      placeholder: '',
       min: 0,
       max: 100,
       step: 1,
