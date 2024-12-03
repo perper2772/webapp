@@ -4,11 +4,8 @@
     <div class="logo—wrapper flex-row">
       <!-- <el-image class="logo" :src="state.logo"></el-image> -->
       <div class="title flex-column">
-        <!-- <span style="display: inline-block; text-align: center">{{ state.vname }}</span>
-        <span style="display: inline-block; font-size: 16px; margin-top: 5px">{{ state.vname_sub }}</span> -->
-        <div style="height: 5vh; width: 18vw">
-          <img :src="state.loginlogo" style="width: 100%" alt="" />
-        </div>
+        <span style="display: inline-block">{{ state.vname }}</span>
+        <span style="display: inline-block; font-size: 17px; margin-top: 5px">{{ state.vname_sub }}</span>
       </div>
     </div>
     <!-- 轮播背景 -->
@@ -34,6 +31,8 @@
           type="text"
           v-model="state.form.USER_CODE"
           placeholder="账号"
+          @change="getName"
+          @keyup.enter.prevent="getName"
           v-focus="state.foucs === 1"
         >
           <template #append>
@@ -48,7 +47,7 @@
           v-model="state.form.USER_PWD"
           clearable
           placeholder="密码"
-          @blur="handlePsw"
+          @change="handlePsw"
           @keyup.enter.prevent="handlePsw"
           v-focus="state.foucs === 2"
         />
@@ -59,7 +58,7 @@
           v-model:inputlabel="state.filterText"
           v-loading="state.listloading"
           :focusQuery="false"
-          placeholder="部门-角色"
+          placeholder="科室-角色"
           input-size="default"
           :fields="['accId', 'roleName']"
           :row-key="'accId'"
@@ -69,10 +68,10 @@
           class="logon-roles"
           autoSelect
           :columns="[
-            { prop: 'deptName', title: '部门', width: '120' },
+            { prop: 'deptName', title: '科室', width: '120' },
             { prop: 'empName', title: '姓名', width: '60' },
             { prop: 'roleName', title: '角色', width: '' },
-            // { prop: 'orgName', title: '组织' },
+            { prop: 'orgName', title: '组织' },
           ]"
           pagination
           :request-event="['change', 'enter']"
@@ -117,7 +116,6 @@
     bgAry: APP_GLOBAL.CAROUSEL,
     formIcon: APP_GLOBAL.APP_LOGIN_ICON,
     fromLogo: APP_GLOBAL.CONFIG.APP_NAME_ICON,
-    loginlogo: APP_GLOBAL.CONFIG.APP_LOGIN_LOGO,
     cookieUser: false,
     loading: false,
     TOKEN: '',
@@ -150,7 +148,7 @@
 
   function nextAndPrvData(row) {
     state.accId = row.accId
-    state.filterText = row.deptName
+    state.filterText = row.roleName
     state.UA_Ary_Row = row
   }
 
@@ -188,19 +186,18 @@
       clearLoginRule()
     }
   }
-
   const handlePsw = (type) => {
-    // if (!state.form.USER_CODE) {
-    //   state.foucs = 1
-    // } else if (!state.form.USER_PWD) {
-    //   state.foucs = 2
-    // }
-    // // 当输入账号时聚焦，输入密码时查询列表
-    // if (type == 'name' && state.form.USER_CODE) {
-    //   state.foucs = 2
-    // } else {
-    getRoleList()
-    // }
+    if (!state.form.USER_CODE) {
+      state.foucs = 1
+    } else if (!state.form.USER_PWD) {
+      state.foucs = 2
+    }
+    // 当输入账号时聚焦，输入密码时查询列表
+    if (type == 'name' && state.form.USER_CODE) {
+      state.foucs = 2
+    } else {
+      getRoleList()
+    }
     nextTick(() => {
       state.foucs = null
     })
@@ -209,7 +206,6 @@
     const url = APP_GLOBAL.API['BASE']['before-role-list-query']
     if (state.form.USER_PWD && state.form.USER_CODE) {
       const params = {
-        accId: 0,
         loginName: state.form.USER_CODE,
         loginPassword: EncryptB64(state.form.USER_PWD),
       }
@@ -219,8 +215,6 @@
         .then((response) => {
           state.foucs = 3
           if (response.code === 'KZ0000') {
-            console.log(response.data)
-
             state.UA_Ary = response.data
             state.accId = state.UA_Ary[0].accId
             state.filterText = state.UA_Ary[0].roleName
@@ -271,8 +265,10 @@
           state.USER = data
           // state.ACCESS = data.ACCESS
           // const DefAccess = GET_DEFAULT_UA(state.ACCESS)
+
           state.LOGON = UA_FORMAT({ ...state.USER, accId: state.accId }, true)
-          state.filterText = state.LOGON['DEP.NAME'] + '-' + state.LOGON['ROLE.NAME']
+
+          state.filterText = state.LOGON['DEP.NAME']
           state.loading = false
           resolve(state.LOGON)
         })
@@ -387,14 +383,12 @@
     position: relative;
     background-color: #eaedf4;
   }
-
   .logo—wrapper {
     position: absolute;
     top: 60px;
     left: 60px;
     z-index: 100;
   }
-
   .logo {
     width: auto;
     height: 40px;
@@ -411,13 +405,12 @@
   .carousel {
     flex: 1;
   }
-
   .carousel-bg {
     width: 100%;
     height: 100%;
     background-repeat: no-repeat;
     background-position: center center;
-    background-size: 100% 100%;
+    background-size: cover;
   }
 
   .login-wrapper {
@@ -440,7 +433,6 @@
     left: 50%;
     transform: translate(-50%, -50%);
   }
-
   .login-title {
     width: 260px;
     height: 40px;
@@ -449,7 +441,6 @@
     background-position: 0 center;
     margin-bottom: 30px;
   }
-
   .login_input {
     background-repeat: no-repeat;
     background-size: 12px;
@@ -458,7 +449,6 @@
     margin-bottom: 20px;
     border-radius: 4px;
     padding: 4px;
-
     :deep(.el-input-group__append) {
       box-shadow: none;
     }
@@ -485,18 +475,15 @@
     font-size: 14px;
     margin-bottom: 8px;
   }
-
   :deep(.el-button) {
     padding: 21px !important;
     margin-top: 20px;
     background: #3761f5 !important;
     border: none;
   }
-
   :deep(.el-checkbox__input.is-checked + .el-checkbox__label) {
     color: #3761f5 !important;
   }
-
   :deep(.el-checkbox__input.is-checked .el-checkbox__inner) {
     color: #3761f5 !important;
   }
