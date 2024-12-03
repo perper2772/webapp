@@ -1,0 +1,12 @@
+{
+  "name": "@v-hci/i-workflow-deploy",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "npm-run-all --parallel dev-main dev-child:*",
+    "dev-main": "vite",
+    "dev-child:workflow": "pnpm --dir ../../3.project/workflow run dev",
+    "build": "vite build",
+    "preview": "vite preview"
+  }
+}
