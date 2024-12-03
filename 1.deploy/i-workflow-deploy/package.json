@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "npm-run-all --parallel dev-main dev-child:*",
     "dev-main": "vite",
-    "dev-child:base": "pnpm --dir ../../3.project/i-hos-base run dev",
+    "dev-child:workflow": "pnpm --dir ../../3.project/workflow run dev",
     "build": "vite build",
     "preview": "vite preview"
   }

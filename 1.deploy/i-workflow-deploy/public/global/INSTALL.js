@@ -83,34 +83,13 @@ APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
   'basis--i-context': 'http://localhost:3080',
   'demo--i-test': 'http://localhost:3081',
-  'i-hos-base': 'http://localhost:3098',
-  'i-emr': 'http://localhost:3099',
-  'i-hos-dts': 'http://localhost:3068', // 医生工作站
-  'i-hos-nurse': 'http://localhost:3069', // 护士工作站
-  'i-hos-pharmacy': 'http://localhost:3070', // 药房药库
-  'i-hos-bill': 'http://localhost:3071', // 账单计费
-  'i-hos-pay': 'http://localhost:3072', // 支付
-  'i-hos-material': 'http://localhost:3074', // 材料
-  'i-hos-report': 'http://localhost:3075', // 报表
-  'i-hos-path': 'http://localhost:3076', // 临床路径
-  'i-hos-peis': 'http://localhost:3077', // 体检
+  workflow: 'http://localhost:3098',
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {
   'basis--i-context': 'http://localhost:4004',
   'demo--i-test': 'http://localhost:4005',
-  'i-his': 'http://192.168.110.90/base/hos/',
-  'i-emr': 'http://192.168.110.90/cadev/',
-  'i-hos-base': 'http://192.168.110.90/dev/webapp/i-hos-base',
-  'i-hos-dts': 'http://192.168.110.90/dev/webapp/i-hos-dts',
-  'i-hos-nurse': 'http://192.168.110.90/dev/webapp/i-hos-nurse',
-  'i-hos-pharmacy': 'http://192.168.110.90/dev/webapp/i-hos-pharmacy',
-  'i-hos-bill': 'http://192.168.110.90/dev/webapp/i-hos-bill',
-  'i-hos-pay': 'http://192.168.110.90/dev/webapp/i-hos-pay',
-  'i-hos-material': 'http://192.168.110.90/dev/webapp/i-hos-material',
-  'i-hos-report': 'http://192.168.110.90/dev/webapp/i-hos-report',
-  'i-hos-path': 'http://192.168.110.90/dev/webapp/i-hos-path',
-  'i-hos-peis': 'http://192.168.110.90/dev/webapp/i-hos-peis',
+  workflow: 'http://192.168.110.90/dev/webapp/workflow',
 }
 //注册全局方法
 APP_GLOBAL.FUNC = {}
