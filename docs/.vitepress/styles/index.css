@@ -12,8 +12,16 @@
 .demo-block .meta {
   background-color: var(--vp-code-block-bg);
 }
+html {
+  color: red;
+}
 html.dark {
-  --vp-code-block-bg: var(--vp-code-block-bg);
+  /*--vp-code-block-bg: var(--vp-code-block-bg);*/
+  background: #3c3c43c7;
+}
+
+.vp-doc div[class*='language-'] {
+  background: #3c3c43c7;
 }
 
 .vp-doc {

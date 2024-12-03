@@ -86,3 +86,22 @@
   --bg-color-soft: #242424;
   --bg-color-mute: #2c2c2c;
 }
+
+
+.vp-doc div[class*='language-'] {
+  background:  rgb(245,247,250);
+}
+
+.vp-doc [class*='language-'] code {
+  color: var(--vp-c-black);
+}
+
+.VPNav, .VPNavBar .container .VPNavBar.fill {
+  background-image: radial-gradient(transparent 1px, white 1px);
+  background-size: 4px 4px;
+  backdrop-filter: saturate(50%) blur(4px);
+  -webkit-backdrop-filter: saturate(50%) blur(4px);
+}
+.VPNavBar.has-sidebar .content-body , .VPNavBar.fill .content-body {
+  background: transparent!important;
+}
