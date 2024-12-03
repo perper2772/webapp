@@ -1,5 +1,5 @@
 {
-  "name": "@v-hci/i-const-deploy",
+  "name": "@v-hci/i-workflow-deploy",
   "private": true,
   "version": "0.0.0",
   "scripts": {

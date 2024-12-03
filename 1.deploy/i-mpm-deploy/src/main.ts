@@ -3,7 +3,7 @@ import App from './App.vue'
 import '@/styles/index.scss'
 
 // 引入框架基本样式
-// import '@e-hci/kernel--i-context'
+// import '@e-hit/kernel--i-context'
 
 //依赖安装
 import install from './install'
