@@ -49,6 +49,11 @@ const router = createRouter({
       name: 'ViewWindow',
       component: ViewWindow,
     },
+    {
+      path: '/vdesigner', //新窗口需要一个能匹配的路由
+      name: 'vdesigner',
+      component: () => import('./designer.vue'),
+    },
   ],
 })
 

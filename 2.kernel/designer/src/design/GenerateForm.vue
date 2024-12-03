@@ -32,6 +32,28 @@
             </el-col>
           </el-row>
         </template>
+        <template v-if="element.type === 'position'">
+          <div
+            style="display: inline-block; position: absolute"
+            :style="{
+              width: element.options.width,
+              'min-height': element.options.height,
+              top: element.options.top,
+              left: element.options.left,
+            }"
+          >
+            <template v-for="(col, colIndex) of element.columns" :key="colIndex">
+              <GenerateFormItem
+                v-for="colItem of col.list"
+                :model="model"
+                :key="colItem.key"
+                :element="colItem"
+                :config="data.config"
+                :disabled="disabled"
+              />
+            </template>
+          </div>
+        </template>
         <GenerateFormItem
           v-else
           :model="model"
