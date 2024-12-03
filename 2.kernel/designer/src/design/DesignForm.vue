@@ -150,7 +150,7 @@
 </template>
 
 <script lang="ts">
-  import { defineComponent, reactive, PropType, toRefs, watchEffect } from 'vue'
+  import { defineComponent, reactive, PropType, toRefs, watchEffect, provide } from 'vue'
   import { ElMessage } from 'element-plus'
   import { defaultsDeep } from 'lodash'
   import CodeEditor from '../components/CodeEditor.vue'
@@ -379,6 +379,12 @@
 
       const clear = () => handleClearable()
 
+      // 组件
+      const Modules = import.meta.glob('../v_modules/**/**.vue')
+      provide('Modules', Modules)
+      // 配置
+      const ModulesConfig = import.meta.glob('../widgetConfig/**/**.vue')
+      provide('ModulesConfig', ModulesConfig)
       return {
         ...toRefs(state),
         ...toRefs(checkedPaper),

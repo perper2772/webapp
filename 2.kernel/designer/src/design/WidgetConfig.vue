@@ -420,11 +420,14 @@
         </el-form-item>
       </template>
     </template>
+
+    <!--  自定义配置项  -->
+    <component :is="component" :module="select"></component>
   </el-form>
 </template>
 
 <script lang="ts">
-  import { defineComponent, ref, watch } from 'vue'
+  import { defineComponent, ref, watch, markRaw, inject } from 'vue'
   import Draggable from 'vuedraggable'
   import SvgIcon from '../components/SvgIcon.vue'
 
@@ -443,9 +446,22 @@
     setup(props, context) {
       const data = ref<any>(props.select)
 
+      // 配置文件
+      const ModulesConfig = inject('ModulesConfig')
+      const component = ref()
+
       watch(
         () => props.select,
-        (val) => (data.value = val)
+        (val) => {
+          data.value = val
+          if (props.select && typeof props.select.modulePath === 'string') {
+            const fileName = props.select.modulePath?.split('.') || []
+            const path = `../widgetConfig/${fileName[0]}_config.vue`
+            ModulesConfig[path]().then((mod) => {
+              component.value = markRaw(mod.default)
+            })
+          }
+        }
       )
 
       watch(data, (val) => context.emit('update:select', val), { deep: true })
@@ -506,6 +522,7 @@
         handleOptionsRemove,
         handleSliderModeChange,
         handleSelectModeChange,
+        component,
       }
     },
   })
