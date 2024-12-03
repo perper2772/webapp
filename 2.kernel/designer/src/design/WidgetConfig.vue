@@ -457,9 +457,11 @@
           if (props.select && typeof props.select.modulePath === 'string') {
             const fileName = props.select.modulePath?.split('.') || []
             const path = `../widgetConfig/${fileName[0]}_config.vue`
-            ModulesConfig[path]().then((mod) => {
-              component.value = markRaw(mod.default)
-            })
+            if (ModulesConfig[path]) {
+              ModulesConfig[path]().then((mod) => {
+                component.value = markRaw(mod.default)
+              })
+            }
           }
         }
       )
