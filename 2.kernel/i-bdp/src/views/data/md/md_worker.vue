@@ -182,7 +182,7 @@
               </el-row>
             </el-form-item>
 
-            <el-form-item label-width="0px">
+            <!-- <el-form-item label-width="0px">
               <el-row style="width: 100%">
                 <el-col :span="24">
                   <el-form-item label="手术级别" prop="empSurgeryLevel">
@@ -214,8 +214,8 @@
                 </el-col>
                 <el-col :span="24"></el-col>
               </el-row>
-            </el-form-item>
-            <el-form-item label="处方权">
+            </el-form-item> -->
+            <!-- <el-form-item label="处方权">
               <el-row style="width: 100%">
                 <el-col :span="6">
                   <el-form-item prop="empIsMedicinalHerbPrescription">
@@ -290,8 +290,8 @@
                   </el-form-item>
                 </el-col>
               </el-row>
-            </el-form-item>
-            <el-row style="width: 100%">
+            </el-form-item> -->
+            <!-- <el-row style="width: 100%">
               <el-form-item label="医嘱模版权限" prop="templateAuthority">
                 <dictRadio
                   v-model="state.WForm.templateAuthority"
@@ -302,7 +302,7 @@
                   ]"
                 />
               </el-form-item>
-            </el-row>
+            </el-row> -->
 
             <el-form-item label-width="0px">
               <el-row style="width: 100%">
@@ -465,13 +465,13 @@
       empMainDeptId: null,
       empSurgeryLevel: '',
       empAntimicrobialGrade: '',
-      empIsMedicinalHerbPrescription: '',
-      empIsWesternPrescription: '',
-      empIsToxicityPrescription: '',
-      empIsAnaesthesiaPrescription: '',
-      empIsPsychiatricFirstPrescription: '',
-      empIsPsychiatricSecondPrescription: '',
-      templateAuthority: '',
+      // empIsMedicinalHerbPrescription: '',
+      // empIsWesternPrescription: '',
+      // empIsToxicityPrescription: '',
+      // empIsAnaesthesiaPrescription: '',
+      // empIsPsychiatricFirstPrescription: '',
+      // empIsPsychiatricSecondPrescription: '',
+      // templateAuthority: '',
       empIco: '',
       empSynopsis: '',
       empForte: '',
