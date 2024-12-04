@@ -318,6 +318,8 @@ importers:
 
   1.deploy/i-const-deploy: {}
 
+  1.deploy/i-emr-deploy: {}
+
   1.deploy/i-his-deploy: {}
 
   1.deploy/i-mpm-deploy: {}
