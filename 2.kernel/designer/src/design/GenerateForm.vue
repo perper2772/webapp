@@ -5,6 +5,7 @@
       label-suffix=":"
       :model="model"
       :rules="rules"
+      style="position: relative; height: auto"
       :size="widgetForm.config.size"
       :label-position="widgetForm.config.labelPosition"
       :label-width="`${widgetForm.config.labelWidth}px`"

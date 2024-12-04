@@ -357,7 +357,7 @@
       </el-form-item>
     </template>
 
-    <template v-if="data.type !== 'grid'">
+    <template v-if="data.type !== 'grid' && data.type !== 'position'">
       <el-form-item label="操作属性" v-if="hasKey('rules') || hasKey('readonly') || hasKey('disabled') || hasKey('allowClear')">
         <el-checkbox v-if="hasKey('rules')" v-model="data.options.rules.required">必填</el-checkbox>
         <el-checkbox v-if="hasKey('readonly')" v-model="data.options.readonly">只读</el-checkbox>
@@ -422,7 +422,7 @@
     </template>
 
     <!--  自定义配置项  -->
-    <component :is="component" :module="select"></component>
+    <component :is="component" :module="select" v-if="data.type !== 'grid' && data.type !== 'position'"></component>
   </el-form>
 </template>
 
