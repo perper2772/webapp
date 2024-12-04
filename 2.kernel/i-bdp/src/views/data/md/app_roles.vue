@@ -262,7 +262,7 @@
   }
 
   const initWorkFlow = function () {
-    const url = APP_GLOBAL.API['BASE']['work-flow-query']
+    const url = APP_GLOBAL.API['BASIS']['work-flow-query']
     const keyword = ''
     const params = {
       keyword: keyword,
@@ -280,7 +280,7 @@
       PageSize = state.PageSize
     }
     state.viewQueryLoading = true
-    const url = APP_GLOBAL.API['BASE']['role-query']
+    const url = APP_GLOBAL.API['BASIS']['role-query']
     const params = {
       keyword: state.formInline.keyword,
       pageNum: state.CurPage,
@@ -336,7 +336,7 @@
   }
   const updateFun = function () {
     state.viewUpdateLoading = true
-    const url = APP_GLOBAL.API['BASE']['role-update']
+    const url = APP_GLOBAL.API['BASIS']['role-update']
     _this.$http
       .requestJSON('post', url, state.Data_Form)
       .then((res) => {
@@ -354,7 +354,7 @@
   }
   const saveFun = function () {
     state.viewSaveLoading = true
-    const url = APP_GLOBAL.API['BASE']['role-save']
+    const url = APP_GLOBAL.API['BASIS']['role-save']
     _this.$http
       .requestJSON('post', url, state.Data_Form)
       .then((res) => {
@@ -380,7 +380,7 @@
         if (action == 'confirm') {
           state.deptRemoveLoading = true
           let data = [row]
-          const url = APP_GLOBAL.API['BASE']['role-delete'] //"/mdm/role/delete";
+          const url = APP_GLOBAL.API['BASIS']['role-delete'] //"/mdm/role/delete";
           const ids = []
           ids.push(row.roleId)
           const params = {
@@ -418,7 +418,7 @@
     initAccess()
   }
   const initAccess = function () {
-    const url = APP_GLOBAL.API['BASE']['work-unit-access-role-query']
+    const url = APP_GLOBAL.API['BASIS']['work-unit-access-role-query']
     const params = {
       roleId: state.CurRole['roleId'],
       wfId: state.CurRole['workFlowId'],
@@ -479,7 +479,7 @@
     //     DATA.push({WU_ID:Nodes[i]['ID'],ROLE_ID:state.CurRole['ID']})
     // }
     // //先删除 DELETE FROM work_unit_access WHERE ROLE_ID=state.CurRole['ID']
-    // const url = APP_GLOBAL.API['BASE']['work-unit-access-save'];
+    // const url = APP_GLOBAL.API['BASIS']['work-unit-access-save'];
     // const params = {ROLE_ID:state.CurRole['ID'], DATA: JSON.stringify([state.WA_Form]) }
     // _this.$http.request('post', url, params).then((response) => {
     //     message(response.data.message, 'success');
@@ -497,7 +497,7 @@
       })
     }
 
-    const url = APP_GLOBAL.API['BASE']['work-unit-access-save']
+    const url = APP_GLOBAL.API['BASIS']['work-unit-access-save']
     state.saveLoading = true
     _this.$http
       .requestJSON('post', url, DATA)
@@ -517,7 +517,7 @@
 
   const SetHome = function (row) {
     //UPDATE app_roles SET ROLE_HOME=row['WU_CODE'] WHERE ROLE_ID=state.CurRole['ID']
-    const url = APP_GLOBAL.API['BASE']['role-sethome']
+    const url = APP_GLOBAL.API['BASIS']['role-sethome']
     const params = {
       roleId: state.CurRole['roleId'],
       roleHome: row['viewCode'],

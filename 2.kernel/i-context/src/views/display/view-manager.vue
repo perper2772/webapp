@@ -79,7 +79,7 @@
   })
 
   const onQuery = function () {
-    const url = APP_GLOBAL.API['BASE']['app-view-page']
+    const url = APP_GLOBAL.API['BASIS']['app-view-page']
     const params = { keyword: state.formInline.keyword, pageNum: state.pageNum, pageSize: state.pageSize }
     _this.$http.requestJSON('post', url, params).then((response) => {
       if (response.data) {
@@ -117,7 +117,7 @@
   }
 
   const onSave = function (data) {
-    const url = APP_GLOBAL.API['BASE'][data.viewId ? 'app-view-update' : 'app-view-save']
+    const url = APP_GLOBAL.API['BASIS'][data.viewId ? 'app-view-update' : 'app-view-save']
     _this.$http.requestJSON('post', url, data).then((res) => {
       if (res.data) {
         tool.message(res.message, 'success')
@@ -133,7 +133,7 @@
     tool
       .confirm('确定删除')
       .then(() => {
-        const url = APP_GLOBAL.API['BASE']['app-view-delete']
+        const url = APP_GLOBAL.API['BASIS']['app-view-delete']
         _this.$http.requestJSON('post', url, [row.viewId]).then((res) => {
           if (res.data) {
             tool.message(res.message, 'success')
