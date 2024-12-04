@@ -456,7 +456,7 @@
 
   //分页查询
   const onQuery = function (start, PageSize) {
-    const url = APP_GLOBAL.API['BASE']['title-query']
+    const url = APP_GLOBAL.API['BASIS']['title-query']
     const params = {
       docTitleName: state.doctorTitleFormInline.docTitleName,
       orgId: state.doctorTitleFormInline.orgId,
@@ -491,7 +491,7 @@
   }
   //删除
   const onDelete = function (row) {
-    const url = APP_GLOBAL.API['BASE']['title-delete']
+    const url = APP_GLOBAL.API['BASIS']['title-delete']
     if (row == 1) {
       //批量删除
       console.log(state.selection)
@@ -580,7 +580,7 @@
   }
   //新增
   const onSave = function () {
-    const url = APP_GLOBAL.API['BASE']['title-save']
+    const url = APP_GLOBAL.API['BASIS']['title-save']
     let docTitleStartDatetime = tool.dateformat(new Date(state.doctorTitleForm.docTitleStartDatetime), 'yyyy-mm-dd hh:mm:ss')
     let docTitleStopDatetime = tool.dateformat(new Date(state.doctorTitleForm.docTitleStopDatetime), 'yyyy-mm-dd hh:mm:ss')
     const params = {
@@ -623,7 +623,7 @@
   }
   //修改
   const onUpdate = function () {
-    const url = APP_GLOBAL.API['BASE']['title-update']
+    const url = APP_GLOBAL.API['BASIS']['title-update']
     let docTitleStartDatetime = tool.dateformat(new Date(state.doctorTitleForm.docTitleStartDatetime), 'yyyy-mm-dd hh:mm:ss')
     let docTitleStopDatetime = tool.dateformat(new Date(state.doctorTitleForm.docTitleStopDatetime), 'yyyy-mm-dd hh:mm:ss')
     const params = {
@@ -672,7 +672,7 @@
       type: 'warning',
       callback: function (action) {
         if (action == 'confirm') {
-          const url = APP_GLOBAL.API['BASE']['title-update']
+          const url = APP_GLOBAL.API['BASIS']['title-update']
           const params = {
             docTitleId: row.docTitleId,
             orgId: row.orgId,
@@ -708,7 +708,7 @@
       type: 'warning',
       callback: function (action) {
         if (action == 'confirm') {
-          const url = APP_GLOBAL.API['BASE']['title-update']
+          const url = APP_GLOBAL.API['BASIS']['title-update']
           const params = {
             docTitleId: row.docTitleId,
             orgId: row.orgId,

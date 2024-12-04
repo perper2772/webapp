@@ -254,7 +254,7 @@
 
   const onQuery = function () {
     state.viewQueryLoading = true
-    const url = APP_GLOBAL.API['BASE']['user-query']
+    const url = APP_GLOBAL.API['BASIS']['user-query']
     const params = {
       keyword: state.formInline.keyword,
       // userLoginName: state.formInline.keyword,
@@ -296,7 +296,7 @@
   const saveFunc = function () {
     state.viewSaveLoading = true
     // state.Data_Form.userId根据id判断新增还是修改
-    const url = APP_GLOBAL.API['BASE'][state.Data_Form.userId ? 'user-update' : 'user-save']
+    const url = APP_GLOBAL.API['BASIS'][state.Data_Form.userId ? 'user-update' : 'user-save']
 
     // try {
     //   state.Data_Form.userLoginPassword = _this.$tool.DecryptB64(state.Data_Form.userLoginPassword)
@@ -333,7 +333,7 @@
         if (action == 'confirm') {
           state.deptRemoveLoading = true
           let data = [row]
-          const url = APP_GLOBAL.API['BASE']['user-delete'] //"/mdm/user/delete";
+          const url = APP_GLOBAL.API['BASIS']['user-delete'] //"/mdm/user/delete";
           const ids = []
           ids.push(row.userId)
           const params = {
