@@ -182,7 +182,7 @@
               </el-row>
             </el-form-item>
 
-            <el-form-item label-width="0px">
+            <!-- <el-form-item label-width="0px">
               <el-row style="width: 100%">
                 <el-col :span="24">
                   <el-form-item label="手术级别" prop="empSurgeryLevel">
@@ -214,8 +214,8 @@
                 </el-col>
                 <el-col :span="24"></el-col>
               </el-row>
-            </el-form-item>
-            <el-form-item label="处方权">
+            </el-form-item> -->
+            <!-- <el-form-item label="处方权">
               <el-row style="width: 100%">
                 <el-col :span="6">
                   <el-form-item prop="empIsMedicinalHerbPrescription">
@@ -290,8 +290,8 @@
                   </el-form-item>
                 </el-col>
               </el-row>
-            </el-form-item>
-            <el-row style="width: 100%">
+            </el-form-item> -->
+            <!-- <el-row style="width: 100%">
               <el-form-item label="医嘱模版权限" prop="templateAuthority">
                 <dictRadio
                   v-model="state.WForm.templateAuthority"
@@ -302,7 +302,7 @@
                   ]"
                 />
               </el-form-item>
-            </el-row>
+            </el-row> -->
 
             <el-form-item label-width="0px">
               <el-row style="width: 100%">
@@ -465,13 +465,13 @@
       empMainDeptId: null,
       empSurgeryLevel: '',
       empAntimicrobialGrade: '',
-      empIsMedicinalHerbPrescription: '',
-      empIsWesternPrescription: '',
-      empIsToxicityPrescription: '',
-      empIsAnaesthesiaPrescription: '',
-      empIsPsychiatricFirstPrescription: '',
-      empIsPsychiatricSecondPrescription: '',
-      templateAuthority: '',
+      // empIsMedicinalHerbPrescription: '',
+      // empIsWesternPrescription: '',
+      // empIsToxicityPrescription: '',
+      // empIsAnaesthesiaPrescription: '',
+      // empIsPsychiatricFirstPrescription: '',
+      // empIsPsychiatricSecondPrescription: '',
+      // templateAuthority: '',
       empIco: '',
       empSynopsis: '',
       empForte: '',
@@ -726,7 +726,7 @@
     }
   }
   const initOrgAry = function () {
-    const url = APP_GLOBAL.API['BASE']['organiz-query']
+    const url = APP_GLOBAL.API['BASIS']['organization-query']
     const params = {
       pageNum: 1,
       pageSize: 1000,
@@ -748,7 +748,7 @@
     initDep(val)
   }
   const initDep = function (orgId) {
-    const url = APP_GLOBAL.API['BASE']['department-list']
+    const url = APP_GLOBAL.API['BASIS']['department-list']
     const keyword = ''
     const params = {
       // code: keyword,
@@ -779,7 +779,7 @@
       PageSize = state.PageSize
     }
     state.viewQueryLoading = true
-    const url = APP_GLOBAL.API['BASE']['worker-query']
+    const url = APP_GLOBAL.API['BASIS']['worker-query']
     const params = {
       keyword: state.formInline.keyword,
       orgId: state.formInline.orgId,
@@ -833,7 +833,7 @@
   }
   const updateFun = function () {
     state.viewUpdateLoading = true
-    const url = APP_GLOBAL.API['BASE']['worker-update']
+    const url = APP_GLOBAL.API['BASIS']['worker-update']
     _this.$http
       .requestJSON('post', url, state.WForm)
       .then((res) => {
@@ -852,7 +852,7 @@
   }
   const saveFun = function () {
     state.viewSaveLoading = true
-    const url = APP_GLOBAL.API['BASE']['worker-save']
+    const url = APP_GLOBAL.API['BASIS']['worker-save']
     _this.$http
       .requestJSON('post', url, state.WForm)
       .then((res) => {
@@ -878,7 +878,7 @@
         if (action == 'confirm') {
           state.viewRemoveLoading = true
           let data = [row]
-          const url = APP_GLOBAL.API['BASE']['worker-delete'] //"/mdm/role/delete";
+          const url = APP_GLOBAL.API['BASIS']['worker-delete'] //"/mdm/role/delete";
           const ids = []
           ids.push(row.empId)
           const params = {

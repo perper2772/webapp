@@ -1,3 +1,4 @@
+<!-- 岗位管理 -->
 <template>
   <div class="content flex-column">
     <vMain>
@@ -220,7 +221,7 @@
     return ''
   }
   const initOrgAry = function () {
-    const url = APP_GLOBAL.API['BASE']['organiz-query']
+    const url = APP_GLOBAL.API['BASIS']['organiz-query']
     const params = {
       pageNum: 0,
       pageSize: 100,
@@ -241,10 +242,10 @@
     state.D_Ary = []
     state.D_Total = 0
     state.CurPage = 1
-    initDepAry()
+    // initDepAry()
   }
   const initDepAry = function () {
-    const url = APP_GLOBAL.API['BASE']['department-query']
+    const url = APP_GLOBAL.API['BASIS']['department-query']
     const keyword = ''
     const params = {
       orgId: state.formInline.orgId,
@@ -266,7 +267,7 @@
       PageSize = state.PageSize
     }
     state.viewQueryLoading = true
-    const url = APP_GLOBAL.API['BASE']['station-query']
+    const url = APP_GLOBAL.API['BASIS']['station-query']
     const params = {
       keyword: state.formInline.keyword,
       orgId: state.formInline.orgId,
@@ -317,7 +318,7 @@
   }
   const updateFun = function () {
     state.viewUpdateLoading = true
-    const url = APP_GLOBAL.API['BASE']['station-update']
+    const url = APP_GLOBAL.API['BASIS']['station-update']
     state.Data_Form.deptId = state.formInline.deptId
     _this.$http
       .requestJSON('post', url, state.Data_Form)
@@ -337,7 +338,7 @@
   }
   const saveFun = function () {
     state.viewSaveLoading = true
-    const url = APP_GLOBAL.API['BASE']['station-save']
+    const url = APP_GLOBAL.API['BASIS']['station-save']
     state.Data_Form.deptId = state.formInline.deptId
     _this.$http
       .requestJSON('post', url, state.Data_Form)
@@ -364,7 +365,7 @@
         if (action == 'confirm') {
           state.viewRemoveLoading = true
           let data = [row]
-          const url = APP_GLOBAL.API['BASE']['station-delete'] //"/mdm/role/delete";
+          const url = APP_GLOBAL.API['BASIS']['station-delete'] //"/mdm/role/delete";
           const ids = []
           ids.push(row.stationId)
           _this.$http

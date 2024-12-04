@@ -80,7 +80,7 @@
   })
 
   const GetAppConfig = function () {
-    const url = APP_GLOBAL.API['BASE']['app-config-query']
+    const url = APP_GLOBAL.API['BASIS']['app-config-query']
     const params = {}
     _this.$http.requestJSON('post', url, params).then((response) => {
       if (response.data) {

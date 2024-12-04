@@ -181,7 +181,7 @@
   }
 
   const onQuery = function (flag) {
-    const url = APP_GLOBAL.API['BASE']['work-flow-query']
+    const url = APP_GLOBAL.API['BASIS']['work-flow-query']
     const params = { keyword: state.formInline1.keyword, pageNum: state.start, pageSize: state.PageSize }
     return _this.$http.requestJSON('post', url, params).then((res) => {
       state.WF_Ary = res.data.records
@@ -219,7 +219,7 @@
 
   // 工作流保存
   const onSave = function () {
-    const url = APP_GLOBAL.API['BASE'][state.WF_Form.wfId ? 'work-flow-saveOrUpdate' : 'work-flow-save']
+    const url = APP_GLOBAL.API['BASIS'][state.WF_Form.wfId ? 'work-flow-saveOrUpdate' : 'work-flow-save']
 
     _this.$http.requestJSON('post', url, state.WF_Form).then((response) => {
       if (response.data) {
@@ -234,7 +234,7 @@
     tool
       .confirm('确定删除')
       .then(() => {
-        const url = APP_GLOBAL.API['BASE']['work-flow-delete']
+        const url = APP_GLOBAL.API['BASIS']['work-flow-delete']
 
         _this.$http.requestJSON('post', url, [row.wfId]).then((res) => {
           if (res.data) {
@@ -258,7 +258,7 @@
   }
 
   const onQueryM = function () {
-    const url = APP_GLOBAL.API['BASE']['work-flow-menu']
+    const url = APP_GLOBAL.API['BASIS']['work-flow-menu']
     const params = { wfId: state.wfId }
     state.menuloading = true
     _this.$http
@@ -335,7 +335,7 @@
     tool
       .confirm('确定删除')
       .then(() => {
-        const url = APP_GLOBAL.API['BASE']['work-flow-menu-delete']
+        const url = APP_GLOBAL.API['BASIS']['work-flow-menu-delete']
         _this.$http.requestJSON('post', url, [row.menuId]).then((res) => {
           if (res.data) {
             tool.message(res.message, 'success')

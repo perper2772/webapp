@@ -142,7 +142,7 @@
   // 业务操作
   const onSaveM = function (data) {
     // 新增修改Api 调用方法
-    const url = APP_GLOBAL.API['BASE']['work-flow-menu-save']
+    const url = APP_GLOBAL.API['BASIS']['work-flow-menu-save']
 
     state.moduleLoading = true
     let params = {

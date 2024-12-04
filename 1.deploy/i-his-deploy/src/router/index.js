@@ -65,7 +65,7 @@ router.beforeEach((to, from, next) => {
 
   if (to.name == 'login') {
     //登录页面重置 Pinia 默认值  清除本地存储值
-    resetPinia()
+    // resetPinia()
   }
 
   const SessionStore = useSessionStore()
