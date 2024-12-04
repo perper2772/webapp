@@ -1,5 +1,18 @@
 <template>
-  <el-input v-model="module.options.defaultValue" :placeholder="module.options.placeholder"></el-input>
+  <el-input
+    v-model="module.options.defaultValue"
+    :type="module.type"
+    :placeholder="module.options.placeholder"
+    :style="{ width: module.options.width }"
+    :maxlength="parseInt(module.options.maxlength)"
+    :step="module.options.step"
+    :append="module.options.append"
+    :clearable="module.options.clearable"
+    :readonly="module.options.readonly"
+    :rows="module.options.rows"
+    :prepend="module.options.prepend"
+    :disabled="module.options.disabled"
+  ></el-input>
 </template>
 
 <script>

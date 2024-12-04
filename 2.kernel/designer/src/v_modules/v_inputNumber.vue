@@ -1,5 +1,14 @@
 <template>
-  <el-input v-model="module.options.defaultValue" :placeholder="module.options.placeholder"></el-input>
+  <el-input-number
+    v-model="module.options.defaultValue"
+    :placeholder="module.options.placeholder"
+    :readonly="module.options.readonly"
+    :style="{ width: module.options.width }"
+    :max="module.options.max"
+    :min="module.options.min"
+    :controls="module.options.controls"
+    :disabled="module.options.disabled"
+  ></el-input-number>
 </template>
 
 <script>
@@ -19,17 +28,17 @@
       const _this = proxy
       const initConfig = {
         //需要保存的配置项,初始化时将这部分挂载到module.options
-        defaultValue: '',
+        defaultValue: 0,
         required: false,
         dataType: 'string',
         pattern: '',
         placeholder: '',
         disabled: false,
         size: 'default',
-        type: 'input',
         rules: {},
         labelwidth: '0',
         style: '',
+        controls: true,
       }
 
       const Initializer = function () {

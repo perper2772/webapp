@@ -111,13 +111,16 @@ export const basicComponents = [
       min: 0,
       max: 100,
       step: 1,
+      controls: true,
       disabled: false,
+      readonly: false,
       rules,
     },
   },
   {
     label: '单选框组',
     type: 'radio',
+    modulePath: 'v_radioGroup.vue',
     options: {
       defaultValue: '',
       width: '',
@@ -127,7 +130,7 @@ export const basicComponents = [
       remoteFunc: 'https://raw.githubusercontent.com/fuchengwei/vue-form-create/master/mock/mock.json',
       options: [
         {
-          value: 'Option 1',
+          value: 'Option',
           label: 'Option 1',
         },
         {
@@ -151,6 +154,7 @@ export const basicComponents = [
   {
     label: '多选框组',
     type: 'checkbox',
+    modulePath: 'v_checkboxGroup.vue',
     options: {
       defaultValue: [],
       width: '',
@@ -184,6 +188,7 @@ export const basicComponents = [
   {
     label: '时间选择器',
     type: 'time',
+    modulePath: 'v_timePicker.vue',
     options: {
       defaultValue: '',
       width: '',
@@ -200,11 +205,32 @@ export const basicComponents = [
   {
     label: '日期选择器',
     type: 'date',
+    modulePath: 'v_datePicker.vue',
     options: {
       defaultValue: '',
       width: '',
+      type: 'date',
       placeholder: '请选择时间',
       format: 'YYYY-MM-DD',
+      valueFormat: 'YYYY-MM-DD',
+      readonly: false,
+      editable: true,
+      clearable: true,
+      disabled: false,
+      rules,
+    },
+  },
+  {
+    label: '日期时间',
+    type: 'datetime',
+    modulePath: 'v_datePicker.vue',
+    options: {
+      defaultValue: '',
+      width: '',
+      type: 'datetime',
+      placeholder: '请选择时间',
+      format: 'YYYY-MM-DD HH:mm:ss',
+      valueFormat: 'YYYY-MM-DD HH:mm:ss',
       readonly: false,
       editable: true,
       clearable: true,
@@ -215,6 +241,7 @@ export const basicComponents = [
   {
     label: '评分',
     type: 'rate',
+    modulePath: 'v_rate.vue',
     options: {
       defaultValue: 0,
       max: 5,
@@ -226,6 +253,7 @@ export const basicComponents = [
   {
     label: '下拉选择框',
     type: 'select',
+    modulePath: 'v_select.vue',
     options: {
       defaultValue: '',
       width: '200px',
@@ -262,6 +290,7 @@ export const basicComponents = [
   {
     label: '开关',
     type: 'switch',
+    modulePath: 'v_switch.vue',
     options: {
       defaultValue: false,
       disabled: false,
@@ -273,6 +302,7 @@ export const basicComponents = [
   {
     label: '滑块',
     type: 'slider',
+    modulePath: 'v_slider.vue',
     options: {
       defaultValue: 0,
       width: '',
@@ -287,6 +317,7 @@ export const basicComponents = [
   {
     label: '文字',
     type: 'text',
+    modulePath: 'v_text.vue',
     options: {
       defaultValue: 'This is a text',
     },
@@ -295,8 +326,9 @@ export const basicComponents = [
 
 export const advanceComponents = [
   {
-    label: '图片',
+    label: '上传',
     type: 'img-upload',
+    modulePath: 'v_upload.vue',
     options: {
       defaultValue: [],
       name: 'file',
@@ -311,6 +343,14 @@ export const advanceComponents = [
     },
   },
   {
+    label: '文字',
+    type: 'text',
+    modulePath: 'v_text.vue',
+    options: {
+      defaultValue: 'This is a text',
+    },
+  },
+  {
     label: '富文本编辑器',
     type: 'richtext-editor',
     options: {
@@ -322,6 +362,7 @@ export const advanceComponents = [
   {
     label: '级联选择器',
     type: 'cascader',
+    modulePath: 'v_cascader.vue',
     options: {
       defaultValue: [],
       width: '200px',

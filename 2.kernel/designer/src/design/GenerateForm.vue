@@ -21,14 +21,15 @@
             :align="element.options.align"
           >
             <el-col v-for="(col, colIndex) of element.columns" :key="colIndex" :span="col.span ?? 0">
-              <GenerateFormItem
+              <!-- <GenerateFormItem
                 v-for="colItem of col.list"
                 :model="model"
                 :key="colItem.key"
                 :element="colItem"
                 :config="data.config"
                 :disabled="disabled"
-              />
+              /> -->
+              <ElWidgetFormItem :element="colItem" :config="widgetForm.config" v-for="colItem of col.list" :key="colItem.key" />
             </el-col>
           </el-row>
         </template>
@@ -43,25 +44,19 @@
             }"
           >
             <template v-for="(col, colIndex) of element.columns" :key="colIndex">
-              <GenerateFormItem
-                v-for="colItem of col.list"
-                :model="model"
-                :key="colItem.key"
-                :element="colItem"
-                :config="data.config"
-                :disabled="disabled"
-              />
+              <ElWidgetFormItem :element="colItem" :config="widgetForm.config" v-for="colItem of col.list" :key="colItem.key" />
+              <!-- <GenerateFormItem v-for="colItem of col.list" :model="model" :key="colItem.key" :element="colItem"
+                :config="data.config" :disabled="disabled" /> -->
             </template>
           </div>
         </template>
-        <GenerateFormItem
-          v-else
-          :model="model"
-          :key="element.key"
-          :element="widgetForm.list[index]"
-          :config="data.config"
-          :disabled="disabled"
+        <ElWidgetFormItem
+          v-if="element.type !== 'grid' && element.type !== 'position'"
+          :element="element"
+          :config="widgetForm.config"
         />
+        <!-- <GenerateFormItem v-else :model="model" :key="element.key" :element="widgetForm.list[index]"
+          :config="data.config" :disabled="disabled" /> -->
       </template>
     </el-form>
   </div>
@@ -71,12 +66,14 @@
   import { defineComponent, onMounted, reactive, toRefs, watch, nextTick } from 'vue'
   import { ElMessage } from 'element-plus'
   import GenerateFormItem from './GenerateFormItem.vue'
+  import ElWidgetFormItem from './WidgetFormItem.vue'
   import * as element from '../config'
 
   export default defineComponent({
     name: 'generateForm',
     components: {
       GenerateFormItem,
+      ElWidgetFormItem,
     },
     props: {
       data: {
