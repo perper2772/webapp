@@ -75,15 +75,8 @@
         </template>
       </el-dialog>
 
-      <el-dialog v-model="dataCodeVisible" title="生产代码" :width="800">
-        <el-tabs type="card" v-model="codeLanguage" :tabBarStyle="{ margin: 0 }">
-          <el-tab-pane label="Vue Component" :name="codeType.Vue">
-            <CodeEditor :modelValue="dataCodeTemplate" language="html" readonly />
-          </el-tab-pane>
-          <el-tab-pane label="HTML" :name="codeType.Html">
-            <CodeEditor :modelValue="dataCodeTemplate" language="html" readonly />
-          </el-tab-pane>
-        </el-tabs>
+      <el-dialog v-model="dataCodeVisible" title="生产代码" :width="800" height="80vh">
+        <CodeEditor :modelValue="dataCodeTemplate" language="json" readonly />
 
         <template #footer>
           <el-button @click="() => (dataCodeVisible = false)">取消</el-button>
@@ -107,7 +100,7 @@
   import ElFormConfig from './FormConfig.vue'
   import * as element from '../config'
   import { copy } from '../utils'
-  import generateCode from '../utils/generateCode'
+  import generateCode, { CodeType } from '../utils/generateCode'
   import { WidgetForm } from '../config'
   console.log('elementelement', element)
   import '../styles/index.scss'
@@ -173,10 +166,6 @@
       },
     },
     setup() {
-      enum CodeType {
-        Vue = 'vue',
-        Html = 'html',
-      }
       const state = reactive({
         element,
         codeType: CodeType,
@@ -235,8 +224,7 @@
 
       watchEffect(() => {
         if (state.dataCodeVisible) {
-          state.dataCodeTemplate = generateCode(state.widgetForm)!
-          console.log('state.dataCodeTemplate', state.dataCodeTemplate)
+          state.dataCodeTemplate = generateCode(state.widgetForm, CodeType.Vue)!
         }
       })
 
