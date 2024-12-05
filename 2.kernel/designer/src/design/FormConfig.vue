@@ -66,13 +66,37 @@
           >
         </el-button-group>
       </el-form-item>
+      <el-form-item label="事件">
+        <el-select v-model="eveName" @change="scriptVisible = true">
+          <el-option v-for="item in eventList" :value="item.type">{{ item.type }}</el-option>
+        </el-select>
+        <el-table :data="haveBeenUsed" style="width: 100%" @row-click="clickLine">
+          <el-table-column prop="type" label="事件名" min-width="80" show-overflow-tooltip />
+          <el-table-column prop="function" label="脚本" min-width="120" show-overflow-tooltip />
+        </el-table>
+      </el-form-item>
     </el-form>
+    <el-dialog v-model="scriptVisible" title="脚本" :width="800">
+      <div>
+        <el-input
+          v-if="eveName"
+          v-model="data.event[eveName]"
+          style="width: 100%"
+          :rows="4"
+          type="textarea"
+          placeholder="请输入脚本"
+        />
+      </div>
+      <template #footer>
+        <el-button type="primary" @click="scriptVisible = false">确定</el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
 <script lang="ts">
   import { WidgetForm } from '../config'
-  import { defineComponent, PropType, ref, watch, reactive } from 'vue'
+  import { defineComponent, PropType, ref, watch, reactive, computed } from 'vue'
 
   export default defineComponent({
     name: 'ElFormConfig',
@@ -85,6 +109,9 @@
     emits: ['update:config'],
     setup(props, context) {
       const data = ref(props.config)
+      const scriptVisible = ref(false)
+      const eveName = ref('')
+      const eventList = reactive([{ type: 'onMounted', function: '' }])
       const paperName = reactive([
         { value: 'A4', label: 'A4', className: '' },
         { value: 'A5', label: 'A5', className: '' },
@@ -105,6 +132,22 @@
         pageOrientation: 1, // 打印方向：1-纵向，2-横向
         pageName: 'A4', // 纸张名称
         pageNumberSite: '', // 纸张页码显示位置以及显示不显示
+      })
+      const clickLine = (row) => {
+        eveName.value = row.type
+        scriptVisible.value = true
+      }
+      const haveBeenUsed = computed(() => {
+        let adc = [] as any[]
+        eventList.forEach((item) => {
+          if (data.value.event[item.type]) {
+            adc.push({
+              type: item.type,
+              function: data.value.event[item.type],
+            })
+          }
+        })
+        return adc
       })
       // 自定义纸张
       let clickCustomPaper = (): void => {
@@ -158,6 +201,11 @@
         paperOrientation,
         changePaper,
         clickCustomPaper,
+        scriptVisible,
+        eveName,
+        eventList,
+        haveBeenUsed,
+        clickLine,
       }
     },
   })

@@ -16,6 +16,7 @@ export interface WidgetForm {
     size: string
     hideRequiredAsterisk: boolean
     styleSize: any
+    event: any
     labelWidth: number
     labelPosition: string
   }
@@ -43,6 +44,7 @@ export const widgetForm: WidgetForm = {
       height: '',
       margin: 'auto',
     },
+    event: {},
     labelWidth: 100,
     labelPosition: 'right',
   },

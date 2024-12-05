@@ -3,7 +3,7 @@
     <el-select v-model="module.options.eveName" @change="scriptVisible = true">
       <el-option v-for="item in module.options.eventList" :value="item.type">{{ item.type }}</el-option>
     </el-select>
-    <el-table :data="haveBeenUsed" style="width: 100%">
+    <el-table :data="haveBeenUsed" style="width: 100%" @row-click="clickLine">
       <el-table-column prop="type" label="事件名" min-width="80" show-overflow-tooltip />
       <el-table-column prop="function" label="脚本" min-width="120" show-overflow-tooltip />
     </el-table>
@@ -45,9 +45,11 @@
         //需要保存的配置项,初始化时将这部分挂载到module.options
         eveName: '',
       }
+      const clickLine = (row) => {
+        _this.module.options.eveName = row.type
+        scriptVisible.value = true
+      }
       const haveBeenUsed = computed(() => {
-        console.log(_this.module.options.eventList)
-
         let adc = []
         _this.module.options.eventList.forEach((item) => {
           if (_this.module.options.event[item.type]) {
@@ -69,6 +71,7 @@
       return {
         scriptVisible,
         haveBeenUsed,
+        clickLine,
         // ...toRefs(state),
       }
     },

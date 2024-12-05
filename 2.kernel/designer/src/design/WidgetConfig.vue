@@ -368,12 +368,12 @@
       <template v-if="hasKey('rules')">
         <h4>验证规则</h4>
 
-        <el-form-item label="触发时机">
+        <!-- <el-form-item label="触发时机">
           <el-radio-group v-model="data.options.rules.trigger">
             <el-radio-button label="blur">Blur</el-radio-button>
             <el-radio-button label="change">Change</el-radio-button>
           </el-radio-group>
-        </el-form-item>
+        </el-form-item> -->
 
         <el-form-item label="枚举类型">
           <el-input v-model="data.options.rules.enum" />
