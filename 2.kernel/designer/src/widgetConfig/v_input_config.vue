@@ -51,14 +51,16 @@
       }
       const haveBeenUsed = computed(() => {
         let adc = []
-        _this.module.options.eventList.forEach((item) => {
-          if (_this.module.options.event[item.type]) {
-            adc.push({
-              type: item.type,
-              function: _this.module.options.event[item.type],
-            })
-          }
-        })
+        if (_this.module.options.eventList) {
+          _this.module.options.eventList.forEach((item) => {
+            if (_this.module.options.event[item.type]) {
+              adc.push({
+                type: item.type,
+                function: _this.module.options.event[item.type],
+              })
+            }
+          })
+        }
         return adc
       })
       const Initializer = function () {

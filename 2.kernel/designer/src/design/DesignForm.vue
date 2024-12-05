@@ -236,6 +236,7 @@
       watchEffect(() => {
         if (state.dataCodeVisible) {
           state.dataCodeTemplate = generateCode(state.widgetForm)!
+          console.log('state.dataCodeTemplate', state.dataCodeTemplate)
         }
       })
 
