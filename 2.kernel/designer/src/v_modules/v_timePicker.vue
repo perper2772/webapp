@@ -8,6 +8,9 @@
     :format="module.options.format"
     :disabled="module.options.disabled"
     :style="{ width: module.options.width }"
+    @focus="focus"
+    @change="change"
+    @blur="blur"
   ></el-time-picker>
 </template>
 
@@ -46,9 +49,21 @@
           _this.module.options = merge(_this.module.options, initConfig) //Object.assign(_this.options,_this.module.options)
         }
       }
+      const focus = () => {
+        eval(_this.module.options.event['focus'])
+      }
+      const change = () => {
+        eval(_this.module.options.event['change'])
+      }
+      const blur = () => {
+        eval(_this.module.options.event['blur'])
+      }
       Initializer()
 
       return {
+        focus,
+        change,
+        blur,
         // ...toRefs(state),
       }
     },

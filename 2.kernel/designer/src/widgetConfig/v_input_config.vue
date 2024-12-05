@@ -1,27 +1,32 @@
 <template>
-  <el-form-item label="校验类型">
-    <el-select v-model="module.options.rules.type">
-      <el-option value="string">字符串</el-option>
-      <el-option value="number">数字</el-option>
-      <el-option value="boolean">布尔值</el-option>
-      <el-option value="method">方法</el-option>
-      <el-option value="regexp">正则表达式</el-option>
-      <el-option value="integer">整数</el-option>
-      <el-option value="float">浮点数</el-option>
-      <el-option value="array">数组</el-option>
-      <el-option value="object">对象</el-option>
-      <el-option value="enum">枚举</el-option>
-      <el-option value="date">日期</el-option>
-      <el-option value="url">URL地址</el-option>
-      <el-option value="hex">十六进制</el-option>
-      <el-option value="email">邮箱地址</el-option>
-      <el-option value="any">任意类型</el-option>
+  <el-form-item label="事件">
+    <el-select v-model="module.options.eveName" @change="scriptVisible = true">
+      <el-option v-for="item in module.options.eventList" :value="item.type">{{ item.type }}</el-option>
     </el-select>
+    <el-table :data="haveBeenUsed" style="width: 100%">
+      <el-table-column prop="type" label="事件名" min-width="80" show-overflow-tooltip />
+      <el-table-column prop="function" label="脚本" min-width="120" show-overflow-tooltip />
+    </el-table>
   </el-form-item>
+  <el-dialog v-model="scriptVisible" title="脚本" :width="800">
+    <div>
+      <el-input
+        v-if="module.options.eveName"
+        v-model="module.options.event[module.options.eveName]"
+        style="width: 100%"
+        :rows="4"
+        type="textarea"
+        placeholder="请输入脚本"
+      />
+    </div>
+    <template #footer>
+      <el-button type="primary" @click="scriptVisible = false">确定</el-button>
+    </template>
+  </el-dialog>
 </template>
 
 <script>
-  import { defineComponent, getCurrentInstance } from 'vue'
+  import { defineComponent, getCurrentInstance, ref, computed } from 'vue'
   import merge from 'deepmerge'
   export default defineComponent({
     name: 'v_input_config',
@@ -33,12 +38,27 @@
     },
     components: {},
     setup(props, context) {
+      const scriptVisible = ref(false)
       const { proxy } = getCurrentInstance()
       const _this = proxy
       const initConfig = {
         //需要保存的配置项,初始化时将这部分挂载到module.options
+        eveName: '',
       }
+      const haveBeenUsed = computed(() => {
+        console.log(_this.module.options.eventList)
 
+        let adc = []
+        _this.module.options.eventList.forEach((item) => {
+          if (_this.module.options.event[item.type]) {
+            adc.push({
+              type: item.type,
+              function: _this.module.options.event[item.type],
+            })
+          }
+        })
+        return adc
+      })
       const Initializer = function () {
         if (_this.module.options) {
           _this.module.options = merge(_this.module.options, initConfig) //Object.assign(_this.options,_this.module.options)
@@ -47,6 +67,8 @@
       Initializer()
 
       return {
+        scriptVisible,
+        haveBeenUsed,
         // ...toRefs(state),
       }
     },

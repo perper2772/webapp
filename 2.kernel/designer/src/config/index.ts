@@ -66,6 +66,7 @@ export const basicComponents = [
       clearable: false,
       readonly: false,
       rules,
+      event: {},
     },
   },
   {
@@ -86,6 +87,7 @@ export const basicComponents = [
       clearable: false,
       readonly: false,
       rules,
+      event: {},
     },
   },
   {
@@ -104,6 +106,7 @@ export const basicComponents = [
       clearable: false,
       readonly: false,
       rules,
+      event: {},
     },
   },
   {
@@ -121,6 +124,7 @@ export const basicComponents = [
       disabled: false,
       readonly: false,
       rules,
+      event: {},
     },
   },
   {
@@ -155,6 +159,7 @@ export const basicComponents = [
       },
       disabled: false,
       rules,
+      event: {},
     },
   },
   {
@@ -189,6 +194,7 @@ export const basicComponents = [
       },
       disabled: false,
       rules,
+      event: {},
     },
   },
   {
@@ -206,6 +212,7 @@ export const basicComponents = [
       clearable: true,
       disabled: false,
       rules,
+      event: {},
     },
   },
   {
@@ -224,6 +231,7 @@ export const basicComponents = [
       clearable: true,
       disabled: false,
       rules,
+      event: {},
     },
   },
   {
@@ -242,6 +250,7 @@ export const basicComponents = [
       clearable: true,
       disabled: false,
       rules,
+      event: {},
     },
   },
   {
@@ -254,6 +263,7 @@ export const basicComponents = [
       allowHalf: false,
       disabled: false,
       rules,
+      event: {},
     },
   },
   {
@@ -288,9 +298,11 @@ export const basicComponents = [
           value: 'Option 3',
         },
       ],
+
       remoteOptions: [],
       remoteFunc: 'https://raw.githubusercontent.com/fuchengwei/vue-form-create/master/mock/mock.json',
       rules,
+      event: {},
     },
   },
   {
@@ -303,6 +315,7 @@ export const basicComponents = [
       activeText: '',
       inactiveText: '',
       rules,
+      event: {},
     },
   },
   {
@@ -318,6 +331,7 @@ export const basicComponents = [
       disabled: false,
       range: false,
       rules,
+      event: {},
     },
   },
   {
@@ -356,15 +370,15 @@ export const advanceComponents = [
       defaultValue: 'This is a text',
     },
   },
-  {
-    label: '富文本编辑器',
-    type: 'richtext-editor',
-    options: {
-      defaultValue: '',
-      width: '',
-      disabled: false,
-    },
-  },
+  // {
+  //   label: '富文本编辑器',
+  //   type: 'richtext-editor',
+  //   options: {
+  //     defaultValue: '',
+  //     width: '',
+  //     disabled: false,
+  //   },
+  // },
   {
     label: '级联选择器',
     type: 'cascader',

@@ -12,6 +12,9 @@
     :rows="module.options.rows"
     :prepend="module.options.prepend"
     :disabled="module.options.disabled"
+    @focus="focus"
+    @change="change"
+    @blur="blur"
   ></el-input>
 </template>
 
@@ -43,6 +46,12 @@
         rules: {},
         labelwidth: '0',
         style: '',
+        event: {},
+        eventList: [
+          { type: 'focus', function: '' },
+          { type: 'change', function: '' },
+          { type: 'blur', function: '' },
+        ],
       }
 
       const Initializer = function () {
@@ -50,9 +59,22 @@
           _this.module.options = merge(_this.module.options, initConfig) //Object.assign(_this.options,_this.module.options)
         }
       }
+
+      const focus = () => {
+        eval(_this.module.options.event['focus'])
+      }
+      const change = () => {
+        eval(_this.module.options.event['change'])
+      }
+      const blur = () => {
+        eval(_this.module.options.event['blur'])
+      }
       Initializer()
 
       return {
+        focus,
+        change,
+        blur,
         // ...toRefs(state),
       }
     },
