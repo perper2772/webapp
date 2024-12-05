@@ -57,7 +57,7 @@
         </template>
 
         <el-dialog v-model="dataJsonVisible" title="获取数据" :width="800">
-          <CodeEditor :modelValue="dataJsonTemplate" language="json" readonly />
+          <CodeEditor :modelValue="dataJsonTemplate" v-if="dataJsonVisible" language="json" readonly />
 
           <template #footer>
             <el-button @click="() => (dataJsonVisible = false)">取消</el-button>
@@ -67,7 +67,7 @@
       </el-dialog>
 
       <el-dialog v-model="generateJsonVisible" title="生成JSON" :width="800">
-        <CodeEditor :modelValue="generateJsonTemplate" language="json" readonly />
+        <CodeEditor :modelValue="generateJsonTemplate" v-if="generateJsonVisible" language="json" readonly />
 
         <template #footer>
           <el-button @click="() => (generateJsonVisible = false)">取消</el-button>
@@ -76,7 +76,7 @@
       </el-dialog>
 
       <el-dialog v-model="dataCodeVisible" title="生产代码" :width="800" height="80vh">
-        <CodeEditor :modelValue="dataCodeTemplate" language="json" readonly />
+        <CodeEditor :modelValue="dataCodeTemplate" v-if="dataCodeVisible" language="json" readonly />
 
         <template #footer>
           <el-button @click="() => (dataCodeVisible = false)">取消</el-button>
