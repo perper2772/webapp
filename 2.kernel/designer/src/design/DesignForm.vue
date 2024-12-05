@@ -210,6 +210,7 @@
           'checkbox',
           'time',
           'date',
+          'datetime',
           'rate',
           'select',
           'switch',
