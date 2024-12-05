@@ -200,7 +200,7 @@ export const paramter = () => {
   // 先清空 系统参数
   DictStore.SYSTEM_CLEAR()
 
-  // const url = APP_GLOBAL.API['BASE']['parameter-table-list']
+  const url = APP_GLOBAL.API['BASE']['parameter-table-list']
 
   baseHttp.requestJSON('post', url, {}).then((response) => {
     if (response.data) {
