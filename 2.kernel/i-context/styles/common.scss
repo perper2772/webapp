@@ -193,7 +193,9 @@
 .pdr5 {
   padding-right: 5px;
 }
-.pdb5{padding-bottom:5px;}
+.pdb5 {
+  padding-bottom: 5px;
+}
 .pdb10 {
   padding-bottom: 10px;
 }
@@ -221,7 +223,7 @@
   .line-start::before,
   .line-stop::before {
     position: absolute;
-    content: "";
+    content: '';
     left: 3px;
     width: 8px;
     margin-right: 10px;

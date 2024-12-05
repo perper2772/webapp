@@ -434,6 +434,8 @@ importers:
 
   2.kernel/i-bdp: {}
 
+  2.kernel/i-canvas-editor: {}
+
   2.kernel/i-context: {}
 
   2.kernel/i-system: {}
