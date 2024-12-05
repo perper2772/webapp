@@ -1,23 +1,20 @@
----
-title: Dialog
-lang: en-US
----
+# v-window弹框
 
-# Dialog
+在保留当前页面状态的情况下，告知用户并承载相关操作
 
-Informs users while preserving the current page state.
+[//]: # ':::tip'
+[//]: #
+[//]: # 'This component requires the `<client-only></client-only>` wrap when used in SSR (eg: [Nuxt](https://nuxt.com/v3)) and SSG (eg: [VitePress](https://vitepress.vuejs.org/)).'
+[//]: #
+[//]: # ':::'
 
-:::tip
+## 基本用法
 
-This component requires the `<client-only></client-only>` wrap when used in SSR (eg: [Nuxt](https://nuxt.com/v3)) and SSG (eg: [VitePress](https://vitepress.vuejs.org/)).
+v-window 弹出一个对话框，适合需要定制性更大的场景。
 
-:::
+需要设置 model-value / v-model 属性，它接收 Boolean，当为 true 时显示 Dialog。 Dialog 分为两个部分：body 和 footer，footer 需要具名为 footer 的 slot。 title 属性用于定义标题，它是可选的，默认值为空。 最后，本例还展示了 before-close 的用法。
 
-## Basic usage
-
-Dialog pops up a dialog box, and it's quite customizable.
-
-:::demo Set `model-value / v-model` attribute with a `Boolean`, and Dialog shows when it is `true`. The Dialog has two parts: `body` and `footer`, and the latter requires a `slot` named `footer`. The optional `title` attribute (empty by default) is for defining a title. Finally, this example demonstrates how `before-close` is used.
+:::demo
 
 vwindow/basic-usage
 
@@ -25,13 +22,13 @@ vwindow/basic-usage
 
 :::tip
 
-`before-close` only works when user clicks the close icon or the backdrop. If you have buttons that close the Dialog in the `footer` named slot, you can add what you would do with `before-close` in the buttons' click event handler.
+`before-close` 只会在用户点击关闭按钮或者对话框的遮罩区域时被调用。 如果你在 footer 具名 slot 里添加了用于关闭 Dialog 的按钮，那么可以在按钮的点击回调函数里加入 `before-close` 的相关逻辑。
 
 :::
 
-## Customized Content
+## 自定义内容
 
-The content of Dialog can be anything, even a table or a form. This example shows how to use Element Plus Table and Form with Dialog.
+对话框的内容可以是任何东西，甚至是一个表格或表单。 此示例显示如何在 Dialog 中使用 Element Plus 的表格和表单。
 
 :::demo
 

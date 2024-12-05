@@ -19,64 +19,9 @@
               @generateCode="handleGenerateCode"
               @clearable="handleClearable"
             >
-              <slot name="header">
-                <div class="flex-row">
-                  <!-- 纸张规格选择 -->
-                  <el-button-group class="printDesign_setPaper">
-                    <el-button
-                      v-for="item in paperName"
-                      :key="item.value"
-                      :label="item.label"
-                      :class="item.className"
-                      :type="!!item.className ? 'primary' : ''"
-                      @click="changePaper(item, 'paperName')"
-                    >
-                      <span v-if="item.label != 'custom'">{{ item.value }}</span>
-                      <el-dropdown v-else type="primary" trigger="click">
-                        自定义纸张大小
-                        <template #dropdown>
-                          <el-form-item
-                            v-for="item in customPaper"
-                            :key="item.label"
-                            :label="item.label"
-                            style="padding: 0; margin: 10px"
-                          >
-                            <el-input-number
-                              v-model="item.value"
-                              :min="item.minVal"
-                              :max="item.maxVal"
-                              style="padding: 0"
-                              controls-position="right"
-                            />
-                          </el-form-item>
-                          <el-dropdown-item style="padding: 10px; background: transparent">
-                            <el-button type="primary" style="width: 100%" @click="clickCustomPaper">确定</el-button>
-                          </el-dropdown-item>
-                        </template>
-                      </el-dropdown>
-                    </el-button>
-                  </el-button-group>
-                  <!-- 纸张方向选择 -->
-                  <el-button-group class="printDesign_setPaper">
-                    <el-button
-                      v-for="item in paperOrientation"
-                      :type="!!item.className ? 'primary' : ''"
-                      :key="item.label"
-                      @click="changePaper(item, 'paperOrientation')"
-                      >{{ item.label }}</el-button
-                    >
-                  </el-button-group>
-                </div>
-              </slot>
+              <slot name="header"> </slot>
             </ElCustomHeader>
-            <el-main
-              :class="{ 'widget-empty': widgetForm.list }"
-              :style="{
-                width: pageWidth == 0 ? '' : pageWidth + 'mm',
-                height: pageHeight == 0 ? '' : pageHeight + 'mm',
-                margin: 'auto',
-              }"
-            >
+            <el-main :class="{ 'widget-empty': widgetForm.list }" :style="widgetForm.config.styleSize">
               <ElWidgetForm ref="widgetFormRef" v-model:widgetForm="widgetForm" v-model:widgetFormSelect="widgetFormSelect" />
             </el-main>
           </el-main>
@@ -112,7 +57,7 @@
         </template>
 
         <el-dialog v-model="dataJsonVisible" title="获取数据" :width="800">
-          <CodeEditor :value="dataJsonTemplate" language="json" readonly />
+          <CodeEditor :modelValue="dataJsonTemplate" language="json" readonly />
 
           <template #footer>
             <el-button @click="() => (dataJsonVisible = false)">取消</el-button>
@@ -122,7 +67,7 @@
       </el-dialog>
 
       <el-dialog v-model="generateJsonVisible" title="生成JSON" :width="800">
-        <CodeEditor :value="generateJsonTemplate" language="json" readonly />
+        <CodeEditor :modelValue="generateJsonTemplate" language="json" readonly />
 
         <template #footer>
           <el-button @click="() => (generateJsonVisible = false)">取消</el-button>
@@ -130,15 +75,8 @@
         </template>
       </el-dialog>
 
-      <el-dialog v-model="dataCodeVisible" title="生产代码" :width="800">
-        <el-tabs type="card" v-model="codeLanguage" :tabBarStyle="{ margin: 0 }">
-          <el-tab-pane label="Vue Component" :name="codeType.Vue">
-            <CodeEditor :value="dataCodeTemplate" language="html" readonly />
-          </el-tab-pane>
-          <el-tab-pane label="HTML" :name="codeType.Html">
-            <CodeEditor :value="dataCodeTemplate" language="html" readonly />
-          </el-tab-pane>
-        </el-tabs>
+      <el-dialog v-model="dataCodeVisible" title="生产代码" :width="800" height="80vh">
+        <CodeEditor :modelValue="dataCodeTemplate" language="json" readonly />
 
         <template #footer>
           <el-button @click="() => (dataCodeVisible = false)">取消</el-button>
@@ -150,7 +88,7 @@
 </template>
 
 <script lang="ts">
-  import { defineComponent, reactive, PropType, toRefs, watchEffect } from 'vue'
+  import { defineComponent, reactive, PropType, toRefs, watchEffect, provide } from 'vue'
   import { ElMessage } from 'element-plus'
   import { defaultsDeep } from 'lodash'
   import CodeEditor from '../components/CodeEditor.vue'
@@ -162,7 +100,7 @@
   import ElFormConfig from './FormConfig.vue'
   import * as element from '../config'
   import { copy } from '../utils'
-  import generateCode from '../utils/generateCode'
+  import generateCode, { CodeType } from '../utils/generateCode'
   import { WidgetForm } from '../config'
   console.log('elementelement', element)
   import '../styles/index.scss'
@@ -210,6 +148,7 @@
           'checkbox',
           'time',
           'date',
+          'datetime',
           'rate',
           'select',
           'switch',
@@ -227,10 +166,6 @@
       },
     },
     setup() {
-      enum CodeType {
-        Vue = 'vue',
-        Html = 'html',
-      }
       const state = reactive({
         element,
         codeType: CodeType,
@@ -250,71 +185,7 @@
         codeLanguage: CodeType.Vue,
         jsonEg: JSON.stringify(element.widgetForm, null, 2),
       })
-      // 初始化默认选中纸张信息
-      let checkedPaper = reactive({
-        pageWidth: 0, // A4纸张宽度 （单位：毫米）
-        pageHeight: 0, // A4纸张高度 （单位：毫米）
-        pageOrientation: 1, // 打印方向：1-纵向，2-横向
-        pageName: 'A4', // 纸张名称
-        pageNumberSite: '', // 纸张页码显示位置以及显示不显示
-        paperName: [
-          { value: 'A4', label: 'A4', className: '' },
-          { value: 'A5', label: 'A5', className: '' },
-          { value: '自定义纸张大小', label: 'custom', className: '' },
-        ],
-        customPaper: [
-          { value: 50, label: '宽度', minVal: 50, maxVal: 850 },
-          { value: 50, label: '高度', minVal: 50, maxVal: 850 },
-        ],
-        paperOrientation: [
-          { value: 1, label: '纵向', className: 'active' },
-          { value: 2, label: '横向', className: '' },
-        ],
-      })
-      // 选择纸张设置
-      let changePaper = (val: any, type: string): void => {
-        for (let obj of type == 'paperName' ? checkedPaper.paperName : checkedPaper.paperOrientation) {
-          obj.className = ''
-        }
-        val.className = 'active'
-        if (type == 'paperName') {
-          if (val.label != 'custom') {
-            checkedPaper.pageName = val.value as string
-          }
-        } else {
-          checkedPaper.pageOrientation = val.value as any
-        }
-        setPaper()
-      }
-      // 自定义纸张
-      let clickCustomPaper = (): void => {
-        checkedPaper.pageName = 'custom'
-        setPaper()
-      }
 
-      // 设置纸张配置
-      let setPaper = (): void => {
-        let { pageName, pageOrientation } = checkedPaper as any
-        switch (pageName) {
-          case 'A4':
-            checkedPaper.pageWidth = pageOrientation == 1 ? 210 : 297
-            checkedPaper.pageHeight = pageOrientation == 1 ? 297 : 210
-            break
-          case 'A5':
-            checkedPaper.pageWidth = pageOrientation == 1 ? 148 : 210
-            checkedPaper.pageHeight = pageOrientation == 1 ? 210 : 148
-            break
-          case 'custom':
-            checkedPaper.pageWidth = pageOrientation == 1 ? checkedPaper.customPaper[0].value : checkedPaper.customPaper[1].value
-            checkedPaper.pageHeight = pageOrientation == 1 ? checkedPaper.customPaper[1].value : checkedPaper.customPaper[0].value
-            break
-          default:
-            checkedPaper.pageName = 'A4'
-            checkedPaper.pageOrientation = 1
-            checkedPaper.pageWidth = 210
-            checkedPaper.pageHeight = 297
-        }
-      }
       const handleUploadJson = () => {
         try {
           state.widgetForm.list = []
@@ -353,7 +224,7 @@
 
       watchEffect(() => {
         if (state.dataCodeVisible) {
-          state.dataCodeTemplate = generateCode(state.widgetForm)!
+          state.dataCodeTemplate = generateCode(state.widgetForm, CodeType.Vue)!
         }
       })
 
@@ -379,11 +250,15 @@
 
       const clear = () => handleClearable()
 
+      // 组件
+      const Modules = import.meta.glob('../v_modules/**/**.vue')
+      provide('Modules', Modules)
+      // 配置
+      const ModulesConfig = import.meta.glob('../widgetConfig/**/**.vue')
+      provide('ModulesConfig', ModulesConfig)
       return {
         ...toRefs(state),
-        ...toRefs(checkedPaper),
-        changePaper,
-        clickCustomPaper,
+
         handleUploadJson,
         handleCopyClick,
         handleGetData,

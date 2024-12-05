@@ -268,7 +268,7 @@
   const onQueryApp = function () {
     state.appQueryLoading = true
 
-    const url = APP_GLOBAL.API['BASE']['app-store-query']
+    const url = APP_GLOBAL.API['BASIS']['app-store-query']
     const params = { keyword: state.formInline1.keyword, pageNum: state.pageNum, pageSize: state.pageSize } //
     proxy.$http
       .requestJSON('post', url, params)
@@ -281,7 +281,7 @@
   }
   const { pageNum, pageSize, total, layout, pageSizes, handleSizeChange, handleCurrentChange } = usePagin(onQueryM)
   function onQueryM() {
-    const url = APP_GLOBAL.API['BASE']['app-module-query']
+    const url = APP_GLOBAL.API['BASIS']['app-module-query']
     const params = {
       appId: state.CurApp.appId,
       keyword: state.modulekeyword,
@@ -321,7 +321,7 @@
       type: 'warning',
       callback: function (action) {
         if (action === 'confirm') {
-          const url = APP_GLOBAL.API['BASE']['app-store-delete']
+          const url = APP_GLOBAL.API['BASIS']['app-store-delete']
           _this.$http.requestJSON('post', url, [row.appId]).then((res) => {
             if (res.data) {
               tool.message(res.message, 'success')
@@ -335,7 +335,7 @@
 
   const onDelModule = function (row) {
     confirm('确定删除').then(() => {
-      const url = APP_GLOBAL.API['BASE']['app-module-delete']
+      const url = APP_GLOBAL.API['BASIS']['app-module-delete']
       _this.$http.requestJSON('post', url, [row.modId]).then((response) => {
         tool.message(response.message, 'success')
         onQueryM()
@@ -368,7 +368,7 @@
 
       state.sloading = true
       // const url = APP_GLOBAL.API['BASE'][!state.App_Form.appId ? 'app-store-save' : 'app-store-update']
-      const url = APP_GLOBAL.API['BASE']['app-store-update']
+      const url = APP_GLOBAL.API['BASIS']['app-store-update']
       _this.$http
         .requestJSON('post', url, state.App_Form)
         .then((response) => {
@@ -389,7 +389,7 @@
       console.log(`output->valid`, valid)
       if (!valid) return
 
-      const url = APP_GLOBAL.API['BASE']['app-module-save']
+      const url = APP_GLOBAL.API['BASIS']['app-module-save']
       state.menuSaveLoading = true
       proxy.$http
         .requestJSON('post', url, state.Module_Form)

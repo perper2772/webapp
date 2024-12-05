@@ -315,7 +315,7 @@
 
   const onQuery = function (start, PageSize) {
     state.orgQueryLoading = true
-    const url = APP_GLOBAL.API['BASE']['organiz-query']
+    const url = APP_GLOBAL.API['BASIS']['organization-query']
     const params = {
       orgName: state.formInline.keyword,
       pageNum: state.Org_CurPage || 0,
@@ -351,10 +351,10 @@
     let url = ''
     if (state.OrgForm.orgId) {
       //修改
-      url = APP_GLOBAL.API['BASE']['organiz-update']
+      url = APP_GLOBAL.API['BASIS']['organization-update']
     } else {
       //新增
-      url = APP_GLOBAL.API['BASE']['organiz-save']
+      url = APP_GLOBAL.API['BASIS']['organization-save']
     }
     _this.$refs['OrgForm'].validate((valid) => {
       if (valid) {
@@ -380,10 +380,11 @@
         if (action == 'confirm') {
           state.orgRemoveLoading = true
           let data = [row.orgId]
-          const url = APP_GLOBAL.API['BASE']['organiz-delete']
+          const url = APP_GLOBAL.API['BASIS']['organization-delete']
           _this.$http
             .requestJSON('post', url, data)
             .then((res) => {
+              message(res.message, 'success')
               onQuery(0, state.Org_PageSize)
             })
             .finally(() => {

@@ -170,7 +170,7 @@
   }
   const getName = () => {
     //查询用户名称
-    const url = APP_GLOBAL.API['BASE']['before-login-getName']
+    const url = APP_GLOBAL.API['BASIS']['before-login-getName']
     if (state.form.USER_CODE) {
       const params = {
         loginName: state.form.USER_CODE,
@@ -203,11 +203,12 @@
     })
   }
   const getRoleList = async function () {
-    const url = APP_GLOBAL.API['BASE']['before-role-list-query']
+    const url = APP_GLOBAL.API['BASIS']['before-role-list-query']
     if (state.form.USER_PWD && state.form.USER_CODE) {
       const params = {
         loginName: state.form.USER_CODE,
         loginPassword: EncryptB64(state.form.USER_PWD),
+        // loginPassword: state.form.USER_PWD,
       }
       state.listloading = true
       await _this.$http
