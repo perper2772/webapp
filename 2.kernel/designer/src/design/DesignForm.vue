@@ -40,7 +40,7 @@
         </el-container>
       </el-main>
 
-      <el-dialog v-model="uploadJsonVisible" title="导入JSON" :width="800" :top="10">
+      <el-dialog v-model="uploadJsonVisible" title="导入JSON" :width="800">
         <el-alert type="info" title="JSON格式如下，直接复制生成的json覆盖此处代码点击确定即可" style="margin-bottom: 10px" />
         <CodeEditor v-model:value="jsonEg" language="json" />
         <template #footer>
