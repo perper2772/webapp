@@ -1,14 +1,14 @@
 <template>
-  <div class="v-hit-designer">
+  <div calss="previewCase">
     <el-form
       ref="generateForm"
       label-suffix=":"
       :model="model"
       :rules="rules"
-      style="position: relative; height: auto"
       :size="widgetForm.config.size"
       :label-position="widgetForm.config.labelPosition"
       :label-width="`${widgetForm.config.labelWidth}px`"
+      style="height: 600px"
       :hide-required-asterisk="widgetForm.config.hideRequiredAsterisk"
     >
       <template v-for="(element, index) of widgetForm.list">
@@ -35,15 +35,7 @@
           </el-row>
         </template>
         <template v-if="element.type === 'position'">
-          <div
-            style="display: inline-block; position: absolute"
-            :style="{
-              width: element.options.width,
-              'min-height': element.options.height,
-              top: element.options.top,
-              left: element.options.left,
-            }"
-          >
+          <div class="locationAttribute" :style="locationAttribute(element.options)">
             <template v-for="(col, colIndex) of element.columns" :key="colIndex">
               <ElWidgetFormItem :element="colItem" :config="widgetForm.config" v-for="colItem of col.list" :key="colItem.key" />
               <!-- <GenerateFormItem v-for="colItem of col.list" :model="model" :key="colItem.key" :element="colItem"
@@ -69,7 +61,7 @@
   import GenerateFormItem from './GenerateFormItem.vue'
   import ElWidgetFormItem from './WidgetFormItem.vue'
   import * as element from '../config'
-
+  import '../styles/index.scss'
   export default defineComponent({
     name: 'generateForm',
     components: {
@@ -151,7 +143,14 @@
           }
         })
       }
-
+      const locationAttribute = (options: any) => {
+        return {
+          width: options.width,
+          minHeight: options.height,
+          top: options.top,
+          left: options.left,
+        }
+      }
       const reset = () => {
         nextTick(() => {
           state.generateForm.resetFields()
@@ -198,6 +197,7 @@
         ...toRefs(state),
         getData,
         reset,
+        locationAttribute,
       }
     },
   })

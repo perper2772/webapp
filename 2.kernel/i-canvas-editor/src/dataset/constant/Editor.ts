@@ -1,0 +1,35 @@
+/*
+ * @Author: actor
+ * @Date: 2024-10-14 17:04:45
+ * @email: 395593455@qq.com
+ * @LastEditors: actor
+ * @LastEditTime: 2024-11-27 16:41:59
+ * @FilePath: \canvas-editor-for-me\src\editor\dataset\constant\Editor.ts
+ * @Description: 编辑器默认的配置数据
+ */
+import { IEditorOption } from '../../interface/IEditor'
+import { ICurrentPaper } from '../../interface/IPaperConfig'
+import { EditorMode } from '../enum/Editor'
+import { PxMmRate } from '../enum/ConvertRate'
+import { paperConfig } from '../constant/PaperConfig'
+
+const CUR_PAPER: ICurrentPaper = paperConfig.currentPaper
+
+// export const editorOption: Readonly<IEditorOption> = {
+export const editorOption: IEditorOption = {
+  mode: EditorMode.EDIT, // 模式
+  defaultBackGroundColor: '#ffffff',
+  defaultFontColor: '#000000', // 字体颜色
+  // defaultFontFamily: 'SimSun-ExtB',  // 宋体、扩展字库B
+  defaultFontFamily: 'SimSun', // 宋体
+  defaultFontSize: 16, // 字体大小
+  minFontSize: 5, // 最小字号
+  maxFontSize: 72, // 最大字号
+  defaultFontlineHeight: 1.75, // 默认行高
+  currentPaper: CUR_PAPER, // 纸张配置(纸张的变价)
+  rate: PxMmRate.RATE, // mm 和px之间的转换率
+  scale: 1, // 缩放比例
+  pageGap: 15, // 纸张间隔
+  marginIndicatorSize: 25, // 四角直角折线的大小(宽高度)
+  marginIndicatorColor: '#999', // 四个角直角折线的颜色
+}
