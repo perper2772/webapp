@@ -20,6 +20,9 @@ importers:
       '@e-hit/kernel--i-bdp':
         specifier: workspace:^
         version: link:2.kernel/i-bdp
+      '@e-hit/kernel--i-canvas-editor':
+        specifier: workspace:^
+        version: link:2.kernel/i-canvas-editor
       '@e-hit/kernel--i-context':
         specifier: workspace:^
         version: link:2.kernel/i-context

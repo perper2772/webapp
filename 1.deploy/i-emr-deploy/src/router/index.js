@@ -8,6 +8,7 @@ import { useAppStore, useNoteStore, useSessionStore, useViewStore } from '@e-hit
 import { func } from '@e-hit/shared--utils'
 import { createBaseRouter } from '@e-hit/kernel--i-context'
 import { formatTilte, refreshDirection } from '@e-hit/kernel--i-context'
+import { CanvasEditor } from '@e-hit/kernel--i-canvas-editor'
 
 // 简单配置  进度条
 // NProgress.inc(0.2)
@@ -22,7 +23,7 @@ const constRouter = [
   {
     path: '/login',
     name: 'login',
-    component: Login, //Login ViewManager
+    component: CanvasEditor, //Login ViewManager
   },
   {
     path: '/index',

@@ -6,6 +6,41 @@
   "description": "电子病历图标库",
   "glyphs": [
     {
+      "icon_id": "10496865",
+      "name": "关闭",
+      "font_class": "close",
+      "unicode": "e60a",
+      "unicode_decimal": 58890
+    },
+    {
+      "icon_id": "42724563",
+      "name": "上剪头",
+      "font_class": "arrowTop",
+      "unicode": "ee29",
+      "unicode_decimal": 60969
+    },
+    {
+      "icon_id": "42724564",
+      "name": "下剪头",
+      "font_class": "arrowBottom",
+      "unicode": "ee2a",
+      "unicode_decimal": 60970
+    },
+    {
+      "icon_id": "42724565",
+      "name": "左剪头",
+      "font_class": "arrowLeft",
+      "unicode": "ee2b",
+      "unicode_decimal": 60971
+    },
+    {
+      "icon_id": "1178355",
+      "name": "右剪头",
+      "font_class": "arrowRight",
+      "unicode": "e606",
+      "unicode_decimal": 58886
+    },
+    {
       "icon_id": "14308455",
       "name": "下拉文本框",
       "font_class": "dropDownBox",
