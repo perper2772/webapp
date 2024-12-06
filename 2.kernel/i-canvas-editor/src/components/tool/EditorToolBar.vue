@@ -1,0 +1,100 @@
+<!--
+ * @Author: actor
+ * @Date: 2024-12-05 17:17:00
+ * @email: 395593455@qq.com
+ * @LastEditors: actor
+ * @LastEditTime: 2024-12-06 18:34:39
+ * @FilePath: \webapp\2.kernel\i-canvas-editor\src\components\tool\EditorToolBar.vue
+ * @Description: 编辑器工具
+-->
+<template>
+  <div class="editor-toolbar w-pct-100 pos-rel">
+    <div class="toolbar-tabs fx-row-c fx-nw p-all-4">
+      <div
+        v-for="(item, index) of toolBarJson"
+        :key="item.value"
+        :class="['toolbar-tabs-item pt-5 pb-3 m-lr-8 cur-ptr', toobarActiveIndex == index ? 'active' : '']"
+        @click="handleToobarClick(item, index)"
+      >
+        <span :class="'icon iconfont fs-px-14 icon-emr-' + item.icon"></span>
+        <span class="pl-2">{{ item.value }}</span>
+      </div>
+    </div>
+
+    <div
+      class="toobar-droDown m-tb-1 m-lr-10 p-all-5 br-all-5 fx-row-c fx-w pos-abs l-pos-px-0"
+      v-show="toobarDroDownJson.length > 0"
+    >
+      <div
+        v-for="(child, index) of toobarDroDownJson"
+        :class="['toobar-droDown-item fx-col-c p-all-5 br-all-4 cur-ptr', toobarChildActiveIndex == index ? 'active' : '']"
+        @mousemove="handleToobarMouseMove(index)"
+        @mouseleave="toobarChildActiveIndex = -1"
+      >
+        <svg class="icon svg-icon" aria-hidden="true">
+          <use :xlink:href="'#icon-emr-' + child.icon"></use>
+        </svg>
+        <span>{{ child.value }}</span>
+        <span class="icon iconfont fs-px-8 icon-emr-arrowBottom"></span>
+      </div>
+      <span
+        class="icon iconfont icon-emr-close fs-px-12 pos-abs r-pos-px-5 t-pos-px-5 cur-ptr"
+        @click="
+          () => {
+            toobarDroDownJson = []
+            toobarActiveIndex = -1
+          }
+        "
+      ></span>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+  import { Ref, ref } from 'vue'
+  import { editorToolBarJson } from '../../dataset/mock/editorToolBarJson'
+
+  // 数据初始化
+  let toolBarJson: Ref<any> = ref(editorToolBarJson),
+    toobarDroDownJson: Ref<any> = ref([]),
+    toobarActiveIndex: Ref<number> = ref(-1),
+    toobarChildActiveIndex: Ref<number> = ref(-1)
+
+  // 函数方法
+  // 点击tabs切换
+  const handleToobarClick = (flag: any, index: number) => {
+    let isCurIndex: boolean = toobarActiveIndex.value == index
+    toobarDroDownJson.value = isCurIndex ? [] : flag.children
+    toobarActiveIndex.value = isCurIndex ? -1 : index
+    toobarChildActiveIndex.value = -1
+  }
+  // 鼠标经过tabs的下拉框
+  const handleToobarMouseMove = (index: number) => {
+    toobarChildActiveIndex.value = index
+  }
+</script>
+
+<style scoped lang="scss">
+  .editor-toolbar {
+    // box-shadow: 0px 0px 8px var(--mediumgray);
+    background-color: var(--whiteGray);
+    border-bottom: 1px solid var(--darkgray);
+    .toolbar-tabs-item {
+      border-bottom: 2px solid transparent;
+      &.active {
+        border-color: var(--lightBlue);
+      }
+    }
+    .toobar-droDown {
+      z-index: 99;
+      width: calc(100% - 20px);
+      box-shadow: 0px 2px 5px var(--mediumgray);
+      background-color: var(--white);
+      .toobar-droDown-item {
+        &.active {
+          background-color: var(--whiteGray);
+        }
+      }
+    }
+  }
+</style>
