@@ -40,7 +40,7 @@
         </el-container>
       </el-main>
 
-      <el-dialog v-model="uploadJsonVisible" title="导入JSON" :width="800" :top="10">
+      <el-dialog v-model="uploadJsonVisible" title="导入JSON" :width="800">
         <el-alert type="info" title="JSON格式如下，直接复制生成的json覆盖此处代码点击确定即可" style="margin-bottom: 10px" />
         <CodeEditor v-model:value="jsonEg" language="json" />
         <template #footer>
@@ -57,7 +57,7 @@
         </template>
 
         <el-dialog v-model="dataJsonVisible" title="获取数据" :width="800">
-          <CodeEditor :value="dataJsonTemplate" language="json" readonly />
+          <CodeEditor :modelValue="dataJsonTemplate" v-if="dataJsonVisible" language="json" readonly />
 
           <template #footer>
             <el-button @click="() => (dataJsonVisible = false)">取消</el-button>
@@ -67,7 +67,7 @@
       </el-dialog>
 
       <el-dialog v-model="generateJsonVisible" title="生成JSON" :width="800">
-        <CodeEditor :value="generateJsonTemplate" language="json" readonly />
+        <CodeEditor :modelValue="generateJsonTemplate" v-if="generateJsonVisible" language="json" readonly />
 
         <template #footer>
           <el-button @click="() => (generateJsonVisible = false)">取消</el-button>
@@ -75,15 +75,8 @@
         </template>
       </el-dialog>
 
-      <el-dialog v-model="dataCodeVisible" title="生产代码" :width="800">
-        <el-tabs type="card" v-model="codeLanguage" :tabBarStyle="{ margin: 0 }">
-          <el-tab-pane label="Vue Component" :name="codeType.Vue">
-            <CodeEditor :value="dataCodeTemplate" language="html" readonly />
-          </el-tab-pane>
-          <el-tab-pane label="HTML" :name="codeType.Html">
-            <CodeEditor :value="dataCodeTemplate" language="html" readonly />
-          </el-tab-pane>
-        </el-tabs>
+      <el-dialog v-model="dataCodeVisible" title="生产代码" :width="800" height="80vh">
+        <CodeEditor :modelValue="dataCodeTemplate" v-if="dataCodeVisible" language="json" readonly />
 
         <template #footer>
           <el-button @click="() => (dataCodeVisible = false)">取消</el-button>
@@ -107,7 +100,7 @@
   import ElFormConfig from './FormConfig.vue'
   import * as element from '../config'
   import { copy } from '../utils'
-  import generateCode from '../utils/generateCode'
+  import generateCode, { CodeType } from '../utils/generateCode'
   import { WidgetForm } from '../config'
   console.log('elementelement', element)
   import '../styles/index.scss'
@@ -173,10 +166,6 @@
       },
     },
     setup() {
-      enum CodeType {
-        Vue = 'vue',
-        Html = 'html',
-      }
       const state = reactive({
         element,
         codeType: CodeType,
@@ -235,7 +224,7 @@
 
       watchEffect(() => {
         if (state.dataCodeVisible) {
-          state.dataCodeTemplate = generateCode(state.widgetForm)!
+          state.dataCodeTemplate = generateCode(state.widgetForm, CodeType.Vue)!
         }
       })
 

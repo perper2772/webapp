@@ -4,6 +4,9 @@
     :active-text="module.options.activeText"
     :inactive-text="module.options.inactiveText"
     :disabled="module.options.disabled"
+    @focus="focus"
+    @change="change"
+    @blur="blur"
   />
 </template>
 
@@ -32,12 +35,24 @@
 
       const Initializer = function () {
         if (_this.module.options) {
-          _this.module.options = merge(_this.module.options, initConfig) //Object.assign(_this.options,_this.module.options)
+          _this.module.options = merge(initConfig, _this.module.options) //Object.assign(_this.options,_this.module.options)
         }
+      }
+      const focus = () => {
+        eval(_this.module.options.event['focus'])
+      }
+      const change = () => {
+        eval(_this.module.options.event['change'])
+      }
+      const blur = () => {
+        eval(_this.module.options.event['blur'])
       }
       Initializer()
 
       return {
+        focus,
+        change,
+        blur,
         // ...toRefs(state),
       }
     },

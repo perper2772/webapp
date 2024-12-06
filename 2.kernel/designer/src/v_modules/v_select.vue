@@ -7,6 +7,9 @@
     :filterable="module.options.filterable"
     :disabled="module.options.disabled"
     :style="{ width: module.options.width }"
+    @focus="focus"
+    @change="change"
+    @blur="blur"
   >
     <el-option
       v-for="item of module.options.remote ? module.options.remoteOptions : module.options.options"
@@ -54,12 +57,24 @@
 
       const Initializer = function () {
         if (_this.module.options) {
-          _this.module.options = merge(_this.module.options, initConfig) //Object.assign(_this.options,_this.module.options)
+          _this.module.options = merge(initConfig, _this.module.options) //Object.assign(_this.options,_this.module.options)
         }
+      }
+      const focus = () => {
+        eval(_this.module.options.event['focus'])
+      }
+      const change = () => {
+        eval(_this.module.options.event['change'])
+      }
+      const blur = () => {
+        eval(_this.module.options.event['blur'])
       }
       Initializer()
 
       return {
+        focus,
+        change,
+        blur,
         // ...toRefs(state),
       }
     },

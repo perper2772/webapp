@@ -43,6 +43,7 @@
             </template>
           </div>
         </template>
+        <p>{{ element }}</p>
         <ElWidgetFormItem
           v-if="element.type !== 'grid' && element.type !== 'position'"
           :element="element"
@@ -171,11 +172,14 @@
       )
 
       onMounted(() => {
+        initialize()
         generateModel(state.widgetForm?.list ?? [])
         generateOptions(state.widgetForm?.list ?? [])
         reset()
       })
-
+      const initialize = () => {
+        eval(state.widgetForm.config.event['onMounted'])
+      }
       const getData = () => {
         return new Promise((resolve, reject) => {
           state.generateForm
