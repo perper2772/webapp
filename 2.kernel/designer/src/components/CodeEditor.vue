@@ -49,23 +49,20 @@
   .form-design-editor {
     box-sizing: border-box;
     padding: 10px;
-
     /* you must provide font-family font-size line-height. Example: */
     font-family: 'Fira code', 'Fira Mono', Consolas, Menlo, Courier, monospace;
     font-size: 14px;
     line-height: 1.5;
     color: #ccc;
-
     /* we dont use `language-` classes anymore so thats why we need to add background and text color manually */
     background: #2d2d2d;
-
     /* optional class for removing the outline */
-    .prism-editor__textarea:focus {
-      outline: none;
-    }
+  }
+  .prism-editor__textarea:focus {
+    outline: none;
+  }
 
-    .prism-editor__line-numbers {
-      user-select: none;
-    }
+  .prism-editor__line-numbers {
+    user-select: none;
   }
 </style>
