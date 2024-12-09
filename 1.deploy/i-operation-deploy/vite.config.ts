@@ -73,7 +73,7 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
     },
     build: {
       target: 'esnext',
-      outDir: '../../../hit-internal-operation/src/main/resources/static/',//
+      outDir: 'dist',//
       assetsDir: 'static',
       assetsInlineLimit: 2048,
       cssCodeSplit: true,
