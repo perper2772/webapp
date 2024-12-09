@@ -3,30 +3,43 @@
  * @Date: 2024-10-14 14:28:15
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-11-25 15:19:40
- * @FilePath: \canvas-editor-for-me\src\editor\editor\Editor.vue
+ * @LastEditTime: 2024-12-06 16:12:21
+ * @FilePath: \webapp\2.kernel\i-canvas-editor\src\editor\CanvasEditor.vue
  * @Description: canvas-editor
 -->
 <template>
-  <div>
+  <div class="canvas-editor-main w-pct-100 h-pct-100 fx-col-c">
+    <!-- 顶部工具栏目 -->
+    <EditorToolBar />
+
+    <!-- 编辑器主体 -->
+    <div class="editor-main w-pct-100 fx-col-c fx-1 pt-15">
+      <div class="editor-container">
+        <!-- 编辑器加载创建的元素节点 -->
+        <div ref="refCanvasContainer" class="canvas-container"></div>
+
+        <!-- 公共组件 -->
+      </div>
+    </div>
+
+    <!-- 底部栏 -->
+    <div style="background-color: #fff; border-top: 1px solid #c6c6c6; height: 20px">底部工具栏目</div>
+  </div>
+  <!-- <div>
     <button @click="handleMin">缩小</button>
     <button @click="handleAdd">放大</button>
-  </div>
-  <!-- 编辑器加载创建的元素节点 -->
-  <div class="editor">
-    <div class="editor-main">
-      <div ref="refCanvasContainer" class="canvas-container"></div>
-    </div>
-  </div>
+  </div> -->
 </template>
 
 <script setup lang="ts">
   import { onMounted, Ref, ref } from 'vue'
+  import EditorToolBar from '../components/tool/EditorToolBar.vue'
   import createCanvasEdtior from './CreateCanvasEdtior'
-  import { editorOption } from '../dataset/constant/Editor'
+  import '../assets/font/iconfont'
+  // import { editorOption } from '../dataset/constant/Editor'
 
   //模拟的数据
-  import { elementList } from './mock'
+  import { elementList } from '../dataset/mock/tmplJson'
 
   // 初始化
   let refCanvasContainer: Ref<HTMLDivElement | null> = ref(null)
@@ -84,14 +97,14 @@
     })
   }
 
-  const handleMin = () => {
-    editorOption.scale! -= 0.1
-    tt()
-  }
-  const handleAdd = () => {
-    editorOption.scale! += 0.1
-    tt()
-  }
+  // const handleMin = () => {
+  //   editorOption.scale! -= 0.1
+  //   tt()
+  // }
+  // const handleAdd = () => {
+  //   editorOption.scale! += 0.1
+  //   tt()
+  // }
 
   // 组件被挂载后，创建canvas编辑器
   onMounted(() => {
@@ -100,23 +113,19 @@
 </script>
 
 <style lang="scss">
-  .editor {
-    background: #e4e5e6;
+  /**
+  * 公用样式
+  */
+  @import '../assets/style/base.scss';
+
+  .editor-main {
+    background-color: var(--whiteGray);
     margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    height: 100%;
     overflow: auto;
-    padding: 15px 15px 0;
-    position: relative;
-  }
-  .canvas-container {
-    margin: 0 auto;
-    width: fit-content;
-    canvas {
-      // box-shadow: #9ea1a566 0 2px 12px;
-      box-shadow: #c6c6c6 0 0 0 1px;
+    .canvas-container {
+      canvas {
+        box-shadow: 0 0 0 1px var(--mediumgray);
+      }
     }
   }
 </style>
