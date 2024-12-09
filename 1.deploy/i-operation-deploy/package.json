@@ -1,0 +1,14 @@
+{
+  "name": "@e-hit/hit-deploy",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npm-run-all --parallel dev-main",
+    "dev-main":"vite",
+    "prebuild": "npm run clean",
+    "build": "vite build",
+    "clean": "rimraf ../../../hit-internal-operation/src/main/resources/static/",
+    "preview": "vite preview"
+  }
+}
