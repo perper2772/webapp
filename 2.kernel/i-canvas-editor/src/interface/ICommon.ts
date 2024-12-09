@@ -3,8 +3,8 @@
  * @Date: 2024-10-14 16:45:31
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-10-31 14:12:32
- * @FilePath: \my-canvas-editor\src\editor\interface\ICommon.ts
+ * @LastEditTime: 2024-12-09 16:21:15
+ * @FilePath: \webapp\2.kernel\i-canvas-editor\src\interface\ICommon.ts
  * @Description: 公共常量的配置约束
  */
 export interface ILabelValue {
@@ -20,5 +20,5 @@ export interface IWidthHeight {
 export interface IConstant extends IWidthHeight {
   name?: string // 名称
   rate?: number // mm和px转换率
-  isDivideLine?: boolean //分组分界线的标识(比如：下拉选项某一组区分隔开用横线标识划分)
+  isDivideLine?: boolean // 分组分界线的标识(比如：下拉选项某一组区分隔开用横线标识划分)
 }

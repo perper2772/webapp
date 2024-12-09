@@ -3,8 +3,8 @@
  * @Date: 2024-10-14 17:04:45
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-11-27 16:41:59
- * @FilePath: \canvas-editor-for-me\src\editor\dataset\constant\Editor.ts
+ * @LastEditTime: 2024-12-09 16:00:20
+ * @FilePath: \webapp\2.kernel\i-canvas-editor\src\dataset\constant\Editor.ts
  * @Description: 编辑器默认的配置数据
  */
 import { IEditorOption } from '../../interface/IEditor'
@@ -18,10 +18,10 @@ const CUR_PAPER: ICurrentPaper = paperConfig.currentPaper
 // export const editorOption: Readonly<IEditorOption> = {
 export const editorOption: IEditorOption = {
   mode: EditorMode.EDIT, // 模式
-  defaultBackGroundColor: '#ffffff',
+  defaultBackGroundColor: '#ffffff', // 背景色
   defaultFontColor: '#000000', // 字体颜色
-  // defaultFontFamily: 'SimSun-ExtB',  // 宋体、扩展字库B
-  defaultFontFamily: 'SimSun', // 宋体
+  // defaultFontFamily: 'SimSun-ExtB',                      // 宋体、扩展字库B
+  defaultFontFamily: '宋体', // 宋体
   defaultFontSize: 16, // 字体大小
   minFontSize: 5, // 最小字号
   maxFontSize: 72, // 最大字号

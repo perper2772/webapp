@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-06 18:34:39
+ * @LastEditTime: 2024-12-09 18:38:47
  * @FilePath: \webapp\2.kernel\i-canvas-editor\src\components\tool\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -12,31 +12,41 @@
     <div class="toolbar-tabs fx-row-c fx-nw p-all-4">
       <div
         v-for="(item, index) of toolBarJson"
-        :key="item.value"
+        :key="item.name"
         :class="['toolbar-tabs-item pt-5 pb-3 m-lr-8 cur-ptr', toobarActiveIndex == index ? 'active' : '']"
         @click="handleToobarClick(item, index)"
       >
         <span :class="'icon iconfont fs-px-14 icon-emr-' + item.icon"></span>
-        <span class="pl-2">{{ item.value }}</span>
+        <span class="pl-2">{{ item.name }}</span>
       </div>
     </div>
 
     <div
-      class="toobar-droDown m-tb-1 m-lr-10 p-all-5 br-all-5 fx-row-c fx-w pos-abs l-pos-px-0"
+      class="toobar-droDown m-tb-1 m-lr-10 p-all-5 br-all-5 fx-row-t fx-w pos-abs l-pos-px-0"
       v-show="toobarDroDownJson.length > 0"
     >
       <div
         v-for="(child, index) of toobarDroDownJson"
-        :class="['toobar-droDown-item fx-col-c p-all-5 br-all-4 cur-ptr', toobarChildActiveIndex == index ? 'active' : '']"
+        :class="[
+          'toobar-droDown-item fx-col-c p-all-5 br-all-4 cur-ptr',
+          toobarChildActiveIndex == index ? 'active' : '',
+          !!child.isRightPartLine ? 'right-colLine  mr-7 pos-rel' : '',
+        ]"
         @mousemove="handleToobarMouseMove(index)"
         @mouseleave="toobarChildActiveIndex = -1"
       >
         <svg class="icon svg-icon" aria-hidden="true">
           <use :xlink:href="'#icon-emr-' + child.icon"></use>
         </svg>
-        <span>{{ child.value }}</span>
-        <span class="icon iconfont fs-px-8 icon-emr-arrowBottom"></span>
+        <span>{{ child.name }}</span>
+        <span>{{ child.keyboard }}</span>
+        <span
+          v-if="!!child.type && child.type == ElementType.DROP_DOWN"
+          class="icon iconfont fs-px-8 icon-emr-arrowBottom"
+        ></span>
       </div>
+
+      <!-- 关闭按钮 -->
       <span
         class="icon iconfont icon-emr-close fs-px-12 pos-abs r-pos-px-5 t-pos-px-5 cur-ptr"
         @click="
@@ -53,6 +63,7 @@
 <script setup lang="ts">
   import { Ref, ref } from 'vue'
   import { editorToolBarJson } from '../../dataset/mock/editorToolBarJson'
+  import { ElementType } from '../../dataset/enum/ElementType'
 
   // 数据初始化
   let toolBarJson: Ref<any> = ref(editorToolBarJson),
@@ -93,6 +104,18 @@
       .toobar-droDown-item {
         &.active {
           background-color: var(--whiteGray);
+        }
+        &.right-colLine {
+          &::after {
+            content: '';
+            display: block;
+            width: 1px;
+            height: 100%;
+            background-color: var(--darkgray);
+            position: absolute;
+            top: 0;
+            right: -4px;
+          }
         }
       }
     }

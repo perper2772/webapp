@@ -1,5 +1,5 @@
 :root {
-    /* 颜色值*/ 
+    /* 颜色变量*/ 
     --white: #fff;
 
     --whiteGray: rgba(0, 0, 0, 0.1);
@@ -231,7 +231,7 @@
 
     
 
-    // 四角圆角大小
+    // 四角圆角大小, 使用: br-all-5
     .br-all-#{$i} {
         border-radius: $i + px;
     }

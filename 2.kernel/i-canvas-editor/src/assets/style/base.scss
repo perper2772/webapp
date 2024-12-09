@@ -21,19 +21,17 @@ ul,ol,li{
     color: initial;
 }
 .svg-icon{
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
 }
 ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
 }
-
 ::-webkit-scrollbar-thumb {
     border-radius: 0;
     background: var(--mediumgray)
 }
-
 ::-webkit-scrollbar-track-piece {
     border-radius: 0;
     background: var(--lightGray)
