@@ -4,4 +4,4 @@
 // export { default as MyAreaCascader } from '@/components/MyAreaCascader.vue'
 // export { default as dictRadio } from '@/components/MForm/dictRadio.vue'
 // export { default as dictCheckbox } from '@/components/MForm/dictCheckbox.vue'
-export { VTitle as UnivTitle } from '@e-hit/shared--modules'
+// export { VTitle as v-title } from '@e-hit/shared--modules'

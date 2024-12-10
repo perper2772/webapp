@@ -83,7 +83,7 @@
       <div class="flex-column" style="width: 100%; height: 100%">
         <el-scrollbar style="width: 100%; height: calc(100% - 40px); padding: 4px">
           <el-form :model="state.EMPL_Form" label-position="right" label-width="120px" onsubmit="return false;">
-            <UnivTitle text="基础信息" size="12" icon="Tickets" style="margin-bottom: 4px" />
+            <vTitle text="基础信息" size="12" icon="Tickets" style="margin-bottom: 4px" />
             <el-form-item label-width="0px">
               <el-row style="width: 100%">
                 <el-col :span="12">
@@ -168,7 +168,7 @@
                 </el-col>
               </el-row>
             </el-form-item>
-            <UnivTitle text="组织信息" size="12" icon="Tickets" style="margin-bottom: 4px" />
+            <vTitle text="组织信息" size="12" icon="Tickets" style="margin-bottom: 4px" />
             <el-form-item label-width="0px">
               <el-row style="width: 100%">
                 <el-col :span="12">

@@ -1,22 +1,22 @@
 <template>
-  <div class="v-title">
-    <div class="v-title-left">
-      <div v-if="required" class="v-title-required">*</div>
+  <div class="vTitle">
+    <div class="vTitle-left">
+      <div v-if="required" class="vTitle-required">*</div>
       <slot name="left"></slot>
-      <v-icon v-if="props.icon" :value="props.icon" :size="props.size ? props.size + 'px' : ''" class="v-title-icon" />
-      <div v-if="props.text" class="v-title-text" :style="{ 'font-size': props.size ? props.size + 'px' : '' }">{{
+      <v-icon v-if="props.icon" :value="props.icon" :size="props.size ? props.size + 'px' : ''" class="vTitle-icon" />
+      <div v-if="props.text" class="vTitle-text" :style="{ 'font-size': props.size ? props.size + 'px' : '' }">{{
         props.text
       }}</div>
       <slot></slot>
     </div>
-    <div class="v-title-right">
+    <div class="vTitle-right">
       <slot name="right"></slot>
     </div>
   </div>
 </template>
 <script setup>
   import { onMounted, onUnmounted } from 'vue'
-  defineOptions({ name: 'v-title' })
+  defineOptions({ name: 'vTitle' })
   import { VIcon } from '@e-hit/shared--modules'
 
   const props = defineProps({
@@ -37,7 +37,7 @@
   onUnmounted(() => {})
 </script>
 <style scoped rel="stylesheet/scss" lang="scss">
-  .v-title {
+  .vTitle {
     display: flex;
     display: inline-flex;
     display: -webkit-flex;
@@ -53,11 +53,11 @@
     padding-bottom: 2px;
     border-color: var(--theme-color);
   }
-  .v-title-required {
+  .vTitle-required {
     color: red;
     margin-right: 6px;
   }
-  .v-title-left {
+  .vTitle-left {
     display: flex;
     display: inline-flex;
     display: -webkit-flex;
@@ -65,7 +65,7 @@
     justify-content: flex-start;
     align-items: center;
   }
-  .v-title-right {
+  .vTitle-right {
     display: flex;
     display: inline-flex;
     display: -webkit-flex;
@@ -73,12 +73,12 @@
     justify-content: flex-start;
     align-items: center;
   }
-  .v-title-icon {
+  .vTitle-icon {
     font-size: var(--v-base-font-size);
     color: var(--theme-color);
     margin-right: 2px;
   }
-  .v-title-text {
+  .vTitle-text {
     display: inline-block;
     font-size: var(--v-base-font-size);
     color: #303133;
