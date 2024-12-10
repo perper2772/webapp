@@ -1,15 +1,15 @@
 <template>
-  <el-button text @click="dialogVisible = true"> Click to open Dialog </el-button>
+  <el-button @click="dialogVisible = true"> 点击打开弹框 </el-button>
 
-  <el-dialog v-model="dialogVisible" title="Tips" width="30%" draggable>
-    <span>It's a draggable Dialog</span>
+  <v-window v-model="dialogVisible" title="提示" width="30%" draggable>
+    <span>这是一个可拖动的弹框</span>
     <template #footer>
       <span class="dialog-footer">
-        <el-button @click="dialogVisible = false">Cancel</el-button>
-        <el-button type="primary" @click="dialogVisible = false"> Confirm </el-button>
+        <el-button @click="dialogVisible = false">关闭</el-button>
+        <el-button type="primary" @click="dialogVisible = false"> 确认 </el-button>
       </span>
     </template>
-  </el-dialog>
+  </v-window>
 </template>
 
 <script lang="ts" setup>

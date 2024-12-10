@@ -1,15 +1,15 @@
 <template>
-  <el-button text @click="centerDialogVisible = true"> Click to open the Dialog </el-button>
+  <el-button @click="centerDialogVisible = true"> 点击打开弹框 </el-button>
 
-  <el-dialog v-model="centerDialogVisible" title="Warning" width="30%" align-center>
-    <span>Open the dialog from the center from the screen</span>
+  <v-window v-model="centerDialogVisible" title="警告" width="30%" height="20%" align-center>
+    <span>从屏幕中心打开弹框</span>
     <template #footer>
       <span class="dialog-footer">
-        <el-button @click="centerDialogVisible = false">Cancel</el-button>
-        <el-button type="primary" @click="centerDialogVisible = false"> Confirm </el-button>
+        <el-button @click="centerDialogVisible = false">关闭</el-button>
+        <el-button type="primary" @click="centerDialogVisible = false"> 确认 </el-button>
       </span>
     </template>
-  </el-dialog>
+  </v-window>
 </template>
 <script lang="ts" setup>
   import { ref } from 'vue'
