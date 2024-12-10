@@ -3,8 +3,8 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-10-18 18:36:48
- * @FilePath: \my-canvas-editor\src\editor\dataset\enum\Editor.ts
+ * @LastEditTime: 2024-12-09 14:00:04
+ * @FilePath: \webapp\2.kernel\i-canvas-editor\src\dataset\enum\Editor.ts
  * @Description: 枚举editor相关常量
  */
 
@@ -13,7 +13,7 @@ export enum EditorMode {
   EDIT = 'edit', // 编辑模式（文档可编辑、辅助元素均存在）
   CLEAN = 'clean', // 清洁模式（隐藏编辑器中的辅助元素, 分页符等等）
   READONLY = 'readonly', // 不带水印的只读模式（文档不可编辑）
-  READONLY_WATERMARK = 'readonly_Watermark', // 带水印的只读模式（文档不可编辑）
+  READONLY_WATERMARK = 'readonlyWatermark', // 带水印的只读模式（文档不可编辑）
   FORM = 'form', // 表单模式（仅控件内可编辑）
   PRINT = 'print', // 打印模式（文档不可编辑、隐藏辅助元素、选区、未书写控件及边框）
 }

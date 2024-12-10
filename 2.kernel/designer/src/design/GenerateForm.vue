@@ -43,6 +43,7 @@
             </template>
           </div>
         </template>
+        <p>{{ element }}</p>
         <ElWidgetFormItem
           v-if="element.type !== 'grid' && element.type !== 'position'"
           :element="element"

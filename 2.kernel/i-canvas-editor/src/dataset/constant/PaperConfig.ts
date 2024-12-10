@@ -3,8 +3,8 @@
  * @Date: 2024-10-14 17:04:45
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-11-05 11:02:42
- * @FilePath: \my-canvas-editor\src\editor\dataset\constant\PaperConfig.ts
+ * @LastEditTime: 2024-12-09 16:13:07
+ * @FilePath: \webapp\2.kernel\i-canvas-editor\src\dataset\constant\PaperConfig.ts
  * @Description: 纸张选择的相关配置数据
  */
 import { IPaperConfig } from '../../interface/IPaperConfig'
@@ -14,30 +14,34 @@ import { PaperDirection } from '../enum/Editor'
 // 纸张配置
 export const paperConfig: Readonly<IPaperConfig> = {
   currentPaper: {
-    name: 'A4',
-    width: Math.floor(210 * PxMmRate.RATE), // 通过mm转换成px的值，不进行四舍五入，直接向下取整
-    height: Math.floor(297 * PxMmRate.RATE), // 通过mm转换成px的值，不进行四舍五入，直接向下取整
+    name: 'A4', // 纸张名称
+    width: Math.floor(210 * PxMmRate.RATE), // 纸张宽度， 通过mm转换成px的值，不进行四舍五入，直接向下取整
+    height: Math.floor(297 * PxMmRate.RATE), // 纸张高度， 通过mm转换成px的值，不进行四舍五入，直接向下取整
     direction: {
+      // 纸张方向
       label: '纵向',
       value: PaperDirection.VERTICAL,
     },
     margin: {
+      // 纸张边界
       name: '窄',
-      marginTop: Math.floor(25.4 * PxMmRate.RATE), // 通过mm转换成px的值，不进行四舍五入，直接向下取整
-      marginBottom: Math.floor(25.4 * PxMmRate.RATE), // 通过mm转换成px的值，不进行四舍五入，直接向下取整
-      marginRight: Math.floor(19.1 * PxMmRate.RATE), // 通过mm转换成px的值，不进行四舍五入，直接向下取整
-      marginLeft: Math.floor(19.1 * PxMmRate.RATE), // 通过mm转换成px的值，不进行四舍五入，直接向下取整
+      marginTop: Math.floor(25.4 * PxMmRate.RATE), // 上边距， 通过mm转换成px的值，不进行四舍五入，直接向下取整
+      marginBottom: Math.floor(25.4 * PxMmRate.RATE), // 下边距， 通过mm转换成px的值，不进行四舍五入，直接向下取整
+      marginRight: Math.floor(19.1 * PxMmRate.RATE), // 右边距， 通过mm转换成px的值，不进行四舍五入，直接向下取整
+      marginLeft: Math.floor(19.1 * PxMmRate.RATE), // 左边距， 通过mm转换成px的值，不进行四舍五入，直接向下取整
     },
     // headerHeight: 0,
     // footerHeight: 0,
-    headerMaxHeight: 0,
-    footerMaxHeight: 0,
+    headerMaxHeight: 0, // 页眉最大高度
+    footerMaxHeight: 0, // 页脚最大高度
   },
   direction: [
+    // 纸张方向选择项
     { label: '纵向', value: PaperDirection.VERTICAL },
     { label: '横向', value: PaperDirection.HORIZONTAL },
   ],
   szie: [
+    // 纸张选择项
     // A类纸张
     { label: 'A0', value: 'A0', width: 841, height: 1189 },
     { label: 'A1', value: 'A1', width: 594, height: 841 },
@@ -86,6 +90,7 @@ export const paperConfig: Readonly<IPaperConfig> = {
     { label: '新三联', value: '新三联', width: 241, height: 93.1 },
   ],
   margin: [
+    // 边界值设置项
     { label: '自定义', value: '自定义' },
     { label: '常规', value: '常规', marginTop: 25.4, marginBottom: 25.4, marginLeft: 31.8, marginRight: 31.8 },
     { label: '窄', value: '窄', marginTop: 12.7, marginBottom: 12.7, marginLeft: 12.7, marginRight: 12.7 },

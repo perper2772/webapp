@@ -6,6 +6,90 @@
   "description": "电子病历图标库",
   "glyphs": [
     {
+      "icon_id": "22779585",
+      "name": "保存",
+      "font_class": "save",
+      "unicode": "e659",
+      "unicode_decimal": 58969
+    },
+    {
+      "icon_id": "39592216",
+      "name": "新增文书",
+      "font_class": "newAddDocument",
+      "unicode": "e658",
+      "unicode_decimal": 58968
+    },
+    {
+      "icon_id": "39592213",
+      "name": "删除文书",
+      "font_class": "removeDocument",
+      "unicode": "e657",
+      "unicode_decimal": 58967
+    },
+    {
+      "icon_id": "25537589",
+      "name": "文件夹",
+      "font_class": "file",
+      "unicode": "e7d7",
+      "unicode_decimal": 59351
+    },
+    {
+      "icon_id": "17936645",
+      "name": "文书模板",
+      "font_class": "Document",
+      "unicode": "e6ae",
+      "unicode_decimal": 59054
+    },
+    {
+      "icon_id": "16852616",
+      "name": "复选框列表",
+      "font_class": "checkBoxList",
+      "unicode": "e631",
+      "unicode_decimal": 58929
+    },
+    {
+      "icon_id": "18170258",
+      "name": "单选框列表",
+      "font_class": "radioboxList",
+      "unicode": "e682",
+      "unicode_decimal": 59010
+    },
+    {
+      "icon_id": "10496865",
+      "name": "关闭",
+      "font_class": "close",
+      "unicode": "e60a",
+      "unicode_decimal": 58890
+    },
+    {
+      "icon_id": "42724563",
+      "name": "上剪头",
+      "font_class": "arrowTop",
+      "unicode": "ee29",
+      "unicode_decimal": 60969
+    },
+    {
+      "icon_id": "42724564",
+      "name": "下剪头",
+      "font_class": "arrowBottom",
+      "unicode": "ee2a",
+      "unicode_decimal": 60970
+    },
+    {
+      "icon_id": "42724565",
+      "name": "左剪头",
+      "font_class": "arrowLeft",
+      "unicode": "ee2b",
+      "unicode_decimal": 60971
+    },
+    {
+      "icon_id": "1178355",
+      "name": "右剪头",
+      "font_class": "arrowRight",
+      "unicode": "e606",
+      "unicode_decimal": 58886
+    },
+    {
       "icon_id": "14308455",
       "name": "下拉文本框",
       "font_class": "dropDownBox",
@@ -29,7 +113,7 @@
     {
       "icon_id": "21943459",
       "name": "查看PDF",
-      "font_class": "chakanPDFViewpdf",
+      "font_class": "viewPdf",
       "unicode": "e643",
       "unicode_decimal": 58947
     },
@@ -113,7 +197,7 @@
     {
       "icon_id": "5857621",
       "name": "粘贴",
-      "font_class": "affix",
+      "font_class": "paste",
       "unicode": "e715",
       "unicode_decimal": 59157
     },
@@ -216,13 +300,6 @@
       "unicode_decimal": 59009
     },
     {
-      "icon_id": "22171513",
-      "name": "复选框列表",
-      "font_class": "checkboxList",
-      "unicode": "eb92",
-      "unicode_decimal": 60306
-    },
-    {
       "icon_id": "29033491",
       "name": "实心方块列表",
       "font_class": "solidSquareList",
@@ -302,7 +379,7 @@
     {
       "icon_id": "10463859",
       "name": "删除线",
-      "font_class": "fontiStrikeThrough",
+      "font_class": "fontStrikeThrough",
       "unicode": "e617",
       "unicode_decimal": 58903
     },
@@ -351,7 +428,7 @@
     {
       "icon_id": "16022885",
       "name": "撤销",
-      "font_class": "cancel",
+      "font_class": "undo",
       "unicode": "e79f",
       "unicode_decimal": 59295
     },
@@ -498,14 +575,14 @@
     {
       "icon_id": "23199875",
       "name": "表格正斜线",
-      "font_class": "tebleForwardSlashLine",
+      "font_class": "tableForwardSlashLine",
       "unicode": "e62c",
       "unicode_decimal": 58924
     },
     {
       "icon_id": "23199877",
       "name": "表格正中斜线",
-      "font_class": "tebleMiddleForwardSlashLine",
+      "font_class": "tableMiddleForwardSlashLine",
       "unicode": "e634",
       "unicode_decimal": 58932
     },

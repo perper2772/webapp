@@ -10,9 +10,9 @@
 
 ## 基本用法
 
-v-window 弹出一个对话框，适合需要定制性更大的场景。
+v-window 弹出一个弹框，适合需要定制性更大的场景。
 
-需要设置 model-value / v-model 属性，它接收 Boolean，当为 true 时显示 Dialog。 Dialog 分为两个部分：body 和 footer，footer 需要具名为 footer 的 slot。 title 属性用于定义标题，它是可选的，默认值为空。 最后，本例还展示了 before-close 的用法。
+需要设置`model-value / v-model`属性，它接收`Boolean`，当为`true`时显示弹框。弹框分为两个部分：`body`和`footer`，`footer`需要具名为`footer`的`slot`。`title`属性用于定义标题，它是可选的，默认值为空。 最后，本例还展示了`before-close`的用法。
 
 :::demo
 
@@ -22,13 +22,13 @@ vwindow/basic-usage
 
 :::tip
 
-`before-close` 只会在用户点击关闭按钮或者对话框的遮罩区域时被调用。 如果你在 footer 具名 slot 里添加了用于关闭 Dialog 的按钮，那么可以在按钮的点击回调函数里加入 `before-close` 的相关逻辑。
+`before-close` 只会在用户点击关闭按钮或者弹框的遮罩区域时被调用。 如果你在`footer`具名 slot 里添加了用于关闭弹框的按钮，那么可以在按钮的点击回调函数里加入 `before-close` 的相关逻辑。
 
 :::
 
 ## 自定义内容
 
-对话框的内容可以是任何东西，甚至是一个表格或表单。 此示例显示如何在 Dialog 中使用 Element Plus 的表格和表单。
+弹框的内容可以是任何东西，甚至是一个表格或表单。 此示例显示如何在弹框中使用 Element Plus 的表格和表单。
 
 :::demo
 
@@ -36,9 +36,9 @@ vwindow/customization-content
 
 :::
 
-## Customized Header
+## 自定义表头
 
-The `header` slot can be used to customize the area where the title is displayed. In order to maintain accessibility, use the `title` attribute in addition to using this slot, or use the `titleId` slot property to specify which element should be read out as the dialog title.
+`header` 可用于自定义显示标题的区域。 为了保持可用性，除了使用此插槽外，使用 `title` 属性，或者使用 `titleId` 插槽属性来指定哪些元素应该读取为弹框标题。
 
 :::demo
 
@@ -46,21 +46,25 @@ vwindow/customization-header
 
 :::
 
-## Nested Dialog
+## 嵌套弹框
 
-If a Dialog is nested in another Dialog, `append-to-body` is required.
+如果需要在一个弹框内部嵌套另一个弹框，需要使用 `append-to-body`属性。
 
-:::demo Normally we do not recommend using nested Dialog. If you need multiple Dialogs rendered on the page, you can simply flat them so that they're siblings to each other. If you must nest a Dialog inside another Dialog, set `append-to-body` of the nested Dialog to true, and it will append to body instead of its parent node, so both Dialogs can be correctly rendered.
+通常我们不建议使用嵌套弹框。 如果你需要在页面上呈现多个弹框，你可以简单地打平它们，以便它们彼此之间是平级关系。 如果必须要在一个弹框内展示另一个弹框，可以将内部嵌套的弹框属性`append-to-body`设置为 true，嵌套的弹框将附加到 body 而不是其父节点，这样两个弹框都可以被正确地渲染。
+
+:::demo
 
 vwindow/nested-dialog
 
 :::
 
-## Centered content
+## 内容居中
 
-Dialog's content can be centered.
+弹框的内容可以居中。
 
-:::demo Setting `center` to `true` will center dialog's header and footer horizontally. `center` only affects Dialog's header and footer. The body of Dialog can be anything, so sometimes it may not look good when centered. You need to write some CSS if you wish to center the body as well.
+将 `center` 设置为 `true` 即可使标题和底部居中。`center` 仅影响标题和底部区域。弹框的内容是任意的，在一些情况下，内容并不适合居中布局。 如果需要内容也水平居中，请自行为其添加 CSS 样式。
+
+:::demo
 
 vwindow/centered-content
 
@@ -68,35 +72,41 @@ vwindow/centered-content
 
 :::tip
 
-The content of Dialog is lazily rendered, which means the default slot is not rendered onto the DOM until it is firstly opened. Therefore, if you need to perform a DOM manipulation or access a component using `ref`, do it in the `open` event callback.
+弹框的内容是惰性渲染的，这意味着默认插槽在首次打开之前不会被渲染到DOM上。因此，如果你需要执行DOM操作或者使用`ref`来访问一个组件，那么请在`open`事件的回调函数中进行操作。
 
 :::
 
-## Align Center dialog
+## 居中对齐弹框
 
-Open dialog from the center of the screen.
+从屏幕中心打开弹框。
 
-:::demo Setting `align-center` to `true` will center the dialog both horizontally and vertically. The prop `top` will not work at the same time because the dialog is vertically centered in a flexbox.
+将`align-center`设置为`true`会使弹框在水平和垂直方向上都居中。同时，`top`属性将不起作用，因为弹框在弹性盒子中是垂直居中的。
+
+:::demo
 
 vwindow/align-center
 
 :::
 
-## Destroy on Close
+## 关闭时销毁
 
-When this is feature is enabled, the content under default slot will be destroyed with a `v-if` directive. Enable this when you have perf concerns.
+启用此功能时，默认栏位下的内容将使用`v-if`指令销毁。 当出现性能问题时，可以启用此功能。
 
-:::demo Note that by enabling this feature, the content will not be rendered before `transition.beforeEnter` dispatched, there will only be `overlay` `header(if any)` `footer(if any)`.
+需要注意的是，当这个属性被启用时，在`transition.beforeEnter`事件卸载前，除了`overlay`、`header`(可选)与`footer`(可选) ，Dialog 内不会有其它任何其它的 DOM 节点存在。
+
+:::demo
 
 vwindow/destroy-on-close
 
 :::
 
-## Draggable Dialog
+## 可拖拽弹框
 
-Try to drag the `header` part.
+试着拖动一下`header`部分吧.
 
-:::demo Set `draggable` to `true` to drag.
+设置`draggable`属性为`true`以做到拖拽.
+
+:::demo
 
 vwindow/draggable-dialog
 
@@ -104,7 +114,7 @@ vwindow/draggable-dialog
 
 :::tip
 
-When using `modal` = false, please make sure that `append-to-body` was set to **true**, because `Dialog` was positioned by `position: relative`, when `modal` gets removed, `Dialog` will position itself based on the current position in the DOM, instead of `Document.Body`, thus the style will be messed up.
+当`modal`的值为 **false** 时，请一定要确保`append-to-body`属性为`true`，由于弹框使用`position: relative`定位，当外层的遮罩层被移除时，弹框则会根据当前 DOM 上的祖先节点来定位，因此可能造成定位问题。
 
 :::
 
@@ -112,74 +122,74 @@ When using `modal` = false, please make sure that `append-to-body` was set to **
 
 ### Attributes
 
-| Name | Description | Type | Default |
-| --- | --- | --- | --- |
-| model-value / v-model | visibility of Dialog | ^[boolean] | — |
-| title | title of Dialog. Can also be passed with a named slot (see the following table) | ^[string] | '' |
-| width | width of Dialog, default is 50% | ^[string] / ^[number] | '' |
-| fullscreen | whether the Dialog takes up full screen | ^[boolean] | false |
-| top | value for `margin-top` of Dialog CSS, default is 15vh | ^[string] | '' |
-| modal | whether a mask is displayed | ^[boolean] | true |
-| modal-class | custom class names for mask | ^[string] | — |
-| append-to-body | whether to append Dialog itself to body. A nested Dialog should have this attribute set to `true` | ^[boolean] | false |
-| lock-scroll | whether scroll of body is disabled while Dialog is displayed | ^[boolean] | true |
-| custom-class ^(deprecated) | custom class names for Dialog | ^[string] | '' |
-| open-delay | the Time(milliseconds) before open | ^[number] | 0 |
-| close-delay | the Time(milliseconds) before close | ^[number] | 0 |
-| close-on-click-modal | whether the Dialog can be closed by clicking the mask | ^[boolean] | true |
-| close-on-press-escape | whether the Dialog can be closed by pressing ESC | ^[boolean] | true |
-| show-close | whether to show a close button | ^[boolean] | true |
-| before-close | callback before Dialog closes, and it will prevent Dialog from closing, use done to close the dialog | ^[Function]`(done: DoneFn) => void` | — |
-| draggable | enable dragging feature for Dialog | ^[boolean] | false |
-| center | whether to align the header and footer in center | ^[boolean] | false |
-| align-center ^(2.2.16) | whether to align the dialog both horizontally and vertically | ^[boolean] | false |
-| destroy-on-close | destroy elements in Dialog when closed | ^[boolean] | false |
-| close-icon | custom close icon, default is Close | ^[string] / ^[Component] | — |
-| z-index | same as z-index in native CSS, z-order of dialog | ^[number] | — |
-| header-aria-level ^(a11y) | header's `aria-level` attribute | ^[string] | 2 |
+| 参数                      | 说明                                                          | 类型                   | 默认  |
+| ------------------------- | ------------------------------------------------------------- | ---------------------- | ----- |
+| model-value / v-model     | 是否显示弹框                                                  | `boolean`              | —     |
+| title                     | 弹框的标题，也可通过具名 slot （见下表）传入                  | `string`               | ''    |
+| width                     | 弹框宽度，默认值为 50%                                        | `string` / `number`    | ''    |
+| fullscreen                | 弹框是否占满全屏。                                            | `boolean`              | false |
+| top                       | 弹框CSS 中 margin-top 的值，默认是 15vh                       | `string`               | ''    |
+| modal                     | 是否显示遮罩                                                  | `boolean`              | true  |
+| modal-class               | 遮罩的自定义类名                                              | `string`               | —     |
+| append-to-body            | 是否将弹框自身添加到 body 元素上。嵌套弹框应将此属性设为 true | `boolean`              | false |
+| lock-scroll               | 当弹框显示时， body 的滚动是否被禁用                          | `boolean`              | true  |
+| custom-class ^(已弃用)    | 弹框的自定义类名（已弃用）                                    | `string`               | ''    |
+| open-delay                | 打开前的时间（单位：毫秒）                                    | `number`               | 0     |
+| close-delay               | 关闭前的时间（单位：毫秒）                                    | `number`               | 0     |
+| close-on-click-modal      | 能否通过点击遮罩来关闭弹框                                    | `boolean`              | true  |
+| close-on-press-escape     | 能否通过按下 Esc 键来关闭弹框                                 | `boolean`              | true  |
+| show-close                | 是否显示关闭按钮                                              | `boolean`              | true  |
+| before-close              | 关闭前的回调，会暂停弹框的关闭。 done 参数方法用于关闭弹框    | `Function`             | —     |
+| draggable                 | 启用弹框的拖动功能                                            | `boolean`              | false |
+| center                    | 是否将头部和底部居中对齐                                      | `boolean`              | false |
+| align-center ^(2.2.16)    | 是否将弹框在水平和垂直方向上都居中对齐                        | `boolean`              | false |
+| destroy-on-close          | 关闭时销毁弹框内的元素                                        | `boolean`              | false |
+| close-icon                | 自定义关闭图标，默认是 “关闭” 图标                            | `string` / `Component` | —     |
+| z-index                   | 与原生 CSS 中的 z-index 相同，即弹框的层叠顺序                | `number`               | —     |
+| header-aria-level ^(a11y) | 头部的 `aria-level` 属性                                      | `string`               | 2     |
 
 :::warning
 
-`custom-class` has been **deprecated**, and **will be** removed in ^(2.4.0), please use `class`.
+`custom-class` 已经被 **弃用**, 之后将会在 ^(2.4.0) **移除** , 请使用 `class`.
 
 :::
 
 ### Slots
 
-| Name                | Description                                                                                           |
-| ------------------- | ----------------------------------------------------------------------------------------------------- |
-| —                   | content of Dialog                                                                                     |
-| header              | content of the Dialog header; Replacing this removes the title, but does not remove the close button. |
-| title ^(deprecated) | works the same as the header slot. Use that instead.                                                  |
-| footer              | content of the Dialog footer                                                                          |
+| 参数            | 说明                                               |
+| --------------- | -------------------------------------------------- |
+| —               | 弹框的内容                                         |
+| header          | 弹框标题的内容；会替换标题部分，但不会移除关闭按钮 |
+| title ^(已弃用) | 与 header 作用相同 请使用 header                   |
+| footer          | 弹框底部的内容                                     |
 
 :::warning
 
-`title` has been **deprecated**, and **will be** removed in ^(2.4.0), please use `header`.
+`title` 已被 **弃用** ，将会于 ^(2.4.0) **移除** , 请使用 `header`.
 
 :::
 
 ### Events
 
-| Name             | Description                                      | Type                    |
-| ---------------- | ------------------------------------------------ | ----------------------- |
-| open             | triggers when the Dialog opens                   | ^[Function]`() => void` |
-| opened           | triggers when the Dialog opening animation ends  | ^[Function]`() => void` |
-| close            | triggers when the Dialog closes                  | ^[Function]`() => void` |
-| closed           | triggers when the Dialog closing animation ends  | ^[Function]`() => void` |
-| open-auto-focus  | triggers after Dialog opens and content focused  | ^[Function]`() => void` |
-| close-auto-focus | triggers after Dialog closed and content focused | ^[Function]`() => void` |
+| 参数             | 说明                           | 类型                    |
+| ---------------- | ------------------------------ | ----------------------- |
+| open             | 弹框打开的回调                 | ^[Function]`() => void` |
+| opened           | 弹框打开动画结束时的回调       | ^[Function]`() => void` |
+| close            | 弹框关闭的回调                 | ^[Function]`() => void` |
+| closed           | 弹框关闭动画结束时的回调       | ^[Function]`() => void` |
+| open-auto-focus  | 输入焦点聚焦在弹框内容时的回调 | ^[Function]`() => void` |
+| close-auto-focus | 输入焦点从弹框内容失焦时的回调 | ^[Function]`() => void` |
 
-## FAQ
+## 常见问题解答
 
-#### Using dialog in SFC, the scope style does not take effect.
+#### 在 SFC 文件中使用对话框，scope 样式不会生效。
 
-Typical issue: [#10515](https://github.com/element-plus/element-plus/issues/10515)
+典型议题: [#10515](https://github.com/element-plus/element-plus/issues/10515)
 
-PS: Since the dialog is rendered using `Teleport`, the style of the root node is recommended to be written globally.
+PS：既然对话框是使用`Teleport`渲染的，建议在全局范围写入根节点的样式。
 
-#### When the dialog is displayed and hidden, there is a situation where the page elements are displaced back and forth.
+#### 当对话框被显示及隐藏时，页面元素会来回移动（抖动）。
 
-Typical issue: [#10481](https://github.com/element-plus/element-plus/issues/10481)
+典型议题: [#10481](https://github.com/element-plus/element-plus/issues/10481)
 
-PS: It is recommended to place the scroll area inside a vue mounted node, e.g. `<div id="app" />`, and use the `overflow: hidden` style for the body.
+PS：建议将滚动区域放置在一个挂载的 vue 节点，如`<div id="app" />`下，并对 body 使用`overflow: hidden`样式。

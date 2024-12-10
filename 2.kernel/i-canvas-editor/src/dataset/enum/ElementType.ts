@@ -3,17 +3,17 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-11-07 15:27:14
- * @FilePath: \canvas-editor-for-me\src\editor\dataset\enum\ElementType.ts
+ * @LastEditTime: 2024-12-09 16:20:16
+ * @FilePath: \webapp\2.kernel\i-canvas-editor\src\dataset\enum\ElementType.ts
  * @Description: 绘制canvas节点的类型
  */
 export enum ElementType {
   TEXT = 'text', // 文本文字
   IMAGE = 'image', // 图片
   TABLE = 'table', // 表格
-  HYPERLINK = 'hyperlink', // 超链接
-  SUPERSCRIPT = 'superscript', // 上标
-  SUBSCRIPT = 'subscript', // 下标
+  HYPER_LINK = 'hyperLink', // 超链接
+  SUPER = 'super', // 上标
+  SUB = 'sub', // 下标
   SEPARATOR = 'separator', // 分隔符(横线)
   PAGE_BREAK = 'pageBreak', // 分页符
   INPUT = 'input', // 文本输入框
@@ -22,14 +22,21 @@ export enum ElementType {
   RADIO = 'radio', // 单选框
   DATE = 'date', // 日期
   BLOCK = 'block', // 块级元素
+  LINE_BLOCK = 'lineBlock', // 行类块级元素
   LIST = 'list', // 列表
+  DROP_DOWN = 'dropDown', // 下拉框（指可以有option类的选择下拉框）
+  DIALOG = 'dialog', // 弹框
+  FILE = 'file', // 文件
+  EDIT = 'edit', // 编辑
+  CONTROL = 'control', // 功能控件
+  EXPRESSION = 'expression', // 表达式（例如体温单， 月经史等之类的）
 }
 
 export enum Component {
-  UL = 'ul', //  有序列表
-  OL = 'ol', //  无序列表
-  CHECKBOXUL = 'checkbox_group', // 复选框组
-  RADIOUL = 'radio_group', // 单选框组
+  UL = 'ul', // 有序列表
+  OL = 'ol', // 无序列表
+  CHECKBOX_GROUP = 'checkboxGroup', // 复选框组
+  RADIO_GROUP = 'radioGroup', // 单选框组
   SIGNATURE = 'signature', // 签名
   TOOTH = 'tooth', // 牙位图
   MENSTRUAL = 'menstrual', // 月经图

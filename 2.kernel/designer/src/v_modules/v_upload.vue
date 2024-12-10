@@ -48,7 +48,7 @@
 
       const Initializer = function () {
         if (_this.module.options) {
-          _this.module.options = merge(_this.module.options, initConfig) //Object.assign(_this.options,_this.module.options)
+          _this.module.options = merge(initConfig, _this.module.options) //Object.assign(_this.options,_this.module.options)
         }
       }
       const handleUploadSuccess = (_res, _file, fileList) => {}

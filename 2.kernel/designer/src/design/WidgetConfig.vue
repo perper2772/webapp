@@ -227,6 +227,7 @@
         </div>
       </template>
     </el-form-item>
+    <eventList v-if="hasKey('event')" :module="select" />
 
     <template v-if="data.type === 'time'">
       <el-form-item label="默认值">
@@ -430,12 +431,14 @@
   import { defineComponent, defineAsyncComponent, ref, watch, markRaw, inject } from 'vue'
   import Draggable from 'vuedraggable'
   import SvgIcon from '../components/SvgIcon.vue'
+  import eventList from '../components/eventList.vue'
 
   export default defineComponent({
     name: 'ElWidgetConfig',
     components: {
       Draggable,
       SvgIcon,
+      eventList,
     },
     props: {
       select: {

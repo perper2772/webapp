@@ -1,18 +1,18 @@
 <template>
-  <el-button text @click="centerDialogVisible = true"> Click to open Dialog </el-button>
+  <el-button @click="centerDialogVisible = true"> 点击打开弹框 </el-button>
 
-  <el-dialog v-model="centerDialogVisible" title="Notice" width="30%" destroy-on-close center>
-    <span> Notice: before dialog gets opened for the first time this node and the one bellow will not be rendered </span>
+  <v-window v-model="centerDialogVisible" title="提示" width="30%" destroy-on-close center>
+    <span> 注意：在弹框首次打开之前，此节点以及下方的节点将不会被渲染 </span>
     <div>
-      <strong>Extra content (Not rendered)</strong>
+      <strong>额外内容（未被渲染）</strong>
     </div>
     <template #footer>
       <span class="dialog-footer">
-        <el-button @click="centerDialogVisible = false">Cancel</el-button>
-        <el-button type="primary" @click="centerDialogVisible = false"> Confirm </el-button>
+        <el-button @click="centerDialogVisible = false">关闭</el-button>
+        <el-button type="primary" @click="centerDialogVisible = false"> 确认 </el-button>
       </span>
     </template>
-  </el-dialog>
+  </v-window>
 </template>
 
 <script lang="ts" setup>

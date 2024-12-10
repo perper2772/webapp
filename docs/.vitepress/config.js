@@ -43,6 +43,7 @@ export default defineConfig({
         {
           text: '常用组件',
           items: [
+            { text: '下拉列表组件', link: '/components/vselect/index.md' },
             { text: '下拉表格组件', link: '/components/combogrid/combogrid.md' },
             { text: '分区拖拽', link: '/components/splitpane/splitpane.md' },
             // { text: 'Button组件', link: '/components/TButton/base.md' },
@@ -52,11 +53,11 @@ export default defineConfig({
           text: '复杂组件',
           items: [
             {
-              text: '动态表单',
+              text: '表单',
               link: '/components/vform/vform.md',
             },
             {
-              text: '动态表格组件',
+              text: '表格组件',
               link: '/components/Table/base.md',
             },
             {

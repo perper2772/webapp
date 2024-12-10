@@ -1,36 +1,36 @@
 <template>
-  <el-button text @click="dialogTableVisible = true"> open a Table nested Dialog </el-button>
-
-  <el-dialog v-model="dialogTableVisible" title="Shipping address">
-    <el-table :data="gridData">
-      <el-table-column property="date" label="Date" width="150" />
-      <el-table-column property="name" label="Name" width="200" />
-      <el-table-column property="address" label="Address" />
-    </el-table>
-  </el-dialog>
+  <el-button @click="dialogTableVisible = true"> 打开嵌套表格的弹框 </el-button>
 
   <!-- Form -->
-  <el-button text @click="dialogFormVisible = true"> open a Form nested Dialog </el-button>
+  <el-button @click="dialogFormVisible = true"> 打开嵌套表单的弹框 </el-button>
 
-  <el-dialog v-model="dialogFormVisible" title="Shipping address">
+  <v-window v-model="dialogTableVisible" title="收货地址">
+    <el-table :data="gridData">
+      <el-table-column property="date" label="日期" width="150" />
+      <el-table-column property="name" label="姓名" width="200" />
+      <el-table-column property="address" label="地址" />
+    </el-table>
+  </v-window>
+
+  <v-window v-model="dialogFormVisible" title="收货地址">
     <el-form :model="form">
-      <el-form-item label="Promotion name" :label-width="formLabelWidth">
+      <el-form-item label="活动名称" :label-width="formLabelWidth">
         <el-input v-model="form.name" autocomplete="off" />
       </el-form-item>
-      <el-form-item label="Zones" :label-width="formLabelWidth">
-        <el-select v-model="form.region" placeholder="Please select a zone">
-          <el-option label="Zone No.1" value="shanghai" />
-          <el-option label="Zone No.2" value="beijing" />
+      <el-form-item label="活动区域" :label-width="formLabelWidth">
+        <el-select v-model="form.region" placeholder="请选择活动区域">
+          <el-option label="区域一" value="shanghai" />
+          <el-option label="区域二" value="beijing" />
         </el-select>
       </el-form-item>
     </el-form>
     <template #footer>
       <span class="dialog-footer">
-        <el-button @click="dialogFormVisible = false">Cancel</el-button>
-        <el-button type="primary" @click="dialogFormVisible = false"> Confirm </el-button>
+        <el-button @click="dialogFormVisible = false">关闭</el-button>
+        <el-button type="primary" @click="dialogFormVisible = false"> 确认 </el-button>
       </span>
     </template>
-  </el-dialog>
+  </v-window>
 </template>
 
 <script lang="ts" setup>
@@ -54,23 +54,23 @@
   const gridData = [
     {
       date: '2016-05-02',
-      name: 'John Smith',
-      address: 'No.1518,  Jinshajiang Road, Putuo District',
+      name: '胡图图',
+      address: '翻斗大街翻斗花园二号楼1001室',
     },
     {
       date: '2016-05-04',
-      name: 'John Smith',
-      address: 'No.1518,  Jinshajiang Road, Putuo District',
+      name: '胡图图',
+      address: '翻斗大街翻斗花园二号楼1001室',
     },
     {
       date: '2016-05-01',
-      name: 'John Smith',
-      address: 'No.1518,  Jinshajiang Road, Putuo District',
+      name: '胡图图',
+      address: '翻斗大街翻斗花园二号楼1001室',
     },
     {
       date: '2016-05-03',
-      name: 'John Smith',
-      address: 'No.1518,  Jinshajiang Road, Putuo District',
+      name: '胡图图',
+      address: '翻斗大街翻斗花园二号楼1001室',
     },
   ]
 </script>
@@ -86,5 +86,8 @@
   }
   .dialog-footer button:first-child {
     margin-right: 10px;
+  }
+  .el-button + .el-button {
+    margin-left: 12px;
   }
 </style>

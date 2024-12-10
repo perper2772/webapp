@@ -3,8 +3,8 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-11-08 17:02:20
- * @FilePath: \canvas-editor-for-me\src\editor\interface\IElementList.ts
+ * @LastEditTime: 2024-12-09 14:49:56
+ * @FilePath: \webapp\2.kernel\i-canvas-editor\src\interface\IElementList.ts
  * @Description: 编辑画图的数据(canvas的页面内容)
  */
 import { IWidthHeight } from './ICommon'

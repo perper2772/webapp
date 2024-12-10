@@ -3,8 +3,8 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-11-06 10:34:12
- * @FilePath: \my-canvas-editor\src\editor\interface\IEditor.ts
+ * @LastEditTime: 2024-12-09 14:43:55
+ * @FilePath: \webapp\2.kernel\i-canvas-editor\src\interface\IEditor.ts
  * @Description: editor 相关的配置约束
  */
 import { EditorMode } from '../dataset/enum/Editor'

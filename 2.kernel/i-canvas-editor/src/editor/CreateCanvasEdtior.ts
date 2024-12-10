@@ -30,6 +30,7 @@ export default function createCanvasEdtior(data: IEditorConfig) {
     ctxCanvasList: [],
     pageCanvasList: [],
   }
+
   // 开始绘制
   Draw(_data)
 }
