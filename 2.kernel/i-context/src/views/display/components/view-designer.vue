@@ -3,11 +3,11 @@
     <v-pane @update="SideResized" :size="state.sideWidth" :min-size="state.sideMin" :max-size="state.sideMax">
       <v-split-pane horizontal splitter-size="0px">
         <v-pane size="30px" min-size="30px" max-size="30px">
-          <v-title text="基础设置" size="12" style="height: 30px">
+          <vTitle text="基础设置" size="12" style="height: 30px">
             <template #left>
               <!-- <el-button @click="onStretch()" link icon="Fold" size="small"></el-button> -->
             </template>
-          </v-title>
+          </vTitle>
         </v-pane>
         <v-pane size="200px" min-size="200px" max-size="200px">
           <el-scrollbar style="width: 100%; height: 100%; padding: 2px">
@@ -47,11 +47,11 @@
           </el-scrollbar>
         </v-pane>
         <v-pane size="30px" min-size="30px" max-size="30px">
-          <v-title text="面板列表" size="12" style="height: 30px" icon="el#Tickets">
+          <vTitle text="面板列表" size="12" style="height: 30px" icon="el#Tickets">
             <template #right>
               <el-button @click="onAddPanel(null)" link type="primary" icon="CirclePlus" size="small">添加</el-button>
             </template>
-          </v-title>
+          </vTitle>
         </v-pane>
         <v-pane>
           <el-table
@@ -105,7 +105,7 @@
     <v-pane>
       <v-split-pane horizontal splitter-size="0px">
         <v-pane size="30px" min-size="30px" max-size="30px">
-          <v-title text="视图设计" style="height: 30px">
+          <vTitle text="视图设计" style="height: 30px">
             <template #left>
               <el-button
                 @click="onStretch"
@@ -117,7 +117,7 @@
             <template #right>
               <el-button @click="onSave" type="primary" icon="UploadFilled">保存</el-button>
             </template>
-          </v-title>
+          </vTitle>
         </v-pane>
         <v-pane>
           <view-canvas v-model="state.view.VIEW_PANEL" class="e-mar" :z-index="state.zIndex" :render-type="state.renderType">
