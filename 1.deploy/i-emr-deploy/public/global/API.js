@@ -4,6 +4,110 @@ APP_GLOBAL.API = {
     datastore: APP_GLOBAL.CONFIG.BASE_URL + '/func/datastore',
     executeSQL: APP_GLOBAL.CONFIG.BASE_URL + '/func/datastore/executeSQL',
   },
+  BASIS: {
+    //基础模块
+    //人员
+    // deptId = 当前登录科室empType = FH0005.01-医生 FH0005.02-护士
+    'worker-findListByCondition': '/basis/sysWorker/sysWorkerListByCondition', //人员列表（所有医生和护士都可查,公共）
+    'worker-query': '/basis/sysWorker/sysWorkerPageList', //人员列表
+    'worker-pageByCondition': '/basis/sysWorker/sysWorkerPageByCondition', //根据条件分页查询医护信息
+    'worker-update': '/basis/sysWorker/sysWorkerUpdateById', //人员更新
+    'worker-save': '/basis/sysWorker/sysWorkerSaveSysWorker', //人员新增
+    'worker-delete': '/basis/sysWorker/sysWorkerDeleteByIds', //人员删除
+    //用户
+    'before-role-list-query': '/basis/sysUser/sysUserBeforeLoginGetRoleList', //用户角色菜单查询
+    login: '/system/sysUser/sysUserLogin', // 登录
+    'before-login-getName': '/basis/sysUser/sysUserBeforeLoginGetUserName', //登录根据账号查用户名
+    'user-query': '/basis/sysUser/sysUserPageList', //用户查询
+    'user-delete': '/basis/sysUser/sysUserDeleteByIds', //用户删除
+    'user-save': '/basis/sysUser/sysUserSaveSysUser', //用户保存
+    'user-update': '/basis/sysUser/sysUserUpdateById', //用户修改
+    //应用
+    'app-store-query': '/basis/appStore/appStoreFindListByCondition', //应用查询
+    'app-store-delete': '/basis/appStore/appStoreDeleteByIds', //应用删除
+    'app-store-save': '/basis/appStore/appStoreSave', //应用保存
+    'app-store-update': '/basis/appStore/appStoreSaveOrUpdate', //应用修改
+
+    'app-module-query': '/basis/appModule/appModulePageList', //组件列表分页查询
+    'app-module-save': '/basis/appModule/appModuleSaveOrUpdate', //组件列表新增或修改
+    'app-module-delete': '/basis/appModule/appModuleDeleteByIds', //组件列表删除
+    //工作流
+    'work-flow-query': '/basis/workFlow/workFlowPageList', // 工作流查询
+    'work-flow-save': '/basis/workFlow/workFlowSave', //工作流新增保存
+    'work-flow-delete': '/basis/workFlow/workFlowDeleteByIds', // 工作流删除
+    'work-flow-condition': '/basis/findListByCondition', //工作流查询
+    'work-flow-menu': '/basis/workFlowMenu/workFlowMenuFindListByCondition', //  查询角色菜单列表
+    'work-flow-update': '/basis/workFlow/workFlowUpdateById', //工作流根据ID修改
+    'work-flow-saveOrUpdate': '/basis/workFlow/workFlowSaveOrUpdate', //工作流根据ID修改
+    'work-flow-menu-save': '/basis/workFlowMenu/workFlowMenuSaveOrUpdate', // 工作流保存
+    'work-menu-delete': '/basis/workFlowMenu/workFlowMenuDeleteByIds', // 工作流删除
+    'work-flow-menu-delete': '/basis/workFlowMenu/workFlowMenuDeleteByIds', //工作流右侧菜单删除
+    //视图
+    'app-view-page': '/basis/appView/appViewPageList', // 应用视图列表查询
+    'app-view-delete': '/basis/appView/appViewDeleteByIds', // 应用视图删除
+    'app-view-save': '/basis/appView/appViewSave', // 应用视图新增
+    'app-view-update': '/basis/appView/appViewUpdateById', // 应用视图更新
+    //角色
+    'role-menu-query': '/basis/sysUser/sysUserGetMenuByUserId', //角色菜单查询
+    'update-password': '/basis/sysUser/sysUserUpdatePassword', //密码修改
+
+    'user-config-query': '/basis/sysUser/sysUserQueryConfigPageList', //用户配置页面用户查询
+    'work-unit-access-role-query': '/basis/workFlowMenu/workFlowMenuFindListByCondition', //角色权限查询
+
+    'role-query': '/basis/sysRole/sysRolePageList', //角色查询
+    'role-delete': '/basis/sysRole/sysRoleDeleteByIds', //角色删除
+    'role-save': '/basis/sysRole/sysRoleSaveSysRole', //角色保存
+    'role-update': '/basis/sysRole/sysRoleUpdateById', //角色修改
+    'work-unit-access-query': '/basis/sysmgr/work-unit-access-query', //角色权限查询
+    'work-unit-access-save': '/basis/workFlowMenuAccess/workFlowMenuAccessSaveBatch', //角色权限保存
+    'role-sethome': '/basis/sysRole/sysRoleSaveRoleHome', //设置角色首页
+
+    'user-access-query': '/system/sysUserAccess/sysUserAccessPageList', //访问设置查询
+    'user-access-save': '/system/sysUserAccess/sysUserAccessSave', //访问设置保存
+    'user-access-delete': '/system/sysUserAccess/sysUserAccessDeleteByIds', //访问删除
+    'user-access-update': '/system/sysUserAccess/sysUserAccessUpdateById', //角色权限修改
+    //角色菜单权限
+    //组织机构
+    'organization-query': '/basis/organization/organizationPageList',
+    'organization-save': '/basis/organization/organizationSave',
+    'organization-delete': '/basis/organization/organizationDeleteByIds',
+    'organization-update': '/basis/organization/organizationUpdateById',
+    //科室/部门
+    'department-findListByCondition': '/basis/department/departmentFindListByCondition', //部门查询
+    'department-listByCondition': '/basis/department/departmentListByCondition', //病区查询（可根据就诊类型、科室属性（临床）查科室）
+    'department-pageByDeptId': '/basis/department/departmentPageByDeptId', //根据科室id查关联病区
+    'department-query': '/basis/department/departmentPageList',
+    'department-getById': '/basis/department/departmentGetById', //根据id查询
+    'department-list': '/basis/department/departmentFindListByCondition',
+    'department-save': '/basis/department/departmentSave',
+    'department-update': '/basis/department/departmentUpdate', //科室信息修改(可修改上级科室)
+    'department-delete': '/basis/department/departmentDeleteByIds',
+    //职称维护
+    'title-query': '/basis/doctorTitle/doctorTitleGetDoctorTitlePage',
+    'title-save': '/basis/doctorTitle/doctorTitleSaveDoctorTitle',
+    'title-update': '/basis/doctorTitle/doctorTitleUpdateDoctorTitle',
+    'title-delete': '/basis/doctorTitle/doctorTitleRemoveDoctorTitle',
+    //岗位
+    'position-query': '/basis/sysPosition/sysPositionPageList', //职位列表
+    'position-save': '/basis/sysPosition/sysPositionSave', //职位保存
+    'position-update': '/basis/sysPosition/sysPositionUpdateById', //职位保存
+    'position-delete': '/basis/sysPosition/sysPositionDeleteByIds', //职位删除
+    //职位
+    'station-query': '/basis/sysStation/sysStationPageList', //岗位列表
+    'station-save': '/basis/sysStation/sysStationSave', //岗位保存
+    'station-update': '/basis/sysStation/sysStationUpdateById', //岗位保存
+    'station-delete': '/basis/sysStation/sysStationDeleteByIds', //岗位删除
+    // 主题和布局配置
+    'app-config-query': '/basis/appUserSetting/appUserSettingGet',
+    'app-config-save': '/basis/appUserSetting/appUserSettingSaveOrUpdate',
+    //系统参数
+    'parameter-type-list': '/parameterOptionTemplate/getParameterOptionTemplateParameterTypeList',
+    'parameter-table-list': '/base/parameterOptionTemplate/parameterOptionTemplateFindListByCondition',
+    'parameter-save': '/parameterOptionTemplate/saveParameterOptionTemplate',
+    'parameter-update-value': '/parameterOptionTemplate/updateParameterOptionTemplateById',
+    'parameter-update-Status': '/parameterOptionTemplate/updateParameterOptionTemplateStatusById',
+    'parameter-Code': '/parameterOptionTemplate/getParameterOptionTemplateVoByCode',
+  },
   BASE: {
     //基础服务
     'user-login': APP_GLOBAL.CONFIG.BASE_URL + '/base/user/login',
@@ -67,7 +171,7 @@ APP_GLOBAL.API = {
     'department-findListByCondition': '/system/department/departmentFindListByCondition', //部门查询
     'department-listByCondition': '/system/department/departmentListByCondition', //病区查询（可根据就诊类型、科室属性（临床）查科室）
     'department-pageByDeptId': '/system/department/departmentPageByDeptId', //根据科室id查关联病区
-    'department-query': '/system/department/departmentPageList',
+    'department-query': '/basis/department/departmentPageList',
     'department-getById': '/system/department/departmentGetById', //根据id查询
     'department-list': '/system/department/departmentFindListByCondition',
     'department-save': '/system/department/departmentSave',
@@ -216,20 +320,20 @@ APP_GLOBAL.API = {
     'systemUpdate-query': '/sysUpgradation/getSysUpgradationPage',
     'systemUpdate-update': '/sysUpgradation/updateSysUpgradation',
     /*
-        executeSQL:APP_GLOBAL.CONFIG.BASE_URL+"/infra/datastore/executeSQL",
-        getProperty:APP_GLOBAL.CONFIG.BASE_URL+"/infra/auth/getProperty",
-        getPropertys:APP_GLOBAL.CONFIG.BASE_URL+"/infra/auth/getPropertys",
-        getmenu:APP_GLOBAL.CONFIG.BASE_URL+'/infra/web/getmenu',
-        login:APP_GLOBAL.CONFIG.BASE_URL+'/infra/auth/login',
-        tokenLogin:APP_GLOBAL.CONFIG.BASE_URL+'infra/auth/tokenSign',
-        GetUAppConfig:APP_GLOBAL.CONFIG.BASE_URL+'/infra/web/GetUAppConfig',
-        chgGroup:APP_GLOBAL.CONFIG.BASE_URL+'/infra/auth/chgGroup',
-        GetUAppConfig:APP_GLOBAL.CONFIG.BASE_URL+'/infra/web/GetUAppConfig',
-        SetUAppConfig:APP_GLOBAL.CONFIG.BASE_URL+'/infra/web/SetUAppConfig',
-        regist:APP_GLOBAL.CONFIG.BASE_URL+'/infra/auth/regist',
-        GetMapDataAry:APP_GLOBAL.CONFIG.BASE_URL+'/infra/web/GetMapDataAry',
-        GetPDataAry:APP_GLOBAL.CONFIG.BASE_URL+'/infra/web/GetPDataAry'
-        */
+          executeSQL:APP_GLOBAL.CONFIG.BASE_URL+"/infra/datastore/executeSQL",
+          getProperty:APP_GLOBAL.CONFIG.BASE_URL+"/infra/auth/getProperty",
+          getPropertys:APP_GLOBAL.CONFIG.BASE_URL+"/infra/auth/getPropertys",
+          getmenu:APP_GLOBAL.CONFIG.BASE_URL+'/infra/web/getmenu',
+          login:APP_GLOBAL.CONFIG.BASE_URL+'/infra/auth/login',
+          tokenLogin:APP_GLOBAL.CONFIG.BASE_URL+'infra/auth/tokenSign',
+          GetUAppConfig:APP_GLOBAL.CONFIG.BASE_URL+'/infra/web/GetUAppConfig',
+          chgGroup:APP_GLOBAL.CONFIG.BASE_URL+'/infra/auth/chgGroup',
+          GetUAppConfig:APP_GLOBAL.CONFIG.BASE_URL+'/infra/web/GetUAppConfig',
+          SetUAppConfig:APP_GLOBAL.CONFIG.BASE_URL+'/infra/web/SetUAppConfig',
+          regist:APP_GLOBAL.CONFIG.BASE_URL+'/infra/auth/regist',
+          GetMapDataAry:APP_GLOBAL.CONFIG.BASE_URL+'/infra/web/GetMapDataAry',
+          GetPDataAry:APP_GLOBAL.CONFIG.BASE_URL+'/infra/web/GetPDataAry'
+          */
   },
   BDP: {
     'org-master-query': APP_GLOBAL.CONFIG.BASE_URL + '/bdp/org/master/query',
