@@ -27,7 +27,7 @@
     code: string
   }
 
-  export type modelValue = string | number | null
+  export type modelValue = string | number | null | Array<any>
   export type url = string
   export type inputlabel = string | number
   export type placeholder = string
@@ -89,7 +89,16 @@
     clearable: true,
   })
 
-  const emits = defineEmits(['update:modelValue', 'update:inputlabel', 'focus', 'input', 'change', 'blur', 'loadComplete'])
+  const emits = defineEmits([
+    'update:modelValue',
+    'update:inputlabel',
+    'update:remoteQuery',
+    'focus',
+    'input',
+    'change',
+    'blur',
+    'loadComplete',
+  ])
 
   // 默认值
   const modelinput = computed({
@@ -102,9 +111,11 @@
   watch(
     () => props.params,
     (n, o) => {
-      if (JSON.stringify(n) !== JSON.stringify(o)) {
-        initData()
-      }
+      if (JSON.stringify(n) === JSON.stringify(o) && state.options.length) return
+      initData()
+    },
+    {
+      deep: true,
     }
   )
 
@@ -134,7 +145,7 @@
         if (props.autoSelect && state.options.length && !props.modelValue) {
           const firstItem = state.options[0]
           modelinput.value = firstItem[props.code]
-          emits('update:inputlabel', firstItem[props.label])
+          emits('update:inputlabel', firstItem[props.label], firstItem)
         }
 
         //加载成功回调方法
@@ -149,12 +160,13 @@
   // 远程搜索
   function remoteMethod(query: string) {
     // 值为空，返回所有选项，只用filterable
-    if (!props.remote && !query) return state.options
-
-    if (props.remote && query) {
-      emits('update:modelValue', query)
+    // if (!props.remote && !query) return
+    if (props.remote) {
+      emits('update:remoteQuery', query)
     } else {
-      state.options = []
+      // const list = state.options.filter((item) => {
+      //   return item[props.label].toLowerCase().includes(query.toLowerCase())
+      // })
     }
   }
 
