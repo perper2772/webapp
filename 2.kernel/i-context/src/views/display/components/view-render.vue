@@ -170,7 +170,8 @@
       // 向子应用发送数据
       if (items && items.modPath) MA_SET_NAV(state.microAppId, items.modPath)
 
-      state.microAppId = microAppId
+      // 处理打开页面为同一个产品模块时，重新加载新子应用
+      state.microAppId = `${microAppId}${new Date().getTime()}`
       if (!microAppId) ElMessage.warning(`请先配置子应用的 appCode`)
     }
     nextTick(function () {
