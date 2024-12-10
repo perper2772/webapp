@@ -146,13 +146,13 @@
 
 <script setup>
   import { ref, toRefs, reactive, nextTick, watch, onBeforeUnmount, provide, onMounted, computed } from 'vue'
-  import { http, tool, func, dom } from '@e-hci/shared--utils'
-  import { VSplitPane, VPane, VWindow, VTitle, VComboGrid } from '@e-hci/shared--modules'
+  import { http, tool, func, dom } from '@e-hit/shared--utils'
+  import { VSplitPane, VPane, VWindow, VTitle, VComboGrid } from '@e-hit/shared--modules'
   import { findParent, findChild, findIndex } from '../scripts/view-utils.js'
   import { conv2Panel, conv2Unit } from '../scripts/view-gen.js'
   import ViewCanvas from './view-canvas.vue'
   import ViewConfig from './view-config.vue'
-  import { useTheme, useEventBus } from '@e-hci/shared--hooks'
+  import { useTheme, useEventBus } from '@e-hit/shared--hooks'
   const { theme } = useTheme()
   const { $EventBus } = useEventBus()
 

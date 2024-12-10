@@ -163,8 +163,8 @@
 
 <script lang="ts">
   import { toRefs, reactive, getCurrentInstance, defineComponent, onMounted } from 'vue'
-  import { func } from '@e-hci/shared--utils'
-  import { JsonStore } from '@e-hci/shared--plugins'
+  import { func } from '@e-hit/shared--utils'
+  import { JsonStore } from '@e-hit/shared--plugins'
 
   export default defineComponent({
     setup(props: any, context: any) {

@@ -234,9 +234,9 @@
 
 <script setup>
   import { reactive, getCurrentInstance, nextTick, onMounted } from 'vue'
-  import { func } from '@e-hci/shared--utils'
-  import { JsonStore } from '@e-hci/shared--plugins'
-  import { VWindow } from '@e-hci/shared--modules'
+  import { func } from '@e-hit/shared--utils'
+  import { JsonStore } from '@e-hit/shared--plugins'
+  import { VWindow } from '@e-hit/shared--modules'
 
   const state = reactive({
     loading: false,

@@ -82,11 +82,11 @@
   } from 'vue'
   import { useRouter } from 'vue-router'
   import { generateMenu, generateRoute } from '../index.ts'
-  import { tool, func, dom } from '@e-hci/shared--utils'
-  import { useViewStore, useAppStore } from '@e-hci/shared--stores'
-  import { VIcon } from '@e-hci/shared--modules'
+  import { tool, func, dom } from '@e-hit/shared--utils'
+  import { useViewStore, useAppStore } from '@e-hit/shared--stores'
+  import { VIcon } from '@e-hit/shared--modules'
   import VerticalMenu from './vertical-menu.vue'
-  import useTheme from '@e-hci/shared--hooks/src/use-theme'
+  import useTheme from '@e-hit/shared--hooks/src/use-theme'
   const { theme } = useTheme()
   const props = defineProps({
     isCollapse: [String, Boolean],

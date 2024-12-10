@@ -1,7 +1,7 @@
 import microApp from '@micro-zoe/micro-app'
-import { useViewStore, useAppStore, useSessionStore, useGlobalStore } from '@e-hci/shared--stores'
-import { APP_GLOBAL } from '@e-hci/shared--constants'
-//import {tool,func} from "@e-hci/shared--utils"
+import { useViewStore, useAppStore, useSessionStore, useGlobalStore } from '@e-hit/shared--stores'
+import { APP_GLOBAL } from '@e-hit/shared--constants'
+//import {tool,func} from "@e-hit/shared--utils"
 
 export const MICRO_APP = microApp
 //主应用启动

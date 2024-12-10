@@ -155,7 +155,7 @@
 </template>
 <script setup>
   import { reactive, getCurrentInstance, nextTick, onMounted } from 'vue'
-  import { tool, func } from '@e-hci/shared--utils'
+  import { tool, func } from '@e-hit/shared--utils'
   const { proxy } = getCurrentInstance()
   const _this = proxy
 

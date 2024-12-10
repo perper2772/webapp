@@ -5,38 +5,37 @@
         <template #right> </template>
       </v-title>
       <div class="v-table-toolbar border-bottom flex-row" style="justify-content: space-between">
-        <div class="flex-row  flex-center" style="height: 100%;">
-
-          <el-radio-group  v-model="state.formInline.rootDir" @change="changeRoot" style="margin-left: 10px;">
-            <el-radio v-for="(item,index) in state.rootDir_Ary" :value="item.value">{{item.label}}</el-radio>
+        <div class="flex-row flex-center" style="height: 100%">
+          <el-radio-group v-model="state.formInline.rootDir" @change="changeRoot" style="margin-left: 10px">
+            <el-radio v-for="(item, index) in state.rootDir_Ary" :key="index" :value="item.value">{{ item.label }}</el-radio>
           </el-radio-group>
 
-          <div class="flex-row  flex-center" style="width:auto;height: 100%;">
+          <div class="flex-row flex-center" style="width: auto; height: 100%">
             <div class="icon-root">
-              
-              <el-link type="primary" @click="routeRoot" icon="HomeFilled" style="font-size: 16px;"></el-link>
+              <el-link type="primary" @click="routeRoot" icon="HomeFilled" style="font-size: 16px"></el-link>
 
-              <el-icon v-if="state.Folder_Ary.length>0" class="el-breadcrumb__separator" :style="{ 'font-size': '14px' }">
+              <el-icon v-if="state.Folder_Ary.length > 0" class="el-breadcrumb__separator" :style="{ 'font-size': '14px' }">
                 <ArrowRight />
               </el-icon>
             </div>
             <el-breadcrumb separator-icon="ArrowRight">
-              <el-breadcrumb-item v-for="(item, index) in state.Folder_Ary">
-                  <el-link type="primary" @click="routeFolder(index)"> {{ item }}</el-link>
-               </el-breadcrumb-item>
+              <el-breadcrumb-item v-for="(item, index) in state.Folder_Ary" :key="index">
+                <el-link type="primary" @click="routeFolder(index)"> {{ item }}</el-link>
+              </el-breadcrumb-item>
             </el-breadcrumb>
           </div>
         </div>
-        <div class="flex-row  flex-center" style="height: 100%;">
-          <el-button @click="onAddFolder(null)"  type="primary" icon="FolderAdd">新建目录</el-button>
-          <el-button @click="onAddFile(null)"  type="primary" icon="DocumentAdd">新建文件</el-button>
+        <div class="flex-row flex-center" style="height: 100%">
+          <el-button @click="onAddFolder(null)" type="primary" icon="FolderAdd">新建目录</el-button>
+          <el-button @click="onAddFile(null)" type="primary" icon="DocumentAdd">新建文件</el-button>
           <el-input
             v-model="state.formInline.keyword"
-            style="width: 200px;margin-left: 10px; "
+            style="width: 200px; margin-left: 10px"
             placeholder="关键字"
-            @keyup.enter="dataFilter()" @input="dataFilter()"
+            @keyup.enter="dataFilter()"
+            @input="dataFilter()"
           ></el-input>
-          <el-radio-group  v-model="state.viewType" @change="changeView" style="margin-left: 10px;">
+          <el-radio-group v-model="state.viewType" @change="changeView" style="margin-left: 10px">
             <el-radio value="grid">表格</el-radio>
             <el-radio value="card">卡片</el-radio>
           </el-radio-group>
@@ -63,12 +62,19 @@
           </el-table-column>
           <el-table-column prop="fileName" label="名称" width="300">
             <template #default="scope">
-              <el-link v-if="scope.row.fileType == 'folder'" style="color: #000;font-size: 12px;"  @click="openFolder(scope.row.relativeDir)"> {{scope.row.fileName}}</el-link>
-              <el-link v-if="scope.row.fileType == 'file'"  style="color: #000;font-size: 12px;" @click="onEdit(scope.row)"> {{scope.row.fileName}}</el-link>
+              <el-link
+                v-if="scope.row.fileType == 'folder'"
+                style="color: #000; font-size: 12px"
+                @click="openFolder(scope.row.relativeDir)"
+              >
+                {{ scope.row.fileName }}</el-link
+              >
+              <el-link v-if="scope.row.fileType == 'file'" style="color: #000; font-size: 12px" @click="onEdit(scope.row)">
+                {{ scope.row.fileName }}</el-link
+              >
             </template>
           </el-table-column>
-          <el-table-column prop="relativeDir" label="路径" show-overflow-tooltip>
-          </el-table-column>
+          <el-table-column prop="relativeDir" label="路径" show-overflow-tooltip> </el-table-column>
           <el-table-column label="操作" fixed="right" width="120">
             <template #default="scope">
               <template v-if="scope.row.fileType == 'folder'">
@@ -88,7 +94,8 @@
         <el-scrollbar style="width: 100%; height: 100%">
           <VueDraggable v-model="state.File_Ary" :disabled="state.disabled" :animation="150" ghostClass="ghost" class="file-list">
             <v-card
-              v-for="item in state.File_Ary"
+              v-for="(item, index) in state.File_Ary"
+              :key="index"
               @click="clickEvent(item)"
               @dblclick="dblclickEvent(item)"
               :id="item.relativeDir"
@@ -136,18 +143,18 @@
       </template>
     </div>
     <div class="pagination-bar border-top">
-        <el-pagination
-          background
-          @size-change="SizeChange"
-          @current-change="CurChange"
-          :current-page="state.curPage"
-          :page-sizes="[10, 20, 50, 100]"
-          :page-size="state.pageSize"
-          layout="total, sizes, prev, pager, next"
-          :total="state.total"
-        >
-        </el-pagination>
-      </div> 
+      <el-pagination
+        background
+        @size-change="SizeChange"
+        @current-change="CurChange"
+        :current-page="state.curPage"
+        :page-sizes="[10, 20, 50, 100]"
+        :page-size="state.pageSize"
+        layout="total, sizes, prev, pager, next"
+        :total="state.total"
+      >
+      </el-pagination>
+    </div>
 
     <v-window
       v-if="state.Folder_FormVisible"
@@ -242,8 +249,8 @@
     total: 0,
     pageSize: 10,
     curPage: 1,
-    rootDir_Ary:[],
-    Folder_Ary:[],
+    rootDir_Ary: [],
+    Folder_Ary: [],
     CurFolder: null,
     Folder_FormVisible: false,
     Folder_FormRules: {
@@ -255,10 +262,10 @@
     File_FormVisible: false,
     formInline: {
       keyword: '',
-      relativeDir:'',
-      rootDir:'',
+      relativeDir: '',
+      rootDir: ''
     },
-    Original:[],
+    Original: [],
     File_Ary: [],
     CurFile: null,
     CurType: null, // new edit
@@ -272,45 +279,45 @@
     onQuery()
   }
   const changeRoot = function (val) {
-    state.formInline.root=val;
-    state.formInline.relativeDir="";
-    state.Folder_Ary=[];
+    state.formInline.root = val
+    state.formInline.relativeDir = ''
+    state.Folder_Ary = []
     onQuery()
   }
   const clickEvent = function (row) {
     state.CurFile = row
   }
   const dblclickEvent = function (row) {
-    if(row && row.fileType=='folder'){
+    if (row && row.fileType == 'folder') {
       openFolder(row['relativeDir'])
     }
   }
   const openFolder = function (relativeDir) {
-      //生成路径
-      state.Folder_Ary=relativeDir.split("/")
-      state.formInline.relativeDir=relativeDir;
-      onQuery()
+    //生成路径
+    state.Folder_Ary = relativeDir.split('/')
+    state.formInline.relativeDir = relativeDir
+    onQuery()
   }
   const routeRoot = function () {
-    state.Folder_Ary=[]
-    state.formInline.relativeDir="";
+    state.Folder_Ary = []
+    state.formInline.relativeDir = ''
     onQuery()
   }
-  
+
   const routeFolder = function (index) {
-    let subArray = state.Folder_Ary.slice(0, 1+index);
-    state.formInline.relativeDir=subArray.join("/")
-    state.Folder_Ary=state.Folder_Ary.slice(0, 1+index)
+    let subArray = state.Folder_Ary.slice(0, 1 + index)
+    state.formInline.relativeDir = subArray.join('/')
+    state.Folder_Ary = state.Folder_Ary.slice(0, 1 + index)
     onQuery()
   }
-  const getRoot=function(){
+  const getRoot = function () {
     const url = APP_GLOBAL.API['BASIS']['proc-install-rootdir']
     const params = {}
     http.request('post', url, params).then((response) => {
       //console.log(response)
-      state.rootDir_Ary = response;
+      state.rootDir_Ary = response
       nextTick(function () {
-        state.formInline.rootDir=state.rootDir_Ary[0].value;
+        state.formInline.rootDir = state.rootDir_Ary[0].value
         onQuery()
       })
     })
@@ -319,32 +326,34 @@
     const url = APP_GLOBAL.API['BASIS']['proc-install-files']
     const params = {
       rootDir: state.formInline.rootDir,
-      relativeDir:state.formInline.relativeDir
+      relativeDir: state.formInline.relativeDir
     }
     console.log(params)
     http.request('post', url, params).then((response) => {
       //console.log(response)
-      state.Original = tool.conv2Tree(response, 'relativeDir', 'fileParentDir',state.formInline.relativeDir);
-      state.Temp_Ary=state.Original
+      state.Original = tool.conv2Tree(response, 'relativeDir', 'fileParentDir', state.formInline.relativeDir)
+      state.Temp_Ary = state.Original
       handleData(state.Temp_Ary)
     })
   }
   const dataFilter = function () {
-    if(state.formInline.keyword){
+    if (state.formInline.keyword) {
       //关键字查询显示下级目录
       let treeArr = JSON.parse(JSON.stringify(state.Original))
       let keyword = state.formInline.keyword
-      state.Temp_Ary= tool.tree2List(tool.filterTree({
-        value: keyword,
-        data: treeArr,
-        prop: 'relativeDir',
-        filter: true,
-        callback: function (node) {
-          //console.log(node)
-        }
-      }))
-    }else{
-      state.Temp_Ary=state.Original
+      state.Temp_Ary = tool.tree2List(
+        tool.filterTree({
+          value: keyword,
+          data: treeArr,
+          prop: 'relativeDir',
+          filter: true,
+          callback: function (node) {
+            //console.log(node)
+          }
+        })
+      )
+    } else {
+      state.Temp_Ary = state.Original
     }
     handleData(state.Temp_Ary)
   }
@@ -352,11 +361,11 @@
     for (var k in state.Folder_Form) {
       state.Folder_Form[k] = ''
     }
-    let relativeDir="";
-    if(row && row['relativeDir']){
-      relativeDir=row['relativeDir']
-    }else{
-      relativeDir=state.Folder_Ary.join("/")
+    let relativeDir = ''
+    if (row && row['relativeDir']) {
+      relativeDir = row['relativeDir']
+    } else {
+      relativeDir = state.Folder_Ary.join('/')
     }
     openFolder(relativeDir)
     state.Folder_FormVisible = true
@@ -364,7 +373,7 @@
   const onSaveFolder = function (row) {
     const url = APP_GLOBAL.API['BASIS']['proc-install-mkdir']
     const params = {
-      rootDir:state.formInline.rootDir,
+      rootDir: state.formInline.rootDir,
       relativeDir: state.formInline.relativeDir,
       name: state.Folder_Form['fileName']
     }
@@ -375,7 +384,7 @@
         if (response.success) {
           tool.message(response.message, 'success')
           onQuery()
-          state.Folder_FormVisible = false;
+          state.Folder_FormVisible = false
         } else {
           tool.message(response.message, 'error')
         }
@@ -387,11 +396,11 @@
   }
 
   const onAddFile = function (row) {
-    let relativeDir="";
-    if(row && row['relativeDir']){
-      relativeDir=row['relativeDir']
-    }else{
-      relativeDir=(state.Folder_Ary.slice(1, state.Folder_Ary.length)).join("/")
+    let relativeDir = ''
+    if (row && row['relativeDir']) {
+      relativeDir = row['relativeDir']
+    } else {
+      relativeDir = state.Folder_Ary.slice(1, state.Folder_Ary.length).join('/')
     }
     openFolder(relativeDir)
 
@@ -429,7 +438,7 @@
       http.request('post', url, params).then((response) => {
         if (response.success == true) {
           tool.message(response.message, 'success')
-          onQuery();
+          onQuery()
           state.File_FormVisible = false
         } else {
           tool.message(response.message, 'error')
@@ -461,9 +470,9 @@
         let data = [row]
         const url = APP_GLOBAL.API['BASIS']['proc-install-remove']
         const params = {
-            rootDir: row['rootDir'],
-            relativeDir: row['relativeDir']
-          }
+          rootDir: row['rootDir'],
+          relativeDir: row['relativeDir']
+        }
         console.log(params)
         http
           .request('post', url, params)
@@ -497,9 +506,9 @@
     return offset + pageSize >= array.length ? array.slice(offset, array.length) : array.slice(offset, offset + pageSize)
   }
   const handleData = (data) => {
-      //本地分页
-      state.File_Ary = pagination(state.curPage, state.pageSize, data);
-      state.total=data.length;
+    //本地分页
+    state.File_Ary = pagination(state.curPage, state.pageSize, data)
+    state.total = data.length
   }
   function onReady(payload) {
     //console.log('ready:', payload)
@@ -520,7 +529,7 @@
     state.wheight2 = window.innerHeight * 0.9 + 'px'
     state.wwidth2 = window.innerWidth * 0.9 + 'px'
   }
-  
+
   const Initializer = function () {
     window.addEventListener('resize', function () {
       resize()
@@ -542,7 +551,7 @@
   :deep(.el-radio) {
     margin-right: 8px;
   }
-  .icon-root{
+  .icon-root {
     height: 100%;
     display: flex;
     display: inline-flex;
@@ -552,7 +561,7 @@
     justify-content: center;
     align-items: center;
   }
-  
+
   .file-list {
     display: flex;
     display: inline-flex;
@@ -580,7 +589,7 @@
     justify-content: flex-start;
     align-items: center;
   }
-  .file-name{
+  .file-name {
     width: 100%;
     height: 100%;
     padding: 2px;
@@ -592,8 +601,8 @@
     flex-direction: row;
     justify-content: flex-start;
     align-items: center;
-    white-space: nowrap; 
-    overflow: hidden; 
+    white-space: nowrap;
+    overflow: hidden;
     text-overflow: ellipsis;
   }
   .file-info {
@@ -618,17 +627,17 @@
     align-content: center;
     align-items: center;
   }
-  .pagination-bar{
-  padding: 2px; 
-  height: 30px;
-  width:100%;
-  display: flex;
-  display: inline-flex;
-  display: -webkit-flex; /* Safari */
-  flex-direction:row;
-  flex-wrap:wrap;
-  justify-content:flex-end;
-  align-content:center;
-  align-items: center;
-}   
+  .pagination-bar {
+    padding: 2px;
+    height: 30px;
+    width: 100%;
+    display: flex;
+    display: inline-flex;
+    display: -webkit-flex; /* Safari */
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-content: center;
+    align-items: center;
+  }
 </style>

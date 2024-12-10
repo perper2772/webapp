@@ -1,5 +1,5 @@
-import { http, tool, func } from '@e-hci/shared--utils'
-import { APP_GLOBAL } from '@e-hci/shared--constants'
+import { http, tool, func } from '@e-hit/shared--utils'
+import { APP_GLOBAL } from '@e-hit/shared--constants'
 //用户登录验证
 export function UA_VERIFY(USER_CODE: string, USER_PWD: string, UA_ID: string) {
   return new Promise((resolve, reject) => {

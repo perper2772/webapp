@@ -1,5 +1,5 @@
-import { useViewStore } from '@e-hci/shared--stores'
-import { tool } from '@e-hci/shared--utils'
+import { useViewStore } from '@e-hit/shared--stores'
+import { tool } from '@e-hit/shared--utils'
 
 export function generateMenu(menuAry: any) {
   const ViewStore = useViewStore()

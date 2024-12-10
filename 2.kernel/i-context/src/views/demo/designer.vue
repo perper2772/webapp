@@ -23,12 +23,12 @@
     onUnmounted
   } from 'vue'
 
-  import { func } from '@e-hci/shared--utils'
+  import { func } from '@e-hit/shared--utils'
   import { useRouter, useRoute } from 'vue-router'
-  import { VIcon } from '@e-hci/shared--modules'
+  import { VIcon } from '@e-hit/shared--modules'
   import adaptor from './adaptor.vue'
 
-  import useTheme from '@e-hci/shared--hooks/src/use-theme'
+  import useTheme from '@e-hit/shared--hooks/src/use-theme'
   const { theme } = useTheme()
   const router = useRouter()
   const route = useRoute()

@@ -1,7 +1,7 @@
 //封装数据服务
 import CryptoJS from 'crypto-js'
-import { APP_GLOBAL } from '@e-hci/shared--constants'
-import { http } from '@e-hci/shared--utils'
+import { APP_GLOBAL } from '@e-hit/shared--constants'
+import { http } from '@e-hit/shared--utils'
 import TAFFY from './taffy.js'
 
 /*

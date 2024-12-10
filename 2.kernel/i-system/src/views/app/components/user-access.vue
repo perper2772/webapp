@@ -229,8 +229,8 @@
     watch
   } from 'vue'
 
-  import { VWindow } from '@e-hci/shared--modules'
-  import { http, tool, func } from '@e-hci/shared--utils'
+  import { VWindow } from '@e-hit/shared--modules'
+  import { http, tool, func } from '@e-hit/shared--utils'
 
   const props = defineProps({
     User: Object

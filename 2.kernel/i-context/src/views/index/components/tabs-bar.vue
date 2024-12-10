@@ -67,9 +67,9 @@
     nextTick
   } from 'vue'
   import { useRouter, useRoute } from 'vue-router'
-  import { VScrollPane, VIcon } from '@e-hci/shared--modules'
-  import { useViewStore } from '@e-hci/shared--stores'
-  import useTheme from '@e-hci/shared--hooks/src/use-theme'
+  import { VScrollPane, VIcon } from '@e-hit/shared--modules'
+  import { useViewStore } from '@e-hit/shared--stores'
+  import useTheme from '@e-hit/shared--hooks/src/use-theme'
   const { theme } = useTheme()
   const router = useRouter()
   const curRoute = useRoute()

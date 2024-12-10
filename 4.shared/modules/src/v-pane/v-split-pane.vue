@@ -24,7 +24,7 @@
 <script setup lang="ts">
   import { ref, reactive, provide, onMounted, onBeforeUnmount, computed, watch, nextTick } from 'vue'
 
-  import { tool } from '@e-hci/shared--utils'
+  import { tool } from '@e-hit/shared--utils'
 
   defineOptions({ name: 'v-split-pane' })
 

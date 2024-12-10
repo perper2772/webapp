@@ -48,8 +48,8 @@
     onBeforeUpdate, // 在组件修改之前执行的函数
     onUpdated
   } from 'vue'
-  import { VForm, VFormItem } from '@e-hci/shared--modules'
-  import { http, tool, func } from '@e-hci/shared--utils'
+  import { VForm, VFormItem } from '@e-hit/shared--modules'
+  import { http, tool, func } from '@e-hit/shared--utils'
   import { useRouter, useRoute } from 'vue-router'
   import { UA_VERIFY, UA_FORMAT, GET_DEFAULT_UA } from '../../login/login.ts'
   const router = useRouter()

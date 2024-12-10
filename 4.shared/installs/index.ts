@@ -8,6 +8,9 @@ import useVueGridLayout from './src/useVueGridLayout.ts'
 import useIContext from './src/useIContext.ts'
 import useISystem from './src/useISystem.ts'
 import useIBdp from './src/useIBdp.ts'
+import useIOperation from './src/useIOperation.ts'
+import useISwiftDP from './src/useISwiftDP.ts'
+
 import useMicroApp from './src/useMicroApp.ts'
 
 export {
@@ -21,5 +24,7 @@ export {
   useIContext,
   useISystem,
   useIBdp,
+  useIOperation,
+  useISwiftDP,
   useMicroApp
 }

@@ -107,12 +107,12 @@
 <script setup>
   import { inject, toRefs, reactive, onMounted, ref, nextTick, watch, getCurrentInstance } from 'vue'
 
-  import { tool, func } from '@e-hci/shared--utils'
+  import { tool, func } from '@e-hit/shared--utils'
   import { useRouter } from 'vue-router'
-  import { VComboGrid, VIcon } from '@e-hci/shared--modules'
+  import { VComboGrid, VIcon } from '@e-hit/shared--modules'
   import { UA_VERIFY, UA_FORMAT, GET_DEFAULT_UA } from './login.ts'
   //import AppTitle from '../index/components/app-title.vue'
-  import useTheme from '@e-hci/shared--hooks/src/use-theme'
+  import useTheme from '@e-hit/shared--hooks/src/use-theme'
   const { theme } = useTheme()
   const router = useRouter()
   const state = reactive({

@@ -49,7 +49,7 @@
   import { ref, toRefs, reactive, nextTick, inject, onMounted, onBeforeUnmount, watch } from 'vue'
   import { findParent, findChild } from '../scripts/view-utils.js'
   import ViewCanvas from './view-canvas.vue'
-  import { useTheme, useEventBus } from '@e-hci/shared--hooks'
+  import { useTheme, useEventBus } from '@e-hit/shared--hooks'
   const { theme } = useTheme()
   const { $EventBus } = useEventBus()
   const props = defineProps({

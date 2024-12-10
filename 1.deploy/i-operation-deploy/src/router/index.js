@@ -2,14 +2,12 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 import NProgress from 'nprogress'
 import 'nprogress/nprogress.css'
 
-import {
-  Index,
-  Login,
-  ViewWindow
-} from '@e-hit/kernel--i-context'
+import { Index, ViewWindow } from '@e-hit/kernel--i-context'
 
-import {useSessionStore} from '@e-hit/shared--stores'
-import { func } from '@e-hit/shared--utils';
+import { Login } from '@e-hit/kernel--i-operation'
+
+import { useSessionStore } from '@e-hit/shared--stores'
+import { func } from '@e-hit/shared--utils'
 
 // 简单配置  进度条
 NProgress.inc(0.2)
@@ -23,7 +21,7 @@ const constRouter = [
   {
     path: '/login',
     name: 'login',
-    component:Login  //Login ViewManager
+    component: Login //Login ViewManager
   },
   {
     path: '/index',
@@ -41,36 +39,37 @@ const constRouter = [
       }
       */
     ]
-  },{
-    path: '/ViewWindow',//新窗口需要一个能匹配的路由
+  },
+  {
+    path: '/ViewWindow', //新窗口需要一个能匹配的路由
     name: 'ViewWindow',
     component: ViewWindow
-  },
+  }
 ]
 
 const router = createRouter({
   history: createWebHashHistory(),
-  routes: constRouter,
+  routes: constRouter
 })
 
 router.beforeEach((to, from, next) => {
   NProgress.start()
-  const SessionStore = useSessionStore();
+  const SessionStore = useSessionStore()
   if (SessionStore.GET_LOCK() && to.name !== 'login') {
-    console.log("页面已锁定,无法跳转");
+    console.log('页面已锁定,无法跳转')
     next(false)
   } else {
-      const TOKEN = func.GET_TOKEN();
-      if (!TOKEN && to.name !== 'login') {
-          next({ name: 'login' })
+    const TOKEN = func.GET_TOKEN()
+    if (!TOKEN && to.name !== 'login') {
+      next({ name: 'login' })
+    } else {
+      if (to.matched.length === 0) {
+        next({ name: 'index' })
       } else {
-        if (to.matched.length === 0) {
-          next({ name: 'index' })
-        } else {
-          next()
-        }
+        next()
       }
     }
+  }
 })
 router.afterEach(() => {
   NProgress.done()

@@ -56,10 +56,10 @@
     onUpdated
   } from 'vue'
 
-  import { VWindow, VIcon, VForm, VFormItem } from '@e-hci/shared--modules'
+  import { VWindow, VIcon, VForm, VFormItem } from '@e-hit/shared--modules'
   import RoleCard from './role-card.vue'
-  import { func } from '@e-hci/shared--utils'
-  import { useTheme } from '@e-hci/shared--hooks'
+  import { func } from '@e-hit/shared--utils'
+  import { useTheme } from '@e-hit/shared--hooks'
   const { theme } = useTheme()
 
   const props = defineProps({})

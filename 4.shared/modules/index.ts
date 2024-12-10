@@ -1,6 +1,6 @@
 import { App } from 'vue'
 import type { Plugin } from 'vue'
-import { vue } from '@e-hci/shared--utils'
+import { vue } from '@e-hit/shared--utils'
 import _VCard from './src/v-card/v-card.vue'
 import _VSplitPane from './src/v-pane/v-split-pane.vue'
 import _VPane from './src/v-pane/v-pane.vue'

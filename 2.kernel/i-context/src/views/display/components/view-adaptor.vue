@@ -31,7 +31,7 @@
   import ViewRender from './view-render.vue'
   import ViewTabs from './view-tabs.vue'
   import ViewGrid from './view-grid.vue'
-  import { useTheme } from '@e-hci/shared--hooks'
+  import { useTheme } from '@e-hit/shared--hooks'
   const { theme } = useTheme()
   const adaptor = ref(null)
   const props = defineProps({

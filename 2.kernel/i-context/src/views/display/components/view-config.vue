@@ -114,9 +114,9 @@
 
 <script setup>
   import { ref, toRefs, reactive, nextTick, onMounted, watch } from 'vue'
-  //import { tool, dom } from '@e-hci/shared--utils'
-  import { VComboGrid, VIcon, VTitle, VIconOption } from '@e-hci/shared--modules'
-  import { useTheme } from '@e-hci/shared--hooks/'
+  //import { tool, dom } from '@e-hit/shared--utils'
+  import { VComboGrid, VIcon, VTitle, VIconOption } from '@e-hit/shared--modules'
+  import { useTheme } from '@e-hit/shared--hooks/'
   import { numberProcessor } from '../scripts/view-gen.js'
 
   const { theme } = useTheme()

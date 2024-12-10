@@ -1,4 +1,4 @@
-import { tool } from '@e-hci/shared--utils'
+import { tool } from '@e-hit/shared--utils'
 //生成视图数据
 export function conv2Panel(data) {
   let VIEW_PANEL = []

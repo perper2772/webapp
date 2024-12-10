@@ -16,7 +16,7 @@
   import { inject, useSlots, reactive, nextTick, getCurrentInstance, computed, onMounted, watch } from 'vue'
   import * as echarts from 'echarts'
   import 'echarts-liquidfill'
-  import { tool } from '@e-hci/shared--utils'
+  import { tool } from '@e-hit/shared--utils'
   import FigureCard from './FigureCard.vue'
 
   //判断<slot name="footer"/>是否有传值

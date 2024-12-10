@@ -216,9 +216,9 @@
 
 <script setup>
   import { reactive, getCurrentInstance, nextTick, onMounted } from 'vue'
-  import { VComboGrid, VWindow } from '@e-hci/shared--modules'
-  import { func } from '@e-hci/shared--utils'
-  import { JsonStore } from '@e-hci/shared--plugins'
+  import { VComboGrid, VWindow } from '@e-hit/shared--modules'
+  import { func } from '@e-hit/shared--utils'
+  import { JsonStore } from '@e-hit/shared--plugins'
   import MetaTableColumn from './components/MetaTableColumn.vue'
 
   const { proxy } = getCurrentInstance()

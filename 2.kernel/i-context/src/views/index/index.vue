@@ -88,10 +88,10 @@
 <script setup lang="ts">
   import { ref, toRef, watch, reactive, onMounted, markRaw, computed } from 'vue'
   import { useRouter, useRoute } from 'vue-router'
-  import { VSplitPane, VPane, VWindow } from '@e-hci/shared--modules'
-  import { http, tool, func } from '@e-hci/shared--utils'
-  import { APP_GLOBAL } from '@e-hci/shared--constants'
-  import { useViewStore, useAppStore, useSessionStore } from '@e-hci/shared--stores'
+  import { VSplitPane, VPane, VWindow } from '@e-hit/shared--modules'
+  import { http, tool, func } from '@e-hit/shared--utils'
+  import { APP_GLOBAL } from '@e-hit/shared--constants'
+  import { useViewStore, useAppStore, useSessionStore } from '@e-hit/shared--stores'
   import LockWin from './components/lock-win.vue'
   import AppTitle from './components/app-title.vue'
   import NavigationBar from './components/navigation-bar.vue'
@@ -99,7 +99,7 @@
   import SideBar from './components/side-bar.vue'
   import TabsBar from './components/tabs-bar.vue'
   import ViewResolver from '../display/view-resolver.vue'
-  import useTheme from '@e-hci/shared--hooks/src/use-theme'
+  import useTheme from '@e-hit/shared--hooks/src/use-theme'
   const { theme } = useTheme()
   import { generateMenu, generateRoute } from './index.ts'
   let sideMin = '40px'

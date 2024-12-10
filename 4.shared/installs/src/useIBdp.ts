@@ -1,5 +1,5 @@
 import { App } from 'vue'
-import { useViewStore } from '@e-hci/shared--stores'
+import { useViewStore } from '@e-hit/shared--stores'
 export default function install(app: App) {
   //缓存组件信息
   const ViewStore = useViewStore()

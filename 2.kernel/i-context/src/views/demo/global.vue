@@ -28,9 +28,9 @@
     onBeforeUnmount, // 在组件卸载之前执行的函数
     onUnmounted
   } from 'vue'
-  import { useGlobalStore } from '@e-hci/shared--stores'
-  //import {func} from "@e-hci/shared--utils"
-  //import {useTheme} from "@e-hci/shared--hooks";
+  import { useGlobalStore } from '@e-hit/shared--stores'
+  //import {func} from "@e-hit/shared--utils"
+  //import {useTheme} from "@e-hit/shared--hooks";
   //const {theme} =useTheme();
   const state = reactive({
     val: ''

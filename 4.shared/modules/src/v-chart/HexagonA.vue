@@ -36,7 +36,7 @@
 </template>
 <script setup>
   import { useSlots, reactive, onMounted, watch, nextTick } from 'vue'
-  import { VIcon } from '@e-hci/shared--modules'
+  import { VIcon } from '@e-hit/shared--modules'
   import FigureCard from './FigureCard.vue'
 
   //判断<slot name="footer"/>是否有传值

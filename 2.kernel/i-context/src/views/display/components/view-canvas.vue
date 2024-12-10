@@ -45,7 +45,7 @@
   import ViewPanel from './view-panel.vue'
   import ViewAdaptor from './view-adaptor.vue'
 
-  import { useTheme, useEventBus } from '@e-hci/shared--hooks'
+  import { useTheme, useEventBus } from '@e-hit/shared--hooks'
   const { theme } = useTheme()
   const { $EventBus } = useEventBus()
   const canvas = ref(null)

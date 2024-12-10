@@ -51,10 +51,10 @@
 
 <script setup>
   import { reactive, getCurrentInstance, nextTick, onMounted } from 'vue'
-  import { VTabs, VTabsPane } from '@e-hci/shared--modules'
-  import { http, tool } from '@e-hci/shared--utils'
+  import { VTabs, VTabsPane } from '@e-hit/shared--modules'
+  import { http, tool } from '@e-hit/shared--utils'
   import UserAccess from './components/user-access.vue'
-  import { useTheme } from '@e-hci/shared--hooks'
+  import { useTheme } from '@e-hit/shared--hooks'
   const { theme } = useTheme()
 
   const state = reactive({

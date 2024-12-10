@@ -5,8 +5,8 @@
 </template>
 <script setup>
   import { provide, reactive, onMounted, watch, nextTick } from 'vue'
-  import { tool } from '@e-hci/shared--utils'
-  import useTheme from '@e-hci/shared--hooks/src/use-theme'
+  import { tool } from '@e-hit/shared--utils'
+  import useTheme from '@e-hit/shared--hooks/src/use-theme'
   const { theme } = useTheme()
 
   const props = defineProps({
