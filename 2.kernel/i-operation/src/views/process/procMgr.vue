@@ -1,66 +1,34 @@
 <template>
-  <div class="content flex-column" style="height: 100%; width: 100%">
-    <div style="padding: 2px">
-      <v-title text="程序列表" size="12" icon="el#Menu" style="height: 32px">
-        <template #right> </template>
-      </v-title>
-      <div class="v-table-toolbar border-bottom flex-row" style="justify-content: space-between">
-        <div class="flex-row flex-center" style="height: 100%">
-          <el-radio-group v-model="state.formInline.rootDir" @change="changeRoot" style="margin-left: 10px">
-            <el-radio v-for="(item, index) in state.rootDir_Ary" :key="index" :value="item.value">{{ item.label }}</el-radio>
-          </el-radio-group>
-
-          <div class="flex-row flex-center" style="width: auto; height: 100%">
-            <div class="icon-root">
-              <el-link type="primary" @click="routeRoot" icon="HomeFilled" style="font-size: 16px"></el-link>
-
-              <el-icon v-if="state.Folder_Ary.length > 0" class="el-breadcrumb__separator" :style="{ 'font-size': '14px' }">
-                <ArrowRight />
-              </el-icon>
-            </div>
-            <el-breadcrumb separator-icon="ArrowRight">
-              <el-breadcrumb-item v-for="(item, index) in state.Folder_Ary" :key="index">
-                <el-link type="primary" @click="routeFolder(index)"> {{ item }}</el-link>
-              </el-breadcrumb-item>
-            </el-breadcrumb>
+  <div class="content flex-row" style="height: 100%; width: 100%">
+    <div class="content flex-column" style="height: 100%; width: 40%">
+      <div style="padding: 2px">
+        <v-title text="服务目录" size="12" icon="el#Menu" style="height: 32px">
+          <template #right> </template>
+        </v-title>
+        <div class="v-table-toolbar border-bottom flex-row" style="justify-content: space-between">
+          <div class="flex-row flex-center" style="height: 100%">
+            <el-radio-group v-model="state.formInline.rootDir" @change="changeRoot" style="margin-left: 10px">
+              <el-radio v-for="(item, index) in state.rootDir_Ary" :key="index" :value="item.value">{{ item.label }}</el-radio>
+            </el-radio-group>
+            <el-button @click="onAddFolder(null)" type="primary" icon="FolderAdd">新建目录</el-button>
+            <el-button @click="onAddFile(null)" type="primary" icon="DocumentAdd">新建文件</el-button>
           </div>
         </div>
-        <div class="flex-row flex-center" style="height: 100%">
-          <el-button @click="onAddFolder(null)" type="primary" icon="FolderAdd">新建目录</el-button>
-          <el-button @click="onAddFile(null)" type="primary" icon="DocumentAdd">新建文件</el-button>
-          <el-input
-            v-model="state.formInline.keyword"
-            style="width: 200px; margin-left: 10px"
-            placeholder="关键字"
-            @keyup.enter="dataFilter()"
-            @input="dataFilter()"
-          ></el-input>
-          <el-radio-group v-model="state.viewType" @change="changeView" style="margin-left: 10px">
-            <el-radio value="grid">表格</el-radio>
-            <el-radio value="card">卡片</el-radio>
-          </el-radio-group>
-        </div>
       </div>
-    </div>
-    <div class="flex-column" style="padding: 2px; height: calc(100% - 108px)">
-      <template v-if="state.viewType == 'grid'">
+      <div class="flex-column" style="padding: 2px; height: calc(100% - 108px)">
         <el-table
-          :data="state.File_Ary"
+          :data="state.Folder_Ary"
+          :tree-props="{ children: 'children' }"
+          row-key="relativeDir"
           default-expand-all
           border
-          @row-click="clickEvent"
-          @row-dblclick="dblclickEvent"
+          @row-click="clickFolderEvent"
+          @row-dblclick="dblclickFolderEvent"
           highlight-current-row
           :height="'100%'"
         >
           <el-table-column type="index" width="45" label="序号"></el-table-column>
-          <el-table-column prop="fileType" label="类型" width="50" align="center">
-            <template #default="scope">
-              <el-icon v-if="scope.row.fileType == 'folder'" color="#409EFF" size="14px"><FolderOpened /></el-icon>
-              <el-icon v-else color="#00DD00" size="14px"><Document /></el-icon>
-            </template>
-          </el-table-column>
-          <el-table-column prop="fileName" label="名称" width="300">
+          <el-table-column prop="fileName" label="名称">
             <template #default="scope">
               <el-link
                 v-if="scope.row.fileType == 'folder'"
@@ -74,86 +42,176 @@
               >
             </template>
           </el-table-column>
-          <el-table-column prop="relativeDir" label="路径" show-overflow-tooltip> </el-table-column>
+          <!--<el-table-column prop="relativeDir" label="路径" show-overflow-tooltip> </el-table-column>-->
           <el-table-column label="操作" fixed="right" width="120">
             <template #default="scope">
               <template v-if="scope.row.fileType == 'folder'">
                 <el-button @click="onAddFolder(scope.row)" link type="primary" icon="FolderAdd"></el-button>
                 <el-button @click="onAddFile(scope.row)" link type="success" icon="DocumentAdd"></el-button>
               </template>
-              <template v-if="scope.row.fileType == 'file'">
-                <el-button @click="onDel(scope.row)" link type="danger" icon="DeleteFilled"></el-button>
-                <el-button @click="onEdit(scope.row)" link type="primary" icon="Edit"></el-button>
-                <el-button @click="onExec(scope.row)" link type="success" icon="Promotion"></el-button>
-              </template>
             </template>
           </el-table-column>
         </el-table>
-      </template>
-      <template v-else>
-        <el-scrollbar style="width: 100%; height: 100%">
-          <VueDraggable v-model="state.File_Ary" :disabled="state.disabled" :animation="150" ghostClass="ghost" class="file-list">
-            <v-card
-              v-for="(item, index) in state.File_Ary"
-              :key="index"
-              @click="clickEvent(item)"
-              @dblclick="dblclickEvent(item)"
-              :id="item.relativeDir"
-              width="150px"
-              height="140px"
-              :class="{
-                'file-card': true
-              }"
-            >
-              <template #header>
-                <div
-                  :class="{
-                    'file-header': true
-                  }"
-                >
-                  <el-tooltip :content="item.fileName" placement="bottom">
-                    <div class="file-name">
-                      <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ item.fileName }}</span>
-                    </div>
-                  </el-tooltip>
-                </div>
-              </template>
-              <div class="flex-column file-info" style="width: 100%; overflow: hidden">
-                <div class="file-icon">
-                  <el-icon v-if="item.fileType == 'folder'" color="#409EFF" size="64px"><FolderOpened /></el-icon>
-                  <el-icon v-else color="#00DD00" size="64px"><Document /></el-icon>
-                </div>
-              </div>
-              <template #footer>
-                <div class="flex-row" style="width: 100%; height: 100%; justify-content: flex-end; align-items: center">
-                  <template v-if="item.fileType == 'folder'">
-                    <el-button @click="onAddFolder(item)" link type="primary" icon="FolderAdd"></el-button>
-                    <el-button @click="onAddFile(item)" link type="success" icon="DocumentAdd"></el-button>
-                  </template>
-                  <template v-if="item.fileType == 'file'">
-                    <el-button @click="onDel(item)" link type="danger" icon="DeleteFilled"></el-button>
-                    <el-button @click="onEdit(item)" link type="primary" icon="Edit"></el-button>
-                    <el-button @click="onExec(item)" link type="success" icon="Promotion"></el-button>
-                  </template>
-                </div>
-              </template>
-            </v-card>
-          </VueDraggable>
-        </el-scrollbar>
-      </template>
+      </div>
     </div>
-    <div class="pagination-bar border-top">
-      <el-pagination
-        background
-        @size-change="SizeChange"
-        @current-change="CurChange"
-        :current-page="state.curPage"
-        :page-sizes="[10, 20, 50, 100]"
-        :page-size="state.pageSize"
-        layout="total, sizes, prev, pager, next"
-        :total="state.total"
-      >
-      </el-pagination>
+    <div class="content flex-column" style="height: 100%; width: 60%">
+      <div style="padding: 2px">
+        <v-title text="服务列表" size="12" icon="el#Menu" style="height: 32px">
+          <template #right> </template>
+        </v-title>
+        <div class="v-table-toolbar border-bottom flex-row" style="justify-content: space-between">
+          <div class="flex-row flex-center" style="height: 100%">
+            <div class="flex-row flex-center" style="width: auto; height: 100%">
+              <!--
+            <div class="icon-root">
+              <el-link type="primary" @click="routeRoot" icon="HomeFilled" style="font-size: 16px"></el-link>
+
+              <el-icon v-if="state.Folder_Ary.length > 0" class="el-breadcrumb__separator" :style="{ 'font-size': '14px' }">
+                <ArrowRight />
+              </el-icon>
+            </div>
+            <el-breadcrumb separator-icon="ArrowRight">
+              <el-breadcrumb-item v-for="(item, index) in state.Folder_Ary" :key="index">
+                <el-link type="primary" @click="routeFolder(index)"> {{ item }}</el-link>
+              </el-breadcrumb-item>
+            </el-breadcrumb>
+            -->
+            </div>
+          </div>
+          <div class="flex-row flex-center" style="height: 100%">
+            <el-input
+              v-model="state.formInline.keyword"
+              style="width: 200px; margin-left: 10px"
+              placeholder="关键字"
+              @keyup.enter="dataFilter()"
+              @input="dataFilter()"
+            ></el-input>
+            <el-radio-group v-model="state.viewType" @change="changeView" style="margin-left: 10px">
+              <el-radio value="grid">表格</el-radio>
+              <el-radio value="card">卡片</el-radio>
+            </el-radio-group>
+          </div>
+        </div>
+      </div>
+      <div class="flex-column" style="padding: 2px; height: calc(100% - 108px)">
+        <template v-if="state.viewType == 'grid'">
+          <el-table
+            :data="state.File_Ary"
+            default-expand-all
+            border
+            @row-click="clickEvent"
+            @row-dblclick="dblclickEvent"
+            highlight-current-row
+            :height="'100%'"
+          >
+            <el-table-column type="index" width="45" label="序号"></el-table-column>
+            <el-table-column prop="fileType" label="类型" width="50" align="center">
+              <template #default="scope">
+                <el-icon v-if="scope.row.fileType == 'folder'" color="#409EFF" size="14px"><FolderOpened /></el-icon>
+                <el-icon v-else color="#00DD00" size="14px"><Document /></el-icon>
+              </template>
+            </el-table-column>
+            <el-table-column prop="fileName" label="名称" width="300">
+              <template #default="scope">
+                <el-link
+                  v-if="scope.row.fileType == 'folder'"
+                  style="color: #000; font-size: 12px"
+                  @click="openFolder(scope.row.relativeDir)"
+                >
+                  {{ scope.row.fileName }}</el-link
+                >
+                <el-link v-if="scope.row.fileType == 'file'" style="color: #000; font-size: 12px" @click="onEdit(scope.row)">
+                  {{ scope.row.fileName }}</el-link
+                >
+              </template>
+            </el-table-column>
+            <el-table-column prop="relativeDir" label="路径" show-overflow-tooltip> </el-table-column>
+            <el-table-column label="操作" fixed="right" width="120">
+              <template #default="scope">
+                <template v-if="scope.row.fileType == 'folder'">
+                  <el-button @click="onAddFolder(scope.row)" link type="primary" icon="FolderAdd"></el-button>
+                  <el-button @click="onAddFile(scope.row)" link type="success" icon="DocumentAdd"></el-button>
+                </template>
+                <template v-if="scope.row.fileType == 'file'">
+                  <el-button @click="onDel(scope.row)" link type="danger" icon="DeleteFilled"></el-button>
+                  <el-button @click="onEdit(scope.row)" link type="primary" icon="Edit"></el-button>
+                  <el-button @click="onExec(scope.row)" link type="success" icon="Promotion"></el-button>
+                </template>
+              </template>
+            </el-table-column>
+          </el-table>
+        </template>
+        <template v-else>
+          <el-scrollbar style="width: 100%; height: 100%">
+            <VueDraggable
+              v-model="state.File_Ary"
+              :disabled="state.disabled"
+              :animation="150"
+              ghostClass="ghost"
+              class="file-list"
+            >
+              <v-card
+                v-for="(item, index) in state.File_Ary"
+                :key="index"
+                @click="clickEvent(item)"
+                @dblclick="dblclickEvent(item)"
+                :id="item.relativeDir"
+                width="150px"
+                height="140px"
+                :class="{
+                  'file-card': true
+                }"
+              >
+                <template #header>
+                  <div
+                    :class="{
+                      'file-header': true
+                    }"
+                  >
+                    <el-tooltip :content="item.fileName" placement="bottom">
+                      <div class="file-name">
+                        <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ item.fileName }}</span>
+                      </div>
+                    </el-tooltip>
+                  </div>
+                </template>
+                <div class="flex-column file-info" style="width: 100%; overflow: hidden">
+                  <div class="file-icon">
+                    <el-icon v-if="item.fileType == 'folder'" color="#409EFF" size="64px"><FolderOpened /></el-icon>
+                    <el-icon v-else color="#00DD00" size="64px"><Document /></el-icon>
+                  </div>
+                </div>
+                <template #footer>
+                  <div class="flex-row" style="width: 100%; height: 100%; justify-content: flex-end; align-items: center">
+                    <template v-if="item.fileType == 'folder'">
+                      <el-button @click="onAddFolder(item)" link type="primary" icon="FolderAdd"></el-button>
+                      <el-button @click="onAddFile(item)" link type="success" icon="DocumentAdd"></el-button>
+                    </template>
+                    <template v-if="item.fileType == 'file'">
+                      <el-button @click="onDel(item)" link type="danger" icon="DeleteFilled"></el-button>
+                      <el-button @click="onEdit(item)" link type="primary" icon="Edit"></el-button>
+                      <el-button @click="onExec(item)" link type="success" icon="Promotion"></el-button>
+                    </template>
+                  </div>
+                </template>
+              </v-card>
+            </VueDraggable>
+          </el-scrollbar>
+        </template>
+      </div>
+      <div class="pagination-bar border-top">
+        <el-pagination
+          background
+          @size-change="SizeChange"
+          @current-change="CurChange"
+          :current-page="state.curPage"
+          :page-sizes="[10, 20, 50, 100]"
+          :page-size="state.pageSize"
+          layout="total, sizes, prev, pager, next"
+          :total="state.total"
+        >
+        </el-pagination>
+      </div>
     </div>
 
     <v-window
@@ -281,23 +339,29 @@
   const changeRoot = function (val) {
     state.formInline.root = val
     state.formInline.relativeDir = ''
-    state.Folder_Ary = []
     onQuery()
   }
-  const clickEvent = function (row) {
-    state.CurFile = row
-  }
-  const dblclickEvent = function (row) {
+
+  const clickFolderEvent = function (row) {
+    state.CurFolder = row
     if (row && row.fileType == 'folder') {
       openFolder(row['relativeDir'])
     }
   }
+  const dblclickFolderEvent = function (row) {}
   const openFolder = function (relativeDir) {
     //生成路径
-    state.Folder_Ary = relativeDir.split('/')
+    //state.Folder_Ary = relativeDir.split('/')
     state.formInline.relativeDir = relativeDir
     onQuery()
   }
+
+  const clickEvent = function (row) {
+    state.CurFile = row
+  }
+  const dblclickEvent = function (row) {}
+
+  /*
   const routeRoot = function () {
     state.Folder_Ary = []
     state.formInline.relativeDir = ''
@@ -310,30 +374,53 @@
     state.Folder_Ary = state.Folder_Ary.slice(0, 1 + index)
     onQuery()
   }
+    */
   const getRoot = function () {
-    const url = APP_GLOBAL.API['BASIS']['proc-install-rootdir']
-    const params = { P1: '111' }
-    http.request('post', url, params).then((response) => {
-      //console.log(response)
-      state.rootDir_Ary = response
-      nextTick(function () {
-        state.formInline.rootDir = state.rootDir_Ary[0].value
-        onQuery()
-      })
+    const url = APP_GLOBAL.API['BASIS']['process-repo-folder-rootdir']
+    http.request('post', url, {}).then((response) => {
+      if (response.success == true) {
+        state.rootDir_Ary = response.data
+        console.log(response.data)
+        nextTick(function () {
+          state.formInline.rootDir = state.rootDir_Ary[0].value
+          onQueryFolder()
+        })
+      } else {
+        tool.message(response.message, 'error')
+      }
     })
   }
+  const onQueryFolder = function () {
+    const url = APP_GLOBAL.API['BASIS']['process-repo-folder-list']
+    const params = {
+      rootDir: state.formInline.rootDir,
+      relativeDir: '' //state.formInline.relativeDir
+    }
+    http.request('post', url, params).then((response) => {
+      console.log(response)
+      if (response.success == true) {
+        state.Folder_Ary = tool.conv2Tree(response.data, 'relativeDir', 'fileParentDir', '')
+      } else {
+        tool.message(response.message, 'error')
+      }
+    })
+  }
+
   const onQuery = function () {
-    const url = APP_GLOBAL.API['BASIS']['proc-install-files']
+    const url = APP_GLOBAL.API['BASIS']['process-repo-file-list']
     const params = {
       rootDir: state.formInline.rootDir,
       relativeDir: state.formInline.relativeDir
     }
-    console.log(params)
     http.request('post', url, params).then((response) => {
-      //console.log(response)
-      state.Original = tool.conv2Tree(response, 'relativeDir', 'fileParentDir', state.formInline.relativeDir)
-      state.Temp_Ary = state.Original
-      handleData(state.Temp_Ary)
+      if (response.success == true) {
+        console.log(response)
+        state.Original = tool.conv2Tree(response.data, 'relativeDir', 'fileParentDir', state.formInline.relativeDir)
+        state.Temp_Ary = state.Original
+        handleData(state.Temp_Ary)
+      } else {
+        tool.message(response.message, 'error')
+      }
     })
   }
   const dataFilter = function () {
