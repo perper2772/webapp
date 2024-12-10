@@ -1,22 +1,22 @@
 <template>
-  <el-button text @click="dialogVisible = true"> click to open the Dialog </el-button>
+  <el-button @click="dialogVisible = true"> 点击打开弹框 </el-button>
 
   <div>
-    <p>Close dialog and the input will be focused</p>
+    <p>关闭弹框后，输入框将获得焦点</p>
     <el-input ref="inputRef" placeholder="Please input" />
   </div>
 
-  <el-dialog v-model="dialogVisible" destroy-on-close title="Tips" width="30%" @close-auto-focus="handleCloseAutoFocus">
-    <span>This is a message</span>
+  <v-window v-model="dialogVisible" destroy-on-close title="提示" width="30%" @close-auto-focus="handleCloseAutoFocus">
+    <span>这是一段信息</span>
     <el-divider />
     <el-input placeholder="Initially focused" />
     <template #footer>
       <span class="dialog-footer">
-        <el-button @click="dialogVisible = false">Cancel</el-button>
-        <el-button type="primary" @click="dialogVisible = false"> Confirm </el-button>
+        <el-button @click="dialogVisible = false">关闭</el-button>
+        <el-button type="primary" @click="dialogVisible = false"> 确认 </el-button>
       </span>
     </template>
-  </el-dialog>
+  </v-window>
 </template>
 
 <script lang="ts" setup>

@@ -1,17 +1,17 @@
 <template>
-  <el-button text @click="outerVisible = true"> open the outer Dialog </el-button>
+  <el-button @click="outerVisible = true"> 打开外部弹框 </el-button>
 
-  <el-dialog v-model="outerVisible" title="Outer Dialog">
+  <v-window v-model="outerVisible" title="外部弹框">
     <template #default>
-      <el-dialog v-model="innerVisible" width="30%" title="Inner Dialog" append-to-body />
+      <v-window v-model="innerVisible" width="30%" title="内部弹框" append-to-body />
     </template>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="outerVisible = false">Cancel</el-button>
-        <el-button type="primary" @click="innerVisible = true"> open the inner Dialog </el-button>
+        <el-button @click="outerVisible = false">关闭</el-button>
+        <el-button type="primary" @click="innerVisible = true"> 打开内部弹框 </el-button>
       </div>
     </template>
-  </el-dialog>
+  </v-window>
 </template>
 
 <script lang="ts" setup>
