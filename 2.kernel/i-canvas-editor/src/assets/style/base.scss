@@ -1,0 +1,38 @@
+@import '../font/iconfont.scss';
+@import './common.scss';
+
+// 样式重置
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial, sans-serif;
+    &:focus,:focus-visible{
+      outline: none;
+    }
+}
+ul,ol,li{
+    list-style: none;
+    list-style-type: none; 
+    margin: 0;
+    padding: 0;
+}
+.iconfont{
+    color: initial;
+}
+.svg-icon{
+    width: 20px;
+    height: 20px;
+}
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-thumb {
+    border-radius: 0;
+    background: var(--mediumgray)
+}
+::-webkit-scrollbar-track-piece {
+    border-radius: 0;
+    background: var(--lightGray)
+}

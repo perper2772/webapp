@@ -136,7 +136,7 @@
               </el-option>
             </el-select>
           </el-form-item>
-          <el-form-item label="就诊类型限制">
+          <!-- <el-form-item label="就诊类型限制">
             <el-row style="width: 100%">
               <el-col :span="6">
                 <el-form-item prop="deptIsOutpatientService">
@@ -187,7 +187,7 @@
                 </el-form-item>
               </el-col>
             </el-row>
-          </el-form-item>
+          </el-form-item> -->
           <el-form-item label="生效日期" prop="deptActivateDate">
             <el-date-picker
               v-model="state.DepForm.deptActivateDate"
@@ -202,7 +202,7 @@
             <el-date-picker v-model="state.DepForm.deptNoActivateDate" type="datetime" placeholder="选择日期" style="width: 100%">
             </el-date-picker>
           </el-form-item>
-          <el-form-item label="全院权限">
+          <!-- <el-form-item label="全院权限">
             <el-row style="width: 100%">
               <el-col :span="6">
                 <el-form-item prop="isAllLimitsAuthority">
@@ -211,7 +211,7 @@
                 </el-form-item>
               </el-col>
             </el-row>
-          </el-form-item>
+          </el-form-item> -->
           <el-form-item label="科别" prop="caty">
             <el-input v-model="state.DepForm.caty" maxlength="6"></el-input>
           </el-form-item>
@@ -234,7 +234,7 @@
             >
             </el-date-picker>
           </el-form-item>
-          <el-form-item label="批准床位数量" prop="aprvBedCnt">
+          <!-- <el-form-item label="批准床位数量" prop="aprvBedCnt">
             <el-input v-model="state.DepForm.aprvBedCnt" maxlength="4"></el-input>
           </el-form-item>
           <el-form-item label="统筹区编号" prop="poolareaNo">
@@ -251,7 +251,7 @@
           </el-form-item>
           <el-form-item label="技师人数" prop="tecnPsncnt">
             <el-input v-model="state.DepForm.tecnPsncnt" maxlength="4"></el-input>
-          </el-form-item>
+          </el-form-item> -->
           <el-form-item label="科室图标" prop="deptIco">
             <el-tooltip effect="dark" content="只能上传一张jpg/png文件" placement="top">
               <el-upload
@@ -363,23 +363,23 @@
       deptIsActivate: 1,
       deptActivateDate: '',
       deptNoActivateDate: '',
-      deptIsOutpatientService: '',
-      isAllLimitsAuthority: 0,
-      deptIsEmergencyTreatment: '',
-      deptIsPhysicalExamination: '',
-      deptIsBeHospitalized: '',
+      // deptIsOutpatientService: '',
+      // isAllLimitsAuthority: 0,
+      // deptIsEmergencyTreatment: '',
+      // deptIsPhysicalExamination: '',
+      // deptIsBeHospitalized: '',
       caty: '', //科别
       hospDeptName: '', //医保医院科室名称
       itro: '', //简介
       deptResperName: '', //科室负责人姓名
       deptResperTel: '', //科室负责人电话
       deptEstbdat: '', //科室成立日期
-      aprvBedCnt: '', //批准床位数量
-      poolareaNo: '', //统筹区编号
-      drPsncnt: '', //医师人数
-      pharPsncnt: '', //药师人数
-      nursPsncnt: '', //护士人数
-      tecnPsncnt: '', //技师人数
+      //aprvBedCnt: '', //批准床位数量
+      //poolareaNo: '', //统筹区编号
+      //drPsncnt: '', //医师人数
+      //pharPsncnt: '', //药师人数
+      //nursPsncnt: '', //护士人数
+      //tecnPsncnt: '', //技师人数
       deptTel: '',
       deptIco: '',
       deptDescription: '',
@@ -476,7 +476,7 @@
   const initOrgAry = function () {
     return new Promise((resolve, reject) => {
       //查询机构列表
-      const url = APP_GLOBAL.API['BASE']['organiz-query2']
+      const url = APP_GLOBAL.API['BASIS']['organiz-query2']
       const params = {}
       _this.$http.requestJSON('post', url, params).then((response) => {
         state.Org_Ary = response.data
@@ -497,7 +497,7 @@
   //分页查询
   const onQuery = function (start, PageSize) {
     state.deptQueryLoading = true
-    const url = APP_GLOBAL.API['BASE']['department-query']
+    const url = APP_GLOBAL.API['BASIS']['department-query']
     const params = {
       deptName: state.formInline.deptName,
       deptParentId: state.formInline.deptParentId,
@@ -523,7 +523,7 @@
 
   //分页查询
   const queryAll = function () {
-    const url = APP_GLOBAL.API['BASE']['department-list']
+    const url = APP_GLOBAL.API['BASIS']['department-list']
     const params = {
       orgId: state.formInline.orgId,
       isQueryLastStage: false,
@@ -552,10 +552,11 @@
   }
   //打开新增表单
   const onAdd = function () {
-    for (var k in state.DepForm) {
-      if (k == 'isAllLimitsAuthority') state.DepForm[k] = 0
-      else state.DepForm[k] = ''
-    }
+    // for (var k in state.DepForm) {
+    //   if (k == 'isAllLimitsAuthority') state.DepForm[k] = 0
+    //   else state.DepForm[k] = ''
+    // }
+    // state.DepForm[k] = ''
     if (!state.formInline.orgId) {
       message('请选择一个组织机构!', 'error')
       return
@@ -568,7 +569,7 @@
     state.DepForm['deptIsActivate'] = state.deptIsActivate //打开新增表单时生效状态默认有效
   }
   const onSave = function () {
-    const url = APP_GLOBAL.API['BASE']['department-save']
+    const url = APP_GLOBAL.API['BASIS']['department-save']
     let deptActivateDate = tool.dateformat(new Date(state.DepForm.deptActivateDate), 'yyyy-mm-dd hh:mm:ss')
     let deptNoActivateDates = ''
     if (state.DepForm.deptNoActivateDate) {
@@ -590,10 +591,10 @@
       deptIsActivate: state.DepForm.deptIsActivate,
       deptActivateDate: deptActivateDate,
       deptNoActivateDate: deptNoActivateDates,
-      deptIsOutpatientService: state.DepForm.deptIsOutpatientService,
-      deptIsEmergencyTreatment: state.DepForm.deptIsEmergencyTreatment,
-      deptIsPhysicalExamination: state.DepForm.deptIsPhysicalExamination,
-      deptIsBeHospitalized: state.DepForm.deptIsBeHospitalized,
+      // deptIsOutpatientService: state.DepForm.deptIsOutpatientService,
+      // deptIsEmergencyTreatment: state.DepForm.deptIsEmergencyTreatment,
+      // deptIsPhysicalExamination: state.DepForm.deptIsPhysicalExamination,
+      // deptIsBeHospitalized: state.DepForm.deptIsBeHospitalized,
       departmentWardList,
       caty: state.DepForm.caty, //科别
       hospDeptName: state.DepForm.hospDeptName, //医保医院科室名称
@@ -602,15 +603,15 @@
       deptResperTel: state.DepForm.deptResperTel, //科室负责人电话
       deptEstbdat: state.DepForm.deptEstbdat, //科室成立日期
       aprvBedCnt: state.DepForm.aprvBedCnt, //批准床位数量
-      poolareaNo: state.DepForm.poolareaNo, //统筹区编号
-      drPsncnt: state.DepForm.drPsncnt, //医师人数
-      pharPsncnt: state.DepForm.pharPsncnt, //药师人数
-      nursPsncnt: state.DepForm.nursPsncnt, //护士人数
-      tecnPsncnt: state.DepForm.tecnPsncnt, //技师人数
+      // poolareaNo: state.DepForm.poolareaNo, //统筹区编号
+      // drPsncnt: state.DepForm.drPsncnt, //医师人数
+      // pharPsncnt: state.DepForm.pharPsncnt, //药师人数
+      // nursPsncnt: state.DepForm.nursPsncnt, //护士人数
+      // tecnPsncnt: state.DepForm.tecnPsncnt, //技师人数
       deptTel: state.DepForm.deptTel, //科室电话
       deptIco: state.DepForm.deptIco, //科室图标
       deptDescription: state.DepForm.deptDescription, //科室描述
-      isAllLimitsAuthority: state.DepForm.isAllLimitsAuthority, //全院权限
+      // isAllLimitsAuthority: state.DepForm.isAllLimitsAuthority, //全院权限
     }
     //对表单规则校验，校验结果通过发送api请求
     _this.$refs['DepForm'].validate((valid) => {
@@ -637,7 +638,7 @@
   }
   //修改
   const onUpdate = function () {
-    const url = APP_GLOBAL.API['BASE']['department-update']
+    const url = APP_GLOBAL.API['BASIS']['department-update']
     let deptActivateDate = tool.dateformat(new Date(state.DepForm.deptActivateDate), 'yyyy-mm-dd hh:mm:ss')
     let deptNoActivateDates = ''
     if (state.DepForm.deptNoActivateDate) {
@@ -660,10 +661,10 @@
       deptIsActivate: state.DepForm.deptIsActivate,
       deptActivateDate: deptActivateDate,
       deptNoActivateDate: deptNoActivateDates,
-      deptIsOutpatientService: state.DepForm.deptIsOutpatientService,
-      deptIsEmergencyTreatment: state.DepForm.deptIsEmergencyTreatment,
-      deptIsPhysicalExamination: state.DepForm.deptIsPhysicalExamination,
-      deptIsBeHospitalized: state.DepForm.deptIsBeHospitalized,
+      // deptIsOutpatientService: state.DepForm.deptIsOutpatientService,
+      // deptIsEmergencyTreatment: state.DepForm.deptIsEmergencyTreatment,
+      // deptIsPhysicalExamination: state.DepForm.deptIsPhysicalExamination,
+      // deptIsBeHospitalized: state.DepForm.deptIsBeHospitalized,
       departmentWardList,
 
       caty: state.DepForm.caty,
@@ -672,16 +673,16 @@
       deptResperName: state.DepForm.deptResperName,
       deptResperTel: state.DepForm.deptResperTel,
       deptEstbdat: state.DepForm.deptEstbdat,
-      aprvBedCnt: state.DepForm.aprvBedCnt,
-      poolareaNo: state.DepForm.poolareaNo,
-      drPsncnt: state.DepForm.drPsncnt,
-      pharPsncnt: state.DepForm.pharPsncnt,
-      nursPsncnt: state.DepForm.nursPsncnt,
-      tecnPsncnt: state.DepForm.tecnPsncnt,
+      // aprvBedCnt: state.DepForm.aprvBedCnt,
+      // poolareaNo: state.DepForm.poolareaNo,
+      // drPsncnt: state.DepForm.drPsncnt,
+      // pharPsncnt: state.DepForm.pharPsncnt,
+      // nursPsncnt: state.DepForm.nursPsncnt,
+      // tecnPsncnt: state.DepForm.tecnPsncnt,
       deptTel: state.DepForm.deptTel, //科室电话
       deptIco: state.DepForm.deptIco, //科室图标
       deptDescription: state.DepForm.deptDescription, //科室描述
-      isAllLimitsAuthority: state.DepForm.isAllLimitsAuthority, //全院权限
+      // isAllLimitsAuthority: state.DepForm.isAllLimitsAuthority, //全院权限
     }
     //对表单规则校验，校验结果通过发送api请求
     _this.$refs['DepForm'].validate((valid) => {
@@ -707,7 +708,7 @@
     })
   }
   const onDelete = function (row) {
-    const url = APP_GLOBAL.API['BASE']['department-delete']
+    const url = APP_GLOBAL.API['BASIS']['department-delete']
     const params = [row.deptId]
     _this
       .$confirm('此操作将永久删除【' + row.deptName + '】科室，是否继续？', '提示', {
@@ -744,8 +745,9 @@
     state.DepForm.deptId = row.deptId
     state.FormVisible = true
     for (var k in state.DepForm) {
-      if (k == 'isAllLimitsAuthority') state.DepForm[k] = 0
-      else state.DepForm[k] = ''
+      // if (k == 'isAllLimitsAuthority') state.DepForm[k] = 0
+      // else state.DepForm[k] = ''
+      // state.DepForm[k] = ''
       if (row[k]) {
         state.DepForm[k] = row[k]
       }
@@ -758,7 +760,7 @@
   // 获取病区列表
   const getWardList = () => {
     // department-listByCondition
-    const url = APP_GLOBAL.API['BASE']['department-listByCondition']
+    const url = APP_GLOBAL.API['BASIS']['department-listByCondition']
     _this.$http.requestJSON('post', url, { deptType: 'FH0020.02' }).then((res) => {
       state.Ward_Ary = res.data || []
     })
@@ -766,7 +768,7 @@
   // 获取科室列表
   const getDeptList = () => {
     // department-listByCondition
-    const url = APP_GLOBAL.API['BASE']['department-findListByCondition']
+    const url = APP_GLOBAL.API['BASIS']['department-findListByCondition']
     _this.$http.requestJSON('post', url, { orgId: state.LOGON['ORG.ID'], isQueryLastStage: false }).then((res) => {
       state.Dept_Ary = res.data || []
     })

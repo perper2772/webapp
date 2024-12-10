@@ -227,6 +227,7 @@
         </div>
       </template>
     </el-form-item>
+    <eventList v-if="hasKey('event')" :module="select" />
 
     <template v-if="data.type === 'time'">
       <el-form-item label="默认值">
@@ -357,7 +358,7 @@
       </el-form-item>
     </template>
 
-    <template v-if="data.type !== 'grid'">
+    <template v-if="data.type !== 'grid' && data.type !== 'position'">
       <el-form-item label="操作属性" v-if="hasKey('rules') || hasKey('readonly') || hasKey('disabled') || hasKey('allowClear')">
         <el-checkbox v-if="hasKey('rules')" v-model="data.options.rules.required">必填</el-checkbox>
         <el-checkbox v-if="hasKey('readonly')" v-model="data.options.readonly">只读</el-checkbox>
@@ -368,12 +369,12 @@
       <template v-if="hasKey('rules')">
         <h4>验证规则</h4>
 
-        <el-form-item label="触发时机">
+        <!-- <el-form-item label="触发时机">
           <el-radio-group v-model="data.options.rules.trigger">
             <el-radio-button label="blur">Blur</el-radio-button>
             <el-radio-button label="change">Change</el-radio-button>
           </el-radio-group>
-        </el-form-item>
+        </el-form-item> -->
 
         <el-form-item label="枚举类型">
           <el-input v-model="data.options.rules.enum" />
@@ -422,20 +423,22 @@
     </template>
 
     <!--  自定义配置项  -->
-    <component :is="component" :module="select"></component>
+    <component :is="component" :module="select" v-if="data.type !== 'grid' && data.type !== 'position'"></component>
   </el-form>
 </template>
 
 <script lang="ts">
-  import { defineComponent, ref, watch, markRaw, inject } from 'vue'
+  import { defineComponent, defineAsyncComponent, ref, watch, markRaw, inject } from 'vue'
   import Draggable from 'vuedraggable'
   import SvgIcon from '../components/SvgIcon.vue'
+  import eventList from '../components/eventList.vue'
 
   export default defineComponent({
     name: 'ElWidgetConfig',
     components: {
       Draggable,
       SvgIcon,
+      eventList,
     },
     props: {
       select: {
@@ -457,9 +460,16 @@
           if (props.select && typeof props.select.modulePath === 'string') {
             const fileName = props.select.modulePath?.split('.') || []
             const path = `../widgetConfig/${fileName[0]}_config.vue`
-            ModulesConfig[path]().then((mod) => {
-              component.value = markRaw(mod.default)
-            })
+            // 开发环境直接本地动态引入
+            if (import.meta.env.DEV) {
+              component.value = markRaw(defineAsyncComponent(() => import(path)))
+            } else {
+              if (ModulesConfig[path]) {
+                ModulesConfig[path]().then((mod) => {
+                  component.value = markRaw(mod.default)
+                })
+              }
+            }
           }
         }
       )

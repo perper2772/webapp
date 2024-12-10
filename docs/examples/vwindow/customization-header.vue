@@ -1,17 +1,17 @@
 <template>
-  <el-button @click="visible = true"> Open Dialog with customized header </el-button>
-  <el-dialog v-model="visible" :show-close="false">
+  <el-button @click="visible = true"> 打开自定义头部的弹框 </el-button>
+  <v-window v-model="visible" :show-close="false">
     <template #header="{ close, titleId, titleClass }">
       <div class="my-header">
-        <h4 :id="titleId" :class="titleClass">This is a custom header!</h4>
+        <h4 :id="titleId" :class="titleClass">这是一个自定义头部!</h4>
         <el-button type="danger" @click="close">
           <el-icon class="el-icon--left"><CircleCloseFilled /></el-icon>
-          Close
+          关闭
         </el-button>
       </div>
     </template>
-    This is dialog content.
-  </el-dialog>
+    这是弹框内容.
+  </v-window>
 </template>
 
 <script lang="ts" setup>

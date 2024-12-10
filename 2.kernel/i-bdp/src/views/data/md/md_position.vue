@@ -1,3 +1,4 @@
+<!-- 职位管理 -->
 <template>
   <div class="content flex-column">
     <vMain>
@@ -205,7 +206,7 @@
     return ''
   }
   const initOrgAry = function () {
-    const url = APP_GLOBAL.API['BASE']['organiz-query']
+    const url = APP_GLOBAL.API['BASIS']['organization-query']
     const params = {
       pageNum: 0,
       pageSize: 100,
@@ -231,7 +232,7 @@
       PageSize = state.PageSize
     }
     state.viewQueryLoading = true
-    const url = APP_GLOBAL.API['BASE']['position-query']
+    const url = APP_GLOBAL.API['BASIS']['position-query']
     const params = {
       keyword: state.formInline.keyword,
       orgId: state.formInline.orgId,
@@ -280,7 +281,7 @@
   }
   const updateFun = function () {
     state.viewUpdateLoading = true
-    const url = APP_GLOBAL.API['BASE']['position-update']
+    const url = APP_GLOBAL.API['BASIS']['position-update']
     state.Data_Form.orgId = state.formInline.orgId
     _this.$http
       .requestJSON('post', url, state.Data_Form)
@@ -300,7 +301,7 @@
   }
   const saveFun = function () {
     state.viewSaveLoading = true
-    const url = APP_GLOBAL.API['BASE']['position-save']
+    const url = APP_GLOBAL.API['BASIS']['position-save']
     state.Data_Form.orgId = state.formInline.orgId
     _this.$http
       .requestJSON('post', url, state.Data_Form)
@@ -327,7 +328,7 @@
         if (action == 'confirm') {
           state.viewRemoveLoading = true
           let data = [row]
-          const url = APP_GLOBAL.API['BASE']['position-delete'] //"/mdm/role/delete";
+          const url = APP_GLOBAL.API['BASIS']['position-delete'] //"/mdm/role/delete";
           const ids = []
           ids.push(row.posId)
           _this.$http
@@ -363,9 +364,9 @@
   const Initializer = function () {
     state.LOGON = func.GET_LOGON()
     state.formInline.orgId = state.LOGON['ORG.ID']
-    // initOrgAry().then(() => {
-    //     onQuery(0, state.PageSize);
-    // })
+    initOrgAry().then(() => {
+      onQuery(0, state.PageSize)
+    })
     onQuery(0, state.PageSize)
   }
   Initializer()

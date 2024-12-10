@@ -15,6 +15,8 @@ export interface WidgetForm {
   config: {
     size: string
     hideRequiredAsterisk: boolean
+    styleSize: any
+    event: any
     labelWidth: number
     labelPosition: string
   }
@@ -37,6 +39,12 @@ export const widgetForm: WidgetForm = {
   config: {
     size: 'default',
     hideRequiredAsterisk: false,
+    styleSize: {
+      width: '',
+      height: '',
+      margin: 'auto',
+    },
+    event: {},
     labelWidth: 100,
     labelPosition: 'right',
   },
@@ -60,11 +68,13 @@ export const basicComponents = [
       clearable: false,
       readonly: false,
       rules,
+      event: {},
     },
   },
   {
     label: '密码框',
     type: 'password',
+    modulePath: 'v_input.vue',
     options: {
       width: '100%',
       defaultValue: '',
@@ -79,41 +89,50 @@ export const basicComponents = [
       clearable: false,
       readonly: false,
       rules,
+      event: {},
     },
   },
   {
     label: '多行文本',
     type: 'textarea',
+    modulePath: 'v_input.vue',
     options: {
       width: '100%',
       defaultValue: '',
       placeholder: '',
       maxlength: null,
-      rows: 4,
+      rows: 3,
       autosize: false,
       showWordLimit: false,
       disabled: false,
       clearable: false,
       readonly: false,
       rules,
+      event: {},
     },
   },
   {
     label: '计数器',
     type: 'number',
+    modulePath: 'v_inputNumber.vue',
     options: {
-      width: '',
+      width: '100%',
       defaultValue: 0,
+      placeholder: '',
       min: 0,
       max: 100,
       step: 1,
+      controls: true,
       disabled: false,
+      readonly: false,
       rules,
+      event: {},
     },
   },
   {
     label: '单选框组',
     type: 'radio',
+    modulePath: 'v_radioGroup.vue',
     options: {
       defaultValue: '',
       width: '',
@@ -123,7 +142,7 @@ export const basicComponents = [
       remoteFunc: 'https://raw.githubusercontent.com/fuchengwei/vue-form-create/master/mock/mock.json',
       options: [
         {
-          value: 'Option 1',
+          value: 'Option',
           label: 'Option 1',
         },
         {
@@ -142,11 +161,13 @@ export const basicComponents = [
       },
       disabled: false,
       rules,
+      event: {},
     },
   },
   {
     label: '多选框组',
     type: 'checkbox',
+    modulePath: 'v_checkboxGroup.vue',
     options: {
       defaultValue: [],
       width: '',
@@ -175,11 +196,13 @@ export const basicComponents = [
       },
       disabled: false,
       rules,
+      event: {},
     },
   },
   {
     label: '时间选择器',
     type: 'time',
+    modulePath: 'v_timePicker.vue',
     options: {
       defaultValue: '',
       width: '',
@@ -191,37 +214,64 @@ export const basicComponents = [
       clearable: true,
       disabled: false,
       rules,
+      event: {},
     },
   },
   {
     label: '日期选择器',
     type: 'date',
+    modulePath: 'v_datePicker.vue',
     options: {
       defaultValue: '',
       width: '',
+      type: 'date',
       placeholder: '请选择时间',
       format: 'YYYY-MM-DD',
+      valueFormat: 'YYYY-MM-DD',
       readonly: false,
       editable: true,
       clearable: true,
       disabled: false,
       rules,
+      event: {},
+    },
+  },
+  {
+    label: '日期时间',
+    type: 'datetime',
+    modulePath: 'v_datePicker.vue',
+    options: {
+      defaultValue: '',
+      width: '',
+      type: 'datetime',
+      placeholder: '请选择时间',
+      format: 'YYYY-MM-DD HH:mm:ss',
+      valueFormat: 'YYYY-MM-DD HH:mm:ss',
+      readonly: false,
+      editable: true,
+      clearable: true,
+      disabled: false,
+      rules,
+      event: {},
     },
   },
   {
     label: '评分',
     type: 'rate',
+    modulePath: 'v_rate.vue',
     options: {
       defaultValue: 0,
       max: 5,
       allowHalf: false,
       disabled: false,
       rules,
+      event: {},
     },
   },
   {
     label: '下拉选择框',
     type: 'select',
+    modulePath: 'v_select.vue',
     options: {
       defaultValue: '',
       width: '200px',
@@ -250,25 +300,30 @@ export const basicComponents = [
           value: 'Option 3',
         },
       ],
+
       remoteOptions: [],
       remoteFunc: 'https://raw.githubusercontent.com/fuchengwei/vue-form-create/master/mock/mock.json',
       rules,
+      event: {},
     },
   },
   {
     label: '开关',
     type: 'switch',
+    modulePath: 'v_switch.vue',
     options: {
       defaultValue: false,
       disabled: false,
       activeText: '',
       inactiveText: '',
       rules,
+      event: {},
     },
   },
   {
     label: '滑块',
     type: 'slider',
+    modulePath: 'v_slider.vue',
     options: {
       defaultValue: 0,
       width: '',
@@ -278,11 +333,13 @@ export const basicComponents = [
       disabled: false,
       range: false,
       rules,
+      event: {},
     },
   },
   {
     label: '文字',
     type: 'text',
+    modulePath: 'v_text.vue',
     options: {
       defaultValue: 'This is a text',
     },
@@ -291,8 +348,9 @@ export const basicComponents = [
 
 export const advanceComponents = [
   {
-    label: '图片',
+    label: '上传',
     type: 'img-upload',
+    modulePath: 'v_upload.vue',
     options: {
       defaultValue: [],
       name: 'file',
@@ -307,17 +365,26 @@ export const advanceComponents = [
     },
   },
   {
-    label: '富文本编辑器',
-    type: 'richtext-editor',
+    label: '文字',
+    type: 'text',
+    modulePath: 'v_text.vue',
     options: {
-      defaultValue: '',
-      width: '',
-      disabled: false,
+      defaultValue: 'This is a text',
     },
   },
+  // {
+  //   label: '富文本编辑器',
+  //   type: 'richtext-editor',
+  //   options: {
+  //     defaultValue: '',
+  //     width: '',
+  //     disabled: false,
+  //   },
+  // },
   {
     label: '级联选择器',
     type: 'cascader',
+    modulePath: 'v_cascader.vue',
     options: {
       defaultValue: [],
       width: '200px',

@@ -11,7 +11,7 @@ const GetAppConfig = function () {
     if (config) func.SET_APP_CONFIG(LOGON['USER.ID'], LOGON['ROLE.ID'], config)
   }
 
-  const url = APP_GLOBAL.API['BASE']['app-config-query']
+  const url = APP_GLOBAL.API['BASIS']['app-config-query']
   const params = { userId: LOGON['USER.ID'], roleId: LOGON['ROLE.ID'] }
 
   baseHttp.requestJSON('post', url, params).then((response) => {
@@ -31,10 +31,13 @@ const GetAppConfig = function () {
 }
 
 import adminMenu from './adminMenu.json' // admin 菜单
+import systemMenu from './system.json' // system 菜单
 // 系统初始化操作
 export const initApp = () => {
   const ViewStore = useViewStore()
 
+  // return generateMenu(adminMenu.data)
+  // return generateMenu(systemMenu.data)
   const LOGON = GET_LOGON()
   let home = ''
   if (LOGON) {
@@ -47,7 +50,7 @@ export const initApp = () => {
   // 使用缓存的数据
   // if (ViewStore.GET_MENU().length) return
 
-  const url = APP_GLOBAL.API['BASE']['role-menu-query']
+  const url = APP_GLOBAL.API['BASIS']['role-menu-query']
   const params = { role_id: LOGON['ROLE.ID'], wf_id: LOGON['ROLE.WF'] }
   return baseHttp.requestJSON('post', url, params).then((response) => {
     const Menu_Ary = response.data

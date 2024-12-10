@@ -1,5 +1,21 @@
 <template>
-  <el-input v-model="module.options.defaultValue" :placeholder="module.options.placeholder"></el-input>
+  <el-input
+    v-model="module.options.defaultValue"
+    :type="module.type"
+    :placeholder="module.options.placeholder"
+    :style="{ width: module.options.width }"
+    :maxlength="parseInt(module.options.maxlength)"
+    :step="module.options.step"
+    :append="module.options.append"
+    :clearable="module.options.clearable"
+    :readonly="module.options.readonly"
+    :rows="module.options.rows"
+    :prepend="module.options.prepend"
+    :disabled="module.options.disabled"
+    @focus="focus"
+    @change="change"
+    @blur="blur"
+  ></el-input>
 </template>
 
 <script>
@@ -30,16 +46,35 @@
         rules: {},
         labelwidth: '0',
         style: '',
+        event: {},
+        eventList: [
+          { type: 'focus', function: '' },
+          { type: 'change', function: '' },
+          { type: 'blur', function: '' },
+        ],
       }
 
       const Initializer = function () {
         if (_this.module.options) {
-          _this.module.options = merge(_this.module.options, initConfig) //Object.assign(_this.options,_this.module.options)
+          _this.module.options = merge(initConfig, _this.module.options) //Object.assign(_this.options,_this.module.options)
         }
+      }
+
+      const focus = () => {
+        eval(_this.module.options.event['focus'])
+      }
+      const change = () => {
+        eval(_this.module.options.event['change'])
+      }
+      const blur = () => {
+        eval(_this.module.options.event['blur'])
       }
       Initializer()
 
       return {
+        focus,
+        change,
+        blur,
         // ...toRefs(state),
       }
     },

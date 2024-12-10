@@ -1,5 +1,5 @@
 <template>
-  <div class="v-hit-designer">
+  <div calss="previewCase">
     <el-form
       ref="generateForm"
       label-suffix=":"
@@ -8,6 +8,7 @@
       :size="widgetForm.config.size"
       :label-position="widgetForm.config.labelPosition"
       :label-width="`${widgetForm.config.labelWidth}px`"
+      style="height: 600px"
       :hide-required-asterisk="widgetForm.config.hideRequiredAsterisk"
     >
       <template v-for="(element, index) of widgetForm.list">
@@ -21,47 +22,35 @@
             :align="element.options.align"
           >
             <el-col v-for="(col, colIndex) of element.columns" :key="colIndex" :span="col.span ?? 0">
-              <GenerateFormItem
+              <!-- <GenerateFormItem
                 v-for="colItem of col.list"
                 :model="model"
                 :key="colItem.key"
                 :element="colItem"
                 :config="data.config"
                 :disabled="disabled"
-              />
+              /> -->
+              <ElWidgetFormItem :element="colItem" :config="widgetForm.config" v-for="colItem of col.list" :key="colItem.key" />
             </el-col>
           </el-row>
         </template>
         <template v-if="element.type === 'position'">
-          <div
-            style="display: inline-block; position: absolute"
-            :style="{
-              width: element.options.width,
-              'min-height': element.options.height,
-              top: element.options.top,
-              left: element.options.left,
-            }"
-          >
+          <div class="locationAttribute" :style="locationAttribute(element.options)">
             <template v-for="(col, colIndex) of element.columns" :key="colIndex">
-              <GenerateFormItem
-                v-for="colItem of col.list"
-                :model="model"
-                :key="colItem.key"
-                :element="colItem"
-                :config="data.config"
-                :disabled="disabled"
-              />
+              <ElWidgetFormItem :element="colItem" :config="widgetForm.config" v-for="colItem of col.list" :key="colItem.key" />
+              <!-- <GenerateFormItem v-for="colItem of col.list" :model="model" :key="colItem.key" :element="colItem"
+                :config="data.config" :disabled="disabled" /> -->
             </template>
           </div>
         </template>
-        <GenerateFormItem
-          v-else
-          :model="model"
-          :key="element.key"
-          :element="widgetForm.list[index]"
-          :config="data.config"
-          :disabled="disabled"
+        <p>{{ element }}</p>
+        <ElWidgetFormItem
+          v-if="element.type !== 'grid' && element.type !== 'position'"
+          :element="element"
+          :config="widgetForm.config"
         />
+        <!-- <GenerateFormItem v-else :model="model" :key="element.key" :element="widgetForm.list[index]"
+          :config="data.config" :disabled="disabled" /> -->
       </template>
     </el-form>
   </div>
@@ -71,12 +60,14 @@
   import { defineComponent, onMounted, reactive, toRefs, watch, nextTick } from 'vue'
   import { ElMessage } from 'element-plus'
   import GenerateFormItem from './GenerateFormItem.vue'
+  import ElWidgetFormItem from './WidgetFormItem.vue'
   import * as element from '../config'
-
+  import '../styles/index.scss'
   export default defineComponent({
     name: 'generateForm',
     components: {
       GenerateFormItem,
+      ElWidgetFormItem,
     },
     props: {
       data: {
@@ -153,7 +144,14 @@
           }
         })
       }
-
+      const locationAttribute = (options: any) => {
+        return {
+          width: options.width,
+          minHeight: options.height,
+          top: options.top,
+          left: options.left,
+        }
+      }
       const reset = () => {
         nextTick(() => {
           state.generateForm.resetFields()
@@ -174,11 +172,14 @@
       )
 
       onMounted(() => {
+        initialize()
         generateModel(state.widgetForm?.list ?? [])
         generateOptions(state.widgetForm?.list ?? [])
         reset()
       })
-
+      const initialize = () => {
+        eval(state.widgetForm.config.event['onMounted'])
+      }
       const getData = () => {
         return new Promise((resolve, reject) => {
           state.generateForm
@@ -200,6 +201,7 @@
         ...toRefs(state),
         getData,
         reset,
+        locationAttribute,
       }
     },
   })

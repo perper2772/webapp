@@ -21,7 +21,7 @@
 │  └─i-hos-report                // 报表
 │  └─i-hos-material              // 材料
 │  └─i-hos-pay                   // 支付模块
-│  └─I-EMR                       // emr系统
+│  └─i-emr                       // emr系统
 ├─4.shared                       // 共享资源
 │  ├─constants                   // 常量
 │  ├─directives                  // vue指令

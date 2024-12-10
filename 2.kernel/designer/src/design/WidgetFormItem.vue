@@ -1,6 +1,6 @@
 <template>
   <div class="widget-item-container">
-    <el-form-item :label="element.label">
+    <el-form-item :label="element.label" :prop="element.model">
       <component :is="component" :module="element"></component>
     </el-form-item>
 
@@ -46,10 +46,16 @@
 
       if (typeof props.element.modulePath === 'string') {
         const path = `../v_modules/${props.element.modulePath}`
-
-        Modules[path]().then((mod) => {
-          component.value = markRaw(mod.default)
-        })
+        // 开发环境直接本地动态引入
+        if (import.meta.env.DEV) {
+          component.value = markRaw(defineAsyncComponent(() => import(path)))
+        } else {
+          if (Modules[path]) {
+            Modules[path]().then((mod) => {
+              component.value = markRaw(mod.default)
+            })
+          }
+        }
       }
       return {
         component,

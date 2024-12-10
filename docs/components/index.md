@@ -1,4 +1,6 @@
-### 快速上手
+![img.png](assets/img.png) ![img.png](assets/img2.png) ![img.png](assets/img3.png)
+
+### 快速上手!
 
 <!-- ::: tip 提示
 
@@ -42,7 +44,7 @@ compilerOptions：{
 
 ```
 ├─ examples               # VPDemo组件自动解析此文件夹下的所有.vue文件
-├─ components             # .md文件
+├─ components             # .md文件、前端基础组件
 ├─ public                 # 静态资源文件
 ├─ .vitepress
 │  ├─ config              # 插件配置

@@ -6,22 +6,6 @@
   font-style: var(--prism-comment-style);
 }
 
-.token.namespace {
-  color: var(--prism-namespace);
-}
-
-.token.interpolation {
-  color: white; // var(--prism-interpolation);
-}
-
-.token.string {
-  color: white; //var(--prism-string);
-}
-
-.token.punctuation {
-  color: var(--prism-punctuation);
-}
-
 .token.operator {
   color: var(--prism-operator);
 }
