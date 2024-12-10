@@ -312,7 +312,7 @@
   }
   const getRoot = function () {
     const url = APP_GLOBAL.API['BASIS']['proc-install-rootdir']
-    const params = {}
+    const params = { P1: '111' }
     http.request('post', url, params).then((response) => {
       //console.log(response)
       state.rootDir_Ary = response

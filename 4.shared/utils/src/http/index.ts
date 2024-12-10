@@ -19,16 +19,16 @@ export class http {
   instance: AxiosInstance
   // 基础配置，url和超时时间
   baseConfig: AxiosRequestConfig = {
-    baseURL: APP_GLOBAL.CONFIG.BASE_URL,
+    baseURL: APP_GLOBAL.CONFIG.SERVER_URL,
     timeout: 60000,
     withCredentials: false,
     headers: {
       'Access-Control-Allow-Origin': '*',
-      'Content-Type': 'application/x-www-form-urlencoded'
+      'Content-Type': 'application/json'
     },
     transformRequest: [
-      function transformRequest(data: any, headers: any) {
-        return qs.stringify(data)
+      function transformRequest(data: any) {
+        return JSON.stringify(data)
       }
     ]
   }
@@ -62,6 +62,7 @@ export class http {
       },
       (error: any) => {
         if (error.response && error.response.status) {
+          console.log(error.response)
           switch (error.response.status) {
             case 401:
               tool
@@ -76,7 +77,7 @@ export class http {
                 })
               break
             default:
-              tool.message('请求异常:' + error.response.status, 'error')
+              tool.message(+error.response.status + ':' + error.response.data, 'error')
               throw error
           }
         }

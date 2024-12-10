@@ -18,7 +18,7 @@ const __ENV__ = 'DEV'
 //应用地址--开发
 APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
-  STATIC_PATH: './',
+  STATIC_PATH: '/',
   SERVER_PATH: '/api/',
   STATIC_IP: 'http://localhost:3080',
   SERVER_IP: 'http://127.0.0.1:8181'
@@ -113,9 +113,9 @@ APP_GLOBAL.WORK_FLOW = [
           UNIT_H: '100%',
           UNIT_X: '0',
           UNIT_Y: '0',
-          APP_CODE: 'kernel--i-swiftdp',
+          APP_CODE: 'kernel--i-operation',
           MOD_TYPE: 'vue',
-          MOD_PATH: 'kernel/i-swiftdp/src/views/bundle/bundleMgr.vue'
+          MOD_PATH: 'kernel/i-operation/src/views/bundle/bundleMgr.vue'
         }
       ]
     }
@@ -138,9 +138,9 @@ APP_GLOBAL.WORK_FLOW = [
           UNIT_H: '100%',
           UNIT_X: '0',
           UNIT_Y: '0',
-          APP_CODE: 'kernel--i-swiftdp',
+          APP_CODE: 'kernel--i-operation',
           MOD_TYPE: 'vue',
-          MOD_PATH: 'kernel/i-swiftdp/src/views/process/procMgr.vue'
+          MOD_PATH: 'kernel/i-operation/src/views/process/procMgr.vue'
         }
       ]
     }

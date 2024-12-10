@@ -101,7 +101,7 @@
   import ViewResolver from '../display/view-resolver.vue'
   import useTheme from '@e-hit/shared--hooks/src/use-theme'
   const { theme } = useTheme()
-  import { generateMenu, generateRoute } from './index.ts'
+  import { generateMenu, generateRoute } from './index'
   let sideMin = '40px'
   let sideMax = '300px'
   let sideWidth = '300px'
@@ -215,6 +215,13 @@
     if (LOGON) {
       home = LOGON['ROLE.HOME']
       GetAppConfig()
+
+      if (APP_GLOBAL.WORK_FLOW && APP_GLOBAL.WORK_FLOW.length > 0) {
+        //使用配置数据
+        generateMenu(APP_GLOBAL.WORK_FLOW)
+        return
+      }
+
       const url = APP_GLOBAL.API['BASE']['app-role-menu-query']
       const params = { role_id: LOGON['ROLE.ID'], wf_id: LOGON['ROLE.WF'] }
       http

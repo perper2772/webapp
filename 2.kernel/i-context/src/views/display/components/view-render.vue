@@ -138,6 +138,8 @@
               )
             )
           })
+        } else {
+          tool.message('组件未注册:' + state.path, 'error')
         }
       }
     } else {
