@@ -3,7 +3,7 @@
     <!-- <Main :pageNum="state.pageNum" :pageSize="state.pageSize" :total="state.total"> -->
     <template #default>
       <div style="padding: 2px">
-        <v-title text="视图维护" icon="el#Tickets" />
+        <vTitle text="视图维护" icon="el#Tickets" />
         <div class="v-table-toolbar border-bottom">
           <el-input v-model="state.formInline.keyword" style="width: 200px" placeholder="关键字" @keyup.enter.prevent="onQuery">
           </el-input>

@@ -1,9 +1,9 @@
 <template>
   <div class="content flex-column" style="height: 100%; width: 100%">
     <div style="padding: 2px">
-      <v-title text="程序列表" size="12" icon="el#Menu" style="height: 32px">
+      <vTitle text="程序列表" size="12" icon="el#Menu" style="height: 32px">
         <template #right> </template>
-      </v-title>
+      </vTitle>
       <div class="v-table-toolbar border-bottom flex-row" style="justify-content: space-between">
         <div class="flex-row flex-center" style="height: 100%">
           <el-radio-group v-model="state.formInline.rootDir" @change="changeRoot" style="margin-left: 10px">

@@ -40,12 +40,12 @@
               <el-form :model="state.App_Form" ref="appform" :rules="state.APP_FormRules" label-width="70px">
                 <el-form-item label="应用编码" prop="appCode">
                   <el-input v-model="state.App_Form.appCode">
-                    <template #suffix> <v-title :value="'el#edit'" /> </template>
+                    <template #suffix> <vTitle :value="'el#edit'" /> </template>
                   </el-input>
                 </el-form-item>
                 <el-form-item label="应用名称" prop="appName">
                   <el-input v-model="state.App_Form.appName">
-                    <template #suffix> <v-title :value="'el#edit'" /> </template>
+                    <template #suffix> <vTitle :value="'el#edit'" /> </template>
                   </el-input>
                 </el-form-item>
                 <el-form-item label="应用说明" prop="appDesc">
@@ -56,12 +56,12 @@
                     show-word-limit
                     :autosize="{ minRows: 3, maxRows: 3 }"
                   >
-                    <template #suffix> <v-title :value="'el#edit'" /> </template>
+                    <template #suffix> <vTitle :value="'el#edit'" /> </template>
                   </el-input>
                 </el-form-item>
                 <el-form-item label="应用排序" prop="appNo">
                   <el-input v-model="state.App_Form.appNo">
-                    <template #suffix> <v-title :value="'el#edit'" /> </template>
+                    <template #suffix> <vTitle :value="'el#edit'" /> </template>
                   </el-input>
                 </el-form-item>
                 <el-form-item label="生效状态" prop="appState">
@@ -155,21 +155,21 @@
               <el-form-item label="组件编码" prop="modCode">
                 <el-input disabled v-model="state.Module_Form.modCode">
                   <template #suffix>
-                    <v-title :value="'el#edit'" />
+                    <vTitle :value="'el#edit'" />
                   </template>
                 </el-input>
               </el-form-item>
               <el-form-item label="组件名称" prop="modName">
                 <el-input v-model="state.Module_Form.modName">
                   <template #suffix>
-                    <v-title :value="'el#edit'" />
+                    <vTitle :value="'el#edit'" />
                   </template>
                 </el-input>
               </el-form-item>
               <el-form-item label="组件路径" prop="modPath">
                 <el-input v-model="state.Module_Form.modPath">
                   <template #suffix>
-                    <v-title :value="'el#edit'" />
+                    <vTitle :value="'el#edit'" />
                   </template>
                 </el-input>
               </el-form-item>
