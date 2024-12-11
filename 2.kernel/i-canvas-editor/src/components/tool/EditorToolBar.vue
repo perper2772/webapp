@@ -3,13 +3,14 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-09 18:38:47
+ * @LastEditTime: 2024-12-11 11:24:06
  * @FilePath: \webapp\2.kernel\i-canvas-editor\src\components\tool\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
 <template>
   <div class="editor-toolbar w-pct-100 pos-rel">
     <div class="toolbar-tabs fx-row-c fx-nw p-all-4">
+      <!-- 一级工具栏 -->
       <div
         v-for="(item, index) of toolBarJson"
         :key="item.name"
@@ -21,42 +22,45 @@
       </div>
     </div>
 
-    <div
-      class="toobar-droDown m-tb-1 m-lr-10 p-all-5 br-all-5 fx-row-t fx-w pos-abs l-pos-px-0"
-      v-show="toobarDroDownJson.length > 0"
-    >
+    <!-- 下拉框二级菜单工具栏 -->
+    <Transition name="slide">
       <div
-        v-for="(child, index) of toobarDroDownJson"
-        :class="[
-          'toobar-droDown-item fx-col-c p-all-5 br-all-4 cur-ptr',
-          toobarChildActiveIndex == index ? 'active' : '',
-          !!child.isRightPartLine ? 'right-colLine  mr-7 pos-rel' : '',
-        ]"
-        @mousemove="handleToobarMouseMove(index)"
-        @mouseleave="toobarChildActiveIndex = -1"
+        :class="['toobar-droDown m-tb-1 m-lr-10 p-all-5 br-all-5 fx-row-t fx-w pos-abs l-pos-px-0']"
+        v-show="toobarDroDownJson.length > 0"
       >
-        <svg class="icon svg-icon" aria-hidden="true">
-          <use :xlink:href="'#icon-emr-' + child.icon"></use>
-        </svg>
-        <span>{{ child.name }}</span>
-        <span>{{ child.keyboard }}</span>
+        <div
+          v-for="(child, index) of toobarDroDownJson"
+          :class="[
+            'toobar-droDown-item fx-col-c p-all-5 br-all-4 cur-ptr',
+            toobarChildActiveIndex == index ? 'active' : '',
+            !!child.isRightPartLine ? 'right-colLine  mr-7 pos-rel' : '',
+          ]"
+          @mousemove="handleToobarMouseMove(index)"
+          @mouseleave="toobarChildActiveIndex = -1"
+        >
+          <svg class="icon svg-icon" aria-hidden="true">
+            <use :xlink:href="'#icon-emr-' + child.icon"></use>
+          </svg>
+          <span v-if="!isTooltip" class="w-px-max-50 tx-c">{{ child.name }}</span>
+          <span>{{ child.keyboard }}</span>
+          <span
+            v-if="!!child.type && child.type == ElementType.DROP_DOWN"
+            class="icon iconfont fs-px-8 icon-emr-arrowBottom"
+          ></span>
+        </div>
+
+        <!-- 右侧关闭按钮 -->
         <span
-          v-if="!!child.type && child.type == ElementType.DROP_DOWN"
-          class="icon iconfont fs-px-8 icon-emr-arrowBottom"
+          class="icon iconfont icon-emr-close fs-px-12 pos-abs r-pos-px-5 t-pos-px-5 cur-ptr"
+          @click="
+            () => {
+              toobarDroDownJson = []
+              toobarActiveIndex = -1
+            }
+          "
         ></span>
       </div>
-
-      <!-- 关闭按钮 -->
-      <span
-        class="icon iconfont icon-emr-close fs-px-12 pos-abs r-pos-px-5 t-pos-px-5 cur-ptr"
-        @click="
-          () => {
-            toobarDroDownJson = []
-            toobarActiveIndex = -1
-          }
-        "
-      ></span>
-    </div>
+    </Transition>
   </div>
 </template>
 
@@ -69,14 +73,17 @@
   let toolBarJson: Ref<any> = ref(editorToolBarJson),
     toobarDroDownJson: Ref<any> = ref([]),
     toobarActiveIndex: Ref<number> = ref(-1),
-    toobarChildActiveIndex: Ref<number> = ref(-1)
+    toobarChildActiveIndex: Ref<number> = ref(-1),
+    isTooltip: Ref<boolean> = ref(false)
 
   // 函数方法
   // 点击tabs切换
   const handleToobarClick = (flag: any, index: number) => {
+    console.log(flag, isTooltip)
     let isCurIndex: boolean = toobarActiveIndex.value == index
     toobarDroDownJson.value = isCurIndex ? [] : flag.children
     toobarActiveIndex.value = isCurIndex ? -1 : index
+    isTooltip.value = flag.type === ElementType.EDIT || flag.type === ElementType.TABLE
     toobarChildActiveIndex.value = -1
   }
   // 鼠标经过tabs的下拉框
