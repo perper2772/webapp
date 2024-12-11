@@ -327,6 +327,8 @@ importers:
 
   1.deploy/i-mpm-deploy: {}
 
+  1.deploy/i-operation-deploy: {}
+
   1.deploy/i-workflow-deploy: {}
 
   2.kernel/designer:
@@ -440,6 +442,8 @@ importers:
   2.kernel/i-canvas-editor: {}
 
   2.kernel/i-context: {}
+
+  2.kernel/i-operation: {}
 
   2.kernel/i-system: {}
 
