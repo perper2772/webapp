@@ -522,19 +522,19 @@
     ],
     Sex_Ary: [
       {
-        code: 'FH0001.00',
+        code: 'GB/T2261.1.0',
         name: '未知性别',
       },
       {
-        code: 'FH0001.01',
+        code: 'GB/T2261.1.1',
         name: '男',
       },
       {
-        code: 'FH0001.02',
+        code: 'GB/T2261.1.2',
         name: '女',
       },
       {
-        code: 'FH0001.09',
+        code: 'GB/T2261.1.9',
         name: '未说明性别',
       },
     ],
@@ -630,7 +630,7 @@
       orgId: func.GET_LOGON()['ORG.ID'],
       pageNo: 1,
       pageSize: 100,
-      dictCode: 'FH0001',
+      dictCode: 'GB/T2261.1',
       dictName: '性别编码',
     }
     return _this.$http
