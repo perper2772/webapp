@@ -1,9 +1,9 @@
 <template>
   <div class="content flex-column" style="height: 100%; width: 100%">
     <div style="padding: 2px">
-      <vTitle text="组件列表" size="12" icon="el#Menu" style="height: 32px">
+      <v-title text="组件列表" size="12" icon="el#Menu" style="height: 32px">
         <template #right> </template>
-      </vTitle>
+      </v-title>
       <div class="v-table-toolbar border-bottom flex-row" style="justify-content: space-between">
         <div>
           <el-radio-group v-model="state.formInline.type" @change="changeType">
@@ -204,7 +204,7 @@
 
 <script setup>
   import { ref, reactive, nextTick, onMounted } from 'vue'
-  import { VWindow, VIcon, VTitle, VCard, VForm, VFormItem } from '@e-hit/shared--modules'
+  import { VWindow, VIcon, v-title, VCard, VForm, VFormItem } from '@e-hit/shared--modules'
   import { http, tool, func } from '@e-hit/shared--utils'
   import { VueDraggable } from 'vue-draggable-plus'
   import useTheme from '@e-hit/shared--hooks/src/use-theme'

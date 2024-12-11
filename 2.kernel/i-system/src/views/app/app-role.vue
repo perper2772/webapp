@@ -2,7 +2,7 @@
   <div class="content flex-row">
     <div style="width: 50%; height: 100%">
       <div style="padding: 2px">
-        <vTitle text="角色维护" size="12" icon="el#Tickets" />
+        <v-title text="角色维护" size="12" icon="el#Tickets" />
         <div class="v-table-toolbar border-bottom">
           <el-input
             v-model="state.formInline.keyword"
@@ -59,7 +59,7 @@
     </div>
     <div style="width: 50%; height: 100%">
       <div style="padding: 2px">
-        <vTitle text="应用权限" size="12" icon="el#Tickets" />
+        <v-title text="应用权限" size="12" icon="el#Tickets" />
         <div class="v-table-toolbar border-bottom">
           <el-button type="primary" size="small" style="margin-left: 4px" @click="onSaveACE">保存</el-button>
         </div>
@@ -153,7 +153,7 @@
       <div class="flex-column" style="width: 100%; height: 100%">
         <el-scrollbar style="width: 100%; height: calc(100% - 40px); padding: 4px">
           <el-form :model="state.Data_Form" label-role="right" label-width="120px" onsubmit="return false;">
-            <!--<vTitle text="基础信息" size="12" icon="Tickets" style="margin-bottom: 4px;" />-->
+            <!--<v-title text="基础信息" size="12" icon="Tickets" style="margin-bottom: 4px;" />-->
             <el-form-item label-width="0px">
               <el-row style="width: 100%">
                 <el-col :span="12">
@@ -213,7 +213,7 @@
 
 <script setup>
   import { ref, reactive, nextTick, onMounted } from 'vue'
-  import { VWindow, VTitle, VIcon } from '@e-hit/shared--modules'
+  import { VWindow, v-title, VIcon } from '@e-hit/shared--modules'
   import { http, tool, func } from '@e-hit/shared--utils'
 
   const state = reactive({

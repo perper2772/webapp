@@ -1,7 +1,7 @@
 <template>
   <div class="content flex-column" style="height: 100%; width: 100%">
     <div style="padding: 2px">
-      <!--<vTitle text="用户维护" size="12" icon="Tickets" />-->
+      <!--<v-title text="用户维护" size="12" icon="Tickets" />-->
       <div class="v-table-toolbar border-bottom">
         <el-input
           v-model="state.formInline.keyword"
@@ -68,7 +68,7 @@
       <div class="flex-column" style="width: 100%; height: 100%">
         <el-scrollbar style="width: 100%; height: calc(100% - 40px); padding: 4px">
           <el-form :model="state.Data_Form" label-user="right" :rules="state.rules" label-width="120px" onsubmit="return false;">
-            <!--<vTitle text="基础信息" size="12" icon="Tickets" style="margin-bottom: 4px;" />-->
+            <!--<v-title text="基础信息" size="12" icon="Tickets" style="margin-bottom: 4px;" />-->
             <el-form-item label-width="0px">
               <el-row style="width: 100%">
                 <el-col :span="12">
