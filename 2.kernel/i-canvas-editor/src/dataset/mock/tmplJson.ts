@@ -159,7 +159,7 @@ export const elementList = {
       value: '：',
     },
     {
-      value: '{',
+      value: '[',
       color: 'blue',
       fontFamily: '微软雅黑',
     },
@@ -172,7 +172,25 @@ export const elementList = {
       color: '#a9a9a9',
     },
     {
+      value: '{',
+      color: 'blue',
+      fontFamily: '微软雅黑',
+    },
+    {
+      value: '诊',
+      color: '#a9a9a9',
+    },
+    {
+      value: '断',
+      color: '#a9a9a9',
+    },
+    {
       value: '}',
+      color: 'blue',
+      fontFamily: '微软雅黑',
+    },
+    {
+      value: ']',
       color: 'blue',
       fontFamily: '微软雅黑',
     },
