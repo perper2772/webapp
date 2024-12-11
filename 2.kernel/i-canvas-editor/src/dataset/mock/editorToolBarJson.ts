@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:03:28
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-11 11:17:33
+ * @LastEditTime: 2024-12-11 11:50:31
  * @FilePath: \webapp\2.kernel\i-canvas-editor\src\dataset\mock\editorToolBarJson.ts
  * @Description:
  */
@@ -349,6 +349,7 @@ export const editorToolBarJson: IEditorToolBar[] = [
       {
         name: '插入表格',
         icon: IconClass.TABLE,
+        type: ElementType.DROP_DOWN,
         isRightPartLine: true,
       },
       {
