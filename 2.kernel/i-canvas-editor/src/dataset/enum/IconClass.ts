@@ -1,5 +1,23 @@
+/*
+ * @Author: actor
+ * @Date: 2024-12-09 11:58:12
+ * @email: 395593455@qq.com
+ * @LastEditors: actor
+ * @LastEditTime: 2024-12-10 15:55:08
+ * @FilePath: \webapp\2.kernel\i-canvas-editor\src\dataset\enum\IconClass.ts
+ * @Description: 图标数据
+ */
+export enum File {}
+
 export enum IconClass {
   FILE = 'file', // 文件
+  EDIT = 'Edit', // 编辑
+  FEATURE = 'feature', // /功能
+  TABLE = 'table', // 表格
+  EXPRESSION = 'medicalExpression', // 医学表达式
+  IMPORT_EXPORT = 'importExport', // 导入导出
+
+  // ----文件类
   DOCUMENT = 'Document', // 文书模板
   SAVE = 'save', // 保存
   NEW_ADD_DOCUMENT = 'newAddDocument', // 新增文书
@@ -14,12 +32,12 @@ export enum IconClass {
   PRINT_PREVIEW = 'printPreview', // 打印预览
   PRINT = 'print', // 打印
   INSERT_LINE_BOTTOM = 'insertLineBottom', // 下方插入一行
-  INSERT_LINE_LEFT = 'insertColumnLeft', // 左侧插入一行
-  INSERT_LINE_RIGHT = 'insertColumnRight', // 右侧插入一行
+  INSERT_LINE_LEFT = 'insertColumnLeft', // 左侧插入一列
+  INSERT_LINE_RIGHT = 'insertColumnRight', // 右侧插入一列
   INSERT_LINE_TOP = 'insertLineTop', // 上方插入一行
   TOP_LEFT_TWO_OBLIQUE_LINE = 'topLeftTwoObliqueLine', // 表格左上双斜线
   BOTTOM_LEFT_TWO_OBLIQUE_LINE = 'bottomLeftTwoObliqueLine', // 表格左下双斜线
-  TOP_RIGHT_TWO_OBLIQUE_LINE = 'bottomRightTwoObliqueLine', // 表格右上双斜线
+  TOP_RIGHT_TWO_OBLIQUE_LINE = 'topRightTwoObliqueLine', // 表格右上双斜线
   BOTTOM_RIGHT_TWO_OBLIQUE_LINE = 'bottomRightTwoObliqueLine', // 表格右下双斜线
   TABLE_MIDDLE_FORWARD_SLASH_LINE = 'tableMiddleForwardSlashLine', // 表格正中斜线
   TABLE_MIDDLE_BACKSLASH_LINE = 'tableMiddleBackslashLine', // 表格反中斜线
@@ -33,7 +51,7 @@ export enum IconClass {
   TABLE_LEFT_BORDER = 'tableLeftBorder', // 表格左边框
   TABLE_RIGHT_BORDER = 'tableRightBorder', // 表格右边框
   TABLE_CELL_BORDER = 'tableCellBorder', // 表格单元格外边框
-  TABLE = 'table', // 表格
+
   DELETE_TABLE_COL = 'deleteTableCol', // 删除表格列
   DELETE_TABLE_ROW = 'deleteTableRow', // 删除表格行
   DELETE_TABLE = 'deleteTable', // 删除表格
@@ -43,7 +61,7 @@ export enum IconClass {
   TABLE_VERTICAL_TOP = 'tableVerticalTop', // 表格顶端对齐
   TABLE_VERTICAL_BOTTOM = 'tableVerticalBottom', // 表格底端对齐
   TABLE_VERTICAL_CENTER = 'tableVerticalCenter', // 表格垂直居中对齐
-  EDIT = 'Edit', // 编辑
+
   UNDO = 'undo', // 撤销
   REDO = 'redo', // 重做
   FONT_INCREASE = 'fontIncrease', // 字体加大

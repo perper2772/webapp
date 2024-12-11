@@ -23,8 +23,8 @@
 }
 
 
-// flex 横向布局, 使用：flex-row-c，flex-row-t，flex-row-b
-@each $var, $value in c center, t flex-start, b flex-end {
+// flex 横向布局, 使用：flex-row-c，flex-row-t，flex-row-b, flex-row-str
+@each $var, $value in c center, t flex-start, b flex-end, str stretch {
     .fx-row-#{$var} {
         display: flex;
         flex-direction: row;
@@ -32,8 +32,8 @@
         
     }
 }
-// flex 纵向布局, 使用：flex-col-c，flex-col-t，flex-col-b
-@each $var, $value in c center, t flex-start, b flex-end {
+// flex 纵向布局, 使用：flex-col-c，flex-col-t，flex-col-b, flex-col-str
+@each $var, $value in c center, t flex-start, b flex-end, str stretch {
     .fx-col-#{$var} {
         display: flex;
         flex-direction: column;
@@ -57,6 +57,13 @@
 @for $i from 0 through 24 {
     .fx-#{$i} {
         flex: $i;
+    }
+}
+
+// 对齐方式,  使用： tx-c，tx-l, tx-r
+@each $var, $value in c center, l left, r right {
+    .tx-#{$var} {
+        text-align: $value;
     }
 }
 
@@ -140,6 +147,18 @@
     .h-px-#{$i}{
         height: #{$i} + 'px';
     }
+    .w-px-max-#{$i}{
+        max-width: #{$i} + 'px';
+    }
+    .h-px-max-#{$i}{
+        max-height: #{$i} + 'px';
+    }
+    .w-px-min-#{$i}{
+        min-width: #{$i} + 'px';
+    }
+    .h-px-min-#{$i}{
+        min-height: #{$i} + 'px';
+    }
     // em单位，使用: w-em-50, ...
     .w-em-#{$i}{
         width: #{$i} + 'em';
@@ -147,12 +166,36 @@
     .h-em-#{$i}{
         height: #{$i} + 'em';
     }
+    .w-em-max-#{$i}{
+        max-width: #{$i} + 'em';
+    }
+    .h-em-max-#{$i}{
+        max-height: #{$i} + 'em';
+    }
+    .w-em-min-#{$i}{
+        min-width: #{$i} + 'em';
+    }
+    .h-em-min-#{$i}{
+        min-height: #{$i} + 'em';
+    }
     // rem单位, 使用: w-rem-50, ...
     .w-rem-#{$i}{
         width: #{$i} + 'rem';
     }
     .h-rem-#{$i}{
         height: #{$i} + 'rem';
+    }
+    .w-rem-max-#{$i}{
+        max-width: #{$i} + 'rem';
+    }
+    .h-rem-max-#{$i}{
+        max-height: #{$i} + 'rem';
+    }
+    .w-rem-min-#{$i}{
+        min-width: #{$i} + 'rem';
+    }
+    .h-rem-min-#{$i}{
+        min-height: #{$i} + 'rem';
     }
 
     // 百分比
@@ -265,5 +308,10 @@
                 border-end-end-radius: $i + px;
             }
         }
+    }
+
+    // 定位层级, 使用，zi-1，zi-2，...
+    .zi-#{$i} {
+        z-index: $i;
     }
 }

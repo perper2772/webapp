@@ -2,7 +2,7 @@
   <div class="content flex-row" style="height: 100%; width: 100%">
     <div style="width: 45%; height: 100%">
       <div style="padding: 2px">
-        <vTitle text="工作流维护" icon="el#Tickets" />
+        <v-title text="工作流维护" icon="el#Tickets" />
         <div class="v-table-toolbar border-bottom">
           <el-input v-model="state.formInline1.keyword" style="width: 200px" placeholder="关键字" @keyup.enter.prevent="onQuery">
           </el-input>
@@ -43,7 +43,7 @@
     </div>
     <div style="width: 55%; height: 100%">
       <div style="padding: 2px">
-        <vTitle text="菜单维护" icon="el#Tickets" />
+        <v-title text="菜单维护" icon="el#Tickets" />
         <div class="v-table-toolbar border-bottom">
           <el-input
             v-model="state.formInline2.keyword"

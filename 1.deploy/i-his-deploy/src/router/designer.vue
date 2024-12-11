@@ -3,7 +3,7 @@
 </template>
 
 <script setup>
-  import { DesignForm } from '@e-hit/shared--designer'
+  import { DesignForm } from '@e-hit/shared--i-designer'
   import { ref } from 'vue'
 
   const designForm = ref('')

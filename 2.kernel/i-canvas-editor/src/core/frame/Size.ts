@@ -3,9 +3,9 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-05 11:16:48
- * @FilePath: \webapp\2.kernel\i-canvas-editor\src\core\frame\PaperSize.ts
- * @Description: 纸张相对于的规格
+ * @LastEditTime: 2024-12-11 16:14:39
+ * @FilePath: \webapp\2.kernel\i-canvas-editor\src\core\frame\Size.ts
+ * @Description: 计算相关的大小比例
  */
 import { ICurrentPaper, IPaperOption } from '../../interface/IPaperConfig'
 import { IEditorConfig } from '../../interface/IEditor'
