@@ -3,7 +3,7 @@
  * @Date: 2024-12-11 16:01:22
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-11 16:14:18
+ * @LastEditTime: 2024-12-11 16:54:09
  * @FilePath: \webapp\2.kernel\i-canvas-editor\src\core\frame\RowList.ts
  * @Description: 计算每行的内容信息
  */
@@ -11,9 +11,9 @@
 import { IElement, IRowList, IMetrics } from '../../interface/IElementList'
 import { getWidth, getHeight, getInnerWidth, getPagePixelRatio } from '..//frame/Size'
 import { ElementType } from '../../dataset/enum/ElementType'
-import { FontStr } from '../frame/FontStr'
+import { getFontStr } from '../frame/FontStr'
 
-export const RowList = (data: any) => {
+export const getRowList = (data: any) => {
   let innerWidth: number = getInnerWidth(data), // 绘制内容区域的宽度
     { elementList, defaultFontlineHeight, defaultFontSize, scale } = data
 
@@ -46,7 +46,7 @@ export const RowList = (data: any) => {
       let element: IElement = elementList[key].elementList[i],
         { value, lineHeight } = element,
         actLineHeight: number = lineHeight! || defaultFontlineHeight!, // 实际行高倍数
-        font: string = FontStr(element, data), // 获取文本宽高
+        font: string = getFontStr(element, data), // 获取文本宽高
         descent: number = (defaultFontSize! * actLineHeight! - defaultFontSize!) / 2 // 以实际文本计算文本顶部到行框顶部的距离和文本底部到行框底部的距离
 
       // 设置文本样式
