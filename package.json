@@ -31,7 +31,7 @@
     "@e-hit/kernel--i-system": "workspace:^",
     "@e-hit/kernel--i-canvas-editor": "workspace:^",
     "@e-hit/shared--constants": "workspace:^",
-    "@e-hit/shared--designer": "workspace:^",
+    "@e-hit/shared--i-designer": "workspace:^",
     "@e-hit/shared--directives": "workspace:^",
     "@e-hit/shared--hooks": "workspace:^",
     "@e-hit/shared--installs": "workspace:^",
