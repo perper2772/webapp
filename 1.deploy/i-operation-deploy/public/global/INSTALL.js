@@ -124,7 +124,7 @@ APP_GLOBAL.WORK_FLOW = [
     MENU_PID: '1',
     MENU_ID: '3',
     MENU_CODE: '3',
-    MENU_NAME: '程序管理',
+    MENU_NAME: '服务管理',
     MENU_OPEN: 'TAB',
     MENU_ICON: 'el#Setting',
     MENU_KEEP: 'N',

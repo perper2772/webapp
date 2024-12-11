@@ -10,12 +10,13 @@
             <el-radio-group v-model="state.formInline.rootDir" @change="changeRoot" style="margin-left: 10px">
               <el-radio v-for="(item, index) in state.rootDir_Ary" :key="index" :value="item.value">{{ item.label }}</el-radio>
             </el-radio-group>
-            <el-button @click="onAddFolder(null)" type="primary" icon="FolderAdd">新建目录</el-button>
-            <el-button @click="onAddFile(null)" type="primary" icon="DocumentAdd">新建文件</el-button>
+          </div>
+          <div class="flex-row flex-center" style="height: 100%">
+            <el-button @click="onAddFolder(null)" type="primary" icon="FolderAdd" style="font-size: 14px"></el-button>
           </div>
         </div>
       </div>
-      <div class="flex-column" style="padding: 2px; height: calc(100% - 108px)">
+      <div class="flex-column" style="padding: 2px; height: calc(100% - 76px)">
         <el-table
           :data="state.Folder_Ary"
           :tree-props="{ children: 'children' }"
@@ -46,8 +47,20 @@
           <el-table-column label="操作" fixed="right" width="120">
             <template #default="scope">
               <template v-if="scope.row.fileType == 'folder'">
-                <el-button @click="onAddFolder(scope.row)" link type="primary" icon="FolderAdd"></el-button>
-                <el-button @click="onAddFile(scope.row)" link type="success" icon="DocumentAdd"></el-button>
+                <el-button
+                  @click="onAddFolder(scope.row)"
+                  link
+                  type="primary"
+                  icon="FolderAdd"
+                  style="font-size: 14px"
+                ></el-button>
+                <el-button
+                  @click="onAddFile(scope.row)"
+                  link
+                  type="success"
+                  icon="DocumentAdd"
+                  style="font-size: 14px"
+                ></el-button>
               </template>
             </template>
           </el-table-column>
@@ -93,7 +106,7 @@
           </div>
         </div>
       </div>
-      <div class="flex-column" style="padding: 2px; height: calc(100% - 108px)">
+      <div class="flex-column" style="padding: 2px; height: calc(100% - 76px)">
         <template v-if="state.viewType == 'grid'">
           <el-table
             :data="state.File_Ary"
@@ -129,20 +142,32 @@
             <el-table-column label="操作" fixed="right" width="120">
               <template #default="scope">
                 <template v-if="scope.row.fileType == 'folder'">
-                  <el-button @click="onAddFolder(scope.row)" link type="primary" icon="FolderAdd"></el-button>
-                  <el-button @click="onAddFile(scope.row)" link type="success" icon="DocumentAdd"></el-button>
+                  <el-button
+                    @click="onAddFolder(scope.row)"
+                    link
+                    type="primary"
+                    icon="FolderAdd"
+                    style="font-size: 14px"
+                  ></el-button>
+                  <el-button
+                    @click="onAddFile(scope.row)"
+                    link
+                    type="success"
+                    icon="DocumentAdd"
+                    style="font-size: 14px"
+                  ></el-button>
                 </template>
                 <template v-if="scope.row.fileType == 'file'">
-                  <el-button @click="onDel(scope.row)" link type="danger" icon="DeleteFilled"></el-button>
-                  <el-button @click="onEdit(scope.row)" link type="primary" icon="Edit"></el-button>
-                  <el-button @click="onExec(scope.row)" link type="success" icon="Promotion"></el-button>
+                  <el-button @click="onDel(scope.row)" link type="danger" icon="DeleteFilled" style="font-size: 14px"></el-button>
+                  <el-button @click="onEdit(scope.row)" link type="primary" icon="Edit" style="font-size: 14px"></el-button>
+                  <el-button @click="onExec(scope.row)" link type="success" icon="Promotion" style="font-size: 14px"></el-button>
                 </template>
               </template>
             </el-table-column>
           </el-table>
         </template>
         <template v-else>
-          <el-scrollbar style="width: 100%; height: 100%">
+          <el-scrollbar style="width: 100%; height: 100%" class="border">
             <VueDraggable
               v-model="state.File_Ary"
               :disabled="state.disabled"
@@ -198,19 +223,20 @@
             </VueDraggable>
           </el-scrollbar>
         </template>
-      </div>
-      <div class="pagination-bar border-top">
-        <el-pagination
-          background
-          @size-change="SizeChange"
-          @current-change="CurChange"
-          :current-page="state.curPage"
-          :page-sizes="[10, 20, 50, 100]"
-          :page-size="state.pageSize"
-          layout="total, sizes, prev, pager, next"
-          :total="state.total"
-        >
-        </el-pagination>
+
+        <div class="pagination-bar border">
+          <el-pagination
+            background
+            @size-change="SizeChange"
+            @current-change="CurChange"
+            :current-page="state.curPage"
+            :page-sizes="[10, 20, 50, 100]"
+            :page-size="state.pageSize"
+            layout="total, sizes, prev, pager, next"
+            :total="state.total"
+          >
+          </el-pagination>
+        </div>
       </div>
     </div>
 
@@ -239,7 +265,7 @@
           </el-form>
         </el-scrollbar>
         <div class="flex-row border-bottom" style="justify-content: center; align-items: center; height: 40px; padding: 5px">
-          <el-button @click="state.Folder_FormVisible = false" style="width: 80px">取消</el-button>
+          <el-button type="primary" @click="state.Folder_FormVisible = false" style="width: 80px">取消</el-button>
           <el-button type="primary" @click="onSaveFolder" style="width: 80px">保存</el-button>
         </div>
       </div>
@@ -299,7 +325,7 @@
   import CodeMirror from './components/CodeMirror.vue'
 
   const state = reactive({
-    viewType: 'card', //grid card
+    viewType: 'grid', //grid card
     wheight1: '180px',
     wwidth1: '300px',
     wheight2: '200px',
@@ -380,7 +406,7 @@
     http.request('post', url, {}).then((response) => {
       if (response.success == true) {
         state.rootDir_Ary = response.data
-        console.log(response.data)
+
         nextTick(function () {
           state.formInline.rootDir = state.rootDir_Ary[0].value
           onQueryFolder()
@@ -715,8 +741,7 @@
     align-items: center;
   }
   .pagination-bar {
-    padding: 2px;
-    height: 30px;
+    height: 32px;
     width: 100%;
     display: flex;
     display: inline-flex;
@@ -726,5 +751,6 @@
     justify-content: flex-end;
     align-content: center;
     align-items: center;
+    border-top: 0;
   }
 </style>
