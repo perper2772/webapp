@@ -47,6 +47,7 @@ export default defineConfig({
             { text: '下拉表格组件', link: '/components/combogrid/combogrid.md' },
             { text: '分区拖拽', link: '/components/splitpane/splitpane.md' },
             { text: '图标组件', link: '/components/vicon/index.md' },
+            { text: '标题组件', link: '/components/vtitle/index.md' },
             // { text: 'Button组件', link: '/components/TButton/base.md' },
           ],
         },
