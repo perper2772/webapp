@@ -11,7 +11,7 @@ import { IEditorConfig } from '../../interface/IEditor'
 import { IPaperOption } from '../../interface/IPaperConfig'
 import { getWidth, getHeight, getMarginIndicatorSize } from './Size'
 
-export const Margin = (flag: IEditorConfig, ctx: CanvasRenderingContext2D) => {
+export const getMargin = (flag: IEditorConfig, ctx: CanvasRenderingContext2D) => {
   let { marginIndicatorColor, currentPaper } = flag,
     marginIndicatorSize: number = getMarginIndicatorSize(flag),
     width: number = getWidth(flag),

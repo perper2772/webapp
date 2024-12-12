@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 14:28:15
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-06 16:12:21
+ * @LastEditTime: 2024-12-11 17:31:56
  * @FilePath: \webapp\2.kernel\i-canvas-editor\src\editor\CanvasEditor.vue
  * @Description: canvas-editor
 -->
@@ -119,7 +119,7 @@
   @import '../assets/style/base.scss';
 
   .editor-main {
-    background-color: var(--whiteGray);
+    background-color: var(--lightGray);
     margin: 0 auto;
     overflow: auto;
     .canvas-container {

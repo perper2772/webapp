@@ -1,3 +1,12 @@
+/*
+ * @Author: actor
+ * @Date: 2024-10-14 16:45:31
+ * @email: 395593455@qq.com
+ * @LastEditors: actor
+ * @LastEditTime: 2024-12-11 16:57:41
+ * @FilePath: \webapp\2.kernel\i-canvas-editor\src\interface\IToolBar.ts
+ * @Description: 工具配置
+ */
 export interface IToolBar {
   name?: string // 名称
   icon?: string // 图标

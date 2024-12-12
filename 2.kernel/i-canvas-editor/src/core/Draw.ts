@@ -3,7 +3,7 @@
  * @Date: 2024-10-21 14:56:37
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-11 16:18:17
+ * @LastEditTime: 2024-12-11 16:54:59
  * @FilePath: \webapp\2.kernel\i-canvas-editor\src\core\Draw.ts
  * @Description: 根据数据画图canvans
  */
@@ -12,10 +12,10 @@ import { IEditorConfig } from '../interface/IEditor'
 import { IPaperOption } from '../interface/IPaperConfig'
 import { EditorMode } from '../dataset/enum/Editor'
 import { getWidth, getHeight, getPagePixelRatio } from './frame/Size'
-import { Margin } from './frame/Margin'
-import { RowList } from './frame/RowList'
-import { HeaderFooterBodyHeight } from './frame/HeaderFooterBodyHeight'
-import { PageElmentList } from './frame/PageElmentList'
+import { getMargin } from './frame/Margin'
+import { getRowList } from './frame/RowList'
+import { getHeaderFooterBodyHeight } from './frame/HeaderFooterBodyHeight'
+import { getPageElmentList } from './frame/PageElmentList'
 
 /**
  * 初始化绘制编辑页面的数据
@@ -75,7 +75,7 @@ const createPage = (pageNo: number) => {
 
   // 绘制纸张四个角边界的辅助线（打印模式下不绘制）
   if (_data.mode != EditorMode.PRINT) {
-    Margin(_data, ctx)
+    getMargin(_data, ctx)
   }
 
   // 缓存上下文
@@ -169,9 +169,9 @@ const renderPage = () => {
  * 渲染
  */
 const render = () => {
-  _data = RowList(_data) // 计算行的数据
-  _data = HeaderFooterBodyHeight(_data) // 计算每一页页眉，正文，页脚所占用的高度
-  _data = PageElmentList(_data) // 计算每一页正文的数据
+  _data = getRowList(_data) // 计算行的数据
+  _data = getHeaderFooterBodyHeight(_data) // 计算每一页页眉，正文，页脚所占用的高度
+  _data = getPageElmentList(_data) // 计算每一页正文的数据
 
   console.log('最终计算出来的数据：', _data)
   renderPage() // 渲染页面数据

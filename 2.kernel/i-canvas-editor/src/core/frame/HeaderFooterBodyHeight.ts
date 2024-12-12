@@ -3,7 +3,7 @@
  * @Date: 2024-12-11 16:01:22
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-11 16:17:11
+ * @LastEditTime: 2024-12-11 16:52:49
  * @FilePath: \webapp\2.kernel\i-canvas-editor\src\core\frame\HeaderFooterBodyHeight.ts
  * @Description: 计算页眉，页脚，正文在每一页占用的高度
  */
@@ -11,7 +11,7 @@ import { IRowList, IHeaderOption, IFooterOption, IBodyOption } from '../../inter
 import { IPaperOption } from '../../interface/IPaperConfig'
 import { getHeight } from '../frame/Size'
 
-export const HeaderFooterBodyHeight = (data: any) => {
+export const getHeaderFooterBodyHeight = (data: any) => {
   let height: number = getHeight(data),
     { currentPaper } = data,
     margin: IPaperOption = currentPaper?.margin!,
