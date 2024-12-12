@@ -75,8 +75,8 @@
 
 <script setup>
   import { reactive, nextTick, onMounted, ref } from 'vue'
-  import { http, tool, func } from '@e-hci/shared--utils'
-  import { VWindow } from '@e-hci/shared--modules'
+  import { http, tool, func } from '@e-hit/shared--utils'
+  import { VWindow } from '@e-hit/shared--modules'
   import ViewDesigner from './components/view-designer.vue'
   const state = reactive({
     wheight: '400px',

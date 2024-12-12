@@ -14,7 +14,7 @@ export const dom = {
   getMaxZIndex
 }
 /*------------------tool-----------------*/
-import { md5, EncryptB64, DecryptB64 } from './src/tool/encrypt.ts'
+import { md5, EncryptB64, DecryptB64, EncryptDES, DecryptDES } from './src/tool/encrypt.ts'
 import { guid } from './src/tool/generate.ts'
 import { dateformat } from './src/tool/format.ts'
 import { message, confirm } from './src/tool/feedback.ts'
@@ -25,6 +25,8 @@ export const tool = {
   md5,
   EncryptB64,
   DecryptB64,
+  EncryptDES,
+  DecryptDES,
   guid,
   dateformat,
   message,

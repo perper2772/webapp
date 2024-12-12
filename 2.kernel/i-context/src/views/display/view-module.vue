@@ -233,9 +233,9 @@
 
 <script setup>
   import { reactive, nextTick, onMounted } from 'vue'
-  import { VWindow, VComboGrid, VIcon, VTitle, VIconOption } from '@e-hci/shared--modules'
-  import { http, tool } from '@e-hci/shared--utils'
-  import useTheme from '@e-hci/shared--hooks/src/use-theme'
+  import { VWindow, VComboGrid, VIcon, VTitle, VIconOption } from '@e-hit/shared--modules'
+  import { http, tool } from '@e-hit/shared--utils'
+  import useTheme from '@e-hit/shared--hooks/src/use-theme'
   const { theme } = useTheme()
   const state = reactive({
     LOGON: null,

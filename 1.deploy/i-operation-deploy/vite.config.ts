@@ -1,24 +1,24 @@
-import { resolve } from 'path';
-import { defineConfig, loadEnv, UserConfigExport, ConfigEnv } from 'vite';
-import vue from '@vitejs/plugin-vue';
+import { resolve } from 'path'
+import { defineConfig, loadEnv, UserConfigExport, ConfigEnv } from 'vite'
+import vue from '@vitejs/plugin-vue'
 //import AutoImport from 'unplugin-auto-import/vite'
 //import Components from 'unplugin-vue-components/vite'
 //import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 
-const pathResolve = (dir: string): string => resolve(__dirname, '.', dir);
+const pathResolve = (dir: string): string => resolve(__dirname, '.', dir)
 
 // https://vitejs.dev/config/
 const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
   // 环境变量
-  const env = loadEnv(mode, process.cwd());
+  const env = loadEnv(mode, process.cwd())
   // 生产环境判断
-  const isEnvProduction = mode === 'production';
+  const isEnvProduction = mode === 'production'
   // vite插件
   const plugins = [
     vue({
       template: {
         compilerOptions: {
-          isCustomElement: tag => /^micro-app/.test(tag)
+          isCustomElement: (tag) => /^micro-app/.test(tag)
         }
       }
     })
@@ -30,7 +30,7 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
       resolvers: [ElementPlusResolver()],
     }),
     */
-  ];
+  ]
 
   return defineConfig({
     // 基础路径，配合vue-router的createWebHashHistory使用
@@ -43,7 +43,7 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
       // Suppress warning
       __VUE_I18N_LEGACY_API__: false,
       __VUE_I18N_FULL_INSTALL__: false,
-      __INTLIFY_PROD_DEVTOOLS__: false,
+      __INTLIFY_PROD_DEVTOOLS__: false
     },
     server: {
       host: 'localhost',
@@ -57,23 +57,23 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
     resolve: {
       alias: [
         { find: '@', replacement: pathResolve('src') },
-        { find: '@public', replacement: pathResolve('public') },
+        { find: '@public', replacement: pathResolve('public') }
         // 解决警告You are running the esm-bundler build of vue-i18n. It is recommended to configure your bundler to explicitly replace feature flag globals with boolean literals to get proper tree-shaking in the final bundle.
         /*{
           find: 'vue-i18n',
           replacement: 'vue-i18n/dist/vue-i18n.cjs.js'
         }
         */
-      ],
+      ]
     },
     // 引入第三方的配置
     optimizeDeps: {
       include: [],
-      exclude: [],
+      exclude: []
     },
     build: {
       target: 'esnext',
-      outDir: 'dist',//
+      outDir: 'static', //
       assetsDir: 'static',
       assetsInlineLimit: 2048,
       cssCodeSplit: true,
@@ -84,16 +84,16 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
         output: {
           chunkFileNames: 'static/js/[name]-[hash].js',
           entryFileNames: 'static/js/[name]-[hash].js',
-          assetFileNames: 'static/[ext]/[name]-[hash].[ext]',
+          assetFileNames: 'static/[ext]/[name]-[hash].[ext]'
         }
       },
       terserOptions: {
         compress: {
           // 生产环境去除console
-          drop_console: false,
-        },
-      },
-    },
-  });
-};
-export default config;
+          drop_console: false
+        }
+      }
+    }
+  })
+}
+export default config

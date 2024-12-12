@@ -238,8 +238,8 @@
     onUnmounted,
     watch
   } from 'vue'
-  import storage from '@/utils/public/v_storage.js'
-  import { useAppStore } from '@/store/AppStore.ts'
+  import { http, tool, func } from '@e-hit/shared--utils'
+  import { useViewStore, useAppStore, useSessionStore } from '@e-hit/shared--stores'
 
   const AppStore = useAppStore()
   const theme = computed(() => {
@@ -521,7 +521,7 @@
   }
 
   const Initializer = function () {
-    state.LOGON = storage.GET_LOGON()
+    state.LOGON = func.GET_LOGON()
     onQuery()
   }
 

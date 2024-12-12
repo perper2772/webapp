@@ -13,7 +13,7 @@ function nameSpace(name, alias) {
 //var vframe = window.NameSpace || {};
 nameSpace('APP_GLOBAL')
 
-const __ENV__ = 'DEV'
+const __ENV__ = 'PRO'
 
 //应用地址--开发
 APP_GLOBAL.ENV = {}
@@ -141,31 +141,6 @@ APP_GLOBAL.WORK_FLOW = [
           APP_CODE: 'kernel--i-operation',
           MOD_TYPE: 'vue',
           MOD_PATH: 'kernel/i-operation/src/views/process/procMgr.vue'
-        }
-      ]
-    }
-  },
-  {
-    MENU_PID: '1',
-    MENU_ID: '4',
-    MENU_CODE: '4',
-    MENU_NAME: '程序测试',
-    MENU_OPEN: 'TAB',
-    MENU_ICON: 'el#Setting',
-    MENU_KEEP: 'N',
-    MENU_VIEW: {
-      VIEW_UNIT: [
-        {
-          UNIT_I: '1',
-          UNIT_PI: '',
-          UNIT_LAYOUT: 'singlepanel',
-          UNIT_W: '100%',
-          UNIT_H: '100%',
-          UNIT_X: '0',
-          UNIT_Y: '0',
-          APP_CODE: 'kernel--i-context',
-          MOD_TYPE: 'vue',
-          MOD_PATH: 'kernel/i-context/src/views/demo/executor.vue'
         }
       ]
     }
