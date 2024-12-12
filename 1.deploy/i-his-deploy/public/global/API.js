@@ -15,9 +15,9 @@ APP_GLOBAL.API = {
     'worker-save': '/basis/sysWorker/sysWorkerSaveSysWorker', //人员新增
     'worker-delete': '/basis/sysWorker/sysWorkerDeleteByIds', //人员删除
     //用户
-    'before-role-list-query': '/basis/sysUser/sysUserBeforeLoginGetRoleList', //用户角色菜单查询
-    login: '/system/sysUser/sysUserLogin', // 登录
-    'before-login-getName': '/basis/sysUser/sysUserBeforeLoginGetUserName', //登录根据账号查用户名
+    'before-role-list-query': '/basis/sysUser/basis_sysUser_sysUserBeforeLoginGetRoleList', //用户角色菜单查询
+    login: '/system/sysUser/basis_sysUser_sysUserLogin', // 登录
+    'before-login-getName': '/basis/sysUser/basis_sysUser_sysUserBeforeLoginGetUserName', //登录根据账号查用户名
     'user-query': '/basis/sysUser/sysUserPageList', //用户查询
     'user-delete': '/basis/sysUser/sysUserDeleteByIds', //用户删除
     'user-save': '/basis/sysUser/sysUserSaveSysUser', //用户保存
