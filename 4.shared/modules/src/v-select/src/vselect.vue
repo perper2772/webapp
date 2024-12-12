@@ -20,7 +20,7 @@
 <script lang="ts" setup>
   import { getCurrentInstance, reactive, computed, watch } from 'vue'
 
-  defineOptions({ name: 'VSelect' })
+  defineOptions({ name: 'vSelect' })
 
   export interface Option {
     label: string
@@ -98,6 +98,7 @@
     'change',
     'blur',
     'loadComplete',
+    'options',
   ])
 
   // 默认值
@@ -147,6 +148,8 @@
           modelinput.value = firstItem[props.code]
           emits('update:inputlabel', firstItem[props.label], firstItem)
         }
+
+        emits('options', state.options)
 
         //加载成功回调方法
         emits('loadComplete')
