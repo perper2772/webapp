@@ -20,7 +20,7 @@
 <script lang="ts" setup>
   import { getCurrentInstance, reactive, computed, watch } from 'vue'
 
-  defineOptions({ name: 'vSelect' })
+  defineOptions({ name: 'VSelect' })
 
   export interface Option {
     label: string
