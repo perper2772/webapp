@@ -37,7 +37,7 @@
         <v-combogrid
           v-model="state.menuForm.viewId"
           v-model:inputlabel="state.menuForm.viewName"
-          :url="'/system/appView/appViewPageList'"
+          :url="'/basis/appView/appViewPageList'"
           pagination
           filterCode="keyword"
           :pageSizes="[10, 20, 50, 100]"
