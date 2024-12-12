@@ -159,7 +159,7 @@ APP_GLOBAL.API = {
     'app-role-menu-shortcut-save': '/workFlowMenuShortcut/save', // 快捷菜单保存
     'before-role-list-query': '/system/sysUser/sysUserBeforeLoginGetRoleList', //角色菜单查询
     'before-login-getName': '/system/sysUser/sysUserBeforeLoginGetUserName', //登录根据账号查用户名
-    login: '/system/sysUser/sysUserLogin', // 登录
+    login: '/basis/sysUser/sysUserLogin', // 登录
 
     //基础服务
     'get-count': '/base/sysmgr/get-count', //判断数据重复
