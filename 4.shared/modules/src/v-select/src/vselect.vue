@@ -29,7 +29,7 @@
 
   export type modelValue = string | number | null | Array<any>
   export type url = string
-  export type inputlabel = string | number
+  export type inputlabel = string | number | null | Array<any>
   export type placeholder = string
   export type code = string
   export type label = string
@@ -66,7 +66,7 @@
     clearable?: clearable
   }
 
-  const { proxy } = getCurrentInstance()
+  const { proxy } = getCurrentInstance()!
 
   const state = reactive<{
     loading: boolean
