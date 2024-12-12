@@ -164,7 +164,7 @@ APP_GLOBAL.API = {
     //基础服务
     'get-count': '/base/sysmgr/get-count', //判断数据重复
 
-    'organiz-query': '/system/organization/organizationPageList',
+    'organiz-query': '/basis/organization/organizationPageList',
     'organiz-save': '/system/organization/organizationSave',
     'organiz-delete': '/system/organization/organizationDeleteByIds',
     'organiz-update': '/system/organization/organizationUpdateById',
