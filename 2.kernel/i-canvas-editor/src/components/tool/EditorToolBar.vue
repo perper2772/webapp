@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-11 14:08:24
+ * @LastEditTime: 2024-12-11 14:40:30
  * @FilePath: \webapp\2.kernel\i-canvas-editor\src\components\tool\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -25,7 +25,7 @@
     <!-- 下拉框二级菜单工具栏 -->
     <Transition name="slide">
       <div
-        :class="['toobar-droDown m-tb-1 m-lr-10 p-all-6 br-all-5 fx-row-t fx-w pos-abs l-pos-px-0']"
+        :class="['toobar-droDown m-tb-1 m-lr-10 p-all-6 br-all-5 fx-row-str fx-w pos-abs l-pos-px-0 zi-99']"
         v-show="toobarDroDownJson.length > 0"
       >
         <div
@@ -52,7 +52,7 @@
               :class="['icon iconfont arrow fs-px-8 icon-emr-arrowBottom', isTooltip ? 'ml-5' : '']"
             ></span>
           </div>
-          <span v-if="!!child.isRightPartLine" class="right-colLine m-lr-5"></span>
+          <span v-if="!!child.isRightPartLine" class="right-colLine w-px-1 h-pct-100 m-lr-5"></span>
         </div>
 
         <!-- 右侧关闭按钮 -->
@@ -109,11 +109,9 @@
       }
     }
     .toobar-droDown {
-      z-index: 99;
       width: calc(100% - 20px);
       box-shadow: 0px 2px 5px var(--mediumgray);
       background-color: var(--white);
-      align-items: stretch;
       .toobar-droDown-item {
         > div {
           &.active {
@@ -124,8 +122,6 @@
           color: var(--jetBlack);
         }
         .right-colLine {
-          width: 1px;
-          height: 100%;
           background-color: var(--darkgray);
         }
       }
