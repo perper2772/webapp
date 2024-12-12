@@ -23,8 +23,8 @@
 }
 
 
-// flex 横向布局, 使用：flex-row-c，flex-row-t，flex-row-b
-@each $var, $value in c center, t flex-start, b flex-end {
+// flex 横向布局, 使用：flex-row-c，flex-row-t，flex-row-b, flex-row-str
+@each $var, $value in c center, t flex-start, b flex-end, str stretch {
     .fx-row-#{$var} {
         display: flex;
         flex-direction: row;
@@ -32,8 +32,8 @@
         
     }
 }
-// flex 纵向布局, 使用：flex-col-c，flex-col-t，flex-col-b
-@each $var, $value in c center, t flex-start, b flex-end {
+// flex 纵向布局, 使用：flex-col-c，flex-col-t，flex-col-b, flex-col-str
+@each $var, $value in c center, t flex-start, b flex-end, str stretch {
     .fx-col-#{$var} {
         display: flex;
         flex-direction: column;
@@ -308,5 +308,10 @@
                 border-end-end-radius: $i + px;
             }
         }
+    }
+
+    // 定位层级, 使用，zi-1，zi-2，...
+    .zi-#{$i} {
+        z-index: $i;
     }
 }

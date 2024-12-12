@@ -153,7 +153,7 @@
   })
   const state = reactive({
     panel: {},
-    moduleRequestUrl: APP_GLOBAL.API['BASE']['app-module-query'],
+    moduleRequestUrl: APP_GLOBAL.API['BASIS']['app-module-query'],
   })
 
   const configForm = ref(null)

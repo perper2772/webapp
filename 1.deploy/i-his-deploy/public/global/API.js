@@ -74,7 +74,7 @@ APP_GLOBAL.API = {
     'organization-update': '/basis/organization/organizationUpdateById',
     //科室/部门
     'department-findListByCondition': '/basis/department/departmentFindListByCondition', //部门查询
-    'department-listByCondition': '/basis/department/departmentListByCondition', //病区查询（可根据就诊类型、科室属性（临床）查科室）
+    'department-listByCondition': '/system/sysDepartment/sysDepartmentListByCondition', //病区查询（可根据就诊类型、科室属性（临床）查科室）
     'department-pageByDeptId': '/basis/department/departmentPageByDeptId', //根据科室id查关联病区
     'department-query': '/basis/department/departmentPageList',
     'department-getById': '/basis/department/departmentGetById', //根据id查询
@@ -159,7 +159,7 @@ APP_GLOBAL.API = {
     'app-role-menu-shortcut-save': '/workFlowMenuShortcut/save', // 快捷菜单保存
     'before-role-list-query': '/system/sysUser/sysUserBeforeLoginGetRoleList', //角色菜单查询
     'before-login-getName': '/system/sysUser/sysUserBeforeLoginGetUserName', //登录根据账号查用户名
-    login: '/system/sysUser/sysUserLogin', // 登录
+    login: '/basis/sysUser/sysUserLogin', // 登录
 
     //基础服务
     'get-count': '/base/sysmgr/get-count', //判断数据重复

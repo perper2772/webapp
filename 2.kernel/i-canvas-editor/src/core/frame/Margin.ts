@@ -3,15 +3,15 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-05 11:16:26
+ * @LastEditTime: 2024-12-11 15:35:17
  * @FilePath: \webapp\2.kernel\i-canvas-editor\src\core\frame\Margin.ts
  * @Description: 设置纸张边界辅助线
  */
 import { IEditorConfig } from '../../interface/IEditor'
 import { IPaperOption } from '../../interface/IPaperConfig'
-import { getWidth, getHeight, getMarginIndicatorSize } from './PaperSize'
+import { getWidth, getHeight, getMarginIndicatorSize } from './Size'
 
-export const Margin = (flag: IEditorConfig, ctx: CanvasRenderingContext2D) => {
+export const getMargin = (flag: IEditorConfig, ctx: CanvasRenderingContext2D) => {
   let { marginIndicatorColor, currentPaper } = flag,
     marginIndicatorSize: number = getMarginIndicatorSize(flag),
     width: number = getWidth(flag),

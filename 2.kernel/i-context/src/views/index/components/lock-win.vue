@@ -32,7 +32,7 @@
   import { useRouter, useRoute } from 'vue-router'
   import { http, tool, func, message } from '@e-hit/shared--utils'
   import { useViewStore, useSessionStore } from '@e-hit/shared--stores'
-  import { VWindow, VIcon, VTitle } from '@e-hit/shared--modules'
+  import { VWindow, VIcon } from '@e-hit/shared--modules'
   const SessionStore = useSessionStore()
   const ViewStore = useViewStore()
   const router = useRouter()

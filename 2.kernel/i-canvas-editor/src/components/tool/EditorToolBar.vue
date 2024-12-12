@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-11 11:24:06
+ * @LastEditTime: 2024-12-11 14:40:30
  * @FilePath: \webapp\2.kernel\i-canvas-editor\src\components\tool\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -25,28 +25,34 @@
     <!-- 下拉框二级菜单工具栏 -->
     <Transition name="slide">
       <div
-        :class="['toobar-droDown m-tb-1 m-lr-10 p-all-5 br-all-5 fx-row-t fx-w pos-abs l-pos-px-0']"
+        :class="['toobar-droDown m-tb-1 m-lr-10 p-all-6 br-all-5 fx-row-str fx-w pos-abs l-pos-px-0 zi-99']"
         v-show="toobarDroDownJson.length > 0"
       >
         <div
           v-for="(child, index) of toobarDroDownJson"
-          :class="[
-            'toobar-droDown-item fx-col-c p-all-5 br-all-4 cur-ptr',
-            toobarChildActiveIndex == index ? 'active' : '',
-            !!child.isRightPartLine ? 'right-colLine  mr-7 pos-rel' : '',
-          ]"
+          class="toobar-droDown-item fx-row-t pos-rel"
           @mousemove="handleToobarMouseMove(index)"
           @mouseleave="toobarChildActiveIndex = -1"
         >
-          <svg class="icon svg-icon" aria-hidden="true">
-            <use :xlink:href="'#icon-emr-' + child.icon"></use>
-          </svg>
-          <span v-if="!isTooltip" class="w-px-max-50 tx-c">{{ child.name }}</span>
-          <span>{{ child.keyboard }}</span>
-          <span
-            v-if="!!child.type && child.type == ElementType.DROP_DOWN"
-            class="icon iconfont fs-px-8 icon-emr-arrowBottom"
-          ></span>
+          <div
+            :class="[
+              'p-all-5 br-all-4 cur-ptr',
+              isTooltip ? 'fx-row-c' : 'fx-col-c',
+              toobarChildActiveIndex == index ? 'active' : '',
+            ]"
+            :title="isTooltip ? child.name : ''"
+          >
+            <svg class="icon svg-icon" aria-hidden="true">
+              <use :xlink:href="'#icon-emr-' + child.icon"></use>
+            </svg>
+            <span v-if="!isTooltip" class="w-px-max-50 tx-c">{{ child.name }}</span>
+            <span>{{ child.keyboard }}</span>
+            <span
+              v-if="!!child.type && child.type == ElementType.DROP_DOWN"
+              :class="['icon iconfont arrow fs-px-8 icon-emr-arrowBottom', isTooltip ? 'ml-5' : '']"
+            ></span>
+          </div>
+          <span v-if="!!child.isRightPartLine" class="right-colLine w-px-1 h-pct-100 m-lr-5"></span>
         </div>
 
         <!-- 右侧关闭按钮 -->
@@ -94,7 +100,6 @@
 
 <style scoped lang="scss">
   .editor-toolbar {
-    // box-shadow: 0px 0px 8px var(--mediumgray);
     background-color: var(--whiteGray);
     border-bottom: 1px solid var(--darkgray);
     .toolbar-tabs-item {
@@ -104,25 +109,20 @@
       }
     }
     .toobar-droDown {
-      z-index: 99;
       width: calc(100% - 20px);
       box-shadow: 0px 2px 5px var(--mediumgray);
       background-color: var(--white);
       .toobar-droDown-item {
-        &.active {
-          background-color: var(--whiteGray);
-        }
-        &.right-colLine {
-          &::after {
-            content: '';
-            display: block;
-            width: 1px;
-            height: 100%;
-            background-color: var(--darkgray);
-            position: absolute;
-            top: 0;
-            right: -4px;
+        > div {
+          &.active {
+            background-color: var(--whiteGray);
           }
+        }
+        &.arrow {
+          color: var(--jetBlack);
+        }
+        .right-colLine {
+          background-color: var(--darkgray);
         }
       }
     }
