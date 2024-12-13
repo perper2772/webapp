@@ -16,7 +16,7 @@ APP_GLOBAL.API = {
     'worker-delete': '/basis/sysWorker/sysWorkerDeleteByIds', //人员删除
     //用户
     'before-role-list-query': '/basis/sysUser/sysUserBeforeLoginGetRoleList', //用户角色菜单查询
-    login: '/system/sysUser/sysUserLogin', // 登录
+    login: '/basis/sysUser/sysUserLogin', // 登录
     'before-login-getName': '/basis/sysUser/sysUserBeforeLoginGetUserName', //登录根据账号查用户名
     'user-query': '/basis/sysUser/sysUserPageList', //用户查询
     'user-delete': '/basis/sysUser/sysUserDeleteByIds', //用户删除
@@ -159,7 +159,7 @@ APP_GLOBAL.API = {
     'app-role-menu-shortcut-save': '/workFlowMenuShortcut/save', // 快捷菜单保存
     'before-role-list-query': '/system/sysUser/sysUserBeforeLoginGetRoleList', //角色菜单查询
     'before-login-getName': '/system/sysUser/sysUserBeforeLoginGetUserName', //登录根据账号查用户名
-    login: '/system/sysUser/sysUserLogin', // 登录
+    login: '/basis/sysUser/sysUserLogin', // 登录
 
     //基础服务
     'get-count': '/base/sysmgr/get-count', //判断数据重复
@@ -302,7 +302,7 @@ APP_GLOBAL.API = {
     'dyn-module-save': '/base/portal/dyn-module-save', //动态组件保存
     'dyn-module-delete': '/base/portal/dyn-module-delete', //动态组件删除
 
-    'login-out': '/system/sysUser/sysUserLoginOut', // 登出
+    'login-out': '/basis/sysUser/sysUserLoginOut', // 登出
     'user-role-query': '/system/sysUser/sysUserGetRoleList', // 查询当前用户角色列表
     'user-role-login': '/system/sysUser/sysUserChangeDeptLogin', // 切换用户登录
 

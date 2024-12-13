@@ -302,7 +302,7 @@ APP_GLOBAL.API = {
     'dyn-module-save': '/base/portal/dyn-module-save', //动态组件保存
     'dyn-module-delete': '/base/portal/dyn-module-delete', //动态组件删除
 
-    'login-out': '/system/sysUser/sysUserLoginOut', // 登出
+    'login-out': '/basis/sysUser/sysUserLoginOut', // 登出
     'user-role-query': '/system/sysUser/sysUserGetRoleList', // 查询当前用户角色列表
     'user-role-login': '/system/sysUser/sysUserChangeDeptLogin', // 切换用户登录
 
