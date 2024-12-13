@@ -182,7 +182,7 @@ APP_GLOBAL.API = {
     'access-worker-query': '/system/sysWorker/sysWorkerQueryAccessWorkerList', //配置页面职工列表查询
 
     // deptId = 当前登录科室empType = FH0005.01-医生 FH0005.02-护士
-    'worker-findListByCondition': '/system/sysEmployee/sysEmployeeListByCondition', //人员列表（所有医生和护士都可查,公共）
+    'worker-findListByCondition': '/basis/sysWorker/sysWorkerListByCondition', //人员列表（所有医生和护士都可查,公共）
     'worker-query': '/basis/sysWorker/sysWorkerPageList', //人员列表
     'worker-pageByCondition': '/system/sysWorker/sysWorkerPageByCondition', //根据条件分页查询医护信息
     'worker-update': '/system/sysWorker/sysWorkerUpdateById', //人员更新
