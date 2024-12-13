@@ -2,7 +2,7 @@
   <el-form
     ref="generateForm"
     label-suffix=":"
-    :model="model"
+    v-model="model"
     :rules="rules"
     :size="widgetForm.config.size"
     :label-position="widgetForm.config.labelPosition"
