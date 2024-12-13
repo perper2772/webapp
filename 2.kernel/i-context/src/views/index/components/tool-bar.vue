@@ -119,7 +119,7 @@
 
     <!-- 应用设置窗口 -->
     <el-drawer :with-header="false" v-model="state.drawer_change_theme" direction="rtl" size="400px">
-      <AppSetting :height="state.vh"></AppSetting>
+      <AppSetting :height="state.vh" v-if="state.drawer_change_theme"></AppSetting>
     </el-drawer>
     <!-- 切换角色窗口 -->
     <v-window v-if="state.UaVisible" v-model="state.UaVisible" width="900px" title="角色切换">

@@ -6,10 +6,7 @@
       <Header :asideShow="AppConfig.layout?.asideShow" v-if="!hiddenHeader"></Header>
       <!-- <NoteBar /> -->
       <div class="main">
-        <div
-          :class="['main-aside', AppConfig.layout?.asideShow ? 'lay-sider-expansion' : 'lay-sider-colapse']"
-          style="position: absolute; top: 40px; left: 0"
-        >
+        <div :class="['main-aside', AppConfig.layout?.asideShow ? 'lay-sider-expansion' : 'lay-sider-colapse']">
           <side-bar :isCollapse="AppConfig.layout?.asideShow" @targetIcon="targetIcon"></side-bar>
         </div>
         <div :class="['main-container', AppConfig.layout?.asideShow ? 'lay-expansion-container' : 'lay-colapse-container']">
