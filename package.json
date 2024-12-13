@@ -100,6 +100,7 @@
     "vue-grid-layout": "3.0.0-beta1",
     "vue-prism-editor": "^1.3.0",
     "vue-router": "^4.3.3",
+    "vuedraggable": "^4.1.0",
     "xcrud": "^0.4.19"
   },
   "devDependencies": {
