@@ -62,10 +62,10 @@ APP_GLOBAL.API = {
     'work-unit-access-save': '/basis/workFlowMenuAccess/workFlowMenuAccessSaveBatch', //角色权限保存
     'role-sethome': '/basis/sysRole/sysRoleSaveRoleHome', //设置角色首页
 
-    'user-access-query': '/system/sysUserAccess/sysUserAccessPageList', //访问设置查询
-    'user-access-save': '/system/sysUserAccess/sysUserAccessSave', //访问设置保存
-    'user-access-delete': '/system/sysUserAccess/sysUserAccessDeleteByIds', //访问删除
-    'user-access-update': '/system/sysUserAccess/sysUserAccessUpdateById', //角色权限修改
+    'user-access-query': '/basis/sysUserAccess/sysUserAccessPageList', //访问设置查询
+    'user-access-save': '/basis/sysUserAccess/sysUserAccessSave', //访问设置保存
+    'user-access-delete': '/basis/sysUserAccess/sysUserAccessDeleteByIds', //访问删除
+    'user-access-update': '/basis/sysUserAccess/sysUserAccessUpdateById', //角色权限修改
     //角色菜单权限
     //组织机构
     'organization-query': '/basis/organization/organizationPageList',

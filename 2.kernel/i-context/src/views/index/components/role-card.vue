@@ -68,7 +68,7 @@
   const onQuery = function () {
     let LOGON = func.GET_LOGON()
     if (LOGON) {
-      const url = APP_GLOBAL.API['BASE']['user-access-query']
+      const url = APP_GLOBAL.API['BASIS']['user-access-query']
       const params = {
         keyword: state.keyword,
         userId: LOGON['USER.ID'],
