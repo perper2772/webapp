@@ -352,4 +352,10 @@ APP_GLOBAL.API = {
     'org-station-save': APP_GLOBAL.CONFIG.BASE_URL + '/bdp/org/station/save',
     'org-station-delete': APP_GLOBAL.CONFIG.BASE_URL + '/bdp/org/station/delete',
   },
+  FORM_URL: {
+    dynamicMetadataSaveForms: '/swiftdp/dynamicMetadata/dynamicMetadataSaveForms', //保存表单
+    dynamicMetadataGetDynamicFormsMetadataPage: '/swiftdp/dynamicMetadata/dynamicMetadataGetDynamicFormsMetadataPage', // 根据条件获取表单
+    dynamicMetadataRemoveForms: '/swiftdp/dynamicMetadata/dynamicMetadataRemoveForms', // 删除表单
+    dynamicMetadataSaveOrUpdateForms: '/swiftdp/dynamicMetadata/dynamicMetadataSaveOrUpdateForms', // 保存或修改表单
+  },
 }

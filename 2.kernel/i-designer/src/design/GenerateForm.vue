@@ -33,7 +33,6 @@
             </template>
           </div>
         </template>
-        <p>{{ model }}</p>
         <ElWidgetFormItem
           v-if="element.type !== 'grid' && element.type !== 'position'"
           :element="element"
@@ -94,19 +93,17 @@
             } else {
               state.model[model] = list[index].options.defaultValue
             }
-
             if (list[index].options.rules) {
-              state.rules[model] = JSON.parse(JSON.stringify(list[index].options.rules))
-
-              if (state.rules[model].enum) {
+              state.rules[model] = [] as any
+              state.rules[model].push(JSON.parse(JSON.stringify(list[index].options.rules)))
+              if (state.rules[model][0].enum) {
                 // eslint-disable-next-line no-eval
-                state.rules[model].enum = eval(state.rules[model].enum)
+                state.rules[model][0].enum = eval(state.rules[model].enum)
               }
-
-              if (state.rules[model].pattern) {
+              if (state.rules[model][0].pattern) {
                 // eslint-disable-next-line no-eval
-                state.rules[model].pattern = eval(state.rules[model].pattern)
-                state.rules[model].type = 'string'
+                state.rules[model][0].pattern = eval(state.rules[model].pattern)
+                state.rules[model][0].type = 'string'
               }
             }
           }
@@ -171,15 +168,15 @@
         return new Promise((resolve, reject) => {
           state.generateForm
             .validate()
-            .then((validate: boolean) => {
-              if (validate) {
+            .then((valid: boolean, fields: object) => {
+              if (valid) {
                 resolve(state.model)
               } else {
                 ElMessage.error('验证失败')
               }
             })
             .catch((error: Error) => {
-              reject(error)
+              console.log(error)
             })
         })
       }
