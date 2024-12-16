@@ -170,7 +170,7 @@ APP_GLOBAL.API = {
     'organiz-update': '/system/organization/organizationUpdateById',
     'department-findListByCondition': '/system/department/departmentFindListByCondition', //部门查询
     'department-listByCondition': '/system/sysDepartment/sysDepartmentListByCondition', //病区查询（可根据就诊类型、科室属性（临床）查科室）
-    'department-pageByDeptId': '/system/department/departmentPageByDeptId', //根据科室id查关联病区
+    'department-pageByDeptId': '/system/sysDepartment/sysDepartmentPageByDeptId', //根据科室id查关联病区
     'department-query': '/basis/department/departmentPageList',
     'department-getById': '/system/department/departmentGetById', //根据id查询
     'department-list': '/system/department/departmentFindListByCondition',
