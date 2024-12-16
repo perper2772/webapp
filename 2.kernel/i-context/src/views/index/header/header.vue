@@ -4,9 +4,8 @@
       <app-title class="lay-sider-default"></app-title>
 
       <div :class="[menuVertical ? 'flex-vertical' : 'flex-line']">
-        <navigation-bar></navigation-bar>
-        <!-- <navigation-bar v-if="menuVertical"></navigation-bar>
-        <topMenu v-else /> -->
+        <navigation-bar v-if="menuVertical"></navigation-bar>
+        <topMenu v-else />
       </div>
     </div>
     <div class="headers-right">
@@ -25,9 +24,7 @@
   import { useAppStore } from '@e-hit/shared--stores'
 
   const AppStore = useAppStore()
-  const menuVertical = computed(() => {
-    return AppStore.GET_CONFIG()?.layout.menuVertical
-  })
+  const menuVertical = computed(() => AppStore.GET_CONFIG()?.layout.menuVertical)
 </script>
 
 <style lang="scss" scoped>

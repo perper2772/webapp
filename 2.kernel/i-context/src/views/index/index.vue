@@ -6,10 +6,18 @@
       <Header :asideShow="AppConfig.layout?.asideShow" v-if="!hiddenHeader"></Header>
       <!-- <NoteBar /> -->
       <div class="main">
-        <div :class="['main-aside', AppConfig.layout?.asideShow ? 'lay-sider-expansion' : 'lay-sider-colapse']">
+        <div
+          v-if="menuVertical"
+          :class="['main-aside', AppConfig.layout?.asideShow ? 'lay-sider-expansion' : 'lay-sider-colapse']"
+        >
           <side-bar :isCollapse="AppConfig.layout?.asideShow" @targetIcon="targetIcon"></side-bar>
         </div>
-        <div :class="['main-container', AppConfig.layout?.asideShow ? 'lay-expansion-container' : 'lay-colapse-container']">
+        <div
+          :class="[
+            'main-container',
+            menuVertical ? (AppConfig.layout?.asideShow ? 'lay-expansion-container' : 'lay-colapse-container') : '',
+          ]"
+        >
           <tabs-bar></tabs-bar>
           <!-- component 页面 -->
           <div class="main-container-views">
@@ -80,6 +88,7 @@
   // const refresh = computed(() => ViewStore?.REFRESH_STATUE())
 
   const hiddenHeader = computed(() => sessionStorage.getItem('hiddenHeader'))
+  const menuVertical = computed(() => AppStore.GET_CONFIG()?.layout.menuVertical)
   // reactive 创建响应式对象
   //使用 reactive 时要记得使用 toRefs 保证 reactive  对象属性保持响应性。
   const state = reactive({
