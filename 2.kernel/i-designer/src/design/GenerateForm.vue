@@ -3,7 +3,7 @@
     <el-form
       ref="generateForm"
       label-suffix=":"
-      :model="model"
+      v-model="model"
       :rules="rules"
       :size="widgetForm.config.size"
       :label-position="widgetForm.config.labelPosition"
@@ -22,14 +22,6 @@
             :align="element.options.align"
           >
             <el-col v-for="(col, colIndex) of element.columns" :key="colIndex" :span="col.span ?? 0">
-              <!-- <GenerateFormItem
-                v-for="colItem of col.list"
-                :model="model"
-                :key="colItem.key"
-                :element="colItem"
-                :config="data.config"
-                :disabled="disabled"
-              /> -->
               <ElWidgetFormItem :element="colItem" :config="widgetForm.config" v-for="colItem of col.list" :key="colItem.key" />
             </el-col>
           </el-row>
@@ -38,31 +30,28 @@
           <div class="locationAttribute" :style="locationAttribute(element.options)">
             <template v-for="(col, colIndex) of element.columns" :key="colIndex">
               <ElWidgetFormItem :element="colItem" :config="widgetForm.config" v-for="colItem of col.list" :key="colItem.key" />
-              <!-- <GenerateFormItem v-for="colItem of col.list" :model="model" :key="colItem.key" :element="colItem"
-                :config="data.config" :disabled="disabled" /> -->
             </template>
           </div>
         </template>
-        <p>{{ element }}</p>
         <ElWidgetFormItem
           v-if="element.type !== 'grid' && element.type !== 'position'"
           :element="element"
           :config="widgetForm.config"
         />
-        <!-- <GenerateFormItem v-else :model="model" :key="element.key" :element="widgetForm.list[index]"
-          :config="data.config" :disabled="disabled" /> -->
       </template>
     </el-form>
   </div>
 </template>
 
 <script lang="ts">
-  import { defineComponent, onMounted, reactive, toRefs, watch, nextTick } from 'vue'
+  import { defineComponent, onMounted, reactive, toRefs, watch, nextTick, toRaw } from 'vue'
   import { ElMessage } from 'element-plus'
   import GenerateFormItem from './GenerateFormItem.vue'
   import ElWidgetFormItem from './WidgetFormItem.vue'
   import * as element from '../config'
   import '../styles/index.scss'
+  import { json } from 'stream/consumers'
+  import { log } from 'console'
   export default defineComponent({
     name: 'generateForm',
     components: {
@@ -87,7 +76,7 @@
         generateForm: null as any,
         model: {} as any,
         rules: {} as any,
-        widgetForm: (props.data && JSON.parse(JSON.stringify(props.data))) ?? element.widgetForm,
+        widgetForm: (props.data && props.data) ?? element.widgetForm,
       })
 
       const generateModel = (list: any[]) => {
@@ -104,19 +93,17 @@
             } else {
               state.model[model] = list[index].options.defaultValue
             }
-
             if (list[index].options.rules) {
-              state.rules[model] = JSON.parse(JSON.stringify(list[index].options.rules))
-
-              if (state.rules[model].enum) {
+              state.rules[model] = [] as any
+              state.rules[model].push(JSON.parse(JSON.stringify(list[index].options.rules)))
+              if (state.rules[model][0].enum) {
                 // eslint-disable-next-line no-eval
-                state.rules[model].enum = eval(state.rules[model].enum)
+                state.rules[model][0].enum = eval(state.rules[model].enum)
               }
-
-              if (state.rules[model].pattern) {
+              if (state.rules[model][0].pattern) {
                 // eslint-disable-next-line no-eval
-                state.rules[model].pattern = eval(state.rules[model].pattern)
-                state.rules[model].type = 'string'
+                state.rules[model][0].pattern = eval(state.rules[model].pattern)
+                state.rules[model][0].type = 'string'
               }
             }
           }
@@ -161,20 +148,17 @@
       watch(
         () => props.data,
         (val) => {
-          state.widgetForm = (val && JSON.parse(JSON.stringify(val))) ?? element.widgetForm
-          state.model = {}
-          state.rules = {}
+          state.widgetForm = (val && val) ?? element.widgetForm
           generateModel(state.widgetForm.list)
           generateOptions(state.widgetForm.list)
           reset()
         },
         { deep: true, immediate: true }
       )
-
       onMounted(() => {
         initialize()
-        generateModel(state.widgetForm?.list ?? [])
-        generateOptions(state.widgetForm?.list ?? [])
+        // generateModel(state.widgetForm?.list ?? []);
+        // generateOptions(state.widgetForm?.list ?? []);
         reset()
       })
       const initialize = () => {
@@ -184,15 +168,15 @@
         return new Promise((resolve, reject) => {
           state.generateForm
             .validate()
-            .then((validate: boolean) => {
-              if (validate) {
+            .then((valid: boolean, fields: object) => {
+              if (valid) {
                 resolve(state.model)
               } else {
                 ElMessage.error('验证失败')
               }
             })
             .catch((error: Error) => {
-              reject(error)
+              console.log(error)
             })
         })
       }

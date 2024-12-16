@@ -88,7 +88,7 @@
 </template>
 
 <script lang="ts">
-  import { defineComponent, reactive, PropType, toRefs, watchEffect, provide } from 'vue'
+  import { defineComponent, reactive, PropType, toRefs, watchEffect, provide, onMounted, getCurrentInstance } from 'vue'
   import { ElMessage } from 'element-plus'
   import { defaultsDeep } from 'lodash'
   import CodeEditor from '../components/CodeEditor.vue'
@@ -102,7 +102,6 @@
   import { copy } from '../utils'
   import generateCode, { CodeType } from '../utils/generateCode'
   import { WidgetForm } from '../config'
-  console.log('elementelement', element)
   import '../styles/index.scss'
 
   export default defineComponent({
@@ -166,6 +165,11 @@
       },
     },
     setup() {
+      const { proxy } = getCurrentInstance() as any
+      const _this = proxy
+      onMounted(() => {
+        console.log(_this.$http)
+      })
       const state = reactive({
         element,
         codeType: CodeType,
@@ -209,6 +213,7 @@
 
       const handleGetData = () => {
         state.generateFormRef.getData().then((res: any) => {
+          console.log(res, 222222)
           state.dataJsonTemplate = JSON.stringify(res, null, 2)
           state.dataJsonVisible = true
         })

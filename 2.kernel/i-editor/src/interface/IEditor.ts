@@ -1,0 +1,39 @@
+/*
+ * @Author: actor
+ * @Date: 2024-10-14 14:47:18
+ * @email: 395593455@qq.com
+ * @LastEditors: actor
+ * @LastEditTime: 2024-12-09 14:43:55
+ * @FilePath: \webapp\2.kernel\i-editor\src\interface\IEditor.ts
+ * @Description: editor 相关的配置约束
+ */
+import { EditorMode } from '../dataset/enum/Editor'
+import { PxMmRate } from '../dataset/enum/ConvertRate'
+import { ICurrentPaper } from '../interface/IPaperConfig'
+import { IElementList } from './IElementList'
+
+export interface IEditorOption {
+  mode?: EditorMode // 编辑器模式。默认：编辑模式
+  defaultBackGroundColor?: string // 编辑器的背景颜色。默认：#ffffff
+  defaultFontColor?: string // 默认字体颜色。默认：#000000
+  defaultFontFamily?: string // 默认字体。默认：SimSun（宋体）
+  defaultFontSize?: number // 默认字号。默认：16（小四）
+  minFontSize?: number // 最小字号。默认：5
+  maxFontSize?: number // 最大字号。默认：72
+  defaultFontlineHeight?: number // 默认行高。默认：1.75
+  currentPaper?: ICurrentPaper // 当前的纸张配置。纸张的边界margin最小为8mm， 默认是中等大小
+  rate?: PxMmRate // mm 和px之间的转换率。 转换率：96/25.4
+  scale?: number // 缩放比例。默认：1
+  pageGap?: number // 纸张间隔。默认：15
+  marginIndicatorSize?: number // 四个角直角折线的大小(宽高)。默认：25
+  marginIndicatorColor?: string // 四个角直角折线的颜色。默认：#999999
+}
+
+export interface IEditorConfig extends IEditorOption {
+  container?: HTMLDivElement // 加载画图的目标元素
+  editorOption?: IEditorOption // 编辑器的配置项
+  pageCanvasList?: HTMLCanvasElement[] // canvas画布Element列表
+  ctxCanvasList?: CanvasRenderingContext2D[] // canvas画布Context列表
+  elementList?: IElementList // 编辑画图的数据(canvas的页面内容)
+  rowList?: any // 行的列表数据
+}
