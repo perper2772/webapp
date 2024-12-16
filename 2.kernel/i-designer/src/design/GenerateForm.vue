@@ -1,0 +1,192 @@
+<template>
+  <div calss="previewCase">
+    <el-form
+      ref="generateForm"
+      label-suffix=":"
+      v-model="model"
+      :rules="rules"
+      :size="widgetForm.config.size"
+      :label-position="widgetForm.config.labelPosition"
+      :label-width="`${widgetForm.config.labelWidth}px`"
+      style="height: 600px"
+      :hide-required-asterisk="widgetForm.config.hideRequiredAsterisk"
+    >
+      <template v-for="(element, index) of widgetForm.list">
+        <template v-if="element.type === 'grid'">
+          <el-row
+            type="flex"
+            v-if="element.key"
+            :key="element.key"
+            :gutter="element.options.gutter ?? 0"
+            :justify="element.options.justify"
+            :align="element.options.align"
+          >
+            <el-col v-for="(col, colIndex) of element.columns" :key="colIndex" :span="col.span ?? 0">
+              <ElWidgetFormItem :element="colItem" :config="widgetForm.config" v-for="colItem of col.list" :key="colItem.key" />
+            </el-col>
+          </el-row>
+        </template>
+        <template v-if="element.type === 'position'">
+          <div class="locationAttribute" :style="locationAttribute(element.options)">
+            <template v-for="(col, colIndex) of element.columns" :key="colIndex">
+              <ElWidgetFormItem :element="colItem" :config="widgetForm.config" v-for="colItem of col.list" :key="colItem.key" />
+            </template>
+          </div>
+        </template>
+        <ElWidgetFormItem
+          v-if="element.type !== 'grid' && element.type !== 'position'"
+          :element="element"
+          :config="widgetForm.config"
+        />
+      </template>
+    </el-form>
+  </div>
+</template>
+
+<script lang="ts">
+  import { defineComponent, onMounted, reactive, toRefs, watch, nextTick, toRaw } from 'vue'
+  import { ElMessage } from 'element-plus'
+  import GenerateFormItem from './GenerateFormItem.vue'
+  import ElWidgetFormItem from './WidgetFormItem.vue'
+  import * as element from '../config'
+  import '../styles/index.scss'
+  import { json } from 'stream/consumers'
+  import { log } from 'console'
+  export default defineComponent({
+    name: 'generateForm',
+    components: {
+      GenerateFormItem,
+      ElWidgetFormItem,
+    },
+    props: {
+      data: {
+        type: Object,
+        default: element.widgetForm,
+      },
+      value: {
+        type: Object,
+      },
+      disabled: {
+        type: Boolean,
+        default: false,
+      },
+    },
+    setup(props) {
+      const state = reactive({
+        generateForm: null as any,
+        model: {} as any,
+        rules: {} as any,
+        widgetForm: (props.data && props.data) ?? element.widgetForm,
+      })
+
+      const generateModel = (list: any[]) => {
+        for (let index = 0; index < list.length; index++) {
+          const model = list[index].model
+          if (!model) {
+            return
+          }
+          if (list[index].type === 'grid') {
+            list[index].columns.forEach((col: any) => generateModel(col.list))
+          } else {
+            if (props.value && Object.keys(props.value).includes(model)) {
+              state.model[model] = props.value[model]
+            } else {
+              state.model[model] = list[index].options.defaultValue
+            }
+            if (list[index].options.rules) {
+              state.rules[model] = [] as any
+              state.rules[model].push(JSON.parse(JSON.stringify(list[index].options.rules)))
+              if (state.rules[model][0].enum) {
+                // eslint-disable-next-line no-eval
+                state.rules[model][0].enum = eval(state.rules[model].enum)
+              }
+              if (state.rules[model][0].pattern) {
+                // eslint-disable-next-line no-eval
+                state.rules[model][0].pattern = eval(state.rules[model].pattern)
+                state.rules[model][0].type = 'string'
+              }
+            }
+          }
+        }
+      }
+
+      const generateOptions = (list: any[]) => {
+        list.forEach((item) => {
+          if (item.type === 'grid') {
+            item.columns.forEach((col: any) => generateOptions(col.list))
+          } else {
+            if (item.options.remote && item.options.remoteFunc) {
+              fetch(item.options.remoteFunc)
+                .then((resp) => resp.json())
+                .then((json) => {
+                  if (json instanceof Array) {
+                    item.options.remoteOptions = json.map((data) => ({
+                      label: data[item.options.props.label],
+                      value: data[item.options.props.value],
+                      children: data[item.options.props.children],
+                    }))
+                  }
+                })
+            }
+          }
+        })
+      }
+      const locationAttribute = (options: any) => {
+        return {
+          width: options.width,
+          minHeight: options.height,
+          top: options.top,
+          left: options.left,
+        }
+      }
+      const reset = () => {
+        nextTick(() => {
+          state.generateForm.resetFields()
+        })
+      }
+
+      watch(
+        () => props.data,
+        (val) => {
+          state.widgetForm = (val && val) ?? element.widgetForm
+          generateModel(state.widgetForm.list)
+          generateOptions(state.widgetForm.list)
+          reset()
+        },
+        { deep: true, immediate: true }
+      )
+      onMounted(() => {
+        initialize()
+        // generateModel(state.widgetForm?.list ?? []);
+        // generateOptions(state.widgetForm?.list ?? []);
+        reset()
+      })
+      const initialize = () => {
+        eval(state.widgetForm.config.event['onMounted'])
+      }
+      const getData = () => {
+        return new Promise((resolve, reject) => {
+          state.generateForm
+            .validate()
+            .then((valid: boolean, fields: object) => {
+              if (valid) {
+                resolve(state.model)
+              } else {
+                ElMessage.error('验证失败')
+              }
+            })
+            .catch((error: Error) => {
+              console.log(error)
+            })
+        })
+      }
+
+      return {
+        ...toRefs(state),
+        getData,
+        reset,
+        locationAttribute,
+      }
+    },
+  })
+</script>

@@ -29,7 +29,7 @@
 
   export type modelValue = string | number | null | Array<any>
   export type url = string
-  export type inputlabel = string | number
+  export type inputlabel = string | number | null | Array<any>
   export type placeholder = string
   export type code = string
   export type label = string
@@ -66,7 +66,7 @@
     clearable?: clearable
   }
 
-  const { proxy } = getCurrentInstance()
+  const { proxy } = getCurrentInstance()!
 
   const state = reactive<{
     loading: boolean
@@ -98,6 +98,7 @@
     'change',
     'blur',
     'loadComplete',
+    'options',
   ])
 
   // 默认值
@@ -147,6 +148,8 @@
           modelinput.value = firstItem[props.code]
           emits('update:inputlabel', firstItem[props.label], firstItem)
         }
+
+        emits('options', state.options)
 
         //加载成功回调方法
         emits('loadComplete')

@@ -17,7 +17,10 @@
           <!-- component 页面 -->
           <div class="main-container-views">
             <router-view v-slot="{ Component, route }">
-              <view-resolver v-model="route.meta.view" :key="route.name"></view-resolver>
+              <keep-alive>
+                <view-resolver v-model="route.meta.view" :key="route.name" v-if="route.meta.keepAlive"></view-resolver>
+              </keep-alive>
+              <view-resolver v-model="route.meta.view" :key="route.name" v-if="!route.meta.keepAlive"></view-resolver>
             </router-view>
           </div>
           <!-- 内部弹窗 -->

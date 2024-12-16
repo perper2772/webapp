@@ -167,19 +167,19 @@
     CurPage: 1,
     sexAry: [
       {
-        code: 'FH0001.00',
+        code: 'GB/T2261.1.0',
         name: '未知性别',
       },
       {
-        code: 'FH0001.01',
+        code: 'GB/T2261.1.1',
         name: '男',
       },
       {
-        code: 'FH0001.02',
+        code: 'GB/T2261.1.2',
         name: '女',
       },
       {
-        code: 'FH0001.09',
+        code: 'GB/T2261.1.9',
         name: '未说明性别',
       },
     ],
@@ -235,7 +235,7 @@
     const url = APP_GLOBAL.API['BASE']['dict-query']
     const params = {
       orgId: state.LOGON['ORG.ID'],
-      dictCode: 'FH0001',
+      dictCode: 'GB/T2261.1',
     }
     return _this.$http.requestJSON('post', url, params).then((response) => {
       if (response.data) {

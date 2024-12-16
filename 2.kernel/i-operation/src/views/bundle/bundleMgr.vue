@@ -204,7 +204,6 @@
 
 <script setup>
   import { ref, reactive, nextTick, onMounted } from 'vue'
-  import { VWindow, VIcon, VTitle, VCard, VForm, VFormItem } from '@e-hit/shared--modules'
   import { http, tool, func } from '@e-hit/shared--utils'
   import { VueDraggable } from 'vue-draggable-plus'
   import useTheme from '@e-hit/shared--hooks/src/use-theme'

@@ -213,7 +213,6 @@
 
 <script setup>
   import { ref, reactive, nextTick, onMounted } from 'vue'
-  import { VWindow, VTitle, VIcon } from '@e-hit/shared--modules'
   import { http, tool, func } from '@e-hit/shared--utils'
 
   const state = reactive({
