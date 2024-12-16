@@ -1,5 +1,6 @@
 import { ElMessage } from 'element-plus'
 import type { AxiosInstance, AxiosRequestConfig, InternalAxiosRequestConfig, AxiosResponse, AxiosError } from 'axios'
+import { message } from '@e-hit/shared--utils'
 
 // import httpSSO from '@/utils/network/v_httpSSO.js'
 // import storage from '@e-hit/shared--utils'
@@ -32,7 +33,7 @@ export const autoResponse = async (response: AxiosResponse) => {
           reader.onload = () => {
             let parseData = JSON.parse(reader.result)
             if (errCode.includes(parseData.code)) {
-              ElMessage({ type: 'error', message: `${parseData.message}`, duration: 5000 })
+              message(`${parseData.message}`, 'error')
               reject()
             }
           }
@@ -58,7 +59,7 @@ export const autoResponse = async (response: AxiosResponse) => {
     }
     // 配置不默认错误提示
     if (!response.config.noPrompt) {
-      ElMessage({ type: 'error', message: `${response.data.message}`, duration: 5000 })
+      message(`${response.data.message}`, 'error')
     }
     return { data: null, ...response.data }
   }
