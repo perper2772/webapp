@@ -23,7 +23,7 @@ const constRouter = [
   {
     path: '/login',
     name: 'login',
-    component: Editor, //Login ViewManager
+    component: Login, //Login ViewManager
   },
   {
     path: '/index',
