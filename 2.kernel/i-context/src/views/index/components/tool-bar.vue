@@ -246,7 +246,6 @@
       padding: 0 10px;
       line-height: 1.4em;
       font-family: '思源黑体 CN Regular';
-      color: #606266;
       span {
         &:nth-of-type(2) {
           display: block;
