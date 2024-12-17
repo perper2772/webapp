@@ -698,8 +698,8 @@
       })
       .finally(() => {})
   }
-  const initDicttitleAry = function (start, PageSize) {
-    const url = APP_GLOBAL.API['BASE']['title-query']
+  const initDictTitleAry = function (start, PageSize) {
+    const url = APP_GLOBAL.API['BASIS']['title-query']
     const params = {
       docTitleName: '',
       orgId: func.GET_LOGON()['ORG.ID'],
@@ -944,14 +944,11 @@
   const Initializer = function () {
     state.LOGON = func.GET_LOGON()
     state.formInline.orgId = state.LOGON['ORG.ID']
-    initDictSex().then(() => {
-      initDictWorkerType().then(() => {
-        initDep().then(() => {
-          initDicttitleAry()
-          onQuery(0, state.PageSize)
-        })
-      })
-    })
+    initDictSex()
+    initDictWorkerType()
+    initDep()
+    initDictTitleAry()
+    onQuery(0, state.PageSize)
   }
   onMounted(() => {
     Initializer()

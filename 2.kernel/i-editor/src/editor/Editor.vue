@@ -3,8 +3,8 @@
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-12 17:17:41
- * @FilePath: \webapp\2.kernel\i-editor\src\editor\CanvasEditor.vue
+ * @LastEditTime: 2024-12-17 14:15:40
+ * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
 <template>
@@ -36,11 +36,10 @@
   import '../assets/font/iconfont'
   import EditorToolBar from '../components/bar/EditorToolBar.vue'
   import EditorBottomBar from '../components/bar/EditorBottomBar.vue'
-  import { elementList } from '../dataset/constant/Element'
   import { editorOption } from '../dataset/constant/Editor'
   import { IEditorConfig } from '../interface/IEditor'
   import { IconClass } from '../dataset/enum/IconClass'
-  import Draw from '../core/Draw'
+  import EditorInstance from './Index'
 
   //模拟后端返回来传到当前组件的文书数据(即为调用该组件父组件穿过的props值)
   import { tmplJson } from '../dataset/mock/tmplJson'
@@ -82,25 +81,25 @@
    * 函数方法
    */
   // 渲染当前文书
-  const tmplJsonFn = () => {
-    // 清空所有内容
-    refCanvasContainer.value!.innerHTML = ''
+  // const tmplJsonFn = () => {
+  //   // 清空所有内容
+  //   refCanvasContainer.value!.innerHTML = ''
 
-    // 处理画图的数据，有数据返回则加载返回的数据， 无则添加初始化默认的数据
-    tmplData.value.elementList = {
-      ...elementList,
-      ...tmplData.value.elementList,
-    }
-    tmplData.value = {
-      ...editorOption,
-      ...tmplData.value,
-      ctxCanvasList: [],
-      pageCanvasList: [],
-      container: refCanvasContainer.value!,
-    }
-    console.log(22222, tmplData.value)
-    Draw(tmplData.value)
-  }
+  //   // 处理画图的数据，有数据返回则加载返回的数据， 无则添加初始化默认的数据
+  //   tmplData.value.elementList = {
+  //     ...elementList,
+  //     ...tmplData.value.elementList,
+  //   }
+  //   tmplData.value = {
+  //     ...editorOption,
+  //     ...tmplData.value,
+  //     ctxCanvasList: [],
+  //     pageCanvasList: [],
+  //     container: refCanvasContainer.value!,
+  //   }
+  //   console.log(22222, tmplData.value)
+  //   Draw(tmplData.value)
+  // }
 
   // 是否全屏显示
   const getUpdateFullScreen = (val: boolean) => {
@@ -115,7 +114,7 @@
   // 放大缩小编辑器
   const getUpdateEditorScale = (val: number) => {
     tmplData.value.scale = val
-    tmplJsonFn()
+    // tmplJsonFn()
   }
 
   // const handleMin = () => {
@@ -131,7 +130,26 @@
    * 钩子函数
    */
   onMounted(() => {
-    tmplJsonFn()
+    let container = refCanvasContainer.value!
+    EditorInstance(container, tmplData.value)
+    // tmplJsonFn()
+    // let container = refCanvasContainer.value!
+    // tmplData.value.elementList = {
+    //   ...elementList,
+    //   ...tmplData.value.elementList,
+    // }
+    // tmplData.value = {
+    //   ...editorOption,
+    //   ...tmplData.value,
+    //   ctxCanvasList: [],
+    //   pageCanvasList: [],
+    // }
+    // new Editor(
+    //   container,
+    //   {
+    //     ...tmplData.value
+    //   }
+    // )
   })
 </script>
 
@@ -140,6 +158,10 @@
   * 公用样式
   */
   @import '../assets/style/base.scss';
+
+  .canvas-editor-main {
+    border: 1px solid var(--whiteBlue);
+  }
 
   .editor-main {
     background-color: var(--lightGray);

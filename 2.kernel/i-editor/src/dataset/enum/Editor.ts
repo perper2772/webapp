@@ -35,3 +35,9 @@ export enum PaperDirection {
 export enum PaperMinMarin {
   MARGIN = 8, // 最小边界值8mm
 }
+
+// 纸张模式
+export enum PageMode {
+  PAGING = 'paging', // 连页模式
+  CONTINUITY = 'continuity', // 分页模式
+}
