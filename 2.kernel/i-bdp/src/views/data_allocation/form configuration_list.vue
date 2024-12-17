@@ -42,7 +42,7 @@
       :total="state.formInline.total"
     >
     </el-pagination>
-    <DesignForm ref="designFormRef" />
+    <!-- <DesignForm ref="designFormRef" /> -->
     <!-- 表单窗口 -->
     <VWindow v-if="state.FormVisible" v-model="state.FormVisible" title="人员信息" height="400px" width="580px">
       <div class="flex-column" style="width: 100%; height: 100%">
@@ -89,7 +89,7 @@
     onBeforeUnmount, // 在组件卸载之前执行的函数
     onUnmounted,
   } from 'vue'
-  import { DesignForm } from '@e-hit/shared--i-designer'
+  // import { DesignForm } from '@e-hit/shared--i-designer'
   import { func } from '@e-hit/shared--utils'
   const Data_FormRef = ref('')
   const designFormRef = ref('')

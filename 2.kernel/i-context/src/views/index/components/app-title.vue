@@ -1,5 +1,5 @@
 <template>
-  <div class="app-title flex-row lay-sider-default">
+  <div class="app-title flex-row">
     <div class="app-logo flex-column">
       <el-image style="width: 36px; height: 36px" :src="state.logo.url" :fit="state.logo.fit" />
     </div>
@@ -22,22 +22,6 @@
 </script>
 
 <style lang="scss" scoped>
-  .flex-row {
-    display: flex;
-    display: inline-flex;
-    display: -webkit-flex;
-    /* Safari */
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-
-  .flex-column {
-    display: flex;
-    display: inline-flex;
-    display: -webkit-flex;
-    /* Safari */
-    flex-direction: column;
-  }
   .app-logo {
     height: 100%;
     padding-left: 4px;

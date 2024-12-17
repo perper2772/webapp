@@ -1,8 +1,12 @@
 <template>
   <div class="headers">
     <div class="headers-left">
-      <app-title></app-title>
-      <navigation-bar></navigation-bar>
+      <app-title class="lay-sider-default"></app-title>
+
+      <div :class="[menuVertical ? 'flex-vertical' : 'flex-line']">
+        <navigation-bar v-if="menuVertical"></navigation-bar>
+        <topMenu v-else />
+      </div>
     </div>
     <div class="headers-right">
       <!-- 消息记录 -->
@@ -12,9 +16,15 @@
 </template>
 
 <script setup>
+  import { computed } from 'vue'
   import AppTitle from '../components/app-title.vue'
   import NavigationBar from '../components/navigation-bar.vue'
   import ToolBar from '../components/tool-bar.vue'
+  import topMenu from './components/topMenu.vue'
+  import { useAppStore } from '@e-hit/shared--stores'
+
+  const AppStore = useAppStore()
+  const menuVertical = computed(() => AppStore.GET_CONFIG()?.layout.menuVertical)
 </script>
 
 <style lang="scss" scoped>
@@ -22,7 +32,6 @@
     width: 100%;
     height: var(--header-height);
     display: flex;
-    justify-content: space-between;
     align-content: center;
     border-bottom: 1px solid var(--theme-color);
   }
@@ -32,6 +41,24 @@
     flex-direction: row;
     justify-content: center;
     align-items: center;
+    flex: 1;
+
+    .flex-vertical {
+      flex: 1 1 0%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    .flex-line {
+      flex: 1 1 0%;
+      height: 100%;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+    }
   }
 
   .icon-box {
@@ -44,51 +71,6 @@
     justify-content: center;
     align-items: center;
     font-size: 1.6rem;
-  }
-
-  .app-logo {
-    height: 100%;
-    padding-left: 4px;
-    padding-right: 4px;
-    justify-content: center;
-    align-items: center;
-    margin-left: 13px;
-  }
-
-  .app-title {
-    height: 100%;
-    justify-content: flex-start;
-    align-items: center;
-    background-color: var(--theme-color);
-  }
-
-  .app-name {
-    height: 100%;
-    /*border-bottom: 1px solid #dcdfe6;*/
-    color: #ffffff;
-    box-sizing: border-box;
-    text-align: center;
-    font-size: 16px;
-    justify-content: center;
-    align-items: flex-start;
-    overflow: hidden;
-    text-align: left;
-    margin-left: 12px;
-
-    & > div:nth-child(1) {
-      display: inline-block;
-      overflow: hidden;
-      width: 100%;
-    }
-    & > div:nth-child(2) {
-      display: inline-block;
-      font-size: 0.8rem;
-      margin-top: 5px;
-      overflow: hidden;
-      width: 100%;
-      white-space: nowrap;
-      height: 12px;
-    }
   }
 
   .headers-right {

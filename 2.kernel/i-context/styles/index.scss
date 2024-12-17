@@ -370,3 +370,15 @@ div:focus {
     min-width: 176px;
   }
 }
+
+.el-table .el-table__cell {
+  .el-input,
+  .el-select,
+  .el-form--inline .el-form-item,
+  .el-input-number {
+    width: 100%;
+  }
+  .el-input-number .el-input__wrapper {
+    padding: 0 var(--small-padding) !important;
+  }
+}

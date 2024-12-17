@@ -8,6 +8,7 @@ export const useAppStore = defineStore({
     },
     layout: {
       asideShow: true,
+      menuVertical: true,
     },
     zoom: 1,
     AppConfig: {
@@ -33,6 +34,7 @@ export const useAppStore = defineStore({
         },
         layout: {
           asideShow: false,
+          menuVertical: true,
         },
       }
     },
@@ -64,6 +66,12 @@ export const useAppStore = defineStore({
     },
     GET_ZOOM: function (): number {
       return this.zoom
+    },
+    GET_MENU_VERTICAL: function (): boolean {
+      return this.layout.menuVertical
+    },
+    SET_MENU_VERTICAL: function (menuVertical: boolean): void {
+      this.layout.menuVertical = menuVertical
     },
   },
   persist: {

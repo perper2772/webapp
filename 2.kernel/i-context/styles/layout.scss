@@ -82,3 +82,39 @@
     margin: 0 6px 12px 0;
   }
 }
+
+// 框架
+.top-menu {
+  height: 100%!important;
+
+  .v-icon {
+    color: white;
+    margin-right: var(--small-padding);
+  }
+
+  .el-sub-menu__title {
+    padding-right: 0;
+  }
+}
+
+// & > div[id*="i-hos-"] {
+// 菜单顶部栏
+// div[id*="el-popper-container-"]>.top-menu-popover{
+//   width: 202px;
+//   max-height: 85vh;
+//   overflow-y: auto;
+// }
+.top-menu-popover::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.top-menu-popover::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: var(--border-color);
+}
+
+.top-menu-popover::-webkit-scrollbar-track-piece {
+  border-radius: 4px;
+  background: var(--theme-color);
+}

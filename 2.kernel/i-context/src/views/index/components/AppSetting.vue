@@ -5,6 +5,12 @@
     </div>
     <div class="theme-title-box">
       <el-form :model="state.layout" label-width="80px" class="" onsubmit="return false;">
+        <el-form-item label="菜单位置" prop="color">
+          <el-radio-group v-model="state.layout.menuVertical">
+            <el-radio :value="true" border>左侧</el-radio>
+            <el-radio :value="false" border>顶部</el-radio>
+          </el-radio-group>
+        </el-form-item>
         <el-form-item label="菜单设置" prop="color">
           <el-radio-group v-model="state.layout.asideShow">
             <el-radio :value="true" border>展开</el-radio>
@@ -52,7 +58,7 @@
   // import { removeLoadEvent } from '@/Initializer.js'
   import { useAppStore } from '@e-hit/shared--stores'
   import { themeConfigSet } from '../index'
-  import { func } from '@e-hit/shared--utils'
+  import { func, GET_LOGON, message } from '@e-hit/shared--utils'
   const AppStore = useAppStore()
   const predefineColors = ref(['#7460ee', '#6F36B4', '#4a90e2', '#4ac959', '#23d3d6', '#1e90ff'])
 
@@ -69,7 +75,9 @@
     USER_ID: '',
     ROLE_ID: '',
     theme: theme,
-    layout: layout,
+    layout: {
+      menuVertical: false,
+    },
     zoom: AppStore.zoom,
   })
 
@@ -86,7 +94,7 @@
       if (response.data) {
         const config = JSON.parse(response.data.sdata)
         state.theme = { ...state.theme, ...config.theme }
-        state.layout = { ...state.layout, ...config.layout }
+        state.layout = { ...JSON.parse(JSON.stringify(layout)), ...config.layout }
       }
     })
   }
@@ -102,9 +110,12 @@
     const params = {
       sdata: JSON.stringify(config),
     }
+
+    // 保存
+    func.SET_APP_CONFIG(state.USER_ID, state.ROLE_ID, JSON.parse(JSON.stringify(config)))
     _this.$http.requestJSON('post', url, params).then((response) => {
-      func.SET_APP_CONFIG(state.USER_ID, state.ROLE_ID, config)
-      _this.$util.message(response.message, 'success')
+      func.SET_APP_CONFIG(state.USER_ID, state.ROLE_ID, JSON.parse(JSON.stringify(config)))
+      message(response.message, 'success')
 
       if (config.theme) {
         themeConfigSet(config.theme)
@@ -120,7 +131,7 @@
   }
 
   const Initializer = function () {
-    const LOGON = func.GET_LOGON()
+    const LOGON = GET_LOGON()
     state.USER_ID = LOGON['USER.ID']
     state.ROLE_ID = LOGON['ROLE.ID']
     //console.log(props.width,props.height)
