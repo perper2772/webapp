@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-09 14:43:55
+ * @LastEditTime: 2024-12-17 17:16:17
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IEditor.ts
  * @Description: editor 相关的配置约束
  */
@@ -25,8 +25,11 @@ export interface IEditorOption {
   rate?: PxMmRate // mm 和px之间的转换率。 转换率：96/25.4
   scale?: number // 缩放比例。默认：1
   pageGap?: number // 纸张间隔。默认：15
-  marginIndicatorSize?: number // 四个角直角折线的大小(宽高)。默认：25
-  marginIndicatorColor?: string // 四个角直角折线的颜色。默认：#999999
+  marginIndicatorSize?: number // 页边距四个角直角折线的大小(宽高)。默认：30
+  marginIndicatorColor?: string // 页边距四个角直角折线的颜色。默认：#999999
+  pagePixelRatio?: number | null // 页面的像素比。 默认是window的像素比
+  pageNo?: number // 当前所在页的页码， 默认为：0 (因为处理循环数据的时候所有都是从0开始的， 如果要显示出来，则+1即可)
+  pageMode?: string // 纸张模式：连页、分页。默认：分页
 }
 
 export interface IEditorConfig extends IEditorOption {
@@ -35,5 +38,4 @@ export interface IEditorConfig extends IEditorOption {
   pageCanvasList?: HTMLCanvasElement[] // canvas画布Element列表
   ctxCanvasList?: CanvasRenderingContext2D[] // canvas画布Context列表
   elementList?: IElementList // 编辑画图的数据(canvas的页面内容)
-  rowList?: any // 行的列表数据
 }

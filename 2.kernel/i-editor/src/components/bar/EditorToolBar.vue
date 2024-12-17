@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-13 18:00:55
+ * @LastEditTime: 2024-12-17 13:21:57
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -101,7 +101,7 @@
 <style scoped lang="scss">
   .editor-toolbar {
     background-color: var(--whiteGray);
-    border-bottom: 1px solid var(--darkgray);
+    box-shadow: 0 0 5px var(--darkgray);
     .toolbar-tabs-item {
       border-bottom: 2px solid transparent;
       &.active {

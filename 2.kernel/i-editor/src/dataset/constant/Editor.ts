@@ -3,13 +3,13 @@
  * @Date: 2024-10-14 17:04:45
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-09 16:00:20
+ * @LastEditTime: 2024-12-17 16:49:57
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\Editor.ts
  * @Description: 编辑器默认的配置数据
  */
 import { IEditorOption } from '../../interface/IEditor'
 import { ICurrentPaper } from '../../interface/IPaperConfig'
-import { EditorMode } from '../enum/Editor'
+import { EditorMode, PageMode } from '../enum/Editor'
 import { PxMmRate } from '../enum/ConvertRate'
 import { paperConfig } from '../constant/PaperConfig'
 
@@ -30,6 +30,9 @@ export const editorOption: IEditorOption = {
   rate: PxMmRate.RATE, // mm 和px之间的转换率
   scale: 1, // 缩放比例
   pageGap: 15, // 纸张间隔
-  marginIndicatorSize: 25, // 四角直角折线的大小(宽高度)
+  marginIndicatorSize: 30, // 四角直角折线的大小(宽高度)
   marginIndicatorColor: '#999', // 四个角直角折线的颜色
+  pagePixelRatio: null, // 页面的像素比
+  pageNo: 0, // 当前所在页的页码， 默认为：0 (因为处理循环数据的时候所有都是从0开始的， 如果要显示出来，则+1即可)
+  pageMode: PageMode.PAGING, // 纸张模式
 }
