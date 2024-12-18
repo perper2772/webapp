@@ -358,5 +358,6 @@ APP_GLOBAL.API = {
     dynamicMetadataRemoveForms: '/swiftdp/dynamicMetadata/dynamicMetadataRemoveForms', // 删除表单
     dynamicMetadataSaveOrUpdateForms: '/swiftdp/dynamicMetadata/dynamicMetadataSaveOrUpdateForms', // 保存或修改表单
     dynamicMetadataSaveComponentsBatch: '/swiftdp/dynamicMetadata/dynamicMetadataSaveComponentsBatch', // 批量保存组件
+    dynamicMetadataGetDynamicComponentsMetadataPage: '/swiftdp/dynamicMetadata/dynamicMetadataGetDynamicComponentsMetadataPage', // 批量保存组件
   },
 }

@@ -1,17 +1,5 @@
 <template>
   <vMain>
-    <!-- <template #header>
-      <el-form ref="formRef" :inline="true" :model="state.queryParams" @submit.prevent>
-        <el-form-item label="名称" prop="name">
-          <el-input v-model="state.queryParams.name" placeholder="请输入名称"></el-input>
-        </el-form-item>
-        <el-form-item>
-          <el-button type="primary" @click="handleFilter">查询</el-button>
-          <el-button @click="reset">重置</el-button>
-          <el-button type="primary" @click="onAdd">新增</el-button>
-        </el-form-item>
-      </el-form>
-    </template> -->
     <template v-slot="{ tableHeight }">
       <div
         calss="designerwork-header"
@@ -36,9 +24,10 @@
 </template>
 
 <script setup>
-  import { reactive, ref, getCurrentInstance } from 'vue'
+  import { reactive, ref, getCurrentInstance, onMounted, nextTick } from 'vue'
   import { usePagin } from '@e-hit/shared--hooks'
   import DesignForm from '../../../../i-designer/src/design/DesignForm.vue'
+
   import { GET_LOGON } from '@e-hit/shared--utils'
 
   const designFormRef = ref()
@@ -58,19 +47,29 @@
   const emits = defineEmits(['back'])
 
   const state = reactive({
-    tableData: [],
+    data: [],
     rowItem: {}, // 编辑新增数据
     dialogVisible: false,
     loading: false,
+    formConfig: {
+      config: {},
+      list: [],
+    },
   })
 
   const queryById = () => {
-    const url = APP_GLOBAL.API['FORM_URL']['dynamicMetadataSaveForms']
+    const dynamicFormsMetaDataParam = {
+      formsId: props.form.id,
+      pageSize: 10000,
+      pageNum: 1,
+    }
+    const url = APP_GLOBAL.API['FORM_URL']['dynamicMetadataGetDynamicComponentsMetadataPage']
     proxy.$http
-      .requestJSON('post', url, ids)
+      .requestJSON('post', url, dynamicFormsMetaDataParam)
       .then((res) => {
         if (res.code == 'KZ0000') {
-          handleFilter()
+          state.data = res.data.records
+          generateFormConfig(state.data)
         }
       })
       .finally(() => {
@@ -78,21 +77,40 @@
       })
   }
 
+  onMounted(() => {
+    queryById()
+  })
+
+  const generateFormConfig = (data) => {
+    const list = {
+      config: {},
+      list: [],
+    }
+    data.forEach((element) => {
+      if (element.type == 'form_config') {
+        list.config = JSON.parse(element.extension)
+      } else {
+        list.list.push({ ...JSON.parse(element.extension) })
+      }
+    })
+    state.formConfig = list
+    designFormRef.value.setJson(list)
+  }
+
   // 弹框表格数据
   const saveData = () => {
-    console.log(designFormRef.value)
-    const Json = designFormRef.value.getJson()
+    // console.log(designFormRef.value)
+    // const Json = designFormRef.value.getJson()
     const list = formData(Json)
 
     state.loading = true
-    console.log('listlistlistlist', list)
 
     const url = APP_GLOBAL.API['FORM_URL']['dynamicMetadataSaveComponentsBatch']
     proxy.$http
       .requestJSON('post', url, list)
       .then((res) => {
         if (res.code == 'KZ0000') {
-          handleFilter()
+          //
         }
       })
       .finally(() => {
@@ -106,8 +124,6 @@
 
   const formData = (data) => {
     const arr = []
-    console.log('JsonJsonJson', data)
-    data.config
     arr.push({
       name: 'form_config',
       type: 'form_config',
@@ -122,7 +138,7 @@
         type: element.modulePath,
         status: 1,
         formsId: props.form.id,
-        extension: JSON.stringify(element.options),
+        extension: JSON.stringify(element),
         orgId,
       })
     })

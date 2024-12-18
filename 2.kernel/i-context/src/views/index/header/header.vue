@@ -128,7 +128,6 @@
   .header-tops {
     background: var(--theme-color);
     color: #fff;
-    border-left: 1px solid #fff;
   }
   .headers-dropDown {
     position: fixed;

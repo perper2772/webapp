@@ -50,8 +50,6 @@
   import ElWidgetFormItem from './WidgetFormItem.vue'
   import * as element from '../config'
   import '../styles/index.scss'
-  import { json } from 'stream/consumers'
-  import { log } from 'console'
   export default defineComponent({
     name: 'generateForm',
     components: {
@@ -157,18 +155,23 @@
       )
       onMounted(() => {
         initialize()
-        // generateModel(state.widgetForm?.list ?? []);
-        // generateOptions(state.widgetForm?.list ?? []);
+        // generateModel(state.widgetForm?.list ?? [])
+        // generateOptions(state.widgetForm?.list ?? [])
         reset()
       })
+
       const initialize = () => {
-        eval(state.widgetForm.config.event['onMounted'])
+        if (state.widgetForm.config?.event) {
+          eval(state.widgetForm.config.event['onMounted'])
+        }
       }
+
       const getData = () => {
         return new Promise((resolve, reject) => {
           state.generateForm
             .validate()
             .then((valid: boolean, fields: object) => {
+              console.log('ffffffffff', valid, state.model)
               if (valid) {
                 resolve(state.model)
               } else {
