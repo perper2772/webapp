@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2024-12-17 17:28:59
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2024-12-18 15:53:40
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器
  */
@@ -11,6 +11,7 @@
 import { IEditorConfig } from '../interface/IEditor'
 import { IElement, IElementList } from '../interface/IElementList'
 import { MarginLine } from './frame/MarginLine'
+import { CanvasEvent } from './event/CanvasEvent'
 import { Size } from './frame/Size'
 
 export default class Editor {
@@ -20,6 +21,7 @@ export default class Editor {
   private pageCanvasList: HTMLCanvasElement[]
   private ctxCanvasList: CanvasRenderingContext2D[]
   private size: Size
+  private canvasEvent: CanvasEvent
   private marginLine: MarginLine
 
   constructor(container: HTMLElement, data: IEditorConfig) {
@@ -31,9 +33,11 @@ export default class Editor {
 
     this.size = new Size(this.editorOption) // 获取设置配置的所有大小对应的数值
     this.marginLine = new MarginLine(this) // 设置纸张边界的辅助线
-
+    this.canvasEvent = new CanvasEvent(this) // 初始化canvas画布事件
     this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
     this.createCanvas(0) // 创建第一个canvas画布
+
+    this.canvasEvent.register() // 注册canvas画布事件
 
     // this.render({
     //   isInit: true,
@@ -55,7 +59,9 @@ export default class Editor {
   public getSize(): Size {
     return this.size
   }
-
+  public getContainer(): HTMLDivElement {
+    return this.container?.parentNode as HTMLDivElement
+  }
   /**
    * 返出去获取设置配置的所有大小对应的数值
    */
