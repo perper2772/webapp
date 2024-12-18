@@ -268,7 +268,7 @@ const elementList = {
     {
       value: '年',
       italic: true, // 斜体
-      lineHeight: 3, // 行高，倍数
+      lineSpace: 3, // 行高，倍数
     },
     {
       value: '实',

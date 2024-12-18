@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-17 13:21:57
+ * @LastEditTime: 2024-12-18 14:47:58
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -17,7 +17,8 @@
         :class="['toolbar-tabs-item pt-5 pb-3 m-lr-8 cur-ptr', toobarActiveIndex == index ? 'active' : '']"
         @click="handleToobarClick(item, index)"
       >
-        <span :class="'icon iconfont fs-px-14 icon-edit-' + item.icon"></span>
+        <!-- <span :class="'icon iconfont fs-px-14 icon-edit-' + item.icon"></span> -->
+        <span :class="'iconfont fs-px-14 icon-edit-a-08'"></span>
         <span class="pl-2">{{ item.name }}</span>
       </div>
     </div>
@@ -42,8 +43,11 @@
             ]"
             :title="isTooltip ? child.name : ''"
           >
-            <svg class="icon svg-icon" aria-hidden="true">
+            <!-- <svg class="icon svg-icon" aria-hidden="true">
               <use :xlink:href="'#icon-edit-' + child.icon"></use>
+            </svg> -->
+            <svg class="icon svg-icon" aria-hidden="true">
+              <use :xlink:href="'#icon-edit-a-08'"></use>
             </svg>
             <span v-if="!isTooltip" class="w-px-max-50 tx-c">{{ child.name }}</span>
             <span>{{ child.keyboard }}</span>

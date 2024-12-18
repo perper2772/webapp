@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-17 17:16:17
+ * @LastEditTime: 2024-12-18 15:14:44
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IEditor.ts
  * @Description: editor 相关的配置约束
  */
@@ -20,7 +20,8 @@ export interface IEditorOption {
   defaultFontSize?: number // 默认字号。默认：16（小四）
   minFontSize?: number // 最小字号。默认：5
   maxFontSize?: number // 最大字号。默认：72
-  defaultFontlineHeight?: number // 默认行高。默认：1.75
+  defaultFontlineHeight?: number // 默认行高值。默认：16(对应行间距为1)
+  defaultFontlineSpace?: number // 默认行高距。默认：1.5
   currentPaper?: ICurrentPaper // 当前的纸张配置。纸张的边界margin最小为8mm， 默认是中等大小
   rate?: PxMmRate // mm 和px之间的转换率。 转换率：96/25.4
   scale?: number // 缩放比例。默认：1

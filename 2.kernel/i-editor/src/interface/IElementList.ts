@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-09 14:49:56
+ * @LastEditTime: 2024-12-18 18:26:45
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IElementList.ts
  * @Description: 编辑画图的数据(canvas的页面内容)
  */
@@ -29,13 +29,14 @@ export interface IElement extends IWidthHeight {
   fontSize?: number // 字体大小
   color?: string // 字体颜色
   backgroundColor?: string // 字体背景色
-  lineHeight?: number // 行高
+  lineSpace?: number // 行高距
   bold?: boolean // 字体加粗
   italic?: boolean // 字体斜体
   underLine?: boolean // 字体下划线
   lineThrough?: boolean // 字体删除线
   sub?: boolean // 下标
   super?: boolean // 上标
+  actualSize?: number // 上下标字体大小
   font?: string // font属性(文本样式canvas通过font属性进行设置)
   metrics?: IMetrics // 行数据的指标信息
   type?: string // element类型
@@ -46,7 +47,7 @@ export interface IElement extends IWidthHeight {
 }
 
 export interface IRowList extends IWidthHeight {
-  elementList: IElement[] // elment数据
+  elementList?: IElement[] // elment数据
   originHeight?: number // 应用行高的原始高度
   descent?: number // 以字体的大小计算当前行高文本顶部到行框顶部的距离和文本底部部到行框底部的距离
   startOffsetX?: number // X轴开始绘制的位置(以绘制元素的基线为标准)
@@ -54,28 +55,28 @@ export interface IRowList extends IWidthHeight {
 }
 
 export interface IHeaderOption extends IRowList {
-  rowList: IRowList[] // 每一行的数据
-  top: number // 距离纸张最顶部距离
-  disabled: boolean // 控制页眉是否可以编辑
-  headerHeight: number // 页眉总高度
+  rowList?: IRowList[] // 每一行的数据
+  top?: number // 距离纸张最顶部距离
+  disabled?: boolean // 控制页眉是否可以编辑
+  headerHeight?: number // 页眉总高度
 }
 
 export interface IFooterOption extends IRowList {
-  rowList: IRowList[] // 每一行的数据
-  bottom: number // 距离纸张最底部的位置
-  disabled: boolean // 控制页脚是否可以编辑
-  footerHeight: number // 页脚总高度
+  rowList?: IRowList[] // 每一行的数据
+  bottom?: number // 距离纸张最底部的位置
+  disabled?: boolean // 控制页脚是否可以编辑
+  footerHeight?: number // 页脚总高度
 }
 
 export interface IBodyOption extends IRowList {
-  rowList: IRowList[] // 每一行的数据
-  pageElmentList: IRowList[][] // 每一页的element数据
-  bodyHeight: number // 正文每页所占用的高度
+  rowList?: IRowList[] // 每一行的数据
+  pageElmentList?: IRowList[][] // 每一页的element数据
+  bodyHeight?: number // 正文每页所占用的高度
 }
 
 export interface IElementList {
   header?: IHeaderOption // 页眉数据
-  body: IBodyOption // 正文数据
+  body?: IBodyOption // 正文数据
   footer?: IFooterOption // 页脚数据
   [key: string]: any
 }

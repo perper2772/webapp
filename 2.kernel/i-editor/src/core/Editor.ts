@@ -3,15 +3,17 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-17 17:28:59
+ * @LastEditTime: 2024-12-18 15:48:56
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
- * @Description: 构造编辑器
+ * @Description: 构造编辑器以及绘制canvas
  */
-
 import { IEditorConfig } from '../interface/IEditor'
 import { IElement, IElementList } from '../interface/IElementList'
+import { IDrawOption, IComputeRowList } from '../interface/IDraw'
 import { MarginLine } from './frame/MarginLine'
 import { Size } from './frame/Size'
+import { ComputeRowList } from './frame/ComputeRowList'
+import { PageMode, EditorZone } from '../dataset/enum/Editor'
 
 export default class Editor {
   private container: HTMLElement
@@ -21,6 +23,7 @@ export default class Editor {
   private ctxCanvasList: CanvasRenderingContext2D[]
   private size: Size
   private marginLine: MarginLine
+  private computedRowList: ComputeRowList
 
   constructor(container: HTMLElement, data: IEditorConfig) {
     this.container = container // 加载canvas画布的容器
@@ -31,40 +34,49 @@ export default class Editor {
 
     this.size = new Size(this.editorOption) // 获取设置配置的所有大小对应的数值
     this.marginLine = new MarginLine(this) // 设置纸张边界的辅助线
+    this.computedRowList = new ComputeRowList(this) // 计算每一行的数据
 
     this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
     this.createCanvas(0) // 创建第一个canvas画布
 
-    // this.render({
-    //   isInit: true,
-    //   isSetCursor: false,
-    //   isFirstRender: true
-    // })
+    // 开始渲染
+    this.render({
+      isInit: true,
+      isSetCursor: false,
+      isFirstRender: true,
+    })
   }
 
   /**
-   * 返出去编辑器的配置项
+   * 返回编辑器的配置项
    */
   public getEditorOption(): IEditorConfig {
     return this.editorOption
   }
 
   /**
-   * 返出去获取设置配置的所有大小对应的数值
+   * 返回获取设置配置的所有大小对应的数值
    */
   public getSize(): Size {
     return this.size
   }
 
   /**
-   * 返出去获取设置配置的所有大小对应的数值
+   * 返回是否分页模式，还是连页模式
+   */
+  public getIsPagingMode(): boolean {
+    return this.editorOption.pageMode === PageMode.PAGING
+  }
+
+  /**
+   * 返回当前哪一个canvas页面
    */
   public getPage(pageNo = -1): HTMLCanvasElement {
     return this.pageCanvasList[~pageNo ? pageNo : this.editorOption.pageNo!]
   }
 
   /**
-   * 返出去canvas的宽度(主要针对连页的时候以及触发某一页的时候)
+   * 返回canvas的宽度(主要针对连页的时候以及触发某一页的时候)
    */
   public getCanvasWidth(pageNo = -1): number {
     const page = this.getPage(pageNo)
@@ -72,7 +84,7 @@ export default class Editor {
   }
 
   /**
-   * 返出去canvas的高度(主要针对连页的时候以及触发某一页的时候)
+   * 返回canvas的高度(主要针对连页的时候以及触发某一页的时候)
    */
   public getCanvasHeight(pageNo = -1): number {
     const page = this.getPage(pageNo)
@@ -80,7 +92,7 @@ export default class Editor {
   }
 
   /**
-   * 返出去对应节点的样式字符串
+   * 返回对应节点的样式字符串
    */
   public getFontStr(el: IElement): string {
     const { defaultFontSize, defaultFontFamily, scale } = this.editorOption,
@@ -104,12 +116,59 @@ export default class Editor {
   /**
    * 主体容器宽度需跟随纸张宽度
    */
-  public setEdtiorParentNodeStyle = (): void => {
+  public setEdtiorParentNodeStyle() {
     let width: number = this.size.getWidth(),
       mainEdtiorContainer = this.container?.parentNode as HTMLDivElement
     mainEdtiorContainer!.style.position = 'relative'
     mainEdtiorContainer!.style.width = `${width}px`
     mainEdtiorContainer!.style.margin = '0 auto'
+  }
+
+  /**
+   * 创建cnavas画布
+   */
+  public render(payload?: IDrawOption) {
+    let { header, body, footer } = this.elementList, // 渲染的文本信息
+      {
+        isSubmitHistory = true,
+        isSetCursor = true,
+        isCompute = true,
+        isLazy = true,
+        isInit = false,
+        isSourceHistory = false,
+        isFirstRender = false,
+      } = payload || {}, // 渲染的参数条件
+      { curIndex } = payload || {},
+      innerWidth: number = this.size.getInnerWidth(), // 可以绘制文本信息的宽度
+      isPagingMode: boolean = this.getIsPagingMode() // 是否为分页模式
+    console.log(
+      header,
+      body,
+      footer,
+      isSubmitHistory,
+      isSetCursor,
+      isLazy,
+      isInit,
+      isSourceHistory,
+      isFirstRender,
+      curIndex,
+      innerWidth,
+      isPagingMode
+    )
+    //  开始计算文本信息
+    if (isCompute) {
+      // 计算正文的文本信息
+      this.computedRowList.computedRowData({
+        isPagingMode,
+        innerWidth,
+        body,
+      })
+      // this.computeRowList.computedRowData({
+      //   isPagingMode,
+      //   innerWidth,
+      //   body
+      // })
+    }
   }
 
   /**
