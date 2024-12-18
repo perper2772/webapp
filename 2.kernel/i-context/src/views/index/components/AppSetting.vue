@@ -49,7 +49,7 @@
     </div>
   </div>
   <div class="footer-btn">
-    <el-button type="primary" @click="SetAppConfig" style="width: 100px">保存</el-button>
+    <el-button type="primary" :loading="state.loading" @click="SetAppConfig" style="width: 100px">保存</el-button>
   </div>
 </template>
 
@@ -79,6 +79,7 @@
       menuVertical: false,
     },
     zoom: AppStore.zoom,
+    loading: false,
   })
 
   const marks = reactive({
@@ -111,23 +112,28 @@
       sdata: JSON.stringify(config),
     }
 
+    state.loading = true
     // 保存
-    func.SET_APP_CONFIG(state.USER_ID, state.ROLE_ID, JSON.parse(JSON.stringify(config)))
-    _this.$http.requestJSON('post', url, params).then((response) => {
-      func.SET_APP_CONFIG(state.USER_ID, state.ROLE_ID, JSON.parse(JSON.stringify(config)))
-      message(response.message, 'success')
+    _this.$http
+      .requestJSON('post', url, params)
+      .then((response) => {
+        func.SET_APP_CONFIG(state.USER_ID, state.ROLE_ID, JSON.parse(JSON.stringify(config)))
+        message(response.message, 'success')
 
-      if (config.theme) {
-        themeConfigSet(config.theme)
+        if (config.theme) {
+          themeConfigSet(config.theme)
 
-        const fontSize = config.theme.fontSize
-        if (fontSize) {
-          sessionStorage.setItem('fontSize', fontSize)
-          removeLoadEvent()
-          window.location.reload()
+          const fontSize = config.theme.fontSize
+          if (fontSize) {
+            sessionStorage.setItem('fontSize', fontSize)
+            removeLoadEvent()
+            window.location.reload()
+          }
         }
-      }
-    })
+      })
+      .finally(() => {
+        state.loading = false
+      })
   }
 
   const Initializer = function () {

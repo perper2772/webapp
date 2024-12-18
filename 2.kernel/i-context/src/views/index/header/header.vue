@@ -8,7 +8,7 @@
         <topMenu v-else />
       </div>
     </div>
-    <div class="headers-right">
+    <div class="headers-right" :class="[menuVertical ? ' ' : 'header-tops']">
       <!-- 消息记录 -->
       <div clclass="headers-right-box"> <tool-bar></tool-bar> </div>
     </div>
@@ -124,6 +124,10 @@
         font-size: 1.4rem;
       }
     }
+  }
+  .header-tops {
+    background: var(--theme-color);
+    color: #fff;
   }
   .headers-dropDown {
     position: fixed;

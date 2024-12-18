@@ -11,6 +11,7 @@ import { IEditorConfig } from '../interface/IEditor'
 import { IElement, IElementList } from '../interface/IElementList'
 import { IDrawOption, IComputeRowList } from '../interface/IDraw'
 import { MarginLine } from './frame/MarginLine'
+import { CanvasEvent } from './event/CanvasEvent'
 import { Size } from './frame/Size'
 import { ComputeRowList } from './frame/ComputeRowList'
 import { PageMode, EditorZone } from '../dataset/enum/Editor'
@@ -22,6 +23,7 @@ export default class Editor {
   private pageCanvasList: HTMLCanvasElement[]
   private ctxCanvasList: CanvasRenderingContext2D[]
   private size: Size
+  private canvasEvent: CanvasEvent
   private marginLine: MarginLine
   private computedRowList: ComputeRowList
 
@@ -39,6 +41,17 @@ export default class Editor {
     this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
     this.createCanvas(0) // 创建第一个canvas画布
 
+    this.canvasEvent = new CanvasEvent(this) // 初始化canvas画布事件
+    this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
+    this.createCanvas(0) // 创建第一个canvas画布
+
+    this.canvasEvent.register() // 注册canvas画布事件
+
+    // this.render({
+    //   isInit: true,
+    //   isSetCursor: false,
+    //   isFirstRender: true
+    // })
     // 开始渲染
     this.render({
       isInit: true,
@@ -60,7 +73,9 @@ export default class Editor {
   public getSize(): Size {
     return this.size
   }
-
+  public getContainer(): HTMLDivElement {
+    return this.container?.parentNode as HTMLDivElement
+  }
   /**
    * 返回是否分页模式，还是连页模式
    */

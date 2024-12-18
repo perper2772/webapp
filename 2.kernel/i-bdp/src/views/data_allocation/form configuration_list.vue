@@ -1,96 +1,73 @@
 <template>
-  <div class="content flex-column" style="height: 100%; padding: 12px">
-    <el-form :inline="true" :model="state.formInline" @submit.prevent>
-      <el-form-item label="表单名称">
-        <el-input placeholder="根据表单名称匹配" v-model="state.formInline.name" @keyup.enter.prevent="onQuery"></el-input>
-      </el-form-item>
-      <el-form-item>
-        <el-button type="primary" :loading="state.viewQueryLoading" @click="onQuery">查询</el-button>
-        <el-button @click="reset">重置</el-button>
-        <el-button type="primary" @click="onAdd">新增</el-button>
-      </el-form-item>
-    </el-form>
-    <div style="height: calc(100% - 80px)">
-      <el-table
-        :data="state.D_Ary"
-        border
-        :height="'100%'"
-        highlight-current-row
-        v-loading="state.dataLoading"
-        style="width: 100%; margin-bottom: 6px"
-        size="small"
-      >
+  <v-main v-if="!state.designerVisible">
+    <template #header>
+      <el-form ref="formRef" :inline="true" :model="state.formInline" @submit.prevent>
+        <el-form-item label="表单名称">
+          <el-input placeholder="根据表单名称匹配" v-model="state.formInline.name" @keyup.enter.prevent="handleFilter"></el-input>
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" :loading="state.viewQueryLoading" @click="handleFilter">查询</el-button>
+          <el-button @click="reset">重置</el-button>
+          <el-button type="primary" @click="onAdd">新增</el-button>
+        </el-form-item>
+      </el-form>
+    </template>
+    <template v-slot="{ tableHeight }">
+      <el-table :data="state.D_Ary" border highlight-current-row v-loading="state.dataLoading">
         <el-table-column type="index" width="45"></el-table-column>
         <el-table-column prop="name" label="表单名称"></el-table-column>
         <el-table-column prop="remark" label="备注"></el-table-column>
-        <el-table-column align="center" label="操作" fixed="right" width="100">
+        <el-table-column align="center" label="操作" fixed="right" width="150">
           <template #default="scope">
             <el-button @click="onEdit(scope.row)" link type="primary">编辑</el-button>
+            <el-button :loading="state.viewRemoveLoading" @click="designOperate(scope.row)" link type="primary">设计 </el-button>
             <el-button :loading="state.viewRemoveLoading" @click="onDelete(scope.row)" link type="danger">删除 </el-button>
           </template>
         </el-table-column>
       </el-table>
-    </div>
-    <el-pagination
-      background
-      @size-change="SizeChange"
-      @current-change="CurChange"
-      :current-page="state.formInline.pageNum"
-      :page-sizes="[10, 20, 50, 100]"
-      :page-size="state.formInline.pageSize"
-      layout="total, sizes, prev, pager, next, jumper"
-      :total="state.formInline.total"
-    >
-    </el-pagination>
-    <!-- <DesignForm ref="designFormRef" /> -->
-    <!-- 表单窗口 -->
-    <VWindow v-if="state.FormVisible" v-model="state.FormVisible" title="人员信息" height="400px" width="580px">
-      <div class="flex-column" style="width: 100%; height: 100%">
-        <el-scrollbar style="width: 100%; height: calc(100% - 40px); padding: 4px">
-          <el-form
-            :model="state.WForm"
-            ref="Data_FormRef"
-            :rules="state.rules"
-            label-position="right"
-            label-width="120px"
-            onsubmit="return false;"
-          >
-            <el-form-item label="表单名称" prop="name">
-              <el-input v-model="state.WForm.name"></el-input>
-            </el-form-item>
-            <el-form-item label="备注" prop="remark">
-              <el-input v-model="state.WForm.remark" :autosize="{ minRows: 3, maxRows: 5 }" type="textarea"></el-input>
-            </el-form-item>
-          </el-form>
-        </el-scrollbar>
-        <div class="flex-row" style="justify-content: center; align-items: center; height: 40px; padding: 5px">
-          <el-button @click="state.FormVisible = false" style="width: 80px">取消</el-button>
-          <el-button type="primary" style="width: 80px" @click="onSave(Data_FormRef)">保存 </el-button>
-        </div>
-      </div>
-    </VWindow>
-  </div>
-</template>
+    </template>
+    <template #pageFooter>
+      <el-pagination
+        v-model:current-page="pageNum"
+        v-model:page-size="pageSize"
+        :page-sizes="pageSizes"
+        background
+        :layout="layout"
+        :total="total"
+        @size-change="handleSizeChange"
+        @current-change="handleCurrentChange"
+      >
+      </el-pagination>
+    </template>
+  </v-main>
 
+  <designerwork v-else @back="state.designerVisible = false" :form="state.WForm" />
+
+  <!-- 表单窗口 -->
+  <VWindow v-if="state.FormVisible" v-model="state.FormVisible" title="人员信息" width="580px">
+    <div class="flex-column" style="width: 100%; height: 100%">
+      <el-form :model="state.WForm" ref="Data_FormRef" :rules="state.rules" label-position="right" label-width="90px">
+        <el-form-item label="表单名称" prop="name">
+          <el-input v-model="state.WForm.name"></el-input>
+        </el-form-item>
+        <el-form-item label="备注" prop="remark">
+          <el-input v-model="state.WForm.remark" :autosize="{ minRows: 3, maxRows: 5 }" type="textarea"></el-input>
+        </el-form-item>
+      </el-form>
+      <div class="flex-row" style="justify-content: center; align-items: center; height: 40px; padding: 5px">
+        <el-button @click="state.FormVisible = false" style="width: 80px">取消</el-button>
+        <el-button type="primary" style="width: 80px" @click="onSave(Data_FormRef)">保存 </el-button>
+      </div>
+    </div>
+  </VWindow>
+</template>
 <script setup>
-  import {
-    inject,
-    ref,
-    toRefs,
-    reactive,
-    getCurrentInstance,
-    computed,
-    defineComponent,
-    nextTick,
-    onBeforeMount, // 在组件挂载之前执行的函数
-    onMounted,
-    onBeforeUpdate, // 在组件修改之前执行的函数
-    onUpdated,
-    onBeforeUnmount, // 在组件卸载之前执行的函数
-    onUnmounted,
-  } from 'vue'
-  // import { DesignForm } from '@e-hit/shared--i-designer'
-  import { func } from '@e-hit/shared--utils'
+  import { ref, reactive, getCurrentInstance } from 'vue'
+  import { usePagin } from '@e-hit/shared--hooks'
+  import { message } from '@e-hit/shared--utils'
+  import designerwork from './designerwork.vue'
+
+  const formRef = ref('')
   const Data_FormRef = ref('')
   const designFormRef = ref('')
   const { proxy } = getCurrentInstance()
@@ -99,12 +76,7 @@
     FormVisible: false,
     dataLoading: false,
     viewRemoveLoading: false,
-    wheight: '400px',
-    wwidth: '400px',
     formInline: {
-      pageNum: 1,
-      pageSize: 10,
-      total: 0,
       name: '',
     },
     WForm: {
@@ -112,29 +84,15 @@
       remark: '',
     },
     D_Ary: [],
+    designerVisible: false,
   })
-  const message = (msg, type) => {
-    _this.$message({
-      showClose: true,
-      message: msg || '消息',
-      type: type || 'success',
-      duration: type === 'error' ? 5000 : 3000,
-    })
-  }
-  // 页数
-  const SizeChange = function (val) {
-    state.formInline.pageSize = val
-    onQuery()
-  }
-  // 页码
-  const CurChange = function (page) {
-    state.formInline.pageNum = page
-    onQuery()
-  }
+
+  const { pageNum, pageSize, total, layout, pageSizes, handleSizeChange, handleCurrentChange } = usePagin(handleFilter)
+
   //重置
   const reset = () => {
     state.formInline.name = ''
-    onQuery()
+    handleFilter()
   }
   // 新增
   const onAdd = () => {
@@ -149,6 +107,12 @@
     state.FormVisible = true
     state.WForm = { ...row }
   }
+
+  const designOperate = (row) => {
+    state.designerVisible = true
+    state.WForm = { ...row }
+  }
+
   // 删除
   const onDelete = function (row) {
     _this.$confirm('确定删除？', '提示', {
@@ -166,7 +130,7 @@
             .then((res) => {
               if (res.code == 'KZ0000') {
                 message(res.message, 'success')
-                onQuery()
+                handleFilter()
               } else {
                 message(res.message, 'error')
               }
@@ -176,11 +140,11 @@
               state.viewRemoveLoading = false
             })
         } else {
-          message('已取消删除', 'error')
         }
       },
     })
   }
+
   const onSave = async (formEl) => {
     if (!formEl) return
     await formEl.validate((valid, fields) => {
@@ -191,12 +155,11 @@
         } else {
           url = APP_GLOBAL.API['FORM_URL']['dynamicMetadataSaveForms']
         }
-
         _this.$http
           .requestJSON('post', url, state.WForm)
           .then((response) => {
             state.FormVisible = false
-            onQuery()
+            handleFilter()
           })
           .finally(() => {})
       } else {
@@ -205,12 +168,12 @@
     })
   }
   // 查询
-  const onQuery = () => {
+  function handleFilter() {
     state.dataLoading = true
     const url = APP_GLOBAL.API['FORM_URL']['dynamicMetadataGetDynamicFormsMetadataPage']
     const params = {
-      pageNum: state.formInline.pageNum,
-      pageSize: state.formInline.pageSize,
+      pageNum: pageNum.value,
+      pageSize: pageSize.value,
       name: state.formInline.name,
     }
     _this.$http
@@ -218,11 +181,8 @@
       .then((response) => {
         state.dataLoading = false
         if ((response.code = 'KZ0000')) {
-          console.log(response)
           state.D_Ary = response.data.records
-          state.formInline.total = response.data.total
-        } else {
-          message(response.data.message, 'error')
+          total.value = response.data.total
         }
       })
       .finally(() => {
@@ -230,14 +190,7 @@
       })
   }
 
-  const Initializer = () => {
-    nextTick(() => {
-      onQuery()
-    })
-  }
-  onMounted(() => {
-    Initializer()
-  })
+  handleFilter()
 </script>
 
 <style lang="scss" scoped></style>
