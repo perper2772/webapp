@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-18 15:48:56
+ * @LastEditTime: 2024-12-19 09:40:45
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -42,9 +42,6 @@ export default class Editor {
     this.createCanvas(0) // 创建第一个canvas画布
 
     this.canvasEvent = new CanvasEvent(this) // 初始化canvas画布事件
-    this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
-    this.createCanvas(0) // 创建第一个canvas画布
-
     this.canvasEvent.register() // 注册canvas画布事件
 
     // this.render({
