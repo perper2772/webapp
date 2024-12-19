@@ -20,33 +20,13 @@ vselect/vSelectDemo2
 
 :::
 
-### 远程搜索
-
-当`remote`为true，启用远程搜索功能，用户输入时会发送请求。
-
-:::demo
-
-vselect/vSelectDemo3
-
-:::
-
 ### 启用搜索过滤
 
 通过 `filterable` 属性启用搜索过滤，用户可以在下拉框中搜索选项。
 
 :::demo
 
-vselect/vSelectDemo4
-
-:::
-
-### 自动选择第一条数据
-
-启用 `autoSelect` 属性时，选项列表非空且未选择任何项时会自动选择第一项。
-
-:::demo
-
-vselect/vSelectDemo5
+vselect/vSelectDemo3
 
 :::
 
@@ -56,7 +36,7 @@ vselect/vSelectDemo5
 
 :::demo
 
-vselect/vSelectDemo6
+vselect/vSelectDemo3
 
 :::
 

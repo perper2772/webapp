@@ -8,8 +8,7 @@
         value="dictItemCode"
         code="dictItemCode"
         placeholder="请输入字典类型"
-        :remote="true"
-        @search="onSearch"
+        :filterable="true"
       />
     </el-form-item>
   </div>
@@ -20,19 +19,15 @@
 
   const state = reactive({
     selected: '',
-    options: [],
+    options: [
+      { dictItemCode: 'FH0005.01', dictItemName: '医生' },
+      { dictItemCode: 'FH0005.02', dictItemName: '护士' },
+      { dictItemCode: 'FH0005.03', dictItemName: '技师' },
+      { dictItemCode: 'FH0005.04', dictItemName: '其他' },
+      { dictItemCode: 'FH0005.05', dictItemName: '药师' },
+      { dictItemCode: 'FH0005.06', dictItemName: '收费员' },
+      { dictItemCode: 'FH0005.07', dictItemName: '行政' },
+      { dictItemCode: 'FH0005.08', dictItemName: '会计' },
+    ],
   })
-
-  function onSearch(query) {
-    // 模拟远程请求
-    console.log('搜索查询:', query)
-    setTimeout(() => {
-      state.options = [
-        { dictItemCode: 'FH0005.01', dictItemName: '医生' },
-        { dictItemCode: 'FH0005.02', dictItemName: '护士' },
-        { dictItemCode: 'FH0005.03', dictItemName: '技师' },
-        // 根据查询返回的数据
-      ]
-    }, 500)
-  }
 </script>

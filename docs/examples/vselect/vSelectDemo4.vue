@@ -7,8 +7,8 @@
         label="dictItemName"
         value="dictItemCode"
         code="dictItemCode"
-        placeholder="请输入字典类型"
-        :filterable="true"
+        :clearable="true"
+        placeholder="请选择字典类型"
       />
     </el-form-item>
   </div>
