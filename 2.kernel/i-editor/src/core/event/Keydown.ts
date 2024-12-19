@@ -2,12 +2,12 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-19 09:59:09
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2024-12-19 15:30:45
+ * @LastEditTime: 2024-12-19 16:16:09
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\keydown.ts
  * @Description: 按键监听
  */
-import Editor from '../../Editor'
-import { isApple } from '../../../dataset/constant/Ua'
+import Editor from '../Editor'
+import { isApple } from '../../dataset/constant/Ua'
 // 按键监听
 export class Keydown {
   private editor: Editor
@@ -16,16 +16,30 @@ export class Keydown {
     this.editor = editor
     this.pageContainer = editor.getContainer()
   }
-  // 注册事件
+  /**
+   * 注册事件监听器。
+   *
+   * 当鼠标移入 pageContainer 时，绑定 addEvent 方法到 mouseenter 事件；
+   * 当鼠标移开 pageContainer 时，绑定 removeEvent 方法到 mouseout 事件。
+   */
   public register() {
     this.pageContainer.addEventListener('mouseenter', this.addEvent.bind(this)) // 鼠标移入
     this.pageContainer.addEventListener('mouseout', this.removeEvent.bind(this)) // 鼠标移开
   }
-  // 判断是否是苹果系统
+  /**
+   * 判断事件是否为修饰键事件
+   *
+   * @param evt 事件对象，可以是键盘事件（KeyboardEvent）或鼠标事件（MouseEvent）
+   * @returns 如果是苹果设备上的事件，则返回事件对象的 meta 键状态；否则返回事件对象的 ctrl 键状态
+   */
   private isMod(evt: KeyboardEvent | MouseEvent) {
     return isApple ? evt.metaKey : evt.ctrlKey
   }
-  // 键盘事件
+  /**
+   * 键盘事件处理函数
+   *
+   * @param evt 键盘事件对象
+   */
   private _keydown(evt: KeyboardEvent) {
     // 键盘事件逻辑分发
     if (evt.key === 'Backspace') {
