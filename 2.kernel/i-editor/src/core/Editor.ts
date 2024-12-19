@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2024-12-19 15:43:47
+ * @LastEditTime: 2024-12-19 15:45:20
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -45,8 +45,6 @@ export default class Editor {
 
     this.canvasEvent = new CanvasEvent(this) // 初始化canvas画布事件
     this.keydown = new Keydown(this) // 初始化keydown按键监听事件
-    this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
-    this.createCanvas(0) // 创建第一个canvas画布
 
     this.canvasEvent.register() // 注册canvas画布事件
     this.keydown.register() // 注册键盘事件
