@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2024-12-18 15:48:56
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2024-12-19 15:43:47
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -12,6 +12,7 @@ import { IElement, IElementList } from '../interface/IElementList'
 import { IDrawOption, IComputeRowList } from '../interface/IDraw'
 import { MarginLine } from './frame/MarginLine'
 import { CanvasEvent } from './event/CanvasEvent'
+import { Keydown } from './event/incident/Keydown'
 import { Size } from './frame/Size'
 import { ComputeRowList } from './frame/ComputeRowList'
 import { PageMode, EditorZone } from '../dataset/enum/Editor'
@@ -24,6 +25,7 @@ export default class Editor {
   private ctxCanvasList: CanvasRenderingContext2D[]
   private size: Size
   private canvasEvent: CanvasEvent
+  private keydown: Keydown
   private marginLine: MarginLine
   private computedRowList: ComputeRowList
 
@@ -42,10 +44,12 @@ export default class Editor {
     this.createCanvas(0) // 创建第一个canvas画布
 
     this.canvasEvent = new CanvasEvent(this) // 初始化canvas画布事件
+    this.keydown = new Keydown(this) // 初始化keydown按键监听事件
     this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
     this.createCanvas(0) // 创建第一个canvas画布
 
     this.canvasEvent.register() // 注册canvas画布事件
+    this.keydown.register() // 注册键盘事件
 
     // this.render({
     //   isInit: true,
