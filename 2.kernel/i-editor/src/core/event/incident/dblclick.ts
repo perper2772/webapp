@@ -2,11 +2,17 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 14:17:25
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2024-12-18 14:36:48
+ * @LastEditTime: 2024-12-19 16:18:16
  * @FilePath: \webapp\2.kernel\i-editor\src\event\incident\dblclick.ts
  * @Description: 双击事件
  */
 import { CanvasEvent } from '../CanvasEvent'
+/**
+ * 处理双击事件
+ *
+ * @param evt MouseEvent - 鼠标双击事件对象
+ * @param host CanvasEvent - 画布事件对象
+ */
 export function dblclick(evt: MouseEvent, host: CanvasEvent) {
   console.log(evt, host, '双击事件')
 

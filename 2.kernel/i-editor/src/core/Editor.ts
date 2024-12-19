@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-19 18:43:15
+ * @LastEditTime: 2024-12-19 18:59:31
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -12,6 +12,7 @@ import { IElement, IElementList } from '../interface/IElementList'
 import { IDrawOption } from '../interface/IDraw'
 import { MarginLine } from './frame/MarginLine'
 import { CanvasEvent } from './event/CanvasEvent'
+import { Keydown } from './event/Keydown'
 import { Size } from './frame/Size'
 import { Position } from './position/Position'
 import { ComputeRowList } from './frame/ComputeRowList'
@@ -30,11 +31,12 @@ export default class Editor {
   private computedRowList: ComputeRowList
   private position: Position
   private computePageElmentList: ComputePageElmentList
+  private keydown: Keydown
   private canvasEvent: CanvasEvent
 
   constructor(container: HTMLElement, data: IEditorConfig) {
     /**
-     * 注意：在注册属性的时候，一定要注意使用的先后顺序！！！
+     * 注意：在注册属性和事件的时候，一定要注意使用的先后顺序！！！
      * */
     this.container = container // 加载canvas画布的容器
     this.elementList = data.elementList! // 绘制的的节点数据
@@ -52,13 +54,10 @@ export default class Editor {
     this.createCanvas(0) // 创建第一个canvas画布
 
     this.canvasEvent = new CanvasEvent(this) // 初始化canvas画布事件
+    this.keydown = new Keydown(this) // 初始化keydown按键监听事件
     this.canvasEvent.register() // 注册canvas画布事件
+    this.keydown.register() // 注册键盘事件
 
-    // this.render({
-    //   isInit: true,
-    //   isSetCursor: false,
-    //   isFirstRender: true
-    // })
     // 开始渲染
     this.render({
       isInit: true,
