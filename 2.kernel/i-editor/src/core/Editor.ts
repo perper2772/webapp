@@ -3,18 +3,21 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-19 09:40:45
+ * @LastEditTime: 2024-12-19 18:43:15
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
 import { IEditorConfig } from '../interface/IEditor'
 import { IElement, IElementList } from '../interface/IElementList'
-import { IDrawOption, IComputeRowList } from '../interface/IDraw'
+import { IDrawOption } from '../interface/IDraw'
 import { MarginLine } from './frame/MarginLine'
 import { CanvasEvent } from './event/CanvasEvent'
 import { Size } from './frame/Size'
+import { Position } from './position/Position'
 import { ComputeRowList } from './frame/ComputeRowList'
-import { PageMode, EditorZone } from '../dataset/enum/Editor'
+import { ComputePageElmentList } from './frame/ComputePageElmentList'
+import { PageMode } from '../dataset/enum/Editor'
+import { IPosition } from '../interface/IPosition'
 
 export default class Editor {
   private container: HTMLElement
@@ -23,11 +26,16 @@ export default class Editor {
   private pageCanvasList: HTMLCanvasElement[]
   private ctxCanvasList: CanvasRenderingContext2D[]
   private size: Size
-  private canvasEvent: CanvasEvent
   private marginLine: MarginLine
   private computedRowList: ComputeRowList
+  private position: Position
+  private computePageElmentList: ComputePageElmentList
+  private canvasEvent: CanvasEvent
 
   constructor(container: HTMLElement, data: IEditorConfig) {
+    /**
+     * 注意：在注册属性的时候，一定要注意使用的先后顺序！！！
+     * */
     this.container = container // 加载canvas画布的容器
     this.elementList = data.elementList! // 绘制的的节点数据
     this.editorOption = data.editorOption! // 所有canvas编辑器的配置项
@@ -37,6 +45,8 @@ export default class Editor {
     this.size = new Size(this.editorOption) // 获取设置配置的所有大小对应的数值
     this.marginLine = new MarginLine(this) // 设置纸张边界的辅助线
     this.computedRowList = new ComputeRowList(this) // 计算每一行的数据
+    this.position = new Position(this) // 获取相关绘制的位置信息
+    this.computePageElmentList = new ComputePageElmentList(this) // 计算正文中分页情况每一页的绘制数据
 
     this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
     this.createCanvas(0) // 创建第一个canvas画布
@@ -70,9 +80,21 @@ export default class Editor {
   public getSize(): Size {
     return this.size
   }
+
+  /**
+   * 返回计算的一些位置信息
+   */
+  public getPosition(): Position {
+    return this.position
+  }
+
+  /**
+   * 返回容纳编辑器canvas节点的父级dom节点
+   */
   public getContainer(): HTMLDivElement {
     return this.container?.parentNode as HTMLDivElement
   }
+
   /**
    * 返回是否分页模式，还是连页模式
    */
@@ -101,6 +123,13 @@ export default class Editor {
   public getCanvasHeight(pageNo = -1): number {
     const page = this.getPage(pageNo)
     return page.height
+  }
+
+  /**
+   * 返回所有绘制元素信息
+   */
+  public getElementList(): IElementList {
+    return this.elementList
   }
 
   /**
@@ -137,6 +166,21 @@ export default class Editor {
   }
 
   /**
+   * 绘制元素
+   */
+  public drawPage() {
+    let startPosition: IPosition = this.position.startPosition()
+    console.log(startPosition)
+  }
+
+  /**
+   * 分页加载绘制元素
+   */
+  public pagingRender() {
+    this.drawPage()
+  }
+
+  /**
    * 创建cnavas画布
    */
   public render(payload?: IDrawOption) {
@@ -169,17 +213,28 @@ export default class Editor {
     )
     //  开始计算文本信息
     if (isCompute) {
-      // 计算正文的文本信息
-      this.computedRowList.computedRowData({
-        isPagingMode,
-        innerWidth,
-        body,
-      })
-      // this.computeRowList.computedRowData({
-      //   isPagingMode,
-      //   innerWidth,
-      //   body
-      // })
+      // 循环处理页眉，正文，页脚的数据
+      for (let key in this.elementList) {
+        this.computedRowList.computedRowData({
+          isPagingMode,
+          innerWidth,
+          ...this.elementList[key],
+        })
+      }
+    }
+
+    // 计算分页情况下每一页正文的绘制数据
+    if (isPagingMode) {
+      this.computePageElmentList.computedPageData()
+    }
+
+    // 绘制元素
+    // 判断是分页绘制元素， 还是连页绘制元素
+    if (isPagingMode) {
+      // 分页绘制元素
+      this.pagingRender()
+    } else {
+      // 连页绘制元素
     }
   }
 

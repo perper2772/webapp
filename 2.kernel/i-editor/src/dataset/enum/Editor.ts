@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-09 14:00:04
+ * @LastEditTime: 2024-12-19 14:45:10
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\enum\Editor.ts
  * @Description: 枚举editor相关常量
  */
@@ -38,6 +38,6 @@ export enum PaperMinMarin {
 
 // 纸张模式
 export enum PageMode {
-  PAGING = 'paging', // 连页模式
-  CONTINUITY = 'continuity', // 分页模式
+  PAGING = 'paging', // 分页模式
+  CONTINUITY = 'continuity', // 连页模式
 }

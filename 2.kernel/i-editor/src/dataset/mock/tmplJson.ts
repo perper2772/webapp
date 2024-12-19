@@ -1087,22 +1087,15 @@ export const tmplJson = {
     header: {
       elementList: elementList.header,
       rowList: [],
-      top: 30,
-      disabled: false,
-      headerHeight: 0,
     },
     body: {
       elementList: elementList.body,
       rowList: [],
       pageElmentList: [],
-      bodyHeight: 0,
     },
     footer: {
       elementList: elementList.footer,
       rowList: [],
-      bottom: 30,
-      disabled: false,
-      footerHeight: 0,
     },
   },
   currentPaper: {

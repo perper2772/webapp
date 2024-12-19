@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-17 17:15:02
+ * @LastEditTime: 2024-12-19 17:31:29
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\MarginLine.ts
  * @Description: 设置纸张边界辅助线
  */
@@ -11,7 +11,6 @@ import Editor from '../Editor'
 import { Size } from './Size'
 import { IEditorConfig } from '../../interface/IEditor'
 import { IPaperOption } from '../../interface/IPaperConfig'
-import { PageMode } from '../../dataset/enum/Editor'
 
 export class MarginLine {
   private editor: Editor
@@ -28,10 +27,10 @@ export class MarginLine {
    * 设置纸张边界辅助线
    */
   public setMarginLine(ctx: CanvasRenderingContext2D, pageNo: number) {
-    const { marginIndicatorColor, currentPaper, pageMode } = this.editorOption,
+    const { marginIndicatorColor, currentPaper } = this.editorOption,
       marginIndicatorSize: number = this.size.getMarginIndicatorSize(),
       width: number = this.size.getWidth(),
-      height: number = pageMode === PageMode.PAGING ? this.size.getHeight() : this.editor.getCanvasHeight(pageNo),
+      height: number = this.editor.getIsPagingMode() ? this.size.getHeight() : this.editor.getCanvasHeight(pageNo),
       margins: IPaperOption = currentPaper?.margin!,
       leftTopPoint: [number, number] = [margins.marginLeft!, margins.marginTop!],
       rightTopPoint: [number, number] = [width - margins.marginRight!, margins.marginTop!],

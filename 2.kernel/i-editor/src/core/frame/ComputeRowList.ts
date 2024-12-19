@@ -3,16 +3,15 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-18 18:27:48
+ * @LastEditTime: 2024-12-19 17:32:54
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
 import Editor from '../Editor'
 import { Size } from './Size'
 import { IEditorConfig } from '../../interface/IEditor'
-import { IDrawOption, IComputeRowList } from '../../interface/IDraw'
-import { IElement, IElementList, IBodyOption, IHeaderOption, IFooterOption, IMetrics } from '../../interface/IElementList'
-import { PageMode, EditorZone } from '../../dataset/enum/Editor'
+import { IComputeRowList } from '../../interface/IDraw'
+import { IElement, IRowList, IMetrics } from '../../interface/IElementList'
 
 export class ComputeRowList {
   private editor: Editor
@@ -27,52 +26,51 @@ export class ComputeRowList {
    * 计算每行的数据
    */
   public computedRowData(payload: IComputeRowList) {
-    let { innerWidth, isPagingMode = false } = payload,
-      editorOption: IEditorConfig = this.editor.getEditorOption(),
+    let { innerWidth, elementList, rowList } = payload,
+      editorOption: IEditorConfig = this.editor.getEditorOption(), // 配置项
       { defaultFontlineSpace, defaultFontSize, scale } = editorOption,
-      defaultFontlineHeight = this.size.getDefaultFontlineHeight(),
-      zoneElements: IBodyOption | IHeaderOption | IFooterOption = {}, //  那个区域的文本信息
-      zone: string = '' // 计算的是那个区域的文本信息(分为: 页眉，正文，页脚)
+      defaultFontlineHeight: number = this.size.getDefaultFontlineHeight(), // 默认行高值
+      canvas: HTMLCanvasElement = document.createElement('canvas'), // 创建一个临时canvas用来测量文本宽高
+      ctx: CanvasRenderingContext2D = canvas.getContext('2d')!
 
-    // 判断传进来计算的是那个区域的文本信息
-    if (!!payload.header && Object.keys(payload.header).length > 0) {
-      zoneElements = payload.header
-      zone = EditorZone.HEADER
-    }
-    if (!!payload.body && Object.keys(payload.body).length > 0) {
-      zoneElements = payload.body
-      zone = EditorZone.BODY
-    }
-    if (!!payload.footer && Object.keys(payload.footer).length > 0) {
-      zoneElements = payload.footer
-      zone = EditorZone.FOOTER
-    }
+    // 如果没有处理的数据，则直接返回
+    if (!elementList || elementList.length <= 0) return
 
-    // 判断是否有需要计算的文本信息，没有则不再往下执行
-    if (!zoneElements || Object.keys(zoneElements).length <= 0 || zoneElements.elementList!.length <= 0) return
-
-    // 创建一个临时canvas用来测量文本宽高
-    let canvas: HTMLCanvasElement = document.createElement('canvas'),
-      ctx: CanvasRenderingContext2D = canvas.getContext('2d')!,
-      elementList: IElement[] = zoneElements.elementList!
+    // 初始化每一行的数据
+    rowList.push({
+      width: 0, // 行的宽度
+      height: 0, // 行的高度
+      elementList: [], // 行对应的文本信息
+    })
 
     // 循环文本信息进行计算处理
     for (let i: number = 0; i < elementList!.length; i++) {
-      const element = elementList[i],
-        rowMargin = defaultFontlineHeight * (element.lineSpace || defaultFontlineSpace!),
+      let element: IElement = elementList[i],
+        curRow: IRowList = rowList[rowList.length - 1],
+        rowHeight: number = defaultFontlineHeight * (element.lineSpace || defaultFontlineSpace!),
+        fontSize: number = element.fontSize! || defaultFontSize!,
+        measureText: IMetrics = this.size.measureText(ctx, element),
         metrics: IMetrics = {
-          width: 0,
-          height: 0,
-          fontBoundingBoxAscent: 0,
-          fontBoundingBoxDescent: 0,
-          actualBoundingBoxAscent: 0,
-          actualBoundingBoxDescent: 0,
-          actualBoundingBoxLeft: 0,
-          actualBoundingBoxRight: 0,
+          ...measureText,
+          width: measureText.width! * scale! || measureText.width,
+          height: (element.actualSize! || fontSize!) * scale! || measureText.height,
         }
+      element.metrics = metrics
+      element.style = this.editor.getFontStr(element)
 
       // 计算纯文本
-      const fontSize: number = element.fontSize! || defaultFontSize!
+      // 判断当前行是否能容纳
+      if (curRow.width! + metrics.width! <= innerWidth && element.value !== '\n') {
+        curRow.elementList!.push(element)
+        curRow.width! += metrics.width!
+        curRow.height = Math.max(curRow.height!, metrics.height!)
+      } else {
+        rowList.push({
+          width: metrics.width,
+          height: rowHeight!,
+          elementList: [element],
+        })
+      }
     }
   }
 }

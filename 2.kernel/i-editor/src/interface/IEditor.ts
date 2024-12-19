@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-18 15:14:44
+ * @LastEditTime: 2024-12-19 15:21:06
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IEditor.ts
  * @Description: editor 相关的配置约束
  */
@@ -23,6 +23,7 @@ export interface IEditorOption {
   defaultFontlineHeight?: number // 默认行高值。默认：16(对应行间距为1)
   defaultFontlineSpace?: number // 默认行高距。默认：1.5
   currentPaper?: ICurrentPaper // 当前的纸张配置。纸张的边界margin最小为8mm， 默认是中等大小
+  minTopBottomMargin?: number // 纸张的上下最小边界值(页眉和页脚到纸张上下边界的距离)， 默认为8mm
   rate?: PxMmRate // mm 和px之间的转换率。 转换率：96/25.4
   scale?: number // 缩放比例。默认：1
   pageGap?: number // 纸张间隔。默认：15
@@ -31,6 +32,8 @@ export interface IEditorOption {
   pagePixelRatio?: number | null // 页面的像素比。 默认是window的像素比
   pageNo?: number // 当前所在页的页码， 默认为：0 (因为处理循环数据的时候所有都是从0开始的， 如果要显示出来，则+1即可)
   pageMode?: string // 纸张模式：连页、分页。默认：分页
+  isHeaderDisabled?: boolean // 页眉是否处于可以操作或编辑的状态，默认：false，不可操作和编辑
+  isFooterDisabled?: boolean // 页脚是否处于可以操作或编辑的状态，默认：false，不可操作和编辑
 }
 
 export interface IEditorConfig extends IEditorOption {

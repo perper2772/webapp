@@ -3,12 +3,13 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-18 17:40:00
+ * @LastEditTime: 2024-12-19 16:16:28
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\Size.ts
  * @Description: 计算相关的大小比例
  */
 import { ICurrentPaper } from '../../interface/IPaperConfig'
 import { IEditorConfig } from '../../interface/IEditor'
+import { IMetrics, IElement } from '../../interface/IElementList'
 import { PaperDirection } from '../../dataset/enum/Editor'
 
 export class Size {
@@ -49,7 +50,7 @@ export class Size {
   }
 
   /**
-   * 返回缩放比例下纸张对应的宽度
+   * 返回缩放比例下纸张对应的高度
    */
   public getHeight() {
     return Math.floor(this.getOriginalHeight() * this.editorOption.scale!)
@@ -90,5 +91,22 @@ export class Size {
    */
   public getDefaultFontlineHeight(): number {
     return this.editorOption.defaultFontlineHeight! * this.editorOption.scale!
+  }
+
+  /**
+   * 返回测量文本相关的数据
+   */
+  public measureText(ctx: CanvasRenderingContext2D, element: IElement): IMetrics {
+    const textMetrics: TextMetrics = ctx.measureText(element.value as any)
+    return {
+      width: element.width || textMetrics.width,
+      height: element.height || textMetrics.actualBoundingBoxAscent + textMetrics.actualBoundingBoxDescent,
+      actualBoundingBoxAscent: textMetrics.actualBoundingBoxAscent,
+      actualBoundingBoxDescent: textMetrics.actualBoundingBoxDescent,
+      actualBoundingBoxLeft: textMetrics.actualBoundingBoxLeft,
+      actualBoundingBoxRight: textMetrics.actualBoundingBoxRight,
+      fontBoundingBoxAscent: textMetrics.fontBoundingBoxAscent,
+      fontBoundingBoxDescent: textMetrics.fontBoundingBoxDescent,
+    }
   }
 }
