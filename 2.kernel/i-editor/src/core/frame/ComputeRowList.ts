@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-19 17:32:54
+ * @LastEditTime: 2024-12-20 17:09:26
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -49,14 +49,20 @@ export class ComputeRowList {
         curRow: IRowList = rowList[rowList.length - 1],
         rowHeight: number = defaultFontlineHeight * (element.lineSpace || defaultFontlineSpace!),
         fontSize: number = element.fontSize! || defaultFontSize!,
-        measureText: IMetrics = this.size.measureText(ctx, element),
+        style: string = this.editor.getFontStr(element)
+
+      // 设置文本样式
+      ctx.font = style
+
+      // 获取测量的文本信息
+      let measureText: IMetrics = this.size.measureText(ctx, element),
         metrics: IMetrics = {
           ...measureText,
           width: measureText.width! * scale! || measureText.width,
           height: (element.actualSize! || fontSize!) * scale! || measureText.height,
         }
       element.metrics = metrics
-      element.style = this.editor.getFontStr(element)
+      element.style = style
 
       // 计算纯文本
       // 判断当前行是否能容纳
