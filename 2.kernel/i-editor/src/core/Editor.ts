@@ -3,12 +3,12 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-19 18:59:31
+ * @LastEditTime: 2024-12-20 16:32:15
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
 import { IEditorConfig } from '../interface/IEditor'
-import { IElement, IElementList } from '../interface/IElementList'
+import { IElement, IElementList, IRowList } from '../interface/IElementList'
 import { IDrawOption } from '../interface/IDraw'
 import { MarginLine } from './frame/MarginLine'
 import { CanvasEvent } from './event/CanvasEvent'
@@ -17,7 +17,8 @@ import { Size } from './frame/Size'
 import { Position } from './position/Position'
 import { ComputeRowList } from './frame/ComputeRowList'
 import { ComputePageElmentList } from './frame/ComputePageElmentList'
-import { PageMode } from '../dataset/enum/Editor'
+import { Draw } from './draw/Draw'
+import { PageMode, EditorZone } from '../dataset/enum/Editor'
 import { IPosition } from '../interface/IPosition'
 
 export default class Editor {
@@ -31,6 +32,7 @@ export default class Editor {
   private computedRowList: ComputeRowList
   private position: Position
   private computePageElmentList: ComputePageElmentList
+  private draw: Draw
   private keydown: Keydown
   private canvasEvent: CanvasEvent
 
@@ -53,6 +55,7 @@ export default class Editor {
     this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
     this.createCanvas(0) // 创建第一个canvas画布
 
+    this.draw = new Draw(this) // 绘制页面元素
     this.canvasEvent = new CanvasEvent(this) // 初始化canvas画布事件
     this.keydown = new Keydown(this) // 初始化keydown按键监听事件
     this.canvasEvent.register() // 注册canvas画布事件
@@ -165,18 +168,89 @@ export default class Editor {
   }
 
   /**
-   * 绘制元素
+   * 创建cnavas画布
    */
-  public drawPage() {
-    let startPosition: IPosition = this.position.startPosition()
-    console.log(startPosition)
+  public createCanvas(pageNo: number) {
+    const size: Size = this.size,
+      width: number = size.getWidth(),
+      height: number = size.getHeight(),
+      pageGap: number = size.getPageGap(),
+      canvas: HTMLCanvasElement = document.createElement('canvas')
+
+    // 设置canvas相关属性
+    canvas.style.width = `${width}px`
+    canvas.style.height = `${height}px`
+    canvas.style.marginBottom = `${pageGap}px`
+    canvas.style.backgroundColor = '#fff'
+    canvas.style.cursor = 'text'
+    canvas.style.display = 'block'
+    canvas.setAttribute('page', String(pageNo))
+    this.container!.appendChild(canvas)
+
+    // 设置调整分辨率下canvas的宽度
+    const dpr = size.getPagePixelRatio()
+    canvas.width = width * dpr
+    canvas.height = height * dpr
+
+    // 初始化上下文配置
+    const ctx: CanvasRenderingContext2D = canvas.getContext('2d')!
+    this.initPageContext(ctx)
+
+    // 缓存上下文
+    this.pageCanvasList!.push(canvas)
+    this.ctxCanvasList!.push(ctx)
   }
 
   /**
-   * 分页加载绘制元素
+   * 绘制元素
    */
-  public pagingRender() {
-    this.drawPage()
+  public drawPage() {
+    let pageNo: number = 0, // 从第一页开始绘制
+      ctx: CanvasRenderingContext2D = this.ctxCanvasList[pageNo!], // 当前绘制的canvas
+      headerRenderHeight: number = 0, // 当前页页眉开始绘制到的高度位置
+      footerRenderHeight: number = 0, // 当前页页脚开始绘制到的高度位置
+      bodyRenderHeight: number = 0, // 当前页正文开始绘制到的高度位置
+      elementList: IElementList = this.getElementList(), // 获取绘制的文本信息
+      pageElmentList: IRowList[][] = elementList.body?.pageElmentList!, // 正文绘制的文本信息
+      headerElement: IRowList[] = elementList.header!.rowList!, // 页眉绘制的文本信息
+      footerElement: IRowList[] = elementList.footer!.rowList!, // 页脚绘制的文本信息
+      startPosition: IPosition = this.position.startPosition() // 获取计算的起点位置
+
+    // 判断是否有绘制的元素
+    if (!pageElmentList || pageElmentList.length <= 0) return
+
+    // 循环绘制每一页的数据
+    pageElmentList.forEach((pageElement: IRowList[], index: number) => {
+      pageNo = index
+      if (!this.pageCanvasList[pageNo!]) {
+        this.createCanvas(pageNo!)
+        headerRenderHeight = bodyRenderHeight = footerRenderHeight = 0
+      }
+      ctx = this.ctxCanvasList[pageNo!]
+
+      // 绘制元素
+      let params: any = { ctx, startPosition }
+      // 绘制页眉
+      headerElement.forEach((row: IRowList) => {
+        this.draw.render({ ...params, headerRenderHeight, row, zone: EditorZone.HEADER }) // 绘制行文本数据
+        headerRenderHeight += row.height! // 更新当前页眉行绘制到的高度
+      })
+
+      // 绘制正文每一页数据
+      pageElement.forEach((row: IRowList) => {
+        this.draw.render({ ...params, bodyRenderHeight, row, zone: EditorZone.BODY }) // 绘制行文本数据
+        bodyRenderHeight += row.height! // 更新当前正文绘制到的高度
+      })
+
+      // 绘制页眉
+      footerElement.forEach((row: IRowList) => {
+        this.draw.render({ ...params, footerRenderHeight, row, zone: EditorZone.FOOTER }) // 绘制行文本数据
+        footerRenderHeight += row.height! // 更新当前页眉行绘制到的高度
+      })
+
+      // 绘制每一页边界辅助线
+      this.marginLine.setMarginLine(ctx, pageNo)
+    })
   }
 
   /**
@@ -228,49 +302,6 @@ export default class Editor {
     }
 
     // 绘制元素
-    // 判断是分页绘制元素， 还是连页绘制元素
-    if (isPagingMode) {
-      // 分页绘制元素
-      this.pagingRender()
-    } else {
-      // 连页绘制元素
-    }
-  }
-
-  /**
-   * 创建cnavas画布
-   */
-  public createCanvas(pageNo: number) {
-    const size: Size = this.size,
-      width: number = size.getWidth(),
-      height: number = size.getHeight(),
-      pageGap: number = size.getPageGap(),
-      canvas: HTMLCanvasElement = document.createElement('canvas')
-
-    // 设置canvas相关属性
-    canvas.style.width = `${width}px`
-    canvas.style.height = `${height}px`
-    canvas.style.marginBottom = `${pageGap}px`
-    canvas.style.backgroundColor = '#fff'
-    canvas.style.cursor = 'text'
-    canvas.style.display = 'block'
-    canvas.setAttribute('page', String(pageNo))
-    this.container!.appendChild(canvas)
-
-    // 设置调整分辨率下canvas的宽度
-    const dpr = size.getPagePixelRatio()
-    canvas.width = width * dpr
-    canvas.height = height * dpr
-
-    // 初始化上下文配置
-    const ctx: CanvasRenderingContext2D = canvas.getContext('2d')!
-    this.initPageContext(ctx)
-
-    // 缓存上下文
-    this.pageCanvasList!.push(canvas)
-    this.ctxCanvasList!.push(ctx)
-
-    // 设置纸张的边界辅助线
-    // this.marginLine.setMarginLine(ctx, 0)
+    this.drawPage()
   }
 }

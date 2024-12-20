@@ -1,0 +1,74 @@
+/*
+ * @Author: actor
+ * @Date: 2024-10-28 17:24:53
+ * @email: 395593455@qq.com
+ * @LastEditors: actor
+ * @LastEditTime: 2024-12-20 16:30:48
+ * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
+ * @Description: 绘制信息
+ */
+import Editor from '../Editor'
+import { EditorZone } from '../../dataset/enum/Editor'
+
+export class Draw {
+  private editor: Editor
+
+  constructor(editor: Editor) {
+    this.editor = editor
+  }
+
+  public render(payload: any) {
+    let { ctx, headerRenderHeight, bodyRenderHeight, footerRenderHeight, row, startPosition, zone } = payload
+
+    // 判断是否有渲染的面板
+    if (!ctx) return
+
+    // 初始化设置数据
+    let { defaultFontColor } = this.editor.getEditorOption(),
+      offsetX: number = startPosition.bodyOffsetX,
+      offsetY: number = 0,
+      renderHeight: number = 0
+
+    // 判断是绘制的页眉，正文， 还是页脚， 对应的起点Y轴位置是不一样的
+    switch (zone) {
+      case EditorZone.HEADER:
+        renderHeight = headerRenderHeight
+        offsetY = startPosition.headerOffsetY
+        break
+      case EditorZone.BODY:
+        renderHeight = bodyRenderHeight
+        offsetY = startPosition.bodyOffsetY
+        break
+      case EditorZone.FOOTER:
+        renderHeight = footerRenderHeight
+        offsetY = startPosition.footerOffsetY
+        break
+    }
+
+    // 当前行绘制到的宽度
+    let renderWidth = offsetX
+    renderHeight += offsetY
+
+    // 绘制文本
+    row.elementList.forEach((item: any) => {
+      // 跳过换行符
+      if (item.value === '\n') return
+
+      // 绘制内容
+      if (item.type && item.type === 'image') {
+        const img: HTMLImageElement = new Image()
+        img.src = item.url!
+        img.onload = (): void => ctx.drawImage(img, renderWidth, renderHeight, item.width, item.height)
+      } else {
+        ctx.save()
+        // 渲染文字
+        ctx.font = item.style
+        ctx.fillStyle = item.color || defaultFontColor
+        ctx.fillText(item.value, renderWidth, renderHeight + row.height)
+        // 更新当前行绘制到的宽度
+        renderWidth += item.metrics.width
+        ctx.restore()
+      }
+    })
+  }
+}

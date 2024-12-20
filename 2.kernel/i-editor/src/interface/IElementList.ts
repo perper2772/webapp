@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-19 16:31:26
+ * @LastEditTime: 2024-12-20 10:27:12
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IElementList.ts
  * @Description: 编辑画图的数据(canvas的页面内容)
  */
@@ -68,4 +68,9 @@ export interface IElementList {
   body?: IBodyOption // 正文数据
   footer?: IHeaderFooterOption // 页脚数据
   [key: string]: any
+}
+
+export interface IDrawPagePayload {
+  elementList?: IElement[] // elment数据
+  pageNo?: number // 绘制的页数
 }

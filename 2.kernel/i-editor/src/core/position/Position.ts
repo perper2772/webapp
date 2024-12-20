@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-19 17:29:36
+ * @LastEditTime: 2024-12-20 14:37:37
  * @FilePath: \webapp\2.kernel\i-editor\src\core\position\Position.ts
  * @Description: 计算相关的位置
  */
@@ -34,13 +34,13 @@ export class Position {
       height: number = this.size.getHeight(),
       position: IPosition = {
         headerOffsetX: margin.marginLeft!,
-        headerOffsety: 0,
+        headerOffsetY: 0,
         headerHeight: 0,
         bodyOffsetX: margin.marginLeft!,
-        bodyOffsety: 0,
+        bodyOffsetY: 0,
         bodyHeight: 0,
         footerOffsetX: margin.marginLeft!,
-        footerOffsety: 0,
+        footerOffsetY: 0,
         footerHeight: 0,
       }
 
@@ -73,8 +73,8 @@ export class Position {
       if (margin.marginBottom! - minTopBottomMargin! > position.footerHeight) {
         position.footerHeight = margin.marginBottom! - minTopBottomMargin!
       }
-      position.headerOffsety = minTopBottomMargin!
-      position.bodyOffsety = position.headerHeight + minTopBottomMargin!
+      position.headerOffsetY = minTopBottomMargin!
+      position.bodyOffsetY = position.headerHeight + minTopBottomMargin!
 
       // 分页和连页的情况， 正文的高度不再是纸张的高度，最小为纸张高度， 页脚绘制的起始点Y轴发生变化
       if (this.editor.getIsPagingMode()) {
@@ -84,7 +84,7 @@ export class Position {
         // 连页情况
         position.bodyHeight = position.bodyHeight < height ? height : position.bodyHeight
       }
-      position.footerOffsety = minTopBottomMargin! + position.headerHeight + position.bodyHeight
+      position.footerOffsetY = minTopBottomMargin! + position.headerHeight + position.bodyHeight
     }
     return position
   }
