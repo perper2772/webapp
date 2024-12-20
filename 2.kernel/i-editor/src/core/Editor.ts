@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-20 16:32:15
+ * @LastEditTime: 2024-12-20 17:39:20
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -288,6 +288,11 @@ export default class Editor {
     if (isCompute) {
       // 循环处理页眉，正文，页脚的数据
       for (let key in this.elementList) {
+        // 每次再计算的时候， 先把之前计算的清空掉
+        this.elementList[key].rowList = []
+        if (key == EditorZone.BODY) this.elementList[key]!.pageElmentList = []
+
+        // 开始计算
         this.computedRowList.computedRowData({
           isPagingMode,
           innerWidth,
