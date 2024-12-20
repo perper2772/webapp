@@ -31,6 +31,7 @@
       >
         <div
           v-for="(child, index) of toobarDroDownJson"
+          :key="child.name"
           class="toobar-droDown-item fx-row-t pos-rel"
           @mousemove="handleToobarMouseMove(index)"
           @mouseleave="toobarChildActiveIndex = -1"
@@ -49,7 +50,7 @@
             <svg class="icon svg-icon" aria-hidden="true">
               <use :xlink:href="'#icon-edit-a-08'"></use>
             </svg>
-            <span v-if="!isTooltip" class="w-px-max-50 tx-c">{{ child.name }}</span>
+            <span class="w-px-max-50 tx-c">{{ child.name }}</span>
             <span>{{ child.keyboard }}</span>
             <span
               v-if="!!child.type && child.type == ElementType.DROP_DOWN"

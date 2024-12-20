@@ -36,6 +36,5 @@ export default function EditorInstance(container: HTMLElement, tmplData: IEditor
 
     // 初始化编辑器实例
     const inst: Editor = new Editor(container, data)
-    console.log('实例:', inst)
   })
 }
