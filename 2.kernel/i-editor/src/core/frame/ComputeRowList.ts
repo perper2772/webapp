@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-20 17:36:22
+ * @LastEditTime: 2024-12-20 18:19:52
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -32,8 +32,6 @@ export class ComputeRowList {
       defaultFontlineHeight: number = this.size.getDefaultFontlineHeight(), // 默认行高值
       canvas: HTMLCanvasElement = document.createElement('canvas'), // 创建一个临时canvas用来测量文本宽高
       ctx: CanvasRenderingContext2D = canvas.getContext('2d')!
-
-    console.log(22222222, elementList)
 
     // 如果没有处理的数据，则直接返回
     if (!elementList || elementList.length <= 0) return

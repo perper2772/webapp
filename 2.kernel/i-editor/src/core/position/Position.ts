@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-20 14:37:37
+ * @LastEditTime: 2024-12-23 10:04:45
  * @FilePath: \webapp\2.kernel\i-editor\src\core\position\Position.ts
  * @Description: 计算相关的位置
  */
@@ -34,7 +34,7 @@ export class Position {
       height: number = this.size.getHeight(),
       position: IPosition = {
         headerOffsetX: margin.marginLeft!,
-        headerOffsetY: 0,
+        headerOffsetY: minTopBottomMargin!,
         headerHeight: 0,
         bodyOffsetX: margin.marginLeft!,
         bodyOffsetY: 0,
@@ -65,7 +65,7 @@ export class Position {
         }
       }
 
-      // 不管分页还是连页，页眉和页脚占用的高度原则都是一样的, 有没有超过上下设置的边界值， 没有超过则使用上下对应的边界值
+      // 不管分页还是连页，页眉和页脚占用的高度原则都是一样的, 有没有超过上下设置的边界值， 没有超过则使用上下对应的边界值, 超过则使用本身的高度
       // 不管分页还是连页，页眉和正文绘制的起始点Y轴都一样的
       if (margin.marginTop! - minTopBottomMargin! > position.headerHeight) {
         position.headerHeight = margin.marginTop! - minTopBottomMargin!
@@ -73,18 +73,19 @@ export class Position {
       if (margin.marginBottom! - minTopBottomMargin! > position.footerHeight) {
         position.footerHeight = margin.marginBottom! - minTopBottomMargin!
       }
-      position.headerOffsetY = minTopBottomMargin!
       position.bodyOffsetY = position.headerHeight + minTopBottomMargin!
 
-      // 分页和连页的情况， 正文的高度不再是纸张的高度，最小为纸张高度， 页脚绘制的起始点Y轴发生变化
+      // 分页和连页的情况， 正文的高度也是不一样
       if (this.editor.getIsPagingMode()) {
         // 分页情况
-        position.bodyHeight = height - minTopBottomMargin! - position.headerHeight - position.footerHeight
+        position.bodyHeight = height - minTopBottomMargin! * 2 - position.headerHeight - position.footerHeight
       } else {
         // 连页情况
         position.bodyHeight = position.bodyHeight < height ? height : position.bodyHeight
       }
-      position.footerOffsetY = minTopBottomMargin! + position.headerHeight + position.bodyHeight
+
+      // 分页和连页，页脚绘制的起始点Y轴逻辑原则都是一样
+      position.footerOffsetY = height - margin.marginBottom!
     }
     return position
   }

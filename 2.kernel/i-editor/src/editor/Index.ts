@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-17 13:33:02
+ * @LastEditTime: 2024-12-20 18:19:43
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -36,5 +36,6 @@ export default function EditorInstance(container: HTMLElement, tmplData: IEditor
 
     // 初始化编辑器实例
     const inst: Editor = new Editor(container, data)
+    console.log('实例:', inst)
   })
 }
