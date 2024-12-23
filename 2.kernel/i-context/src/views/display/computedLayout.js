@@ -5,6 +5,6 @@ import { computed } from 'vue'
 export const computedLayout = computed(() => {
   const AppStore = useAppStore()
   const AppConfig = computed(() => AppStore.GET_CONFIG())
-
-  return AppConfig.value.layout?.asideShow ? 'p-main-expansion' : 'p-main-collapse'
+  const menuVertical = computed(() => AppStore.GET_CONFIG()?.layout.menuVertical)
+  return menuVertical.value ? (AppConfig.value.layout?.asideShow ? 'p-main-expansion' : 'p-main-collapse') : ''
 })

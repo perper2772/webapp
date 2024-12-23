@@ -286,7 +286,7 @@ APP_GLOBAL.API = {
     'work-menu-delete': '/workMenu/deleteByIds', //工作单元菜单删除
     // 主题和布局配置
     'app-config-query': '/system/appUserSetting/appUserSettingGet',
-    'app-config-save': '/system/appUserSetting/appUserSettingSaveOrUpdate',
+    'app-config-save': '/basis/appUserSetting/appUserSettingSaveOrUpdate',
 
     'message-record-send': '/messageRecord/sendUnMessage',
     'message-record-query-list': '/messageRecord/pageListUnMessage',
@@ -304,7 +304,7 @@ APP_GLOBAL.API = {
 
     'login-out': '/basis/sysUser/sysUserLoginOut', // 登出
     'user-role-query': '/system/sysUser/sysUserGetRoleList', // 查询当前用户角色列表
-    'user-role-login': '/system/sysUser/sysUserChangeDeptLogin', // 切换用户登录
+    'user-role-login': '/basis/sysUser/sysUserChangeDeptLogin', // 切换用户登录
 
     //系统参数
     'parameter-type-list': '/parameterOptionTemplate/getParameterOptionTemplateParameterTypeList',

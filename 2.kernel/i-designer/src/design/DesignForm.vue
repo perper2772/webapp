@@ -50,7 +50,7 @@
       </el-dialog>
 
       <el-dialog v-model="previewVisible" title="预览" :width="800">
-        <ElGenerateForm ref="generateFormRef" v-if="previewVisible" :data="widgetForm" />
+        <generateForm ref="generateFormRef" v-if="previewVisible" :data="widgetForm" />
         <template #footer>
           <el-button @click="handleReset">重置</el-button>
           <el-button type="primary" @click="handleGetData">获取数据</el-button>
@@ -95,7 +95,7 @@
   import ComponentGroup from '../components/ComponentGroup.vue'
   import ElCustomHeader from './CustomHeader.vue'
   import ElWidgetForm from './WidgetForm.vue'
-  import ElGenerateForm from './GenerateForm.vue'
+  import generateForm from './GenerateForm.vue'
   import ElWidgetConfig from './WidgetConfig.vue'
   import ElFormConfig from './FormConfig.vue'
   import * as element from '../config'
@@ -111,7 +111,7 @@
       ComponentGroup,
       CodeEditor,
       ElWidgetForm,
-      ElGenerateForm,
+      generateForm,
       ElWidgetConfig,
       ElFormConfig,
     },

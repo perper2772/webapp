@@ -7,20 +7,22 @@
       <!-- <NoteBar /> -->
       <div class="main">
         <div
+          v-if="menuVertical"
           :class="['main-aside', AppConfig.layout?.asideShow ? 'lay-sider-expansion' : 'lay-sider-colapse']"
-          style="position: absolute; top: 40px; left: 0"
         >
           <side-bar :isCollapse="AppConfig.layout?.asideShow" @targetIcon="targetIcon"></side-bar>
         </div>
-        <div :class="['main-container', AppConfig.layout?.asideShow ? 'lay-expansion-container' : 'lay-colapse-container']">
+        <div
+          :class="[
+            'main-container',
+            menuVertical ? (AppConfig.layout?.asideShow ? 'lay-expansion-container' : 'lay-colapse-container') : '',
+          ]"
+        >
           <tabs-bar></tabs-bar>
           <!-- component 页面 -->
           <div class="main-container-views">
             <router-view v-slot="{ Component, route }">
-              <keep-alive>
-                <view-resolver v-model="route.meta.view" :key="route.name" v-if="route.meta.keepAlive"></view-resolver>
-              </keep-alive>
-              <view-resolver v-model="route.meta.view" :key="route.name" v-if="!route.meta.keepAlive"></view-resolver>
+              <view-resolver :is="component" v-model="route.meta.view" :key="route.name"></view-resolver>
             </router-view>
           </div>
           <!-- 内部弹窗 -->
@@ -83,6 +85,7 @@
   // const refresh = computed(() => ViewStore?.REFRESH_STATUE())
 
   const hiddenHeader = computed(() => sessionStorage.getItem('hiddenHeader'))
+  const menuVertical = computed(() => AppStore.GET_CONFIG()?.layout.menuVertical)
   // reactive 创建响应式对象
   //使用 reactive 时要记得使用 toRefs 保证 reactive  对象属性保持响应性。
   const state = reactive({

@@ -30,6 +30,7 @@ export const message = function (msg: String, type: String = MessageType.success
       type: type,
       duration,
       customClass: 'tip-message-box',
+      grouping: true, // 防止重复提示
       message: `<div>
                   <div class="err-msg-header">提示</div>
                   <div>${msg}</div>

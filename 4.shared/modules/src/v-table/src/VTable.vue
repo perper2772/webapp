@@ -317,10 +317,5 @@
     :deep(.v-group .cell.el-tooltip) {
       padding-left: 13px;
     }
-
-    // .el-input {
-    :deep(.el-input) {
-      width: 100%;
-    }
   }
 </style>

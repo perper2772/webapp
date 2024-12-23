@@ -8,7 +8,6 @@ import { useAppStore, useNoteStore, useSessionStore, useViewStore } from '@e-hit
 import { func } from '@e-hit/shared--utils'
 import { createBaseRouter } from '@e-hit/kernel--i-context'
 import { formatTilte, refreshDirection } from '@e-hit/kernel--i-context'
-import { Editor } from '@e-hit/kernel--i-editor'
 
 // 简单配置  进度条
 // NProgress.inc(0.2)
@@ -23,7 +22,7 @@ const constRouter = [
   {
     path: '/login',
     name: 'login',
-    component: Editor, //Login ViewManager
+    component: Login, //Login ViewManager
   },
   {
     path: '/index',

@@ -268,7 +268,7 @@ const elementList = {
     {
       value: '年',
       italic: true, // 斜体
-      lineHeight: 3, // 行高，倍数
+      lineSpace: 3, // 行高，倍数
     },
     {
       value: '实',
@@ -1087,22 +1087,15 @@ export const tmplJson = {
     header: {
       elementList: elementList.header,
       rowList: [],
-      top: 30,
-      disabled: false,
-      headerHeight: 0,
     },
     body: {
       elementList: elementList.body,
       rowList: [],
       pageElmentList: [],
-      bodyHeight: 0,
     },
     footer: {
       elementList: elementList.footer,
       rowList: [],
-      bottom: 30,
-      disabled: false,
-      footerHeight: 0,
     },
   },
   currentPaper: {
