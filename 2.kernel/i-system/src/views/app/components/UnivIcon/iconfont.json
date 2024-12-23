@@ -6,6 +6,727 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "42863946",
+      "name": "药库汇总查询",
+      "font_class": "yaokuhuizongchaxun",
+      "unicode": "e80a",
+      "unicode_decimal": 59402
+    },
+    {
+      "icon_id": "42863952",
+      "name": "门诊诊次费用分析",
+      "font_class": "menzhenzhencifeiyongfenxi",
+      "unicode": "e80b",
+      "unicode_decimal": 59403
+    },
+    {
+      "icon_id": "42863937",
+      "name": "老HIS检验申请",
+      "font_class": "laoHISjianyanshenqing",
+      "unicode": "e80c",
+      "unicode_decimal": 59404
+    },
+    {
+      "icon_id": "42863938",
+      "name": "通用计费 2",
+      "font_class": "a-tongyongjifei2",
+      "unicode": "e80d",
+      "unicode_decimal": 59405
+    },
+    {
+      "icon_id": "42863965",
+      "name": "全院诊断分析",
+      "font_class": "quanyuanzhenduanfenxi",
+      "unicode": "e7ff",
+      "unicode_decimal": 59391
+    },
+    {
+      "icon_id": "42863959",
+      "name": "门诊收入核算统计",
+      "font_class": "menzhenshouruhesuantongji",
+      "unicode": "e800",
+      "unicode_decimal": 59392
+    },
+    {
+      "icon_id": "42863947",
+      "name": "收费项科目判断",
+      "font_class": "shoufeixiangkemupanduan",
+      "unicode": "e801",
+      "unicode_decimal": 59393
+    },
+    {
+      "icon_id": "42863962",
+      "name": "在院病人费用统计",
+      "font_class": "zaiyuanbingrenfeiyongtongji1",
+      "unicode": "e802",
+      "unicode_decimal": 59394
+    },
+    {
+      "icon_id": "42863948",
+      "name": "煎药费统计",
+      "font_class": "jianyaofeitongji",
+      "unicode": "e803",
+      "unicode_decimal": 59395
+    },
+    {
+      "icon_id": "42863940",
+      "name": "治疗申请单",
+      "font_class": "zhiliaoshenqingdan",
+      "unicode": "e804",
+      "unicode_decimal": 59396
+    },
+    {
+      "icon_id": "42863961",
+      "name": "药房汇总查询",
+      "font_class": "yaofanghuizongchaxun",
+      "unicode": "e805",
+      "unicode_decimal": 59397
+    },
+    {
+      "icon_id": "42863958",
+      "name": "门诊收入汇总统计",
+      "font_class": "menzhenshouruhuizongtongji",
+      "unicode": "e806",
+      "unicode_decimal": 59398
+    },
+    {
+      "icon_id": "42863950",
+      "name": "临床检查确认",
+      "font_class": "linchuangjianchaqueren",
+      "unicode": "e807",
+      "unicode_decimal": 59399
+    },
+    {
+      "icon_id": "42863941",
+      "name": "通用计费记录",
+      "font_class": "tongyongjifeijilu",
+      "unicode": "e808",
+      "unicode_decimal": 59400
+    },
+    {
+      "icon_id": "42863945",
+      "name": "二类精神药品信息台账",
+      "font_class": "erleijingshenyaopinxinxitaizhang",
+      "unicode": "e809",
+      "unicode_decimal": 59401
+    },
+    {
+      "icon_id": "42863963",
+      "name": "支付类型统计",
+      "font_class": "zhifuleixingtongji",
+      "unicode": "e7f5",
+      "unicode_decimal": 59381
+    },
+    {
+      "icon_id": "42863955",
+      "name": "通用计费",
+      "font_class": "tongyongjifei1",
+      "unicode": "e7f6",
+      "unicode_decimal": 59382
+    },
+    {
+      "icon_id": "42863968",
+      "name": "登录日志信息",
+      "font_class": "denglurizhixinxi",
+      "unicode": "e7f7",
+      "unicode_decimal": 59383
+    },
+    {
+      "icon_id": "42863960",
+      "name": "材料库汇总查询",
+      "font_class": "cailiaokuhuizongchaxun",
+      "unicode": "e7f8",
+      "unicode_decimal": 59384
+    },
+    {
+      "icon_id": "42863970",
+      "name": "住院已结病人汇总",
+      "font_class": "zhuyuanyijiebingrenhuizong",
+      "unicode": "e7f9",
+      "unicode_decimal": 59385
+    },
+    {
+      "icon_id": "42863971",
+      "name": "入出院信息统计",
+      "font_class": "ruchuyuanxinxitongji",
+      "unicode": "e7fa",
+      "unicode_decimal": 59386
+    },
+    {
+      "icon_id": "42863943",
+      "name": "检验工作站",
+      "font_class": "jianyangongzuozhan",
+      "unicode": "e7fb",
+      "unicode_decimal": 59387
+    },
+    {
+      "icon_id": "42863951",
+      "name": "危急值管理",
+      "font_class": "weijizhiguanli1",
+      "unicode": "e7fc",
+      "unicode_decimal": 59388
+    },
+    {
+      "icon_id": "42863944",
+      "name": "追溯码信息查询",
+      "font_class": "zhuisumaxinxichaxun",
+      "unicode": "e7fd",
+      "unicode_decimal": 59389
+    },
+    {
+      "icon_id": "42863957",
+      "name": "门诊执行科室病人明细",
+      "font_class": "menzhenzhihangkeshibingrenmingxi",
+      "unicode": "e7fe",
+      "unicode_decimal": 59390
+    },
+    {
+      "icon_id": "42863979",
+      "name": "病区动态信息",
+      "font_class": "bingqudongtaixinxi",
+      "unicode": "e7ea",
+      "unicode_decimal": 59370
+    },
+    {
+      "icon_id": "42863978",
+      "name": "结算收入统计",
+      "font_class": "jiesuanshourutongji",
+      "unicode": "e7eb",
+      "unicode_decimal": 59371
+    },
+    {
+      "icon_id": "42863969",
+      "name": "麻醉一类精神药品处方查询",
+      "font_class": "mazuiyileijingshenyaopinchufangchaxun",
+      "unicode": "e7ec",
+      "unicode_decimal": 59372
+    },
+    {
+      "icon_id": "42863977",
+      "name": "药品",
+      "font_class": "yaopin1",
+      "unicode": "e7ed",
+      "unicode_decimal": 59373
+    },
+    {
+      "icon_id": "42863976",
+      "name": "药品统计报表",
+      "font_class": "yaopintongjibaobiao1",
+      "unicode": "e7ee",
+      "unicode_decimal": 59374
+    },
+    {
+      "icon_id": "42863973",
+      "name": "移动支付查询",
+      "font_class": "yidongzhifuchaxun",
+      "unicode": "e7ef",
+      "unicode_decimal": 59375
+    },
+    {
+      "icon_id": "42863964",
+      "name": "公立医院综合改革部分重点任务",
+      "font_class": "gongliyiyuanzonghegaigebufenzhongdianrenwu",
+      "unicode": "e7f0",
+      "unicode_decimal": 59376
+    },
+    {
+      "icon_id": "42863939",
+      "name": "变更项目统计分类",
+      "font_class": "biangengxiangmutongjifenlei",
+      "unicode": "e7f1",
+      "unicode_decimal": 59377
+    },
+    {
+      "icon_id": "42863956",
+      "name": "门诊收费统计",
+      "font_class": "menzhenshoufeitongji",
+      "unicode": "e7f2",
+      "unicode_decimal": 59378
+    },
+    {
+      "icon_id": "42863966",
+      "name": "统计工具",
+      "font_class": "tongjigongju",
+      "unicode": "e7f3",
+      "unicode_decimal": 59379
+    },
+    {
+      "icon_id": "42863967",
+      "name": "全院手术分析",
+      "font_class": "quanyuanshoushufenxi",
+      "unicode": "e7f4",
+      "unicode_decimal": 59380
+    },
+    {
+      "icon_id": "42863988",
+      "name": "全院病人费用统计",
+      "font_class": "quanyuanbingrenfeiyongtongji",
+      "unicode": "e7e0",
+      "unicode_decimal": 59360
+    },
+    {
+      "icon_id": "42863986",
+      "name": "综合信息",
+      "font_class": "zonghexinxi",
+      "unicode": "e7e1",
+      "unicode_decimal": 59361
+    },
+    {
+      "icon_id": "42863980",
+      "name": "出院已结病人明细",
+      "font_class": "chuyuanyijiebingrenmingxi",
+      "unicode": "e7e2",
+      "unicode_decimal": 59362
+    },
+    {
+      "icon_id": "42863954",
+      "name": "挂号人次综合统计",
+      "font_class": "guahaorencizonghetongji",
+      "unicode": "e7e3",
+      "unicode_decimal": 59363
+    },
+    {
+      "icon_id": "42863987",
+      "name": "全院药品分析",
+      "font_class": "quanyuanyaopinfenxi",
+      "unicode": "e7e4",
+      "unicode_decimal": 59364
+    },
+    {
+      "icon_id": "42863975",
+      "name": "检查项目统计",
+      "font_class": "jianchaxiangmutongji",
+      "unicode": "e7e5",
+      "unicode_decimal": 59365
+    },
+    {
+      "icon_id": "42863985",
+      "name": "全院账单查询",
+      "font_class": "quanyuanzhangdanchaxun",
+      "unicode": "e7e6",
+      "unicode_decimal": 59366
+    },
+    {
+      "icon_id": "42863949",
+      "name": "追溯码管理",
+      "font_class": "zhuisumaguanli",
+      "unicode": "e7e7",
+      "unicode_decimal": 59367
+    },
+    {
+      "icon_id": "42863953",
+      "name": "皮试管理",
+      "font_class": "pishiguanli1",
+      "unicode": "e7e8",
+      "unicode_decimal": 59368
+    },
+    {
+      "icon_id": "42863983",
+      "name": "住院统计报表",
+      "font_class": "zhuyuantongjibaobiao1",
+      "unicode": "e7e9",
+      "unicode_decimal": 59369
+    },
+    {
+      "icon_id": "42863996",
+      "name": "治疗工作站",
+      "font_class": "zhiliaogongzuozhan1",
+      "unicode": "e7d5",
+      "unicode_decimal": 59349
+    },
+    {
+      "icon_id": "42863995",
+      "name": "全院统计报表",
+      "font_class": "quanyuantongjibaobiao1",
+      "unicode": "e7d6",
+      "unicode_decimal": 59350
+    },
+    {
+      "icon_id": "42863994",
+      "name": "临床检查申请工作站",
+      "font_class": "linchuangjianchashenqinggongzuozhan",
+      "unicode": "e7d7",
+      "unicode_decimal": 59351
+    },
+    {
+      "icon_id": "42863991",
+      "name": "全院收入统计",
+      "font_class": "quanyuanshourutongji",
+      "unicode": "e7d8",
+      "unicode_decimal": 59352
+    },
+    {
+      "icon_id": "42863993",
+      "name": "全院费用明细查询",
+      "font_class": "quanyuanfeiyongmingxichaxun",
+      "unicode": "e7d9",
+      "unicode_decimal": 59353
+    },
+    {
+      "icon_id": "42863984",
+      "name": "医保收入汇总",
+      "font_class": "yibaoshouruhuizong",
+      "unicode": "e7da",
+      "unicode_decimal": 59354
+    },
+    {
+      "icon_id": "42863972",
+      "name": "介绍入院人次统计",
+      "font_class": "jieshaoruyuanrencitongji",
+      "unicode": "e7db",
+      "unicode_decimal": 59355
+    },
+    {
+      "icon_id": "42863992",
+      "name": "住院预交金统计",
+      "font_class": "zhuyuanyujiaojintongji",
+      "unicode": "e7dc",
+      "unicode_decimal": 59356
+    },
+    {
+      "icon_id": "42863974",
+      "name": "门诊执行科室汇总",
+      "font_class": "menzhenzhihangkeshihuizong",
+      "unicode": "e7dd",
+      "unicode_decimal": 59357
+    },
+    {
+      "icon_id": "42863990",
+      "name": "门诊统计报表",
+      "font_class": "menzhentongjibaobiao1",
+      "unicode": "e7de",
+      "unicode_decimal": 59358
+    },
+    {
+      "icon_id": "42863989",
+      "name": "患者信息统计",
+      "font_class": "huanzhexinxitongji",
+      "unicode": "e7df",
+      "unicode_decimal": 59359
+    },
+    {
+      "icon_id": "42863999",
+      "name": "在院人数统计",
+      "font_class": "zaiyuanrenshutongji",
+      "unicode": "e7cf",
+      "unicode_decimal": 59343
+    },
+    {
+      "icon_id": "42863998",
+      "name": "全院材料分析",
+      "font_class": "quanyuancailiaofenxi",
+      "unicode": "e7d0",
+      "unicode_decimal": 59344
+    },
+    {
+      "icon_id": "42863997",
+      "name": "财务对账",
+      "font_class": "caiwuduizhang",
+      "unicode": "e7d1",
+      "unicode_decimal": 59345
+    },
+    {
+      "icon_id": "42863982",
+      "name": "新全院账单查询",
+      "font_class": "xinquanyuanzhangdanchaxun",
+      "unicode": "e7d2",
+      "unicode_decimal": 59346
+    },
+    {
+      "icon_id": "42863981",
+      "name": "门诊项目汇总统计",
+      "font_class": "menzhenxiangmuhuizongtongji",
+      "unicode": "e7d3",
+      "unicode_decimal": 59347
+    },
+    {
+      "icon_id": "42863942",
+      "name": "检验申请单",
+      "font_class": "jianyanshenqingdan",
+      "unicode": "e7d4",
+      "unicode_decimal": 59348
+    },
+    {
+      "icon_id": "42864057",
+      "name": "日月结汇总",
+      "font_class": "riyuejiehuizong",
+      "unicode": "e7ce",
+      "unicode_decimal": 59342
+    },
+    {
+      "icon_id": "39986274",
+      "name": "全院统计报表",
+      "font_class": "quanyuantongjibaobiao",
+      "unicode": "e7cb",
+      "unicode_decimal": 59339
+    },
+    {
+      "icon_id": "39986273",
+      "name": "门诊统计报表",
+      "font_class": "menzhentongjibaobiao",
+      "unicode": "e7cc",
+      "unicode_decimal": 59340
+    },
+    {
+      "icon_id": "39986272",
+      "name": "数据统计上报",
+      "font_class": "shujutongjishangbao",
+      "unicode": "e7cd",
+      "unicode_decimal": 59341
+    },
+    {
+      "icon_id": "39986276",
+      "name": "住院统计报表",
+      "font_class": "zhuyuantongjibaobiao",
+      "unicode": "e7c9",
+      "unicode_decimal": 59337
+    },
+    {
+      "icon_id": "39986275",
+      "name": "药品统计报表",
+      "font_class": "yaopintongjibaobiao",
+      "unicode": "e7ca",
+      "unicode_decimal": 59338
+    },
+    {
+      "icon_id": "39030590",
+      "name": "治疗工作站",
+      "font_class": "zhiliaogongzuozhan",
+      "unicode": "e7c0",
+      "unicode_decimal": 59328
+    },
+    {
+      "icon_id": "39030589",
+      "name": "药品医保对照",
+      "font_class": "yaopinyibaoduizhao1",
+      "unicode": "e7c1",
+      "unicode_decimal": 59329
+    },
+    {
+      "icon_id": "39030586",
+      "name": "临床路径查询",
+      "font_class": "linchuanglujingchaxun",
+      "unicode": "e7c2",
+      "unicode_decimal": 59330
+    },
+    {
+      "icon_id": "39030585",
+      "name": "临床路径字典",
+      "font_class": "linchuanglujingzidian",
+      "unicode": "e7c3",
+      "unicode_decimal": 59331
+    },
+    {
+      "icon_id": "39030583",
+      "name": "药品单位",
+      "font_class": "yaopindanwei",
+      "unicode": "e7c4",
+      "unicode_decimal": 59332
+    },
+    {
+      "icon_id": "39030582",
+      "name": "住院退药",
+      "font_class": "zhuyuantuiyao",
+      "unicode": "e7c5",
+      "unicode_decimal": 59333
+    },
+    {
+      "icon_id": "39030577",
+      "name": "材料退货审核",
+      "font_class": "cailiaotuihuoshenhe",
+      "unicode": "e7c6",
+      "unicode_decimal": 59334
+    },
+    {
+      "icon_id": "39030581",
+      "name": "入库汇总",
+      "font_class": "rukuhuizong",
+      "unicode": "e7c7",
+      "unicode_decimal": 59335
+    },
+    {
+      "icon_id": "39030575",
+      "name": "变异原因维护",
+      "font_class": "bianyiyuanyinweihu",
+      "unicode": "e7c8",
+      "unicode_decimal": 59336
+    },
+    {
+      "icon_id": "39030599",
+      "name": "库存效期预警",
+      "font_class": "kucunxiaoqiyujing",
+      "unicode": "e7b3",
+      "unicode_decimal": 59315
+    },
+    {
+      "icon_id": "39030578",
+      "name": "挂号配置",
+      "font_class": "guahaopeizhi1",
+      "unicode": "e7b4",
+      "unicode_decimal": 59316
+    },
+    {
+      "icon_id": "39030598",
+      "name": "医保诊断关联",
+      "font_class": "yibaozhenduanguanlian",
+      "unicode": "e7b5",
+      "unicode_decimal": 59317
+    },
+    {
+      "icon_id": "39030579",
+      "name": "材料接收 2",
+      "font_class": "a-cailiaojieshou2",
+      "unicode": "e7b6",
+      "unicode_decimal": 59318
+    },
+    {
+      "icon_id": "39030576",
+      "name": "临床路径版本维护",
+      "font_class": "linchuanglujingbanbenweihu",
+      "unicode": "e7b7",
+      "unicode_decimal": 59319
+    },
+    {
+      "icon_id": "39030597",
+      "name": "医保收费项目录",
+      "font_class": "yibaoshoufeixiangmulu",
+      "unicode": "e7b8",
+      "unicode_decimal": 59320
+    },
+    {
+      "icon_id": "39030580",
+      "name": "护士手术医嘱",
+      "font_class": "hushishoushuyizhu",
+      "unicode": "e7b9",
+      "unicode_decimal": 59321
+    },
+    {
+      "icon_id": "39030594",
+      "name": "诊疗",
+      "font_class": "zhenliao",
+      "unicode": "e7ba",
+      "unicode_decimal": 59322
+    },
+    {
+      "icon_id": "39030593",
+      "name": "手术医生医嘱",
+      "font_class": "shoushuyishengyizhu",
+      "unicode": "e7bb",
+      "unicode_decimal": 59323
+    },
+    {
+      "icon_id": "39030592",
+      "name": "危急值管理",
+      "font_class": "weijizhiguanli",
+      "unicode": "e7bc",
+      "unicode_decimal": 59324
+    },
+    {
+      "icon_id": "39030588",
+      "name": "护士计费",
+      "font_class": "hushijifei",
+      "unicode": "e7bd",
+      "unicode_decimal": 59325
+    },
+    {
+      "icon_id": "39030591",
+      "name": "住院退药 2",
+      "font_class": "a-zhuyuantuiyao2",
+      "unicode": "e7be",
+      "unicode_decimal": 59326
+    },
+    {
+      "icon_id": "39030587",
+      "name": "材料接收",
+      "font_class": "cailiaojieshou",
+      "unicode": "e7bf",
+      "unicode_decimal": 59327
+    },
+    {
+      "icon_id": "39030607",
+      "name": "转院信息查询",
+      "font_class": "zhuanyuanxinxichaxun",
+      "unicode": "e7a8",
+      "unicode_decimal": 59304
+    },
+    {
+      "icon_id": "39030606",
+      "name": "药品",
+      "font_class": "yaopin",
+      "unicode": "e7a9",
+      "unicode_decimal": 59305
+    },
+    {
+      "icon_id": "39030596",
+      "name": "民族药医保目录",
+      "font_class": "minzuyaoyibaomulu",
+      "unicode": "e7aa",
+      "unicode_decimal": 59306
+    },
+    {
+      "icon_id": "39030600",
+      "name": "出库汇总",
+      "font_class": "chukuhuizong",
+      "unicode": "e7ab",
+      "unicode_decimal": 59307
+    },
+    {
+      "icon_id": "39030605",
+      "name": "人员特慢病备案查询",
+      "font_class": "renyuantemanbingbeianchaxun",
+      "unicode": "e7ac",
+      "unicode_decimal": 59308
+    },
+    {
+      "icon_id": "39030604",
+      "name": "医疗服务项目医保目录",
+      "font_class": "yiliaofuwuxiangmuyibaomulu",
+      "unicode": "e7ad",
+      "unicode_decimal": 59309
+    },
+    {
+      "icon_id": "39030595",
+      "name": "门诊工作站",
+      "font_class": "menzhengongzuozhan",
+      "unicode": "e7ae",
+      "unicode_decimal": 59310
+    },
+    {
+      "icon_id": "39030584",
+      "name": "材料退货",
+      "font_class": "cailiaotuihuo",
+      "unicode": "e7af",
+      "unicode_decimal": 59311
+    },
+    {
+      "icon_id": "39030602",
+      "name": "医保诊断目录",
+      "font_class": "yibaozhenduanmulu",
+      "unicode": "e7b0",
+      "unicode_decimal": 59312
+    },
+    {
+      "icon_id": "39030601",
+      "name": "药库药品库存",
+      "font_class": "yaokuyaopinkucun",
+      "unicode": "e7b1",
+      "unicode_decimal": 59313
+    },
+    {
+      "icon_id": "39030603",
+      "name": "人员特慢病用药记录查询",
+      "font_class": "renyuantemanbingyongyaojiluchaxun",
+      "unicode": "e7b2",
+      "unicode_decimal": 59314
+    },
+    {
+      "icon_id": "39030608",
+      "name": "住院领药单发药",
+      "font_class": "zhuyuanlingyaodanfayao",
+      "unicode": "e7a7",
+      "unicode_decimal": 59303
+    },
+    {
       "icon_id": "38934438",
       "name": "个人预约",
       "font_class": "gerenyuyue",

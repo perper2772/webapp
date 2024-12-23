@@ -57,7 +57,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="菜单图标" prop="menuIcon">
-            <UnivIconOption v-model="state.menuForm.menuIcon" size="16px"></UnivIconOption>
+            <v-icon-option v-model="state.menuForm.menuIcon" size="16px"></v-icon-option>
           </el-form-item>
         </el-col>
         <el-col :span="8">
@@ -100,8 +100,6 @@
 </template>
 
 <script setup>
-  import UnivIconOption from './UnivIcon/UnivIconOption.vue'
-  import UnivIcon from './UnivIcon/UnivIcon.vue'
   import { reactive, computed, getCurrentInstance } from 'vue'
   import { message } from '@e-hit/shared--utils'
 
