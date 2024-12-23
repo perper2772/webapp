@@ -121,7 +121,7 @@
   // import vClickOutside from '@/directive/vClickOutside'
   // import { http, tool } from '@e-hit/shared--utils'
   import { http, tool, initTree, filterTree } from '@e-hit/shared--utils'
-  import { VIcon } from '@e-hit/shared--modules'
+  import { VIcon } from '../../v-icon'
   import { useSlots } from 'vue'
   import vTable from '../../v-table'
 
