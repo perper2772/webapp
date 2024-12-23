@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-20 16:30:48
+ * @LastEditTime: 2024-12-23 18:42:40
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -65,6 +65,12 @@ export class Draw {
         ctx.font = item.style
         ctx.fillStyle = item.color || defaultFontColor
         ctx.fillText(item.value, renderWidth, renderHeight + row.height)
+
+        // 辅助线
+        // ctx.moveTo(75, renderHeight + row.height)
+        // ctx.lineTo(673, renderHeight + row.height)
+        // ctx.stroke()
+
         // 更新当前行绘制到的宽度
         renderWidth += item.metrics.width
         ctx.restore()

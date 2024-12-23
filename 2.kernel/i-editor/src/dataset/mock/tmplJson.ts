@@ -50,6 +50,24 @@ const elementList = {
   ],
   body: [
     {
+      value: '姓',
+    },
+    {
+      value: '名',
+    },
+    {
+      value: '，',
+    },
+    {
+      value: '年',
+    },
+    {
+      value: '龄',
+    },
+    {
+      value: '\n',
+    },
+    {
       value: '标',
       fontSize: 24,
       fontFamily: 'SimSun',
@@ -391,60 +409,6 @@ const elementList = {
       value: '好',
     },
     {
-      value: '好',
-    },
-    {
-      value: '好',
-    },
-    {
-      value: '好',
-    },
-    {
-      value: '好',
-    },
-    {
-      value: '好',
-    },
-    {
-      value: '好',
-    },
-    {
-      value: '好',
-    },
-    {
-      value: '好',
-    },
-    {
-      value: '好',
-    },
-    {
-      value: '好',
-    },
-    {
-      value: '好',
-    },
-    {
-      value: '好',
-    },
-    {
-      value: '好',
-    },
-    {
-      value: '好',
-    },
-    {
-      value: '好',
-    },
-    {
-      value: '好',
-    },
-    {
-      value: '好',
-    },
-    {
-      value: '好',
-    },
-    {
       value: ' ',
     },
     {
@@ -455,33 +419,6 @@ const elementList = {
     },
     {
       value: ' ',
-    },
-    {
-      value: '好',
-    },
-    {
-      value: '好',
-    },
-    {
-      value: '好',
-    },
-    {
-      value: '好',
-    },
-    {
-      value: '好',
-    },
-    {
-      value: '好',
-    },
-    {
-      value: '好',
-    },
-    {
-      value: '好',
-    },
-    {
-      value: '好',
     },
     {
       value: '好',

@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-18 14:47:58
+ * @LastEditTime: 2024-12-23 17:51:47
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -14,11 +14,12 @@
       <div
         v-for="(item, index) of toolBarJson"
         :key="item.name"
-        :class="['toolbar-tabs-item pt-5 pb-3 m-lr-8 cur-ptr', toobarActiveIndex == index ? 'active' : '']"
+        :class="['toolbar-tabs-item pt-5 pb-3 m-lr-8 cur-ptr fx-row-c', toobarActiveIndex == index ? 'active' : '']"
         @click="handleToobarClick(item, index)"
       >
-        <!-- <span :class="'icon iconfont fs-px-14 icon-edit-' + item.icon"></span> -->
-        <span :class="'iconfont fs-px-14 icon-edit-a-08'"></span>
+        <svg class="icon svg-icon" aria-hidden="true" style="width: 14px; height: 14px">
+          <use :xlink:href="'#icon-edit-' + item.icon"></use>
+        </svg>
         <span class="pl-2">{{ item.name }}</span>
       </div>
     </div>
@@ -26,7 +27,7 @@
     <!-- 下拉框二级菜单工具栏 -->
     <Transition name="slide">
       <div
-        :class="['toobar-droDown m-tb-1 m-lr-10 p-all-6 br-all-5 fx-row-str fx-w pos-abs l-pos-px-0 zi-99']"
+        :class="['toobar-droDown m-lr-10 p-all-6 br-all-5 fx-row-str fx-w pos-abs l-pos-px-0 zi-99']"
         v-show="toobarDroDownJson.length > 0"
       >
         <div
@@ -38,38 +39,43 @@
         >
           <div
             :class="[
-              'p-all-5 br-all-4 cur-ptr',
+              'p-all-5 br-all-4 cur-ptr m-lr-2',
               isTooltip ? 'fx-row-c' : 'fx-col-c',
               toobarChildActiveIndex == index ? 'active' : '',
             ]"
             :title="isTooltip ? child.name : ''"
           >
-            <!-- <svg class="icon svg-icon" aria-hidden="true">
+            <svg class="icon svg-icon" aria-hidden="true" :style="isTooltip ? { width: '16px', height: '16px' } : ''">
               <use :xlink:href="'#icon-edit-' + child.icon"></use>
-            </svg> -->
-            <svg class="icon svg-icon" aria-hidden="true">
-              <use :xlink:href="'#icon-edit-a-08'"></use>
             </svg>
-            <span class="w-px-max-50 tx-c">{{ child.name }}</span>
+            <span v-if="!isTooltip" class="w-px-max-50 tx-c">{{ child.name }}</span>
             <span>{{ child.keyboard }}</span>
-            <span
+            <svg
               v-if="!!child.type && child.type == ElementType.DROP_DOWN"
-              :class="['icon iconfont arrow fs-px-8 icon-edit-arrowBottom', isTooltip ? 'ml-5' : '']"
-            ></span>
+              :class="['icon svg-icon', isTooltip ? 'ml-5' : '']"
+              aria-hidden="true"
+              style="width: 10px; height: 10px"
+            >
+              <use xlink:href="#icon-edit-arrowBottom"></use>
+            </svg>
           </div>
           <span v-if="!!child.isRightPartLine" class="right-colLine w-px-1 h-pct-100 m-lr-5"></span>
         </div>
 
         <!-- 右侧关闭按钮 -->
-        <span
-          class="icon iconfont icon-edit-close fs-px-12 pos-abs r-pos-px-5 t-pos-px-5 cur-ptr"
+        <svg
+          class="icon svg-icon icon-edit-close pos-abs r-pos-px-5 t-pos-px-5 cur-ptr"
+          aria-hidden="true"
+          style="width: 14px; height: 14px"
           @click="
             () => {
               toobarDroDownJson = []
               toobarActiveIndex = -1
             }
           "
-        ></span>
+        >
+          <use xlink:href="#icon-edit-close"></use>
+        </svg>
       </div>
     </Transition>
   </div>
@@ -110,6 +116,9 @@
     .toolbar-tabs-item {
       border-bottom: 2px solid transparent;
       &.active {
+        border-color: var(--lightBlue);
+      }
+      &:hover {
         border-color: var(--lightBlue);
       }
     }

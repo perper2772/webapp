@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 17:04:45
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-19 15:30:27
+ * @LastEditTime: 2024-12-23 14:39:41
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\Editor.ts
  * @Description: 编辑器默认的配置数据
  */
@@ -24,7 +24,7 @@ export const editorOption: IEditorOption = {
   defaultFontFamily: '宋体', // 宋体
   defaultFontSize: 16, // 字体大小
   defaultFontlineHeight: 16, // 默认行高(此时的行高距是：1)
-  defaultFontlineSpace: 1.5, // 默认行高距
+  defaultFontlineSpace: 2, // 默认行高距
   minFontSize: 5, // 最小字号
   maxFontSize: 72, // 最大字号
   currentPaper: CUR_PAPER, // 纸张配置(纸张的变价)

@@ -3,7 +3,7 @@
  * @Date: 2024-12-09 11:58:12
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-13 17:50:14
+ * @LastEditTime: 2024-12-23 16:56:43
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\enum\IconClass.ts
  * @Description: 图标数据
  */
@@ -13,7 +13,7 @@ export enum IconClass {
   SAVE = 'save', // 保存
   FILE = 'file', // 文件
   TEMPLATE = 'template', // 选择模版
-  EDIT = 'Edit', // 编辑
+  EDIT = 'edit', // 编辑
   NEW_ADD_TEMPLATE = 'newAddTemplate', // 新建模板
   REMOVE_TEMPLATE = 'removeTemplate', // 删除模板
   PAPER_SIZE = 'paperSize', // 纸张大小
@@ -83,7 +83,7 @@ export enum IconClass {
   FETAL_HEART = 'fetalHeart', //  胎心位置
   MENSTRUAL = 'menstrual', //  月经史
   TOOTH = 'tooth', //  牙位图
-  DATE = 'date', //  日器
+  DATE = 'date', //  日期
   SIGNATURE = 'signature', //  签名
   RADIO = 'radio', // 单选框
   CHECKBOX = 'checkBox', // 复选框
@@ -91,7 +91,7 @@ export enum IconClass {
 
   DISORDER_SQUARE_DOT_LIST = 'disorderSquareDotList', // 无序方点列表
   DISORDER_HOLLOW_SQUARE_DOT_LIST = 'disorderHollowSquareDotList', // 无序空心方点列表
-  DISORDER_DOT_LIST = 'disorderDotList', // 无序圆点点列表
+  DISORDER_DOT_LIST = 'disorderDotList', // 无序圆点列表
   DISORDER_HOLLOW_DOT_LIST = 'disorderHollowDotList', // 无序空心圆点列表
   ORDER_LETTER_LIST = 'orderLetterList', // 字母有序列表
   ORDER_NUMBER_LIST = 'orderNumberList', // 数字有序列表

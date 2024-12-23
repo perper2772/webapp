@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-20 18:19:52
+ * @LastEditTime: 2024-12-23 18:28:40
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -39,27 +39,29 @@ export class ComputeRowList {
     // 初始化每一行的数据
     rowList.push({
       width: 0, // 行的宽度
-      height: 0, // 行的高度
+      height: 0, // 行的高度（高度以当前行最大文本信息测量的高度为准）
       elementList: [], // 行对应的文本信息
     })
 
     // 循环文本信息进行计算处理
     for (let i: number = 0; i < elementList!.length; i++) {
       let element: IElement = elementList[i],
-        curRow: IRowList = rowList[rowList.length - 1],
-        rowHeight: number = defaultFontlineHeight * (element.lineSpace || defaultFontlineSpace!),
-        fontSize: number = element.fontSize! || defaultFontSize!,
-        style: string = this.editor.getFontStr(element)
+        curRow: IRowList = rowList[rowList.length - 1], // 需要计算设置当前行的文本信息
+        rowHeight: number = defaultFontlineHeight * (element.lineSpace || defaultFontlineSpace!), // 当前元素的高度(记录计算比较，以当前行最大的元素计算出来的高度为当前行的高度)
+        fontSize: number = element.fontSize! || defaultFontSize!, // 当前元素的字体大小
+        style: string = this.editor.getFontStr(element) // 当前元素的样式
 
       // 设置文本样式
       ctx.font = style
 
       // 获取测量的文本信息
+      console.log(11111111, element)
       let measureText: IMetrics = this.size.measureText(ctx, element),
         metrics: IMetrics = {
           ...measureText,
-          width: measureText.width! * scale! || measureText.width,
+          width: measureText.width! || measureText.width,
           height: (element.actualSize! || fontSize!) * scale! || measureText.height,
+          // height: measureText.height,
         }
       element.metrics = metrics
       element.style = style
