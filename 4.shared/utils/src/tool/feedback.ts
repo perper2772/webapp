@@ -1,4 +1,6 @@
 import { ElMessageBox, ElMessage, ElNotification } from 'element-plus'
+import { VMessage } from '../../../modules/src/message'
+import { useGlobalStore } from '@e-hit/shared--stores'
 
 export enum MessageType {
   success = 'success',
@@ -12,29 +14,29 @@ interface MessageParams {
   type?: MessageType
 }
 
-export const message = function (msg: String, type: String = MessageType.success) {
+export const message = function (msg: String, type: String = MessageType.success, errorInfo: any = {}) {
   // 成功时默认显示3秒，失败时手动关闭
   const duration = type === MessageType.success ? 3000 : 0
 
   if (type === MessageType.success || type === MessageType.info) {
-    ElMessage({
+    return ElMessage({
       type: type,
       dangerouslyUseHTMLString: true,
-      customClass: 'tip-message-box',
       message: `${msg}`,
     })
   } else {
-    ElMessage({
+    const globStore = useGlobalStore()
+    globStore.ADDMSGINFO({ msg: msg, info: errorInfo })
+
+    return VMessage({
       showClose: true,
       dangerouslyUseHTMLString: true,
       type: type,
       duration,
-      customClass: 'tip-message-box',
       grouping: true, // 防止重复提示
-      message: `<div>
-                  <div class="err-msg-header">提示</div>
-                  <div>${msg}</div>
-                </div>`,
+      icon: '',
+      message: `${msg}`,
+      messageList: globStore.GETMSGINFO(),
     })
   }
 }
