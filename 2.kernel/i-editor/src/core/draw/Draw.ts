@@ -3,18 +3,20 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-23 18:42:40
+ * @LastEditTime: 2024-12-24 15:06:13
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
 import Editor from '../Editor'
+import { Size } from '../frame/Size'
 import { EditorZone } from '../../dataset/enum/Editor'
 
 export class Draw {
   private editor: Editor
+  private size: Size
 
   constructor(editor: Editor) {
-    this.editor = editor
+    ;(this.editor = editor), (this.size = editor.getSize())
   }
 
   public render(payload: any) {
@@ -24,7 +26,7 @@ export class Draw {
     if (!ctx) return
 
     // 初始化设置数据
-    let { defaultFontColor } = this.editor.getEditorOption(),
+    let { defaultFontColor } = this.size.getScaleEditorOption(),
       offsetX: number = startPosition.bodyOffsetX,
       offsetY: number = 0,
       renderHeight: number = 0

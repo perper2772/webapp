@@ -3,8 +3,8 @@
  * @Date: 2024-10-14 16:45:31
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-11-05 11:02:19
- * @FilePath: \my-canvas-editor\src\editor\interface\IPaperConfig.ts
+ * @LastEditTime: 2024-12-24 13:44:50
+ * @FilePath: \webapp\2.kernel\i-editor\src\interface\IPaperConfig.ts
  * @Description: 纸张配置
  */
 import { ILabelValue, IConstant } from './ICommon'
@@ -17,12 +17,12 @@ export interface IPaperOption extends ILabelValue, IConstant {
 }
 
 export interface ICurrentPaper extends IPaperOption {
-  direction: ILabelValue // 纵横向
-  margin: IPaperOption // 边距值
+  direction?: ILabelValue // 纵横向
+  margin?: IPaperOption // 边距值
   // headerHeight: number                                     // 页眉高度
   // footerHeight: number                                     // 页脚高度
-  headerMaxHeight: number // 页眉最大高度
-  footerMaxHeight: number // 页脚最大高度
+  headerMaxHeight?: number // 页眉最大高度
+  footerMaxHeight?: number // 页脚最大高度
 }
 
 export interface IPaperConfig {

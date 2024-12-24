@@ -3,13 +3,12 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-24 11:10:42
+ * @LastEditTime: 2024-12-24 14:52:27
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
 import Editor from '../Editor'
 import { Size } from './Size'
-import { IEditorConfig } from '../../interface/IEditor'
 import { IComputeRowList } from '../../interface/IDraw'
 import { IElement, IRowList, IMetrics } from '../../interface/IElementList'
 
@@ -27,9 +26,7 @@ export class ComputeRowList {
    */
   public computedRowData(payload: IComputeRowList) {
     let { innerWidth, elementList, rowList } = payload,
-      editorOption: IEditorConfig = this.editor.getEditorOption(), // 配置项
-      { defaultFontlineSpace, defaultFontSize, scale } = editorOption,
-      defaultFontlineHeight: number = this.size.getDefaultFontlineHeight() // 默认行高值
+      { defaultFontlineSpace, defaultFontSize, defaultFontlineHeight } = this.size.getScaleEditorOption()
 
     // 创建一个临时canvas用来测量文本信息
     let canvas: HTMLCanvasElement = document.createElement('canvas'),
@@ -56,7 +53,7 @@ export class ComputeRowList {
     for (let i: number = 0; i < elementList!.length; i++) {
       let element: IElement = elementList[i],
         curRow: IRowList = rowList[rowList.length - 1], // 需要计算设置当前行的文本信息
-        rowHeight: number = defaultFontlineHeight * (element.lineSpace || defaultFontlineSpace!), // 当前元素的高度(记录计算比较，以当前行最大的元素计算出来的高度为当前行的高度)
+        rowHeight: number = defaultFontlineHeight! * (element.lineSpace || defaultFontlineSpace!), // 当前元素的高度(记录计算比较，以当前行最大的元素计算出来的高度为当前行的高度)
         fontSize: number = element.fontSize! || defaultFontSize!, // 当前元素的字体大小
         style: string = this.editor.getFontStr(element) // 当前元素的样式
 
@@ -66,9 +63,9 @@ export class ComputeRowList {
       // 获取测量的文本信息
       let measureText: IMetrics = this.size.measureText(ctx, element),
         { width, height } = measureText, // 返回的是scale放大或者缩小下行间距为1的宽高度
-        ascentOrDescent: number = (rowHeight - defaultFontlineHeight) / 2 // 上升和下降的值
+        ascentOrDescent: number = (rowHeight - defaultFontlineHeight!) / 2 // 上升和下降的值
 
-      console.log(11111111, element, measureText)
+      // console.log(11111111, element, measureText)
       let metrics: IMetrics = {
         ...measureText,
         width: measureText.width!,

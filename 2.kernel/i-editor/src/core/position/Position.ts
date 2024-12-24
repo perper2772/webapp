@@ -3,13 +3,14 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-24 11:29:37
+ * @LastEditTime: 2024-12-24 15:01:29
  * @FilePath: \webapp\2.kernel\i-editor\src\core\position\Position.ts
- * @Description: 计算相关的位置
+ * @Description: 计算相关的位置以及配置变化
  */
 import Editor from '../Editor'
 import { Size } from '../frame/Size'
 import { IElementList, IRowList } from '../../interface/IElementList'
+import { IEditorOption } from '../../interface/IEditor'
 import { IPaperOption } from '../../interface/IPaperConfig'
 import { IPosition } from '../../interface/IPosition'
 import { EditorZone } from '../../dataset/enum/Editor'
@@ -20,22 +21,22 @@ export class Position {
   private size: Size
 
   constructor(editor: Editor) {
-    ;(this.editor = editor), (this.elementList = this.editor.getElementList())
-    this.size = editor.getSize()
+    ;(this.editor = editor), (this.elementList = this.editor.getElementList()), (this.size = editor.getSize())
   }
 
   /**
    * 页眉，正文，页脚 开始绘制的起点位置
    */
   public startPosition() {
-    let { minTopBottomMargin, currentPaper, scale } = this.editor.getEditorOption(),
-      elementList: IElementList = this.elementList,
+    let elementList: IElementList = this.elementList,
+      editorOption: IEditorOption = this.size.getScaleEditorOption(),
+      { minTopBottomMargin, currentPaper } = editorOption,
       margin: IPaperOption = currentPaper?.margin!,
       height: number = this.size.getHeight(),
-      offsetX: number = margin.marginLeft! * scale!,
+      offsetX: number = margin.marginLeft!,
       position: IPosition = {
         headerOffsetX: offsetX,
-        headerOffsetY: minTopBottomMargin! * scale!,
+        headerOffsetY: minTopBottomMargin!,
         headerHeight: 0,
         bodyOffsetX: offsetX,
         bodyOffsetY: 0,
@@ -68,25 +69,25 @@ export class Position {
 
       // 不管分页还是连页，页眉和页脚占用的高度原则都是一样的, 有没有超过上下设置的边界值， 没有超过则使用上下对应的边界值, 超过则使用本身的高度
       // 不管分页还是连页，页眉和正文绘制的起始点Y轴都一样的
-      if (margin.marginTop! * scale! - minTopBottomMargin! * scale! > position.headerHeight) {
-        position.headerHeight = margin.marginTop! * scale! - minTopBottomMargin! * scale!
+      if (margin.marginTop! - minTopBottomMargin! > position.headerHeight) {
+        position.headerHeight = margin.marginTop! - minTopBottomMargin!
       }
-      if (margin.marginBottom! * scale! - minTopBottomMargin! * scale! > position.footerHeight) {
-        position.footerHeight = margin.marginBottom! * scale! - minTopBottomMargin! * scale!
+      if (margin.marginBottom! - minTopBottomMargin! > position.footerHeight) {
+        position.footerHeight = margin.marginBottom! - minTopBottomMargin!
       }
-      position.bodyOffsetY = position.headerHeight + minTopBottomMargin! * scale!
+      position.bodyOffsetY = position.headerHeight + minTopBottomMargin!
 
       // 分页和连页的情况， 正文的高度也是不一样
       if (this.editor.getIsPagingMode()) {
         // 分页情况
-        position.bodyHeight = height - minTopBottomMargin! * scale! * 2 - position.headerHeight - position.footerHeight
+        position.bodyHeight = height - minTopBottomMargin! * 2 - position.headerHeight - position.footerHeight
       } else {
         // 连页情况
         position.bodyHeight = position.bodyHeight < height ? height : position.bodyHeight
       }
 
       // 分页和连页，页脚绘制的起始点Y轴逻辑原则都是一样
-      position.footerOffsetY = height - margin.marginBottom! * scale!
+      position.footerOffsetY = height - margin.marginBottom!
     }
     return position
   }
