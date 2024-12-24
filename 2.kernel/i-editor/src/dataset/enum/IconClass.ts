@@ -3,7 +3,7 @@
  * @Date: 2024-12-09 11:58:12
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-24 09:13:27
+ * @LastEditTime: 2024-12-24 09:19:40
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\enum\IconClass.ts
  * @Description: 图标数据
  */
@@ -90,6 +90,7 @@ export enum IconClass {
   RADIO = 'radio', // 单选框
   CHECKBOX = 'checkBox', // 复选框
   PICTURE = 'picture', // 图片
+  PART_LINE = 'partLine', // 分割线
 
   DISORDER_SQUARE_DOT_LIST = 'disorderSquareDotList', // 无序方点列表
   DISORDER_HOLLOW_SQUARE_DOT_LIST = 'disorderHollowSquareDotList', // 无序空心方点列表
@@ -141,7 +142,6 @@ export enum IconClass {
   CHECKBOX_LIST = 'checkBoxList', // 复选框列表
   REDIOBOX_LIST = 'radioboxList', // 单选选框列表
 
-  PART_LINE = 'partLine', // 分割线
   HYPER_LINK = 'hyperlink', // 超链接
   FULL_SCREEN = 'fullScreen', // 全屏
   EXIT_FULL_SCREEN = 'exitFullScreen', // 退出全屏
