@@ -35,7 +35,7 @@
 </template>
 <script setup>
   import { useSlots, reactive, onMounted, watch } from 'vue'
-  import { VIcon } from '@e-hit/shared--modules'
+  import { VIcon } from '../../v-icon'
   import FigureCard from './FigureCard.vue'
   const props = defineProps({
     width: {
