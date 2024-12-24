@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-23 18:28:40
+ * @LastEditTime: 2024-12-24 11:10:42
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -29,9 +29,16 @@ export class ComputeRowList {
     let { innerWidth, elementList, rowList } = payload,
       editorOption: IEditorConfig = this.editor.getEditorOption(), // 配置项
       { defaultFontlineSpace, defaultFontSize, scale } = editorOption,
-      defaultFontlineHeight: number = this.size.getDefaultFontlineHeight(), // 默认行高值
-      canvas: HTMLCanvasElement = document.createElement('canvas'), // 创建一个临时canvas用来测量文本宽高
-      ctx: CanvasRenderingContext2D = canvas.getContext('2d')!
+      defaultFontlineHeight: number = this.size.getDefaultFontlineHeight() // 默认行高值
+
+    // 创建一个临时canvas用来测量文本信息
+    let canvas: HTMLCanvasElement = document.createElement('canvas'),
+      cWidth: number = this.size.getWidth(),
+      cHeight: number = this.size.getHeight(),
+      dpr: number = this.size.getPagePixelRatio()
+    canvas.width = cWidth * dpr
+    canvas.height = cHeight * dpr
+    let ctx: CanvasRenderingContext2D = canvas.getContext('2d')!
 
     // 如果没有处理的数据，则直接返回
     if (!elementList || elementList.length <= 0) return
@@ -40,6 +47,8 @@ export class ComputeRowList {
     rowList.push({
       width: 0, // 行的宽度
       height: 0, // 行的高度（高度以当前行最大文本信息测量的高度为准）
+      ascent: 0, // 上升的值
+      descent: 0, // 下降的值
       elementList: [], // 行对应的文本信息
     })
 
@@ -55,14 +64,18 @@ export class ComputeRowList {
       ctx.font = style
 
       // 获取测量的文本信息
-      console.log(11111111, element)
       let measureText: IMetrics = this.size.measureText(ctx, element),
-        metrics: IMetrics = {
-          ...measureText,
-          width: measureText.width! || measureText.width,
-          height: (element.actualSize! || fontSize!) * scale! || measureText.height,
-          // height: measureText.height,
-        }
+        { width, height } = measureText, // 返回的是scale放大或者缩小下行间距为1的宽高度
+        ascentOrDescent: number = (rowHeight - defaultFontlineHeight) / 2 // 上升和下降的值
+
+      console.log(11111111, element, measureText)
+      let metrics: IMetrics = {
+        ...measureText,
+        width: measureText.width!,
+        height: measureText.height!,
+        ascent: ascentOrDescent,
+        descent: ascentOrDescent,
+      }
       element.metrics = metrics
       element.style = style
 

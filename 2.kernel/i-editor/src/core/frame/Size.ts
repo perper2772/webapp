@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-19 16:16:28
+ * @LastEditTime: 2024-12-24 10:00:22
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\Size.ts
  * @Description: 计算相关的大小比例
  */
@@ -95,6 +95,7 @@ export class Size {
 
   /**
    * 返回测量文本相关的数据
+   * 测量的是scale放大或者缩小下行间距为1的相关测量数据
    */
   public measureText(ctx: CanvasRenderingContext2D, element: IElement): IMetrics {
     const textMetrics: TextMetrics = ctx.measureText(element.value as any)

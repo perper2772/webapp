@@ -27,15 +27,15 @@ export class MarginLine {
    * 设置纸张边界辅助线
    */
   public setMarginLine(ctx: CanvasRenderingContext2D, pageNo: number) {
-    const { marginIndicatorColor, currentPaper } = this.editorOption,
+    const { marginIndicatorColor, currentPaper, scale } = this.editorOption,
       marginIndicatorSize: number = this.size.getMarginIndicatorSize(),
       width: number = this.size.getWidth(),
       height: number = this.editor.getIsPagingMode() ? this.size.getHeight() : this.editor.getCanvasHeight(pageNo),
       margins: IPaperOption = currentPaper?.margin!,
-      leftTopPoint: [number, number] = [margins.marginLeft!, margins.marginTop!],
-      rightTopPoint: [number, number] = [width - margins.marginRight!, margins.marginTop!],
-      leftBottomPoint: [number, number] = [margins.marginLeft!, height - margins.marginBottom!],
-      rightBottomPoint: [number, number] = [width - margins.marginRight!, height - margins.marginBottom!]
+      leftTopPoint: [number, number] = [margins.marginLeft! * scale!, margins.marginTop! * scale!],
+      rightTopPoint: [number, number] = [width - margins.marginRight! * scale!, margins.marginTop! * scale!],
+      leftBottomPoint: [number, number] = [margins.marginLeft! * scale!, height - margins.marginBottom! * scale!],
+      rightBottomPoint: [number, number] = [width - margins.marginRight! * scale!, height - margins.marginBottom! * scale!]
 
     ctx.save()
     ctx.translate(0.5, 0.5)

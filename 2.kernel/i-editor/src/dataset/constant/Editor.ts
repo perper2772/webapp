@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 17:04:45
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-23 14:39:41
+ * @LastEditTime: 2024-12-24 11:18:21
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\Editor.ts
  * @Description: 编辑器默认的配置数据
  */

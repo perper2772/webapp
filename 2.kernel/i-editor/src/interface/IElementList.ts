@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-23 11:39:59
+ * @LastEditTime: 2024-12-24 10:15:48
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IElementList.ts
  * @Description: 编辑画图的数据(canvas的页面内容)
  */
@@ -13,7 +13,12 @@ type Base64Image = any & {
   isBase64Image: true
 }
 
-export interface IMetrics extends IWidthHeight {
+export interface IAscentAndDescent {
+  ascent?: number // 上升的距离（文本顶部到行框顶部的距离）
+  descent?: number // 上降的距离（文本底部到行框底部的距离）
+}
+
+export interface IMetrics extends IWidthHeight, IAscentAndDescent {
   fontBoundingBoxAscent?: number // 文本基线到行框最顶部的距离
   fontBoundingBoxDescent?: number // 文本基线到行框最底部的距离
   actualBoundingBoxAscent?: number // 文本基线到顶线的距离
@@ -22,7 +27,7 @@ export interface IMetrics extends IWidthHeight {
   actualBoundingBoxRight?: number // 水平对齐方式的对齐点到行框最右边的距离
 }
 
-export interface IElement extends IWidthHeight {
+export interface IElement extends IWidthHeight, IAscentAndDescent {
   id?: number | string // 节点element的Id
   value?: string | number // el的value
   fontFamily?: string // 字体
