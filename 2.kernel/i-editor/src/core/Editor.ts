@@ -3,11 +3,11 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-20 17:39:20
+ * @LastEditTime: 2024-12-24 14:58:48
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
-import { IEditorConfig } from '../interface/IEditor'
+import { IEditorConfig, IEditorOption } from '../interface/IEditor'
 import { IElement, IElementList, IRowList } from '../interface/IElementList'
 import { IDrawOption } from '../interface/IDraw'
 import { MarginLine } from './frame/MarginLine'
@@ -24,7 +24,7 @@ import { IPosition } from '../interface/IPosition'
 export default class Editor {
   private container: HTMLElement
   private elementList: IElementList
-  private editorOption: IEditorConfig
+  private editorOption: IEditorOption
   private pageCanvasList: HTMLCanvasElement[]
   private ctxCanvasList: CanvasRenderingContext2D[]
   private size: Size
@@ -67,13 +67,6 @@ export default class Editor {
       isSetCursor: false,
       isFirstRender: true,
     })
-  }
-
-  /**
-   * 返回编辑器的配置项
-   */
-  public getEditorOption(): IEditorConfig {
-    return this.editorOption
   }
 
   /**
@@ -174,7 +167,7 @@ export default class Editor {
     const size: Size = this.size,
       width: number = size.getWidth(),
       height: number = size.getHeight(),
-      pageGap: number = size.getPageGap(),
+      pageGap: number = size.getScaleEditorOption().pageGap!,
       canvas: HTMLCanvasElement = document.createElement('canvas')
 
     // 设置canvas相关属性
