@@ -3,7 +3,7 @@
  * @Date: 2024-12-09 11:58:12
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-23 16:56:43
+ * @LastEditTime: 2024-12-24 09:13:27
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\enum\IconClass.ts
  * @Description: 图标数据
  */
@@ -24,6 +24,8 @@ export enum IconClass {
   PAGE_MARGIN = 'pageMargin', // 页边距
   PAPE_HEADER = 'pageHeader', // 页眉
   PAPE_FOOTER = 'pageFooter', // 页脚
+  FEATURE = 'feature', // 功能
+  EXPRESSION = 'medicalExpression', // 医学表达式
 
   TABLE = 'table', // 表格
   DELETE_TABLE = 'deleteTable', // 删除表格
@@ -110,6 +112,7 @@ export enum IconClass {
   FONT_ADD = 'fontAdd', // 字体增大
   FONT_BACKGROUND_COLOR = 'fontBackgroundColor', // 字体背景色
   FONT_BOLD = 'fontBold', // 字体加粗
+  FONT_ITALIC = 'fontItalic', // 字体斜体
   FONT_SUBSCRIPT = 'fontSubscript', // 字体下标
   FONT_SUPERSCRIPT = 'fontSuperscript', // 字体上标
   FONT_UNDERLINE = 'fontUnderline', // 字体下划线
@@ -128,8 +131,6 @@ export enum IconClass {
   CLEAR = 'clear', // 清空
 
   // 未制作的图标-------------------
-  FEATURE = 'feature', // /功能
-  EXPRESSION = 'medicalExpression', // 医学表达式
   IMPORT_EXPORT = 'importExport', // 导入导出
   PAGE_LAYOUT = 'pageLayout', // 页面布局
 
@@ -137,7 +138,6 @@ export enum IconClass {
   TABLE_VERTICAL_BOTTOM = 'tableVerticalBottom', // 表格底端对齐
   TABLE_VERTICAL_CENTER = 'tableVerticalCenter', // 表格垂直居中对齐
 
-  FONT_ITALIC = 'fontItalic', // 字体斜体
   CHECKBOX_LIST = 'checkBoxList', // 复选框列表
   REDIOBOX_LIST = 'radioboxList', // 单选选框列表
 

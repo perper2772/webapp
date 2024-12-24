@@ -6,6 +6,27 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "42911013",
+      "name": "字体斜体",
+      "font_class": "fontItalic",
+      "unicode": "e784",
+      "unicode_decimal": 59268
+    },
+    {
+      "icon_id": "42911014",
+      "name": "医学表达式",
+      "font_class": "medicalExpression",
+      "unicode": "e783",
+      "unicode_decimal": 59267
+    },
+    {
+      "icon_id": "42911015",
+      "name": "功能",
+      "font_class": "feature",
+      "unicode": "e782",
+      "unicode_decimal": 59266
+    },
+    {
       "icon_id": "42901839",
       "name": "预览PDF",
       "font_class": "viewPdf",

@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:03:28
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-23 17:53:15
+ * @LastEditTime: 2024-12-24 09:17:06
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\editorToolBarJson.ts
  * @Description:
  */
@@ -258,7 +258,7 @@ export const editorToolBarJson: IEditorToolBar[] = [
   },
   {
     name: '功能',
-    icon: IconClass.INSERT_CONTROL,
+    icon: IconClass.FEATURE,
     type: ElementType.CONTROL,
     children: [
       {
