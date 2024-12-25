@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-24 10:15:48
+ * @LastEditTime: 2024-12-25 11:53:38
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IElementList.ts
  * @Description: 编辑画图的数据(canvas的页面内容)
  */
@@ -15,7 +15,7 @@ type Base64Image = any & {
 
 export interface IAscentAndDescent {
   ascent?: number // 上升的距离（文本顶部到行框顶部的距离）
-  descent?: number // 上降的距离（文本底部到行框底部的距离）
+  descent?: number // 下降的距离（文本底部到行框底部的距离）
 }
 
 export interface IMetrics extends IWidthHeight, IAscentAndDescent {
@@ -51,7 +51,7 @@ export interface IElement extends IWidthHeight, IAscentAndDescent {
   trList?: any // 表格的行内容
 }
 
-export interface IRowList extends IWidthHeight {
+export interface IRowList extends IWidthHeight, IAscentAndDescent {
   elementList?: IElement[] // elment数据
   // originHeight?: number // 应用行高的原始高度
   // descent?: number // 以字体的大小计算当前行高文本顶部到行框顶部的距离和文本底部部到行框底部的距离

@@ -6322,11 +6322,7 @@ function guid$1(a, t) {
  */
 let activePinia
 const setActivePinia = (a) => (activePinia = a),
-  piniaSymbol =
-    process.env.NODE_ENV !== 'production'
-      ? Symbol('pinia')
-      : /* istanbul ignore next */
-        Symbol()
+  piniaSymbol = process.env.NODE_ENV !== 'production' ? Symbol('pinia') : /* istanbul ignore next */ Symbol()
 function isPlainObject$1(a) {
   return a && typeof a == 'object' && Object.prototype.toString.call(a) === '[object Object]' && typeof a.toJSON != 'function'
 }
@@ -6373,10 +6369,7 @@ function mergeReactiveObjects(a, t) {
   }
   return a
 }
-process.env.NODE_ENV !== 'production'
-  ? Symbol('pinia:skipHydration')
-  : /* istanbul ignore next */
-    Symbol()
+process.env.NODE_ENV !== 'production' ? Symbol('pinia:skipHydration') : /* istanbul ignore next */ Symbol()
 const { assign: assign$1 } = Object
 function isComputed(a) {
   return !!(isRef(a) && a.effect)

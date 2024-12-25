@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-24 14:58:48
+ * @LastEditTime: 2024-12-25 16:42:46
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -131,10 +131,10 @@ export default class Editor {
    * 返回对应节点的样式字符串
    */
   public getFontStr(el: IElement): string {
-    const { defaultFontSize, defaultFontFamily, scale } = this.editorOption,
+    const { defaultFontSize, defaultFontFamily, scale } = this.size.getScaleEditorOption(),
       font: string = el.fontFamily || defaultFontFamily!,
-      size: number = el.fontSize || defaultFontSize!
-    return `${el.italic ? 'italic ' : ''}${el.bold ? 'bold ' : ''}${size * scale!}px ${font}`
+      size: number = el.fontSize! * scale! || defaultFontSize!
+    return `${el.italic ? 'italic ' : ''}${el.bold ? 'bold ' : ''}${size}px ${font}`
   }
 
   /**
@@ -200,9 +200,7 @@ export default class Editor {
   public drawPage() {
     let pageNo: number = 0, // 从第一页开始绘制
       ctx: CanvasRenderingContext2D = this.ctxCanvasList[pageNo!], // 当前绘制的canvas
-      headerRenderHeight: number = 0, // 当前页页眉开始绘制到的高度位置
-      footerRenderHeight: number = 0, // 当前页页脚开始绘制到的高度位置
-      bodyRenderHeight: number = 0, // 当前页正文开始绘制到的高度位置
+      renderHeight: number = 0, // 开始绘制的高度位置
       elementList: IElementList = this.getElementList(), // 获取绘制的文本信息
       pageElmentList: IRowList[][] = elementList.body?.pageElmentList!, // 正文绘制的文本信息
       headerElement: IRowList[] = elementList.header!.rowList!, // 页眉绘制的文本信息
@@ -212,34 +210,49 @@ export default class Editor {
     // 判断是否有绘制的元素
     if (!pageElmentList || pageElmentList.length <= 0) return
 
-    // 循环绘制每一页的数据
+    // 循环绘制每一页的数据（分页和连页都一样，在绘制之前已处理好了每页的数据）
     pageElmentList.forEach((pageElement: IRowList[], index: number) => {
       pageNo = index
       if (!this.pageCanvasList[pageNo!]) {
         this.createCanvas(pageNo!)
-        headerRenderHeight = bodyRenderHeight = footerRenderHeight = 0
+        // headerRenderHeight = bodyRenderHeight = footerRenderHeight = 0
+        renderHeight = 0
       }
       ctx = this.ctxCanvasList[pageNo!]
 
-      // 绘制元素
+      // 绘制页面元素
+      // (注意：绘制元素的时候， 每一行距离上一行的距离是当前行的上升距离+当前行上一行的下降距离， 第一行只是当前行的上升距离)
       let params: any = { ctx, startPosition }
-      // 绘制页眉
-      headerElement.forEach((row: IRowList) => {
-        this.draw.render({ ...params, headerRenderHeight, row, zone: EditorZone.HEADER }) // 绘制行文本数据
-        headerRenderHeight += row.height! // 更新当前页眉行绘制到的高度
-      })
+      // 循环三次是因为每一页分三部分：页眉，正文，页脚
+      for (let n: number = 1; n <= 3; n++) {
+        renderHeight = 0
+        let zone: string = '',
+          elementList: IRowList[] = []
 
-      // 绘制正文每一页数据
-      pageElement.forEach((row: IRowList) => {
-        this.draw.render({ ...params, bodyRenderHeight, row, zone: EditorZone.BODY }) // 绘制行文本数据
-        bodyRenderHeight += row.height! // 更新当前正文绘制到的高度
-      })
+        if (n === 1) {
+          // 页眉
+          zone = EditorZone.HEADER
+          elementList = headerElement
+        } else if (n === 2) {
+          // 正文
+          zone = EditorZone.BODY
+          elementList = pageElement
+        } else if (n === 3) {
+          // 页脚
+          zone = EditorZone.FOOTER
+          elementList = footerElement
+        }
 
-      // 绘制页眉
-      footerElement.forEach((row: IRowList) => {
-        this.draw.render({ ...params, footerRenderHeight, row, zone: EditorZone.FOOTER }) // 绘制行文本数据
-        footerRenderHeight += row.height! // 更新当前页眉行绘制到的高度
-      })
+        // 开始绘制
+        for (let i: number = 0; i < elementList.length; i++) {
+          let rowList: IRowList = elementList[i],
+            rowAscentHeight: number = rowList.height! + rowList.ascent! // 当前行的信息自身占的高度  和  上升距离
+
+          // 在绘制的时候，第一行不需要添加上一行的的下降高度，则其他行都需要添加
+          renderHeight += rowAscentHeight + (i > 0 ? elementList[i - 1].descent! : 0)
+          this.draw.render({ ...params, renderHeight, rowList, zone })
+        }
+      }
 
       // 绘制每一页边界辅助线
       this.marginLine.setMarginLine(ctx, pageNo)
@@ -294,10 +307,8 @@ export default class Editor {
       }
     }
 
-    // 计算分页情况下每一页正文的绘制数据
-    if (isPagingMode) {
-      this.computePageElmentList.computedPageData()
-    }
+    // 计算每一页正文的绘制数据
+    this.computePageElmentList.computedPageData(isPagingMode)
 
     // 绘制元素
     this.drawPage()

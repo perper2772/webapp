@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-24 15:01:29
+ * @LastEditTime: 2024-12-25 17:05:27
  * @FilePath: \webapp\2.kernel\i-editor\src\core\position\Position.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -51,16 +51,19 @@ export class Position {
       for (let key in elementList) {
         let rowList: IRowList[] = elementList[key]?.rowList
         if (!!rowList && rowList.length > 0) {
-          for (let row of rowList) {
+          for (let i: number = 0; i < rowList.length; i++) {
+            // 注意: 第一行的时候少叠加一个上升或者下降距离(两个值都是相等的)
+            let row: IRowList = rowList[i],
+              rowHeight: number = row.height! + row.descent! + (i > 0 ? row.ascent! : 0)
             switch (key) {
               case EditorZone.HEADER:
-                position.headerHeight += row.height!
+                position.headerHeight += rowHeight!
                 break
               case EditorZone.BODY:
-                position.bodyHeight += row.height!
+                position.bodyHeight += rowHeight!
                 break
               case EditorZone.FOOTER:
-                position.footerHeight += row.height!
+                position.footerHeight += rowHeight!
                 break
             }
           }

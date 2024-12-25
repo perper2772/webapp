@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-24 14:52:27
+ * @LastEditTime: 2024-12-25 17:24:32
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -26,16 +26,16 @@ export class ComputeRowList {
    */
   public computedRowData(payload: IComputeRowList) {
     let { innerWidth, elementList, rowList } = payload,
-      { defaultFontlineSpace, defaultFontSize, defaultFontlineHeight } = this.size.getScaleEditorOption()
+      { defaultFontlineSpace, defaultFontSize, defaultFontlineHeight, scale } = this.size.getScaleEditorOption()
 
     // 创建一个临时canvas用来测量文本信息
-    let canvas: HTMLCanvasElement = document.createElement('canvas'),
+    const canvas: HTMLCanvasElement = document.createElement('canvas'),
       cWidth: number = this.size.getWidth(),
       cHeight: number = this.size.getHeight(),
       dpr: number = this.size.getPagePixelRatio()
     canvas.width = cWidth * dpr
     canvas.height = cHeight * dpr
-    let ctx: CanvasRenderingContext2D = canvas.getContext('2d')!
+    const ctx: CanvasRenderingContext2D = canvas.getContext('2d')!
 
     // 如果没有处理的数据，则直接返回
     if (!elementList || elementList.length <= 0) return
@@ -53,26 +53,29 @@ export class ComputeRowList {
     for (let i: number = 0; i < elementList!.length; i++) {
       let element: IElement = elementList[i],
         curRow: IRowList = rowList[rowList.length - 1], // 需要计算设置当前行的文本信息
-        rowHeight: number = defaultFontlineHeight! * (element.lineSpace || defaultFontlineSpace!), // 当前元素的高度(记录计算比较，以当前行最大的元素计算出来的高度为当前行的高度)
-        fontSize: number = element.fontSize! || defaultFontSize!, // 当前元素的字体大小
+        fontSize: number = (element.fontSize! || element.actualSize!) * scale! || defaultFontSize!, // 当前元素的字体大小(actualSize为上下标的字体大小)
+        rowHeight: number = Math.floor((fontSize || defaultFontlineHeight!) * (element.lineSpace || defaultFontlineSpace!)), // 初次为默认行高值与行高距得到的整行所占用的高度(每一行会根据当前行里的字体大小和行间距有关)
         style: string = this.editor.getFontStr(element) // 当前元素的样式
 
       // 设置文本样式
       ctx.font = style
 
-      // 获取测量的文本信息
-      let measureText: IMetrics = this.size.measureText(ctx, element),
-        { width, height } = measureText, // 返回的是scale放大或者缩小下行间距为1的宽高度
-        ascentOrDescent: number = (rowHeight - defaultFontlineHeight!) / 2 // 上升和下降的值
+      // 需要放大处理的元素
+      // if (element.type && element.type === 'image') {
+      //   element.width = element.width!*scale!
+      //   element.height = element.height!*scale!
+      // }
 
-      // console.log(11111111, element, measureText)
-      let metrics: IMetrics = {
-        ...measureText,
-        width: measureText.width!,
-        height: measureText.height!,
-        ascent: ascentOrDescent,
-        descent: ascentOrDescent,
-      }
+      // 获取测量的文本信息
+      let measureText: IMetrics = this.size.measureText(ctx, element), // 返回的是scale放大或者缩小下行间距为1测量的文本信息
+        ascentOrDescent: number = Math.floor((rowHeight - measureText.height!) / 4), // 上升和下降的值
+        metrics: IMetrics = {
+          ...measureText,
+          width: measureText.width!,
+          height: measureText.height!,
+          ascent: ascentOrDescent,
+          descent: ascentOrDescent,
+        }
       element.metrics = metrics
       element.style = style
 
@@ -82,10 +85,14 @@ export class ComputeRowList {
         curRow.elementList!.push(element)
         curRow.width! += metrics.width!
         curRow.height = Math.max(curRow.height!, metrics.height!)
+        curRow.ascent = Math.max(curRow.ascent!, metrics.ascent!)
+        curRow.descent = Math.max(curRow.descent!, metrics.descent!)
       } else {
         rowList.push({
           width: metrics.width,
-          height: rowHeight!,
+          height: rowHeight! - ascentOrDescent * 4,
+          ascent: ascentOrDescent,
+          descent: ascentOrDescent,
           elementList: [element],
         })
       }
