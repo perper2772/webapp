@@ -20,9 +20,13 @@
           </div>
           <div class="v-err-msg-box">
             <div class="v-err-msg-info">
-              <div class="v-err-msg-info-item" v-for="(item, index) in messageList"
-                >{{ index + 1 }}： {{ item.msg }} {{ item.info }}</div
-              >
+              <div class="v-err-msg-info-item" v-for="(item, index) in messageList">
+                <span class="v-err-msg-txt"> {{ index + 1 }}： {{ item.msg }}</span>
+                <span v-if="item.expand"> {{ item.info }}</span>
+                <span v-else>
+                  <span class="v-msg-detail" @click.stop="item.expand = true">查看详情</span>
+                </span>
+              </div>
             </div>
             <div class="v-err-msg-footer">
               <div @click.stop="onClearMsg">清空</div>

@@ -43,11 +43,20 @@
     .v-err-msg-info {
       min-width: 560px;
       min-height: 60px;
-      max-height: 200px;
+      max-height: 35vh;
       overflow-y: auto;
 
       .v-err-msg-info-item {
         padding: var(--small-padding) 0;
+        font-size: 1.2rem;
+        color: var(--theme-color);
+        .v-err-msg-txt {
+          margin-right: 2rem;
+          color: red;
+        }
+        .v-msg-detail {
+          cursor: pointer;
+        }
       }
 
     }

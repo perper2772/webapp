@@ -1,19 +1,20 @@
 import { computed, getCurrentInstance, inject, provide, ref, unref } from 'vue'
 // import { debugWarn, keysOf } from '@element-plus/utils'
-import { useLocale } from '@element-plus/hooks'
+
 import { configProviderContextKey } from '../constants'
 import type { MaybeRef } from '@vueuse/core'
 import type { App, Ref } from 'vue'
 import type { ConfigProviderContext } from '../constants'
 import {
-  // SIZE_INJECTION_KEY,
+  SIZE_INJECTION_KEY,
   defaultInitialZIndex,
   defaultNamespace,
-  // localeContextKey,
+  localeContextKey,
   useNamespace,
   useZIndex,
   zIndexContextKey,
   namespaceContextKey,
+  useLocale,
 } from '@e-hit/shared--hooks'
 import { debugWarn } from '@e-hit/shared--utils'
 
@@ -73,23 +74,23 @@ export const provideGlobalConfig = (config: MaybeRef<ConfigProviderContext>, app
     if (!oldConfig?.value) return cfg
     return mergeConfig(oldConfig.value, cfg)
   })
-  // provideFn(configProviderContextKey, context)
-  // provideFn(
-  //   localeContextKey,
-  //   computed(() => context.value.locale)
-  // )
-  // provideFn(
-  //   namespaceContextKey,
-  //   computed(() => context.value.namespace)
-  // )
-  // provideFn(
-  //   zIndexContextKey,
-  //   computed(() => context.value.zIndex)
-  // )
+  provideFn(configProviderContextKey, context)
+  provideFn(
+    localeContextKey,
+    computed(() => context.value.locale)
+  )
+  provideFn(
+    namespaceContextKey,
+    computed(() => context.value.namespace)
+  )
+  provideFn(
+    zIndexContextKey,
+    computed(() => context.value.zIndex)
+  )
 
-  // provideFn(SIZE_INJECTION_KEY, {
-  //   size: computed(() => context.value.size || ''),
-  // })
+  provideFn(SIZE_INJECTION_KEY, {
+    size: computed(() => context.value.size || ''),
+  })
 
   if (global || !globalConfig.value) {
     globalConfig.value = context.value
