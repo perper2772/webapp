@@ -15,11 +15,13 @@ export * from './src/use-microapp/index.ts' // 文档打包存在问题
 export * from './src/use-namespace'
 export * from './src/use-z-index'
 export * from './src/use-id'
+export * from './src/use-locale'
 export * from './src/use-escape-keydown'
 export * from './src/use-pagin'
 export * from './src/use-app'
 export * from './src/use-keydown'
 export * from './src/use-pagin'
+export * from './src/use-size'
 // export * from './src/use-popper'
 
 // export { useDraggable, useFocus, useStorage, useTheme, useEventBus, useSameTarget, useApp, usePopper }

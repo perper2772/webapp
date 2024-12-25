@@ -3,6 +3,7 @@ import type { Plugin } from 'vue'
 import { withInstall } from '@e-hit/shared--utils'
 import components from './components'
 import './src/styles/index.scss'
+import { provideGlobalConfig } from './src/config-provider'
 export * from './src/index'
 
 // 重复引用 ，通过 export { } 可以多个导入
@@ -38,5 +39,6 @@ export default {
     for (let c in modules) {
       app.use(modules[c])
     }
+    if (options) provideGlobalConfig(options, app, true)
   },
 }

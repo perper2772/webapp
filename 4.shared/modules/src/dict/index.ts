@@ -5,7 +5,7 @@ import vDictR from './src/dictRadio.vue'
 import vDictS from './src/dictSelect.vue'
 
 export const VDictionary = withInstall(vDict)
-export const vDictSelect = withInstall(vDictS)
+export const VDictSelect = withInstall(vDictS)
 export const VDictRadio = withInstall(vDictR)
 
 export default VDictionary
