@@ -2,7 +2,7 @@ import { defineComponent, renderSlot, watch } from 'vue'
 import { provideGlobalConfig } from './hooks/use-global-config'
 import { configProviderProps } from './config-provider-props'
 
-import type { MessageConfigContext } from '@element-plus/components/message'
+import type { MessageConfigContext } from '../../message/src/message'
 
 export const messageConfig: MessageConfigContext = {}
 

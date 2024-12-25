@@ -2,19 +2,21 @@
   "name": "@e-hit/shared--modules",
   "private": false,
   "version": "1.0.0",
-  "main": "dist/e-hit.es.js",
-  "module": "dist/e-hit.umd.js",
-  "style": "dist/style.css",
+  "type": "module",
+  "main": "lib/e-hit.es.js",
+  "module": "lib/e-hit.es.js",
+  "style": "lib/style.css",
+  "files": ["lib"],
   "exports": {
-    "./dist/style.css": "./dist/style.css",
+    "./lib/style.css": "./lib/style.css",
     ".": {
-      "import": "./dist/e-hit.es.js",
-      "require": "./dist/e-hit.umd.js"
+      "default": "./lib/e-hit.es.js",
+      "import": "./lib/e-hit.es.js",
+      "require": "./lib/e-hit.umd.js"
     }
   },
-  "files": ["index.ts", "style.css", "dist"],
   "scripts": {
-    "dev": "vite",
+    "dev": "vite build -w",
     "build": "vite build",
     "preview": "vite preview"
   },

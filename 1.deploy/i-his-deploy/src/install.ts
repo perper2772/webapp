@@ -5,13 +5,15 @@ import directives from '@e-hit/shared--directives'
 //应用模块
 import { useIContext, useISystem, useIBdp, useEventBus, useMicroApp } from '@e-hit/shared--installs'
 import VModule from '@e-hit/shared--modules'
+// import '@e-hit/shared--modules/lib/style.css'
+
 //基础路由
 import router from './router/index.js'
 
 export default (app: any) => {
   //事件总线
   app.use(useEventBus)
-  app.use(VModule)
+  app.use(VModule, {})
   //基础组件
   app.use(usePinia)
   app.use(useElementPlus)

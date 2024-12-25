@@ -1,10 +1,9 @@
-import { buildProps, definePropType } from '@element-plus/utils'
-import { useSizeProp } from '@element-plus/hooks'
+// import { useSizeProp } from '@e-hit/shared--hooks'
+import { buildProps, definePropType } from '@e-hit/shared--utils'
 
 import type { ExtractPropTypes } from 'vue'
-import type { Language } from '@element-plus/locale'
-import type { ButtonConfigContext } from '@element-plus/components/button'
-import type { MessageConfigContext } from '@element-plus/components/message'
+// import type { Language } from '@e-hit/shared--utils'
+import type { MessageConfigContext } from '../../message/src/message'
 
 export type ExperimentalFeatures = {
   // TO BE Defined
@@ -21,19 +20,13 @@ export const configProviderProps = buildProps({
   /**
    * @description Locale Object
    */
-  locale: {
-    type: definePropType<Language>(Object),
-  },
+  // locale: {
+  //   type: definePropType<Language>(Object),
+  // },
   /**
    * @description global component size
    */
-  size: useSizeProp,
-  /**
-   * @description button related configuration, [see the following table](#button-attributes)
-   */
-  button: {
-    type: definePropType<ButtonConfigContext>(Object),
-  },
+  // size: useSizeProp,
   /**
    * @description features at experimental stage to be added, all features are default to be set to false                                                                                | ^[object]
    */
