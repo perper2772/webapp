@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-24 15:06:13
+ * @LastEditTime: 2024-12-25 17:19:07
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -20,29 +20,29 @@ export class Draw {
   }
 
   public render(payload: any) {
-    let { ctx, headerRenderHeight, bodyRenderHeight, footerRenderHeight, row, startPosition, zone } = payload
+    let { ctx, renderHeight, rowList, startPosition, zone } = payload
 
     // 判断是否有渲染的面板
     if (!ctx) return
 
     // 初始化设置数据
-    let { defaultFontColor } = this.size.getScaleEditorOption(),
+    let { defaultFontColor, scale } = this.size.getScaleEditorOption(),
       offsetX: number = startPosition.bodyOffsetX,
-      offsetY: number = 0,
-      renderHeight: number = 0
+      offsetY: number = 0
+    // renderHeight: number = 0
 
     // 判断是绘制的页眉，正文， 还是页脚， 对应的起点Y轴位置是不一样的
     switch (zone) {
       case EditorZone.HEADER:
-        renderHeight = headerRenderHeight
+        // renderHeight = headerRenderHeight
         offsetY = startPosition.headerOffsetY
         break
       case EditorZone.BODY:
-        renderHeight = bodyRenderHeight
+        // renderHeight = bodyRenderHeight
         offsetY = startPosition.bodyOffsetY
         break
       case EditorZone.FOOTER:
-        renderHeight = footerRenderHeight
+        // renderHeight = footerRenderHeight
         offsetY = startPosition.footerOffsetY
         break
     }
@@ -52,7 +52,7 @@ export class Draw {
     renderHeight += offsetY
 
     // 绘制文本
-    row.elementList.forEach((item: any) => {
+    rowList.elementList.forEach((item: any) => {
       // 跳过换行符
       if (item.value === '\n') return
 
@@ -60,23 +60,23 @@ export class Draw {
       if (item.type && item.type === 'image') {
         const img: HTMLImageElement = new Image()
         img.src = item.url!
-        img.onload = (): void => ctx.drawImage(img, renderWidth, renderHeight, item.width, item.height)
+        img.onload = (): void => ctx.drawImage(img, renderWidth, renderHeight - item.height, item.width, item.height)
       } else {
         ctx.save()
         // 渲染文字
         ctx.font = item.style
         ctx.fillStyle = item.color || defaultFontColor
-        ctx.fillText(item.value, renderWidth, renderHeight + row.height)
-
-        // 辅助线
-        // ctx.moveTo(75, renderHeight + row.height)
-        // ctx.lineTo(673, renderHeight + row.height)
-        // ctx.stroke()
+        ctx.fillText(item.value, renderWidth, renderHeight)
 
         // 更新当前行绘制到的宽度
         renderWidth += item.metrics.width
         ctx.restore()
       }
     })
+
+    // 测试辅助线
+    // ctx.moveTo(0, renderHeight)
+    // ctx.lineTo(2000, renderHeight)
+    // ctx.stroke()
   }
 }

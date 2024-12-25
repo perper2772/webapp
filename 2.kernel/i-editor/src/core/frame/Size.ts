@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-24 15:06:05
+ * @LastEditTime: 2024-12-25 17:15:39
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\Size.ts
  * @Description: 计算相关的大小比例
  */
@@ -99,8 +99,8 @@ export class Size {
   public measureText(ctx: CanvasRenderingContext2D, element: IElement): IMetrics {
     const textMetrics: TextMetrics = ctx.measureText(element.value as any)
     return {
-      width: element.width || textMetrics.width,
-      height: element.height || textMetrics.actualBoundingBoxAscent + textMetrics.actualBoundingBoxDescent,
+      width: Math.ceil(element.width || textMetrics.width),
+      height: Math.ceil(element.height || textMetrics.actualBoundingBoxAscent + textMetrics.actualBoundingBoxDescent),
       actualBoundingBoxAscent: textMetrics.actualBoundingBoxAscent,
       actualBoundingBoxDescent: textMetrics.actualBoundingBoxDescent,
       actualBoundingBoxLeft: textMetrics.actualBoundingBoxLeft,
