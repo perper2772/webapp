@@ -54,18 +54,22 @@ const closeMessage = (instance: MessageContext) => {
   const idx = instances.indexOf(instance)
   if (idx === -1) return
 
-  console.log('messagemessage', idx, instances, instance)
   instances.splice(idx, 1)
   const { handler } = instance
   handler.close()
 }
 
+const clearMessage = (instance: MessageContext) => {
+  const { handler } = instance
+  // handler.clearMsg(true)
+}
+
 const createMessage = ({ appendTo, ...options }: MessageParamsNormalized, context?: AppContext | null): MessageContext => {
   const id = `message_${seed++}`
   const userOnClose = options.onClose
+  const userOnClearMsg = options.onClearMsg // TODO: we should use a better way to handle this
 
   const container = document.createElement('div')
-
   const props = {
     ...options,
     // now the zIndex will be used inside the message.vue component instead of here.
@@ -74,6 +78,10 @@ const createMessage = ({ appendTo, ...options }: MessageParamsNormalized, contex
     onClose: () => {
       userOnClose?.()
       closeMessage(instance)
+    },
+    onClearMsg: () => {
+      userOnClearMsg?.()
+      // clearMessage(instance)
     },
 
     // clean message element preventing mem leak
@@ -131,9 +139,7 @@ const message: MessageFn & Partial<Message> & { _context: AppContext | null } = 
 
   if (normalized.grouping && instances.length) {
     const instance = instances.find(({ vnode: vm }) => vm.props?.message === normalized.message)
-    console.log('grouping', instance)
     if (instance) {
-      console.log('sssssssssssssssssss', instance)
       instance.props.repeatNum += 1
       instance.props.type = normalized.type
       return instance.handler

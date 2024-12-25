@@ -27,6 +27,7 @@ export const messageDefaults = mutable({
   id: '',
   message: '',
   onClose: undefined,
+  onClearMsg: undefined,
   showClose: false,
   type: 'info',
   plain: false,
@@ -95,6 +96,10 @@ export const messageProps = buildProps({
     type: definePropType<() => void>(Function),
     default: messageDefaults.onClose,
   },
+  onClearMsg: {
+    type: definePropType<() => void>(Function),
+    default: messageDefaults.onClearMsg,
+  },
   /**
    * @description whether to show a close button
    */
@@ -146,7 +151,7 @@ export const messageProps = buildProps({
     default: messageDefaults.repeatNum,
   },
   messageList: {
-    type: Array,
+    type: Array<messageList>,
     default: messageDefaults.messageList,
   },
 } as const)
@@ -181,6 +186,10 @@ export interface MessageHandler {
    * @description close the Message
    */
   close: () => void
+  /**
+   * @description closeRolve the Message
+   */
+  // clearMsg: (falg: Boolean) => void
 }
 
 export type MessageFn = {

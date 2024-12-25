@@ -25,7 +25,7 @@
               >
             </div>
             <div class="v-err-msg-footer">
-              <div @click="clearStore">清空</div>
+              <div @click.stop="onClearMsg">清空</div>
             </div>
           </div>
         </template>
@@ -69,10 +69,6 @@
   const visible = ref(false)
   const height = ref(0)
 
-  const clearStore = () => {
-    // globStore.CLEARMSGINFO()
-  }
-
   let stopTimer: (() => void) | undefined = undefined
 
   const lastOffset = computed(() => getLastOffset(props.id))
@@ -95,7 +91,6 @@
   }
 
   function close() {
-    console.log('close', visible)
     visible.value = false
   }
 

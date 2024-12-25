@@ -25,7 +25,6 @@ export const getInstance = (id: string) => {
 
 export const getLastOffset = (id: string): number => {
   const { prev } = getInstance(id)
-  console.log('infoinfo instances', instances)
   if (!prev) return 0
   return prev.vm.exposed!.bottom.value
 }

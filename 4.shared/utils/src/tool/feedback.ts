@@ -37,6 +37,9 @@ export const message = function (msg: String, type: String = MessageType.success
       icon: '',
       message: `${msg}`,
       messageList: globStore.GETMSGINFO(),
+      onClearMsg: () => {
+        globStore.CLEARMSGINFO() // 清空消息列表
+      },
     })
   }
 }

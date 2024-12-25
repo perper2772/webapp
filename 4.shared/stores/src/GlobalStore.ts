@@ -57,7 +57,7 @@ export const useGlobalStore = defineStore({
       }
     },
     CLEARMSGINFO: function () {
-      this.messages = []
+      this.messages.splice(0, this.messages.length)
     },
     SET_MSG_DIALOGUE_VISIBLE: function (val: boolean) {
       this.msgDialogueVisible = val
