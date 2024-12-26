@@ -1,5 +1,3 @@
-import { lib } from 'crypto-js'
-
 const elementList = {
   header: [
     {
@@ -1040,19 +1038,9 @@ const elementList = {
 // 模拟后端返回来的数据
 export const tmplJson = {
   elementList: {
-    header: {
-      elementList: elementList.header,
-      rowList: [],
-    },
-    body: {
-      elementList: elementList.body,
-      rowList: [],
-      pageElmentList: [],
-    },
-    footer: {
-      elementList: elementList.footer,
-      rowList: [],
-    },
+    header: elementList.header,
+    body: elementList.body,
+    footer: elementList.footer,
   },
   currentPaper: {
     name: 'A4',
@@ -1072,6 +1060,7 @@ export const tmplJson = {
     headerMaxHeight: 0,
     footerMaxHeight: 0,
   },
+  json: {},
 }
 // export const elementList = [
 //     {

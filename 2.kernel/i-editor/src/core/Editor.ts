@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-25 16:42:46
+ * @LastEditTime: 2024-12-26 13:44:04
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -36,7 +36,7 @@ export default class Editor {
   private keydown: Keydown
   private canvasEvent: CanvasEvent
 
-  constructor(container: HTMLElement, data: IEditorConfig) {
+  constructor(container: HTMLElement, data: IEditorConfig, isRender: boolean) {
     /**
      * 注意：在注册属性和事件的时候，一定要注意使用的先后顺序！！！
      * */
@@ -52,8 +52,10 @@ export default class Editor {
     this.position = new Position(this) // 获取相关绘制的位置信息
     this.computePageElmentList = new ComputePageElmentList(this) // 计算正文中分页情况每一页的绘制数据
 
-    this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
-    this.createCanvas(0) // 创建第一个canvas画布
+    if (isRender) {
+      this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
+      this.createCanvas(0) // 创建第一个canvas画布
+    }
 
     this.draw = new Draw(this) // 绘制页面元素
     this.canvasEvent = new CanvasEvent(this) // 初始化canvas画布事件
@@ -62,11 +64,13 @@ export default class Editor {
     this.keydown.register() // 注册键盘事件
 
     // 开始渲染
-    this.render({
-      isInit: true,
-      isSetCursor: false,
-      isFirstRender: true,
-    })
+    if (isRender) {
+      this.render({
+        isInit: true,
+        isSetCursor: false,
+        isFirstRender: true,
+      })
+    }
   }
 
   /**
