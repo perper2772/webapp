@@ -54,6 +54,11 @@ export const useGlobalStore = defineStore({
     ADDMSGINFO: function (msg: any) {
       if (msg) {
         this.messages.splice(0, 0, msg)
+
+        // 如果消息数量超过300条，则删除最后一条消息
+        if (this.messages.length > 300) {
+          this.messages.splice(300, this.messages.length - 300)
+        }
       }
     },
     CLEARMSGINFO: function () {
