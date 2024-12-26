@@ -16,7 +16,7 @@ APP_GLOBAL.API = {
     'worker-delete': '/basis/sysWorker/sysWorkerDeleteByIds', //人员删除
     //用户
     'before-role-list-query': '/basis/sysUser/sysUserBeforeLoginGetRoleList', //用户角色菜单查询
-    login: '/system/sysUser/sysUserLogin', // 登录
+    login: '/basis/sysUser/sysUserLogin', // 登录
     'before-login-getName': '/basis/sysUser/sysUserBeforeLoginGetUserName', //登录根据账号查用户名
     'user-query': '/basis/sysUser/sysUserPageList', //用户查询
     'user-delete': '/basis/sysUser/sysUserDeleteByIds', //用户删除
@@ -60,10 +60,10 @@ APP_GLOBAL.API = {
     'work-unit-access-save': '/basis/workFlowMenuAccess/workFlowMenuAccessSaveBatch', //角色权限保存
     'role-sethome': '/basis/sysRole/sysRoleSaveRoleHome', //设置角色首页
 
-    'user-access-query': '/system/sysUserAccess/sysUserAccessPageList', //访问设置查询
-    'user-access-save': '/system/sysUserAccess/sysUserAccessSave', //访问设置保存
-    'user-access-delete': '/system/sysUserAccess/sysUserAccessDeleteByIds', //访问删除
-    'user-access-update': '/system/sysUserAccess/sysUserAccessUpdateById', //角色权限修改
+    'user-access-query': '/basis/sysUserAccess/sysUserAccessPageList', //访问设置查询
+    'user-access-save': '/basis/sysUserAccess/sysUserAccessSave', //访问设置保存
+    'user-access-delete': '/basis/sysUserAccess/sysUserAccessDeleteByIds', //访问删除
+    'user-access-update': '/basis/sysUserAccess/sysUserAccessUpdateById', //角色权限修改
     //角色菜单权限
     //组织机构
     'organization-query': '/basis/organization/organizationPageList',
@@ -72,7 +72,7 @@ APP_GLOBAL.API = {
     'organization-update': '/basis/organization/organizationUpdateById',
     //科室/部门
     'department-findListByCondition': '/basis/department/departmentFindListByCondition', //部门查询
-    'department-listByCondition': '/basis/department/departmentListByCondition', //病区查询（可根据就诊类型、科室属性（临床）查科室）
+    'department-listByCondition': '/system/sysDepartment/sysDepartmentListByCondition', //病区查询（可根据就诊类型、科室属性（临床）查科室）
     'department-pageByDeptId': '/basis/department/departmentPageByDeptId', //根据科室id查关联病区
     'department-query': '/basis/department/departmentPageList',
     'department-getById': '/basis/department/departmentGetById', //根据id查询
@@ -348,5 +348,13 @@ APP_GLOBAL.API = {
     'org-station-query': APP_GLOBAL.CONFIG.BASE_URL + '/bdp/org/station/query',
     'org-station-save': APP_GLOBAL.CONFIG.BASE_URL + '/bdp/org/station/save',
     'org-station-delete': APP_GLOBAL.CONFIG.BASE_URL + '/bdp/org/station/delete',
+  },
+  FORM_URL: {
+    dynamicMetadataSaveForms: '/swiftdp/dynamicMetadata/dynamicMetadataSaveForms', //保存表单
+    dynamicMetadataGetDynamicFormsMetadataPage: '/swiftdp/dynamicMetadata/dynamicMetadataGetDynamicFormsMetadataPage', // 根据条件获取表单
+    dynamicMetadataRemoveForms: '/swiftdp/dynamicMetadata/dynamicMetadataRemoveForms', // 删除表单
+    dynamicMetadataSaveOrUpdateForms: '/swiftdp/dynamicMetadata/dynamicMetadataSaveOrUpdateForms', // 保存或修改表单
+    dynamicMetadataSaveComponentsBatch: '/swiftdp/dynamicMetadata/dynamicMetadataSaveComponentsBatch', // 批量保存组件
+    dynamicMetadataGetDynamicComponentsMetadataPage: '/swiftdp/dynamicMetadata/dynamicMetadataGetDynamicComponentsMetadataPage', // 批量保存组件
   },
 }
