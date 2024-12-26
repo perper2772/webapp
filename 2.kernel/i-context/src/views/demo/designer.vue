@@ -20,7 +20,7 @@
     onBeforeUpdate, // 在组件修改之前执行的函数
     onUpdated,
     onBeforeUnmount, // 在组件卸载之前执行的函数
-    onUnmounted
+    onUnmounted,
   } from 'vue'
 
   import { func } from '@e-hit/shared--utils'
@@ -61,7 +61,7 @@
             coord: { x: 0, y: 0, w: 40, h: 20 },
             style: {},
             module: {},
-            data: []
+            data: [],
           },
           {
             id: 'v_2_2',
@@ -70,11 +70,11 @@
             coord: { x: 0, y: 20, w: 40, h: 20 },
             style: {},
             module: {},
-            data: []
-          }
-        ]
-      }
-    ]
+            data: [],
+          },
+        ],
+      },
+    ],
   })
 
   onMounted(() => {})
