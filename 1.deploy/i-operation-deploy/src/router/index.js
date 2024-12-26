@@ -2,7 +2,9 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 import NProgress from 'nprogress'
 import 'nprogress/nprogress.css'
 
-import { Index, Login, ViewWindow } from '@e-hit/kernel--i-context'
+import { Index, ViewWindow } from '@e-hit/kernel--i-context'
+
+import { Login } from '@e-hit/kernel--i-operation'
 
 import { useSessionStore } from '@e-hit/shared--stores'
 import { func } from '@e-hit/shared--utils'

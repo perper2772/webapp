@@ -1,5 +1,5 @@
 import type { App, Plugin } from 'vue'
-type SFCWithInstall<T> = T & Plugin
+import type { SFCInstallWithContext, SFCWithInstall } from './typescript'
 
 export const withInstall = <T>(comp: T) => {
   ;(comp as SFCWithInstall<T>).install = (app: App) => {
@@ -8,4 +8,13 @@ export const withInstall = <T>(comp: T) => {
     app.component(name, comp as SFCWithInstall<T>)
   }
   return comp as SFCWithInstall<T>
+}
+
+export const withInstallFunction = <T>(fn: T, name: string) => {
+  ;(fn as SFCWithInstall<T>).install = (app: App) => {
+    ;(fn as SFCInstallWithContext<T>)._context = app._context
+    app.config.globalProperties[name] = fn
+  }
+
+  return fn as SFCInstallWithContext<T>
 }

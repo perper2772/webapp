@@ -3,13 +3,14 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-23 10:04:45
+ * @LastEditTime: 2024-12-25 17:05:27
  * @FilePath: \webapp\2.kernel\i-editor\src\core\position\Position.ts
- * @Description: 计算相关的位置
+ * @Description: 计算相关的位置以及配置变化
  */
 import Editor from '../Editor'
 import { Size } from '../frame/Size'
 import { IElementList, IRowList } from '../../interface/IElementList'
+import { IEditorOption } from '../../interface/IEditor'
 import { IPaperOption } from '../../interface/IPaperConfig'
 import { IPosition } from '../../interface/IPosition'
 import { EditorZone } from '../../dataset/enum/Editor'
@@ -20,26 +21,27 @@ export class Position {
   private size: Size
 
   constructor(editor: Editor) {
-    ;(this.editor = editor), (this.elementList = this.editor.getElementList())
-    this.size = editor.getSize()
+    ;(this.editor = editor), (this.elementList = this.editor.getElementList()), (this.size = editor.getSize())
   }
 
   /**
    * 页眉，正文，页脚 开始绘制的起点位置
    */
   public startPosition() {
-    let { minTopBottomMargin, currentPaper } = this.editor.getEditorOption(),
-      elementList: IElementList = this.elementList,
+    let elementList: IElementList = this.elementList,
+      editorOption: IEditorOption = this.size.getScaleEditorOption(),
+      { minTopBottomMargin, currentPaper } = editorOption,
       margin: IPaperOption = currentPaper?.margin!,
       height: number = this.size.getHeight(),
+      offsetX: number = margin.marginLeft!,
       position: IPosition = {
-        headerOffsetX: margin.marginLeft!,
+        headerOffsetX: offsetX,
         headerOffsetY: minTopBottomMargin!,
         headerHeight: 0,
-        bodyOffsetX: margin.marginLeft!,
+        bodyOffsetX: offsetX,
         bodyOffsetY: 0,
         bodyHeight: 0,
-        footerOffsetX: margin.marginLeft!,
+        footerOffsetX: offsetX,
         footerOffsetY: 0,
         footerHeight: 0,
       }
@@ -49,16 +51,19 @@ export class Position {
       for (let key in elementList) {
         let rowList: IRowList[] = elementList[key]?.rowList
         if (!!rowList && rowList.length > 0) {
-          for (let row of rowList) {
+          for (let i: number = 0; i < rowList.length; i++) {
+            // 注意: 第一行的时候少叠加一个上升或者下降距离(两个值都是相等的)
+            let row: IRowList = rowList[i],
+              rowHeight: number = row.height! + row.descent! + (i > 0 ? row.ascent! : 0)
             switch (key) {
               case EditorZone.HEADER:
-                position.headerHeight += row.height!
+                position.headerHeight += rowHeight!
                 break
               case EditorZone.BODY:
-                position.bodyHeight += row.height!
+                position.bodyHeight += rowHeight!
                 break
               case EditorZone.FOOTER:
-                position.footerHeight += row.height!
+                position.footerHeight += rowHeight!
                 break
             }
           }

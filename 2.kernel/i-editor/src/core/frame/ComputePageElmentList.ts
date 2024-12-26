@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-19 18:51:39
+ * @LastEditTime: 2024-12-25 16:57:25
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputePageElmentList.ts
  * @Description: 计算分页情况下正文每一页绘制的数据
  */
@@ -24,30 +24,42 @@ export class ComputePageElmentList {
   /**
    * 计算每行的数据
    */
-  public computedPageData() {
+  public computedPageData(isPagingMode: boolean) {
     let elementList: IElementList = this.editor.getElementList(),
       position: IPosition = this.position.startPosition(),
       bodyRowList: IRowList[] = elementList.body?.rowList!,
-      pageElmentList: IRowList[][] = elementList.body?.pageElmentList!,
-      pageHeight: number = 0,
-      pageElment: IRowList[] = []
+      pageElmentList: IRowList[][] = elementList.body?.pageElmentList!
 
-    // 计算每一页的element数据，并把每一页放到同一个数组中
-    if (bodyRowList.length > 0) {
-      for (let item of bodyRowList) {
-        if (pageHeight + item.height! <= position.bodyHeight) {
-          pageElment.push(item)
-          pageHeight += item.height!
-          if (bodyRowList.indexOf(item) === bodyRowList.length - 1) {
+    // 判断是否分页
+    if (isPagingMode) {
+      // 分页情况
+      let pageHeight: number = 0,
+        pageElment: IRowList[] = []
+
+      // 计算每一页的element数据，并把每一页放到同一个数组中
+      if (bodyRowList.length > 0) {
+        for (let i: number = 0; i < bodyRowList.length; i++) {
+          // 注意: 第一行的时候少叠加一个上升或者下降距离(两个值都是相等的)
+          let row: IRowList = bodyRowList[i],
+            itemHeight: number = row.height! + row.descent! + (i > 0 ? row.ascent! : 0)
+
+          if (pageHeight + itemHeight <= position.bodyHeight) {
+            pageElment.push(row)
+            pageHeight += itemHeight
+            if (bodyRowList.indexOf(row) === bodyRowList.length - 1) {
+              pageElmentList.push(pageElment)
+            }
+          } else {
             pageElmentList.push(pageElment)
+            pageHeight = itemHeight
+            pageElment = []
+            pageElment.push(row)
           }
-        } else {
-          pageElmentList.push(pageElment)
-          pageHeight = item.height!
-          pageElment = []
-          pageElment.push(item)
         }
       }
+    } else {
+      // 连页情况
+      pageElmentList.push(bodyRowList)
     }
   }
 }

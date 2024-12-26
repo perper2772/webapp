@@ -15,10 +15,6 @@ APP_GLOBAL.API = {
 
     'app-store-query': '/appStore/findListByCondition', //应用查询
     'app-store-delete': '/appStore/deleteByIds', //应用删除
-    'app-store-save': '/appStore/save', //应用保存
-    'app-store-update': '/appStore/saveOrUpdate', //应用修改
-
-    'app-module-query': '/appModule/pageList', //组件列表分页查询
     'app-module-save': '/appModule/saveOrUpdate', //组件列表新增或修改
     'app-module-delete': '/appModule/deleteByIds', //组件列表删除
 

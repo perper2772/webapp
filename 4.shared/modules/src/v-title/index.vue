@@ -21,7 +21,7 @@
 <script setup>
   import { onMounted, onUnmounted } from 'vue'
   defineOptions({ name: 'v-title' })
-  import { VIcon } from '@e-hit/shared--modules'
+  import { VIcon } from '../v-icon'
   import useTheme from '@e-hit/shared--hooks/src/use-theme'
   const { theme } = useTheme()
   const props = defineProps({

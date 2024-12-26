@@ -1,4 +1,4 @@
-import { withInstall } from '@e-hit/shared--utils'
+import { withInstall } from '../../../utils/src/vue/install'
 
 import ConfigProvider from './src/config-provider'
 

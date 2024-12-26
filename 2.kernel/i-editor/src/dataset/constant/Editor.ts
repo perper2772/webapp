@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 17:04:45
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-19 15:30:27
+ * @LastEditTime: 2024-12-25 17:24:56
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\Editor.ts
  * @Description: 编辑器默认的配置数据
  */
@@ -27,7 +27,7 @@ export const editorOption: IEditorOption = {
   defaultFontlineSpace: 1.5, // 默认行高距
   minFontSize: 5, // 最小字号
   maxFontSize: 72, // 最大字号
-  currentPaper: CUR_PAPER, // 纸张配置(纸张的变价)
+  currentPaper: CUR_PAPER, // 纸张配置
   minTopBottomMargin: Math.floor(PaperMinMarin.MARGIN * PxMmRate.RATE), // 纸张的上下最小边界值
   rate: PxMmRate.RATE, // mm 和px之间的转换率
   scale: 1, // 缩放比例

@@ -17,7 +17,7 @@
 <script setup>
   import { onMounted, onUnmounted } from 'vue'
   defineOptions({ name: 'v-title' })
-  import { VIcon } from '@e-hit/shared--modules'
+  import { VIcon } from '../v-icon'
 
   const props = defineProps({
     text: [String, undefined],

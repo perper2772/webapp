@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-19 15:21:06
+ * @LastEditTime: 2024-12-24 12:26:26
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IEditor.ts
  * @Description: editor 相关的配置约束
  */
@@ -13,6 +13,8 @@ import { ICurrentPaper } from '../interface/IPaperConfig'
 import { IElementList } from './IElementList'
 
 export interface IEditorOption {
+  [key: string]: any // 循环对象对应的key
+  // --------------------
   mode?: EditorMode // 编辑器模式。默认：编辑模式
   defaultBackGroundColor?: string // 编辑器的背景颜色。默认：#ffffff
   defaultFontColor?: string // 默认字体颜色。默认：#000000

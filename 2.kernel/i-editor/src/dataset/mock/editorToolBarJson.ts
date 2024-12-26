@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:03:28
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-13 18:05:45
+ * @LastEditTime: 2024-12-24 09:17:06
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\editorToolBarJson.ts
  * @Description:
  */
@@ -126,10 +126,7 @@ export const editorToolBarJson: IEditorToolBar[] = [
         name: '字体增大',
         icon: IconClass.FONT_ADD,
       },
-      {
-        name: '行距',
-        icon: IconClass.LINE_HEIGHT,
-      },
+
       {
         name: '背景色',
         icon: IconClass.FONT_BACKGROUND_COLOR,
@@ -139,6 +136,10 @@ export const editorToolBarJson: IEditorToolBar[] = [
         name: '颜色',
         icon: IconClass.FONT_COLOR,
         type: ElementType.DROP_DOWN,
+      },
+      {
+        name: '行距',
+        icon: IconClass.LINE_HEIGHT,
         isRightPartLine: true,
       },
       {
@@ -257,7 +258,7 @@ export const editorToolBarJson: IEditorToolBar[] = [
   },
   {
     name: '功能',
-    icon: IconClass.INSERT_CONTROL,
+    icon: IconClass.FEATURE,
     type: ElementType.CONTROL,
     children: [
       {
@@ -298,7 +299,7 @@ export const editorToolBarJson: IEditorToolBar[] = [
       },
       {
         name: '分割线',
-        icon: '',
+        icon: IconClass.PART_LINE,
       },
       {
         name: '分页符',
@@ -313,31 +314,33 @@ export const editorToolBarJson: IEditorToolBar[] = [
     children: [
       {
         name: '体温单',
-        icon: IconClass.FILE,
+        icon: IconClass.TEMPERATURE,
       },
       {
         name: '新生儿体温单',
-        icon: IconClass.FILE,
+        icon: IconClass.NEW_BORN_TEMPERATURE,
       },
       {
         name: '产程图',
-        icon: IconClass.FILE,
+        icon: IconClass.PARTOGRAM,
+        isRightPartLine: true,
       },
       {
         name: '月经史',
-        icon: IconClass.FILE,
+        icon: IconClass.MENSTRUAL,
       },
       {
         name: '牙位图',
-        icon: IconClass.FILE,
+        icon: IconClass.TOOTH,
       },
       {
         name: '胎心位置',
-        icon: IconClass.FILE,
+        icon: IconClass.FETAL_HEART,
+        isRightPartLine: true,
       },
       {
         name: '特殊符号',
-        icon: IconClass.FILE,
+        icon: IconClass.SPECIAL_SYMBOL,
       },
     ],
   },

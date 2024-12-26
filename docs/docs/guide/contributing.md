@@ -18,13 +18,14 @@ npm i -g hexo-cli
 2. 克隆Fork后的仓库至你的电脑，安装依赖包。
 
 ```bash
-git clone https://github.com/<username>/mac.git $ cd mac $ npm install 
+git clone https://github.com/<username>/mac.git $ cd mac $ npm install
 ```
 
 3. 创建一个特性分支.
-4. 
+4.
+
 ```bash
-  git checkout -b new_feature 
+  git checkout -b new_feature
 ```
 
 1. 启动hexo服务，预览文档
@@ -33,13 +34,15 @@ git clone https://github.com/<username>/mac.git $ cd mac $ npm install
 hexo s -watch
 ```
 
-   关于hexo更多的用法，请参考hexo官网。
+关于hexo更多的用法，请参考hexo官网。
 
 2. 用你喜爱的编辑器在本地电脑进行文档的修改.
 3. 提交分支:
+
 ```bash
-  git push origin new_feature 
+  git push origin new_feature
 ```
+
 4. 创建PR（pull request） 并描述具体的改动.
 
 ### 注意事项
@@ -48,4 +51,3 @@ hexo s -watch
 - 我们在收到PR时会第一时间审核并Merge你的改动，请确保改动的地方不存在排版等问题。
 
 ## 问题反馈
-

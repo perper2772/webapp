@@ -8,182 +8,142 @@ APP_GLOBAL.API = {
     //基础模块
     //人员
     // deptId = 当前登录科室empType = FH0005.01-医生 FH0005.02-护士
-    'worker-findListByCondition': '/basis/sysWorker/sysWorkerListByCondition', //人员列表（所有医生和护士都可查,公共）
-    'worker-query': '/basis/sysWorker/sysWorkerPageList', //人员列表
-    'worker-pageByCondition': '/basis/sysWorker/sysWorkerPageByCondition', //根据条件分页查询医护信息
-    'worker-update': '/basis/sysWorker/sysWorkerUpdateById', //人员更新
-    'worker-save': '/basis/sysWorker/sysWorkerSaveSysWorker', //人员新增
-    'worker-delete': '/basis/sysWorker/sysWorkerDeleteByIds', //人员删除
+    'worker-findListByCondition': '/origin/basis/sysWorker/listByCondition', //人员列表（所有医生和护士都可查,公共）
+    'worker-query': '/origin/basis/sysWorker/pageList', //人员列表
+    'worker-pageByCondition': '/origin/basis/sysWorker/pageByCondition', //根据条件分页查询医护信息
+    'worker-update': '/origin/basis/sysWorker/updateById', //人员更新
+    'worker-save': '/origin/basis/sysWorker/saveSysWorker', //人员新增
+    'worker-delete': '/origin/basis/sysWorker/deleteByIds', //人员删除
     //用户
-    'before-role-list-query': '/basis/sysUser/sysUserBeforeLoginGetRoleList', //用户角色菜单查询
-    login: '/basis/sysUser/sysUserLogin', // 登录
-    'before-login-getName': '/basis/sysUser/sysUserBeforeLoginGetUserName', //登录根据账号查用户名
-    'user-query': '/basis/sysUser/sysUserPageList', //用户查询
-    'user-delete': '/basis/sysUser/sysUserDeleteByIds', //用户删除
-    'user-save': '/basis/sysUser/sysUserSaveSysUser', //用户保存
-    'user-update': '/basis/sysUser/sysUserUpdateById', //用户修改
+    'before-role-list-query': '/origin/basis/sysUser/beforeLoginGetRoleList', //用户角色菜单查询
+    login: '/origin/basis/sysUser/login', // 登录
+    'before-login-getName': '/origin/basis/sysUser/beforeLoginGetUserName', //登录根据账号查用户名
+    'user-query': '/origin/basis/sysUser/pageList', //用户查询
+    'user-delete': '/origin/basis/sysUser/deleteByIds', //用户删除
+    'user-save': '/origin/basis/sysUser/saveSysUser', //用户保存
+    'user-update': '/origin/basis/sysUser/updateById', //用户修改
     //应用
-    'app-store-query': '/basis/appStore/appStoreFindListByCondition', //应用查询
-    'app-store-delete': '/basis/appStore/appStoreDeleteByIds', //应用删除
-    'app-store-save': '/basis/appStore/appStoreSave', //应用保存
-    'app-store-update': '/basis/appStore/appStoreSaveOrUpdate', //应用修改
+    'app-store-query': '/origin/basis/appStore/findListByCondition', //应用查询
+    'app-store-delete': '/origin/basis/appStore/deleteByIds', //应用删除
+    'app-store-save': '/origin/basis/appStore/save', //应用保存
+    'app-store-update': '/origin/basis/appStore/saveOrUpdate', //应用修改
 
-    'app-module-query': '/basis/appModule/appModulePageList', //组件列表分页查询
-    'app-module-save': '/basis/appModule/appModuleSaveOrUpdate', //组件列表新增或修改
-    'app-module-delete': '/basis/appModule/appModuleDeleteByIds', //组件列表删除
+    'app-module-query': '/origin/basis/appModule/pageList', //组件列表分页查询
+    'app-module-save': '/origin/basis/appModule/saveOrUpdate', //组件列表新增或修改
+    'app-module-delete': '/origin/basis/appModule/deleteByIds', //组件列表删除
     //工作流
-    'work-flow-query': '/basis/workFlow/workFlowPageList', // 工作流查询
-    'work-flow-save': '/basis/workFlow/workFlowSave', //工作流新增保存
-    'work-flow-delete': '/basis/workFlow/workFlowDeleteByIds', // 工作流删除
-    'work-flow-condition': '/basis/findListByCondition', //工作流查询
-    'work-flow-menu': '/basis/workFlowMenu/workFlowMenuFindListByCondition', //  查询角色菜单列表
-    'work-flow-update': '/basis/workFlow/workFlowUpdateById', //工作流根据ID修改
-    'work-flow-saveOrUpdate': '/basis/workFlow/workFlowSaveOrUpdate', //工作流根据ID修改
-    'work-flow-menu-save': '/basis/workFlowMenu/workFlowMenuSaveOrUpdate', // 工作流保存
-    'work-menu-delete': '/basis/workFlowMenu/workFlowMenuDeleteByIds', // 工作流删除
-    'work-flow-menu-delete': '/basis/workFlowMenu/workFlowMenuDeleteByIds', //工作流右侧菜单删除
+    'work-flow-query': '/origin/basis/workFlow/pageList', // 工作流查询
+    'work-flow-save': '/origin/basis/workFlow/save', //工作流新增保存
+    'work-flow-delete': '/origin/basis/workFlow/deleteByIds', // 工作流删除
+    'work-flow-condition': '/origin/basis/findListByCondition', //工作流查询
+    'work-flow-menu': '/origin/basis/workFlowMenu/findListByCondition', //  查询角色菜单列表
+    'work-flow-update': '/origin/basis/workFlow/updateById', //工作流根据ID修改
+    'work-flow-saveOrUpdate': '/origin/basis/workFlow/saveOrUpdate', //工作流根据ID修改
+    'work-flow-menu-save': '/origin/basis/workFlowMenu/saveOrUpdate', // 工作流保存
+    'work-menu-delete': '/origin/basis/workFlowMenu/deleteByIds', // 工作流删除
+    'work-flow-menu-delete': '/origin/basis/workFlowMenu/deleteByIds', //工作流右侧菜单删除
     //视图
-    'app-view-page': '/basis/appView/appViewPageList', // 应用视图列表查询
-    'app-view-delete': '/basis/appView/appViewDeleteByIds', // 应用视图删除
-    'app-view-save': '/basis/appView/appViewSave', // 应用视图新增
-    'app-view-update': '/basis/appView/appViewUpdateById', // 应用视图更新
+    'app-view-page': '/origin/basis/appView/pageList', // 应用视图列表查询
+    'app-view-delete': '/origin/basis/appView/deleteByIds', // 应用视图删除
+    'app-view-save': '/origin/basis/appView/save', // 应用视图新增
+    'app-view-update': '/origin/basis/appView/updateById', // 应用视图更新
     //角色
-    'role-menu-query': '/basis/sysUser/sysUserGetMenuByUserId', //角色菜单查询
-    'update-password': '/basis/sysUser/sysUserUpdatePassword', //密码修改
+    'role-menu-query': '/origin/basis/sysUser/getMenuByUserId', //角色菜单查询
+    'update-password': '/origin/basis/sysUser/updatePassword', //密码修改
 
-    'user-config-query': '/basis/sysUser/sysUserQueryConfigPageList', //用户配置页面用户查询
-    'work-unit-access-role-query': '/basis/workFlowMenu/workFlowMenuFindListByCondition', //角色权限查询
+    'user-config-query': '/origin/basis/sysUser/queryConfigPageList', //用户配置页面用户查询
+    'work-unit-access-role-query': '/origin/basis/workFlowMenu/findListByCondition', //角色权限查询
 
-    'role-query': '/basis/sysRole/sysRolePageList', //角色查询
-    'role-delete': '/basis/sysRole/sysRoleDeleteByIds', //角色删除
-    'role-save': '/basis/sysRole/sysRoleSaveSysRole', //角色保存
-    'role-update': '/basis/sysRole/sysRoleUpdateById', //角色修改
-    'work-unit-access-query': '/basis/sysmgr/work-unit-access-query', //角色权限查询
-    'work-unit-access-save': '/basis/workFlowMenuAccess/workFlowMenuAccessSaveBatch', //角色权限保存
-    'role-sethome': '/basis/sysRole/sysRoleSaveRoleHome', //设置角色首页
+    'role-query': '/origin/basis/sysRole/pageList', //角色查询
+    'role-delete': '/origin/basis/sysRole/deleteByIds', //角色删除
+    'role-save': '/origin/basis/sysRole/saveSysRole', //角色保存
+    'role-update': '/origin/basis/sysRole/updateById', //角色修改
+    'work-unit-access-query': '/origin/basis/sysmgr/work-unit-access-query', //角色权限查询
+    'work-unit-access-save': '/origin/basis/workFlowMenuAccess/saveBatch', //角色权限保存
+    'role-sethome': '/origin/basis/sysRole/saveRoleHome', //设置角色首页
 
-    'user-access-query': '/basis/sysUserAccess/sysUserAccessPageList', //访问设置查询
-    'user-access-save': '/basis/sysUserAccess/sysUserAccessSave', //访问设置保存
-    'user-access-delete': '/basis/sysUserAccess/sysUserAccessDeleteByIds', //访问删除
-    'user-access-update': '/basis/sysUserAccess/sysUserAccessUpdateById', //角色权限修改
+    'user-access-query': '/origin/basis/sysUserAccess/pageList', //访问设置查询
+    'user-access-save': '/origin/basis/sysUserAccess/save', //访问设置保存
+    'user-access-delete': '/origin/basis/sysUserAccess/deleteByIds', //访问删除
+    'user-access-update': '/origin/basis/sysUserAccess/updateById', //角色权限修改
     //角色菜单权限
     //组织机构
-    'organization-query': '/basis/organization/organizationPageList',
-    'organization-save': '/basis/organization/organizationSave',
-    'organization-delete': '/basis/organization/organizationDeleteByIds',
-    'organization-update': '/basis/organization/organizationUpdateById',
+    'organization-query': '/origin/basis/organization/pageList',
+    'organization-save': '/origin/basis/organization/save',
+    'organization-delete': '/origin/basis/organization/deleteByIds',
+    'organization-update': '/origin/basis/organization/updateById',
     //科室/部门
-    'department-findListByCondition': '/basis/department/departmentFindListByCondition', //部门查询
-    'department-listByCondition': '/system/sysDepartment/sysDepartmentListByCondition', //病区查询（可根据就诊类型、科室属性（临床）查科室）
-    'department-pageByDeptId': '/basis/department/departmentPageByDeptId', //根据科室id查关联病区
-    'department-query': '/basis/department/departmentPageList',
-    'department-getById': '/basis/department/departmentGetById', //根据id查询
-    'department-list': '/basis/department/departmentFindListByCondition',
-    'department-save': '/basis/department/departmentSave',
-    'department-update': '/basis/department/departmentUpdate', //科室信息修改(可修改上级科室)
-    'department-delete': '/basis/department/departmentDeleteByIds',
+    'department-findListByCondition': '/origin/basis/department/findListByCondition', //部门查询
+    'department-listByCondition': '/system/sysDepartment/listByCondition', //病区查询（可根据就诊类型、科室属性（临床）查科室）
+    'department-pageByDeptId': '/origin/basis/department/pageByDeptId', //根据科室id查关联病区
+    'department-query': '/origin/basis/department/pageList',
+    'department-getById': '/origin/basis/department/getById', //根据id查询
+    'department-list': '/origin/basis/department/findListByCondition',
+    'department-save': '/origin/basis/department/save',
+    'department-update': '/origin/basis/department/update', //科室信息修改(可修改上级科室)
+    'department-delete': '/origin/basis/department/deleteByIds',
     //职称维护
-    'title-query': '/basis/doctorTitle/doctorTitleGetDoctorTitlePage',
-    'title-save': '/basis/doctorTitle/doctorTitleSaveDoctorTitle',
-    'title-update': '/basis/doctorTitle/doctorTitleUpdateDoctorTitle',
-    'title-delete': '/basis/doctorTitle/doctorTitleRemoveDoctorTitle',
+    'title-query': '/origin/basis/doctorTitle/getDoctorTitlePage',
+    'title-save': '/origin/basis/doctorTitle/saveDoctorTitle',
+    'title-update': '/origin/basis/doctorTitle/updateDoctorTitle',
+    'title-delete': '/origin/basis/doctorTitle/removeDoctorTitle',
     //岗位
-    'position-query': '/basis/sysPosition/sysPositionPageList', //职位列表
-    'position-save': '/basis/sysPosition/sysPositionSave', //职位保存
-    'position-update': '/basis/sysPosition/sysPositionUpdateById', //职位保存
-    'position-delete': '/basis/sysPosition/sysPositionDeleteByIds', //职位删除
+    'position-query': '/origin/basis/sysPosition/pageList', //职位列表
+    'position-save': '/origin/basis/sysPosition/save', //职位保存
+    'position-update': '/origin/basis/sysPosition/updateById', //职位保存
+    'position-delete': '/origin/basis/sysPosition/deleteByIds', //职位删除
     //职位
-    'station-query': '/basis/sysStation/sysStationPageList', //岗位列表
-    'station-save': '/basis/sysStation/sysStationSave', //岗位保存
-    'station-update': '/basis/sysStation/sysStationUpdateById', //岗位保存
-    'station-delete': '/basis/sysStation/sysStationDeleteByIds', //岗位删除
+    'station-query': '/origin/basis/sysStation/pageList', //岗位列表
+    'station-save': '/origin/basis/sysStation/save', //岗位保存
+    'station-update': '/origin/basis/sysStation/updateById', //岗位保存
+    'station-delete': '/origin/basis/sysStation/deleteByIds', //岗位删除
     // 主题和布局配置
-    'app-config-query': '/basis/appUserSetting/appUserSettingGet',
-    'app-config-save': '/basis/appUserSetting/appUserSettingSaveOrUpdate',
+    'app-config-query': '/origin/basis/appUserSetting/get',
+    'app-config-save': '/origin/basis/appUserSetting/saveOrUpdate',
     //系统参数
-    'parameter-type-list': '/parameterOptionTemplate/getParameterOptionTemplateParameterTypeList',
-    'parameter-table-list': '/base/parameterOptionTemplate/parameterOptionTemplateFindListByCondition',
-    'parameter-save': '/parameterOptionTemplate/saveParameterOptionTemplate',
-    'parameter-update-value': '/parameterOptionTemplate/updateParameterOptionTemplateById',
-    'parameter-update-Status': '/parameterOptionTemplate/updateParameterOptionTemplateStatusById',
-    'parameter-Code': '/parameterOptionTemplate/getParameterOptionTemplateVoByCode',
+    'parameter-type-list': '/origin/parameterOptionTemplate/getParameterTypeList',
+    'parameter-table-list': '/origin/base/parameterOptionTemplate/findListByCondition',
+    'parameter-save': '/origin/parameterOptionTemplate/save',
+    'parameter-update-value': '/origin/parameterOptionTemplate/updateById',
+    'parameter-update-Status': '/origin/parameterOptionTemplate/updateStatusById',
+    'parameter-Code': '/origin/parameterOptionTemplate/getVoByCode',
   },
   BASE: {
-    //基础服务
-    'user-login': APP_GLOBAL.CONFIG.BASE_URL + '/base/user/login',
-    'user-query': APP_GLOBAL.CONFIG.BASE_URL + '/base/user/query', //用户查询
-    'user-delete': APP_GLOBAL.CONFIG.BASE_URL + '/base/user/delete', //用户删除
-    'user-save': APP_GLOBAL.CONFIG.BASE_URL + '/base/user/save', //用户保存
-    'user-access-query': APP_GLOBAL.CONFIG.BASE_URL + '/base/user/access/query', //访问设置查询
-    'user-access-change': APP_GLOBAL.CONFIG.BASE_URL + '/base/user/access/change', //访问权限切换
-
-    'app-store-query': '/system/appStore/appStoreFindListByCondition', //应用查询
-    'app-store-delete': '/system/appStore/appStoreDeleteByIds', //应用删除
     'app-store-save': '/system/appStore/appStoreSave', //应用保存
-    'app-store-update': '/system/appStore/appStoreSaveOrUpdate', //应用修改
 
     'app-module-query': '/system/appModule/appModulePageList', //组件列表分页查询
     'app-module-save': '/system/appModule/appModuleSaveOrUpdate', //组件列表新增或修改
     'app-module-delete': '/system/appModule/appModuleDeleteByIds', //组件列表删除
 
-    'app-view-query': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/view/query', //视图查询
-
-    'work-flow-query': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/workflow/query', //工作流查询
-    'work-flow-save': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/workflow/save', //工作流保存
-    'work-flow-delete': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/workflow/delete', //工作流删除
-    'work-flow-menu-query': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/workflow/menu/query', //菜单查询
-    'work-flow-menu-save': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/workflow/menu/save', //菜单保存
-    'work-flow-menu-delete': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/workflow/menu/delete', //菜单删除
-
-    'app-role-query': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/role/query', //角色查询
-    'app-role-delete': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/role/delete', //角色删除
-    'app-role-save': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/role/save', //角色保存
-
-    'app-role-menu-query': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/role/menu/query', //角色菜单查询
-    'app-role-menu-dicquery': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/role/menu/dicquery', //角色菜单查询
-
-    'app-role-menu-access-query': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/role/menu/access/query', //角色菜单权限查询
-    'app-role-menu-access-save': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/role/menu/access/save', //角色菜单权限保存
-    'app-role-menu-access-sethome': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/role/menu/access/sethome', //设置角色首页
-
-    'app-role-menu-shortcut-query': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/role/menu/shortcut/query', //快捷菜单查询
-    'app-role-menu-shortcut-save': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/role/menu/shortcut/save', //快捷菜单保存
-
-    'app-config-query': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/config/query',
-    'app-config-save': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/config/save',
-
-    'kernel-execute': APP_GLOBAL.CONFIG.BASE_URL + '/kernel/execute',
-
     'role-menu-query': '/system/sysUser/sysUserGetMenuByUserId', //角色菜单查询
-    'app-role-menu-shortcut-query': '/system/sysUser/sysUserFindListByUserIdAndRoleId', // 获取用户快捷菜单信息
     'app-role-menu-shortcut-save': '/workFlowMenuShortcut/save', // 快捷菜单保存
     'before-role-list-query': '/system/sysUser/sysUserBeforeLoginGetRoleList', //角色菜单查询
     'before-login-getName': '/system/sysUser/sysUserBeforeLoginGetUserName', //登录根据账号查用户名
-    login: '/basis/sysUser/sysUserLogin', // 登录
+    login: '/origin/basis/sysUser/login', // 登录
 
     //基础服务
     'get-count': '/base/sysmgr/get-count', //判断数据重复
 
-    'organiz-query': '/basis/organization/organizationPageList',
+    'organiz-query': '/origin/basis/organization/pageList',
     'organiz-save': '/system/organization/organizationSave',
     'organiz-delete': '/system/organization/organizationDeleteByIds',
     'organiz-update': '/system/organization/organizationUpdateById',
     'department-findListByCondition': '/system/department/departmentFindListByCondition', //部门查询
     'department-listByCondition': '/system/sysDepartment/sysDepartmentListByCondition', //病区查询（可根据就诊类型、科室属性（临床）查科室）
     'department-pageByDeptId': '/system/sysDepartment/sysDepartmentPageByDeptId', //根据科室id查关联病区
-    'department-query': '/basis/department/departmentPageList',
+    'department-query': '/origin/basis/department/pageList',
     'department-getById': '/system/department/departmentGetById', //根据id查询
     'department-list': '/system/department/departmentFindListByCondition',
     'department-save': '/system/department/departmentSave',
     'department-update': '/system/department/departmentUpdate', //科室信息修改(可修改上级科室)
     'department-delete': '/system/department/departmentDeleteByIds',
-    'dict-query': '/base/basicDictDictionary/basicDictDictionaryGetItemList', //字典表查询
+    'dict-query': '/origin/base/basicDictDictionary/getItemList', //字典表查询
     'access-role-query': '/system/sysRole/sysRoleQueryConfigPageList', //配置页面角色列表查询
     'access-worker-query': '/system/sysWorker/sysWorkerQueryAccessWorkerList', //配置页面职工列表查询
 
     // deptId = 当前登录科室empType = FH0005.01-医生 FH0005.02-护士
-    'worker-findListByCondition': '/basis/sysWorker/sysWorkerListByCondition', //人员列表（所有医生和护士都可查,公共）
-    'worker-query': '/basis/sysWorker/sysWorkerPageList', //人员列表
+    'worker-findListByCondition': '/origin/basis/sysWorker/listByCondition', //人员列表（所有医生和护士都可查,公共）
+    'worker-query': '/origin/basis/sysWorker/pageList', //人员列表
     'worker-pageByCondition': '/system/sysWorker/sysWorkerPageByCondition', //根据条件分页查询医护信息
     'worker-update': '/system/sysWorker/sysWorkerUpdateById', //人员更新
     'worker-save': '/system/sysWorker/sysWorkerSaveSysWorker', //人员新增
@@ -286,7 +246,7 @@ APP_GLOBAL.API = {
     'work-menu-delete': '/workMenu/deleteByIds', //工作单元菜单删除
     // 主题和布局配置
     'app-config-query': '/system/appUserSetting/appUserSettingGet',
-    'app-config-save': '/basis/appUserSetting/appUserSettingSaveOrUpdate',
+    'app-config-save': '/origin/basis/appUserSetting/saveOrUpdate',
 
     'message-record-send': '/messageRecord/sendUnMessage',
     'message-record-query-list': '/messageRecord/pageListUnMessage',
@@ -302,13 +262,13 @@ APP_GLOBAL.API = {
     'dyn-module-save': '/base/portal/dyn-module-save', //动态组件保存
     'dyn-module-delete': '/base/portal/dyn-module-delete', //动态组件删除
 
-    'login-out': '/basis/sysUser/sysUserLoginOut', // 登出
-    'user-role-query': '/system/sysUser/sysUserGetRoleList', // 查询当前用户角色列表
-    'user-role-login': '/basis/sysUser/sysUserChangeDeptLogin', // 切换用户登录
+    'login-out': '/origin/basis/sysUser/loginOut', // 登出
+    'user-role-query': '/system/sysUser/getRoleList', // 查询当前用户角色列表
+    'user-role-login': '/origin/basis/sysUser/login', // 切换用户登录
 
     //系统参数
     'parameter-type-list': '/parameterOptionTemplate/getParameterOptionTemplateParameterTypeList',
-    'parameter-table-list': '/base/parameterOptionTemplate/parameterOptionTemplateFindListByCondition',
+    'parameter-table-list': '/origin/base/parameterOptionTemplate/findListByCondition',
     'parameter-save': '/parameterOptionTemplate/saveParameterOptionTemplate',
     'parameter-update-value': '/parameterOptionTemplate/updateParameterOptionTemplateById',
     'parameter-update-Status': '/parameterOptionTemplate/updateParameterOptionTemplateStatusById',

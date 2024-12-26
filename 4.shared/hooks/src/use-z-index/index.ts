@@ -1,4 +1,4 @@
-import { isNumber } from '@vueuse/core'
+import { isNumber } from '@e-hit/shared--utils'
 import { computed, getCurrentInstance, inject, ref, unref } from 'vue'
 
 import type { InjectionKey, Ref } from 'vue'

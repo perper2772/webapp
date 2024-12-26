@@ -120,7 +120,7 @@
   defineOptions({ name: 'v-combo-grid' })
   import VFollower from '../v-follower/index.vue'
   import { http, tool } from '@e-hit/shared--utils'
-  import { VIcon } from '@e-hit/shared--modules'
+  import { VIcon } from '../v-icon'
   const combogrid = ref(null)
   const dialog = ref(null)
   const table = ref(null)

@@ -8,7 +8,7 @@
     "dev-main": "vite",
     "prebuild": "npm run clean",
     "build": "vite build",
-    "clean": "rimraf ../../../hit-internal-operation/src/main/resources/static/",
+    "clean": "rimraf dist",
     "preview": "vite preview"
   }
 }

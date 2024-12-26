@@ -16,7 +16,7 @@ import { VOverlay } from './src/overlay'
 import { VCalc } from './src/v-calc'
 import { VTabs, VTabsPane } from './src/v-tabs'
 import { VunivForm, VunivFormItem } from './src/vunivForm'
-import { VDictionary } from './src/dict'
+import { VDictSelect, VDictionary } from './src/dict'
 
 export default [
   VCard,
@@ -37,5 +37,6 @@ export default [
   VTabs,
   VunivForm,
   VunivFormItem,
+  VDictSelect,
   VDictionary,
 ] as Plugin[]
