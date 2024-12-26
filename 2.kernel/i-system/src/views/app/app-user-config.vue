@@ -20,7 +20,6 @@
           <el-table-column prop="USER_NAME" label="名称"></el-table-column>
         </el-table>
         <el-pagination
-          small
           background
           @current-change="UserCurChange"
           :current-page="state.CurPage"
@@ -51,7 +50,6 @@
 
 <script setup>
   import { reactive, getCurrentInstance, nextTick, onMounted } from 'vue'
-  import { VTabs, VTabsPane } from '@e-hit/shared--modules'
   import { http, tool } from '@e-hit/shared--utils'
   import UserAccess from './components/user-access.vue'
   import { useTheme } from '@e-hit/shared--hooks'
@@ -61,7 +59,7 @@
     loading: false,
     wloading: false,
     formInline: {
-      keyword: ''
+      keyword: '',
     },
     C_Selection: [],
     curuser: {},
@@ -74,8 +72,8 @@
     Sex_Ary: [
       { CODE: '1', NAME: '男' },
       { CODE: '0', NAME: '女' },
-      { CODE: '2', NAME: '未知' }
-    ]
+      { CODE: '2', NAME: '未知' },
+    ],
   })
 
   const formatter_sex = function (row, column) {

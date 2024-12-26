@@ -83,15 +83,15 @@
       rowHeight: 1, // 一行高度
       colWidth: 1,
       isDraggable: true,
-      isResizable: true
+      isResizable: true,
     },
     hoverkey: '',
     selectItem: null,
     menuConfig: {
       visible: false,
       left: 0,
-      top: 0
-    }
+      top: 0,
+    },
   })
 
   watch(
@@ -137,9 +137,9 @@
             icon: 'el#UserFilled',
             title: '登录信息',
             type: 'vue',
-            url: 'basis/i-context/src/views/index/components/logon-card.vue'
+            url: 'basis/i-context/src/views/index/components/logon-card.vue',
           },
-          moved: false
+          moved: false,
         },
         {
           x: 40,
@@ -151,9 +151,9 @@
             icon: 'el#Promotion',
             title: '快捷入口',
             type: 'vue',
-            url: 'basis/i-context/src/views/index/components/short-cut.vue'
+            url: 'basis/i-context/src/views/index/components/short-cut.vue',
           },
-          moved: false
+          moved: false,
         },
         {
           x: 40,
@@ -165,9 +165,9 @@
             icon: 'el#Menu',
             title: '系统视图',
             type: 'vue',
-            url: 'basis/i-context/src/views/home/topicview/SystemView.vue'
+            url: 'basis/i-context/src/views/home/topicview/SystemView.vue',
           },
-          moved: false
+          moved: false,
         },
         {
           x: 0,
@@ -179,9 +179,9 @@
             icon: 'el#Menu',
             title: '用户视图',
             type: 'vue',
-            url: 'basis/i-context/src/views/home/topicview/EmplView.vue'
+            url: 'basis/i-context/src/views/home/topicview/EmplView.vue',
           },
-          moved: false
+          moved: false,
         },
         {
           x: 0,
@@ -193,9 +193,9 @@
             icon: 'el#Menu',
             title: '科室视图',
             type: 'vue',
-            url: 'basis/i-context/src/views/home/topicview/DepView.vue'
+            url: 'basis/i-context/src/views/home/topicview/DepView.vue',
           },
-          moved: false
+          moved: false,
         },
         {
           x: 19,
@@ -207,9 +207,9 @@
             icon: 'el#Menu',
             title: '机构视图',
             type: 'vue',
-            url: 'basis/i-context/src/views/home/topicview/OrganizView.vue'
+            url: 'basis/i-context/src/views/home/topicview/OrganizView.vue',
           },
-          moved: false
+          moved: false,
         },
         {
           x: 40,
@@ -221,10 +221,10 @@
             icon: 'el#Menu',
             title: '运营视图',
             type: 'vue',
-            url: 'basis/i-context/src/views/home/topicview/OperationView.vue'
+            url: 'basis/i-context/src/views/home/topicview/OperationView.vue',
           },
-          moved: false
-        }
+          moved: false,
+        },
       ]
       resolve()
     })

@@ -4,6 +4,7 @@ export const useSessionStore = defineStore({
   id: 'SessionStore',
   state: () => ({
     TOKEN: '',
+    INDUSTRIAL_INJURY_TOKEN: '',
     LOGON: {
       /*'ORG.ID':'1',//组织ID
             'ORG.CODE':'H-01',//组织编码
@@ -36,7 +37,7 @@ export const useSessionStore = defineStore({
             'USER.NAME':'张三',//用户名称
             */
     },
-    LOCK: false
+    LOCK: false,
   }),
   /**
    * 用来封装计算属性 有缓存功能  类似于computed
@@ -63,6 +64,10 @@ export const useSessionStore = defineStore({
     },
     GET_LOCK: function (): Boolean {
       return this.LOCK
-    }
-  }
+    },
+  },
+  persist: {
+    enabled: true,
+    strategies: [{ storage: sessionStorage, paths: ['TOKEN', 'LOGON', 'INDUSTRIAL_INJURY_TOKEN'] }],
+  },
 })

@@ -1,72 +1,77 @@
+import { isNumber, isObject, isString, isStringNumber } from '../types'
+import { isClient } from '../browser'
+import { camelize } from '../strings'
+import { entriesOf, keysOf } from '../objects'
+import { debugWarn } from '../error'
 import type { CSSProperties } from 'vue'
-import * as core from '@vueuse/core'
-import * as shared from '@vue/shared'
-export declare const classNameToArray: (cls?: string) => string[]
 
-const hasClass = (el: Element, cls: string) => {
+const SCOPE = 'utils/dom/style'
+
+export const classNameToArray = (cls = '') => cls.split(' ').filter((item) => !!item.trim())
+
+export const hasClass = (el: Element, cls: string): boolean => {
   if (!el || !cls) return false
   if (cls.includes(' ')) throw new Error('className should not contain space.')
   return el.classList.contains(cls)
 }
-const addClass = (el: Element, cls: string) => {
+
+export const addClass = (el: Element, cls: string) => {
   if (!el || !cls.trim()) return
   el.classList.add(...classNameToArray(cls))
 }
 
-const removeClass = (el: Element, cls: string) => {
+export const removeClass = (el: Element, cls: string) => {
   if (!el || !cls.trim()) return
   el.classList.remove(...classNameToArray(cls))
 }
-const getStyle = (element: HTMLElement, styleName: keyof CSSProperties) => {
-  console.log(element.style)
-  var _a
-  if (!core.isClient || !element || !styleName) return ''
-  let key: string | any = shared.camelize(styleName)
+
+export const getStyle = (element: HTMLElement, styleName: keyof CSSProperties): string => {
+  if (!isClient || !element || !styleName) return ''
+
+  let key = camelize(styleName)
   if (key === 'float') key = 'cssFloat'
   try {
-    const style = element.style[key]
-
+    const style = (element.style as any)[key]
     if (style) return style
-    const computed = (_a = document.defaultView) == null ? void 0 : _a.getComputedStyle(element, '')
+    const computed: any = document.defaultView?.getComputedStyle(element, '')
     return computed ? computed[key] : ''
-  } catch (e) {
-    return element.style[key]
+  } catch {
+    return (element.style as any)[key]
   }
 }
-const setStyle = (element: HTMLElement, styleName: CSSProperties | keyof CSSProperties | string, value?: string | undefined) => {
+
+export const setStyle = (element: HTMLElement, styleName: CSSProperties | keyof CSSProperties, value?: string | number) => {
   if (!element || !styleName) return
-  if (shared.isObject(styleName)) {
-    Object.entries(styleName).forEach(([prop, value2]) => setStyle(element, prop, value2))
+
+  if (isObject(styleName)) {
+    entriesOf(styleName).forEach(([prop, value]) => setStyle(element, prop, value))
   } else {
-    const key: string | any = shared.camelize(styleName)
-    element.style[key] = value || ''
+    const key: any = camelize(styleName)
+    element.style[key] = value as any
   }
 }
-const removeStyle = (element: HTMLElement, style: CSSProperties | keyof CSSProperties | any) => {
+
+export const removeStyle = (element: HTMLElement, style: CSSProperties | keyof CSSProperties) => {
   if (!element || !style) return
-  if (shared.isObject(style)) {
-    Object.entries(style).forEach((prop) => removeStyle(element, prop))
+
+  if (isObject(style)) {
+    keysOf(style).forEach((prop) => removeStyle(element, prop))
   } else {
     setStyle(element, style, '')
   }
 }
-const isStringNumber = (val: any) => {
-  if (!shared.isString(val)) {
-    return false
-  }
-  return !Number.isNaN(Number(val))
-}
-function addUnit(value?: string | number, defaultUnit?: string) {
+
+export function addUnit(value?: string | number, defaultUnit = 'px') {
   if (!value) return ''
-  if (core.isNumber(value) || isStringNumber(value)) {
+  if (isNumber(value) || isStringNumber(value)) {
     return `${value}${defaultUnit}`
-  } else if (shared.isString(value)) {
+  } else if (isString(value)) {
     return value
   }
+  debugWarn(SCOPE, 'binding value must be a string or number')
 }
-function getMaxZIndex() {
+
+export function getMaxZIndex() {
   let arr = [...document.all].map((e) => +window.getComputedStyle(e).zIndex || 0)
   return arr.length ? Math.max(...arr) + 1 : 0
 }
-
-export { hasClass, addClass, removeClass, getStyle, setStyle, addUnit, getMaxZIndex }

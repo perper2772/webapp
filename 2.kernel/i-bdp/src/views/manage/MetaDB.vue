@@ -51,7 +51,6 @@
     </div>
     <div class="flex-column" style="padding: 2px; height: 24px">
       <el-pagination
-        small
         background
         @size-change="SizeChange"
         @current-change="CurChange"
@@ -177,7 +176,7 @@
         sys_group: '',
         tableH: 400,
         formInline: {
-          keyword: ''
+          keyword: '',
         },
         DBForm: {
           DB_ID: '',
@@ -191,13 +190,13 @@
           DB_MIN_SIZE: '',
           DB_MAX_SIZE: '',
           DB_WAIT: '',
-          DB_STATE: 'Y'
+          DB_STATE: 'Y',
         },
         rules: {
           DB_NAME: [{ required: true, message: '请输入名称', trigger: 'blur' }],
           DB_CODE: [{ required: true, message: '请输入编码', trigger: 'blur' }],
           DB_USER: [{ required: true, message: '请输入用户', trigger: 'blur' }],
-          DB_PWD: [{ required: true, message: '请输入密码', trigger: 'blur' }]
+          DB_PWD: [{ required: true, message: '请输入密码', trigger: 'blur' }],
         },
         C_Selection: [],
         FormVisible: false,
@@ -205,20 +204,20 @@
         DB_Ary: [],
         D_Total: 0,
         PageSize: 5,
-        CurPage: 1
+        CurPage: 1,
       })
       const message = function (msg: any, type: any) {
         _this.$message({
           showClose: true,
           message: msg || '消息',
-          type: type || 'success'
+          type: type || 'success',
         })
       }
       const notify = function (msg: any, type: any) {
         _this.$notify({
           title: '提示',
           message: msg || '消息',
-          type: type || 'success'
+          type: type || 'success',
         })
       }
       const C_SelectionChange = function (selection: any) {
@@ -244,7 +243,7 @@
             _this.DB_Ary = _this.ds_db.root
             _this.D_Total = _this.ds_db.totalCount
             _this.CurPage = ds.page //异步处理分页
-          }
+          },
         })
       }
       const onAdd = function () {
@@ -273,7 +272,7 @@
               } else {
                 resolve(true)
               }
-            }
+            },
           })
         }).then(
           (response) => {
@@ -326,7 +325,7 @@
                 _this.message('已取消删除', 'error')
                 reject(false)
               }
-            }
+            },
           })
         }).then(
           (res) => {
@@ -386,9 +385,9 @@
         CurChange,
         message,
         notify,
-        onDel
+        onDel,
       }
-    }
+    },
   })
 </script>
 

@@ -58,7 +58,7 @@
     onMounted,
     getCurrentInstance,
     onBeforeUpdate, // 在组件修改之前执行的函数
-    onUpdated
+    onUpdated,
   } from 'vue'
   const { proxy } = getCurrentInstance()
   const _this = proxy
@@ -86,14 +86,14 @@
       ['18:00', '10', '2'],
       ['20:00', '5', '1'],
       ['22:00', '2', '1'],
-      ['24:00', '0', '1']
+      ['24:00', '0', '1'],
     ],
     CNT_Ary: [
       { label: '平均住院日', value: '6.45', unit: '天', color: 'rgb(64, 158, 255)' },
       { label: '次均费用', value: '400', unit: '元', color: 'rgb(22, 241, 113)' },
       { label: '病重人数', value: '20', unit: '人', color: '#FFFF00' },
-      { label: '病危人数', value: '40', unit: '人', color: '#FF0000' }
-    ]
+      { label: '病危人数', value: '40', unit: '人', color: '#FF0000' },
+    ],
   })
   const vResize = {
     mounted(el, binding) {
@@ -115,7 +115,7 @@
     },
     unmounted(el) {
       el._resizer.disconnect()
-    }
+    },
   }
 
   const initAdmST = function () {
@@ -142,15 +142,15 @@
         trigger: 'axis',
         show: true,
         axisPointer: {
-          type: 'shadow'
-        }
+          type: 'shadow',
+        },
       },
       grid: {
         top: 10,
         left: '3%',
         right: '4%',
         bottom: '3%',
-        containLabel: true
+        containLabel: true,
       },
       xAxis: {
         type: 'category',
@@ -158,23 +158,23 @@
         data: xAxisData,
         axisLabel: {
           color: '#000',
-          fontSize: 12
-        }
+          fontSize: 12,
+        },
       },
       yAxis: {
         type: 'value',
         axisLabel: {
           color: '#000',
-          fontSize: 12
+          fontSize: 12,
         },
         splitLine: {
           show: true,
           lineStyle: {
             //color: '#000',
             width: 0.5,
-            type: 'dashed' //设置网格线类型 dotted：虚线   solid:实线
-          }
-        }
+            type: 'dashed', //设置网格线类型 dotted：虚线   solid:实线
+          },
+        },
       },
       series: [
         {
@@ -183,8 +183,8 @@
           type: 'line',
           areaStyle: {},
           emphasis: {
-            focus: 'series'
-          }
+            focus: 'series',
+          },
         },
         {
           name: '出院',
@@ -192,10 +192,10 @@
           type: 'line',
           areaStyle: {},
           emphasis: {
-            focus: 'series'
-          }
-        }
-      ]
+            focus: 'series',
+          },
+        },
+      ],
     }
     chart.setOption(option, true)
     myChartAry[id] = chart

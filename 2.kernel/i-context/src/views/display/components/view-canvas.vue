@@ -1,11 +1,11 @@
 <template>
-  <div ref="canvas" class="v-canvas v-layout">
+  <div ref="canvas" class="v-canvas">
     <template v-if="!state.data.length">
       <div class="empty-info"> 布局面板 </div>
     </template>
     <template v-else>
       <template v-if="props.activePanel == null || props.activePanel == undefined">
-        <view-panel
+        <template
           v-for="(item, index) in state.data"
           :key="item.i"
           :index="index"
@@ -16,7 +16,7 @@
           :style="item.style"
         >
           <view-adaptor :data="item" :z-index="props.zIndex" :render-type="props.renderType"> </view-adaptor>
-        </view-panel>
+        </template>
       </template>
       <template v-else>
         <!-- 适配 tabs -->
@@ -39,14 +39,12 @@
 </template>
 
 <script setup>
-  import { ref, toRefs, computed, reactive, nextTick, onMounted, onBeforeUnmount, watch } from 'vue'
+  import { ref, computed, reactive, nextTick, onMounted, onBeforeUnmount, watch } from 'vue'
   import elementResizeDetectorMaker from 'element-resize-detector'
   import { getPanel, getPixelPosition, move, resize } from '../scripts/view-utils.js'
   import ViewPanel from './view-panel.vue'
   import ViewAdaptor from './view-adaptor.vue'
-
-  import { useTheme, useEventBus } from '@e-hit/shared--hooks'
-  const { theme } = useTheme()
+  import { useEventBus } from '@e-hit/shared--hooks'
   const { $EventBus } = useEventBus()
   const canvas = ref(null)
   let erd = null
@@ -56,26 +54,26 @@
       type: Array,
       default: function () {
         return []
-      }
+      },
     },
     activePanel: {
       type: [String, null, undefined],
       default: function () {
         return null
-      }
+      },
     },
     zIndex: {
       type: [String, Number],
       default: function () {
         return ''
-      }
+      },
     },
     renderType: {
       type: [String],
       default: function () {
         return ''
-      }
-    }
+      },
+    },
   })
   const state = reactive({
     data: props.modelValue,
@@ -83,13 +81,14 @@
       x: 0,
       y: 0,
       w: 0,
-      h: 0
-    }
+      h: 0,
+    },
   })
 
   watch(
     () => props.modelValue,
     (newVal, oldVal) => {
+      console.log('state.data', state.data)
       state.data = newVal
     },
     { deep: true }
@@ -97,7 +96,7 @@
   //多个panel添加边框
   const classObj = computed(() => {
     return {
-      'view-panel-border': props.renderType == 'V' && state.data.length > 1
+      'view-panel-border': props.renderType == 'V' && state.data.length > 1,
     }
   })
 
@@ -123,7 +122,7 @@
   }
   defineExpose({
     state,
-    canvas
+    canvas,
   })
 
   onMounted(() => {
@@ -140,7 +139,7 @@
       } else {
         erd = elementResizeDetectorMaker({
           strategy: 'scroll',
-          callOnAdd: false
+          callOnAdd: false,
         })
         erd.listenTo(canvas.value, function (el) {
           //const { offsetWidth, offsetHeight } = el;

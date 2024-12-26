@@ -1,0 +1,27 @@
+{
+  "name": "@e-hit/shared--modules",
+  "private": false,
+  "version": "1.0.0",
+  "type": "module",
+  "main": "lib/e-hit.es.js",
+  "module": "lib/e-hit.es.js",
+  "style": "lib/style.css",
+  "files": ["lib"],
+  "exports": {
+    "./lib/style.css": "./lib/style.css",
+    ".": {
+      "default": "./lib/e-hit.es.js",
+      "import": "./lib/e-hit.es.js",
+      "require": "./lib/e-hit.umd.js"
+    }
+  },
+  "scripts": {
+    "dev": "vite build -w",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@element-plus/hooks": "^0.0.5",
+    "@element-plus/utils": "^0.0.5"
+  }
+}

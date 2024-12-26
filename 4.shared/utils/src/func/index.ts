@@ -1,0 +1,38 @@
+// 构建文档 sessionstorage 有问题
+import {
+  GET_TOKEN_KEY,
+  GET_TOKEN,
+  SET_TOKEN,
+  REMOVE_TOKEN,
+  SET_LOGON,
+  GET_LOGON,
+  SET_APP_CONFIG,
+  GET_APP_CONFIG,
+  SET_LOCK,
+  GET_LOCK,
+  SET_NOTE,
+  GET_NOTE,
+  SET_NOTE_KEY,
+  GET_NOTE_KEY,
+  SET_ForeignLOGON,
+  GET_ForeignLOGON,
+} from './storage'
+
+export {
+  GET_TOKEN_KEY,
+  GET_TOKEN,
+  SET_TOKEN,
+  REMOVE_TOKEN,
+  SET_LOGON,
+  GET_LOGON,
+  SET_APP_CONFIG,
+  GET_APP_CONFIG,
+  SET_LOCK,
+  GET_LOCK,
+  SET_NOTE,
+  GET_NOTE,
+  SET_NOTE_KEY,
+  GET_NOTE_KEY,
+  SET_ForeignLOGON,
+  GET_ForeignLOGON,
+}

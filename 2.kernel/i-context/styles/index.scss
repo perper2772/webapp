@@ -1,0 +1,384 @@
+@import "./iconfont/iconfont.css";
+@import "./layout.scss";
+@import "./common.scss";
+
+:root {
+  --theme-font-size: 12px;
+  --theme-color: #4a90e2;
+  --small-padding: 4px;
+  --large-space: 8px;
+  --text-color: #2c3e50;
+  --bg-color: #fff;
+  --border-color: #eaecef;
+  --box-shadow: #f0f1f2;
+  --card-shadow: rgba(0, 0, 0, 0.15);
+  --black: #000;
+  --dark-grey: #666;
+  --light-grey: #999;
+  --theme-padding: var(--theme-default-padding);
+  --theme-margin: var(--theme-default-margin);
+  --white: #fff;
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans",
+    "Droid Sans", "Helvetica Neue", STHeiti, "Microsoft YaHei", SimSun, sans-serif;
+  --font-family-fancy: Georgia Pro, Crimson, Georgia, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", STHeiti, "Microsoft YaHei", SimSun, sans-serif;
+  --font-family-code: Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
+  --success-color: var(--el-color-success);
+  --warning-color: var(--el-color-warning);
+  --danger-color: var(--el-color-danger);
+  --color-transition: 0.3s ease;
+  --transform-transition: 0.3s ease;
+  --text-color-light: #3a5169;
+  --text-color-lighter: #476582;
+  --text-color-bright: #6a8bad;
+  --border-color-light: #eceef1;
+  --border-color-dark: #cfd4db;
+  --theme-color-dark: #0862c3;
+  --theme-color-light: #0a7bf4;
+  --theme-color-mask: rgba(9, 109, 217, 0.15);
+  --theme-default-margin: 12px 8px;
+  --theme-default-padding: 12px 8px;
+  --theme-small-padding: 6px 4px;
+  --theme-list-margin: 4px 0;
+  --theme-list-padding: var(--small-padding) 0;
+}
+
+.cover-all {
+  width: 100%;
+  height: 100%;
+}
+
+// 修改 element 大 主题时样式
+.el-button--large {
+  --el-button-size: 1.2rem;
+  padding: 1rem 0.6rem;
+}
+
+.el-form-item--large {
+  --font-size: var(--theme-font-size);
+  font-size: var(--theme-font-size);
+}
+.el-table--large .cell {
+  padding: 0 2px;
+}
+
+.el-table--large .el-table__cell,
+.el-table--default .el-table__cell {
+  padding: calc(var(--theme-font-size) / 3) 2px;
+}
+
+.el-table--default .cell {
+  padding: 0 calc(var(--theme-font-size) / 8);
+}
+
+.el-table--small .cell {
+  padding: 0 calc(var(--theme-font-size) / 8);
+}
+
+.el-radio-button--large .el-radio-button__inner {
+  padding: 6px;
+}
+
+.el-button,
+.el-table .cell,
+.el-form-item {
+  font-size: var(--theme-font-size);
+}
+
+// 修改 element 大 主题时样式
+
+body {
+  height: 100%;
+  width: 100%;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-family:
+    Helvetica Neue,
+    Helvetica,
+    PingFang SC,
+    Hiragino Sans GB,
+    Microsoft YaHei,
+    Arial,
+    sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100%;
+  box-sizing: border-box;
+  font-size: var(--theme-font-size);
+}
+
+#app {
+  height: 100%;
+  overflow: hidden;
+}
+
+// 框架 app-body 下的盒子大小设置
+micro-app-body {
+  height: 100%;
+  overflow: hidden;
+
+  & > div[id*="i-hos-"] {
+    height: 100%;
+    overflow: hidden;
+  }
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: border-box;
+  // font-size: var(--theme-font-size);
+}
+
+a:focus,
+a:active {
+  outline: none;
+}
+
+a,
+a:focus,
+a:hover {
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+}
+
+div:focus {
+  outline: none;
+}
+
+.clearfix {
+  &:after {
+    visibility: hidden;
+    display: block;
+    font-size: 0;
+    content: " ";
+    clear: both;
+    height: 0;
+  }
+}
+
+.flex-row {
+  display: flex;
+  display: inline-flex;
+  display: -webkit-flex;
+  /* Safari */
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.flex-column {
+  display: flex;
+  display: inline-flex;
+  display: -webkit-flex;
+  /* Safari */
+  flex-direction: column;
+}
+
+.flex-center {
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+}
+
+.v-table-toolbar {
+  width: 100%;
+  display: flex;
+  display: inline-flex;
+  display: -webkit-flex;
+  /* Safari */
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-content: center;
+  padding: var(--theme-list-padding);
+}
+
+.el-dialog__title {
+  font-size: 14px;
+}
+.el-dialog__header {
+  padding: 8px;
+  margin-right: 0px;
+  border-bottom: 0.5px solid #dcdfe6;
+}
+.el-dialog__headerbtn {
+  width: 40px;
+  height: 40px;
+  top: 0px;
+}
+
+.el-dialog__body {
+  padding: var(--theme-default-padding);
+}
+
+.el-table {
+  --el-table-header-text-color: #303133;
+  --el-table-text-color: #303133;
+}
+
+.border {
+  border: 0.5px solid #dcdfe6;
+}
+
+.border-top {
+  border-top: 0.5px solid #dcdfe6;
+}
+
+.border-right {
+  border-right: 0.5px solid #dcdfe6;
+}
+
+.border-left {
+  border-left: 0.5px solid #dcdfe6;
+}
+
+.border-bottom {
+  border-bottom: 0.5px solid #dcdfe6;
+}
+
+.el-popper {
+  z-index: 9001;
+}
+
+.el-select__popper {
+  z-index: 9001 !important;
+}
+
+.dialog-footer {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+// 表格内操作按钮样式统一调整
+.el-table .el-button.is-link + .el-button.is-link {
+  margin-left: 6px;
+}
+
+.el-table .el-input,
+.el-table .el-input-number {
+  width: 100%;
+}
+
+.el-table .el-input .el-input__wrapper,
+.el-table .el-input-number.is-without-controls .el-input__wrapper {
+  padding: 0 4px;
+}
+
+.el-table .el-form-item,
+.el-table .el-form--inline .el-form-item {
+  margin: 0;
+}
+
+// 表格内的多选框设置颜色加深
+.el-table .el-checkbox__inner {
+  border-color: black;
+}
+
+// element-plus 表格选中样式修改颜色加深
+.el-table__body tr.current-row > td.el-table__cell,
+.el-table--striped .el-table__body tr.el-table__row--striped.current-row td.el-table__cell {
+  background: #aecff3 !important;
+}
+.el-table__body tr.curDayTime > td.el-table__cell,
+.el-table--striped .el-table__body tr.el-table__row--striped.curDayTime td.el-table__cell {
+  background: #80ffc3;
+}
+
+// element-plus 表格悬停选中时 颜色跟选中颜色一致
+.el-table__body tr.current-row:hover > td.el-table__cell {
+  background-color: #aecff3;
+}
+
+.el-radio {
+  margin-right: 12px;
+}
+
+//设置label样式
+.form-label {
+  font-size: 12px;
+  padding-right: 12px;
+  color: #606266;
+  line-height: 24px;
+}
+
+// 设置全局滚动样式
+.el-scrollbar {
+  --el-scrollbar-opacity: 0.5;
+  --el-scrollbar-bg-color: var(--light-grey);
+  --el-scrollbar-hover-opacity: 1;
+  --el-scrollbar-hover-bg-color: var(--light-grey);
+  overflow: auto;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 6px;
+  background: var(--light-grey);
+}
+
+::-webkit-scrollbar-track-piece {
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+// v-window 下的  v main 不设置 margin
+.v-window-body .main-content {
+  padding: 0;
+}
+
+// A4
+.A4 {
+  width: 794px !important;
+  height: 1123px !important;
+}
+
+.A5 {
+  width: 560px !important;
+  height: 794px !important;
+}
+
+.el-popper.is-emr_popper {
+  padding: 1px 6px;
+  background: var(--el-color-primary);
+  color: #fff;
+  font-size: 10px;
+}
+.el-popper.is-emr_popper .el-popper__arrow::before {
+  background: var(--el-color-primary);
+  right: 0;
+}
+.emr_color_picker {
+  margin-top: 8px;
+}
+.emr_color_picker .el-color-predefine .el-color-predefine__colors .el-color-predefine__color-selector {
+  border: 1px solid #dcdfe6;
+}
+
+.query-header .el-form--inline {
+  .el-form-item {
+    min-width: 176px;
+  }
+}
+
+.el-table .el-table__cell {
+  .el-input,
+  .el-select,
+  .el-form--inline .el-form-item,
+  .el-input-number {
+    width: 100%;
+  }
+  .el-input-number .el-input__wrapper {
+    padding: 0 var(--small-padding) !important;
+  }
+}

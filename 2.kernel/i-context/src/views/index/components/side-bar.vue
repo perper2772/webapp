@@ -1,63 +1,55 @@
 <template>
   <div
-    class="sidebar flex-row"
-    :style="{ width: props.isCollapse == true ? props.minSize : props.maxSize }"
+    :class="['v-menu-sidebar', 'flex-row', props.isCollapse ? 'lay-sider-expansion' : 'lay-sider-colapse']"
     v-click-outside="onClickOutside"
   >
-    <div ref="icontrigger" class="flex-column trigger">
-      <div class="trigger-icon">
-        <span class="arrow-left-box" :class="props.isCollapse == true ? 'arrow-left-active' : ''" @click="targetIcon">
-          <el-icon :style="{ color: theme.color, 'font-size': '16px' }">
+    <div class="v-menu-box">
+      <div class="menu-contrl">
+        <span class="arrow-left-box" :class="props.isCollapse === false ? 'arrow-left-active' : ''" @click="targetIcon">
+          <el-icon>
             <Fold />
           </el-icon>
         </span>
-      </div>
-      <el-scrollbar class="trigger-list">
-        <div class="flex-column" style="width: 100%; height: 100%; justify-content: flex-start; align-items: center">
-          <div
-            v-for="(item, index) in menuTree"
-            @click="AppClickHandler(item)"
-            class="flex-column trigger-list-icon"
-            :key="index"
-            :style="calIconStyle(item)"
-            @mouseover="hoverIcon($event, item)"
-            @mouseleave="leaveIcon($event, item)"
-          >
-            <el-tooltip :content="item.MENU_NAME" placement="right">
-              <v-icon :value="item.MENU_ICON" size="16px" />
-            </el-tooltip>
-          </div>
+        <div class="menu-query" v-if="props.isCollapse">
+          <input placeholder="请输入" v-model="filterText" @keyup.enter.prevent="filterTree" @input="filterTree" />
         </div>
-      </el-scrollbar>
-    </div>
-    <div class="flex-column menu-container" v-show="props.isCollapse == false">
-      <div class="flex-row menu-query">
-        <input placeholder="请输入" v-model="filterText" @keyup.enter="filterTree()" @input="filterTree()" />
       </div>
-      <el-scrollbar class="menu-data">
-        <vertical-menu
-          :data="state.menudata"
-          :active-id="state.curId"
-          :text-color="'#000'"
-          :active-color="theme.color"
-          :font-size="'12px'"
-          :expand="state.openeds"
-          @node-click="menuNodeClick"
-        />
+      <el-scrollbar class="menu-scrollbars">
+        <div
+          v-if="!props.isCollapse"
+          v-for="(item, index) in menuTree"
+          @click="AppClickHandler(item)"
+          :class="['app-icon', item.menuCode === state.hoverApp ? 'app-icon-active' : '']"
+          :key="index"
+        >
+          <el-tooltip :content="item.menuName" placement="right">
+            <v-icon :value="item.menuIcon" :color="item.menuCode === state.hoverApp ? 'white' : ''" />
+          </el-tooltip>
+          <span>{{ item.menuName }}</span>
+        </div>
+
+        <el-scrollbar v-else>
+          <vertical-menu
+            :data="state.menudata"
+            :active-id="state.curId"
+            :text-color="'#606266'"
+            :active-color="theme.color"
+            :expand="state.openeds"
+            @node-click="menuNodeClick"
+          />
+        </el-scrollbar>
       </el-scrollbar>
     </div>
 
-    <div v-show="state.FloatMenu" class="float-menu-container" :style="state.fix">
-      <div class="flex-row float-menu-query">
-        <input placeholder="请输入" v-model="filterText" @keyup.enter="filterTree()" @input="filterTree()" />
+    <div v-show="state.FloatMenu" class="float-menu lay-sider-default">
+      <div class="menu-query">
+        <input placeholder="请输入" v-model="filterText" @keyup.enter.prevent="filterTree()" @input="filterTree()" />
       </div>
-      <el-scrollbar class="float-menu-data">
+      <el-scrollbar style="width: 100%; height: calc(100% - 34px)">
         <vertical-menu
           :data="state.menudata"
           :active-id="state.curId"
-          :text-color="'#FFF'"
           :active-color="theme.color"
-          :font-size="'12px'"
           :expand="state.openeds"
           @node-click="menuNodeClick"
         />
@@ -66,36 +58,25 @@
   </div>
 </template>
 <script setup>
-  import {
-    inject,
-    ref,
-    toRefs,
-    reactive,
-    getCurrentInstance,
-    onMounted,
-    watch,
-    nextTick,
-    defineComponent,
-    computed,
-    markRaw,
-    defineAsyncComponent
-  } from 'vue'
+  import { ref, reactive, getCurrentInstance, watch, computed } from 'vue'
   import { useRouter } from 'vue-router'
-  import { generateMenu, generateRoute } from '../index.ts'
+  import { generateRoute } from '../../../router/index.ts'
   import { tool, func, dom } from '@e-hit/shared--utils'
-  import { useViewStore, useAppStore } from '@e-hit/shared--stores'
+  import { useViewStore, useAppStore, useGlobalStore } from '@e-hit/shared--stores'
   import { VIcon } from '@e-hit/shared--modules'
   import VerticalMenu from './vertical-menu.vue'
-  import useTheme from '@e-hit/shared--hooks/src/use-theme'
-  const { theme } = useTheme()
   const props = defineProps({
     isCollapse: [String, Boolean],
     minSize: String,
-    maxSize: String
+    maxSize: String,
   })
+
+  const { proxy } = getCurrentInstance()
+  const _this = proxy
   const ViewStore = useViewStore()
   const AppStore = useAppStore()
   const router = useRouter()
+  const theme = computed(() => AppStore.GET_THEME())
 
   const state = reactive({
     activeIndex: 'Home',
@@ -103,26 +84,26 @@
     menudata: [],
     variables: {
       menuText: '#fff', // "#bfcbd9"
-      menuActiveText: '#ffd04b'
+      menuActiveText: '#ffd04b',
     },
     tree: [],
     openeds: [],
     curId: '',
     FloatMenu: false,
     hoverApp: null,
-    fix: {}
   })
-  const icontrigger = ref(null)
   const emit = defineEmits(['targetIcon'])
   const targetIcon = function () {
+    // 点击折叠按钮展示所有菜单
+    ViewStore.SET_ACT(null)
+    initMenudata(menuTree.value)
+
     emit('targetIcon', !props.isCollapse)
     //关闭悬浮菜单
     state.FloatMenu = false
   }
+  const menuTree = computed(() => ViewStore.GET_TREE())
 
-  const menuTree = computed(() => {
-    return ViewStore.GET_TREE()
-  })
   watch(
     () => menuTree,
     (newValue, oldValue) => {
@@ -131,43 +112,24 @@
     { deep: true }
   )
 
-  const hoverIcon = function ($event, item) {
-    state.hoverApp = item
-  }
-  const leaveIcon = function ($event, item) {
-    state.hoverApp = null
-  }
-  const calIconStyle = (item) => {
-    let style = ''
-    if (isActive(item)) {
-      style = 'color:#fff;background:' + theme.value.color + ';'
-    } else {
-      if (state.hoverApp && item.MENU_CODE == state.hoverApp.MENU_CODE) {
-        style = 'color:' + theme.value.color + ';border-color:' + theme.value.color + ';'
-      }
-    }
-    return style
-  }
-  const isActive = function (item) {
-    return ActiveMap.value && ActiveMap.value.MENU_CODE == item.MENU_CODE
-  }
-
   const setDefault = () => {
     ViewStore.SET_ACT(null)
     initMenudata(menuTree.value)
   }
 
   const initMenudata = (item) => {
-    state.menudata = JSON.parse(JSON.stringify(item))
-    state.tree = JSON.parse(JSON.stringify(item))
+    state.menudata = item
+    state.tree = item
   }
   const ActiveMap = computed(() => {
     const activeMap = ViewStore.GET_ACT()
     return activeMap
   })
   const AppClickHandler = (item) => {
+    state.hoverApp = item.menuCode
+
     //再次点击 取消选中 显示全部菜单
-    if (ActiveMap.value && ActiveMap.value.MENU_CODE == item.MENU_CODE) {
+    if (ActiveMap.value && ActiveMap.value.menuCode == item.menuCode) {
       ViewStore.SET_ACT(null)
       initMenudata(menuTree.value)
     } else {
@@ -176,33 +138,43 @@
     }
 
     //菜单折叠-->打开悬浮菜单
-    if (props.isCollapse && !state.FloatMenu) {
-      showFloatMenu()
-    }
-  }
-  const showFloatMenu = () => {
-    if (icontrigger.value) {
-      const targetTop = dom.getTop(icontrigger.value)
-      const targetLeft = dom.getLeft(icontrigger.value)
-      const targetWidth = icontrigger.value.offsetWidth
-      const targetHeight = icontrigger.value.offsetHeight
-      state.fix = {
-        left: targetLeft + targetWidth + 'px',
-        top: targetTop + 'px',
-        height: 'calc(100% - ' + targetTop + 'px)'
-      }
+    if (!props.isCollapse && !state.FloatMenu) {
       state.FloatMenu = true
     }
+
+    state.openeds = []
+    // 展开默认菜单
+    const expandTree = (data) => {
+      if (data && data.length > 0) {
+        for (let inde = 0, len = data.length; inde < len; inde++) {
+          const menutr = data[inde]
+          if (menutr.children && menutr.children.length > 0) {
+            expandTree(menutr.children)
+            state.openeds.push(menutr.menuCode)
+          }
+        }
+      }
+    }
+    expandTree(state.menudata)
   }
 
   const menuNodeClick = function (data) {
-    state.curId = data.MENU_CODE
-    if (data.MENU_VIEW && data.MENU_VIEW.VIEW_UNIT.length > 0) {
-      generateRoute(router, data.MENU_CODE)
+    state.curId = data.menuCode
+    const GlobalStore = useGlobalStore()
+    if (data.appView?.appViewUnits?.length > 0) {
+      // 设置页签tab打开数量限制
+      // if (ViewStore.GET_TAG_VIEWS().length > 15)
+      //   return proxy.$message({ type: 'warning', message: '已超过默认打开页签输量，请关闭一些' })
+      // GlobalStore.SET_GLOBAL_VAL('route', route)
+
+      generateRoute(data.menuCode, {}, null, router)
+    }
+    if (!data.children) {
+      state.FloatMenu = false
     }
   }
 
-  const filterText = ref()
+  const filterText = ref('')
   watch(
     () => filterText,
     (newValue, oldValue) => {
@@ -214,25 +186,29 @@
       }
     }
   )
+
   const filterTree = () => {
     let treeArr = JSON.parse(JSON.stringify(state.tree))
     let keywords = filterText.value
     let filterData = tool.filterTree({
       value: keywords,
       data: treeArr,
-      prop: 'MENU_NAME',
+      prop: 'menuName',
       filter: true,
       callback: function (node) {
         //console.log(node)
-      }
+      },
     })
+    //console.log(openeds)
+    //state.openeds = openeds; //不起作用
     state.menudata = filterData
+
     //展开
     let openeds = []
     function openeNode(data) {
       data.forEach((item, index, array) => {
-        if (openeds.indexOf(item.MENU_CODE) == '-1') {
-          openeds.push(item.MENU_CODE)
+        if (openeds.indexOf(item.menuCode) == '-1') {
+          openeds.push(item.menuCode)
         }
         if (item.children && item.children.length > 0) {
           openeNode(item.children)
@@ -264,45 +240,146 @@
       document.removeEventListener('click', el.__click_outside__)
       // 删除无用属性
       delete el.__click_outside__
-    }
+    },
   }
 
   const onClickOutside = (el) => {
     state.FloatMenu = false
+    state.hoverApp = null
   }
   const Initializer = function () {
     state.LOGON = func.GET_LOGON()
     setDefault()
   }
-  onMounted(() => {
-    //nextTick(function () {
-    Initializer()
-    //});
-  })
+  Initializer()
 </script>
-<style scoped src="../../../styles/index.scss" lang="scss"></style>
-<style rel="stylesheet/scss" lang="scss" scoped>
-  .sidebar {
+<style lang="scss" scoped>
+  .v-menu-sidebar {
+    height: 100%;
+  }
+
+  .v-menu-box {
     width: 100%;
     height: 100%;
-    position: relative;
-    box-sizing: border-box;
-    overflow: hidden;
+    border-right: 1px solid #d8dce5;
   }
-  .trigger {
-    width: v-bind('props.minSize');
-    height: 100%;
+
+  :deep(.v-menu-box .el-scrollbar) {
+    height: calc(100% - 34px - var(--header-height));
   }
-  .trigger-icon {
+
+  .menu-contrl {
+    width: 100%;
+    height: 34px;
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: center;
     border-bottom: 1px solid #d8dce5;
-    box-sizing: border-box;
-    width: 100%;
-    height: 36px;
   }
+
+  .menu-scrollbars {
+    text-align: center;
+  }
+
+  .menu-scrollbars {
+    text-align: center;
+  }
+
+  .app-icon {
+    width: 100%;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid #d8dce5;
+    padding: 8px 0;
+    border-bottom: 1px solid #d8dce5;
+    padding: 8px 0;
+    flex-direction: column;
+    padding: 8px 6px;
+    text-align: center;
+
+    & > span {
+      display: block;
+      padding: 4px 0;
+      color: var(--text-color);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  :deep(.app-icon .v-icon) {
+    i {
+      font-size: 1.6rem;
+    }
+    .el-image {
+      width: 2rem;
+    }
+    padding: 6px 6px 4px;
+    text-align: center;
+
+    & > span {
+      display: block;
+      padding: 4px 0;
+      color: var(--text-color);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  :deep(.app-icon .v-icon) {
+    i {
+      font-size: 1.6rem;
+    }
+    .el-image {
+      width: 2rem;
+    }
+  }
+
+  .app-icon-active {
+    color: var(--theme-color);
+    background: var(--theme-color);
+    & > span {
+      color: #fff;
+    }
+    & > span {
+      color: #fff;
+    }
+  }
+
+  .menu-query {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    /*border-bottom: 0.5px solid rgb(0, 228, 255);*/
+    width: 100%;
+  }
+
+  .menu-query input {
+    border-radius: 0;
+    width: calc(100% - 2px);
+    height: calc(100% - 2px);
+    padding-left: 0px;
+    padding-right: 10px;
+    font-size: var(--theme-font-size);
+    height: 34px;
+    border: 1px solid #d8dce5;
+    border-left: 0;
+    border-right: 0;
+    //border: 0.5px solid;
+  }
+
+  .menu-query input:focus {
+    border: 1px solid #d8dce5;
+    border-left: 0;
+    border-right: 0;
+    outline: 0;
+    border-radius: 0;
+  }
+
   .arrow-left-box {
     transition: all 0.5s;
     transform-origin: center center;
@@ -310,103 +387,26 @@
     flex-direction: row;
     justify-content: center;
     align-items: center;
+    width: 34px;
+
+    .el-icon {
+      color: var(--theme-color);
+      font-size: 18px;
+    }
   }
 
   .arrow-left-active {
     transform: rotate(180deg);
   }
-  .trigger-list {
-    width: 100%;
-    height: calc(100% - 36px);
-  }
-  .trigger-list-icon {
-    width: 26px;
-    height: 26px;
-    justify-content: center;
-    align-items: center;
-    border: 1px solid #d8dce5;
-    box-sizing: border-box;
-    margin-top: 4px;
-    border-radius: 4px;
-  }
-  .menu-container {
-    width: calc(100% - v-bind('props.minSize'));
-    height: 100%;
-  }
 
-  .menu-query {
-    justify-content: center;
-    align-items: center;
-    border-left: 1px solid #d8dce5;
-    border-bottom: 1px solid #d8dce5;
-    box-sizing: border-box;
-    height: 36px;
-    width: 100%;
-  }
-
-  .menu-query input {
-    border: 0;
-    border-radius: 0;
-    width: calc(100% - 8px);
-    height: calc(100% - 6px);
-    font-size: 12px;
-    outline: 0;
-  }
-  .menu-query input:focus {
-    //border: 1px solid #d8dce5;
-    border: 0;
-    outline: 0;
-    border-radius: 0;
-  }
-
-  .menu-data {
-    border-left: 1px solid #d8dce5;
-    box-sizing: border-box;
-    width: 100%;
-    height: calc(100% - 36px);
-  }
-
-  .float-menu-container {
-    width: calc(v-bind('props.maxSize') - v-bind('props.minSize'));
-    //height: calc(100% - 44px);
+  .float-menu {
+    height: calc(100% - 45px);
     z-index: 999;
-    position: fixed;
-    //left: 40px;
-    //top: 44px;
-    box-sizing: border-box;
-    border-right: 1px solid #d8dce5;
-    border-top: 1px solid #d8dce5;
+    position: absolute;
+    left: calc(var(--side-collapse-width) - 3px);
+    top: 0;
     background: transparent;
-    background-color: rgba(0, 0, 0, 0.5);
-  }
-
-  .float-menu-query {
-    justify-content: center;
-    align-items: center;
-    box-sizing: border-box;
-    height: 36px;
-    width: 100%;
-  }
-
-  .float-menu-query input {
-    border: 0;
-    border-radius: 0;
-    width: calc(100% - 8px);
-    height: calc(100% - 6px);
-    font-size: 12px;
-    outline: 0;
-  }
-  .float-menu-query input:focus {
-    //border: 1px solid #d8dce5;
-    border: 0;
-    outline: 0;
-    border-radius: 0;
-  }
-
-  .float-menu-data {
-    border-left: 0;
-    box-sizing: border-box;
-    width: 100%;
-    height: calc(100% - 36px);
+    background-color: var(--white);
+    box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
   }
 </style>

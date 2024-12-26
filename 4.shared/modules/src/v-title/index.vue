@@ -21,20 +21,20 @@
 <script setup>
   import { onMounted, onUnmounted } from 'vue'
   defineOptions({ name: 'v-title' })
-  import { VIcon } from '@e-hit/shared--modules'
+  import { VIcon } from '../v-icon'
   import useTheme from '@e-hit/shared--hooks/src/use-theme'
   const { theme } = useTheme()
   const props = defineProps({
     text: [String, undefined],
     icon: {
       type: String,
-      default: ''
+      default: '',
     },
     size: [String, Number],
     style: {
       type: Object,
-      default: {}
-    }
+      default: {},
+    },
   })
 
   onMounted(() => {})

@@ -1,0 +1,317 @@
+:root {
+    /* 颜色变量*/ 
+    --white: #fff;
+
+    --whiteGray: rgba(0, 0, 0, 0.1);
+    --lightGray: rgba(0, 0, 0, 0.15);
+    --mediumgray: rgba(0, 0, 0, 0.20);
+    --darkgray: rgba(0, 0, 0, 0.25);
+
+    --whiteBlue: #abbce0;
+    --lightBlue: #409eff;
+
+    --jetBlack: #333;
+    --black: #000;
+}
+
+
+// 鼠标样式， 使用： cur-ptr，cur-dis
+@each $var, $value in ptr pointer, dis not-allowed {
+    .cur-#{$var}{
+        cursor: #{$value};
+    }
+}
+
+
+// flex 横向布局, 使用：fx-row-c，fx-row-t，fx-row-b, fx-row-str
+@each $var, $value in c center, t flex-start, b flex-end, str stretch {
+    .fx-row-#{$var} {
+        display: flex;
+        flex-direction: row;
+        align-items: #{$value};
+        
+    }
+}
+// flex 纵向布局, 使用：fx-col-c，fx-col-t，fx-col-b, fx-col-str
+@each $var, $value in c center, t flex-start, b flex-end, str stretch {
+    .fx-col-#{$var} {
+        display: flex;
+        flex-direction: column;
+        align-items: #{$value};
+        
+    }
+}
+// flex 布局是否换行， 使用： fx-w，fx-nw
+@each $var, $value in w wrap, nw nowrap{
+    .fx-#{$var} {
+        flex-wrap: #{$value};
+    }
+}
+// flex 布局对齐方式， 使用： fx-j-c，fx-j-t, fx-j-b, fx-j-sa, fx-j-sb
+@each $var, $value in c center, t flex-start, b flex-end, sa space-around, sb space-between{
+    .fx-j-#{$var} {
+        justify-content: #{$value};
+    }
+}
+// flex等分, fx-1,...
+@for $i from 0 through 24 {
+    .fx-#{$i} {
+        flex: $i;
+    }
+}
+
+// 对齐方式,  使用： tx-c，tx-l, tx-r
+@each $var, $value in c center, l left, r right {
+    .tx-#{$var} {
+        text-align: $value;
+    }
+}
+
+
+// 定位, 使用：pos-rel，pos-abs，pos-fix
+@each $var, $value in rel relative, abs absolute, fix fixed {
+    .pos-#{$var}{
+        position: #{$value};
+    }
+}
+
+
+// 循环大小
+@for $i from 0 through 2000 {
+
+    // 定位的位置
+    // px单位，使用: l-pos-px-50, ...
+    .l-pos-px-#{$i}{
+        left: #{$i} + 'px';
+    }
+    .t-pos-px-#{$i}{
+        top: #{$i} + 'px';
+    }
+    .r-pos-px-#{$i}{
+        right: #{$i} + 'px';
+    }
+    .b-pos-px-#{$i}{
+        bottom: #{$i} + 'px';
+    }
+    // em单位，使用: l-pos-em-50, ...
+    .l-pos-em-#{$i}{
+        left: #{$i} + 'em';
+    }
+    .t-pos-em-#{$i}{
+        top: #{$i} + 'em';
+    }
+    .r-pos-em-#{$i}{
+        right: #{$i} + 'em';
+    }
+    .b-pos-em-#{$i}{
+        bottom: #{$i} + 'em';
+    }
+    // rem单位, 使用: l-pos-rem-50, ...
+    .l-pos-rem-#{$i}{
+        left: #{$i} + 'rem';
+    }
+    .t-pos-rem-#{$i}{
+        top: #{$i} + 'rem';
+    }
+    .r-pos-rem-#{$i}{
+        right: #{$i} + 'rem';
+    }
+    .b-pos-rem-#{$i}{
+        bottom: #{$i} + 'rem';
+    }
+
+    // 百分比
+    @if $i <= 100 {
+        // 使用: l-pos-pct-50, ...
+        .l-pos-pct-#{$i}{
+            left: #{$i} + '%';
+        }
+        .t-pos-pct-#{$i}{
+            top:  #{$i} + '%';
+        } 
+        // 使用: l-pos-vh-50, ...
+        .l-pos-vh-#{$i}{
+            left: #{$i} + 'vh';
+        }
+        .t-pos-vh-#{$i}{
+            top:  #{$i} + 'vh';
+        } 
+    }
+
+
+    // 宽高度的大小
+    // px单位，使用: w-px-50, ...
+    .w-px-#{$i}{
+        width: #{$i} + 'px';
+    }
+    .h-px-#{$i}{
+        height: #{$i} + 'px';
+    }
+    .w-px-max-#{$i}{
+        max-width: #{$i} + 'px';
+    }
+    .h-px-max-#{$i}{
+        max-height: #{$i} + 'px';
+    }
+    .w-px-min-#{$i}{
+        min-width: #{$i} + 'px';
+    }
+    .h-px-min-#{$i}{
+        min-height: #{$i} + 'px';
+    }
+    // em单位，使用: w-em-50, ...
+    .w-em-#{$i}{
+        width: #{$i} + 'em';
+    }
+    .h-em-#{$i}{
+        height: #{$i} + 'em';
+    }
+    .w-em-max-#{$i}{
+        max-width: #{$i} + 'em';
+    }
+    .h-em-max-#{$i}{
+        max-height: #{$i} + 'em';
+    }
+    .w-em-min-#{$i}{
+        min-width: #{$i} + 'em';
+    }
+    .h-em-min-#{$i}{
+        min-height: #{$i} + 'em';
+    }
+    // rem单位, 使用: w-rem-50, ...
+    .w-rem-#{$i}{
+        width: #{$i} + 'rem';
+    }
+    .h-rem-#{$i}{
+        height: #{$i} + 'rem';
+    }
+    .w-rem-max-#{$i}{
+        max-width: #{$i} + 'rem';
+    }
+    .h-rem-max-#{$i}{
+        max-height: #{$i} + 'rem';
+    }
+    .w-rem-min-#{$i}{
+        min-width: #{$i} + 'rem';
+    }
+    .h-rem-min-#{$i}{
+        min-height: #{$i} + 'rem';
+    }
+
+    // 百分比
+    @if $i <= 100 {
+        // 使用: w-pct-50, ...
+        .w-pct-#{$i}{
+            width: #{$i} + '%';
+        }
+        .h-pct-#{$i}{
+            height:  #{$i} + '%';
+        } 
+        // 使用: w-vh-50, ...
+        .w-vh-#{$i}{
+            width: #{$i} + 'vh';
+        }
+        .h-vh-#{$i}{
+            height:  #{$i} + 'vh';
+        } 
+    }
+
+
+    // 字体的大小
+    @if $i <= 100 {
+        // px单位，使用: fs-px-50, ...
+        .fs-px-#{$i}{
+            font-size: #{$i} + 'px';
+        }
+        // em单位，使用: fs-em-50, ...
+        .fs-em-#{$i}{
+            font-size: #{$i} + 'em';
+        }
+        // rem单位, 使用: fs-rem-50, ...
+        .fs-rem-#{$i}{
+            font-size: #{$i} + 'rem';
+        }
+    }
+
+    
+    // 行高，(行高* 0.1 是因为可以以0.1的大小递增递减)，使用:  lh-10, ...
+    @if $i <= 100 and $i >= 10 {
+        .lh-#{$i} {
+            line-height: $i * 0.1;
+        }
+    }
+
+    // 四边外边距， 使用: m-all-1 m-all-2 ...
+    .m-all-#{$i} {
+        margin: $i + px;
+    }
+    // 上下边距, 使用: m-tb-1 m-tb-2 ...
+    .m-tb-#{$i} {
+        margin-top: $i + px;
+        margin-bottom: $i + px;
+    }
+    // 左右边距, 使用: m-lr-1 m-lr-2 ...
+    .m-lr-#{$i} {
+        margin-left: $i + px;
+        margin-right: $i + px;
+    }
+
+
+    // 四边外边距， 使用: p-all-1 p-all-2 ...
+    .p-all-#{$i} {
+        padding: $i + px;
+    }
+    // 上下内边距, 使用: p-tb-1 p-tb-2 ...
+    .p-tb-#{$i} {
+        padding-top: $i + px;
+        padding-bottom: $i + px;
+    }
+    // 左右内边距, 使用: p-lr-1 p-lr-2 ...
+    .p-lr-#{$i} {
+        padding-left: $i + px;
+        padding-right: $i + px;
+    }
+
+    
+
+    // 四角圆角大小, 使用: br-all-5
+    .br-all-#{$i} {
+        border-radius: $i + px;
+    }
+
+    // 左右上下单独内外边距，四角单独圆角
+    @each $var, $val in l left, t top, r right, b bottom {
+ 
+        // 定义外边距，使用: mt-1 mt-2 ..., mr-1 mr-2 ..., mb-1 mb-2 ..., ml-1 ml-2 ...
+        .m#{$var}-#{$i} {
+            margin-#{$val}: $i + px;
+        }
+
+        // 定义内边距，使用: pt-1 pt-2 ..., pr-1 pr-2 ..., pb-1 pb-2 ..., pl-1 pl-2 ...
+        .p#{$var}-#{$i} {
+            padding-#{$val}: $i + px;
+        }
+
+        // 定义圆角， 使用：
+        //    左上圆角: br-t-1 br-t-2 ...
+        //    左下圆角: br-l-1 br-l-2 ...
+        //    右上圆角: br-r-1 br-r-2 ...
+        //    右下圆角: br-b-1 br-b-2 ...
+        .br-#{$var}-#{$i} {
+            @if $var == l {
+                border-start-end-radius: $i + px;
+            }@else if $var == t {
+                border-start-start-radius: $i + px;
+            }@else if $var == r {
+                border-end-start-radius: $i + px;
+            }@else if $var == b  {
+                border-end-end-radius: $i + px;
+            }
+        }
+    }
+
+    // 定位层级, 使用，zi-1，zi-2，...
+    .zi-#{$i} {
+        z-index: $i;
+    }
+}

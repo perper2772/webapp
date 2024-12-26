@@ -3,6 +3,9 @@ import { useAppStore, useNoteStore, useSessionStore } from '@e-hit/shared--store
 const __TokenKey__ = 'Authorization'
 const __UserKey__ = 'AuthUser'
 const __ConfigKey__ = 'AppConfig'
+const __foreignUserKey__ = 'foreignUser'
+const __ThemeKey__ = 'theme'
+const __NoteKey__ = 'Note'
 
 export function GET_TOKEN_KEY() {
   return __TokenKey__
@@ -32,6 +35,22 @@ export function GET_LOGON() {
     return null
   }
 }
+
+export function SET_ForeignLOGON(ForeignLOGON) {
+  const SessionStore = useSessionStore()
+  SessionStore.SET_LOGON(ForeignLOGON)
+  return sessionStorage.setItem(__foreignUserKey__, JSON.stringify(ForeignLOGON))
+}
+
+export function GET_ForeignLOGON() {
+  const ForeignLOGON = sessionStorage.getItem(__foreignUserKey__)
+  if (ForeignLOGON) {
+    return JSON.parse(ForeignLOGON)
+  } else {
+    return {}
+  }
+}
+
 export function SET_APP_CONFIG(USER_ID: string, ROLE_ID: string, APP_CONFIG: any) {
   const AppStore = useAppStore()
   if (!APP_CONFIG) {
@@ -62,10 +81,10 @@ export function GET_LOCK(USER_ID: string) {
 export function SET_NOTE(note: any) {
   const NoteStore = useNoteStore()
   NoteStore.SET_NOTE(note)
-  return sessionStorage.setItem('__Note__', JSON.stringify(note))
+  return sessionStorage.setItem(__NoteKey__, JSON.stringify(note))
 }
 export function GET_NOTE() {
-  const note = sessionStorage.getItem('__Note__')
+  const note = sessionStorage.getItem(__NoteKey__)
   if (note) {
     return JSON.parse(note)
   } else {

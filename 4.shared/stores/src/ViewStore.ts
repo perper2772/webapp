@@ -1,33 +1,25 @@
 import { defineStore } from 'pinia'
-declare module 'pinia' {
-  export interface DefineStoreOptionsBase<S, Store> {
-    persist?: {
-      [key: string]: any
-    }
-  }
-}
 export const useViewStore = defineStore({
   // id 是必填的，并且所有 Store 中唯一。因为Pinia会将它在devtools显示
   id: 'ViewStore',
-  persist: {
-    enabled: false
-  },
   state: () => ({
+    TagViews: [] as any[], // 应用内页签
     TabViews: [] as any[], // 应用内页签
-    WinViews: [] as any[], // 应用内窗口
-    BroViews: [] as any[], //新弹出窗口
+    VWindowViews: [] as any[], // 应用内窗口
+    NWindowViews: [] as any[], //新弹出窗口
     activeMap: {},
     menuAry: [],
     menuTree: [],
     menuKV: {},
-    modules: {}
+    modules: {},
+    routeViews: {},
   }),
   getters: {},
   actions: {
     CLEAR_VIEWS: function () {
-      this.TabViews = []
-      this.WinViews = []
-      this.BroViews = []
+      this.TagViews = []
+      this.VWindowViews = []
+      this.NWindowViews = []
       this.activeMap = {}
       this.menuKV = {}
       this.menuAry = []
@@ -53,6 +45,11 @@ export const useViewStore = defineStore({
       this.menuKV = menuKV
     },
     GET_KV: function (): any {
+      // 微前端调用
+      if (window.__MICRO_APP_ENVIRONMENT__) {
+        const { menuKV } = window.microApp.getData()
+        return menuKV
+      }
       return this.menuKV
     },
     SET_ACT: function (map: any) {
@@ -67,10 +64,22 @@ export const useViewStore = defineStore({
     CACHE_MODULES(modules: any) {
       this.modules = { ...this.modules, ...modules }
     },
+    GET_TAG_VIEWS: function (): any {
+      return this.TabViews
+    },
+    ADD_TAG_VIEWS: function (view: any) {
+      if (this.TabViews.some((v: any) => v.path === view.path)) return
+      this.TabViews.push(view)
+    },
     GET_TAB_VIEWS: function (): any {
       return this.TabViews
     },
     ADD_TAB_VIEWS: function (view: any) {
+      // 微前端调用
+      if (window.__MICRO_APP_ENVIRONMENT__) {
+        window.microApp.dispatch({ view: view })
+        return
+      }
       if (this.TabViews.some((v: any) => v.path === view.path)) return
       this.TabViews.push(view)
     },
@@ -85,46 +94,57 @@ export const useViewStore = defineStore({
         resolve(this.TabViews)
       })
     },
-    ADD_WIN_VIEWS: function (view: any) {
-      if (this.WinViews.some((v: any) => v.path === view.path)) return
-      this.WinViews.push(view)
-    },
-    GET_WIN_VIEWS: function (): any {
-      return this.WinViews
-    },
-    DEL_WIN_VIEWS: function (view: any) {
-      for (const [i, v] of this.WinViews.entries()) {
+    DEL_TAG_VIEWS: function (view: any) {
+      for (const [i, v] of this.TabViews.entries()) {
         if (v.path === view.path) {
-          this.WinViews.splice(i, 1)
+          this.TabViews.splice(i, 1)
           break
         }
       }
       return new Promise((resolve) => {
-        resolve(this.WinViews)
+        resolve(this.TabViews)
       })
     },
-    ADD_BRO_VIEWS: function (view: any) {
-      if (this.BroViews.some((v: any) => v.path === view.path)) return
-      this.BroViews.push(view)
+    ADD_VW_VIEWS: function (view: any) {
+      if (this.VWindowViews.some((v: any) => v.path === view.path)) return
+      this.VWindowViews.push(view)
     },
-    GET_BRO_VIEWS: function (): any {
-      return this.BroViews
+    GET_VW_VIEWS: function (): any {
+      return this.VWindowViews
     },
-    DEL_BRO_VIEWS: function (view: any) {
-      for (const [i, v] of this.BroViews.entries()) {
+    DEL_VW_VIEWS: function (view: any) {
+      for (const [i, v] of this.VWindowViews.entries()) {
         if (v.path === view.path) {
-          this.BroViews.splice(i, 1)
+          this.VWindowViews.splice(i, 1)
           break
         }
       }
       return new Promise((resolve) => {
-        resolve(this.BroViews)
+        resolve(this.VWindowViews)
+      })
+    },
+    ADD_NW_VIEWS: function (view: any) {
+      if (this.NWindowViews.some((v: any) => v.path === view.path)) return
+      this.NWindowViews.push(view)
+    },
+    GET_NW_VIEWS: function (): any {
+      return this.NWindowViews
+    },
+    DEL_NW_VIEWS: function (view: any) {
+      for (const [i, v] of this.NWindowViews.entries()) {
+        if (v.path === view.path) {
+          this.NWindowViews.splice(i, 1)
+          break
+        }
+      }
+      return new Promise((resolve) => {
+        resolve(this.NWindowViews)
       })
     },
     DEL_ALL_VIEWS: function () {
       this.TabViews = []
-      this.WinViews = []
-      this.BroViews = []
+      this.VWindowViews = []
+      this.NWindowViews = []
     },
     DEL_OTHERS_VIEWS: function (view: any) {
       for (const [i, v] of this.TabViews.entries()) {
@@ -136,6 +156,17 @@ export const useViewStore = defineStore({
       return new Promise((resolve) => {
         resolve(this.TabViews)
       })
-    }
-  }
+    },
+    ADDROUTEVIEWS: function (view: any) {
+      this.routeViews = view
+      console.log('ViewsViews RouteViewsRouteViews', this.routeViews)
+    },
+    GETROUTEVIEWS: function (): any {
+      return this.routeViews
+    },
+  },
+  persist: {
+    enabled: true,
+    strategies: [{ key: 'ViewStores', storage: sessionStorage, paths: ['menuAry', 'menuKV'] }],
+  },
 })

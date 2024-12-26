@@ -1,110 +1,249 @@
-import { useViewStore } from '@e-hit/shared--stores'
-import { tool } from '@e-hit/shared--utils'
+import { baseHttp } from '@e-hit/shared--installs'
+import { useViewStore, useGlobalStore } from '@e-hit/shared--stores'
+import { tool, GET_LOGON, GET_APP_CONFIG, func, message, getUrlParam } from '@e-hit/shared--utils'
+import { useDictStore } from '@e-hit/shared--stores'
 
-export function generateMenu(menuAry: any) {
+// 获取系统配置信息
+const GetAppConfig = function () {
+  const LOGON = GET_LOGON()
+  if (LOGON) {
+    const config = GET_APP_CONFIG(LOGON['USER.ID'], LOGON['ROLE.ID'])
+    if (config) func.SET_APP_CONFIG(LOGON['USER.ID'], LOGON['ROLE.ID'], config)
+  }
+
+  const url = APP_GLOBAL.API['BASIS']['app-config-query']
+  const params = { userId: LOGON['USER.ID'], roleId: LOGON['ROLE.ID'] }
+
+  baseHttp.requestJSON('post', url, params).then((response) => {
+    if (response.data) {
+      const config = JSON.parse(response.data.sdata)
+      if (config) {
+        func.SET_APP_CONFIG(LOGON['USER.ID'], LOGON['ROLE.ID'], config)
+
+        if (config.theme) themeConfigSet(config.theme)
+      } else {
+        message('获取用户设置失败,将使用默认设置.', 'info')
+        const config = func.GET_APP_CONFIG(LOGON['USER.ID'], LOGON['ROLE.ID'])
+        func.SET_APP_CONFIG(LOGON['USER.ID'], LOGON['ROLE.ID'], config)
+      }
+    }
+  })
+}
+
+import adminMenu from './adminMenu.json' // admin 菜单
+import systemMenu from './system.json' // system 菜单
+// 系统初始化操作
+export const initApp = () => {
   const ViewStore = useViewStore()
-  ViewStore.CLEAR_VIEWS()
-  const menuTree = tool.conv2Tree(menuAry, 'MENU_ID', 'MENU_PID', '')
-  const menuKV = generateKV(menuAry)
+
+  // return generateMenu(adminMenu.data)
+  // return generateMenu(systemMenu.data)
+  const LOGON = GET_LOGON()
+  let home = ''
+  if (LOGON) {
+    home = LOGON['ROLE.HOME']
+  }
+  GetAppConfig() //初始化无数据使用该内置配置维护数据
+  //generateMenu(Menu_Ary);
+  //打开首页
+  //if (home) generateRoute(home,true)
+  // 使用缓存的数据
+  // if (ViewStore.GET_MENU().length) return
+
+  const url = APP_GLOBAL.API['BASIS']['role-menu-query']
+  const params = { role_id: LOGON['ROLE.ID'], wf_id: LOGON['ROLE.WF'] }
+  return baseHttp.requestJSON('post', url, params).then((response) => {
+    const Menu_Ary = response.data
+    generateMenu(Menu_Ary)
+
+    otherToken() // 当 tab 没有标签时，跳转设置的首页
+    // 获取公共字典
+    getDictsCommons()
+
+    // 当 tab 没有标签时，跳转设置的首页
+    if (!ViewStore.GET_TAG_VIEWS().length) {
+      // if (home) generateRoute(home, {}, true)
+    }
+  })
+}
+
+export const generateMenu = async (menuAry) => {
+  const ViewStore = useViewStore()
   ViewStore.SET_MENU(menuAry)
+
+  const menuTree = generateTree(menuAry, '')
+  // const menuTree = generateTree(menuAry, 'menuId', 'menuPid', '') //generateTree(menuAry, '')
+
+  const menuKV = generateKV(menuAry)
   ViewStore.SET_TREE(menuTree)
   ViewStore.SET_KV(menuKV)
-  return menuTree
 }
-const generateKV = function (data: any) {
-  let kv: any = {}
+
+const generateTree = (data: [], pid: string | number) => {
+  if (!data) return
+  let TreeAry: any = [],
+    temp
+  for (var i = 0; i < data.length; i++) {
+    let item = data[i]
+    if (data[i].menuPid == pid) {
+      temp = generateTree(data, data[i].menuId)
+      if (temp.length > 0) {
+        item.children = temp
+      }
+      TreeAry.push(item)
+    }
+  }
+  return TreeAry
+}
+
+const generateKV = (data: []) => {
+  if (!data) return
+  let kv = {}
   for (var i = 0; i < data.length; i++) {
     const row = data[i]
-    if (!kv[row['MENU_CODE']]) {
-      kv[row['MENU_CODE']] = row
+    if (!kv[row['menuCode']]) {
+      kv[row['menuCode']] = row
     }
   }
   return kv
 }
 
-//动态生成路由
-export function generateRoute(router: any, code: any, keepAlive: boolean) {
-  const ViewStore = useViewStore()
-  const menuKV = ViewStore.GET_KV()
-  new Promise((resolve, reject) => {
-    if (!menuKV[code]) {
-      console.log('不存在路由配置:' + code)
-    }
-    const item: any = menuKV[code]
-    if (item.MENU_KEEP == 'Y') {
-      keepAlive = true
-    }
-    let route = {
-      code: item.MENU_CODE,
-      name: item.MENU_CODE,
-      path: '/' + item.MENU_CODE,
-      meta: {
-        title: item.MENU_NAME,
-        icon: item.MENU_ICON,
-        keepAlive: keepAlive,
-        openType: item.MENU_OPEN,
-        visible: true,
-        view: item.MENU_VIEW,
-        canclose: true
-      },
-      //component:() => import('../display/view-resolver.vue'),
-      query: { view: tool.EncryptB64(JSON.stringify(item.MENU_VIEW)) }
-    }
+/**
+ * 根据用户系统配置，设置配置
+ * 主题颜色
+ */
+export function themeColorSet(color) {
+  if (!color) return
+  const root = document.documentElement
+  // 修改 --theme-color 变量的值
+  root.style.setProperty('--theme-color', color)
+  root.style.setProperty('--v-primary-backgroud-color', color)
+  // element-plus 主题颜色
+  root.style.setProperty('--el-color-primary', color)
+}
 
-    if (router.hasRoute(code)) {
-      resolve(route)
-    } else {
-      //新窗口添加根路由
-      if (route.meta.openType == 'WIN') {
-        route.name = 'ViewWindow'
-        route.path = '/ViewWindow'
-        router.addRoute(route)
-      } else {
-        router.addRoute('index', route)
-      }
-      resolve(route)
+/**
+ * 根据用户系统配置，设置字体大小
+ */
+export function themeFontSizeSet(fontSize) {
+  if (!fontSize) return
+  console.log(`output->fontSize`, fontSize)
+  const root = document.documentElement
+  root.style.setProperty('--theme-font-size', fontSize)
+  root.style.setProperty('--el-font-size-extra-small', fontSize)
+  root.style.setProperty('--el-font-size-extra-small', fontSize)
+  root.style.setProperty('--el-font-size-base', fontSize)
+  root.style.setProperty('--v-base-font-size', fontSize)
+
+  root.style.setProperty('--el-component-size-large', `calc(${fontSize} * 1.8)`)
+}
+
+/**
+ * 根据用户系统配置，设置主题
+ */
+export function themeConfigSet(theme) {
+  // 设置主题色
+  themeColorSet(theme?.color)
+
+  // 设置字体大小
+  themeFontSizeSet(theme?.fontSize)
+}
+
+/**
+ *
+ * @param {evnet} e
+ * 系统离开弹框
+ * @returns
+ */
+export function unloadFunction(e) {
+  // Cancel the unload process
+  e.preventDefault()
+  // Standard-compliant browsers
+  e.returnValue = ''
+  // For older browsers
+  return ''
+}
+
+/**
+ * 新增系统取消弹框
+ */
+export function addUnloadEvent() {
+  window.addEventListener('beforeunload', unloadFunction)
+}
+
+/**
+ * 注销系统取消弹框事件
+ */
+export function removeLoadEvent() {
+  window.removeEventListener('beforeunload', unloadFunction)
+}
+
+export const otherToken = () => {
+  // 获取查询参数对象
+  if (getUrlParam('redirect')) {
+    // storage.SET_TOKEN(getUrlParam('token'))
+    // UA_VERIFY('admin', '123456', '54').then((data) => {
+    //   storage.SET_TOKEN(data.userToken)
+    //   storage.SET_LOGON(UA_FORMAT(data, true))
+    //   initApp()
+    //   // router.push({ name: 'index' })
+    // })
+  }
+}
+
+/**
+ * 获取系统参数,缓存所有系统参数
+ */
+export const paramter = () => {
+  const DictStore = useDictStore()
+
+  // 先清空 系统参数
+  DictStore.SYSTEM_CLEAR()
+
+  const url = APP_GLOBAL.API['BASE']['parameter-table-list']
+
+  baseHttp.requestJSON('post', url, {}).then((response) => {
+    if (response.data) {
+      const data = response.data
+      data.map((item: any) => {
+        if (useDictStore()?.GET_SYSTEM(item.parameterTypeName)) {
+          const arr = useDictStore()?.GET_SYSTEM(item.parameterTypeName)
+          arr.push(item)
+          DictStore.SET_SYSTEM(item.parameterTypeName, arr)
+        } else {
+          DictStore.SET_SYSTEM(item.parameterTypeName, [item])
+        }
+      })
     }
   })
-    .then((route: any) => {
-      //页签
-      if (route.meta.openType == 'TAB') {
-        ViewStore.ADD_TAB_VIEWS(route)
-        router.push({ name: route.code })
-      }
-      //弹窗
-      if (route.meta.openType == 'WIN') {
-        ViewStore.ADD_WIN_VIEWS(route)
-      }
-      //新窗口
-      if (route.meta.openType == 'BRO') {
-        //地址需要处理
-        const url = router.resolve(route)
-        let _url = url.href
-        let _title = route.meta.title
-        let _width = window.screen.availWidth * 0.9
-        let _height = window.screen.availHeight * 0.8
-        let iTop = (window.screen.availHeight - 10 - _height) / 2
-        let iLeft = (window.screen.availWidth - 10 - _width) / 2
-        window.open(
-          _url,
-          _title,
-          'height=' +
-            _height +
-            ',,innerHeight=' +
-            _height +
-            ',width=' +
-            _width +
-            ',innerWidth=' +
-            _width +
-            ',top=' +
-            iTop +
-            ',left=' +
-            iLeft +
-            ',resizable=yes,scrollbars=yes'
-        )
-      }
-    })
-    .catch((err) => {
-      console.log(err)
-    })
+
+  // paramsByType({}).then((res: any) => {
+  //   const data = res.data
+  //   data.map((item) => {
+  //     if (useDictStore()?.GET_SYSTEM(item.parameterTypeName)) {
+  //       const arr = useDictStore()?.GET_SYSTEM(item.parameterTypeName)
+  //       arr.push(item)
+  //       DictStore.SET_SYSTEM(item.parameterTypeName, arr)
+  //     } else {
+  //       DictStore.SET_SYSTEM(item.parameterTypeName, [item])
+  //     }
+  //   })
+  // })
+}
+// 获取公共字典的数据
+export const getDictsCommons = () => {
+  paramter()
+
+  const params = {
+    orgId: GET_LOGON()['ORG.ID'],
+    pageNum: 1,
+    pageSize: 10000,
+  }
+
+  baseHttp.requestJSON('post', '/base/basicDictDictionary/basicDictDictionaryGetItemList', params).then((res) => {
+    if (res.data) {
+      const DictStore = useDictStore()
+      DictStore.SET_DICTS(res.data)
+    }
+  })
 }

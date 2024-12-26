@@ -45,7 +45,6 @@
           </el-table-column>
         </el-table>
         <el-pagination
-          small
           background
           @size-change="SizeChange"
           @current-change="CurChange"
@@ -214,7 +213,6 @@
 
 <script setup>
   import { ref, reactive, nextTick, onMounted } from 'vue'
-  import { VWindow, VTitle, VIcon } from '@e-hit/shared--modules'
   import { http, tool, func } from '@e-hit/shared--utils'
 
   const state = reactive({
@@ -224,12 +222,12 @@
     wwidth: '400px',
     Org_Ary: [],
     formInline: {
-      keyword: ''
+      keyword: '',
     },
     Data_Form: { ROLE_ID: '', ROLE_CODE: '', ROLE_NAME: '', ROLE_STATE: '', ROLE_WF: '', ROLE_HOME: '' },
     rules: {
       ROLE_CODE: [{ required: true, message: '请输入编码', trigger: 'blur' }],
-      ROLE_NAME: [{ required: true, message: '请输入名称', trigger: 'blur' }]
+      ROLE_NAME: [{ required: true, message: '请输入名称', trigger: 'blur' }],
     },
     C_Selection: [],
     FormVisible: false,
@@ -245,10 +243,10 @@
     defaultProps: {
       key: 'MENU_ID',
       children: 'children',
-      label: 'MENU_NAME'
+      label: 'MENU_NAME',
     },
     ckkeys: [],
-    exkeys: []
+    exkeys: [],
   })
 
   const C_SelectionChange = function (selection) {

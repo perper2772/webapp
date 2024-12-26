@@ -1,84 +1,164 @@
 <template>
   <div class="tool-bar flex-row">
     <div class="tool-bar-box">
-      <el-popover placement="bottom" :width="600" trigger="hover">
-        <template #reference>
-          <el-badge is-dot>
-            <el-button :style="{ background: theme.color, color: '#fff' }">
-              <v-icon value="el#Message" :size="'12px'" :color="'#fff'" />
-            </el-button>
-          </el-badge>
-        </template>
-        <div>
-          <MsgCard />
-        </div>
-      </el-popover>
+      <!-- <MessageRecord /> -->
     </div>
     <div class="tool-bar-box">
-      <el-popover placement="bottom" :width="600" trigger="hover">
+      <el-popover placement="bottom-end" :width="600" trigger="hover">
         <template #reference>
-          <el-button :style="{ background: theme.color, color: '#fff' }">
-            <v-icon value="el#UserFilled" :size="'12px'" :color="'#fff'" />
-          </el-button>
+          <div class="headers-avatar" :style="{ backgroundImage: 'url(' + state.avatar + ')' }"></div>
         </template>
         <div>
           <LogonCard />
         </div>
       </el-popover>
     </div>
-    <div class="tool-bar-box">
-      <el-tooltip content="应用设置" placement="bottom">
-        <el-button @click="state.drawer_change_theme = true" :style="{ background: theme.color, color: '#fff' }">
-          <v-icon value="el#Setting" :size="'12px'" :color="'#fff'" />
-        </el-button>
-      </el-tooltip>
+
+    <div class="headers-avatar-info">
+      <p>
+        <span>{{ LOGON['DEP.NAME'] }}</span>
+        <span>{{ LOGON['EMP.EMPCODE'] ? LOGON['EMP.EMPCODE'] : LOGON['EMP.CODE'] }}</span>
+      </p>
+      <p>
+        <span>{{ LOGON['EMP.NAME'] }}</span>
+      </p>
     </div>
-    <div class="tool-bar-box">
-      <el-tooltip content="用户锁屏" placement="bottom">
-        <el-button v-if="state.isLock == false" @click="lockwindow" :style="{ background: theme.color, color: '#fff' }">
-          <v-icon value="el#Unlock" :size="'12px'" :color="'#fff'" />
-        </el-button>
-        <el-button v-if="state.isLock == true" @click="lockwindow" :style="{ background: theme.color, color: '#fff' }">
-          <v-icon value="el#Lock" :size="'12px'" :color="'#fff'" />
-        </el-button>
-      </el-tooltip>
+
+    <!-- 下拉按钮 -->
+    <div
+      class="headers-dropDown-icon"
+      @mouseenter="
+        () => {
+          state.isHeadDropDown = true
+        }
+      "
+    >
+      <el-button
+        :style="{
+          padding: '3px 3px',
+          borderRadius: '50%',
+          background: '#F5F5F5',
+          borderColor: '#F5F5F5',
+          height: 'auto',
+          marginRight: '10px',
+        }"
+      >
+        <v-icon value="el#arrow-down" color="#606266" />
+      </el-button>
     </div>
-    <div class="tool-bar-box">
-      <el-tooltip content="退出系统" placement="bottom">
-        <el-button @click="logout" :style="{ background: theme.color, color: '#fff' }">
-          <v-icon value="el#SwitchButton" :size="'12px'" :color="'#fff'" />
-        </el-button>
-      </el-tooltip>
+
+    <div
+      class="headers-right headers-dropDown"
+      :class="state.isHeadDropDown ? 'active' : ''"
+      @mouseleave="
+        () => {
+          state.isHeadDropDown = false
+        }
+      "
+    >
+      <div class="headers-right-box">
+        <el-tooltip content="切换角色" placement="left-start">
+          <el-button text @click="initUA" :style="{ padding: '0' }">
+            <v-icon value="el#UserFilled" :size="'18px'" />
+            <span class="headers-right-box-msg">切换角色</span>
+          </el-button>
+        </el-tooltip>
+      </div>
+      <!-- 应用设置 -->
+      <div class="headers-right-box">
+        <el-tooltip content="应用设置" placement="left-start">
+          <el-button text @click="state.drawer_change_theme = true" :style="{ padding: '0' }">
+            <v-icon value="el#Setting" :size="'18px'" />
+            <span class="headers-right-box-msg">应用设置</span>
+          </el-button>
+        </el-tooltip>
+      </div>
+      <!-- 用户锁屏 -->
+      <div class="headers-right-box">
+        <el-tooltip content="用户锁屏" placement="left-start">
+          <el-button text v-if="state.isLock == false" @click="lockwindow" :style="{ padding: '0' }">
+            <v-icon value="el#Unlock" :size="'18px'" />
+            <span class="headers-right-box-msg">用户锁屏</span>
+          </el-button>
+          <el-button text v-if="state.isLock == true" @click="lockwindow" :style="{ padding: '0' }">
+            <v-icon value="el#Lock" :size="'18px'" />
+            <span class="headers-right-box-msg">用户解屏</span>
+          </el-button>
+        </el-tooltip>
+      </div>
+
+      <!-- 修改密码 -->
+      <div class="headers-right-box">
+        <el-tooltip content="修改密码" placement="left-start">
+          <el-button text @click="state.isChangePassword = true" :style="{ padding: '0' }">
+            <v-icon value="el#Lock" :size="'18px'" />
+            <span class="headers-right-box-msg">修改密码</span>
+          </el-button>
+        </el-tooltip>
+      </div>
+      <!-- 计算器 -->
+      <div class="headers-right-box">
+        <el-tooltip content="计算器" placement="left-start">
+          <el-button text @click="state.calcVisible = true" :style="{ padding: '0' }">
+            <v-icon value="el#Tickets" :size="'18px'" />
+            <span class="headers-right-box-msg" style="padding-right: 13px">计算器</span>
+          </el-button>
+        </el-tooltip>
+      </div>
+
+      <!-- 退出系统 -->
+      <div class="headers-right-box">
+        <el-tooltip content="退出系统" placement="left-start">
+          <el-button text @click="logout" :style="{ color: theme.color, padding: '0' }">
+            <v-icon value="el#SwitchButton" :size="'18px'" />
+            <span class="headers-right-box-msg">退出系统</span>
+          </el-button>
+        </el-tooltip>
+      </div>
     </div>
 
     <!-- 应用设置窗口 -->
     <el-drawer :with-header="false" v-model="state.drawer_change_theme" direction="rtl" size="400px">
-      <!--<AppSetting :height="state.vh"></AppSetting>-->
+      <AppSetting :height="state.vh" v-if="state.drawer_change_theme"></AppSetting>
     </el-drawer>
     <!-- 切换角色窗口 -->
-    <v-window v-if="state.UaVisible" v-model="state.UaVisible" modal :init-height="state.wheight" :init-width="state.wwidth">
-      <template #head>
-        <div>角色切换</div>
-      </template>
+    <v-window v-if="state.UaVisible" v-model="state.UaVisible" width="900px" title="角色切换">
       <div class="flex-column" style="width: 100%; height: 100%">
         <RoleCard />
       </div>
     </v-window>
+
+    <!--  修改密码窗口  -->
+    <VWindow v-if="state.isChangePassword" v-model="state.isChangePassword" title="修改密码">
+      <ChangePassword @hideChangePassword="state.isChangePassword = false"></ChangePassword>
+    </VWindow>
+
+    <!-- 计算器 -->
+    <v-calc
+      :visible="state.calcVisible"
+      @closeCalculator="
+        (flag) => {
+          state.calcVisible = flag
+        }
+      "
+    />
   </div>
 </template>
 
 <script setup>
-  import { reactive, onMounted, nextTick } from 'vue'
+  import { reactive, onMounted, nextTick, computed } from 'vue'
   import { useViewStore, useSessionStore } from '@e-hit/shared--stores'
   import { VIcon, VWindow } from '@e-hit/shared--modules'
   import { http, tool, func } from '@e-hit/shared--utils'
   import useTheme from '@e-hit/shared--hooks/src/use-theme'
   const { theme } = useTheme()
   import { useRouter, useRoute } from 'vue-router'
-
+  import AppSetting from './AppSetting.vue'
   import LogonCard from './logon-card.vue'
+  import MessageRecord from './messageRecord.vue'
   import MsgCard from './msg-card.vue'
   import RoleCard from './role-card.vue'
+  import ChangePassword from './ChangePassword.vue'
 
   const router = useRouter()
   const curRoute = useRoute()
@@ -90,15 +170,24 @@
     UaVisible: false,
     isFullscreen: false,
     isLock: false,
-    vh: 600,
-    wheight: '400px',
-    wwidth: '400px'
+    vh: '100%',
+    isChangePassword: false,
+    isHeadDropDown: false,
+    isLock: false,
+    avatar: APP_GLOBAL.CONFIG.AVATAR,
+    isHeadDropDown: false,
+    calcVisible: false,
   })
+
+  const LOGON = computed(() => func.GET_LOGON())
+
+  const initUA = function () {
+    state.UaVisible = true
+  }
 
   //锁屏
   const lockwindow = function () {
-    let LOGON = func.GET_LOGON()
-    func.SET_LOCK(LOGON['USER.ID'], true)
+    func.SET_LOCK(LOGON.value['USER.ID'], true)
     SessionStore.SET_LOCK(true)
   }
 
@@ -117,23 +206,8 @@
         tool.message('已取消!', 'info')
       })
   }
-  const resize = function () {
-    //设置表格和表单高度
-    //获取窗口高度
-    var height = window.innerHeight * 0.6
-    var width = window.innerWidth * 0.5
-    state.wheight = height + 'px'
-    state.wwidth = width + 'px'
-    state.vh = '100%' //window.innerHeight;
-  }
-  onMounted(() => {
-    nextTick(function () {
-      resize()
-    })
-  })
 </script>
-<style scoped src="../../../styles/index.scss" lang="scss"></style>
-<style rel="stylesheet/scss" lang="scss" scoped>
+<style lang="scss" scoped>
   .tool-bar {
     width: 100%;
     height: 100%;
@@ -150,5 +224,137 @@
   .el-drawer__body {
     height: 100vh !important;
     overflow: hidden;
+  }
+  .headers-avatar {
+    width: 32px;
+    height: 32px;
+    background-position: center -8px;
+    background-repeat: no-repeat;
+    background-size: 100px;
+    border: 1px solid rgba(0, 0, 0, 0.18);
+    border-radius: 4px;
+    margin-left: 10px;
+  }
+
+  .headers-avatar-info {
+    font-size: var(--theme-font-size);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    p {
+      margin: 0;
+      padding: 0 10px;
+      line-height: 1.4em;
+      font-family: '思源黑体 CN Regular';
+      span {
+        &:nth-of-type(2) {
+          display: block;
+        }
+      }
+      &:nth-of-type(2) {
+        border-left: 1px solid #d8d8d8;
+        font-weight: bold;
+        line-height: 30px;
+        font-size: 1.4rem;
+      }
+    }
+  }
+  .headers-dropDown {
+    position: fixed;
+    top: 48px;
+    right: 5px;
+    height: 0;
+    overflow: hidden;
+    box-shadow: 0px 0px 6px rgb(0 0 0 / 30%);
+    z-index: 999;
+    background: #fff;
+    border-radius: 2px;
+    width: 95px;
+    flex-direction: column;
+    transition: all 0.2s;
+    &::before {
+      content: '';
+      display: block;
+      width: 10px;
+      height: 10px;
+      position: absolute;
+      right: 10px;
+      top: -5px;
+      z-index: -13;
+      background: #fff;
+      transform: rotate(45deg);
+      box-shadow: -2px -2px 2px hsl(0deg 0% 0% / 10%);
+    }
+
+    &::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 50px;
+      position: absolute;
+      left: 0;
+      top: -48px;
+      z-index: -13;
+      background: transparent;
+    }
+    &.active {
+      height: auto;
+      overflow: initial;
+      padding: 5px;
+    }
+  }
+  .headers-dropDown {
+    position: fixed;
+    top: 48px;
+    right: 5px;
+    height: 0;
+    overflow: hidden;
+    box-shadow: 0px 0px 6px rgb(0 0 0 / 30%);
+    z-index: 999;
+    background: #fff;
+    border-radius: 2px;
+    width: 95px;
+    flex-direction: column;
+    transition: all 0.2s;
+    &::before {
+      content: '';
+      display: block;
+      width: 10px;
+      height: 10px;
+      position: absolute;
+      right: 10px;
+      top: -5px;
+      z-index: -13;
+      background: #fff;
+      transform: rotate(45deg);
+      box-shadow: -2px -2px 2px hsl(0deg 0% 0% / 10%);
+    }
+
+    &::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 50px;
+      position: absolute;
+      left: 0;
+      top: -48px;
+      z-index: -13;
+      background: transparent;
+    }
+    &.active {
+      height: auto;
+      overflow: initial;
+      padding: 5px;
+    }
+  }
+  .headers-right-box {
+    transition: all 0.5s;
+    transform-origin: center center;
+    margin: 5px;
+  }
+
+  .headers-right-box-msg {
+    color: #333 !important;
+    padding-left: 5px;
   }
 </style>

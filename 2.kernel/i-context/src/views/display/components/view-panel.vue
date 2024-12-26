@@ -18,10 +18,10 @@
         left: state.panel.x,
         top: state.panel.y,
         width: state.panel.w,
-        height: state.panel.h
+        height: state.panel.h,
       },
       { zIndex: props.zIndex },
-      props.style
+      props.style,
     ]"
   >
     <slot></slot>
@@ -30,18 +30,13 @@
 
 <script setup>
   import {
-    inject,
     ref,
-    toRefs,
     reactive,
     computed,
-    getCurrentInstance,
-    onBeforeMount, // 在组件挂载之前执行的函数
     onMounted,
     onBeforeUnmount, // 在组件卸载之前执行的函数
-    onUnmounted,
     watch,
-    nextTick
+    nextTick,
   } from 'vue'
   import elementResizeDetectorMaker from 'element-resize-detector'
   import { getControlPosition, getPixelPosition } from '../scripts/view-utils.js'
@@ -57,32 +52,32 @@
       type: Object,
       default: function () {
         return {}
-      }
+      },
     },
     style: {
       type: Object,
       default: function () {
         return {}
-      }
+      },
     },
     class: {
       type: String,
       default: function () {
         return ''
-      }
+      },
     },
     zIndex: {
       type: [String, Number],
       default: function () {
         return ''
-      }
+      },
     },
     renderType: {
       type: [String],
       default: function () {
         return ''
-      }
-    }
+      },
+    },
   })
   let erd = null
   let resizeObserver = null
@@ -101,7 +96,7 @@
     lastX: NaN,
     lastY: NaN,
     lastW: NaN,
-    lastH: NaN
+    lastH: NaN,
   })
   const panel = ref(null)
 
@@ -119,7 +114,7 @@
       'view-panel-normal': !state.visible && props.renderType == 'D',
       'view-panel-auxiliary': state.visible && props.renderType == 'D',
       'view-panel-render': props.renderType == 'V',
-      cssTransforms: state.useCssTransforms
+      cssTransforms: state.useCssTransforms,
     }
   })
 
@@ -140,9 +135,9 @@
           interact.modifiers.restrictRect({
             //restriction: 'parent',
             //endOnly: false
-          })
+          }),
         ],
-        autoScroll: true
+        autoScroll: true,
       }
       interactObj.draggable(opts)
       if (!state.dragEventSet) {
@@ -153,7 +148,7 @@
       }
     } else {
       interactObj.draggable({
-        enabled: false
+        enabled: false,
       })
     }
   }
@@ -206,17 +201,17 @@
           left: false,
           right: '.resize-trigger-bottom-right',
           bottom: '.resize-trigger-bottom-right',
-          top: false
+          top: false,
         },
         modifiers: [
           interact.modifiers.restrictEdges({
             //outer: 'parent'
           }),
           interact.modifiers.restrictSize({
-            min: { width: 10, height: 10 }
-          })
+            min: { width: 10, height: 10 },
+          }),
         ],
-        inertia: true
+        inertia: true,
       }
       interactObj.resizable(opts)
       if (!state.resizeEventSet) {
@@ -227,7 +222,7 @@
       }
     } else {
       interactObj.resizable({
-        enabled: false
+        enabled: false,
       })
     }
   }
@@ -337,13 +332,13 @@
         padding: '0 0px 0px 0',
         cursor: 'se-resize',
         color: 'aqua',
-        zIndex: dom.getMaxZIndex()
+        zIndex: dom.getMaxZIndex(),
       }
       const triggerAry = [
         {
           clzss: ['resize-trigger', 'resize-trigger-bottom-right'],
-          style: { ...defStyle, ...{ cursor: 'nw-resize' } }
-        }
+          style: { ...defStyle, ...{ cursor: 'nw-resize' } },
+        },
       ]
       triggerAry.forEach(function (trigger) {
         const el = generateEl('span', trigger.clzss, trigger.style)
@@ -398,7 +393,7 @@
 
   defineExpose({
     state,
-    panel
+    panel,
   })
 
   onMounted(() => {
@@ -413,7 +408,7 @@
       } else {
         erd = elementResizeDetectorMaker({
           strategy: 'scroll',
-          callOnAdd: false
+          callOnAdd: false,
         })
         erd.listenTo(panel.value, function (el) {
           //const { offsetWidth, offsetHeight } = el;
@@ -469,6 +464,6 @@
     user-select: none;
   }
   .view-panel-border {
-    border: 0.5px solid v-bind('theme.color');
+    border: 0.5px solid var(--theme-color);
   }
 </style>

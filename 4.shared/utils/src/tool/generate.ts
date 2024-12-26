@@ -1,5 +1,5 @@
-//import {dateformat} from './format.ts';
-//import {md5} from './encrypt.ts';
+import { dateformat } from './format.ts'
+import { md5 } from './encrypt.ts'
 
 export function guid(len: any, radix: any): string {
   var chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.split('')
@@ -28,9 +28,9 @@ export function guid(len: any, radix: any): string {
   }
 
   return uuid.join('')
-  /*
-    
-    */
-  //const _random=Math.random()*100;
-  //return md5(dateformat(new Date(),'yyyymmddhhmmss')+_random);
 }
+
+// export function guid(): string {
+//   const _random = Math.random() * 100
+//   return md5(dateformat(new Date(), 'yyyymmddhhmmss') + _random)
+// }
