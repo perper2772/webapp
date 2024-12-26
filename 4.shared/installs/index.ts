@@ -1,3 +1,4 @@
+import useEventBus from './src/useEventBus.ts'
 import useElementPlus from './src/useElementPlus.ts'
 import usePinia from './src/usePinia.ts'
 import useEcharts from './src/useEcharts.ts'
@@ -12,10 +13,12 @@ import baseHttp from './src/utils/baseHttp.js'
 // import useIBdp from './src/useIBdp.ts'
 // export { useElementPlus, usePinia, useEcharts, useNaiveUI, useIcons5, useVueGridLayout, useIWeb, useISys, useIBdp }
 
-import useEventBus from './src/useEventBus.ts'
 import useIContext from './src/useIContext.ts'
 import useISystem from './src/useISystem.ts'
 import useIBdp from './src/useIBdp.ts'
+import useIOperation from './src/useIOperation.ts'
+import useISwiftDP from './src/useISwiftDP.ts'
+
 import useMicroApp from './src/useMicroApp.ts'
 
 export {
@@ -32,4 +35,6 @@ export {
   useMicroApp,
   useAppInstall,
   baseHttp,
+  useIOperation,
+  useISwiftDP,
 }

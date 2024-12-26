@@ -18,7 +18,7 @@ const __ENV__ = 'PRO'
 //应用地址--开发
 APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
-  STATIC_PATH: './',
+  STATIC_PATH: '/',
   SERVER_PATH: '/api/',
   STATIC_IP: 'http://localhost:3080',
   SERVER_IP: 'http://127.0.0.1:8181',
@@ -48,9 +48,7 @@ APP_GLOBAL.CONFIG = {
 }
 
 //登录页轮播图,后期做配置
-APP_GLOBAL.CAROUSEL = [
-  { fit: 'fill', url: APP_GLOBAL.ENV[__ENV__].STATIC_IP + APP_GLOBAL.ENV[__ENV__].STATIC_PATH + 'image/carousel/2.jpg' },
-]
+APP_GLOBAL.CAROUSEL = [{ fit: 'fill', url: APP_GLOBAL.CONFIG['STATIC_URL'] + 'image/carousel/2.jpg' }]
 
 APP_GLOBAL.ICONS = [
   { type: 'el', label: 'Menu', value: 'Menu' },
@@ -80,11 +78,7 @@ APP_GLOBAL.ICONS = [
   { type: 'el', label: 'BellFilled', value: 'BellFilled' },
   { type: 'el', label: 'Printer', value: 'Printer' },
   { type: 'el', label: 'Phone', value: 'Phone' },
-  {
-    type: 'image',
-    value: 'avatar',
-    value: APP_GLOBAL.ENV[__ENV__].STATIC_IP + APP_GLOBAL.ENV[__ENV__].STATIC_PATH + 'image/avatar/Avatar.jpg',
-  }, //图片
+  { type: 'image', value: 'avatar', value: APP_GLOBAL.CONFIG['STATIC_URL'] + 'image/avatar/Avatar.jpg' }, //图片
 ]
 
 //配置工作流菜单
@@ -119,9 +113,9 @@ APP_GLOBAL.WORK_FLOW = [
           UNIT_H: '100%',
           UNIT_X: '0',
           UNIT_Y: '0',
-          APP_CODE: 'kernel--i-swiftdp',
+          APP_CODE: 'kernel--i-operation',
           MOD_TYPE: 'vue',
-          MOD_PATH: 'kernel/i-swiftdp/src/views/bundle/bundleMgr.vue',
+          MOD_PATH: 'kernel/i-operation/src/views/bundle/bundleMgr.vue',
         },
       ],
     },
@@ -130,7 +124,7 @@ APP_GLOBAL.WORK_FLOW = [
     MENU_PID: '1',
     MENU_ID: '3',
     MENU_CODE: '3',
-    MENU_NAME: '程序管理',
+    MENU_NAME: '服务管理',
     MENU_OPEN: 'TAB',
     MENU_ICON: 'el#Setting',
     MENU_KEEP: 'N',
@@ -144,34 +138,9 @@ APP_GLOBAL.WORK_FLOW = [
           UNIT_H: '100%',
           UNIT_X: '0',
           UNIT_Y: '0',
-          APP_CODE: 'kernel--i-swiftdp',
+          APP_CODE: 'kernel--i-operation',
           MOD_TYPE: 'vue',
-          MOD_PATH: 'kernel/i-swiftdp/src/views/process/procMgr.vue',
-        },
-      ],
-    },
-  },
-  {
-    MENU_PID: '1',
-    MENU_ID: '4',
-    MENU_CODE: '4',
-    MENU_NAME: '程序测试',
-    MENU_OPEN: 'TAB',
-    MENU_ICON: 'el#Setting',
-    MENU_KEEP: 'N',
-    MENU_VIEW: {
-      VIEW_UNIT: [
-        {
-          UNIT_I: '1',
-          UNIT_PI: '',
-          UNIT_LAYOUT: 'singlepanel',
-          UNIT_W: '100%',
-          UNIT_H: '100%',
-          UNIT_X: '0',
-          UNIT_Y: '0',
-          APP_CODE: 'kernel--i-context',
-          MOD_TYPE: 'vue',
-          MOD_PATH: 'kernel/i-context/src/views/demo/executor.vue',
+          MOD_PATH: 'kernel/i-operation/src/views/process/procMgr.vue',
         },
       ],
     },

@@ -3,7 +3,7 @@ import { usePinia, useElementPlus, useVueGridLayout } from '@e-hit/shared--insta
 //公共模块
 import directives from '@e-hit/shared--directives'
 //应用模块
-import { useIContext, useISwiftDP, useEventBus } from '@e-hit/shared--installs'
+import { useIContext, useIOperation, useEventBus } from '@e-hit/shared--installs'
 import { APP_GLOBAL } from '@e-hit/shared--constants'
 //基础路由
 import router from './router/index.js'
@@ -19,7 +19,7 @@ export default (app: any) => {
   app.use(directives)
   //注册应用
   app.use(useIContext)
-  app.use(useISwiftDP)
+  app.use(useIOperation)
   //注册路由
   app.use(router)
 

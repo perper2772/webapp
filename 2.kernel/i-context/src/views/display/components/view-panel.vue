@@ -263,18 +263,18 @@
   const clickEvent = function (event) {
     if (props.renderType == 'D') {
       $EventBus.emit('panelClick', state.panel)
+      event.preventDefault()
+      event.stopPropagation()
+      return false
     }
-    event.preventDefault()
-    event.stopPropagation()
-    return false
   }
   const doubleClickEvent = function (event) {
     if (props.renderType == 'D') {
       $EventBus.emit('panelDoubleClick', state.panel)
+      event.preventDefault()
+      event.stopPropagation()
+      return false
     }
-    event.preventDefault()
-    event.stopPropagation()
-    return false
   }
   //一定要用具名函数定义
   const panelClickHandler = function (panel) {

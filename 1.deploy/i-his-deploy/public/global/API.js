@@ -109,53 +109,13 @@ APP_GLOBAL.API = {
     'parameter-Code': '/parameterOptionTemplate/getParameterOptionTemplateVoByCode',
   },
   BASE: {
-    //基础服务
-    'user-login': APP_GLOBAL.CONFIG.BASE_URL + '/base/user/login',
-    'user-query': APP_GLOBAL.CONFIG.BASE_URL + '/base/user/query', //用户查询
-    'user-delete': APP_GLOBAL.CONFIG.BASE_URL + '/base/user/delete', //用户删除
-    'user-save': APP_GLOBAL.CONFIG.BASE_URL + '/base/user/save', //用户保存
-    'user-access-query': APP_GLOBAL.CONFIG.BASE_URL + '/base/user/access/query', //访问设置查询
-    'user-access-change': APP_GLOBAL.CONFIG.BASE_URL + '/base/user/access/change', //访问权限切换
-
-    'app-store-query': '/system/appStore/appStoreFindListByCondition', //应用查询
-    'app-store-delete': '/system/appStore/appStoreDeleteByIds', //应用删除
     'app-store-save': '/system/appStore/appStoreSave', //应用保存
-    'app-store-update': '/system/appStore/appStoreSaveOrUpdate', //应用修改
 
     'app-module-query': '/system/appModule/appModulePageList', //组件列表分页查询
     'app-module-save': '/system/appModule/appModuleSaveOrUpdate', //组件列表新增或修改
     'app-module-delete': '/system/appModule/appModuleDeleteByIds', //组件列表删除
 
-    'app-view-query': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/view/query', //视图查询
-
-    'work-flow-query': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/workflow/query', //工作流查询
-    'work-flow-save': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/workflow/save', //工作流保存
-    'work-flow-delete': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/workflow/delete', //工作流删除
-    'work-flow-menu-query': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/workflow/menu/query', //菜单查询
-    'work-flow-menu-save': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/workflow/menu/save', //菜单保存
-    'work-flow-menu-delete': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/workflow/menu/delete', //菜单删除
-
-    'app-role-query': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/role/query', //角色查询
-    'app-role-delete': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/role/delete', //角色删除
-    'app-role-save': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/role/save', //角色保存
-
-    'app-role-menu-query': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/role/menu/query', //角色菜单查询
-    'app-role-menu-dicquery': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/role/menu/dicquery', //角色菜单查询
-
-    'app-role-menu-access-query': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/role/menu/access/query', //角色菜单权限查询
-    'app-role-menu-access-save': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/role/menu/access/save', //角色菜单权限保存
-    'app-role-menu-access-sethome': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/role/menu/access/sethome', //设置角色首页
-
-    'app-role-menu-shortcut-query': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/role/menu/shortcut/query', //快捷菜单查询
-    'app-role-menu-shortcut-save': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/role/menu/shortcut/save', //快捷菜单保存
-
-    'app-config-query': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/config/query',
-    'app-config-save': APP_GLOBAL.CONFIG.BASE_URL + '/base/app/config/save',
-
-    'kernel-execute': APP_GLOBAL.CONFIG.BASE_URL + '/kernel/execute',
-
     'role-menu-query': '/system/sysUser/sysUserGetMenuByUserId', //角色菜单查询
-    'app-role-menu-shortcut-query': '/system/sysUser/sysUserFindListByUserIdAndRoleId', // 获取用户快捷菜单信息
     'app-role-menu-shortcut-save': '/workFlowMenuShortcut/save', // 快捷菜单保存
     'before-role-list-query': '/system/sysUser/sysUserBeforeLoginGetRoleList', //角色菜单查询
     'before-login-getName': '/system/sysUser/sysUserBeforeLoginGetUserName', //登录根据账号查用户名
