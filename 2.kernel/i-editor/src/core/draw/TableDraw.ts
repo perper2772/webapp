@@ -15,7 +15,6 @@ export class TableDraw {
       for (let h = 0; h < i; h++) {
         cellY += tableData.columnHeights[h]
       }
-
       for (let j = 0; j < tableData.tableData[i].inline.length; j++) {
         const cellX =
           j === 0
@@ -24,7 +23,6 @@ export class TableDraw {
                 (acc: any, currVal: any, idx: any) => (idx < j ? acc + currVal : acc),
                 startPosition.bodyOffsetX
               )
-
         const cellWidth = tableData.columnWidths[j] // 当前单元格的宽度
         const inline = tableData.tableData[i].inline[j] // 单元格内的内容
 
@@ -38,6 +36,7 @@ export class TableDraw {
         let measureText = {} as any
         //是否在合并单元格
         let drawMergedCells = this.drawMergedCell(i, j, tableData.mergedCells)
+        // 判断是否在合并单元格内
         if (drawMergedCells) {
           const [mergeCols, mergeRows] = drawMergedCells // 合并的单元格
           const mergedWidth = tableData.columnWidths
@@ -65,8 +64,6 @@ export class TableDraw {
               textY += heightPerRow[whichRow]
               if (textY + heightPerRow[whichRow] > mergedHeight) {
                 tableData.columnHeights[i] = textY + 8
-              } else if (tableData.columnHeights[i] < heightPerRow[whichRow]) {
-                tableData.columnHeights[i] = heightPerRow[whichRow]
               }
             }
           }
@@ -105,9 +102,6 @@ export class TableDraw {
               // 判断是否需要调整单元格高度
               if (textY + heightPerRow[whichRow] > tableData.columnHeights[i]) {
                 tableData.columnHeights[i] = textY + 8
-                console.log(tableData.columnHeights[i])
-              } else if (tableData.columnHeights[i] < heightPerRow[whichRow]) {
-                tableData.columnHeights[i] = heightPerRow[whichRow]
               }
             }
           }
