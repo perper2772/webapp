@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2024-12-25 11:53:38
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2024-12-27 10:02:54
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IElementList.ts
  * @Description: 编辑画图的数据(canvas的页面内容)
  */
@@ -49,6 +49,8 @@ export interface IElement extends IWidthHeight, IAscentAndDescent {
   url?: Base64Image // 图片地址、超链接地址等等
   colgroup?: IWidthHeight[] // 表格的宽度
   trList?: any // 表格的行内容
+  columnHeights?: number[]
+  columnWidths?: number[]
 }
 
 export interface IRowList extends IWidthHeight, IAscentAndDescent {
