@@ -1,9 +1,9 @@
 @font-face {
   font-family: "iconfont"; /* Project id 4791449 */
-  src: url('iconfont.woff2?t=1735002870002') format('woff2'),
-       url('iconfont.woff?t=1735002870002') format('woff'),
-       url('iconfont.ttf?t=1735002870002') format('truetype'),
-       url('iconfont.svg?t=1735002870002#iconfont') format('svg');
+  src: url('iconfont.woff2?t=1735295244188') format('woff2'),
+       url('iconfont.woff?t=1735295244188') format('woff'),
+       url('iconfont.ttf?t=1735295244188') format('truetype'),
+       url('iconfont.svg?t=1735295244188#iconfont') format('svg');
 }
 
 .iconfont {
@@ -12,6 +12,162 @@
   font-style: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-edit-table:before {
+  content: "\e7aa";
+}
+
+.icon-edit-clearTableCell:before {
+  content: "\e7a9";
+}
+
+.icon-edit-deleteTable:before {
+  content: "\e7a8";
+}
+
+.icon-edit-medicalRecordMark:before {
+  content: "\e7a7";
+}
+
+.icon-edit-hyperlink:before {
+  content: "\e7a6";
+}
+
+.icon-edit-DisorderListToTick:before {
+  content: "\e7a4";
+}
+
+.icon-edit-DisorderListToHollowDiamond:before {
+  content: "\e7a3";
+}
+
+.icon-edit-DisorderListToHollowDot:before {
+  content: "\e7a2";
+}
+
+.icon-edit-DisorderListToHollowSquareDot:before {
+  content: "\e7a1";
+}
+
+.icon-edit-DisorderListToSolidDiamond:before {
+  content: "\e7a0";
+}
+
+.icon-edit-ListToRomanNum1:before {
+  content: "\e79f";
+}
+
+.icon-edit-ListToRomanNum2:before {
+  content: "\e79e";
+}
+
+.icon-edit-postil:before {
+  content: "\e79d";
+}
+
+.icon-edit-fullScreen:before {
+  content: "\e79c";
+}
+
+.icon-edit-tableVerticalTop:before {
+  content: "\e79b";
+}
+
+.icon-edit-insertTopRow:before {
+  content: "\e79a";
+}
+
+.icon-edit-insertTopMoreRow:before {
+  content: "\e799";
+}
+
+.icon-edit-ListToNum2:before {
+  content: "\e797";
+}
+
+.icon-edit-exitFullScreen:before {
+  content: "\e796";
+}
+
+.icon-edit-mark:before {
+  content: "\e795";
+}
+
+.icon-edit-tableVerticalBottom:before {
+  content: "\e794";
+}
+
+.icon-edit-insertBottomRow:before {
+  content: "\e793";
+}
+
+.icon-edit-insertBottomMoreRow:before {
+  content: "\e792";
+}
+
+.icon-edit-ListToLowLetter1:before {
+  content: "\e791";
+}
+
+.icon-edit-ListToLowLetter2:before {
+  content: "\e790";
+}
+
+.icon-edit-revise:before {
+  content: "\e78f";
+}
+
+.icon-edit-inserRightCol:before {
+  content: "\e78e";
+}
+
+.icon-edit-inserRightMoreCol:before {
+  content: "\e78d";
+}
+
+.icon-edit-DisorderListToSolidDot:before {
+  content: "\e78c";
+}
+
+.icon-edit-DisorderListToSolidSquareDot:before {
+  content: "\e78b";
+}
+
+.icon-edit-tableVerticalCenter:before {
+  content: "\e78a";
+}
+
+.icon-edit-ListToCaseLetter1:before {
+  content: "\e789";
+}
+
+.icon-edit-ListToCaseLetter2:before {
+  content: "\e788";
+}
+
+.icon-edit-insertLeftCol:before {
+  content: "\e787";
+}
+
+.icon-edit-insertLeftMoreCol:before {
+  content: "\e786";
+}
+
+.icon-edit-importExport:before {
+  content: "\e785";
+}
+
+.icon-edit-ListToCaseNum1:before {
+  content: "\e7a5";
+}
+
+.icon-edit-ListToNum1:before {
+  content: "\e798";
+}
+
+.icon-edit-ListToCaseNum2:before {
+  content: "\e7ab";
 }
 
 .icon-edit-fontItalic:before {
@@ -64,10 +220,6 @@
 
 .icon-edit-newAddTemplate:before {
   content: "\e719";
-}
-
-.icon-edit-table:before {
-  content: "\e71a";
 }
 
 .icon-edit-TextOrHead:before {
@@ -126,10 +278,6 @@
   content: "\e728";
 }
 
-.icon-edit-disorderHollowSquareDotList:before {
-  content: "\e729";
-}
-
 .icon-edit-topLeftDoubleLine:before {
   content: "\e72a";
 }
@@ -148,14 +296,6 @@
 
 .icon-edit-fontSubscript:before {
   content: "\e72f";
-}
-
-.icon-edit-insertLeftCol:before {
-  content: "\e730";
-}
-
-.icon-edit-deleteTable:before {
-  content: "\e731";
 }
 
 .icon-edit-fontMin:before {
@@ -192,10 +332,6 @@
 
 .icon-edit-tableLeftBorder:before {
   content: "\e73a";
-}
-
-.icon-edit-orderLetterList:before {
-  content: "\e73b";
 }
 
 .icon-edit-arrowRight:before {
@@ -266,32 +402,12 @@
   content: "\e74c";
 }
 
-.icon-edit-disorderDotList:before {
-  content: "\e74d";
-}
-
-.icon-edit-inserRightCol:before {
-  content: "\e74e";
-}
-
 .icon-edit-tableNoBorder:before {
   content: "\e74f";
 }
 
-.icon-edit-disorderHollowDotList:before {
-  content: "\e750";
-}
-
 .icon-edit-fontColor:before {
   content: "\e751";
-}
-
-.icon-edit-disorderSquareDotList:before {
-  content: "\e752";
-}
-
-.icon-edit-orderNumberList:before {
-  content: "\e753";
 }
 
 .icon-edit-deleteTableRow:before {
@@ -302,16 +418,8 @@
   content: "\e755";
 }
 
-.icon-edit-insertRowBottom:before {
-  content: "\e756";
-}
-
 .icon-edit-clearStyle:before {
   content: "\e757";
-}
-
-.icon-edit-clearTableCell:before {
-  content: "\e758";
 }
 
 .icon-edit-min:before {
@@ -334,10 +442,6 @@
   content: "\e75d";
 }
 
-.icon-edit-insertMoreCol:before {
-  content: "\e75e";
-}
-
 .icon-edit-arrowTop:before {
   content: "\e75f";
 }
@@ -348,10 +452,6 @@
 
 .icon-edit-tableAllBorder:before {
   content: "\e761";
-}
-
-.icon-edit-insertRowTop:before {
-  content: "\e762";
 }
 
 .icon-edit-justifyCenter:before {
@@ -460,10 +560,6 @@
 
 .icon-edit-checkBox:before {
   content: "\e77d";
-}
-
-.icon-edit-insertMoreRow:before {
-  content: "\e77e";
 }
 
 .icon-edit-partogram:before {

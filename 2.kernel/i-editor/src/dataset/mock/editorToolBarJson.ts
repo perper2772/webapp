@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:03:28
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-24 09:17:06
+ * @LastEditTime: 2024-12-27 18:30:03
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\editorToolBarJson.ts
  * @Description:
  */
@@ -206,28 +206,72 @@ export const editorToolBarJson: IEditorToolBar[] = [
         isRightPartLine: true,
       },
       {
-        name: '数字有序列表',
-        icon: IconClass.ORDER_NUMBER_LIST,
+        name: '数字有序列表1',
+        icon: IconClass.LIST_TO_NUM1,
       },
       {
-        name: '字母有序列表',
-        icon: IconClass.ORDER_LETTER_LIST,
+        name: '数字有序列表2',
+        icon: IconClass.LIST_TO_NUM2,
       },
       {
-        name: '圆点无序列表',
-        icon: IconClass.DISORDER_DOT_LIST,
+        name: '罗马数字有序列表1',
+        icon: IconClass.LIST_TO_ROMAN_NUM1,
+      },
+      {
+        name: '罗马数字有序列表2',
+        icon: IconClass.LIST_TO_ROMAN_NUM2,
+      },
+      {
+        name: '小写字母有序列表1',
+        icon: IconClass.LIST_TO_LOW_LETTER1,
+      },
+      {
+        name: '小写字母有序列表2',
+        icon: IconClass.LIST_TO_LOW_LETTER2,
+      },
+      {
+        name: '大写字母有序列表1',
+        icon: IconClass.LIST_TO_CASE_LETTER1,
+      },
+      {
+        name: '大写字母有序列表2',
+        icon: IconClass.LIST_TO_CASE_LETTER2,
+      },
+      {
+        name: '大写数字有序列表1',
+        icon: IconClass.LIST_TO_CASE_NUM1,
+      },
+      {
+        name: '大写数字有序列表2',
+        icon: IconClass.LIST_TO_CASE_NUM2,
+      },
+      {
+        name: '空心菱形无序列表',
+        icon: IconClass.DISORDER_LIST_TO_HOLLOW_DIAMOND,
       },
       {
         name: '空心圆点无序列表',
-        icon: IconClass.DISORDER_HOLLOW_DOT_LIST,
-      },
-      {
-        name: '方点无序列表',
-        icon: IconClass.DISORDER_SQUARE_DOT_LIST,
+        icon: IconClass.DISORDER_LIST_TO_HOLLOW_DOT,
       },
       {
         name: '空心方点无序列表',
-        icon: IconClass.DISORDER_HOLLOW_SQUARE_DOT_LIST,
+        icon: IconClass.DISORDER_LIST_TO_HOLLOW_SQUARE_DOT,
+      },
+      {
+        name: '实心菱形无序列表',
+        icon: IconClass.DISORDER_LIST_TO_SOLID_DIAMOND,
+      },
+      {
+        name: '实心圆点无序列表',
+        icon: IconClass.DISORDER_LIST_TO_SOLID_DOT,
+      },
+      {
+        name: '实心方点无序列表',
+        icon: IconClass.DISORDER_LIST_TO_SOLID_SQUARE_DOT,
+      },
+      {
+        name: '打勾无序列表',
+        icon: IconClass.DISORDER_LIST_TO_TICK,
         isRightPartLine: true,
       },
       {
@@ -356,21 +400,20 @@ export const editorToolBarJson: IEditorToolBar[] = [
         isRightPartLine: true,
       },
       {
-        name: '插入多行',
-        icon: IconClass.INSERT_MORE_ROW,
-      },
-
-      {
         name: '上方插一行',
-        icon: IconClass.INSERT_ROW_TOP,
+        icon: IconClass.INSERT_TOP_ROW,
       },
       {
         name: '下方插一行',
-        icon: IconClass.INSERT_ROW_BOTTOM,
+        icon: IconClass.INSERT_BOTTOM_ROW,
       },
       {
-        name: '插入多列',
-        icon: IconClass.INSERT_MORE_COL,
+        name: '上方插多行',
+        icon: IconClass.INSERT_TOP_MORE_ROW,
+      },
+      {
+        name: '下方插多行',
+        icon: IconClass.INSERT_BOTTOM_MORE_ROW,
       },
       {
         name: '左侧插入一列',
@@ -379,6 +422,14 @@ export const editorToolBarJson: IEditorToolBar[] = [
       {
         name: '右侧插入一列',
         icon: IconClass.INSERT_RIGHT_COL,
+      },
+      {
+        name: '左侧插入多列',
+        icon: IconClass.INSERT_LEFT_MORE_COL,
+      },
+      {
+        name: '右侧插入多列',
+        icon: IconClass.INSERT_RIGHT_MORE_COL,
         isRightPartLine: true,
       },
       {

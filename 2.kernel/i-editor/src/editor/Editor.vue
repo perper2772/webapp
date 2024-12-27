@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-27 17:05:54
+ * @LastEditTime: 2024-12-27 18:33:31
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -162,6 +162,7 @@
     height: 100%;
     animation: zoomIn 0.2s ease-out;
     z-index: 99999999;
+    background-color: #fff;
   }
   .exitFullScreen {
     animation: zoomOut 0.2s ease-out;
