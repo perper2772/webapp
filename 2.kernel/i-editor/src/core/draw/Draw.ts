@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2024-12-25 17:19:07
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2024-12-27 10:24:23
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -78,8 +78,9 @@ export class Draw {
         ctx.restore()
       }
     })
+    console.log(renderHeight, rowList.elementList)
 
-    // 测试辅助线
+    // // 测试辅助线
     // ctx.moveTo(0, renderHeight)
     // ctx.lineTo(2000, renderHeight)
     // ctx.stroke()

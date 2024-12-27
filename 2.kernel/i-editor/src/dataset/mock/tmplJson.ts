@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2024-12-27 10:00:41
+ * @LastEditTime: 2024-12-27 10:27:50
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -182,7 +182,7 @@ const elementList = {
           line: 1,
           inline: [
             {
-              style: '',
+              style: 'outside_border',
               serial: '1',
               value: '1',
               borderType: [],
@@ -223,7 +223,7 @@ const elementList = {
           line: 1,
           inline: [
             {
-              style: '',
+              style: 'horizontal',
               serial: '1',
               value: '1',
               borderType: [],
@@ -303,6 +303,9 @@ const elementList = {
           ],
         },
       ],
+    },
+    {
+      value: '\n', // 换行
     },
     {
       value: '姓',
