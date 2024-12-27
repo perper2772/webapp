@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 10:01:51
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2024-12-27 10:59:42
+ * @LastEditTime: 2024-12-27 11:32:13
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\CanvasEvent.ts
  * @Description: Canvas画布事件监听器
  */
@@ -41,6 +41,9 @@ export class CanvasEvent {
 
     // this.addEvent() //
   }
+  public isPressed(): boolean {
+    return this.pressedState
+  }
   /**
    * 处理鼠标移动事件
    *
@@ -71,7 +74,7 @@ export class CanvasEvent {
    * @param evt MouseEvent - 鼠标事件对象
    */
   private mousedown(evt: MouseEvent) {
-    this.pressedState = true //
+    this.pressedState = true // 设置pressedState为true，表示鼠标已按下
     mousedown(evt, this)
   }
   /**
@@ -79,8 +82,7 @@ export class CanvasEvent {
    * @param evt 鼠标事件对象
    */
   private mouseup(evt: MouseEvent) {
-    // 设置pressedState为false，表示鼠标不再按下
-    this.pressedState = false
+    this.pressedState = false // 设置pressedState为false，表示鼠标已经释放
     // 调用名为mouseup的函数处理进一步的逻辑
     mouseup(evt, this)
   }
