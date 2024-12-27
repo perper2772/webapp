@@ -62,7 +62,7 @@ export class TableDraw {
               textX = 0 // 重置文本的X坐标
               whichRow = whichRow + 1
               textY += heightPerRow[whichRow]
-              if (textY + heightPerRow[whichRow] > mergedHeight) {
+              if (textY > mergedHeight) {
                 tableData.columnHeights[i] = textY + 8
               }
             }
