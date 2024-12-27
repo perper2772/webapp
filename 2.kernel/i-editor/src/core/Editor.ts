@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2024-12-27 12:54:10
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2024-12-27 16:50:24
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */

@@ -100,7 +100,7 @@ export class TableDraw {
               whichRow = whichRow + 1 // 计算文本第几行
               textY += heightPerRow[whichRow] // 计算文本的Y坐标
               // 判断是否需要调整单元格高度
-              if (textY + heightPerRow[whichRow] > tableData.columnHeights[i]) {
+              if (textY > tableData.columnHeights[i]) {
                 tableData.columnHeights[i] = textY + 8
               }
             }
