@@ -136,8 +136,6 @@ export class TableDraw {
     for (let i = 0; i < inline.length; i++) {
       accumulativeTotal += inline[i].fontSize || maximal
       maximal = maximal < inline[i].fontSize ? inline[i].fontSize : maximal
-      console.log(accumulativeTotal, width)
-
       // 判断是否需要换行
       if (accumulativeTotal + (inline[i].fontSize || maximal) > width || inline[i].value == '\n') {
         heightPerRow.push(maximal) // 存储当前行最大高度
