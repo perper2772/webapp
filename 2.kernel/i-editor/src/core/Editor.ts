@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2024-12-27 16:50:24
+ * @LastEditors: actor
+ * @LastEditTime: 2024-12-27 17:03:34
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -38,7 +38,7 @@ export default class Editor {
   private canvasEvent: CanvasEvent
   private saveData: any
 
-  constructor(container: HTMLElement, data: IEditorConfig, isRender: boolean) {
+  constructor(container: HTMLElement, data: IEditorConfig) {
     /**
      * 注意：在注册属性和事件的时候，一定要注意使用的先后顺序！！！
      * */
@@ -55,10 +55,8 @@ export default class Editor {
     this.position = new Position(this) // 获取相关绘制的位置信息
     this.computePageElmentList = new ComputePageElmentList(this) // 计算正文中分页情况每一页的绘制数据
 
-    if (isRender) {
-      this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
-      this.createCanvas(0) // 创建第一个canvas画布
-    }
+    this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
+    this.createCanvas(0) // 创建第一个canvas画布
 
     this.draw = new Draw(this) // 绘制页面元素
     this.canvasEvent = new CanvasEvent(this) // 初始化canvas画布事件
@@ -67,13 +65,11 @@ export default class Editor {
     this.keydown.register() // 注册键盘事件
 
     // 开始渲染
-    if (isRender) {
-      this.render({
-        isInit: true,
-        isSetCursor: false,
-        isFirstRender: true,
-      })
-    }
+    this.render({
+      isInit: true,
+      isSetCursor: false,
+      isFirstRender: true,
+    })
 
     // 保存的数据格式
     this.saveData = new ConvertToCanvasData(this).saveData()

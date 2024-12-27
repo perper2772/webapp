@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-27 14:48:24
+ * @LastEditTime: 2024-12-27 17:05:54
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -117,7 +117,7 @@
 
   const getEditor = () => {
     let container: HTMLDivElement = refCanvasContainer.value!
-    return EditorInstance(container, tmplData.value, false)
+    return EditorInstance(container, tmplData.value, false).saveData
   }
 
   // 暴露子组件的方法
