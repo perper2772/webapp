@@ -9,14 +9,17 @@
  */
 import Editor from '../Editor'
 import { Size } from '../frame/Size'
+import { TableDraw } from './TableDraw'
 import { EditorZone } from '../../dataset/enum/Editor'
 
 export class Draw {
   private editor: Editor
   private size: Size
+  private tableDraw: TableDraw
 
   constructor(editor: Editor) {
     ;(this.editor = editor), (this.size = editor.getSize())
+    this.tableDraw = new TableDraw(this.editor) // 绘制页面元素
   }
 
   public render(payload: any) {
@@ -61,6 +64,8 @@ export class Draw {
         const img: HTMLImageElement = new Image()
         img.src = item.url!
         img.onload = (): void => ctx.drawImage(img, renderWidth, renderHeight - item.height, item.width, item.height)
+      } else if (item.type && item.type === 'table') {
+        this.tableDraw.render(ctx, renderHeight - item.metrics.height, item, startPosition)
       } else {
         ctx.save()
         // 渲染文字
