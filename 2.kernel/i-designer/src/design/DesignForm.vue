@@ -105,7 +105,7 @@
   import '../styles/index.scss'
 
   export default defineComponent({
-    name: 'ElDesignForm',
+    name: 'designForm',
     components: {
       ElCustomHeader,
       ComponentGroup,
@@ -153,6 +153,7 @@
           'switch',
           'slider',
           'text',
+          'v_combogrid',
         ],
       },
       advanceFields: {

@@ -1,4 +1,5 @@
 <template>
+  {{ formId }}
   <generateForm ref="generateFormRef" :data="state.formConfig" />
   <el-button type="primary" @click="checkFrom">checkFrom</el-button>
 </template>
@@ -13,9 +14,11 @@
   const props = defineProps({
     formId: {
       type: Object,
-      default: () => ({
-        id: '',
-      }),
+      default: () => '',
+    },
+    formConfig: {
+      type: Object,
+      default: () => ({}),
     },
   })
 
@@ -29,6 +32,11 @@
   })
 
   const queryById = () => {
+    if (!props.formId) {
+      state.formConfig = props.formConfig
+      return
+    }
+
     const dynamicFormsMetaDataParam = {
       formsId: props.formId,
       pageSize: 10000,

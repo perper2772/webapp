@@ -1,5 +1,10 @@
 <template>
   <el-form label-position="top" v-if="data" :key="data.key">
+    <widgetOptionsConfig v-if="hasKey('options')" :module="select" />
+
+    <!--  自定义配置项  -->
+    <component :is="component" :module="select" v-if="data.type !== 'grid' && data.type !== 'position'"></component>
+
     <el-form-item label="字段标识" v-if="data.type !== 'grid' && data.type !== 'position'">
       <el-input v-model="data.model" />
     </el-form-item>
@@ -120,8 +125,8 @@
 
     <el-form-item label="布局方式" v-if="hasKey('inline')">
       <el-radio-group v-model="data.options.inline">
-        <el-radio-button :label="true">行内</el-radio-button>
-        <el-radio-button :label="false">块级</el-radio-button>
+        <el-radio-button :value="true">行内</el-radio-button>
+        <el-radio-button :value="false">块级</el-radio-button>
       </el-radio-group>
     </el-form-item>
 
@@ -137,96 +142,6 @@
       <el-switch v-model="data.options.showLabel" />
     </el-form-item>
 
-    <el-form-item label="选项" v-if="hasKey('options')">
-      <el-radio-group v-model="data.options.remote">
-        <el-radio-button :label="false">静态数据</el-radio-button>
-        <el-radio-button :label="true">远端数据</el-radio-button>
-      </el-radio-group>
-      <el-space v-if="data.options.remote" alignment="start" direction="vertical" style="margin-top: 10px">
-        <el-input v-model="data.options.remoteFunc">
-          <template #prepend> 远端方法 </template>
-        </el-input>
-        <el-input v-model="data.options.props.label">
-          <template #prepend> 标签 </template>
-        </el-input>
-        <el-input v-model="data.options.props.value">
-          <template #prepend> 值 </template>
-        </el-input>
-      </el-space>
-      <template v-else>
-        <template v-if="data.type === 'radio' || (data.type === 'select' && !data.options.multiple)">
-          <el-radio-group v-model="data.options.defaultValue" style="margin-top: 8px">
-            <Draggable
-              tag="ul"
-              item-key="index"
-              ghostClass="ghost"
-              handle=".drag-item"
-              :group="{ name: 'options' }"
-              :list="data.options.options"
-            >
-              <template #item="{ element, index }">
-                <div style="display: flex; align-items: center; margin-bottom: 5px">
-                  <el-radio :label="element.value" style="margin-right: 0px; margin-bottom: 0">
-                    <el-input
-                      :style="{
-                        width: data.options.showLabel ? '90px' : '180px',
-                      }"
-                      v-model="element.value"
-                    />
-                    <el-input
-                      v-if="data.options.showLabel"
-                      :style="{
-                        width: '90px',
-                      }"
-                      v-model="element.label"
-                    />
-                  </el-radio>
-                  <SvgIcon style="margin: 0 5px; cursor: move" iconClass="item" className="drag-item" />
-                  <el-button type="primary" circle @click="handleOptionsRemove(index)">
-                    <SvgIcon iconClass="delete" />
-                  </el-button>
-                </div>
-              </template>
-            </Draggable>
-          </el-radio-group>
-        </template>
-
-        <template v-if="data.type === 'checkbox' || (data.type === 'select' && data.options.multiple)">
-          <el-checkbox-group v-model="data.options.defaultValue" style="margin-top: 8px">
-            <Draggable
-              tag="ul"
-              item-key="index"
-              ghostClass="ghost"
-              handle=".drag-item"
-              :group="{ name: 'options' }"
-              :list="data.options.options"
-            >
-              <template #item="{ element, index }">
-                <li style="display: flex; align-items: center; margin-bottom: 5px">
-                  <el-checkbox :label="element.value" style="margin-right: 0px; margin-bottom: 0">
-                    <el-input
-                      :style="{
-                        width: data.options.showLabel ? '90px' : '180px',
-                      }"
-                      v-model="element.value"
-                    />
-                    <el-input v-if="data.options.showLabel" v-model="element.label" :style="{ width: '90px' }" />
-                  </el-checkbox>
-                  <SvgIcon style="margin: 0 5px; cursor: move" iconClass="item" className="drag-item" />
-                  <el-button type="primary" circle @click="handleOptionsRemove(index)">
-                    <SvgIcon iconClass="delete" />
-                  </el-button>
-                </li>
-              </template>
-            </Draggable>
-          </el-checkbox-group>
-        </template>
-
-        <div style="margin-top: 5px">
-          <el-button link @click="handleInsertOption">添加选项</el-button>
-        </div>
-      </template>
-    </el-form-item>
     <eventList v-if="hasKey('event')" :module="select" />
 
     <template v-if="data.type === 'time'">
@@ -260,9 +175,9 @@
     <template v-if="data.type === 'img-upload'">
       <el-form-item label="模式">
         <el-radio-group v-model="data.options.listType">
-          <el-radio-button label="text">text</el-radio-button>
-          <el-radio-button label="picture">picture</el-radio-button>
-          <el-radio-button label="picture-card">picture-card</el-radio-button>
+          <el-radio-button value="text">text</el-radio-button>
+          <el-radio-button value="picture">picture</el-radio-button>
+          <el-radio-button value="picture-card">picture-card</el-radio-button>
         </el-radio-group>
       </el-form-item>
 
@@ -284,10 +199,10 @@
 
       <el-form-item label="上传请求方法">
         <el-radio-group v-model="data.options.method">
-          <el-radio-button label="post">POST</el-radio-button>
-          <el-radio-button label="put">PUT</el-radio-button>
-          <el-radio-button label="get">GET</el-radio-button>
-          <el-radio-button label="delete">DELETE</el-radio-button>
+          <el-radio-button value="post">POST</el-radio-button>
+          <el-radio-button value="put">PUT</el-radio-button>
+          <el-radio-button value="get">GET</el-radio-button>
+          <el-radio-button value="delete">DELETE</el-radio-button>
         </el-radio-group>
       </el-form-item>
     </template>
@@ -342,8 +257,8 @@
       <el-form-item label="垂直对齐方式">
         <el-radio-group v-model="data.options.align">
           <el-radio-button value="top">顶部对齐</el-radio-button>
-          <el-radio-button label="middle">居中对齐</el-radio-button>
-          <el-radio-button label="bottom">底部对齐</el-radio-button>
+          <el-radio-button value="middle">居中对齐</el-radio-button>
+          <el-radio-button value="bottom">底部对齐</el-radio-button>
         </el-radio-group>
       </el-form-item>
 
@@ -371,8 +286,8 @@
 
         <!-- <el-form-item label="触发时机">
           <el-radio-group v-model="data.options.rules.trigger">
-            <el-radio-button label="blur">Blur</el-radio-button>
-            <el-radio-button label="change">Change</el-radio-button>
+            <el-radio-button value="blur">Blur</el-radio-button>
+            <el-radio-button value="change">Change</el-radio-button>
           </el-radio-group>
         </el-form-item> -->
 
@@ -421,9 +336,6 @@
         </el-form-item>
       </template>
     </template>
-
-    <!--  自定义配置项  -->
-    <component :is="component" :module="select" v-if="data.type !== 'grid' && data.type !== 'position'"></component>
   </el-form>
 </template>
 
@@ -432,13 +344,14 @@
   import Draggable from 'vuedraggable'
   import SvgIcon from '../components/SvgIcon.vue'
   import eventList from '../components/eventList.vue'
-
+  import widgetOptionsConfig from '../components/widgetOptionsConfig.vue'
   export default defineComponent({
     name: 'ElWidgetConfig',
     components: {
       Draggable,
       SvgIcon,
       eventList,
+      widgetOptionsConfig,
     },
     props: {
       select: {
@@ -488,8 +401,8 @@
       const handleInsertOption = () => {
         const index = data.value.options.options.length + 1
         data.value.options.options.push({
-          label: `Option ${index}`,
-          value: `Option ${index}`,
+          label: `label ${index}`,
+          value: `value ${index}`,
         })
       }
 
