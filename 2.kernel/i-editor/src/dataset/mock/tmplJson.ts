@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2024-12-27 11:18:16
+ * @LastEditTime: 2024-12-27 13:52:16
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -489,6 +489,11 @@ const elementList = {
       super: true, // 上标
     },
     {
+      value: '理', // 文字内容
+      color: '#000', // 文字颜色
+      fontSize: 50, // 文字大小
+    },
+    {
       value: '\n', // 换行
     },
     {
@@ -578,7 +583,9 @@ const elementList = {
       value: '好',
     },
     {
-      value: '好',
+      value: '理', // 文字内容
+      color: '#000', // 文字颜色
+      fontSize: 50, // 文字大小
     },
     {
       value: '好',
@@ -594,6 +601,12 @@ const elementList = {
     },
     {
       value: '好',
+    },
+    {
+      value: '好',
+    },
+    {
+      value: '0',
     },
     {
       value: '好',

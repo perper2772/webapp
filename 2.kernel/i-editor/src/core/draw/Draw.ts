@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2024-12-27 10:43:07
+ * @LastEditTime: 2024-12-27 13:41:06
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -65,6 +65,9 @@ export class Draw {
         img.src = item.url!
         img.onload = (): void => ctx.drawImage(img, renderWidth, renderHeight - item.height, item.width, item.height)
       } else if (item.type && item.type === 'table') {
+        console.log(item.metrics, 'table')
+
+        // 绘制表格
         this.tableDraw.render(ctx, renderHeight - item.metrics.height, item, startPosition)
       } else {
         ctx.save()
