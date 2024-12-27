@@ -2,21 +2,24 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2024-12-25 17:19:07
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2024-12-27 10:24:23
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
 import Editor from '../Editor'
 import { Size } from '../frame/Size'
+import { TableDraw } from './TableDraw'
 import { EditorZone } from '../../dataset/enum/Editor'
 
 export class Draw {
   private editor: Editor
   private size: Size
+  private tableDraw: TableDraw
 
   constructor(editor: Editor) {
     ;(this.editor = editor), (this.size = editor.getSize())
+    this.tableDraw = new TableDraw(this.editor) // 绘制页面元素
   }
 
   public render(payload: any) {
@@ -61,6 +64,8 @@ export class Draw {
         const img: HTMLImageElement = new Image()
         img.src = item.url!
         img.onload = (): void => ctx.drawImage(img, renderWidth, renderHeight - item.height, item.width, item.height)
+      } else if (item.type && item.type === 'table') {
+        this.tableDraw.render(ctx, renderHeight - item.metrics.height, item, startPosition)
       } else {
         ctx.save()
         // 渲染文字
@@ -73,8 +78,9 @@ export class Draw {
         ctx.restore()
       }
     })
+    console.log(renderHeight, rowList.elementList)
 
-    // 测试辅助线
+    // // 测试辅助线
     // ctx.moveTo(0, renderHeight)
     // ctx.lineTo(2000, renderHeight)
     // ctx.stroke()

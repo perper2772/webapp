@@ -28,3 +28,6 @@ export const elementList: IElementList = {
   body, // 正文数据
   footer: headerOrFooter, // 页脚数据
 }
+
+// 画布控件对应的json数据（后端需要同步的数据）
+export const json: any = {}

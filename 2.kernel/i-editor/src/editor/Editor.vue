@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-17 14:15:40
+ * @LastEditTime: 2024-12-26 18:48:48
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -32,17 +32,18 @@
 </template>
 
 <script setup lang="ts">
-  import { onMounted, Ref, ref, watch } from 'vue'
+  import { nextTick, Ref, ref, watch } from 'vue'
   import '../assets/font/iconfont'
   import EditorToolBar from '../components/bar/EditorToolBar.vue'
   import EditorBottomBar from '../components/bar/EditorBottomBar.vue'
   import { editorOption } from '../dataset/constant/Editor'
-  import { IEditorConfig } from '../interface/IEditor'
+  // import { IEditorConfig } from '../interface/IEditor'
   import { IconClass } from '../dataset/enum/IconClass'
   import EditorInstance from './Index'
 
   //模拟后端返回来传到当前组件的文书数据(即为调用该组件父组件穿过的props值)
   import { tmplJson } from '../dataset/mock/tmplJson'
+
   /**
    * 父组件值
    */
@@ -52,17 +53,18 @@
       default: '',
     },
     tmplData: {
-      type: Object,
-      default: {},
+      type: String,
+      default: '',
     },
   })
+  console.log('-----------------进入到编辑器页面')
 
   /**
    * 初始化数据
    */
   let refCanvasContainer: Ref<HTMLDivElement | null> = ref(null),
     refEditMain: Ref<HTMLDivElement | null> = ref(null),
-    tmplData: Ref<IEditorConfig> = ref(tmplJson)
+    tmplData: Ref<any> = ref({})
 
   /**
    * 监听器
@@ -70,37 +72,24 @@
   watch(
     () => props.tmplData,
     () => {
-      console.log(111111111111111111111)
+      console.log('传入到编辑器的数据', JSON.parse(props.tmplData))
+      // tmplData.value = JSON.parse(props.tmplData)
+      // 模拟数据
+      tmplData.value = tmplJson
+      nextTick(() => {
+        let container: HTMLDivElement = refCanvasContainer.value!
+        EditorInstance(container, tmplData.value, true)
+      })
     },
     {
       deep: true,
+      immediate: true,
     }
   )
 
   /**
    * 函数方法
    */
-  // 渲染当前文书
-  // const tmplJsonFn = () => {
-  //   // 清空所有内容
-  //   refCanvasContainer.value!.innerHTML = ''
-
-  //   // 处理画图的数据，有数据返回则加载返回的数据， 无则添加初始化默认的数据
-  //   tmplData.value.elementList = {
-  //     ...elementList,
-  //     ...tmplData.value.elementList,
-  //   }
-  //   tmplData.value = {
-  //     ...editorOption,
-  //     ...tmplData.value,
-  //     ctxCanvasList: [],
-  //     pageCanvasList: [],
-  //     container: refCanvasContainer.value!,
-  //   }
-  //   console.log(22222, tmplData.value)
-  //   Draw(tmplData.value)
-  // }
-
   // 是否全屏显示
   const getUpdateFullScreen = (val: boolean) => {
     if (val) {
@@ -126,31 +115,23 @@
   //   tt()
   // }
 
+  const getEditor = () => {
+    let container: HTMLDivElement = refCanvasContainer.value!
+    return EditorInstance(container, tmplData.value, false)
+  }
+
+  // 暴露子组件的方法
+  defineExpose({
+    getEditor,
+  })
+
   /**
    * 钩子函数
    */
-  onMounted(() => {
-    let container = refCanvasContainer.value!
-    EditorInstance(container, tmplData.value)
-    // tmplJsonFn()
-    // let container = refCanvasContainer.value!
-    // tmplData.value.elementList = {
-    //   ...elementList,
-    //   ...tmplData.value.elementList,
-    // }
-    // tmplData.value = {
-    //   ...editorOption,
-    //   ...tmplData.value,
-    //   ctxCanvasList: [],
-    //   pageCanvasList: [],
-    // }
-    // new Editor(
-    //   container,
-    //   {
-    //     ...tmplData.value
-    //   }
-    // )
-  })
+  // onMounted(() => {
+  //   let container: HTMLDivElement = refCanvasContainer.value!
+  //   EditorInstance(container, tmplData.value, true)
+  // })
 </script>
 
 <style lang="scss">

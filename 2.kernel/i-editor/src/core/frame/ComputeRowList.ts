@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2024-12-25 17:24:32
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2024-12-27 10:02:13
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -78,7 +78,12 @@ export class ComputeRowList {
         }
       element.metrics = metrics
       element.style = style
-
+      if (element.type && element.type === 'table') {
+        let tableHeights = element.columnHeights.reduce((acc: any, currVal: any) => acc + currVal, 0)
+        let tableWidths = element.columnWidths.reduce((acc: any, currVal: any) => acc + currVal, 0)
+        element.metrics.width = tableWidths
+        element.metrics.height = tableHeights
+      }
       // 计算纯文本
       // 判断当前行是否能容纳
       if (curRow.width! + metrics.width! <= innerWidth && element.value !== '\n') {
