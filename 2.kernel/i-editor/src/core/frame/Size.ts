@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-27 12:51:57
+ * @LastEditTime: 2024-12-27 14:33:50
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\Size.ts
  * @Description: 计算相关的大小比例
  */

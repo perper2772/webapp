@@ -88,6 +88,21 @@ export class ConvertToCanvasData {
     return {
       elementList: this.toSaveData(),
       editorOption: this.editor.getSize().getScaleEditorOption(),
+      json: [
+        { key: 'name', value: '张三' },
+        { key: 'age', value: '18' },
+        { key: 'sex', value: '男' },
+        {
+          key: 'chiefComplaint',
+          value: '五年前得过脑震荡，${chief} 经过半年的观察期也无复发。',
+          children: [
+            {
+              key: 'chief',
+              value: '经过3个月的治疗，当时已完全康复。',
+            },
+          ],
+        },
+      ],
     }
   }
 }
