@@ -1,3 +1,11 @@
+/*
+ * @Author: 李开浪 997041674@qq.com
+ * @Date: 2024-12-27 09:41:55
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2024-12-27 10:00:41
+ * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
+ * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+ */
 const elementList = {
   header: [
     {
@@ -107,6 +115,194 @@ const elementList = {
     },
     {
       value: '\n', // 换行
+    },
+    {
+      type: 'table',
+      value: '',
+      borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
+      columnWidths: [200, 200, 200], // 列宽
+      columnHeights: [70, 70, 70, 70], // 行高
+      borderWidth: 1,
+      mergedCells: [[0, 0, 1, 1]], // 合并单元格--对应数据索引
+      tableData: [
+        {
+          line: 1,
+          inline: [
+            {
+              style: 'bias', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
+              serial: '1',
+              value: '1',
+              borderType: [], // 边框类型 top_border 上边框  right_border 右边框 bottom_border 下边框 left_border 左边框
+              textAlign: 'left',
+              interiorcasing: [
+                { value: '测', fontSize: 14, color: '#ac1919', fontFamily: 'SimSun' },
+                { value: '试', fontSize: 24, fontFamily: 'SimSun' },
+                { value: '1', fontSize: 24, fontFamily: 'SimSun' },
+                { value: '壹', fontSize: 40, color: 'red', fontFamily: 'SimSun' },
+                { value: '壹', fontSize: 40, color: 'red', fontFamily: 'SimSun' },
+                { value: '壹', fontSize: 40, color: 'red', fontFamily: 'SimSun' },
+                { value: '壹', fontSize: 40, color: 'red', fontFamily: 'SimSun' },
+                { value: '壹', fontSize: 40, color: 'red', fontFamily: 'SimSun' },
+                { value: '壹', fontSize: 40, color: 'red', fontFamily: 'SimSun' },
+                { value: '壹' },
+                { value: '壹', fontSize: 40, color: 'red', fontFamily: 'SimSun' },
+                { value: '壹', fontSize: 40, color: 'red', fontFamily: 'SimSun' },
+                { value: '壹', fontSize: 40, color: 'red', fontFamily: 'SimSun' },
+                { value: '壹', fontSize: 40, color: 'red', fontFamily: 'SimSun' },
+                { value: '壹', fontSize: 40, color: 'red', fontFamily: 'SimSun' },
+              ],
+            },
+            {
+              style: '',
+              serial: '1',
+              value: '1',
+              borderType: [],
+              textAlign: 'right',
+              interiorcasing: [
+                { value: '1', fontSize: 24, fontFamily: 'SimSun' },
+                { value: '0', fontSize: 24, color: 'red', fontFamily: 'SimSun' },
+                { value: '2', fontSize: 24, color: 'red', fontFamily: 'SimSun' },
+              ],
+            },
+            {
+              style: '',
+              serial: '1',
+              value: '1',
+              borderType: [],
+              textAlign: 'center',
+              interiorcasing: [
+                { value: '1', fontSize: 24, fontFamily: 'SimSun' },
+                { value: '0', fontSize: 24, fontFamily: 'SimSun' },
+                { value: '3', fontSize: 24, fontFamily: 'SimSun' },
+              ],
+            },
+          ],
+        },
+        {
+          line: 1,
+          inline: [
+            {
+              style: '',
+              serial: '1',
+              value: '1',
+              borderType: [],
+              textAlign: 'center',
+              interiorcasing: [
+                { value: '2', fontSize: 24, fontFamily: 'SimSun' },
+                { value: '0', fontSize: 24, fontFamily: 'SimSun' },
+                { value: '1', fontSize: 24, fontFamily: 'SimSun' },
+              ],
+            },
+            {
+              style: '',
+              serial: '1',
+              value: '1',
+              borderType: [],
+              textAlign: 'center',
+              interiorcasing: [
+                { value: '2', fontSize: 24, fontFamily: 'SimSun' },
+                { value: '0', fontSize: 24, fontFamily: 'SimSun' },
+                { value: '2', fontSize: 24, fontFamily: 'SimSun' },
+              ],
+            },
+            {
+              style: '',
+              serial: '1',
+              value: '1',
+              borderType: [],
+              textAlign: 'center',
+              interiorcasing: [
+                { value: '2', fontSize: 24, color: 'red', fontFamily: 'SimSun' },
+                { value: '0', fontSize: 24, fontFamily: 'SimSun' },
+                { value: '3', fontSize: 24, fontFamily: 'SimSun' },
+              ],
+            },
+          ],
+        },
+        {
+          line: 1,
+          inline: [
+            {
+              style: '',
+              serial: '1',
+              value: '1',
+              borderType: [],
+              textAlign: 'center',
+              interiorcasing: [
+                { value: '3', fontSize: 24, fontFamily: 'SimSun' },
+                { value: '0', fontSize: 24, fontFamily: 'SimSun' },
+                { value: '1', fontSize: 24, fontFamily: 'SimSun' },
+              ],
+            },
+            {
+              style: '',
+              serial: '1',
+              value: '1',
+              borderType: [],
+              textAlign: 'center',
+              interiorcasing: [
+                { value: '3', fontSize: 24, fontFamily: 'SimSun' },
+                { value: '0', fontSize: 24, fontFamily: 'SimSun' },
+                { value: '2', fontSize: 24, fontFamily: 'SimSun' },
+              ],
+            },
+            {
+              style: '',
+              serial: '1',
+              value: '1',
+              borderType: [],
+              textAlign: 'center',
+              interiorcasing: [
+                { value: '3', fontSize: 24, fontFamily: 'SimSun' },
+                { value: '0', fontSize: 24, fontFamily: 'SimSun' },
+                { value: '3', fontSize: 24, fontFamily: 'SimSun' },
+              ],
+            },
+          ],
+        },
+        {
+          line: 1,
+          inline: [
+            {
+              style: 'bias_reverse',
+              serial: '1',
+              value: '1',
+              borderType: [],
+              textAlign: 'center',
+              interiorcasing: [
+                { value: '肆', fontSize: 24, fontFamily: 'SimSun' },
+                { value: '零', fontSize: 24, fontFamily: 'SimSun' },
+                { value: '壹', fontSize: 40, color: 'red', fontFamily: 'SimSun' },
+              ],
+            },
+            {
+              style: '',
+              serial: '1',
+              value: '1',
+              borderType: [],
+              textAlign: 'center',
+              interiorcasing: [
+                { value: '4', fontSize: 24, fontFamily: 'SimSun' },
+                { value: '0', fontSize: 24, fontFamily: 'SimSun' },
+                { value: '2', fontSize: 24, color: 'red', fontFamily: 'SimSun' },
+              ],
+            },
+            {
+              style: '',
+              serial: '1',
+              value: '1',
+              borderType: [],
+              textAlign: 'center',
+              interiorcasing: [
+                { value: '4', fontSize: 24, fontFamily: 'SimSun' },
+                { value: '0', fontSize: 24, fontFamily: 'SimSun' },
+                { value: '3', fontSize: 40, color: 'red', fontFamily: 'SimSun' },
+                { value: '3', fontSize: 40, color: 'red', fontFamily: 'SimSun' },
+              ],
+            },
+          ],
+        },
+      ],
     },
     {
       value: '姓',
