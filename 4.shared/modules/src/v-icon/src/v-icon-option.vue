@@ -10,7 +10,7 @@
         <v-icon :value="state.value" :size="state.size" :color="state.color" />
       </template>
       <template #default>
-        <div class="flex-column" style="width: 100%; max-height: 320px; height: auto">
+        <div class="flex-column" style="width: 100%; height: 320px">
           <div class="v-table-toolbar border-bottom">
             <el-input
               v-model="state.keyword"
