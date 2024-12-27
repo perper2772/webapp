@@ -1,0 +1,93 @@
+/*
+ * @Author: actor
+ * @Date: 2024-12-16 16:25:38
+ * @email: 395593455@qq.com
+ * @LastEditors: actor
+ * @LastEditTime: 2024-12-27 12:45:44
+ * @FilePath: \webapp\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
+ * @Description: 处理canvas画图数据以及保存的数据
+ */
+import Editor from '../Editor'
+import { IElementList } from '../../interface/IElementList'
+import { objectsEqualExcept } from '../../utils/objectsEqualExcept'
+export class ConvertToCanvasData {
+  private editor: Editor
+  constructor(editor: Editor) {
+    this.editor = editor
+  }
+
+  /**
+   *  传入进来的数据进行拆分处理成canvas画图结构的数据
+   */
+  public toCanvasData(payload: IElementList) {
+    let elementList: IElementList = payload,
+      newElementList: IElementList = JSON.parse(JSON.stringify(payload))
+
+    for (let key in elementList) {
+      newElementList[key].elementList = []
+
+      // 循环处理传入进来的字符
+      for (let obj of elementList[key].elementList) {
+        if (!!obj.value && obj.value.length > 1) {
+          for (let i: number = 0; i < obj.value.length; i++) {
+            let char: string = obj.value.charAt(i)
+            newElementList[key].elementList.push({
+              ...obj,
+              value: char,
+            })
+          }
+        } else {
+          newElementList[key].elementList.push(obj)
+        }
+      }
+    }
+    return newElementList
+  }
+
+  /**
+   * 把canvau画图的数据属性相同的字符放到一起，便于保存，节约内存
+   */
+  public toSaveData() {
+    let elementList: IElementList = this.editor.getElementList(),
+      cloneElementList: IElementList = JSON.parse(JSON.stringify(elementList)),
+      newElementList: any = {
+        header: [],
+        body: [],
+        footer: [],
+      }
+    for (let key in cloneElementList) {
+      // 循环处理过来的字符
+      for (let obj of elementList[key].elementList) {
+        let newObj = { ...obj } // 将obj对象的属性复制到newObj
+        // 删除newObj对象中的不需要的属性
+        delete newObj.metrics
+        delete newObj.style
+
+        // 把比较相同的放在一起
+        if (!newElementList[key].length) {
+          newElementList[key].push(newObj)
+        } else {
+          let curObj: any = newElementList[key][newElementList[key].length - 1],
+            isTrue: boolean = objectsEqualExcept(curObj, newObj, ['value'])
+          if (isTrue) {
+            curObj.value += newObj.value
+          } else {
+            newElementList[key].push(newObj)
+          }
+        }
+      }
+    }
+    console.log(2222222222, newElementList)
+    return newElementList
+  }
+
+  /**
+   * 返回保存给后端所有的数据
+   */
+  public saveData() {
+    return {
+      elementList: this.toSaveData(),
+      editorOption: this.editor.getSize().getScaleEditorOption(),
+    }
+  }
+}

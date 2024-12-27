@@ -32,8 +32,8 @@ export const paperConfig: Readonly<IPaperConfig> = {
     },
     // headerHeight: 0,
     // footerHeight: 0,
-    headerMaxHeight: 0, // 页眉最大高度
-    footerMaxHeight: 0, // 页脚最大高度
+    // headerMaxHeight: 0, // 页眉最大高度
+    // footerMaxHeight: 0, // 页脚最大高度
   },
   direction: [
     // 纸张方向选择项
