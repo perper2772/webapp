@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2024-12-27 10:27:50
+ * @LastEditTime: 2024-12-27 11:18:16
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -121,7 +121,7 @@ const elementList = {
       value: '',
       borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
       columnWidths: [200, 200, 200], // 列宽
-      columnHeights: [70, 70, 70, 70], // 行高
+      columnHeights: [70, 70, 70, 88], // 行高
       borderWidth: 1,
       mergedCells: [[0, 0, 1, 1]], // 合并单元格--对应数据索引
       tableData: [
@@ -296,6 +296,9 @@ const elementList = {
               interiorcasing: [
                 { value: '4', fontSize: 24, fontFamily: 'SimSun' },
                 { value: '0', fontSize: 24, fontFamily: 'SimSun' },
+                {
+                  value: '\n', // 换行
+                },
                 { value: '3', fontSize: 40, color: 'red', fontFamily: 'SimSun' },
                 { value: '3', fontSize: 40, color: 'red', fontFamily: 'SimSun' },
               ],

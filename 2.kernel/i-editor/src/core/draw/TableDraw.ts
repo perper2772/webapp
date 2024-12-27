@@ -30,7 +30,6 @@ export class TableDraw {
         ctx.lineJoin = 'bevel'
         ctx.strokeStyle = '#000' // 设置边框颜色为黑色
         ctx.lineWidth = tableData.borderWidth
-        ctx.fillStyle = '#000'
         let textX = 0 // 文本的X坐标
         let textY = this.maximumFont(interiorcasing.interiorcasing)
         let defaultFontlineHeight = this.maximumFont(interiorcasing.interiorcasing) // 最大字体大小
@@ -57,7 +56,7 @@ export class TableDraw {
             ctx.fillText(writings[x].value, cellX + textX, cellY + textY)
             measureText = this.size.measureText(ctx, writings[x])
             textX = textX + measureText.width // 下一个字符的X坐标
-            if (textX + measureText.width > mergedWidth) {
+            if (textX + measureText.width > mergedWidth || writings[x].value == '\n') {
               textX = 0 // 重置文本的X坐标
               whichRow = whichRow + 1
               textY = defaultFontlineHeight * whichRow
@@ -94,13 +93,14 @@ export class TableDraw {
             measureText = this.size.measureText(ctx, writings[x]) // 测量文本信息
             textX = textX + measureText.width // 下一个字符的Y坐标
             // 判断是否需要换行，如果超出单元格宽度则换行
-            if (x + 1 < writings.length && textX + measureText.width > cellWidth) {
+            if ((x + 1 < writings.length && textX + measureText.width > cellWidth) || writings[x].value == '\n') {
               textX = 0 // 重置文本的X坐标
               whichRow = whichRow + 1 // 计算文本第几行
               textY = defaultFontlineHeight * whichRow // 计算文本的Y坐标
               // 判断是否需要调整单元格高度
               if (textY + defaultFontlineHeight > tableData.columnHeights[i]) {
                 tableData.columnHeights[i] = textY + 8
+                console.log(tableData.columnHeights[i])
               } else if (tableData.columnHeights[i] < defaultFontlineHeight) {
                 tableData.columnHeights[i] = defaultFontlineHeight
               }
