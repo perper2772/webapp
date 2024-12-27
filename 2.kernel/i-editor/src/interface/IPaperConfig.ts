@@ -21,8 +21,8 @@ export interface ICurrentPaper extends IPaperOption {
   margin?: IPaperOption // 边距值
   // headerHeight: number                                     // 页眉高度
   // footerHeight: number                                     // 页脚高度
-  headerMaxHeight?: number // 页眉最大高度
-  footerMaxHeight?: number // 页脚最大高度
+  // headerMaxHeight?: number // 页眉最大高度
+  // footerMaxHeight?: number // 页脚最大高度
 }
 
 export interface IPaperConfig {

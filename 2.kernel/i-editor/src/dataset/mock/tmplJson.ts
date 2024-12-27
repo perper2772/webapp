@@ -1272,8 +1272,8 @@ export const tmplJson = {
       marginRight: Math.floor(19.1 * (96 / 25.4)),
       marginLeft: Math.floor(19.1 * (96 / 25.4)),
     },
-    headerMaxHeight: 0,
-    footerMaxHeight: 0,
+    // headerMaxHeight: 0,
+    // footerMaxHeight: 0,
   },
   json: {},
 }
