@@ -107,7 +107,7 @@ export enum IconClass {
   SIGNATURE = 'signature', //  签名
   RADIO = 'radio', // 单选框
   CHECKBOX = 'checkBox', // 复选框
-  PICTURE = 'picture', // 图片
+  IMAGE = 'image', // 图片
   PART_LINE = 'partLine', // 分割线
 
   DISORDER_LIST_TO_TICK = 'DisorderListToTick', // 打勾无序列表

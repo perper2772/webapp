@@ -7,13 +7,15 @@
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IToolBar.ts
  * @Description: 工具配置
  */
-export interface IToolBar {
-  name?: string // 名称
+
+import { ILabelValue } from './ICommon'
+export interface IToolBar extends ILabelValue {
   icon?: string // 图标
   type?: string // 类型
   children?: any // 子集元素
   keyboard?: string // 快捷键
   isRightPartLine?: boolean // 右侧分割线
+  isBottomPartLine?: boolean // 下侧分割线
 }
 
 export interface IEditorToolBar extends IToolBar {

@@ -8,6 +8,7 @@ export class TableDraw {
     this.size = editor.getSize()
   }
   public render(ctx: any, renderHeight: any, tableData: any, startPosition: any) {
+    // { scale } = this.size.getScaleEditorOption()
     // 绘制单个单元格
     for (let i = 0; i < tableData.tableData.length; i++) {
       let cellY = renderHeight // 单元格的Y坐标
