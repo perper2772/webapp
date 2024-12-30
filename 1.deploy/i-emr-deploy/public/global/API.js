@@ -139,7 +139,7 @@ APP_GLOBAL.API = {
     'department-delete': '/system/department/departmentDeleteByIds',
     'dict-query': '/origin/base/basicDictDictionary/getItemList', //字典表查询
     'access-role-query': '/system/sysRole/sysRoleQueryConfigPageList', //配置页面角色列表查询
-    'access-worker-query': '/system/sysWorker/sysWorkerQueryAccessWorkerList', //配置页面职工列表查询
+    'access-worker-query': '/origin/system/sysWorker/queryAccessWorkerList', //配置页面职工列表查询
 
     // deptId = 当前登录科室empType = FH0005.01-医生 FH0005.02-护士
     'worker-findListByCondition': '/origin/basis/sysWorker/listByCondition', //人员列表（所有医生和护士都可查,公共）
@@ -198,7 +198,7 @@ APP_GLOBAL.API = {
 
     'update-password': '/system/sysUser/sysUserUpdatePassword', //密码修改
 
-    'user-config-query': '/system/sysUser/sysUserQueryConfigPageList', //用户配置页面用户查询
+    'user-config-query': '/origin/basis/sysUser/queryConfigPageList', //用户配置页面用户查询
     'work-unit-access-role-query': '/system/workFlowMenu/workFlowMenuFindListByCondition', //角色权限查询
 
     'role-query': '/system/sysRole/sysRolePageList', //角色查询
@@ -209,10 +209,10 @@ APP_GLOBAL.API = {
     'work-unit-access-save': '/system/workFlowMenuAccess/workFlowMenuAccessSaveBatch', //角色权限保存
     'role-sethome': '/system/sysRole/sysRoleSaveRoleHome', //设置角色首页
 
-    'user-access-query': '/system/sysUserAccess/sysUserAccessPageList', //访问设置查询
+    'user-access-query': '/origin/basis/sysUserAccess/pageList', //访问设置查询
     'user-access-save': '/system/sysUserAccess/sysUserAccessSave', //访问设置保存
     'user-access-delete': '/system/sysUserAccess/sysUserAccessDeleteByIds', //访问删除
-    'user-access-update': '/system/sysUserAccess/sysUserAccessUpdateById', //角色权限修改
+    'user-access-update': '/origin/basis/sysUserAccess/updateById', //角色权限修改
 
     'work-flow-query': '/system/workFlow/workFlowPageList', // 工作流查询
     'work-flow-save': '/system/workFlow/workFlowSave', //工作流新增保存

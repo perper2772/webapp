@@ -3,7 +3,7 @@
  * @Date: 2024-12-11 18:36:15
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-13 18:01:36
+ * @LastEditTime: 2024-12-27 18:35:33
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorBottomBar.vue
  * @Description: 
 -->
@@ -11,14 +11,26 @@
   <div class="editor-bottom-bar w-pct-100 p-all-5 fx-row-c fx-j-sb">
     <div>页面：1/3 ； 字数：1000</div>
     <div class="fx-row-c">
-      <span class="cur-ptr" @click="handleClickScale('-')">缩小</span>
-      <span class="pl-5 pr-5 fs-12">{{ Math.round(Number(scaleVal.toFixed(1)) * 100) }}%</span>
-      <span class="cur-ptr" @click="handleClickScale('+')">放大</span>
+      <span class="cur-ptr" @click="handleClickScale('-')">
+        <svg class="icon svg-icon" aria-hidden="true" style="width: 14px; height: 14px">
+          <use xlink:href="#icon-edit-min"></use>
+        </svg>
+      </span>
+      <span class="pl-5 pr-5">{{ Math.round(Number(scaleVal.toFixed(1)) * 100) }}%</span>
+      <span class="cur-ptr" @click="handleClickScale('+')">
+        <svg class="icon svg-icon" aria-hidden="true" style="width: 14px; height: 14px">
+          <use xlink:href="#icon-edit-add"></use>
+        </svg>
+      </span>
       <span
-        :class="['icon iconfont ml-10 fs-px-14 cur-ptr icon-edit-' + fullScreenVal]"
+        class="ml-10"
         :title="fullScreenVal === IconClass.FULL_SCREEN ? '全屏模式' : '退出全屏'"
         @click="handleSwitchFullScreen"
-      ></span>
+      >
+        <svg class="icon svg-icon" aria-hidden="true" style="width: 14px; height: 14px">
+          <use :xlink:href="'#icon-edit-' + fullScreenVal"></use>
+        </svg>
+      </span>
     </div>
   </div>
 </template>
