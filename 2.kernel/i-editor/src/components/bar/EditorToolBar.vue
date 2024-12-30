@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2024-12-23 17:51:47
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2024-12-30 14:36:43
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -34,8 +34,8 @@
           v-for="(child, index) of toobarDroDownJson"
           :key="child.name"
           class="toobar-droDown-item fx-row-t pos-rel"
-          @mousemove="handleToobarMouseMove(index)"
           @mouseleave="toobarChildActiveIndex = -1"
+          @mouseenter="handleToobarMouseMove($event, child, index)"
         >
           <div
             :class="[
@@ -43,7 +43,6 @@
               isTooltip ? 'fx-row-c' : 'fx-col-c',
               toobarChildActiveIndex == index ? 'active' : '',
             ]"
-            :title="isTooltip ? child.name : ''"
           >
             <svg class="icon svg-icon" aria-hidden="true" :style="isTooltip ? { width: '16px', height: '16px' } : ''">
               <use :xlink:href="'#icon-edit-' + child.icon"></use>
@@ -78,21 +77,32 @@
         </svg>
       </div>
     </Transition>
+    <Tooltip
+      placement="top"
+      v-show="toobarChildActiveIndex != -1 && isTooltip"
+      :content="state.content"
+      :element="state.element"
+    ></Tooltip>
+    <DropDownBox></DropDownBox>
   </div>
 </template>
 
 <script setup lang="ts">
-  import { Ref, ref } from 'vue'
+  import { Ref, ref, defineAsyncComponent, reactive } from 'vue'
   import { editorToolBarJson } from '../../dataset/mock/editorToolBarJson'
   import { ElementType } from '../../dataset/enum/ElementType'
-
+  const DropDownBox = defineAsyncComponent(() => import('../popUpBox/DropDownBox.vue'))
+  const Tooltip = defineAsyncComponent(() => import('../popUpBox/Tooltip.vue'))
   // 数据初始化
   let toolBarJson: Ref<any> = ref(editorToolBarJson),
     toobarDroDownJson: Ref<any> = ref([]),
     toobarActiveIndex: Ref<number> = ref(-1),
     toobarChildActiveIndex: Ref<number> = ref(-1),
     isTooltip: Ref<boolean> = ref(false)
-
+  const state = reactive({
+    element: null as any,
+    content: '',
+  })
   // 函数方法
   // 点击tabs切换
   const handleToobarClick = (flag: any, index: number) => {
@@ -104,7 +114,9 @@
     toobarChildActiveIndex.value = -1
   }
   // 鼠标经过tabs的下拉框
-  const handleToobarMouseMove = (index: number) => {
+  const handleToobarMouseMove = (event: any, child: any, index: number) => {
+    state.element = event.target // 提示元素
+    state.content = child.name // 提示信息
     toobarChildActiveIndex.value = index
   }
 </script>
