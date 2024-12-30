@@ -1,14 +1,21 @@
 <template>
   <!-- <DesignForm ref="designForm" /> -->
-  <displayForm ref="designForm" :formConfig="json" />
+  <el-button type="primary" @click="validate">validate</el-button>
+  <displayForm ref="designFormRef" v-model="form" :formConfig="json" />
 </template>
 
 <script setup>
   import { DesignForm, displayForm } from '@e-hit/shared--i-designer'
-  console.log('style.css designForm', displayForm)
   import { ref } from 'vue'
 
   const designFormRef = ref('')
+  const form = ref({ input_1b8a5070e3bc4b688e5187d5d8fb339b: '' })
+
+  const validate = () => {
+    designFormRef.value.validate().then((res) => {
+      console.log('validate', res)
+    })
+  }
 
   const json = {
     list: [
@@ -28,10 +35,10 @@
           rules: {
             trigger: 'blur',
             enum: '',
-            message: '',
+            message: 'messagemessage',
             pattern: '',
             required: true,
-            type: 'any',
+            type: '',
           },
           labelwidth: '0',
           style: '',
@@ -60,8 +67,60 @@
           readonly: false,
           eveName: '',
         },
-        key: '940acf18d7b643e795d462bce6804f33',
-        model: 'input_940acf18d7b643e795d462bce6804f33',
+        key: '1b8a5070e3bc4b688e5187d5d8fb339b',
+        model: 'input_1b8a5070e3bc4b688e5187d5d8fb339b',
+        rules: [],
+      },
+      {
+        label: '单选框组',
+        type: 'radio',
+        modulePath: 'v_radioGroup.vue',
+        options: {
+          defaultValue: 'Option 3',
+          required: false,
+          dataType: 'string',
+          pattern: '',
+          placeholder: '',
+          disabled: false,
+          size: 'default',
+          rules: {
+            trigger: 'blur',
+            enum: '',
+            message: '',
+            pattern: '',
+            required: false,
+            type: 'any',
+          },
+          labelwidth: '0',
+          style: '',
+          options: [
+            {
+              value: 'Option',
+              label: 'Option 1',
+            },
+            {
+              value: 'Option 2',
+              label: 'Option 2',
+            },
+            {
+              value: 'Option 3',
+              label: 'Option 3',
+            },
+          ],
+          width: '',
+          inline: true,
+          remote: false,
+          showLabel: false,
+          remoteFunc: 'https://raw.githubusercontent.com/fuchengwei/vue-form-create/master/mock/mock.json',
+          remoteOptions: [],
+          props: {
+            value: 'value',
+            label: 'label',
+          },
+          event: {},
+        },
+        key: '16c1947f7c8a4c1ea4ff4f3c3b602df2',
+        model: 'radio_16c1947f7c8a4c1ea4ff4f3c3b602df2',
         rules: [],
       },
       {
@@ -69,7 +128,7 @@
         type: 'textarea',
         modulePath: 'v_input.vue',
         options: {
-          defaultValue: '',
+          defaultValue: 'sddddddddddddfffffffffff',
           required: false,
           dataType: 'string',
           pattern: '',
@@ -82,7 +141,7 @@
             enum: '',
             message: '',
             pattern: '',
-            required: true,
+            required: false,
             type: 'any',
           },
           labelwidth: '0',
@@ -111,62 +170,8 @@
           readonly: false,
           eveName: '',
         },
-        key: 'cfb6a2d536a2414e917291b6db3b4f79',
-        model: 'textarea_cfb6a2d536a2414e917291b6db3b4f79',
-        rules: [],
-      },
-      {
-        label: '输入表格',
-        type: 'v_combogrid',
-        modulePath: 'v_combogrid.vue',
-        options: {
-          defaultValue: '',
-          required: false,
-          pattern: '',
-          placeholder: '',
-          disabled: false,
-          width: 420,
-          rules: {
-            trigger: 'blur',
-            enum: '',
-            message: '',
-            pattern: '',
-            required: true,
-            type: 'any',
-          },
-          style: '',
-          options: [
-            {
-              label: 'label 1',
-              value: 'value 1',
-            },
-            {
-              label: 'label 3',
-              value: 'value 3',
-            },
-            {
-              label: 'label 4',
-              value: 'value 4',
-            },
-            {
-              label: 'label 2',
-              value: 'value 2',
-            },
-          ],
-          fields: ['id', 'name'],
-          remoteFunc: null,
-          showLabel: false,
-          inputlabel: '',
-          remote: false,
-          props: {
-            value: 'value',
-            label: 'label',
-          },
-          event: {},
-          eveName: '',
-        },
-        key: '16ebc1dbeec147188038f7a3911347bc',
-        model: 'vc1dbe47bcfield',
+        key: '170649eb39e64325b5fac261934e75a3',
+        model: 'textarea_170649eb39e64325b5fac261934e75a3',
         rules: [],
       },
     ],

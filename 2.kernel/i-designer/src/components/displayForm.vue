@@ -1,11 +1,9 @@
 <template>
-  {{ formId }}
-  <generateForm ref="generateFormRef" :data="state.formConfig" />
-  <el-button type="primary" @click="checkFrom">checkFrom</el-button>
+  <generateForm ref="generateFormRef" v-model="valueForm" :data="state.formConfig" />
 </template>
 
 <script setup>
-  import { reactive, ref, getCurrentInstance, onMounted, nextTick } from 'vue'
+  import { reactive, ref, getCurrentInstance, onMounted, computed } from 'vue'
   import generateForm from '../design/GenerateForm.vue'
 
   const generateFormRef = ref()
@@ -13,10 +11,14 @@
   const { proxy } = getCurrentInstance()
   const props = defineProps({
     formId: {
-      type: Object,
-      default: () => '',
+      type: String,
+      default: () => null,
     },
     formConfig: {
+      type: Object,
+      default: () => ({}),
+    },
+    modelValue: {
       type: Object,
       default: () => ({}),
     },
@@ -31,12 +33,21 @@
     },
   })
 
+  // 绑定值
+  const valueForm = computed({
+    get: () => props.modelValue,
+    set: (val) => {
+      emits('update:modelValue', val)
+    },
+  })
+
   const queryById = () => {
     if (!props.formId) {
       state.formConfig = props.formConfig
       return
     }
 
+    // 根据接口获取表单配置
     const dynamicFormsMetaDataParam = {
       formsId: props.formId,
       pageSize: 10000,
@@ -48,7 +59,6 @@
       .then((res) => {
         if (res.code == 'KZ0000') {
           state.data = res.data.records
-          console.log('records', state.data)
           generateFormConfig(state.data)
         }
       })
@@ -57,9 +67,7 @@
       })
   }
 
-  onMounted(() => {
-    queryById()
-  })
+  queryById()
 
   const generateFormConfig = (data) => {
     const list = {
@@ -78,9 +86,12 @@
     // generateFormRef.value.setJson(list)
   }
 
-  const checkFrom = () => {
-    generateFormRef.value.getData().then((res) => {
-      console.log('checkFromcheckFrom', res)
-    })
+  // 表单验证
+  const validate = () => {
+    return generateFormRef.value.getData()
   }
+
+  defineExpose({
+    validate,
+  })
 </script>
