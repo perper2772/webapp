@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2024-12-30 14:46:39
+ * @LastEditTime: 2024-12-30 18:34:48
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -13,14 +13,14 @@
       <!-- 一级工具栏 -->
       <div
         v-for="(item, index) of toolBarJson"
-        :key="item.label"
+        :key="item.name"
         :class="['toolbar-tabs-item pt-5 pb-3 m-lr-8 cur-ptr fx-row-c', toobarActiveIndex == index ? 'active' : '']"
         @click="handleToobarClick(item, index)"
       >
         <svg class="icon svg-icon" aria-hidden="true" style="width: 14px; height: 14px">
           <use :xlink:href="'#icon-edit-' + item.icon"></use>
         </svg>
-        <span class="pl-2">{{ item.label }}</span>
+        <span class="pl-2">{{ item.name }}</span>
       </div>
     </div>
 
@@ -32,22 +32,22 @@
       >
         <div
           v-for="(child, index) of toobarDroDownJson"
-          :key="child.label"
+          :key="child.name"
           class="toobar-droDown-item fx-row-t pos-rel"
-          @mouseleave="toobarChildActiveIndex = -1"
+          @mouseleave="handleToobarMouseleave()"
           @mouseenter="handleToobarMouseMove($event, child, index)"
         >
           <div
             :class="[
               'p-all-5 br-all-4 cur-ptr m-lr-2',
               isTooltip ? 'fx-row-c' : 'fx-col-c',
-              toobarChildActiveIndex == index ? 'active' : '',
+              state.toobarChildActiveIndex == index ? 'active' : '',
             ]"
           >
             <svg class="icon svg-icon" aria-hidden="true" :style="isTooltip ? { width: '16px', height: '16px' } : ''">
               <use :xlink:href="'#icon-edit-' + child.icon"></use>
             </svg>
-            <span v-if="!isTooltip" class="w-px-max-50 tx-c">{{ child.label }}</span>
+            <span v-if="!isTooltip" class="w-px-max-50 tx-c">{{ child.name }}</span>
             <span>{{ child.keyboard }}</span>
             <svg
               v-if="!!child.type && child.type == ElementType.DROP_DOWN"
@@ -79,11 +79,17 @@
     </Transition>
     <Tooltip
       placement="top"
-      v-show="toobarChildActiveIndex != -1 && isTooltip"
+      v-if="state.toobarChildActiveIndex != -1"
       :content="state.content"
-      :element="state.element"
+      :mousePosition="state.mousePosition"
     ></Tooltip>
-    <DropDownBox></DropDownBox>
+    <DropDownBox
+      v-if="(state.toobarChildActiveIndex != -1 && state.dropDown) || state.demonstrate"
+      :data="state.downData"
+      label="label"
+      @DropDownBox="DropDownBoxShow"
+      :mousePosition="state.mousePosition"
+    ></DropDownBox>
   </div>
 </template>
 
@@ -97,27 +103,45 @@
   let toolBarJson: Ref<any> = ref(editorToolBarJson),
     toobarDroDownJson: Ref<any> = ref([]),
     toobarActiveIndex: Ref<number> = ref(-1),
-    toobarChildActiveIndex: Ref<number> = ref(-1),
     isTooltip: Ref<boolean> = ref(false)
+
   const state = reactive({
-    element: null as any,
+    toobarChildActiveIndex: -1,
     content: '',
+    downData: [] as any, // 下拉框数据
+    dropDown: false,
+    mousePosition: null as DOMRect | any,
+    demonstrate: false,
   })
   // 函数方法
   // 点击tabs切换
   const handleToobarClick = (flag: any, index: number) => {
-    console.log(flag, isTooltip)
     let isCurIndex: boolean = toobarActiveIndex.value == index
     toobarDroDownJson.value = isCurIndex ? [] : flag.children
     toobarActiveIndex.value = isCurIndex ? -1 : index
     isTooltip.value = flag.type === ElementType.EDIT || flag.type === ElementType.TABLE
-    toobarChildActiveIndex.value = -1
+    state.toobarChildActiveIndex = -1
+  }
+  const DropDownBoxShow = (payload: any) => {
+    state.demonstrate = payload
   }
   // 鼠标经过tabs的下拉框
   const handleToobarMouseMove = (event: any, child: any, index: number) => {
-    state.element = event.target // 提示元素
-    state.content = child.name // 提示信息
-    toobarChildActiveIndex.value = index
+    state.mousePosition = event.target.getBoundingClientRect()
+    state.content = child.label // 获取当前鼠标经过的元素
+    state.toobarChildActiveIndex = index // 设置当前鼠标经过的元素
+    state.downData = child.children // 设置下拉框数据
+    // 判断是否是下拉框
+    if (child.type && child.type === ElementType.DROP_DOWN) {
+      state.dropDown = true
+    } else {
+      state.dropDown = false
+    }
+  }
+  const handleToobarMouseleave = () => {
+    setTimeout(() => {
+      state.toobarChildActiveIndex = -1
+    }, 500)
   }
 </script>
 

@@ -50,9 +50,9 @@
       type: String,
       default: 'bottom',
     },
-    element: {
+    mousePosition: {
       // 哪一个元素的提示
-      type: Element,
+      type: DOMRect,
       default: null,
     },
   })
@@ -79,13 +79,11 @@
    * 监听器
    * */
   watch(
-    (): void => props.element,
+    (): void => props.mousePosition,
     (): void => {
-      console.log(222222222)
-
       nextTick((): void => {
         let placement: string = props.placement
-        let elementBoundingClientRect: DOMRect = (props.element as Element).getBoundingClientRect()
+        let elementBoundingClientRect: DOMRect = props.mousePosition
         let tooltipBoundingClientRect: DOMRect = (refTooltipElement.value as Element).getBoundingClientRect()
         switch (placement) {
           case 'top':
