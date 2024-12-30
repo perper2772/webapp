@@ -1,10 +1,8 @@
-import { values } from 'lodash'
-
 /*
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2024-12-27 17:09:21
+ * @LastEditTime: 2024-12-30 11:47:39
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -12,12 +10,13 @@ const elementList = {
   header: [
     {
       value: '科卓科技电子病历系统[总院]\n',
-      fontSize: 28,
+      fontSize: 30,
       bold: true,
     },
     {
       value: '病历文书名称',
       fontSize: 22,
+      lineSpace: 1,
       bold: true,
     },
     {
