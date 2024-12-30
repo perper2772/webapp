@@ -74,7 +74,7 @@ APP_GLOBAL.API = {
     'organization-update': '/origin/basis/organization/updateById',
     //科室/部门
     'department-findListByCondition': '/origin/basis/department/findListByCondition', //部门查询
-    'department-listByCondition': '/system/sysDepartment/listByCondition', //病区查询（可根据就诊类型、科室属性（临床）查科室）
+    'department-listByCondition': '/origin/system/sysDepartment/listByCondition', //病区查询（可根据就诊类型、科室属性（临床）查科室）
     'department-pageByDeptId': '/origin/basis/department/pageByDeptId', //根据科室id查关联病区
     'department-query': '/origin/basis/department/pageList',
     'department-getById': '/origin/basis/department/getById', //根据id查询
@@ -83,10 +83,10 @@ APP_GLOBAL.API = {
     'department-update': '/origin/basis/department/update', //科室信息修改(可修改上级科室)
     'department-delete': '/origin/basis/department/deleteByIds',
     //职称维护
-    'title-query': '/origin/basis/doctorTitle/getDoctorTitlePage',
-    'title-save': '/origin/basis/doctorTitle/saveDoctorTitle',
-    'title-update': '/origin/basis/doctorTitle/updateDoctorTitle',
-    'title-delete': '/origin/basis/doctorTitle/removeDoctorTitle',
+    'title-query': '/origin/basis/basic/doctorTitle/getDoctorTitlePage',
+    'title-save': '/origin/basis/basic/doctorTitle/saveDoctorTitle',
+    'title-update': '/origin/basis/basic/doctorTitle/updateDoctorTitle',
+    'title-delete': '/origin/basis/basic/doctorTitle/removeDoctorTitle',
     //岗位
     'position-query': '/origin/basis/sysPosition/pageList', //职位列表
     'position-save': '/origin/basis/sysPosition/save', //职位保存
