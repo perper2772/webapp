@@ -18,21 +18,21 @@
   const props = defineProps({
     label: {
       type: String,
-      default: () => ''
+      default: () => '',
     },
     width: {
       type: String,
-      default: () => '100%'
+      default: () => '100%',
     },
     labelWidth: {
       type: String,
-      default: () => '80px'
-    }
+      default: () => '80px',
+    },
   })
   const state = reactive({
     label: props.label,
     width: props.width,
-    labelWidth: props.labelWidth
+    labelWidth: props.labelWidth,
   })
   watch(
     () => props,

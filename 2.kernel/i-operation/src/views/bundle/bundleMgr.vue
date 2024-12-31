@@ -53,7 +53,7 @@
                 'bundle-state-Uninstalled': item['Bundle-State'] == 'Uninstalled',
                 'bundle-state-Starting': item['Bundle-State'] == 'Starting',
                 'bundle-state-Stopping': item['Bundle-State'] == 'Stopping',
-                'bundle-state-Unknown': item['Bundle-State'] == 'Unknown'
+                'bundle-state-Unknown': item['Bundle-State'] == 'Unknown',
               }"
             >
               <span>{{ item['Bundle-State'] }}</span
@@ -135,7 +135,7 @@
                 'bundle-card-Uninstalled': item['Bundle-State'] == 'Uninstalled',
                 'bundle-card-Starting': item['Bundle-State'] == 'Starting',
                 'bundle-card-Stopping': item['Bundle-State'] == 'Stopping',
-                'bundle-card-Unknown': item['Bundle-State'] == 'Unknown'
+                'bundle-card-Unknown': item['Bundle-State'] == 'Unknown',
               }"
             >
               <template #header>
@@ -148,7 +148,7 @@
                     'bundle-state-Uninstalled': item['Bundle-State'] == 'Uninstalled',
                     'bundle-state-Starting': item['Bundle-State'] == 'Starting',
                     'bundle-state-Stopping': item['Bundle-State'] == 'Stopping',
-                    'bundle-state-Unknown': item['Bundle-State'] == 'Unknown'
+                    'bundle-state-Unknown': item['Bundle-State'] == 'Unknown',
                   }"
                 >
                   <div class="bundle-icon">
@@ -298,7 +298,10 @@
 
 <script setup>
   import { ref, reactive, nextTick, onMounted } from 'vue'
-  import { VWindow, VIcon, VTitle, VCard, VForm, VFormItem } from '@e-hit/shared--modules'
+  import { VWindow, VIcon, VTitle, VCard } from '@e-hit/shared--modules'
+  import VForm from '../../components/v-form/v-form.vue'
+  import VFormItem from '../../components/v-form/v-form-item.vue'
+
   import { http, tool, func } from '@e-hit/shared--utils'
   import { VueDraggable } from 'vue-draggable-plus'
   import useTheme from '@e-hit/shared--hooks/src/use-theme'
@@ -309,7 +312,7 @@
     wwidth1: '600px',
     wheight2: '600px',
     wwidth2: '800px',
-    fileImage: '/image/file/java2.png',
+    fileImage: APP_GLOBAL.CONFIG['STATIC_URL'] + 'image/file/java2.png',
     viewType: 'card', //grid card
     disabled: true,
     total: 0,
@@ -320,7 +323,7 @@
       artifactId: '',
       version: '',
       state: ['Active', 'Installed'],
-      name: ''
+      name: '',
     },
     File_Selection: [],
     Original: [],
@@ -328,13 +331,13 @@
     headers: {
       'Access-Control-Allow-Origin': '*',
       //'Content-Type':'multipart/form-data',
-      Authorization: func.GET_TOKEN()
+      Authorization: func.GET_TOKEN(),
     },
     uploadPath: APP_GLOBAL.CONFIG.SERVER_URL + 'origin/internal/operation/repo/bundle/file/upload',
     fileList: [],
     curItem: null,
     detailView: false,
-    CountAry: []
+    CountAry: [],
   })
 
   const uploadRef = ref(null)
@@ -376,7 +379,7 @@
       artifactId: state.formInline.artifactId,
       version: state.formInline.version,
       state: state.formInline.state,
-      name: state.formInline.name
+      name: state.formInline.name,
     }
     http
       .request('post', url, params)
@@ -417,7 +420,7 @@
           symbolicName: row['Bundle-SymbolicName'],
           version: row['Bundle-Version'],
           groupId: row['GroupId'],
-          artifactId: row['ArtifactId']
+          artifactId: row['ArtifactId'],
         }
         http.request('post', url, params).then((res) => {
           if (res.success == true) {
@@ -440,7 +443,7 @@
         const url = APP_GLOBAL.API['BASIS']['bundle-repo-file-start']
         const params = {
           symbolicName: row['Bundle-SymbolicName'],
-          version: row['Bundle-Version']
+          version: row['Bundle-Version'],
         }
         console.log(params)
 
@@ -464,7 +467,7 @@
         const url = APP_GLOBAL.API['BASIS']['bundle-repo-file-stop']
         const params = {
           symbolicName: row['Bundle-SymbolicName'],
-          version: row['Bundle-Version']
+          version: row['Bundle-Version'],
         }
         console.log(params)
 
@@ -488,7 +491,7 @@
         const url = APP_GLOBAL.API['BASIS']['bundle-repo-file-update']
         const params = {
           symbolicName: row['Bundle-SymbolicName'],
-          version: row['Bundle-Version']
+          version: row['Bundle-Version'],
         }
         http.request('post', url, params).then((res) => {
           if (res.success == true) {
@@ -510,7 +513,7 @@
         const url = APP_GLOBAL.API['BASIS']['bundle-repo-file-uninstall']
         const params = {
           symbolicName: row['Bundle-SymbolicName'],
-          version: row['Bundle-Version']
+          version: row['Bundle-Version'],
         }
         http.request('post', url, params).then((res) => {
           if (res.success == true) {

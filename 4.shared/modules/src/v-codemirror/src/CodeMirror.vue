@@ -24,7 +24,7 @@
       return {}
     },
     dark: false,
-    code: ''
+    code: '',
     // autofocus: false,
     // disabled: false,
     // indentWithTab: true,

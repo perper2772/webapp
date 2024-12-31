@@ -5,7 +5,7 @@
       {
         /*'border-color': theme.color*/
       },
-      state.style
+      state.style,
     ]"
     :class="[state.class]"
   >
