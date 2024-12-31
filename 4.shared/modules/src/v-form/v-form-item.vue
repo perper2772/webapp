@@ -52,6 +52,7 @@
 <style scoped rel="stylesheet/scss" lang="scss">
   .v-form-item {
     min-height: 30px;
+    height: auto;
     position: relative;
     display: flex;
     display: inline-flex;
@@ -62,6 +63,7 @@
     align-items: center;
     border-right: 1px solid #dcdfe6;
     border-bottom: 1px solid #dcdfe6;
+    user-select: auto;
   }
 
   .v-form-label {
@@ -83,6 +85,10 @@
     border-right: 1px solid #dcdfe6;
     padding-left: 4px;
     padding-right: 4px;
+    -webkit-user-select: auto;
+    -moz-user-select: auto;
+    -ms-user-select: auto;
+    user-select: auto;
   }
   .v-form-value {
     width: calc(100% - 120px);
@@ -102,5 +108,12 @@
     font-size: 12px;
     padding-left: 4px;
     padding-right: 4px;
+    -webkit-user-select: auto;
+    -moz-user-select: auto;
+    -ms-user-select: auto;
+    user-select: auto;
+    white-space: normal;
+    word-wrap: break-word;
+    word-break: break-all;
   }
 </style>

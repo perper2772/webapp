@@ -114,6 +114,10 @@ provide('provideData',provideData);
     padding: 0px;
     border: 1px solid #dcdfe6;
     border-radius: 4px;
+    -webkit-user-select: auto;
+    -moz-user-select: auto;
+    -ms-user-select: auto;
+    user-select: auto;
   }
   .v-card:hover {
     box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.4);

@@ -409,7 +409,7 @@
           </el-form>
         </div>
         <div style="width: 100%; height: calc(100% - 80px); padding: 2px">
-          <CodeMirror
+          <v-code-mirror
             v-model:code="state.File_Form.script"
             dark
             :codeStyle="{ width: '100%', height: '100%', fontSize: '16px' }"
@@ -436,7 +436,9 @@
   import useTheme from '@e-hit/shared--hooks/src/use-theme'
   const { theme } = useTheme()
 
-  import CodeMirror from './components/CodeMirror.vue'
+  //import VCodeMirror from './components/CodeMirror.vue'
+  //统一封装
+  import { VCodeMirror } from '@e-hit/shared--modules'
 
   const state = reactive({
     viewType: 'grid', //grid card

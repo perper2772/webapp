@@ -37,5 +37,9 @@
     border-left: 1px solid #dcdfe6;
     border-top: 1px solid #dcdfe6;
     width: 100%;
+    -webkit-user-select: auto;
+    -moz-user-select: auto;
+    -ms-user-select: auto;
+    user-select: auto;
   }
 </style>

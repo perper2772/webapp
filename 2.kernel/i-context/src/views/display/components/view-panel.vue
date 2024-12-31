@@ -444,7 +444,7 @@
     //border: 0.8px dashed #1960ff;
     border-radius: 0px;
     word-break: break-all;
-    user-select: none;
+    //user-select: none;
     //box-sizing: border-box;
     touch-action: none;
     transition: all 200ms ease;

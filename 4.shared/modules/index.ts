@@ -22,6 +22,8 @@ import _HexagonB from './src/v-chart/HexagonB.vue'
 import _Hydrograph from './src/v-chart/Hydrograph.vue'
 import _RectangleA from './src/v-chart/RectangleA.vue'
 
+import _VCodeMirror from './src/v-codemirror/CodeMirror.vue'
+
 //提供全局注册
 const VCard = vue.withInstall(_VCard)
 const VSplitPane = vue.withInstall(_VSplitPane)
@@ -43,6 +45,8 @@ const HexagonB = vue.withInstall(_HexagonB)
 const Hydrograph = vue.withInstall(_Hydrograph)
 const RectangleA = vue.withInstall(_RectangleA)
 
+const VCodeMirror = vue.withInstall(_VCodeMirror)
+
 //提供单个导入
 export {
   VCard,
@@ -63,7 +67,8 @@ export {
   HexagonA,
   HexagonB,
   Hydrograph,
-  RectangleA
+  RectangleA,
+  VCodeMirror
 }
 
 //提供全局注册
@@ -86,7 +91,8 @@ const modules: any = {
   HexagonA,
   HexagonB,
   Hydrograph,
-  RectangleA
+  RectangleA,
+  VCodeMirror
 }
 
 export default {
