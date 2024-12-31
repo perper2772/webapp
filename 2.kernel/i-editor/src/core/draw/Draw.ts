@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-31 12:53:50
+ * @LastEditTime: 2024-12-31 18:20:50
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -55,7 +55,7 @@ export class Draw {
     renderHeight += offsetY
 
     // 绘制文本
-    rowList.elementList.forEach((item: any) => {
+    rowList.elementList.forEach((item: any, index: number) => {
       // 跳过换行符
       if (item.value === '\n') return
 
@@ -87,7 +87,23 @@ export class Draw {
         // 渲染文字
         ctx.font = item.style
         ctx.fillStyle = item.color || defaultFontColor
-        ctx.fillText(item.value, renderWidth, renderHeight)
+        ctx.textBaseline = 'bottom'
+        // 判断当前的文本信息是上标还是小标
+        // 如果是上标或下标，位置以前一个文本信息的高度来控制位置， 如果前一个文本不存在，则以下一个文本信息为准
+        if (item.sub || item.super) {
+          let j: number = index + (index > 0 ? -1 : 1),
+            prevValue: any = rowList.elementList[j]
+          // 下标
+          if (item.sub) {
+            ctx.fillText(item.value, renderWidth, renderHeight + prevValue.metrics.height / 2)
+          }
+          // 上标
+          if (item.super) {
+            ctx.fillText(item.value, renderWidth, renderHeight - prevValue.metrics.height / 2)
+          }
+        } else {
+          ctx.fillText(item.value, renderWidth, renderHeight)
+        }
 
         // 渲染下划线 或者 渲染删除线
         if (item.underLine || item.lineThrough) {
@@ -101,8 +117,8 @@ export class Draw {
           // 不管是下划线还是删除线， lineSkew为true， 起点在X轴的位置都向负方向偏移5个像素（防止绘制每一个信息的线连接处又空隙的问题）
           // 渲染下划线
           if (item.underLine) {
-            ctx.moveTo(Math.floor(renderWidth - (!lineSkew ? 0 : 5)), Math.floor(renderHeight + rowList.descent / 2))
-            ctx.lineTo(Math.floor(renderWidth + item.metrics.width), Math.floor(renderHeight + rowList.descent / 2))
+            ctx.moveTo(Math.floor(renderWidth - (!lineSkew ? 0 : 5)), Math.floor(renderHeight))
+            ctx.lineTo(Math.floor(renderWidth + item.metrics.width), Math.floor(renderHeight))
           }
           // 渲染删除线
           if (item.lineThrough) {
