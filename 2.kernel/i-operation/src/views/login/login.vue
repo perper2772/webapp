@@ -103,10 +103,10 @@
     LOGON: null,
     form: {
       USER_CODE: '',
-      USER_PWD: ''
+      USER_PWD: '',
     },
     filterText: '',
-    UA_Ary: []
+    UA_Ary: [],
   })
 
   const login = () => {

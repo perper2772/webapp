@@ -1,0 +1,25 @@
+/*
+ * @Author: actor
+ * @Date: 2024-12-18 11:02:13
+ * @email: 395593455@qq.com
+ * @LastEditors: actor
+ * @LastEditTime: 2024-12-18 11:42:59
+ * @FilePath: \webapp\2.kernel\i-editor\src\interface\IDraw.ts
+ * @Description:
+ */
+import { IElementList } from './IElementList'
+export interface IDrawOption {
+  curIndex?: number // 当前绘制的canvas是哪一个
+  isSetCursor?: boolean // 是否设置光标
+  isSubmitHistory?: boolean // 是否提交历史记录
+  isCompute?: boolean // 是否需要计算文档信息
+  isLazy?: boolean // 是否懒加载
+  isInit?: boolean // 是否需要初始化
+  isSourceHistory?: boolean // 是否来源于历史记录
+  isFirstRender?: boolean // 是否首次就渲染
+}
+
+export interface IComputeRowList extends IElementList {
+  innerWidth: number //  文本可以绘制的宽度
+  isPagingMode?: boolean // 是否分页
+}

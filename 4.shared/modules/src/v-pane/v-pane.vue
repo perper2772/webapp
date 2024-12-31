@@ -27,7 +27,7 @@
     requestUpdate_key,
     onPaneRemove_key,
     onPaneAdd_key,
-    onPaneClick_key
+    onPaneClick_key,
   } from './type'
   import { formatSize } from './util'
 
@@ -42,9 +42,9 @@
     maxSize: '100%',
     style: function () {
       return {
-        'flex-shrink': 0
+        'flex-shrink': 0,
       }
-    }
+    },
   })
 
   /*--------------------------------state--------------------------------*/
@@ -52,7 +52,7 @@
   const paneRef = ref<HTMLElement | null>(null)
 
   const state = reactive(<paneState>{
-    style: props.style
+    style: props.style,
   })
   //const instance = <ComponentInternalInstance>getCurrentInstance()
 
@@ -123,7 +123,7 @@
       const definePane = ref({
         ...props,
         el: paneRef.value,
-        update
+        update,
       })
       onPaneAdd(definePane.value)
     }
@@ -133,7 +133,7 @@
       const definePane = ref({
         ...props,
         el: paneRef.value,
-        update
+        update,
       })
       onPaneRemove(definePane.value)
     }

@@ -11,6 +11,8 @@ export function MA_INIT_MAIN() {
     inline: false, // 全局开启内联script模式运行js，默认为false
     destroy: false, // 全局开启destroy模式，卸载时强制删除缓存资源，默认为false
     ssr: false, // 全局开启ssr模式，默认为false
+    disableScopecss: false, // 全局禁用样式隔离，默认为false
+    disableSandbox: false, // 全局禁用沙箱，默认为false
     'disable-scopecss': false, // 全局禁用样式隔离，默认为false
     'disable-sandbox': false, // 全局禁用沙箱，默认为false
     'keep-alive': false, // 全局开启保活模式，默认为false
@@ -20,8 +22,8 @@ export function MA_INIT_MAIN() {
     //iframeSrc: location.origin, // 设置iframe沙箱中iframe的src地址，默认为子应用所在页面地址
     customProxyDocumentProps: new Map([
       //忽略 document.title 执行
-      ['title', (value) => {}]
-    ])
+      ['title', (value) => {}],
+    ]),
   })
 }
 //初始化子应用数据
@@ -31,7 +33,7 @@ export function MA_SYNC_DATA(microAppId: string) {
     const store = useGlobalStore()
     const data = {
       key: 'SET_GLOBALSTORE',
-      value: store.GET_GLOBAL()
+      value: store.GET_GLOBAL(),
     }
     MA_SET_DATA(microAppId, data, null).then((res) => {
       resolve(res)
@@ -54,7 +56,7 @@ export function MA_SET_NAV(microAppId: string, path: string) {
   return new Promise((resolve, reject) => {
     const data = {
       key: 'SET_NAV_PATH',
-      value: path
+      value: path,
     }
     MA_SET_DATA(microAppId, data, null).then((res) => {
       resolve(res)
@@ -89,13 +91,24 @@ export function MA_WACTH_GLOBALSTORE(microAppId: string) {
     (mutation, state) => {
       const data = {
         key: 'SET_GLOBALSTORE',
-        value: state.GLOBAL
+        value: state.GLOBAL,
       }
       MA_SET_DATA(microAppId, data, null)
     },
     { detached: false }
   )
   return subscribe
+}
+
+// 子应用触发主应用路由跳转
+export const routeJump = (value: string, query: any = {}) => {
+  if (window) {
+    window?.microApp.forceDispatch({
+      type: 'ROUTEJUMP',
+      value,
+      query,
+    })
+  }
 }
 
 export default {
@@ -105,5 +118,6 @@ export default {
   MA_SET_NAV,
   MA_WACTH_DATA,
   MA_INIT_ACTION,
-  MA_WACTH_GLOBALSTORE
+  MA_WACTH_GLOBALSTORE,
+  routeJump,
 }

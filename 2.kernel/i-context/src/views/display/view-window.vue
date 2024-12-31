@@ -15,11 +15,11 @@
       type: Object,
       default: function () {
         return {}
-      }
-    }
+      },
+    },
   })
   const state = reactive({
-    data: props.modelValue
+    data: props.modelValue,
   })
   watch(
     () => props.modelValue,

@@ -149,16 +149,16 @@
 
 <script>
   import { ref, toRefs, reactive, getCurrentInstance, defineComponent, onMounted, watch } from 'vue'
-  //import {VWindow} from '@v-model/shared--modules'
+  //import {VWindow} from '@e-hit/shared--modules'
   import { JsonStore } from '@e-hit/shared--plugins'
-  //import {http,tool,func} from "@v-model/shared--utils"
+  //import { http, tool, func, GET_LOGON } from '@e-hit/shared--utils';
 
   export default defineComponent({
     components: {},
     name: 'Meta_Column',
     props: {
       TAB_ID: [String, Number],
-      w_height: Number
+      w_height: Number,
     },
     setup(props, context) {
       const { proxy } = getCurrentInstance()
@@ -173,7 +173,7 @@
         w_height: 400,
         C_Selection: [],
         formInline: {
-          keyword: ''
+          keyword: '',
         },
         COL_Ary: [],
         FormVisible: false,
@@ -187,11 +187,11 @@
           COL_NULL: '',
           COL_DIC_DB: '',
           COL_DIC_TB: '',
-          COL_DIC_FD: ''
+          COL_DIC_FD: '',
         },
         ds_col: null,
         DB_Ary: [],
-        CurTB: null
+        CurTB: null,
       })
       const content = ref(null)
       /*
@@ -222,14 +222,14 @@
         _this.$message({
           showClose: true,
           message: msg || '消息',
-          type: type || 'success'
+          type: type || 'success',
         })
       }
       const notify = function (msg, type) {
         _this.$notify({
           title: '提示',
           message: msg || '消息',
-          type: type || 'success'
+          type: type || 'success',
         })
       }
       const C_SelectionChange = function (selection) {
@@ -253,7 +253,7 @@
           success: function (ds) {
             //store对象
             _this.DB_Ary = ds.root
-          }
+          },
         })
       }
       const initTB = function () {
@@ -285,7 +285,7 @@
                 _this.wloading = false
                 _this.message('未获表信息', 'error')
               }
-            }
+            },
           })
         }).then((response) => {
           onQuery()
@@ -311,7 +311,7 @@
               console.log(ds.root)
               //console.log(ds.columnModel)
               resolve(ds.root)
-            }
+            },
           })
         })
           .then((colModel) => {
@@ -390,7 +390,7 @@
             _this.ds_col = ds
             _this.COL_Ary = _this.ds_col.root
             _this.wloading = false
-          }
+          },
         })
       }
       const onAdd = function () {
@@ -424,7 +424,7 @@
                 })
               }
             }
-          }
+          },
         })
       }
       const onEdit = function (row) {
@@ -475,7 +475,7 @@
       }
       InitDBAry()
       const Initializer = function () {
-        state.User = storage.GET_LOGON()
+        state.User = GET_LOGON()
         initTB()
         window.addEventListener('resize', function () {
           _this.resize()
@@ -502,9 +502,9 @@
         onSave,
         formatter_db,
         initTB,
-        C_SelectionChange
+        C_SelectionChange,
       }
-    }
+    },
   })
 </script>
 

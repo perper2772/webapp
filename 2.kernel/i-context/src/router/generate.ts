@@ -1,0 +1,151 @@
+import { useViewStore, useSessionStore } from '@e-hit/shared--stores'
+import { getUrlParam, GET_LOGON } from '@e-hit/shared--utils'
+
+// 设置浏览器标题
+export const formatTilte = (route) => {
+  const SessionStore = useSessionStore()
+  if (!SessionStore.GET_LOGON()['USER.NAME']) return (document.title = APP_GLOBAL?.CONFIG.APP_NAME)
+  try {
+    document.title = `${SessionStore?.GET_LOGON()['EMP.NAME']} ${
+      !!SessionStore.GET_LOGON().deptName ? SessionStore.GET_LOGON().deptName : SessionStore.GET_LOGON()['DEP.NAME']
+    } ${SessionStore.GET_LOGON()['ROLE.NAME']}`
+  } catch (err) {
+    console.warn('获取信息失败', err)
+    document.title = APP_GLOBAL?.CONFIG.APP_NAME
+  }
+}
+
+export const generateQuery = (urParams: string) => {
+  // item.extensionFields.urlParams.includes('?') ? item.extensionFields.urlParams ? generateQuery(item.extensionFields.urlParams) : {}
+  const urlParams = getUrlParam('', urParams)
+  return { ...urlParams }
+}
+
+export const formationRoute = (item: any, query = {}) => {
+  // query为动态生成诊疗页面
+  let canclose = true
+  const { pathId, titleName }: { pathId?: string; titleName?: string } = query || {}
+
+  // query 参数
+  let queryParams = item.extensionFields?.urlParams ? generateQuery(item.extensionFields?.urlParams) : {}
+
+  // 路由path
+  const path = '/' + item.menuCode + (pathId ? '/' + pathId : '')
+
+  if (item.extensionFields?.urlParams?.includes('?')) {
+    queryParams = item.extensionFields?.urlParams ? generateQuery(item.extensionFields?.urlParams) : {}
+  }
+
+  // 当有 pathId 时， 为路由url传参， 不需要 加入到 query,页面获取路由参数即可
+  const isResolveQuery = pathId ? { ...queryParams } : { ...queryParams, ...query }
+
+  let route = {
+    code: item.menuCode + (pathId || ''),
+    name: item.menuCode + (pathId || ''),
+    path: path,
+    meta: {
+      title: (titleName || '') + item.menuName,
+      icon: item.menuIcon,
+      url: item.appView?.appViewUnits[0].modPath,
+      canclose: canclose,
+      keepAlive: item.menuKeepAlive, // item.menuKeepAlive,
+      openType: item.menuOpen,
+      visible: true,
+      view: item,
+      viewLplan: item.appView?.viewLplan,
+      query: isResolveQuery,
+      ...query,
+    },
+    component: () => import('../views/display/view-resolver.vue'),
+  }
+
+  return route
+}
+
+//动态生成路由
+export function generateRoute(code: string, query = {}, keepAlive?: boolean, router?: any) {
+  const ViewStore = useViewStore()
+
+  const menuKV = ViewStore.GET_KV()
+  new Promise((resolve, reject) => {
+    if (!menuKV[code]) return console.warn('不存在路由配置:', code)
+
+    const route = formationRoute(menuKV[code], query)
+
+    if (router.hasRoute(code)) {
+      resolve(route)
+    } else {
+      //新窗口添加根路由
+      if (route.meta.openType == 'WIN') {
+        route.name = 'ViewWindow'
+        route.path = '/ViewWindow'
+        router.addRoute(route)
+      } else {
+        router.addRoute('index', route)
+      }
+      resolve(route)
+    }
+  })
+    .then((route: any) => {
+      //页签
+      if (route.meta.openType == 'VF') {
+        ViewStore.ADD_TAB_VIEWS(route)
+
+        if (!window.__MICRO_APP_ENVIRONMENT__) {
+          router.push({ path: route.path, query: route.meta.query })
+          return
+        }
+      }
+      //弹窗
+      if (route.meta.openType == 'WIN') {
+        ViewStore.ADD_WIN_VIEWS(route)
+      }
+      //新窗口
+      if (route.meta.openType == 'BRO') {
+        //地址需要处理
+        const url = router.resolve(route)
+        let _url = url.href
+        let _title = route.meta.title
+        let _width = window.screen.availWidth * 0.9
+        let _height = window.screen.availHeight * 0.8
+        let iTop = (window.screen.availHeight - 10 - _height) / 2
+        let iLeft = (window.screen.availWidth - 10 - _width) / 2
+        window.open(
+          _url,
+          _title,
+          'height=' +
+            _height +
+            ',,innerHeight=' +
+            _height +
+            ',width=' +
+            _width +
+            ',innerWidth=' +
+            _width +
+            ',top=' +
+            iTop +
+            ',left=' +
+            iLeft +
+            ',resizable=yes,scrollbars=yes'
+        )
+      }
+    })
+    .catch((err) => {
+      console.log(err)
+    })
+}
+
+// 刷新后重新定向到 url 地址上的 路由
+export const refreshDirection = (router) => {
+  const ViewStore = useViewStore()
+  const menuKV = ViewStore.GET_KV()
+
+  const path = window.location.hash.substring(2)
+
+  const route = menuKV[path]
+  const flag = generateRoute(path, {}, route?.menuKeepAlive || false, router)
+
+  // 没有找到时，返回到首页
+  if (flag === false) return router.push({ name: 'index' })
+
+  return !!route
+}

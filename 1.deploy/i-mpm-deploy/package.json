@@ -1,0 +1,12 @@
+{
+  "name": "@v-hit/i-mpm-deploy",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "npm-run-all --parallel dev-main dev-child:*",
+    "dev-main": "vite",
+    "dev-child:web": "pnpm --dir ../../3.project/ideal-mpm-web run dev",
+    "build": "vite build",
+    "preview": "vite preview"
+  }
+}

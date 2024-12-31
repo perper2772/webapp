@@ -1,17 +1,7 @@
 import { defineStore } from 'pinia'
-declare module 'pinia' {
-  export interface DefineStoreOptionsBase<S, Store> {
-    persist?: {
-      [key: string]: any
-    }
-  }
-}
 export const useNoteStore = defineStore({
   // id 是必填的，并且所有 Store 中唯一。因为Pinia会将它在devtools显示
   id: 'NoteStore',
-  persist: {
-    enabled: false
-  },
   state: () => ({
     note: {
       /*Pat_Id:'1',
@@ -33,7 +23,7 @@ export const useNoteStore = defineStore({
             ]
             */
     },
-    note_key: ''
+    note_key: '',
   }),
   /**
    * 用来封装计算属性 有缓存功能  类似于computed
@@ -59,6 +49,6 @@ export const useNoteStore = defineStore({
       //通过监听NOTE_KEY 初始化NOTE内容
       //将NOTE内容放到组件里面去处理
       return this.note_key
-    }
-  }
+    },
+  },
 })

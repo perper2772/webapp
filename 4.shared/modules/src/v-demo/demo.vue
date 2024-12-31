@@ -22,7 +22,7 @@
     height: 21,
     maxWidth: 180,
     separator: '',
-    target: '_self'
+    target: '_self',
   })
   const len = computed(() => {
     return props.routes.length

@@ -41,9 +41,9 @@
               border:
                 state.selectItem && state.selectItem.i == item.i && state.renderType === 'D'
                   ? '1px dashed red'
-                  : '1px solid ' + theme.color
+                  : '1px solid ' + theme.color,
             },
-            item.origin.style
+            item.origin.style,
           ]"
         >
           <!--设计模式 遮罩层-->
@@ -51,7 +51,7 @@
             v-if="state.renderType === 'D'"
             class="icon-move"
             :style="{
-              zIndex: parseInt(props.zIndex)
+              zIndex: parseInt(props.zIndex),
             }"
           >
           </div>
@@ -89,7 +89,7 @@
     onBeforeUpdate, // 在组件修改之前执行的函数
     onUpdated,
     onBeforeUnmount, // 在组件卸载之前执行的函数
-    onUnmounted
+    onUnmounted,
   } from 'vue'
 
   import { func } from '@e-hit/shared--utils'
@@ -104,20 +104,20 @@
       type: Array,
       default: function () {
         return []
-      }
+      },
     },
     renderType: {
       type: String,
       default: function () {
         return 'D'
-      }
+      },
     },
     zIndex: {
       type: [String, Number],
       default: function () {
         return 9
-      }
-    }
+      },
+    },
   })
 
   const state = reactive({
@@ -136,13 +136,13 @@
       margin: [2, 2],
       rowHeight: 1, // 一行高度
       isDraggable: true,
-      isResizable: true
+      isResizable: true,
     },
     menuConfig: {
       visible: false,
       left: 0,
-      top: 0
-    }
+      top: 0,
+    },
   })
   watch(
     () => props.modelValue,
@@ -172,7 +172,7 @@
       w: parseInt(row.coord.w) || state.config.itemW,
       h: parseInt(row.coord.h) || state.config.itemH,
       i: row.id,
-      origin: JSON.parse(JSON.stringify(row))
+      origin: JSON.parse(JSON.stringify(row)),
     }
     //计算位置
     let Ys = [],

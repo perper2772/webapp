@@ -9,8 +9,8 @@
       type: [String, Number],
       default: function () {
         return ''
-      }
-    }
+      },
+    },
   })
 </script>
 <style lang="scss" scoped>

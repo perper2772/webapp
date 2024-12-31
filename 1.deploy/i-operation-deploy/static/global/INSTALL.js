@@ -21,7 +21,7 @@ APP_GLOBAL.ENV.DEV = {
   STATIC_PATH: '/',
   SERVER_PATH: '/api/',
   STATIC_IP: 'http://localhost:3080',
-  SERVER_IP: 'http://127.0.0.1:8181'
+  SERVER_IP: 'http://127.0.0.1:8181',
 }
 
 //应用地址--发布
@@ -29,7 +29,7 @@ APP_GLOBAL.ENV.PRO = {
   STATIC_PATH: '/web/hit-internal-operation/static/',
   SERVER_PATH: '/api/',
   STATIC_IP: window.location.protocol + '//' + window.location.host,
-  SERVER_IP: window.location.protocol + '//' + window.location.host
+  SERVER_IP: window.location.protocol + '//' + window.location.host,
 }
 //注册全局方法
 APP_GLOBAL.FUNC = {}
@@ -44,7 +44,7 @@ APP_GLOBAL.CONFIG = {
   ORG_NAME: '四川大学华西医院',
   APP_LOGO: APP_GLOBAL.ENV[__ENV__].STATIC_IP + APP_GLOBAL.ENV[__ENV__].STATIC_PATH + 'image/logo/kzdz.png',
   APP_NAME: '开发管理平台',
-  APP_NAME_EN: 'Development management platform'
+  APP_NAME_EN: 'Development management platform',
 }
 
 //登录页轮播图,后期做配置
@@ -78,7 +78,7 @@ APP_GLOBAL.ICONS = [
   { type: 'el', label: 'BellFilled', value: 'BellFilled' },
   { type: 'el', label: 'Printer', value: 'Printer' },
   { type: 'el', label: 'Phone', value: 'Phone' },
-  { type: 'image', value: 'avatar', value: APP_GLOBAL.CONFIG['STATIC_URL'] + 'image/avatar/Avatar.jpg' } //图片
+  { type: 'image', value: 'avatar', value: APP_GLOBAL.CONFIG['STATIC_URL'] + 'image/avatar/Avatar.jpg' }, //图片
 ]
 
 //配置工作流菜单
@@ -92,8 +92,8 @@ APP_GLOBAL.WORK_FLOW = [
     MENU_ICON: 'el#Setting',
     MENU_KEEP: 'N',
     MENU_VIEW: {
-      VIEW_UNIT: []
-    }
+      VIEW_UNIT: [],
+    },
   },
   {
     MENU_PID: '1',
@@ -115,10 +115,10 @@ APP_GLOBAL.WORK_FLOW = [
           UNIT_Y: '0',
           APP_CODE: 'kernel--i-operation',
           MOD_TYPE: 'vue',
-          MOD_PATH: 'kernel/i-operation/src/views/bundle/bundleMgr.vue'
-        }
-      ]
-    }
+          MOD_PATH: 'kernel/i-operation/src/views/bundle/bundleMgr.vue',
+        },
+      ],
+    },
   },
   {
     MENU_PID: '1',
@@ -140,9 +140,9 @@ APP_GLOBAL.WORK_FLOW = [
           UNIT_Y: '0',
           APP_CODE: 'kernel--i-operation',
           MOD_TYPE: 'vue',
-          MOD_PATH: 'kernel/i-operation/src/views/process/procMgr.vue'
-        }
-      ]
-    }
-  }
+          MOD_PATH: 'kernel/i-operation/src/views/process/procMgr.vue',
+        },
+      ],
+    },
+  },
 ]

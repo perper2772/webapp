@@ -71,7 +71,6 @@
     </div>
     <div class="flex-column" style="padding: 2px; height: 24px">
       <el-pagination
-        small
         background
         @size-change="OrgSizeChange"
         @current-change="OrgCurChange"
@@ -97,13 +96,13 @@
             label-width="120px"
             onsubmit="return false;"
           >
-            <!--<UnivTitle text="基础信息" size="12" icon="Tickets" style="margin-bottom: 4px;" />-->
+            <!--<v-title text="基础信息" size="12" icon="Tickets" style="margin-bottom: 4px;" />-->
             <el-form-item label-width="0px">
               <el-row style="width: 100%">
                 <el-col :span="12">
                   <el-form-item label="组织类型" prop="type">
                     <el-radio-group v-model="state.OrgForm.ORG_TYPE" size="small">
-                      <el-radio v-for="item in state.Type_Ary" :key="item.CODE" :label="item.CODE">
+                      <el-radio v-for="item in state.Type_Ary" :key="item.CODE" :value="item.CODE">
                         {{ item.VALUE }}
                       </el-radio>
                     </el-radio-group>
@@ -228,7 +227,7 @@
     wwidth: '400px',
 
     formInline: {
-      keyword: ''
+      keyword: '',
     },
     OrgForm: {
       ORG_ID: '',
@@ -242,11 +241,11 @@
       LONG_ITUDE: '',
       LAT_ITUDE: '',
       ORG_ADDR: '',
-      ORG_DESC: ''
+      ORG_DESC: '',
     },
     rules: {
       ORG_CODE: [{ required: true, message: '请输入编码', trigger: 'blur' }],
-      ORG_NAME: [{ required: true, message: '请输入名称', trigger: 'blur' }]
+      ORG_NAME: [{ required: true, message: '请输入名称', trigger: 'blur' }],
     },
     C_Selection: [],
     FormVisible: false,
@@ -259,8 +258,8 @@
     Type_Ary: [
       { CODE: 'MANAGE', VALUE: '管理组织' },
       { CODE: 'MEDICAL', VALUE: '医疗组织' },
-      { CODE: 'RESTS', VALUE: '其他' }
-    ]
+      { CODE: 'RESTS', VALUE: '其他' },
+    ],
   })
 
   const formatter_OrgType = function (row, column) {
@@ -280,7 +279,7 @@
     const params = {
       keyword: state.formInline.keyword,
       start: state.start,
-      limit: state.PageSize
+      limit: state.PageSize,
     }
     http
       .request('post', url, params)

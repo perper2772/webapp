@@ -82,7 +82,7 @@
               'justify-content': 'flex-start',
               'align-items': 'flex-start',
               'flex-wrap': 'wrap',
-              'flex-direction': 'row'
+              'flex-direction': 'row',
             }"
           >
             <el-card
@@ -155,7 +155,6 @@
           </div>
         </el-scrollbar>
         <el-pagination
-          small
           background
           @size-change="SizeChange"
           @current-change="CurChange"
@@ -216,7 +215,6 @@
           </el-table>
         </div>
         <el-pagination
-          small
           background
           @size-change="DSizeChange"
           @current-change="DCurChange"
@@ -244,13 +242,13 @@
     isSys: 'N',
     tableH: 400,
     formInline1: {
-      keyword: ''
+      keyword: '',
     },
     Cur_SC: '',
     SC_Ary: [],
     formInline: {
       keyword: '',
-      TB_DB: ''
+      TB_DB: '',
     },
     DB_Ary: [],
     C_Selection: [],
@@ -273,21 +271,21 @@
     DCurPage: 1,
     where: '',
     colModel: [],
-    tHeight: '200px'
+    tHeight: '200px',
   })
 
   const message = function (msg, type) {
     _this.$message({
       showClose: true,
       message: msg || '消息',
-      type: type || 'success'
+      type: type || 'success',
     })
   }
   const notify = function (msg, type) {
     _this.$notify({
       title: '提示',
       message: msg || '消息',
-      type: type || 'success'
+      type: type || 'success',
     })
   }
   const rowClick1 = function (row, event, column) {
@@ -312,7 +310,7 @@
           ID: data[i].ID,
           SC_PCODE: data[i].SC_PCODE,
           SC_CODE: data[i].SC_CODE,
-          SC_NAME: data[i].SC_NAME
+          SC_NAME: data[i].SC_NAME,
         }
         temp = __fn(data, data[i].SC_CODE)
         if (temp.length > 0) {
@@ -340,7 +338,7 @@
         //store对象
         state.ds_sc = ds
         state.SC_Ary = __fn(state.ds_sc.root, '')
-      }
+      },
     })
   }
   const InitDBAry = function () {
@@ -355,7 +353,7 @@
       success: function (ds) {
         //store对象
         state.DB_Ary = ds.root
-      }
+      },
     })
   }
   const onQuery = function () {
@@ -387,7 +385,7 @@
         state.TB_Ary = state.ds_tb.root
         state.D_Total = state.ds_tb.totalCount
         state.CurPage = ds.page //异步处理分页
-      }
+      },
     })
   }
   const InitColModel = function () {
@@ -407,7 +405,7 @@
             //store对象
             state.colModel = ds.root
             resolve()
-          }
+          },
         })
       } else {
         resolve()
@@ -438,7 +436,7 @@
             state.ds_detail = ds
             state.TB_D_Ary = ds.root
             state.DTotal = ds.totalCount
-          }
+          },
         })
       })
       .catch((err) => {

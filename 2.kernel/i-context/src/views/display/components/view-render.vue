@@ -1,32 +1,28 @@
 <template>
-  <div class="flex-column" style="width: 100%; height: 100%">
+  <div :class="computedLayout" :style="{ height: state.data.showLabel == 'Y' ? 'calc(100% - 24px)' : '100%' }">
     <template v-if="!state.path">
       <div class="empty-info"> 渲染面板 </div>
     </template>
     <template v-else>
-      <div
-        v-if="state.data.showLabel == 'Y'"
-        class="label flex-row icon-move"
-        :style="{ 'border-color': theme.color, width: '100%' }"
-      >
-        <v-icon :value="state.data.labelIcon" :size="'14px'" :color="theme.color" :style="{ 'margin-right': '4px' }" />
+      <div v-if="state.data.showLabel == 'Y'" class="label flex-row icon-move">
+        <v-icon :value="state.data.labelIcon" :size="'14px'" :style="{ 'margin-right': '4px' }" />
         <span>{{ state.data.label }}</span>
       </div>
-      <div :style="{ height: state.data.showLabel == 'Y' ? 'calc(100% - 24px)' : '100%', width: '100%' }">
-        <template v-if="state.data.appCode.indexOf('kernel--') != -1">
+      <div class="cover-all">
+        <template v-if="state.data.appCode && state.data.appCode.indexOf('kernel--') !== -1">
           <component v-if="state.component" :is="state.component"></component>
           <iframe v-else style="border: none" width="100%" height="100%" v-bind:src="state.path"></iframe>
         </template>
         <template v-else>
           <!-- 集成 micro-app -->
           <!--
-                        iframe
-                        clear-data
-                        keep-alive
-                        router-mode='search/native/native-scope/pure'
-                        fiber 当开启fiber后，micro-app会降低子应用的优先级，通过异步执行子应用的js文件，以减小对主应用的影响，快速响应用户操作
-                        router-mode='pure' pure模式是指子应用独立于浏览器进行渲染，即不修改浏览器地址，也不增加路由堆栈，pure模式下的子应用更像是一个组件
-                    -->
+              iframe
+              clear-data
+              keep-alive
+              router-mode='search/native/native-scope/pure'
+              fiber 当开启fiber后，micro-app会降低子应用的优先级，通过异步执行子应用的js文件，以减小对主应用的影响，快速响应用户操作
+              router-mode='pure' pure模式是指子应用独立于浏览器进行渲染，即不修改浏览器地址，也不增加路由堆栈，pure模式下的子应用更像是一个组件
+          -->
           <micro-app
             :name="state.microAppId"
             :url="state.appUrl"
@@ -39,6 +35,7 @@
             @mounted="handleMount"
             @unmount="handleUnmount"
             @error="handleError"
+            :data="state.microData"
           ></micro-app>
         </template>
 
@@ -51,41 +48,45 @@
   </div>
 </template>
 <script setup>
-  import { ref, onMounted, onBeforeUnmount, reactive, markRaw, watch, nextTick, defineAsyncComponent } from 'vue'
-  import { useViewStore } from '@e-hit/shared--stores'
-  import { dom, tool } from '@e-hit/shared--utils'
+  import { ref, computed, onBeforeUnmount, reactive, markRaw, watch, nextTick } from 'vue'
+  import { useViewStore, useAppStore, useDictStore } from '@e-hit/shared--stores'
   import ViewMask from './view-mask.vue'
   import { VIcon } from '@e-hit/shared--modules'
   import microApp from '@micro-zoe/micro-app'
+  import { ElMessage } from 'element-plus'
   import {
     MA_SET_DATA,
     MA_SET_NAV,
     MA_WACTH_DATA,
     MA_SYNC_DATA,
     MA_INIT_ACTION,
-    MA_WACTH_GLOBALSTORE
+    MA_WACTH_GLOBALSTORE,
   } from '@e-hit/shared--hooks/src/use-microapp'
 
-  import { useTheme } from '@e-hit/shared--hooks'
-  const { theme } = useTheme()
   const ViewStore = useViewStore()
-  import { useRoute } from 'vue-router'
+  import { useRoute, useRouter } from 'vue-router'
+  import { routeJump } from '../../../router'
+  import { computedLayout } from '../computedLayout.js'
+
   //根据路由获取 keep-alive
   const route = useRoute()
+
+  const AppStore = useAppStore()
+  const AppConfig = computed(() => AppStore.GET_CONFIG())
 
   const props = defineProps({
     modelValue: {
       type: Object,
       default: function () {
         return {}
-      }
+      },
     },
     renderType: {
       type: [String],
       default: function () {
         return 'V'
-      }
-    }
+      },
+    },
   })
   const render = ref(null)
   // 定义初始组件
@@ -95,31 +96,44 @@
     appUrl: null,
     component: null,
     zIndex: 9, //zIndex 为auto == 0
-    microAppId: ''
+    microAppId: '',
+    // 传给子应用的数据
+    microData: {
+      route: '',
+      router: '',
+      menuKV: [],
+      dict: [],
+    },
   })
 
   watch(
-    () => props.modelValue,
+    () => props.modelValue.modPath,
     (newVal, oldVal) => {
-      /*
-      if(newVal.modPath != state.data.modPath){
-        renderComponent()
-      }
-      */
-      state.data = newVal
-    },
-    { deep: true }
-  )
-  watch(
-    () => state.data.modPath,
-    (newVal, oldVal) => {
+      state.data = props.modelValue
       renderComponent()
-    },
-    { deep: true }
+    }
   )
 
-  const renderComponent = () => {
-    console.log(state.data.appCode, state.data.modPath)
+  watch(
+    () => route.path,
+    (n, b) => {
+      // 设置 路由信息给子应用
+      state.microData.route = route
+      renderComponent()
+    }
+  )
+
+  // 初始化传入子应用的数据
+  function initMicroData() {
+    const router = useRouter()
+    state.microData.route = route
+    state.microData.router = router
+    state.microData.menuKV = useViewStore().GET_KV()
+    state.microData.routeJump = routeJump
+    state.microData.dict = useDictStore().GET_DICTS() // 字典
+  }
+
+  function renderComponent() {
     state.path = state.data.modPath
     //基础应用
     if (!state.data.appCode || state.data.appCode.indexOf('kernel--') != '-1') {
@@ -129,30 +143,39 @@
         //是否注册过的组件
         if (modules[state.path]) {
           modules[state.path]().then((mod) => {
-            state.component = markRaw(
-              defineAsyncComponent(
-                () =>
-                  new Promise((resolve, reject) => {
-                    resolve(mod.default)
-                  })
-              )
-            )
+            state.component = markRaw(mod.default)
+            // defineAsyncComponent 方法会影响缓存
+            // defineAsyncComponent(
+            //   () =>
+            //     new Promise((resolve, reject) => {
+            //       resolve(mod.default)
+            //     })
+            // )
           })
         } else {
-          tool.message('组件未注册:' + state.path, 'error')
+          // ElMessage.warning(`请先配置子应用的 appCode`)
         }
       }
     } else {
-      const microAppId = state.data.appCode //'microApp_'+tool.guid(16)
+      initMicroData()
+
+      const microAppId = state.data.appCode // 'microApp_'+tool.guid(16)
       if (import.meta.env.DEV) {
         state.appUrl = APP_GLOBAL.ENV.DEV[state.data.appCode]
       } else {
         state.appUrl = APP_GLOBAL.ENV.PRO[state.data.appCode]
       }
-      state.microAppId = microAppId
+      const items = route.meta.view.appView.appViewUnits.find((it) => it.modPath === state.path)
+
+      // 向子应用发送数据
+      if (items && items.modPath) MA_SET_NAV(state.microAppId, items.modPath)
+
+      // 处理打开页面为同一个产品模块时，重新加载新子应用
+      state.microAppId = `${microAppId}${new Date().getTime()}`
+      if (!microAppId) ElMessage.warning(`请先配置子应用的 appCode`)
     }
     nextTick(function () {
-      state.zIndex = dom.getMaxZIndex()
+      // state.zIndex = dom.getMaxZIndex()
     })
   }
 
@@ -165,9 +188,14 @@
     //初始化
     MA_INIT_ACTION(state.microAppId)
   }
+
+  import NProgress from 'nprogress'
+  import 'nprogress/nprogress.css'
   let subscribeAry = []
+
   const handleMount = function () {
     console.log(state.data.appCode + '已经渲染完成')
+    NProgress.done()
     Promise.resolve()
       .then((res) => {
         //初始化子应用数据
@@ -187,6 +215,10 @@
   //监听子应用发送的数据
   const dataListener = function (data) {
     console.log('来自' + state.data.appCode + '的数据', data)
+
+    if (data.type === 'ROUTEJUMP') {
+      routeJump(data.value, data.query)
+    }
   }
 
   const handleUnmount = function () {
@@ -201,14 +233,12 @@
     }
   }
 
-  const handleError = function () {
-    console.log(state.data.appCode + '加载出错了')
+  const handleError = function (err) {
+    console.log(`handleError->err`, err)
+    ElMessage.warning(`加载子应用${state.data.appCode}失败，请检查${state.data.appCode}服务是否启动！！！`)
   }
 
-  onMounted(() => {
-    state.data = props.modelValue
-    renderComponent()
-  })
+  renderComponent()
   onBeforeUnmount(() => {})
 </script>
 <style lang="scss" scoped>
@@ -220,6 +250,10 @@
   micro-app-body {
     width: 100%;
     height: 100%;
+  }
+
+  .icon-move {
+    border-color: var(--theme-color);
   }
   .label {
     height: 24px;

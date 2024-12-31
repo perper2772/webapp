@@ -57,7 +57,6 @@
     </div>
     <div class="flex-column" style="padding: 2px; height: 24px">
       <el-pagination
-        small
         background
         @size-change="SizeChange"
         @current-change="CurChange"
@@ -78,7 +77,7 @@
       <div class="flex-column" style="width: 100%; height: 100%">
         <el-scrollbar style="width: 100%; height: calc(100% - 40px); padding: 4px">
           <el-form :model="state.Data_Form" label-station="right" label-width="120px" onsubmit="return false;">
-            <!-- <UnivTitle text="基础信息" size="12" icon="Tickets" style="margin-bottom: 4px;" />-->
+            <!-- <v-title text="基础信息" size="12" icon="Tickets" style="margin-bottom: 4px;" />-->
             <el-form-item label-width="0px">
               <el-row style="width: 100%">
                 <el-col :span="12">
@@ -150,12 +149,12 @@
     Org_Ary: [],
     formInline: {
       ORG_ID: '',
-      keyword: ''
+      keyword: '',
     },
     Data_Form: { STATION_ID: '', ORG_ID: '', STATION_CODE: '', STATION_NAME: '', STATION_STATE: '' },
     rules: {
       STATION_CODE: [{ required: true, message: '请输入编码', trigger: 'blur' }],
-      STATION_NAME: [{ required: true, message: '请输入名称', trigger: 'blur' }]
+      STATION_NAME: [{ required: true, message: '请输入名称', trigger: 'blur' }],
     },
     C_Selection: [],
     FormVisible: false,
@@ -163,7 +162,7 @@
     D_Total: 0,
     start: 0,
     PageSize: 20,
-    CurPage: 1
+    CurPage: 1,
   })
 
   const C_SelectionChange = function (selection) {
@@ -195,7 +194,7 @@
       keyword: state.formInline.keyword,
       org_id: state.formInline.ORG_ID,
       start: state.start,
-      limit: state.PageSize
+      limit: state.PageSize,
     }
     return http
       .request('post', url, params)

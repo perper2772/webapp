@@ -1,36 +1,32 @@
 <template>
-  <div class="v-tabs-content" :style="{ 'font-size': state.fontSize, width: state.width, height: state.height }">
+  <div :class="['v-tabs-content', 'cover-all', computedLayout]" :style="style">
     <div class="v-tabs-banner">
-      <template v-for="(item, index) in state.data" :key="index">
+      <template v-for="(item, index) in state.data" :key="item.i">
         <div
           v-if="!item.banner || item.banner === 'normal' || index == state.data.length - 1"
           class="v-tabs-item v-tabs-label-normal"
           @click="tabClickHandler($event, item)"
           :style="{
-            color: state.active == item[state.activeKey] ? '#FFF' : state.defaultColor,
-            'background-color': state.active == item[state.activeKey] ? state.activeColor : '#FFF',
-            'border-color': state.active == item[state.activeKey] ? state.activeColor : '#dcdfe6',
-            'border-left': index == 0 ? '1px solid #dcdfe6' : 'none'
+            color: state.active == item[state.activeKey] ? '#FFF' : defaultColor,
+            'background-color': state.active == item[state.activeKey] ? activeColor : '#FFF',
+            'border-color': state.active == item[state.activeKey] ? activeColor : '#dcdfe6',
+            'border-left': index == 0 ? '1px solid #dcdfe6' : 'none',
           }"
         >
-          <span>
-            {{ item.label }}
-          </span>
+          <span>{{ item.label }}</span>
         </div>
         <div
           v-if="item.banner === 'arrows' && index != state.data.length - 1"
           class="v-tabs-item v-tabs-label-arrows"
           @click="tabClickHandler($event, item)"
           :style="{
-            color: state.active == item[state.activeKey] ? '#FFF' : state.defaultColor,
-            'background-color': state.active == item[state.activeKey] ? state.activeColor : '#FFF',
-            'border-color': state.active == item[state.activeKey] ? state.activeColor : '#dcdfe6',
-            'border-left': index == 0 ? '1px solid #dcdfe6' : 'none'
+            color: state.active == item[state.activeKey] ? '#FFF' : defaultColor,
+            'background-color': state.active == item[state.activeKey] ? activeColor : '#FFF',
+            'border-color': state.active == item[state.activeKey] ? activeColor : '#dcdfe6',
+            'border-left': index == 0 ? '1px solid #dcdfe6' : 'none',
           }"
         >
-          <span>
-            {{ item.label }}
-          </span>
+          <span>{{ item.label }}</span>
         </div>
       </template>
     </div>
@@ -39,58 +35,61 @@
         <div class="empty-info"> 页签面板 </div>
       </template>
       <template v-else>
-        <view-canvas v-model="state.data" :z-index="props.zIndex" :render-type="props.renderType" :active-panel="state.active">
-        </view-canvas>
+        <!-- <view-adaptor v-model="state.data" :z-index="props.zIndex" :render-type="props.renderType" :active-panel="state.active">
+        </view-adaptor>  -->
+        <view-adaptor :data="activeTabsId" :z-index="props.zIndex" :render-type="props.renderType"> </view-adaptor>
       </template>
     </div>
   </div>
 </template>
 <script setup>
-  import { ref, toRefs, reactive, nextTick, inject, onMounted, onBeforeUnmount, watch } from 'vue'
-  import { findParent, findChild } from '../scripts/view-utils.js'
+  import { ref, reactive, computed, inject, onBeforeUnmount, watch } from 'vue'
+  import { findParent } from '../scripts/view-utils.js'
   import ViewCanvas from './view-canvas.vue'
-  import { useTheme, useEventBus } from '@e-hit/shared--hooks'
-  const { theme } = useTheme()
+  import { useEventBus } from '@e-hit/shared--hooks'
+  import { computedLayout } from '../computedLayout.js'
+  import ViewAdaptor from './view-adaptor.vue'
+
   const { $EventBus } = useEventBus()
   const props = defineProps({
     modelValue: {
       type: Array,
       default: function () {
         return []
-      }
+      },
     },
     zIndex: {
       type: [String, Number],
       default: function () {
         return ''
-      }
+      },
     },
     renderType: {
       type: [String],
       default: function () {
         return ''
-      }
+      },
     },
     width: {
       type: [String],
-      default: () => '100%'
+      default: () => '',
     },
     height: {
       type: [String],
-      default: () => '100%'
+      default: () => '',
     },
     fontSize: {
       type: String,
-      default: () => '12px'
+      default: () => '',
     },
     activeColor: {
       type: [String],
-      default: () => '#1dd2af'
+      default: () => '#1dd2af',
     },
     defaultColor: {
       type: [String],
-      default: () => '#000'
-    }
+      default: () => '#000',
+    },
   })
   const tabs = ref(null)
   // 定义初始组件
@@ -100,23 +99,26 @@
     width: props.width,
     height: props.height,
     fontSize: props.fontSize,
-    activeColor: props.activeColor,
-    defaultColor: props.defaultColor,
-    activeKey: 'i'
+    activeKey: 'i',
   })
 
+  // 默认展示第一个tab内容
+  state.active = state.data.length ? state.data[0].i : ''
+
+  const activeTabsId = computed(() => state.data.find((it) => it.i === state.active))
+
   watch(
-    () => props,
+    () => props.modelValue,
     (newVal, oldVal) => {
       state.data = props.modelValue
-      state.width = props.width
-      state.height = props.height
-      state.fontSize = props.fontSize
-      state.activeColor = props.activeColor
-      state.defaultColor = props.defaultColor
     },
     { deep: true }
   )
+
+  const style = computed(() => {
+    const style = { 'font-size': props.fontSize, width: props.width, height: props.height }
+    return style
+  })
 
   const view = inject('view')
 
@@ -135,7 +137,7 @@
       state.active = panel.i
     }
     //父级处理
-    const parentPanel = findParent(view.VIEW_UNIT, panel.i)
+    const parentPanel = findParent(view.appViewUnits, panel.i)
     if (parentPanel) {
       $EventBus.emit('setActiveTab', parentPanel)
     }
@@ -146,9 +148,7 @@
 
   //初始化全局配置
   const Initializer = function () {}
-  onMounted(() => {
-    Initializer()
-  })
+  Initializer()
   onBeforeUnmount(() => {
     //取消订阅
     $EventBus.off('setActiveTab', handleSetActive)

@@ -1,156 +1,166 @@
 <template>
-  <div class="flex-column" style="height: 100%; width: 100%; justify-content: flex-start">
-    <div style="padding: 2px; width: 100%">
-      <v-form>
-        <v-form-item label="关键字" width="50%" label-width="60px">
-          <el-input v-model="state.formInline.keyword" style="width: 100%" placeholder="关键字" @keyup.enter="onQuery"></el-input>
-        </v-form-item>
-        <v-form-item label="" width="50%" label-width="0px">
+  <v-main>
+    <template #header>
+      <vunivForm>
+        <vunivFormItem label="关键字" width="50%" label-width="60px">
+          <el-input v-model="state.keyword" placeholder="关键字" @keyup.enter.prevent="onQuery" clearable />
+        </vunivFormItem>
+        <vunivFormItem label="" width="50%" label-width="0px">
           <el-button type="primary" @click="onQuery">查询</el-button>
-        </v-form-item>
-      </v-form>
-    </div>
-    <div class="flex-column" style="padding: 2px; width: 100%; height: calc(100% - 40px)">
-      <el-table :data="state.UA_Ary" border :height="'100%'" highlight-current-row @current-change="CurrentChange">
+        </vunivFormItem>
+      </vunivForm>
+    </template>
+    <template #default>
+      <el-table :data="state.UA_Ary" border :height="268" highlight-current-row @current-change="CurrentChange">
         <el-table-column type="index" width="45"></el-table-column>
-        <el-table-column prop="ORG_NAME" label="组织/机构" width="150"></el-table-column>
-        <el-table-column prop="DEP_NAME" label="科室/部门" width="150"></el-table-column>
-        <el-table-column prop="ROLE_NAME" label="角色/权限"></el-table-column>
+        <el-table-column prop="orgName" label="组织/机构"></el-table-column>
+        <el-table-column prop="deptName" label="科室/部门"></el-table-column>
+        <el-table-column prop="roleName" label="角色/权限"></el-table-column>
         <el-table-column label="操作" fixed="right" width="80">
           <template #default="scope">
-            <el-button @click="checkUA(scope.row)" link type="primary" icon="Link" size="small"></el-button>
+            <el-button @click="checkUA(scope.row)" link type="primary" icon="Link"></el-button>
           </template>
         </el-table-column>
       </el-table>
+    </template>
+    <template #pageFooter>
       <el-pagination
-        small
         background
         @size-change="SizeChange"
         @current-change="CurChange"
         :current-page="state.CurPage"
         :page-sizes="[20, 50, 100]"
         :page-size="state.PageSize"
-        layout="sizes, prev, pager, next,total"
+        layout="total, sizes, prev, pager, next"
         :total="state.Total"
       >
       </el-pagination>
-    </div>
-  </div>
+    </template>
+  </v-main>
 </template>
 
 <script setup>
-  import {
-    inject,
-    reactive,
-    nextTick,
-    onBeforeMount, // 在组件挂载之前执行的函数
-    onMounted,
-    onBeforeUpdate, // 在组件修改之前执行的函数
-    onUpdated
-  } from 'vue'
-  import { VForm, VFormItem } from '@e-hit/shared--modules'
-  import { http, tool, func } from '@e-hit/shared--utils'
-  import { useRouter, useRoute } from 'vue-router'
-  import { UA_VERIFY, UA_FORMAT, GET_DEFAULT_UA } from '../../login/login.ts'
+  import { inject, reactive, getCurrentInstance, computed } from 'vue'
+  import { useAppStore, useViewStore } from '@e-hit/shared--stores'
+  import { useRouter } from 'vue-router'
+  import { func } from '@e-hit/shared--utils'
+  import { UA_FORMAT } from '../../login/login'
+  import { removeLoadEvent } from '../index.ts'
   const router = useRouter()
+  let { proxy } = getCurrentInstance()
+  const _this = proxy
+  const AppStore = useAppStore()
+  const theme = computed(() => {
+    return AppStore.GET_THEME()
+  })
+  const ViewStore = useViewStore()
   const props = defineProps({})
   const state = reactive({
     LOGON: null,
-    formInline: {
-      keyword: ''
-    },
+    keyword: '',
     CurUA: null,
     UA_Ary: [],
-    start: 0,
     Total: 1,
     PageSize: 20,
-    CurPage: 1
+    CurPage: 1,
   })
 
   const onQuery = function () {
     let LOGON = func.GET_LOGON()
     if (LOGON) {
-      const url = APP_GLOBAL.API['BASE']['user-access-query']
+      const url = APP_GLOBAL.API['BASIS']['user-access-query']
       const params = {
-        keyword: state.formInline.keyword,
-        user_id: LOGON['USER.ID'],
-        start: state.start,
-        limit: state.PageSize
+        keyword: state.keyword,
+        userId: LOGON['USER.ID'],
+        // access_id: '',
+        pageNum: state.CurPage,
+        pageSize: state.PageSize,
       }
-      return http
-        .request('post', url, params)
-        .then((response) => {
-          state.UA_Ary = response.root
-        })
-        .catch((err) => {
-          console.log(err)
-          tool.message('网络异常', 'error')
-        })
+      return _this.$http.requestJSON('post', url, params).then((response) => {
+        const { records, total } = response.data || {}
+        state.UA_Ary = records || []
+        state.Total = total
+      })
     } else {
       state.UA_Ary = []
     }
+    /*
+    String sql="SELECT A.UA_ID AS UA_ID,A.USER_ID AS USER_ID,A.ROLE_ID AS ROLE_ID,A.DEP_ID AS DEP_ID,A.EMPL_ID AS EMPL_ID,A.ISDEFAULT,"
+				   +" B.ROLE_CODE AS ROLE_CODE,B.ROLE_NAME AS ROLE_NAME,B.ROLE_HOME AS ROLE_HOME,B.ROLE_WF,"
+				   +" C.Dep_Code,C.Dep_Name,"
+				   +" D.ORG_ID AS ORG_ID,D.Org_Code,D.Org_Name,"
+				   +" E.EMPL_CODE,E.EMPL_NAME,"
+				   +" F.USER_CODE,F.USER_NAME"
+				   +" FROM user_access A" 
+				   +" LEFT JOIN app_roles B ON A.ROLE_ID=B.ROLE_ID"
+				   +" LEFT JOIN org_department C ON A.DEP_ID=C.DEP_ID"
+				   +" LEFT JOIN org_master D ON C.ORG_ID=D.ORG_ID"
+				   +" LEFT JOIN org_employee E ON E.EMPL_ID=A.EMPL_ID"
+				   +" LEFT JOIN app_user F ON F.USER_ID=A.USER_ID"
+				   +" WHERE A.USER_ID='"+user_id+"' AND A.AUDIT_CODE='V'";
+		if (access_id!=null && !access_id.isEmpty()) {
+			sql+=" AND A.UA_ID='"+access_id+"'";
+		}
+		
+		sql ="SELECT X.* FROM ("+sql+") X ";
+		if (keyword!=null && !keyword.isEmpty()) {
+			sql +=" WHERE"
+				+" X.ORG_NAME LIKE '%"+keyword+"%' OR X.DEP_NAME LIKE '%"+keyword+"%' OR X.EMPL_NAME LIKE '%"+keyword+"%' OR X.ROLE_NAME='"+keyword+"'";
+        }
+		sql +=" ORDER BY CAST(X.ROLE_ID AS DECIMAL) ASC";
+    */
   }
 
-  const provideData = inject('provideData', null)
+  const emits = defineEmits(['reset', 'InitHeader'])
+
   const checkUA = function (row) {
-    if (state.LOGON) {
-      func.SET_LOGON(
-        UA_FORMAT(
-          {
-            USER_ID: state.LOGON['USER.ID'],
-            USER_CODE: state.LOGON['USER.CODE'],
-            USER_NAME: state.LOGON['USER.NAME']
-          },
-          row
-        )
-      )
-      //调用父组件方法关闭窗口
-      if (typeof provideData === 'function') {
-        provideData().close()
+    if (state.LOGON.accId === row.accId)
+      return proxy.$message({ type: 'warning', message: `当前科室为${row.deptName},不需要切换` })
+
+    const url = APP_GLOBAL.API['BASE']['user-role-login']
+    const params = { loginName: state.LOGON['USER.CODE'], accId: row.accId }
+
+    proxy.$http.requestJSON('post', url, params).then((res) => {
+      if (res.data) {
+        // state.ACCESS = data.ACCESS
+        // const DefAccess = GET_DEFAULT_UA(state.ACCESS)
+
+        state.LOGON = UA_FORMAT({ ...res.data, accId: row.accId }, true)
+        func.SET_TOKEN(res.data.userToken)
+        func.SET_LOGON(state.LOGON, true)
+        ViewStore.CLEAR_VIEWS()
+
+        removeLoadEvent()
+        window.location.reload()
+        proxy.$message({ type: 'success', message: '科室切换成功' })
+
+        emits('reset')
+        if (state.LOGON) {
+          router.push({ name: 'index' })
+        }
       }
-      router.replace({ name: 'index' })
-    }
+    })
   }
 
   const CurrentChange = (row) => {
     state.CurUA = row
   }
   const SizeChange = function (val) {
-    state.start = 0
+    state.CurPage = 1
     state.PageSize = val
     onQuery()
   }
+
   const CurChange = function (page) {
     state.CurPage = page
-    state.start = (state.CurPage - 1) * state.PageSize
     onQuery()
   }
+
   const Initializer = function () {
     state.LOGON = func.GET_LOGON()
-    nextTick(function () {
-      onQuery()
-    })
+    onQuery()
   }
-  onBeforeMount(() => {})
-  onMounted(() => {
-    Initializer()
-  })
-  onBeforeUpdate(() => {})
-  onUpdated(() => {
-    //console.log(props.width,props.height)
-  })
+  Initializer()
 </script>
 
-<style rel="stylesheet/scss" lang="scss" scoped>
-  .msg-title {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    cursor: pointer;
-  }
-
-  .msg-title:hover {
-    border-bottom: 1px solid #000000;
-    color: blue;
-  }
-</style>
+<style lang="scss" scoped></style>

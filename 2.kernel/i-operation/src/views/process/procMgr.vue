@@ -278,13 +278,13 @@
                 width="150px"
                 height="140px"
                 :class="{
-                  'file-card': true
+                  'file-card': true,
                 }"
               >
                 <template #header>
                   <div
                     :class="{
-                      'file-header': true
+                      'file-header': true,
                     }"
                   >
                     <el-tooltip :content="item.fileName" placement="bottom">
@@ -455,10 +455,10 @@
     CurFolder: null,
     Folder_FormVisible: false,
     Folder_FormRules: {
-      FOLDER_NAME: [{ required: true, message: '请输入', trigger: 'blur' }]
+      FOLDER_NAME: [{ required: true, message: '请输入', trigger: 'blur' }],
     },
     Folder_Form: {
-      fileName: ''
+      fileName: '',
     },
     Folder_Selection: [],
     File_FormVisible: false,
@@ -466,10 +466,10 @@
       keyword: '',
       relativeDir: '',
       rootDir: '',
-      rootDirType: 'storage'
+      rootDirType: 'storage',
     },
     formInline2: {
-      keyword: ''
+      keyword: '',
     },
     File_Original: [],
     File_Ary: [],
@@ -478,9 +478,9 @@
     File_Form: {
       fileName: '',
       fileType: 'xml',
-      script: ''
+      script: '',
     },
-    File_Selection: []
+    File_Selection: [],
   })
 
   const Folder_SelectionChange = function (selection) {
@@ -538,7 +538,7 @@
     const url = APP_GLOBAL.API['BASIS']['process-repo-folder-list']
     const params = {
       rootDir: state.formInline1.rootDir,
-      relativeDir: '' //state.formInline1.relativeDir
+      relativeDir: '', //state.formInline1.relativeDir
     }
     http.request('post', url, params).then((response) => {
       if (response.success == true) {
@@ -564,7 +564,7 @@
         filter: true,
         callback: function (node) {
           //console.log(node)
-        }
+        },
       })
     } else {
       state.Folder_Ary = state.Folder_Original
@@ -589,7 +589,7 @@
     const params = {
       rootDir: state.formInline1.rootDir,
       relativeDir: state.formInline1.relativeDir,
-      name: state.Folder_Form['fileName']
+      name: state.Folder_Form['fileName'],
     }
     http.request('post', url, params).then((response) => {
       if (response.success) {
@@ -614,7 +614,7 @@
     }
     const url = APP_GLOBAL.API['BASIS']['process-repo-folder-deploy']
     const params = {
-      list: list
+      list: list,
     }
     http.request('post', url, params).then((response) => {
       if (response.success) {
@@ -640,7 +640,7 @@
       .then(() => {
         const url = APP_GLOBAL.API['BASIS']['process-repo-folder-remove']
         const params = {
-          list: list
+          list: list,
         }
         http.request('post', url, params).then((response) => {
           if (response.success) {
@@ -673,7 +673,7 @@
       .then(() => {
         const url = APP_GLOBAL.API['BASIS']['process-repo-folder-uninstall']
         const params = {
-          list: list
+          list: list,
         }
         http.request('post', url, params).then((response) => {
           if (response.success) {
@@ -693,7 +693,7 @@
     const url = APP_GLOBAL.API['BASIS']['process-repo-file-list']
     const params = {
       rootDir: state.formInline1.rootDir,
-      relativeDir: state.formInline1.relativeDir
+      relativeDir: state.formInline1.relativeDir,
     }
     http.request('post', url, params).then((response) => {
       if (response.success == true) {
@@ -719,7 +719,7 @@
           filter: true,
           callback: function (node) {
             //console.log(node)
-          }
+          },
         })
       )
     } else {
@@ -759,7 +759,7 @@
       .then(() => {
         const url = APP_GLOBAL.API['BASIS']['process-repo-file-remove']
         const params = {
-          list: list
+          list: list,
         }
         http.request('post', url, params).then((response) => {
           if (response.success) {
@@ -787,7 +787,7 @@
     }
     const url = APP_GLOBAL.API['BASIS']['process-repo-file-deploy']
     const params = {
-      list: list
+      list: list,
     }
     http.request('post', url, params).then((response) => {
       if (response.success) {
@@ -805,7 +805,7 @@
     state.File_FormVisible = true
     const url = APP_GLOBAL.API['BASIS']['process-repo-file-read']
     const params = {
-      path: row['filePath']
+      path: row['filePath'],
     }
     http.request('post', url, params).then((response) => {
       if (response.success) {
@@ -824,7 +824,7 @@
         rootDir: state.formInline1.rootDir,
         relativeDir: state.formInline1.relativeDir,
         name: state.File_Form.fileName + '.' + state.File_Form.fileType,
-        script: tool.EncryptDES(state.File_Form.script, '01234567')
+        script: tool.EncryptDES(state.File_Form.script, '01234567'),
       }
       http.request('post', url, params).then((response) => {
         if (response.success == true) {
@@ -840,7 +840,7 @@
       const url = APP_GLOBAL.API['BASIS']['process-repo-file-save']
       const params = {
         path: state.CurFile['filePath'],
-        script: tool.EncryptDES(state.File_Form.script, '01234567')
+        script: tool.EncryptDES(state.File_Form.script, '01234567'),
       }
       http.request('post', url, params).then((response) => {
         if (response.success == true) {

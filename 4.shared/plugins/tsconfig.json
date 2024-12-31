@@ -1,11 +1,7 @@
 {
   "compilerOptions": {
-    "lib": ["esnext", "dom","DOM.Iterable"],
-    "typeRoots": [
-      "typings",
-      "node_modules/@types",
-    ],
+    "typeRoots": ["src/typings", "node_modules/@types"]
   },
-  "include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.tsx", "src/**/*.vue","index.ts"],
+  "include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.tsx", "src/**/*.vue", "index.d.ts", "index.ts"],
   "extends": "../../tsconfig.base.json"
 }

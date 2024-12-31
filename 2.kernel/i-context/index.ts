@@ -2,6 +2,7 @@ import Index from './src/views/index/index.vue'
 import Login from './src/views/login/login.vue'
 import ViewWindow from './src/views/display/view-window.vue'
 
+// 系统框架样式
 /*
 import Flow from './src/views/demo/flow.vue' 
 import Executor from './src/views/demo/executor.vue' 
@@ -20,10 +21,22 @@ import OperationView from './src/views/home/topicview/OperationView.vue'
 import OrganizView from './src/views/home/topicview/OrganizView.vue'
 import SystemView from './src/views/home/topicview/SystemView.vue'
 */
+
+import { createBaseRouter, routeJump, formatTilte, refreshDirection } from './src/router/index'
+
+// 版本管理
+import { isNewVersion, updateAsync } from './src/utils'
+
 export {
+  createBaseRouter,
+  routeJump,
   Index,
   Login,
-  ViewWindow
+  ViewWindow,
+  formatTilte,
+  isNewVersion,
+  updateAsync,
+  refreshDirection,
   /*RoleCard,Logoncard,MsgCard,ShortCut,
     Flow,Executor,Designer,
     ViewModule,

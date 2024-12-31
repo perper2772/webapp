@@ -17,6 +17,6 @@ APP_GLOBAL.API = {
     'process-repo-file-remove': '/process/internal/operation/process/repo/file/remove',
     'process-repo-file-upload': '/process/internal/operation/process/repo/file/upload',
     'process-repo-file-read': '/process/internal/operation/process/repo/file/read',
-    'process-repo-file-save': '/process/internal/operation/process/repo/file/save'
-  }
+    'process-repo-file-save': '/process/internal/operation/process/repo/file/save',
+  },
 }

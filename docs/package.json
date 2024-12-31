@@ -1,0 +1,40 @@
+{
+  "name": "@e-hit/docs",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "vitepress dev .",
+    "build": "vitepress build ."
+  },
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@types/path-browserify": "^1.0.0",
+    "@vitejs/plugin-vue-jsx": "^3.0.1",
+    "@wocwin/t-ui-plus": "^1.1.14",
+    "chalk": "^5.2.0",
+    "consola": "^3.1.0",
+    "escape-html": "^1.0.3",
+    "jsencrypt": "3.0.0-rc.1",
+    "markdown-it": "^13.0.1",
+    "markdown-it-container": "^3.0.0",
+    "normalize.css": "^8.0.1",
+    "nprogress": "^0.2.0",
+    "path-browserify": "^1.0.1",
+    "prettier": "^2.7.1",
+    "prism-theme-vars": "^0.2.4",
+    "prismjs": "^1.29.0",
+    "rollup-plugin-visualizer": "^5.8.2",
+    "sass-loader": "^13.1.0",
+    "sortablejs": "^1.15.0",
+    "unocss": "^0.51.13",
+    "unplugin-auto-import": "^0.11.2",
+    "vite-plugin-compression": "^0.5.1",
+    "vite-plugin-dts": "^1.7.3",
+    "vite-plugin-vue-setup-extend": "^0.4.0",
+    "vitepress": "^1.0.0-beta.3",
+    "vitepress-theme-demoblock": "^3.0.3",
+    "vue-tsc": "^0.40.4"
+  }
+}

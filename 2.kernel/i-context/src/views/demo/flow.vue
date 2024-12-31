@@ -52,9 +52,9 @@
           <span style="display: inline-block; font-weight: 700; margin-left: 40px">双击节点编辑配置</span>
         </div>
         <div class="flex-row">
-          <el-radio-group v-model="state.V_TYPE" @change="changeView" size="small" style="margin-left: 5px">
-            <el-radio label="view" border>视图</el-radio>
-            <el-radio label="code" border>数据</el-radio>
+          <el-radio-group v-model="state.V_TYPE" @change="changeView">
+            <el-radio value="view" border>视图</el-radio>
+            <el-radio value="code" border>数据</el-radio>
           </el-radio-group>
           <el-button type="primary" size="small" icon="DeleteFilled" @click="clearGraph">清空</el-button>
           <el-button type="primary" size="small" icon="delete" @click="delCode">删除</el-button>
@@ -162,16 +162,16 @@
   const props = defineProps({
     SEV_NO: {
       type: [String, Number],
-      default: 'SEV-P-01'
+      default: 'SEV-P-01',
     },
     SA_VER: {
       type: [String, Number],
-      default: ''
+      default: '',
     },
     modelValue: {
       type: [Boolean],
-      default: false
-    }
+      default: false,
+    },
   })
   const state = reactive({
     SA_Store: null,
@@ -186,7 +186,7 @@
     T1_formInline: {
       system: '',
       protocol: '',
-      keyword: ''
+      keyword: '',
     },
     MODULE_STORE: [],
     datajson: {},
@@ -199,15 +199,15 @@
       INT_INVOKE: '',
       INT_NAME: '',
       IPV_PROTOCOL: '',
-      IPV_URL: ''
+      IPV_URL: '',
     },
 
     formVisible: false,
     actform: {
       S_TYPE: '',
       SA_VER: '',
-      SA_STATE: ''
-    }
+      SA_STATE: '',
+    },
   })
   let myDiagram = null
   let myPalette = null
@@ -224,25 +224,25 @@
             MODULE_CODE: 'CHAIN',
             MODULE_NAME: 'CHAIN',
             MODULE_ICON: 'module/CHAIN.png',
-            MODULE_DESC: '子流程'
+            MODULE_DESC: '子流程',
           },
           {
             MODULE_CODE: 'THEN',
             MODULE_NAME: 'THEN',
             MODULE_ICON: 'module/THEN.png',
-            MODULE_DESC: '串行编排'
+            MODULE_DESC: '串行编排',
           },
           {
             MODULE_CODE: 'WHEN',
             MODULE_NAME: 'WHEN',
             MODULE_ICON: 'module/WHEN.png',
-            MODULE_DESC: '并行编排'
+            MODULE_DESC: '并行编排',
           },
           {
             MODULE_CODE: 'SWITCH',
             MODULE_NAME: 'SWITCH',
             MODULE_ICON: 'module/SWITCH.png',
-            MODULE_DESC: '选择编排'
+            MODULE_DESC: '选择编排',
           },
           { MODULE_CODE: 'IF', MODULE_NAME: 'IF', MODULE_ICON: 'module/IF.png', MODULE_DESC: '条件编排' },
           { MODULE_CODE: 'FOR', MODULE_NAME: 'FOR', MODULE_ICON: 'module/FOR.png', MODULE_DESC: 'FOR循环' },
@@ -250,12 +250,12 @@
             MODULE_CODE: 'WHILE',
             MODULE_NAME: 'WHILE',
             MODULE_ICON: 'module/WHILE.png',
-            MODULE_DESC: 'WHILE循环'
+            MODULE_DESC: 'WHILE循环',
           },
           { MODULE_CODE: 'AND', MODULE_NAME: 'AND', MODULE_ICON: 'module/AND.png', MODULE_DESC: '并且' },
           { MODULE_CODE: 'OR', MODULE_NAME: 'OR', MODULE_ICON: 'module/OR.png', MODULE_DESC: '或者' },
-          { MODULE_CODE: 'NOT', MODULE_NAME: 'NOT', MODULE_ICON: 'module/NOT.png', MODULE_DESC: '取反' }
-        ]
+          { MODULE_CODE: 'NOT', MODULE_NAME: 'NOT', MODULE_ICON: 'module/NOT.png', MODULE_DESC: '取反' },
+        ],
       },
       {
         GROUP_CODE: 'G2',
@@ -269,17 +269,17 @@
             MODULE_CODE: 'GROOVY',
             MODULE_NAME: 'GROOVY',
             MODULE_ICON: 'module/GROOVY.png',
-            MODULE_DESC: 'GROOVY'
+            MODULE_DESC: 'GROOVY',
           },
           {
             MODULE_CODE: 'PYTHON',
             MODULE_NAME: 'PYTHON',
             MODULE_ICON: 'module/PYTHON.png',
-            MODULE_DESC: 'PYTHON'
+            MODULE_DESC: 'PYTHON',
           },
-          { MODULE_CODE: 'LUA', MODULE_NAME: 'LUA', MODULE_ICON: 'module/LUA.png', MODULE_DESC: 'LUA' }
-        ]
-      }
+          { MODULE_CODE: 'LUA', MODULE_NAME: 'LUA', MODULE_ICON: 'module/LUA.png', MODULE_DESC: 'LUA' },
+        ],
+      },
       /*,
       {
         GROUP_CODE:'G3',
@@ -370,7 +370,7 @@
       let module = {
         category: 'SEV',
         MODULE_CODE: data_key,
-        MODULE_ICON: '/image/' + data_icon
+        MODULE_ICON: '/image/' + data_icon,
       }
       var can = e.target
       var pixelratio = window.devicePixelRatio
@@ -419,7 +419,7 @@
       confirmButtonText: '确定',
       cancelButtonText: '取消',
       type: 'warning',
-      callback: function (action) {}
+      callback: function (action) {},
     })
   }
   const changeStype = () => {
@@ -542,19 +542,19 @@
         cursor: 'pointer',
         desiredSize: new go.Size(8, 8),
         fill: 'tomato',
-        stroke: 'darkred'
+        stroke: 'darkred',
       }),
       'relinkingTool.toHandleArchetype': MAKE(go.Shape, 'Diamond', {
         segmentIndex: -1,
         cursor: 'pointer',
         desiredSize: new go.Size(8, 8),
         fill: 'darkred',
-        stroke: 'tomato'
+        stroke: 'tomato',
       }),
       'linkReshapingTool.handleArchetype': MAKE(go.Shape, 'Diamond', {
         desiredSize: new go.Size(7, 7),
         fill: 'lightblue',
-        stroke: 'deepskyblue'
+        stroke: 'deepskyblue',
       }),
       'rotatingTool.handleAngle': 270,
       'rotatingTool.handleDistance': 30,
@@ -564,7 +564,7 @@
       'toolManager.mouseWheelBehavior': go.ToolManager.WheelZoom, //有鼠标滚轮事件放大和缩小，而不是向上和向下滚动
       LinkDrawn: LinkDrawn, // 每次画线后调用的事件
       LinkRelinked: LinkDrawn,
-      validCycle: go.Diagram.CycleDestinationTree //只允许有一个父节点
+      validCycle: go.Diagram.CycleDestinationTree, //只允许有一个父节点
       //draggingTool: new GuidedDraggingTool(),
       //draggingTool.guidelineWidth": 1,
     }) //构建gojs对象
@@ -656,7 +656,7 @@
         },
         mouseLeave: function (e, port) {
           port.fill = 'transparent'
-        }
+        },
       })
     }
     var nodeSelectionAdornmentTemplate = MAKE(
@@ -675,21 +675,21 @@
         cursor: 'nw-resize',
         desiredSize: new go.Size(4, 4),
         fill: 'lightblue',
-        stroke: 'deepskyblue'
+        stroke: 'deepskyblue',
       }),
       MAKE(go.Shape, {
         alignment: go.Spot.Top,
         cursor: 'n-resize',
         desiredSize: new go.Size(4, 4),
         fill: 'lightblue',
-        stroke: 'deepskyblue'
+        stroke: 'deepskyblue',
       }),
       MAKE(go.Shape, {
         alignment: go.Spot.TopRight,
         cursor: 'ne-resize',
         desiredSize: new go.Size(4, 4),
         fill: 'lightblue',
-        stroke: 'deepskyblue'
+        stroke: 'deepskyblue',
       }),
 
       MAKE(go.Shape, {
@@ -697,14 +697,14 @@
         cursor: 'w-resize',
         desiredSize: new go.Size(4, 4),
         fill: 'lightblue',
-        stroke: 'deepskyblue'
+        stroke: 'deepskyblue',
       }),
       MAKE(go.Shape, {
         alignment: go.Spot.Right,
         cursor: 'e-resize',
         desiredSize: new go.Size(4, 4),
         fill: 'lightblue',
-        stroke: 'deepskyblue'
+        stroke: 'deepskyblue',
       }),
 
       MAKE(go.Shape, {
@@ -712,21 +712,21 @@
         cursor: 'se-resize',
         desiredSize: new go.Size(4, 4),
         fill: 'lightblue',
-        stroke: 'deepskyblue'
+        stroke: 'deepskyblue',
       }),
       MAKE(go.Shape, {
         alignment: go.Spot.Bottom,
         cursor: 's-resize',
         desiredSize: new go.Size(4, 4),
         fill: 'lightblue',
-        stroke: 'deepskyblue'
+        stroke: 'deepskyblue',
       }),
       MAKE(go.Shape, {
         alignment: go.Spot.BottomRight,
         cursor: 'sw-resize',
         desiredSize: new go.Size(4, 4),
         fill: 'lightblue',
-        stroke: 'deepskyblue'
+        stroke: 'deepskyblue',
       })
     )
     function makeButton(text, action, visiblePredicate) {
@@ -870,7 +870,7 @@
           'Auto',
           {
             name: 'PANEL',
-            desiredSize: new go.Size(64, 64)
+            desiredSize: new go.Size(64, 64),
           },
           MAKE(
             go.Shape, //节点形状和背景颜色的设置
@@ -891,7 +891,7 @@
                 font: '12px',
                 maxSize: new go.Size(160, NaN),
                 wrap: go.TextBlock.WrapFit,
-                editable: true
+                editable: true,
               },
               new go.Binding('text', 'MODULE_CODE').makeTwoWay()
             )
@@ -913,7 +913,7 @@
             // 双击事件
             //console.log(node.data);
           },
-          cursor: 'pointer' //改变鼠标样
+          cursor: 'pointer', //改变鼠标样
         },
         {
           contextMenu: partContextMenu,
@@ -922,16 +922,16 @@
             go.Adornment,
             'Auto',
             MAKE(go.Shape, {
-              fill: '#FFFFFF' //悬浮提示框内填充颜色
+              fill: '#FFFFFF', //悬浮提示框内填充颜色
             }),
             MAKE(
               go.TextBlock,
               {
-                margin: 4 // 外边距
+                margin: 4, // 外边距
               },
               '双击编辑配置'
             )
-          )
+          ),
         }
       )
     )
@@ -988,7 +988,7 @@
         mouseLeave: function (e, link) {
           link.findObject('HIGHLIGHT').stroke = 'transparent'
         },
-        selectionAdorned: false
+        selectionAdorned: false,
       },
       new go.Binding('points').makeTwoWay(), // 双向绑定模型中"points"数组属性
       MAKE(
@@ -1028,8 +1028,7 @@
     })
   })
 </script>
-<style scoped src="../../styles/index.scss" lang="scss"></style>
-<style rel="stylesheet/scss" lang="scss" scoped>
+<style lang="scss" scoped>
   canvas {
     border: 0px;
     outline: none;

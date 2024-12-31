@@ -6,72 +6,53 @@
       </div>
       <div class="flex-row user-action">
         <el-tooltip content="用户信息" placement="bottom">
-          <el-button @click="initUser" :style="{ background: theme.color, color: '#fff', width: '50px', 'margin-left': '0px' }">
-            <v-icon value="el#Edit" :size="'12px'" :color="'#fff'" />
+          <el-button @click="initUser" :style="{ color: '#fff', width: '50px', 'margin-left': '0px' }">
+            <v-icon value="el#Edit" />
           </el-button>
         </el-tooltip>
         <el-tooltip content="切换科室" placement="bottom">
-          <el-button @click="initAccess" :style="{ background: theme.color, color: '#fff', width: '50px', 'margin-left': '0px' }">
-            <v-icon value="el#Expand" :size="'12px'" :color="'#fff'" />
+          <el-button @click="initAccess" :style="{ color: '#fff', width: '50px', 'margin-left': '0px' }">
+            <v-icon value="el#Expand" />
           </el-button>
         </el-tooltip>
       </div>
     </div>
     <div class="flex-column" style="width: calc(100% - 120px); padding: 4px">
-      <v-form>
-        <v-form-item :label="item.label" width="50%" label-width="80px" v-for="(item, index) in state.data">
+      <vunivForm>
+        <vunivFormItem :label="item.label" width="50%" label-width="80px" v-for="(item, index) in state.data">
           <el-tooltip :content="item.value" placement="bottom">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ item.value }}</span>
           </el-tooltip>
-        </v-form-item>
-      </v-form>
+        </vunivFormItem>
+      </vunivForm>
     </div>
-
     <!-- 切换角色窗口 -->
-    <VWindow
-      v-if="state.AccessVisible"
-      v-model="state.AccessVisible"
-      modal
-      :init-height="state.wheight"
-      :init-width="state.wwidth"
-    >
-      <template #head>
-        <div>切换科室</div>
-      </template>
+    <VWindow v-if="state.AccessVisible" v-model="state.AccessVisible" height="400px" width="888px" title="切换科室">
       <div class="flex-column" style="width: 100%; height: 100%">
-        <RoleCard />
+        <RolesCard @reset="Initializer()" />
       </div>
     </VWindow>
   </div>
 </template>
 
 <script setup>
-  import {
-    reactive,
-    getCurrentInstance,
-    computed,
-    onBeforeMount, // 在组件挂载之前执行的函数
-    onMounted,
-    onBeforeUpdate, // 在组件修改之前执行的函数
-    onUpdated
-  } from 'vue'
-
-  import { VWindow, VIcon, VForm, VFormItem } from '@e-hit/shared--modules'
-  import RoleCard from './role-card.vue'
-  import { func } from '@e-hit/shared--utils'
-  import { useTheme } from '@e-hit/shared--hooks'
-  const { theme } = useTheme()
-
+  import { reactive, getCurrentInstance, computed, watch } from 'vue'
+  import { http, tool, func } from '@e-hit/shared--utils'
+  import RolesCard from './role-card.vue'
+  import { useViewStore, useSessionStore } from '@e-hit/shared--stores'
+  const { proxy } = getCurrentInstance()
+  const _this = proxy
   const props = defineProps({})
+  const emits = defineEmits(['resetHeader'])
   //const {global,item,index} = toRefs(props)
+  const SessionStore = useSessionStore()
+
   const state = reactive({
-    Avatar: '/image/avatar/Avatar.jpg',
+    Avatar: './image/avatar/Avatar.jpg',
     UserVisible: false,
     AccessVisible: false,
-    wheight: '400px',
-    wwidth: '400px',
     data: [],
-    LOGON: null
+    LOGON: null,
   })
   const initUser = function () {
     state.UserVisible = true
@@ -79,6 +60,9 @@
   const initAccess = function () {
     state.AccessVisible = true
   }
+
+  const LOGON = computed(() => SessionStore.GET_LOGON())
+
   const Initializer = function () {
     state.LOGON = func.GET_LOGON()
     if (state.LOGON) {
@@ -90,26 +74,17 @@
         { label: '科室编码', value: state.LOGON['DEP.CODE'] },
         { label: '科室名称', value: state.LOGON['DEP.NAME'] },
         { label: '角色编码', value: state.LOGON['ROLE.CODE'] },
-        { label: '角色名称', value: state.LOGON['ROLE.NAME'] }
+        { label: '角色名称', value: state.LOGON['ROLE.NAME'] },
       ]
     }
   }
-
-  const resize = function () {
-    //设置表格和表单高度
-    //获取窗口高度
-    var height = window.innerHeight * 0.6
-    var width = window.innerWidth * 0.5
-    state.wheight = height + 'px'
-    state.wwidth = width + 'px'
-  }
-  onBeforeMount(() => {})
-  onMounted(() => {
-    resize()
-    Initializer()
-  })
-  onBeforeUpdate(() => {})
-  onUpdated(() => {})
+  watch(
+    () => SessionStore.GET_LOGON(),
+    () => {
+      Initializer()
+    }
+  )
+  Initializer()
 </script>
 
 <style rel="stylesheet/scss" lang="scss" scoped>
@@ -124,5 +99,22 @@
     justify-content: space-around;
     align-items: flex-start;
     flex-wrap: wrap;
+  }
+  .el-border {
+    border: 1px solid var(--thene-color);
+  }
+  .el-border:hover {
+    border: 1px solid var(--primary-color);
+  }
+  .el-border:active {
+    border: 1px solid var(--primary-color);
+  }
+  .el-border:disabled {
+    border: 1px solid var(--thene-color);
+  }
+  .el-border:disabled:hover {
+    border: 1px solid var(--thene-color);
+  }
+  .el-border:disabled:active {
   }
 </style>

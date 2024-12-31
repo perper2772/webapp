@@ -4,39 +4,39 @@
 
 <script setup>
   import { reactive, watch, onMounted } from 'vue'
-  //import {tool} from "@v-model/shared--utils"
+  //import {tool} from "@e-hit/shared--utils"
   import { conv2Panel } from './scripts/view-gen.js'
   import ViewCanvas from './components/view-canvas.vue'
+
+  defineOptions({ name: 'view-resolver' })
 
   const props = defineProps({
     modelValue: {
       type: [Object, undefined],
       default: function () {
         return {}
-      }
-    }
+      },
+    },
   })
   const state = reactive({
     zIndex: 9,
     renderType: 'V',
-    view: {}
+    view: {},
   })
-  watch(
-    () => props.modelValue,
-    (newVal, oldVal) => {
-      //state.data = newVal
-    },
-    { deep: true }
-  )
+  // watch(
+  //   () => props.modelValue,
+  //   (newVal, oldVal) => {
+  //     // state.view = newVal
+  //   },
+  //   { deep: true }
+  // )
   //生成视图数据
   const generateView = function (data) {
     // VIEW_UNIT ==>  VIEW_PANEL
-    state.view['VIEW_PANEL'] = conv2Panel(data)
+    const datas = conv2Panel(data?.appView)
+    state.view['VIEW_PANEL'] = datas
+    // state.view['VIEW_PANEL'] = [data]
   }
 
-  onMounted(() => {
-    generateView(props.modelValue)
-  })
+  generateView(props.modelValue)
 </script>
-
-<style rel="stylesheet/scss" lang="scss" scoped></style>

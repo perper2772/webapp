@@ -15,7 +15,7 @@
       class="flex-row"
       :style="{
         height: calcHeight(),
-        width: '100%'
+        width: '100%',
       }"
     >
       <slot></slot>
@@ -34,7 +34,7 @@
     //ComponentInternalInstance,
     onMounted,
     watch,
-    nextTick
+    nextTick,
   } from 'vue'
 
   //import {vSizeChange} from '@i-model/shared-directives'
@@ -51,7 +51,7 @@
     style?: object
   }
   const props = withDefaults(defineProps<Props>(), {
-    id: () => 'v-card'
+    id: () => 'v-card',
   })
 
   const state = reactive({
@@ -59,7 +59,7 @@
     width: props.width,
     height: props.height,
     style: props.style,
-    trigger: 0
+    trigger: 0,
   })
   //判断<slot name="footer"/>是否有传值
   const slotHeader = !!useSlots().header

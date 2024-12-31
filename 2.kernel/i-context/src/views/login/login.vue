@@ -1,103 +1,94 @@
 <template>
-  <div class="content flex-column">
+  <div class="content flex-row">
+    <!-- logo -->
+    <div class="logo—wrapper flex-row">
+      <!-- <el-image class="logo" :src="state.logo"></el-image> -->
+      <div class="title flex-column">
+        <span style="display: inline-block">{{ state.vname }}</span>
+        <span style="display: inline-block; font-size: 17px; margin-top: 5px">{{ state.vname_sub }}</span>
+      </div>
+    </div>
+    <!-- 轮播背景 -->
     <el-carousel
       :height="state.wh"
-      :autoplay="true"
-      :interval="8000"
+      :interval="5000"
       arrow="never"
-      :loop="true"
       :indicator-position="state.bgAry.length == 1 ? 'none' : ''"
       :initial-index="state.initialIndex"
+      class="carousel"
     >
       <el-carousel-item v-for="(carousel, index) in state.bgAry" :key="index">
-        <el-image style="width: 100%; height: 100%" :src="carousel.url" :fit="carousel.fit" />
+        <div class="carousel-bg" :style="{ backgroundImage: 'url(' + carousel.url + ')' }"></div>
       </el-carousel-item>
     </el-carousel>
-    <div class="wrapper">
-      <div class="top-wrapper flex-row">
-        <div class="org-logo flex-column">
-          <el-image style="width: 48px; height: 48px" :src="state.logo.url" :fit="state.logo.fit" />
-        </div>
-        <div class="app-title flex-column">
-          <span style="display: inline-block; font-size: 18px">{{ state.app_name }}</span>
-          <span style="display: inline-block; font-size: 12px; margin-top: 6px">{{ state.app_name_sub }}</span>
-        </div>
-      </div>
-      <div class="login-wrapper">
-        <div class="login flex-column">
-          <div class="login-title flex-row">
-            <span style="display: inline-block">用户登录</span>
-          </div>
-          <el-input
-            style="margin-top: 20px"
-            type="text"
-            size="default"
-            v-model="state.form.USER_CODE"
-            placeholder="账号"
-            @keyup.enter="verify"
-            readonly
-            onfocus="this.removeAttribute('readonly');"
-            onblur="this.setAttribute('readonly',true);"
-          >
-            <template #prefix>
-              <v-icon value="el#Avatar" :size="'14px'" :color="theme['color']" />
-            </template>
-          </el-input>
-          <el-input
-            style="margin-top: 20px"
-            type="password"
-            size="default"
-            v-model="state.form.USER_PWD"
-            clearable
-            placeholder="密码"
-            autocomplete="new-password"
-            show-password
-            @keyup.enter="verify"
-            readonly
-            onfocus="this.removeAttribute('readonly');"
-            onblur="this.setAttribute('readonly',true);"
-          >
-            <template #prefix>
-              <v-icon value="el#Lock" :size="'14px'" :color="theme['color']" />
-            </template>
-          </el-input>
 
-          <v-combo-grid
-            v-model="state.form.UA_ID"
-            v-model:inputText="state.filterText"
-            text-field="DEP_NAME"
-            value-field="UA_ID"
-            placeholder="科室-角色"
-            input-size="default"
-            :grid-data="state.UA_Ary"
-            :grid-height="'250'"
-            :grid-width="'400'"
-            :loading="state.loading"
-            :grid-column="[
-              { field: 'DEP_NAME', title: '科室', width: '150' },
-              { field: 'ROLE_NAME', title: '角色', width: '100' },
-              { field: 'ORG_NAME', title: '组织' }
-            ]"
-            pagination
-            :request-event="['change', 'enter']"
-            :data-filter="filterUA"
-            :row-dblclick="rowDblclick"
-            style="margin-top: 20px"
-          >
-            <template #prefix>
-              <v-icon value="el#Menu" :size="'14px'" :color="theme['color']" />
-            </template>
-          </v-combo-grid>
-
-          <div
-            class="flex-row"
-            style="margin-top: 20px; justify-content: flex-start; align-content: center; align-items: center; width: 100%"
-          >
-            <el-button size="default" type="primary" style="width: 100%" @click="login" :loading="state.loading">登录</el-button>
-          </div>
-          <hr class="hr20" />
+    <!-- 登录表单 @keyup.enter.prevent="handlePsw(2)" -->
+    <div class="login-wrapper">
+      <div class="login flex-column">
+        <div class="login-title flex-row" :style="{ backgroundImage: 'url(' + state.fromLogo + ')' }"> </div>
+        <el-input
+          class="login_input account-user"
+          type="text"
+          v-model="state.form.USER_CODE"
+          placeholder="账号"
+          @change="getName"
+          @keyup.enter.prevent="getName"
+          v-focus="state.foucs === 1"
+        >
+          <template #append>
+            <!-- color: red; -->
+            <span style="font-weight: 600">{{ state.USER_Name }}</span>
+          </template>
+        </el-input>
+        <!-- @keyup.enter.prevent="handlePsw(3)" -->
+        <el-input
+          class="login_input password"
+          type="text"
+          v-model="state.form.USER_PWD"
+          clearable
+          placeholder="密码"
+          @change="handlePsw"
+          @keyup.enter.prevent="handlePsw"
+          v-focus="state.foucs === 2"
+        />
+        <v-combogrid
+          v-model="state.accId"
+          @keyup.enter.prevent="enterEvent"
+          v-focus="state.foucs === 3"
+          v-model:inputlabel="state.filterText"
+          v-loading="state.listloading"
+          :focusQuery="false"
+          placeholder="科室-角色"
+          input-size="default"
+          :fields="['accId', 'roleName']"
+          :row-key="'accId'"
+          :data="state.UA_Ary"
+          :height="250"
+          :width="460"
+          class="logon-roles"
+          autoSelect
+          :columns="[
+            { prop: 'deptName', title: '科室', width: '120' },
+            { prop: 'empName', title: '姓名', width: '60' },
+            { prop: 'roleName', title: '角色', width: '' },
+            { prop: 'orgName', title: '组织' },
+          ]"
+          pagination
+          :request-event="['change', 'enter']"
+          @row-dblclick="SelectDept"
+          @next="nextAndPrvData"
+          @prev="nextAndPrvData"
+        />
+        <div
+          class="flex-row"
+          style="margin-top: 20px; justify-content: flex-start; align-content: center; align-items: center; width: 100%"
+        >
+          <el-button size="default" type="primary" style="width: 100%" @click="login" :loading="state.loading">登录 </el-button>
+        </div>
+        <hr class="hr20" />
+        <div style="width: 100%">
           <div style="width: 100%">
-            <el-checkbox v-model="state.cookieUser" class="remember">记住用户</el-checkbox>
+            <!-- <el-checkbox v-model="state.cookieUser" class="remember">记住用户</el-checkbox> -->
           </div>
         </div>
       </div>
@@ -105,93 +96,224 @@
   </div>
 </template>
 <script setup>
-  import { inject, toRefs, reactive, onMounted, ref, nextTick, watch, getCurrentInstance } from 'vue'
-
-  import { tool, func } from '@e-hit/shared--utils'
+  import { reactive, onMounted, getCurrentInstance, nextTick } from 'vue'
+  import { SET_TOKEN, SET_LOGON } from '@e-hit/shared--utils'
+  import { setCookie, getCookie, EncryptB64 } from '@e-hit/shared--utils'
+  import { UA_VERIFY, UA_FORMAT } from './login'
   import { useRouter } from 'vue-router'
-  import { VComboGrid, VIcon } from '@e-hit/shared--modules'
-  import { UA_VERIFY, UA_FORMAT, GET_DEFAULT_UA } from './login.ts'
-  //import AppTitle from '../index/components/app-title.vue'
-  import useTheme from '@e-hit/shared--hooks/src/use-theme'
-  const { theme } = useTheme()
+  import { vFocus } from '@e-hit/shared--directives'
+  import { debounce } from 'lodash-es' //防抖
   const router = useRouter()
+
+  const { VITE_APP_NAME, VITE_APP_NAME_EN } = import.meta.env
+
   const state = reactive({
-    logo: { url: APP_GLOBAL.CONFIG.APP_LOGO, fit: 'fill' },
-    //org_name:APP_GLOBAL.CONFIG.ORG_NAME,
-    app_name: APP_GLOBAL.CONFIG.APP_NAME,
-    app_name_sub: APP_GLOBAL.CONFIG.APP_NAME_EN,
+    vname: VITE_APP_NAME,
+    vname_sub: VITE_APP_NAME_EN,
     wh: '400px',
     initialIndex: 0,
+    foucs: null,
     bgAry: APP_GLOBAL.CAROUSEL,
-    cookieUser: true,
+    formIcon: APP_GLOBAL.APP_LOGIN_ICON,
+    fromLogo: APP_GLOBAL.CONFIG.APP_NAME_ICON,
+    cookieUser: false,
     loading: false,
     TOKEN: '',
     USER: null,
     ACCESS: [],
     LOGON: null,
+    loginFlag: false,
     form: {
       USER_CODE: '',
       USER_PWD: '',
-      UA_ID: ''
+      ROLE_ID: '',
+      UA_ID: '',
+      accId: '',
     },
     filterText: '',
-    UA_Ary: []
+    UA_Ary: [],
+    UA_Ary_Row: {},
+    listloading: false,
+    accId: '',
+    roleName: '',
+    loading: false,
   })
-
   const { proxy } = getCurrentInstance()
   const _this = proxy
 
+  const SESSION = {
+    TOKEN: 'admin',
+    LOGON: {},
+  }
+
+  function nextAndPrvData(row) {
+    state.accId = row.accId
+    state.filterText = row.roleName
+    state.UA_Ary_Row = row
+  }
+
+  async function enterEvent() {
+    if (!state.form.USER_CODE) {
+      state.foucs = 1
+    } else if (!state.form.USER_PWD) {
+      state.foucs = 2
+    }
+
+    // await getRoleList()
+
+    nextTick(() => {
+      if (state.loginFlag) {
+        SelectDept(state.UA_Ary_Row)
+      }
+      state.foucs = null
+    })
+  }
+  const getName = () => {
+    //查询用户名称
+    const url = APP_GLOBAL.API['BASIS']['before-login-getName']
+    if (state.form.USER_CODE) {
+      const params = {
+        loginName: state.form.USER_CODE,
+      }
+      _this.$http.requestJSON('post', url, params, { noPrompt: true }).then((response) => {
+        if (response.code === 'KZ0000') {
+          state.USER_Name = response.data
+        }
+      })
+      handlePsw('name')
+    } else {
+      state.USER_Name = ''
+      clearLoginRule()
+    }
+  }
+  const handlePsw = (type) => {
+    if (!state.form.USER_CODE) {
+      state.foucs = 1
+    } else if (!state.form.USER_PWD) {
+      state.foucs = 2
+    }
+    // 当输入账号时聚焦，输入密码时查询列表
+    if (type == 'name' && state.form.USER_CODE) {
+      state.foucs = 2
+    } else {
+      getRoleList()
+    }
+    nextTick(() => {
+      state.foucs = null
+    })
+  }
+  const getRoleList = async function () {
+    const url = APP_GLOBAL.API['BASIS']['before-role-list-query']
+    if (state.form.USER_PWD && state.form.USER_CODE) {
+      const params = {
+        loginName: state.form.USER_CODE,
+        loginPassword: EncryptB64(state.form.USER_PWD),
+        // loginPassword: state.form.USER_PWD,
+      }
+      state.listloading = true
+      await _this.$http
+        .requestJSON('post', url, params)
+        .then((response) => {
+          state.foucs = 3
+          if (response.code === 'KZ0000') {
+            state.UA_Ary = response.data
+            state.accId = state.UA_Ary[0].accId
+            state.filterText = state.UA_Ary[0].roleName
+            state.UA_Ary_Row = state.UA_Ary[0]
+            verify()
+            state.foucs = 3
+            state.loginFlag = true
+            nextTick(() => {
+              state.foucs = null
+            })
+          } else {
+            clearLoginRule()
+            state.loginFlag = false
+            state.foucs = null
+          }
+        })
+        .finally(() => {
+          state.listloading = false
+        })
+    } else {
+      clearLoginRule()
+    }
+  }
+  const clearLoginRule = () => {
+    // 清空已选择登录信息
+    state.UA_Ary = []
+    state.accId = ''
+    state.filterText = null
+    state.UA_Ary_Row = null
+  }
+  const SelectDept = (row) => {
+    state.accId = row.accId
+    state.roleName = row.roleName
+    verify().then((res) => {
+      const timer = setTimeout(() => {
+        login()
+        clearTimeout(timer)
+      }, 50)
+    })
+  }
+
   const verify = () => {
     state.loading = true
-    return UA_VERIFY(state.form.USER_CODE, state.form.USER_PWD, state.form.UA_ID)
+    return UA_VERIFY(state.form.USER_CODE, state.form.USER_PWD, state.accId)
       .then((data) => {
         return new Promise((resolve, reject) => {
-          state.TOKEN = data.TOKEN
-          state.USER = data.USER
-          state.ACCESS = data.ACCESS
-          const DefAccess = GET_DEFAULT_UA(state.ACCESS)
-          state.LOGON = UA_FORMAT(state.USER, DefAccess)
-          state.form.UA_ID = DefAccess['UA_ID']
-          state.filterText = DefAccess['DEP_NAME']
+          state.TOKEN = data.userToken
+          state.USER = data
+          // state.ACCESS = data.ACCESS
+          // const DefAccess = GET_DEFAULT_UA(state.ACCESS)
+
+          state.LOGON = UA_FORMAT({ ...state.USER, accId: state.accId }, true)
+
+          state.filterText = state.LOGON['DEP.NAME']
           state.loading = false
-          resolve()
+          resolve(state.LOGON)
         })
       })
-      .catch((msg) => {
-        tool.message(msg, 'error')
+      .finally(() => {
+        state.loading = false
       })
   }
-  const login = () => {
+
+  const Initializer = function () {
+    window.addEventListener('resize', function () {
+      resize()
+    })
+    resize()
+  }
+
+  const login = debounce(() => {
     if (!state.form.USER_CODE) {
-      tool.message('请输入账号', 'error')
+      _this.$util.message('请输入账号', 'error')
       return
     }
     if (!state.form.USER_PWD) {
-      tool.message('请输入密码', 'error')
+      _this.$util.message('请输入密码', 'error')
       return
     }
     if (!state.filterText) {
-      tool.message('请选择登录权限', 'error')
+      _this.$util.message('请选择登录权限', 'error')
       return
     }
     if (!state.filterText) {
-      tool.message('请选择登录权限', 'error')
+      _this.$util.message('请选择登录权限', 'error')
       return
     }
+
     if (state.TOKEN && state.LOGON) {
       if (state.cookieUser == true) {
-        tool.setCookie('User.UserCode', state.form.USER_CODE, 7)
+        setCookie('User.UserCode', state.form.USER_CODE, 7)
       }
-      func.SET_TOKEN(state.TOKEN)
-      func.SET_LOGON(state.LOGON)
-      router.replace({ name: 'index' })
+      SET_TOKEN(state.TOKEN)
+      SET_LOGON(state.LOGON)
+      router.push({ name: 'index' })
     }
-  }
-  /*
-watch(state.ACCESS, (value, oldValue) => {
-  state.UA_Ary=JSON.parse(JSON.stringify(state.ACCESS));
-},{deep:true})
-*/
+  }, 500)
+
   const filterUA = function () {
     //如果没有验证用户,尝试查询一次
     state.loading = true
@@ -202,35 +324,31 @@ watch(state.ACCESS, (value, oldValue) => {
       })
     } else {
       let treeArr = JSON.parse(JSON.stringify(state.ACCESS))
-      state.UA_Ary = tool.filterTree({
-        value: state.filterText,
-        data: treeArr,
-        prop: 'DEP_NAME',
-        filter: true
-      })
+      state.UA_Ary = _this.$tool.filterTree({ value: state.filterText, data: treeArr, prop: 'deptName', filter: true })
       state.loading = false
     }
   }
+
   const rowDblclick = function (row) {
     state.LOGON = UA_FORMAT(state.USER, row)
+    state.filterText = row['deptName']
   }
 
   const resize = function () {
     state.wh = window.innerHeight + 'px'
   }
-  const Initializer = function () {
-    window.addEventListener('resize', function () {
-      resize()
-    })
-    nextTick(function () {
-      resize()
-    })
-  }
+
   onMounted(() => {
-    const UserCode = tool.getCookie('User.UserCode')
+    const UserCode = getCookie('User.UserCode')
     if (UserCode) state.form.USER_CODE = UserCode
-    Initializer()
+
+    state.foucs = 1
+
+    nextTick(() => {
+      state.foucs = null
+    })
   })
+  Initializer()
 </script>
 <style lang="scss" scoped>
   body,
@@ -240,91 +358,134 @@ watch(state.ACCESS, (value, oldValue) => {
     overflow: hidden;
   }
 
+  .flex-row {
+    display: flex;
+    display: inline-flex;
+    display: -webkit-flex;
+    /* Safari */
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .flex-column {
+    display: flex;
+    display: inline-flex;
+    display: -webkit-flex;
+    /* Safari */
+    flex-direction: column;
+  }
+
   .content {
     height: 100%;
     width: 100%;
     overflow: hidden;
     z-index: 99;
+    position: relative;
+    background-color: #eaedf4;
   }
-
-  .wrapper {
-    width: 100%;
-    height: 100%;
+  .logo—wrapper {
     position: absolute;
+    top: 60px;
+    left: 60px;
     z-index: 100;
-    top: 0px;
-    left: 0px;
+  }
+  .logo {
+    width: auto;
+    height: 40px;
+    max-width: 468px;
   }
 
-  .top-wrapper {
-    position: absolute;
+  .title {
+    z-index: 101;
+    padding: 0 8px;
+    color: #3761f5;
+    font-size: 28px;
+  }
+
+  .carousel {
+    flex: 1;
+  }
+  .carousel-bg {
     width: 100%;
-    height: 64px;
-    top: 0;
-    left: 0;
-    justify-content: flex-start;
-    align-items: center;
-    padding-top: 0px;
-    background: transparent;
-    background: rgba(0, 0, 0, 0.2);
-  }
-
-  .org-logo {
-    z-index: 101;
-    width: 64px;
-    height: 64px;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .app-title {
-    z-index: 101;
-    height: 64px;
-    justify-content: center;
-    align-items: flex-start;
-    padding-left: 4px;
-    color: #fff;
-  }
-  .login-wrapper {
-    position: absolute;
-    z-index: 101;
-    top: calc(50% - 150px);
-    right: 80px;
-    width: 320px;
-    height: 300px;
-    padding: 40px;
-    padding-top: 30px;
-    border-radius: 4px;
-    box-sizing: border-box;
-    //border: 1px solid rgb(162, 187, 255);
-    background: transparent;
-    //background-color: rgb(162, 187, 255);
-    //opacity: 0.5;
-    background: rgba(0, 0, 0, 0.5);
-  }
-
-  .login {
-    position: relative;
-    z-index: 102;
     height: 100%;
-    width: 100%;
-    justify-content: flex-start;
-    align-items: center;
-    background: transparent;
-  }
-
-  .login-title {
-    position: relative;
-    z-index: 102;
-    width: 100%;
-    height: 22px;
-    //background: url(/image/title_bg01.png);
     background-repeat: no-repeat;
     background-position: center center;
     background-size: cover;
-    justify-content: center;
-    align-items: center;
-    color: #fff;
+  }
+
+  .login-wrapper {
+    width: 43%;
+    max-width: 840px;
+    min-width: 440px;
+    height: 100%;
+    box-sizing: border-box;
+    background: #fff;
+    position: relative;
+  }
+
+  .login {
+    height: auto;
+    width: 60%;
+    min-width: 285px;
+    max-width: 350px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .login-title {
+    width: 260px;
+    height: 40px;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-position: 0 center;
+    margin-bottom: 30px;
+  }
+  .login_input {
+    background-repeat: no-repeat;
+    background-size: 12px;
+    background-position: 10px center;
+    background-color: #f5f7fa;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    padding: 4px;
+    :deep(.el-input-group__append) {
+      box-shadow: none;
+    }
+  }
+
+  .account-user {
+    background-image: url('../../assets/icon/user.png');
+  }
+
+  .password {
+    -webkit-text-security: disc;
+    background-image: url('../../assets/icon/pwd.png');
+  }
+
+  :deep(.logon-roles .v-com-input-icon) {
+    background-image: url('../../assets/icon/pwd.png');
+  }
+
+  :deep(.el-input__wrapper) {
+    background-color: transparent;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 8px 7px 0 26px !important;
     font-size: 14px;
+    margin-bottom: 8px;
+  }
+  :deep(.el-button) {
+    padding: 21px !important;
+    margin-top: 20px;
+    background: #3761f5 !important;
+    border: none;
+  }
+  :deep(.el-checkbox__input.is-checked + .el-checkbox__label) {
+    color: #3761f5 !important;
+  }
+  :deep(.el-checkbox__input.is-checked .el-checkbox__inner) {
+    color: #3761f5 !important;
   }
 </style>

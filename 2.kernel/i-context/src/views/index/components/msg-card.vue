@@ -1,17 +1,17 @@
 <template>
   <div class="flex-column" style="height: 100%; width: 100%; justify-content: flex-start">
     <div style="padding: 2px; width: 100%">
-      <v-form>
-        <v-form-item label="标题" width="40%" label-width="60px">
+      <el-form>
+        <el-form-item label="标题" width="40%" label-width="60px">
           <el-input v-model="state.formInline.title" style="width: 100%" placeholder="标题"></el-input>
-        </v-form-item>
-        <v-form-item label="日期" width="40%" label-width="60px">
+        </el-form-item>
+        <el-form-item label="日期" width="40%" label-width="60px">
           <el-date-picker v-model="state.formInline.date" type="date" placeholder="日期" style="width: 100%" />
-        </v-form-item>
-        <v-form-item label="" width="20%" label-width="0px">
+        </el-form-item>
+        <el-form-item label="" width="20%" label-width="0px">
           <el-button type="primary" @click="onQuery">查询</el-button>
-        </v-form-item>
-      </v-form>
+        </el-form-item>
+      </el-form>
     </div>
     <div class="flex-column" style="padding: 2px; width: 100%; height: calc(100% - 40px)">
       <el-table :data="state.msgAry" @current-change="CurrentChange" border :height="'100%'" highlight-current-row>
@@ -27,7 +27,6 @@
         <el-table-column prop="MSG_DATE" label="发布时间" width="140"></el-table-column>
       </el-table>
       <el-pagination
-        small
         background
         @size-change="SizeChange"
         @current-change="CurChange"
@@ -64,9 +63,9 @@
     onBeforeMount, // 在组件挂载之前执行的函数
     onMounted,
     onBeforeUpdate, // 在组件修改之前执行的函数
-    onUpdated
+    onUpdated,
   } from 'vue'
-  import { VWindow, VForm, VFormItem } from '@e-hit/shared--modules'
+  import { VWindow } from '@e-hit/shared--modules'
   import { func } from '@e-hit/shared--utils'
 
   const props = defineProps({})
@@ -76,7 +75,7 @@
     LOGON: null,
     formInline: {
       title: '',
-      date: ''
+      date: '',
     },
     msgAry: [
       //{ MSG_ID: '1', MSG_NAME: 'demo演示', MSG_DATE: '2023-03-16', MSG_CTX: '' }
@@ -90,7 +89,7 @@
     wheight: '400px',
     wwidth: '400px',
     wtop: '100px',
-    wleft: '100px'
+    wleft: '100px',
   })
 
   //消息列表

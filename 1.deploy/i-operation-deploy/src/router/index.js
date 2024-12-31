@@ -16,12 +16,12 @@ const constRouter = [
   {
     path: '',
     name: 'index',
-    redirect: '/index' //默认
+    redirect: '/index', //默认
   },
   {
     path: '/login',
     name: 'login',
-    component: Login //Login ViewManager
+    component: Login, //Login ViewManager
   },
   {
     path: '/index',
@@ -38,18 +38,18 @@ const constRouter = [
         }
       }
       */
-    ]
+    ],
   },
   {
     path: '/ViewWindow', //新窗口需要一个能匹配的路由
     name: 'ViewWindow',
-    component: ViewWindow
-  }
+    component: ViewWindow,
+  },
 ]
 
 const router = createRouter({
   history: createWebHashHistory(),
-  routes: constRouter
+  routes: constRouter,
 })
 
 router.beforeEach((to, from, next) => {

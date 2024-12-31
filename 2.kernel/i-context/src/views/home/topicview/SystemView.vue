@@ -57,7 +57,7 @@
     onBeforeMount, // 在组件挂载之前执行的函数
     onMounted,
     onBeforeUpdate, // 在组件修改之前执行的函数
-    onUpdated
+    onUpdated,
   } from 'vue'
   import useTheme from '@e-hit/shared--hooks/src/use-theme'
   const { theme } = useTheme()
@@ -70,7 +70,7 @@
   const state = reactive({
     cpu: { name: 'CPU使用', value: '0.7577' },
     memory: { name: '内存占用', value: '0.35' },
-    disk: { name: '磁盘使用', value: '0.272' }
+    disk: { name: '磁盘使用', value: '0.272' },
   })
   const showMore = function () {
     alert(1)

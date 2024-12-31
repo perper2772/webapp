@@ -13,12 +13,10 @@ declare module 'pinia' {
 
 export const useGlobalStore = defineStore({
   id: 'GlobalStore',
-  persist: {
-    enabled: true,
-    strategies: [{ storage: sessionStorage, paths: ['GLOBAL'] }]
-  },
   state: () => ({
-    GLOBAL: {} as GLOBAL
+    GLOBAL: {} as GLOBAL,
+    messages: [],
+    msgDialogueVisible: true, // 消息弹窗是否显示
   }),
   getters: {
     //返回一个函数
@@ -26,7 +24,7 @@ export const useGlobalStore = defineStore({
       return function (key: string) {
         return state.GLOBAL[key]
       }
-    }
+    },
   },
   actions: {
     INIT_GLOBAL: function () {
@@ -49,6 +47,35 @@ export const useGlobalStore = defineStore({
         VAL = _GLOBAL[key]
       }
       return VAL
-    }
-  }
+    },
+    GETMSGINFO: function () {
+      return this.messages
+    },
+    ADDMSGINFO: function (msg: any) {
+      if (msg) {
+        this.messages.splice(0, 0, msg)
+
+        // 如果消息数量超过300条，则删除最后一条消息
+        if (this.messages.length > 300) {
+          this.messages.splice(300, this.messages.length - 300)
+        }
+      }
+    },
+    CLEARMSGINFO: function () {
+      this.messages.splice(0, this.messages.length)
+    },
+    SET_MSG_DIALOGUE_VISIBLE: function (val: boolean) {
+      this.msgDialogueVisible = val
+    },
+    GET_MSG_DIALOGUE_VISIBLE: function () {
+      return this.msgDialogueVisible
+    },
+  },
+  persist: {
+    enabled: true,
+    strategies: [
+      { storage: sessionStorage, paths: ['GLOBAL'] },
+      { storage: localStorage, paths: ['messages', 'msgDialogueVisible'] },
+    ],
+  },
 })

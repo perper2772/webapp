@@ -279,18 +279,18 @@
     classType: {
       get: function () {
         return this.l
-      }
+      },
     },
     name: {
       get: function () {
         return this.oa
-      }
+      },
     },
     value: {
       get: function () {
         return this.u
-      }
-    }
+      },
+    },
   })
   D.className = 'EnumValue'
   function Za() {
@@ -363,14 +363,14 @@
                     return function () {
                       throw Error('Property ' + a.Gm[b.Ak] + ' of ' + a.x + ' is read-only.')
                     }
-                  })(b, e)
+                  })(b, e),
                 })
             }
           }
         }
         b = { Gm: b.Gm, x: b.x }
       }
-    }
+    },
   }
   function cb() {}
   cb.prototype.reset = function () {}
@@ -406,13 +406,13 @@
     iterator: {
       get: function () {
         return this
-      }
+      },
     },
     count: {
       get: function () {
         return 0
-      }
-    }
+      },
+    },
   })
   cb.prototype.first = cb.prototype.first
   cb.prototype.hasNext = cb.prototype.sd
@@ -467,13 +467,13 @@
     iterator: {
       get: function () {
         return this
-      }
+      },
     },
     count: {
       get: function () {
         return 1
-      }
-    }
+      },
+    },
   })
   hb.prototype.first = hb.prototype.first
   hb.prototype.hasNext = hb.prototype.sd
@@ -609,7 +609,7 @@
     iterator: {
       get: function () {
         return this
-      }
+      },
     },
     predicate: {
       get: function () {
@@ -617,7 +617,7 @@
       },
       set: function (a) {
         this.ff = a
-      }
+      },
     },
     count: {
       get: function () {
@@ -627,8 +627,8 @@
           return b
         }
         return this.ub.j.length
-      }
-    }
+      },
+    },
   })
   ib.prototype.first = ib.prototype.first
   ib.prototype.hasNext = ib.prototype.sd
@@ -734,13 +734,13 @@
     iterator: {
       get: function () {
         return this
-      }
+      },
     },
     count: {
       get: function () {
         return this.ub.j.length
-      }
-    }
+      },
+    },
   })
   jb.prototype.first = jb.prototype.first
   jb.prototype.hasNext = jb.prototype.sd
@@ -955,37 +955,37 @@
     _dataArray: {
       get: function () {
         return this.j
-      }
+      },
     },
     count: {
       get: function () {
         return this.j.length
-      }
+      },
     },
     size: {
       get: function () {
         return this.j.length
-      }
+      },
     },
     length: {
       get: function () {
         return this.j.length
-      }
+      },
     },
     iterator: {
       get: function () {
         if (0 >= this.j.length) return db
         var a = this.Ha
         return null !== a ? (a.reset(), a) : new ib(this)
-      }
+      },
     },
     iteratorBackwards: {
       get: function () {
         if (0 >= this.j.length) return db
         var a = this.fh
         return null !== a ? (a.reset(), a) : new jb(this)
-      }
-    }
+      },
+    },
   })
   E.prototype.reverse = E.prototype.reverse
   E.prototype.sortRange = E.prototype.uj
@@ -1104,13 +1104,13 @@
     iterator: {
       get: function () {
         return this
-      }
+      },
     },
     count: {
       get: function () {
         return this.sg.Fb
-      }
-    }
+      },
+    },
   })
   lb.prototype.first = lb.prototype.first
   lb.prototype.hasNext = lb.prototype.sd
@@ -1306,20 +1306,20 @@
     count: {
       get: function () {
         return this.Fb
-      }
+      },
     },
     size: {
       get: function () {
         return this.Fb
-      }
+      },
     },
     iterator: {
       get: function () {
         if (0 >= this.Fb) return db
         var a = this.Ha
         return null !== a ? (a.reset(), a) : new lb(this)
-      }
-    }
+      },
+    },
   })
   G.prototype.toList = G.prototype.Fw
   G.prototype.toArray = G.prototype.ma
@@ -1422,13 +1422,13 @@
     iterator: {
       get: function () {
         return this
-      }
+      },
     },
     count: {
       get: function () {
         return this.ga.Fb
-      }
-    }
+      },
+    },
   })
   pb.prototype.first = pb.prototype.first
   pb.prototype.hasNext = pb.prototype.sd
@@ -1535,18 +1535,18 @@
     count: {
       get: function () {
         return this.ga.Fb
-      }
+      },
     },
     size: {
       get: function () {
         return this.ga.Fb
-      }
+      },
     },
     iterator: {
       get: function () {
         return 0 >= this.ga.Fb ? db : new pb(this.ga)
-      }
-    }
+      },
+    },
   })
   qb.prototype.toList = qb.prototype.Fw
   qb.prototype.toArray = qb.prototype.ma
@@ -1651,13 +1651,13 @@
     iterator: {
       get: function () {
         return this
-      }
+      },
     },
     count: {
       get: function () {
         return this.ga.Fb
-      }
-    }
+      },
+    },
   })
   rb.prototype.first = rb.prototype.first
   rb.prototype.hasNext = rb.prototype.sd
@@ -1753,13 +1753,13 @@
     iterator: {
       get: function () {
         return this
-      }
+      },
     },
     count: {
       get: function () {
         return this.ga.Fb
-      }
-    }
+      },
+    },
   })
   sb.prototype.first = sb.prototype.first
   sb.prototype.hasNext = sb.prototype.sd
@@ -1929,32 +1929,32 @@
     count: {
       get: function () {
         return this.Fb
-      }
+      },
     },
     size: {
       get: function () {
         return this.Fb
-      }
+      },
     },
     iterator: {
       get: function () {
         if (0 >= this.count) return db
         var a = this.Ha
         return null !== a ? (a.reset(), a) : new sb(this)
-      }
+      },
     },
     iteratorKeys: {
       get: function () {
         return 0 >= this.count ? db : new pb(this)
-      }
+      },
     },
     iteratorValues: {
       get: function () {
         if (0 >= this.count) return db
         var a = this.Ze
         return null !== a ? (a.reset(), a) : new rb(this)
-      }
-    }
+      },
+    },
   })
   H.prototype.toKeySet = H.prototype.Jf
   H.prototype.toArray = H.prototype.ma
@@ -2616,7 +2616,7 @@
       },
       set: function (a) {
         this.x = a
-      }
+      },
     },
     top: {
       get: function () {
@@ -2624,7 +2624,7 @@
       },
       set: function (a) {
         this.y = a
-      }
+      },
     },
     right: {
       get: function () {
@@ -2632,7 +2632,7 @@
       },
       set: function (a) {
         this.x += a - (this.x + this.width)
-      }
+      },
     },
     bottom: {
       get: function () {
@@ -2640,7 +2640,7 @@
       },
       set: function (a) {
         this.y += a - (this.y + this.height)
-      }
+      },
     },
     position: {
       get: function () {
@@ -2649,7 +2649,7 @@
       set: function (a) {
         this.x = a.x
         this.y = a.y
-      }
+      },
     },
     size: {
       get: function () {
@@ -2658,7 +2658,7 @@
       set: function (a) {
         this.width = a.width
         this.height = a.height
-      }
+      },
     },
     center: {
       get: function () {
@@ -2667,7 +2667,7 @@
       set: function (a) {
         this.x = a.x - this.width / 2
         this.y = a.y - this.height / 2
-      }
+      },
     },
     centerX: {
       get: function () {
@@ -2675,7 +2675,7 @@
       },
       set: function (a) {
         this.x = a - this.width / 2
-      }
+      },
     },
     centerY: {
       get: function () {
@@ -2683,8 +2683,8 @@
       },
       set: function (a) {
         this.y = a - this.height / 2
-      }
-    }
+      },
+    },
   })
   N.prototype.isEmpty = N.prototype.wA
   N.prototype.isReal = N.prototype.s
@@ -3793,7 +3793,7 @@
         d + h * f - k * l,
         e + h * l + k * f,
         d + a * Math.cos(c),
-        e + a * Math.sin(c)
+        e + a * Math.sin(c),
       ]
     },
     Bq: function (a, b, c, d, e, f, g) {
@@ -3864,7 +3864,7 @@
     Qe: new $a(),
     an: new $a(),
     Th: new $a(),
-    Uh: 0
+    Uh: 0,
   }
   L.za = L.jB
   function rd(a) {
@@ -4944,13 +4944,13 @@
       get: function () {
         ie(this)
         return this.al
-      }
+      },
     },
     flattenedLengths: {
       get: function () {
         ie(this)
         return this.hn
-      }
+      },
     },
     flattenedTotalLength: {
       get: function () {
@@ -4968,7 +4968,7 @@
           this.jn = a
         }
         return a
-      }
+      },
     },
     type: {
       get: function () {
@@ -4976,7 +4976,7 @@
       },
       set: function (a) {
         this.qa !== a && (this.v && va(this, a), (this.qa = a), (this.ra = !0))
-      }
+      },
     },
     startX: {
       get: function () {
@@ -4984,7 +4984,7 @@
       },
       set: function (a) {
         this.dd !== a && (this.v && va(this, a), (this.dd = a), (this.ra = !0))
-      }
+      },
     },
     startY: {
       get: function () {
@@ -4992,7 +4992,7 @@
       },
       set: function (a) {
         this.ed !== a && (this.v && va(this, a), (this.ed = a), (this.ra = !0))
-      }
+      },
     },
     endX: {
       get: function () {
@@ -5000,7 +5000,7 @@
       },
       set: function (a) {
         this.hc !== a && (this.v && va(this, a), (this.hc = a), (this.ra = !0))
-      }
+      },
     },
     endY: {
       get: function () {
@@ -5008,7 +5008,7 @@
       },
       set: function (a) {
         this.oc !== a && (this.v && va(this, a), (this.oc = a), (this.ra = !0))
-      }
+      },
     },
     figures: {
       get: function () {
@@ -5016,7 +5016,7 @@
       },
       set: function (a) {
         this.Jj !== a && (this.v && va(this, a), (this.Jj = a), (this.ra = !0))
-      }
+      },
     },
     spot1: {
       get: function () {
@@ -5025,7 +5025,7 @@
       set: function (a) {
         this.v && va(this, a)
         this.nf = a.H()
-      }
+      },
     },
     spot2: {
       get: function () {
@@ -5034,7 +5034,7 @@
       set: function (a) {
         this.v && va(this, a)
         this.pf = a.H()
-      }
+      },
     },
     defaultStretch: {
       get: function () {
@@ -5043,14 +5043,14 @@
       set: function (a) {
         this.v && va(this, a)
         this.Rf = a
-      }
+      },
     },
     bounds: {
       get: function () {
         this.bw() && this.computeBounds()
         return this.Br
-      }
-    }
+      },
+    },
   })
   rd.prototype.setSpots = rd.prototype.Wm
   rd.prototype.add = rd.prototype.add
@@ -5229,7 +5229,7 @@
       set: function (a) {
         this.v && va(this, a)
         this.es = a
-      }
+      },
     },
     isShadowed: {
       get: function () {
@@ -5238,7 +5238,7 @@
       set: function (a) {
         this.v && va(this, a)
         this.ks = a
-      }
+      },
     },
     startX: {
       get: function () {
@@ -5248,7 +5248,7 @@
         this.v && va(this, a)
         this.dd = a
         this.ra = !0
-      }
+      },
     },
     startY: {
       get: function () {
@@ -5258,7 +5258,7 @@
         this.v && va(this, a)
         this.ed = a
         this.ra = !0
-      }
+      },
     },
     segments: {
       get: function () {
@@ -5268,8 +5268,8 @@
         this.v && va(this, a)
         this.bm = a
         this.ra = !0
-      }
-    }
+      },
+    },
   })
   je.prototype.add = je.prototype.add
   je.prototype.equalsApprox = je.prototype.Oa
@@ -5584,7 +5584,7 @@
       },
       set: function (a) {
         this.Oj !== a && ((this.Oj = a), (this.ra = !0))
-      }
+      },
     },
     type: {
       get: function () {
@@ -5594,7 +5594,7 @@
         this.v && va(this, a)
         this.qa = a
         this.ra = !0
-      }
+      },
     },
     endX: {
       get: function () {
@@ -5604,7 +5604,7 @@
         this.v && va(this, a)
         this.hc = a
         this.ra = !0
-      }
+      },
     },
     endY: {
       get: function () {
@@ -5614,7 +5614,7 @@
         this.v && va(this, a)
         this.oc = a
         this.ra = !0
-      }
+      },
     },
     point1X: {
       get: function () {
@@ -5624,7 +5624,7 @@
         this.v && va(this, a)
         this.Ce = a
         this.ra = !0
-      }
+      },
     },
     point1Y: {
       get: function () {
@@ -5634,7 +5634,7 @@
         this.v && va(this, a)
         this.Qi = a
         this.ra = !0
-      }
+      },
     },
     point2X: {
       get: function () {
@@ -5644,7 +5644,7 @@
         this.v && va(this, a)
         this.Ri = a
         this.ra = !0
-      }
+      },
     },
     point2Y: {
       get: function () {
@@ -5654,7 +5654,7 @@
         this.v && va(this, a)
         this.ph = a
         this.ra = !0
-      }
+      },
     },
     centerX: {
       get: function () {
@@ -5664,7 +5664,7 @@
         this.v && va(this, a)
         this.Ce = a
         this.ra = !0
-      }
+      },
     },
     centerY: {
       get: function () {
@@ -5674,7 +5674,7 @@
         this.v && va(this, a)
         this.Qi = a
         this.ra = !0
-      }
+      },
     },
     radiusX: {
       get: function () {
@@ -5685,7 +5685,7 @@
         this.v && va(this, a)
         this.Ri = a
         this.ra = !0
-      }
+      },
     },
     radiusY: {
       get: function () {
@@ -5696,7 +5696,7 @@
         this.v && va(this, a)
         this.ph = a
         this.ra = !0
-      }
+      },
     },
     startAngle: {
       get: function () {
@@ -5704,7 +5704,7 @@
       },
       set: function (a) {
         this.hc !== a && (this.v && va(this, a), (a %= 360), 0 > a && (a += 360), (this.hc = a), (this.ra = !0))
-      }
+      },
     },
     sweepAngle: {
       get: function () {
@@ -5716,7 +5716,7 @@
         ;-360 > a && (a = -360)
         this.oc = a
         this.ra = !0
-      }
+      },
     },
     isClockwiseArc: {
       get: function () {
@@ -5726,7 +5726,7 @@
         this.v && va(this, a)
         this.el = a
         this.ra = !0
-      }
+      },
     },
     isLargeArc: {
       get: function () {
@@ -5736,7 +5736,7 @@
         this.v && va(this, a)
         this.Ll = a
         this.ra = !0
-      }
+      },
     },
     xAxisRotation: {
       get: function () {
@@ -5748,8 +5748,8 @@
         this.v && va(this, a)
         this.Ce = a
         this.ra = !0
-      }
-    }
+      },
+    },
   })
   ke.prototype.equalsApprox = ke.prototype.Oa
   var Zd = new D(ke, 'Move', 0),
@@ -5836,7 +5836,7 @@
       },
       set: function (a) {
         this.B = a
-      }
+      },
     },
     viewPoint: {
       get: function () {
@@ -5844,7 +5844,7 @@
       },
       set: function (a) {
         this.tv.assign(a)
-      }
+      },
     },
     documentPoint: {
       get: function () {
@@ -5852,7 +5852,7 @@
       },
       set: function (a) {
         this.Fu.assign(a)
-      }
+      },
     },
     modifiers: {
       get: function () {
@@ -5860,7 +5860,7 @@
       },
       set: function (a) {
         this.vs = a
-      }
+      },
     },
     button: {
       get: function () {
@@ -5879,7 +5879,7 @@
             case 2:
               this.buttons = 2
           }
-      }
+      },
     },
     buttons: {
       get: function () {
@@ -5887,7 +5887,7 @@
       },
       set: function (a) {
         this.ur = a
-      }
+      },
     },
     key: {
       get: function () {
@@ -5895,7 +5895,7 @@
       },
       set: function (a) {
         this.Ci = a
-      }
+      },
     },
     down: {
       get: function () {
@@ -5903,7 +5903,7 @@
       },
       set: function (a) {
         this.Nr = a
-      }
+      },
     },
     up: {
       get: function () {
@@ -5911,7 +5911,7 @@
       },
       set: function (a) {
         this.pt = a
-      }
+      },
     },
     clickCount: {
       get: function () {
@@ -5919,7 +5919,7 @@
       },
       set: function (a) {
         this.wr = a
-      }
+      },
     },
     delta: {
       get: function () {
@@ -5927,7 +5927,7 @@
       },
       set: function (a) {
         this.Kr = a
-      }
+      },
     },
     isMultiTouch: {
       get: function () {
@@ -5935,7 +5935,7 @@
       },
       set: function (a) {
         this.hs = a
-      }
+      },
     },
     handled: {
       get: function () {
@@ -5943,7 +5943,7 @@
       },
       set: function (a) {
         this.Xr = a
-      }
+      },
     },
     bubbles: {
       get: function () {
@@ -5951,7 +5951,7 @@
       },
       set: function (a) {
         this.Og = a
-      }
+      },
     },
     event: {
       get: function () {
@@ -5959,7 +5959,7 @@
       },
       set: function (a) {
         this.Sr = a
-      }
+      },
     },
     isTouchEvent: {
       get: function () {
@@ -5968,7 +5968,7 @@
         return a && b instanceof a
           ? !0
           : (a = x.PointerEvent) && b instanceof a && ('touch' === b.pointerType || 'pen' === b.pointerType)
-      }
+      },
     },
     timestamp: {
       get: function () {
@@ -5976,7 +5976,7 @@
       },
       set: function (a) {
         this.kt = a
-      }
+      },
     },
     targetDiagram: {
       get: function () {
@@ -5984,7 +5984,7 @@
       },
       set: function (a) {
         this.jt = a
-      }
+      },
     },
     targetObject: {
       get: function () {
@@ -5992,7 +5992,7 @@
       },
       set: function (a) {
         this.qd = a
-      }
+      },
     },
     control: {
       get: function () {
@@ -6000,7 +6000,7 @@
       },
       set: function (a) {
         this.modifiers = a ? this.modifiers | 1 : this.modifiers & -2
-      }
+      },
     },
     shift: {
       get: function () {
@@ -6008,7 +6008,7 @@
       },
       set: function (a) {
         this.modifiers = a ? this.modifiers | 4 : this.modifiers & -5
-      }
+      },
     },
     alt: {
       get: function () {
@@ -6016,7 +6016,7 @@
       },
       set: function (a) {
         this.modifiers = a ? this.modifiers | 2 : this.modifiers & -3
-      }
+      },
     },
     meta: {
       get: function () {
@@ -6024,7 +6024,7 @@
       },
       set: function (a) {
         this.modifiers = a ? this.modifiers | 8 : this.modifiers & -9
-      }
+      },
     },
     left: {
       get: function () {
@@ -6036,7 +6036,7 @@
       },
       set: function (a) {
         this.buttons = a ? this.buttons | 1 : this.buttons & -2
-      }
+      },
     },
     right: {
       get: function () {
@@ -6048,7 +6048,7 @@
       },
       set: function (a) {
         this.buttons = a ? this.buttons | 2 : this.buttons & -3
-      }
+      },
     },
     middle: {
       get: function () {
@@ -6060,8 +6060,8 @@
       },
       set: function (a) {
         this.buttons = a ? this.buttons | 4 : this.buttons & -5
-      }
-    }
+      },
+    },
   })
   me.prototype.getMultiTouchDocumentPoint = me.prototype.kA
   me.prototype.getMultiTouchViewPoint = me.prototype.Eq
@@ -6092,7 +6092,7 @@
       },
       set: function (a) {
         this.B = a
-      }
+      },
     },
     name: {
       get: function () {
@@ -6100,7 +6100,7 @@
       },
       set: function (a) {
         this.oa = a
-      }
+      },
     },
     subject: {
       get: function () {
@@ -6108,7 +6108,7 @@
       },
       set: function (a) {
         this.ht = a
-      }
+      },
     },
     parameter: {
       get: function () {
@@ -6116,8 +6116,8 @@
       },
       set: function (a) {
         this.Fs = a
-      }
-    }
+      },
+    },
   })
   ve.className = 'DiagramEvent'
   function we() {
@@ -6196,7 +6196,7 @@
       },
       set: function (a) {
         this.cc = a
-      }
+      },
     },
     diagram: {
       get: function () {
@@ -6204,7 +6204,7 @@
       },
       set: function (a) {
         this.B = a
-      }
+      },
     },
     change: {
       get: function () {
@@ -6212,7 +6212,7 @@
       },
       set: function (a) {
         this.tn = a
-      }
+      },
     },
     modelChange: {
       get: function () {
@@ -6220,7 +6220,7 @@
       },
       set: function (a) {
         this.us = a
-      }
+      },
     },
     propertyName: {
       get: function () {
@@ -6228,12 +6228,12 @@
       },
       set: function (a) {
         this.gf = a
-      }
+      },
     },
     isTransactionFinished: {
       get: function () {
         return this.tn === ye && ('CommittedTransaction' === this.gf || 'FinishedUndo' === this.gf || 'FinishedRedo' === this.gf)
-      }
+      },
     },
     object: {
       get: function () {
@@ -6241,7 +6241,7 @@
       },
       set: function (a) {
         this.ip = a
-      }
+      },
     },
     oldValue: {
       get: function () {
@@ -6249,7 +6249,7 @@
       },
       set: function (a) {
         this.kp = a
-      }
+      },
     },
     oldParam: {
       get: function () {
@@ -6257,7 +6257,7 @@
       },
       set: function (a) {
         this.jp = a
-      }
+      },
     },
     newValue: {
       get: function () {
@@ -6265,7 +6265,7 @@
       },
       set: function (a) {
         this.cp = a
-      }
+      },
     },
     newParam: {
       get: function () {
@@ -6273,8 +6273,8 @@
       },
       set: function (a) {
         this.bp = a
-      }
-    }
+      },
+    },
   })
   we.prototype.redo = we.prototype.redo
   we.prototype.canRedo = we.prototype.canRedo
@@ -6360,7 +6360,7 @@
     changes: {
       get: function () {
         return this.u
-      }
+      },
     },
     name: {
       get: function () {
@@ -6368,7 +6368,7 @@
       },
       set: function (a) {
         this.oa = a
-      }
+      },
     },
     isComplete: {
       get: function () {
@@ -6376,8 +6376,8 @@
       },
       set: function (a) {
         this.l = a
-      }
-    }
+      },
+    },
   })
   Be.prototype.optimize = Be.prototype.iw
   Be.prototype.redo = Be.prototype.redo
@@ -6589,7 +6589,7 @@
     models: {
       get: function () {
         return this.cv.iterator
-      }
+      },
     },
     isEnabled: {
       get: function () {
@@ -6597,27 +6597,27 @@
       },
       set: function (a) {
         this.nd = a
-      }
+      },
     },
     transactionToUndo: {
       get: function () {
         return 0 <= this.historyIndex && this.historyIndex <= this.history.count - 1 ? this.history.J(this.historyIndex) : null
-      }
+      },
     },
     transactionToRedo: {
       get: function () {
         return this.historyIndex < this.history.count - 1 ? this.history.J(this.historyIndex + 1) : null
-      }
+      },
     },
     isUndoingRedoing: {
       get: function () {
         return this.se
-      }
+      },
     },
     history: {
       get: function () {
         return this.I
-      }
+      },
     },
     maxHistoryLength: {
       get: function () {
@@ -6625,27 +6625,27 @@
       },
       set: function (a) {
         this.u = a
-      }
+      },
     },
     historyIndex: {
       get: function () {
         return this.Xd
-      }
+      },
     },
     currentTransaction: {
       get: function () {
         return this.Hr
-      }
+      },
     },
     transactionLevel: {
       get: function () {
         return this.Yi
-      }
+      },
     },
     isInTransaction: {
       get: function () {
         return 0 < this.Yi
-      }
+      },
     },
     checksTransactionLevel: {
       get: function () {
@@ -6653,12 +6653,12 @@
       },
       set: function (a) {
         this.l = a
-      }
+      },
     },
     nestedTransactionNames: {
       get: function () {
         return this.ye
-      }
+      },
     },
     isPendingClear: {
       get: function () {
@@ -6666,7 +6666,7 @@
       },
       set: function (a) {
         this.Wu = a
-      }
+      },
     },
     isPendingUnmodified: {
       get: function () {
@@ -6674,7 +6674,7 @@
       },
       set: function (a) {
         this.Xu = a
-      }
+      },
     },
     isInternalTransaction: {
       get: function () {
@@ -6682,13 +6682,13 @@
       },
       set: function (a) {
         this.Tu = a
-      }
+      },
     },
     isJustDiscarded: {
       get: function () {
         return this.fs
-      }
-    }
+      },
+    },
   })
   Ce.prototype.handleChanged = Ce.prototype.Wv
   Ce.prototype.redo = Ce.prototype.redo
@@ -7046,7 +7046,7 @@
       },
       set: function (a) {
         a instanceof R && (this.B = a)
-      }
+      },
     },
     name: {
       get: function () {
@@ -7054,7 +7054,7 @@
       },
       set: function (a) {
         this.oa = a
-      }
+      },
     },
     isEnabled: {
       get: function () {
@@ -7062,7 +7062,7 @@
       },
       set: function (a) {
         this.nd = a
-      }
+      },
     },
     isActive: {
       get: function () {
@@ -7070,7 +7070,7 @@
       },
       set: function (a) {
         this.Tc = a
-      }
+      },
     },
     transactionResult: {
       get: function () {
@@ -7078,8 +7078,8 @@
       },
       set: function (a) {
         this.ax = a
-      }
-    }
+      },
+    },
   })
   Ee.prototype.stopTransaction = Ee.prototype.Ig
   Ee.prototype.startTransaction = Ee.prototype.va
@@ -7334,7 +7334,7 @@
       },
       set: function (a) {
         this.La = a
-      }
+      },
     },
     gestureBehavior: {
       get: function () {
@@ -7342,7 +7342,7 @@
       },
       set: function (a) {
         this.I = a
-      }
+      },
     },
     currentToolTip: {
       get: function () {
@@ -7351,22 +7351,22 @@
       set: function (a) {
         this.l = a
         this.Gr = null !== a && a instanceof Je ? a.adornedPart : null
-      }
+      },
     },
     mouseDownTools: {
       get: function () {
         return this.Cc
-      }
+      },
     },
     mouseMoveTools: {
       get: function () {
         return this.Uc
-      }
+      },
     },
     mouseUpTools: {
       get: function () {
         return this.Od
-      }
+      },
     },
     hoverDelay: {
       get: function () {
@@ -7374,7 +7374,7 @@
       },
       set: function (a) {
         this.Ka = a
-      }
+      },
     },
     holdDelay: {
       get: function () {
@@ -7382,7 +7382,7 @@
       },
       set: function (a) {
         this.T = a
-      }
+      },
     },
     dragSize: {
       get: function () {
@@ -7390,7 +7390,7 @@
       },
       set: function (a) {
         this.u = a.H()
-      }
+      },
     },
     toolTipDuration: {
       get: function () {
@@ -7398,8 +7398,8 @@
       },
       set: function (a) {
         this.eb = a
-      }
-    }
+      },
+    },
   })
   Pa.prototype.replaceStandardTool = Pa.prototype.Ya
   var Ie = new D(Pa, 'WheelScroll', 0),
@@ -8113,7 +8113,7 @@
       },
       set: function (a) {
         this.Uc = a
-      }
+      },
     },
     copiesEffectiveCollection: {
       get: function () {
@@ -8121,7 +8121,7 @@
       },
       set: function (a) {
         this.I = a
-      }
+      },
     },
     dragOptions: {
       get: function () {
@@ -8129,7 +8129,7 @@
       },
       set: function (a) {
         this.La = a
-      }
+      },
     },
     isGridSnapEnabled: {
       get: function () {
@@ -8137,7 +8137,7 @@
       },
       set: function (a) {
         this.dragOptions.isGridSnapEnabled = a
-      }
+      },
     },
     isComplexRoutingRealtime: {
       get: function () {
@@ -8145,7 +8145,7 @@
       },
       set: function (a) {
         this.Cc = a
-      }
+      },
     },
     isGridSnapRealtime: {
       get: function () {
@@ -8153,7 +8153,7 @@
       },
       set: function (a) {
         this.dragOptions.isGridSnapRealtime = a
-      }
+      },
     },
     gridSnapCellSize: {
       get: function () {
@@ -8161,7 +8161,7 @@
       },
       set: function (a) {
         this.dragOptions.gridSnapCellSize.w(a) || ((a = a.H()), (this.dragOptions.gridSnapCellSize = a))
-      }
+      },
     },
     gridSnapCellSpot: {
       get: function () {
@@ -8169,7 +8169,7 @@
       },
       set: function (a) {
         this.dragOptions.gridSnapCellSpot.w(a) || ((a = a.H()), (this.dragOptions.gridSnapCellSpot = a))
-      }
+      },
     },
     gridSnapOrigin: {
       get: function () {
@@ -8177,7 +8177,7 @@
       },
       set: function (a) {
         this.dragOptions.gridSnapOrigin.w(a) || ((a = a.H()), (this.dragOptions.gridSnapOrigin = a))
-      }
+      },
     },
     dragsLink: {
       get: function () {
@@ -8185,7 +8185,7 @@
       },
       set: function (a) {
         this.dragOptions.dragsLink = a
-      }
+      },
     },
     dragsTree: {
       get: function () {
@@ -8193,7 +8193,7 @@
       },
       set: function (a) {
         this.dragOptions.dragsTree = a
-      }
+      },
     },
     copyCursor: {
       get: function () {
@@ -8201,7 +8201,7 @@
       },
       set: function (a) {
         this.T = a
-      }
+      },
     },
     moveCursor: {
       get: function () {
@@ -8209,7 +8209,7 @@
       },
       set: function (a) {
         this.Vh = a
-      }
+      },
     },
     nodropCursor: {
       get: function () {
@@ -8217,7 +8217,7 @@
       },
       set: function (a) {
         this.Wh = a
-      }
+      },
     },
     currentPart: {
       get: function () {
@@ -8225,7 +8225,7 @@
       },
       set: function (a) {
         this.Ka = a
-      }
+      },
     },
     copiedParts: {
       get: function () {
@@ -8233,7 +8233,7 @@
       },
       set: function (a) {
         this.u = a
-      }
+      },
     },
     draggedParts: {
       get: function () {
@@ -8241,12 +8241,12 @@
       },
       set: function (a) {
         this.eb = a
-      }
+      },
     },
     draggingParts: {
       get: function () {
         return null !== this.copiedParts ? this.copiedParts.Jf() : null !== this.draggedParts ? this.draggedParts.Jf() : this.hr
-      }
+      },
     },
     draggedLink: {
       get: function () {
@@ -8254,7 +8254,7 @@
       },
       set: function (a) {
         this.diagram.draggedLink = a
-      }
+      },
     },
     isDragOutStarted: {
       get: function () {
@@ -8262,7 +8262,7 @@
       },
       set: function (a) {
         this.Od = a
-      }
+      },
     },
     startPoint: {
       get: function () {
@@ -8270,7 +8270,7 @@
       },
       set: function (a) {
         this.ft.w(a) || this.ft.assign(a)
-      }
+      },
     },
     delay: {
       get: function () {
@@ -8278,8 +8278,8 @@
       },
       set: function (a) {
         this.pl = a
-      }
-    }
+      },
+    },
   })
   Ve.prototype.getDraggingSource = Ve.prototype.jA
   var jf = null,
@@ -8600,7 +8600,7 @@
       },
       set: function (a) {
         0 <= a && (this.Wh = a)
-      }
+      },
     },
     isUnconnectedLinkValid: {
       get: function () {
@@ -8608,7 +8608,7 @@
       },
       set: function (a) {
         this.La = a
-      }
+      },
     },
     linkingCursor: {
       get: function () {
@@ -8616,7 +8616,7 @@
       },
       set: function (a) {
         this.ni = a
-      }
+      },
     },
     temporaryLink: {
       get: function () {
@@ -8624,7 +8624,7 @@
       },
       set: function (a) {
         this.Zw = a
-      }
+      },
     },
     temporaryFromNode: {
       get: function () {
@@ -8632,7 +8632,7 @@
       },
       set: function (a) {
         if ((this.Yw = a)) this.l = a.port
-      }
+      },
     },
     temporaryFromPort: {
       get: function () {
@@ -8648,7 +8648,7 @@
           }
         }
         this.l = a
-      }
+      },
     },
     temporaryToNode: {
       get: function () {
@@ -8656,7 +8656,7 @@
       },
       set: function (a) {
         if ((this.$w = a)) this.u = a.port
-      }
+      },
     },
     temporaryToPort: {
       get: function () {
@@ -8672,7 +8672,7 @@
           }
         }
         this.u = a
-      }
+      },
     },
     originalLink: {
       get: function () {
@@ -8680,7 +8680,7 @@
       },
       set: function (a) {
         this.Uc = a
-      }
+      },
     },
     originalFromNode: {
       get: function () {
@@ -8688,7 +8688,7 @@
       },
       set: function (a) {
         this.eb = a
-      }
+      },
     },
     originalFromPort: {
       get: function () {
@@ -8696,7 +8696,7 @@
       },
       set: function (a) {
         this.Cc = a
-      }
+      },
     },
     originalToNode: {
       get: function () {
@@ -8704,7 +8704,7 @@
       },
       set: function (a) {
         this.Od = a
-      }
+      },
     },
     originalToPort: {
       get: function () {
@@ -8712,7 +8712,7 @@
       },
       set: function (a) {
         this.Vh = a
-      }
+      },
     },
     isForwards: {
       get: function () {
@@ -8720,12 +8720,12 @@
       },
       set: function (a) {
         this.Ka = a
-      }
+      },
     },
     validPortsCache: {
       get: function () {
         return this.bz
-      }
+      },
     },
     targetPort: {
       get: function () {
@@ -8733,7 +8733,7 @@
       },
       set: function (a) {
         this.Xw = a
-      }
+      },
     },
     linkValidation: {
       get: function () {
@@ -8741,7 +8741,7 @@
       },
       set: function (a) {
         this.Hi = a
-      }
+      },
     },
     portTargeted: {
       get: function () {
@@ -8749,8 +8749,8 @@
       },
       set: function (a) {
         this.hr = a
-      }
-    }
+      },
+    },
   })
   Jf.className = 'LinkingBaseTool'
   function Vf() {
@@ -8912,7 +8912,7 @@
       },
       set: function (a) {
         this.T = a
-      }
+      },
     },
     archetypeLabelNodeData: {
       get: function () {
@@ -8920,7 +8920,7 @@
       },
       set: function (a) {
         this.I = a
-      }
+      },
     },
     direction: {
       get: function () {
@@ -8928,7 +8928,7 @@
       },
       set: function (a) {
         this.K = a
-      }
+      },
     },
     startObject: {
       get: function () {
@@ -8936,8 +8936,8 @@
       },
       set: function (a) {
         this.bn = a
-      }
-    }
+      },
+    },
   })
   var Wf = new D(Vf, 'Either', 0),
     Xf = new D(Vf, 'ForwardsOnly', 0),
@@ -9142,7 +9142,7 @@
       },
       set: function (a) {
         this.T = a
-      }
+      },
     },
     toHandleArchetype: {
       get: function () {
@@ -9150,7 +9150,7 @@
       },
       set: function (a) {
         this.bn = a
-      }
+      },
     },
     handle: {
       get: function () {
@@ -9159,8 +9159,8 @@
       set: function (a) {
         if (null !== a && !(a.part instanceof Je)) throw Error('new handle is not in an Adornment: ' + a)
         this.I = a
-      }
-    }
+      },
+    },
   })
   bf.className = 'RelinkingTool'
   Na(
@@ -9474,7 +9474,7 @@
       },
       set: function (a) {
         this.u = a
-      }
+      },
     },
     midHandleArchetype: {
       get: function () {
@@ -9482,7 +9482,7 @@
       },
       set: function (a) {
         this.I = a
-      }
+      },
     },
     handle: {
       get: function () {
@@ -9491,12 +9491,12 @@
       set: function (a) {
         if (null !== a && !(a.part instanceof Je)) throw Error('new handle is not in an Adornment: ' + a)
         this.l = a
-      }
+      },
     },
     adornedLink: {
       get: function () {
         return this.tu
-      }
+      },
     },
     resegmentingDistance: {
       get: function () {
@@ -9504,18 +9504,18 @@
       },
       set: function (a) {
         this.T = a
-      }
+      },
     },
     originalPoint: {
       get: function () {
         return this.Ex
-      }
+      },
     },
     originalPoints: {
       get: function () {
         return this.Es
-      }
-    }
+      },
+    },
   })
   bg.prototype.setReshapingBehavior = bg.prototype.Um
   bg.prototype.getReshapingBehavior = bg.prototype.Uv
@@ -9868,7 +9868,7 @@
       },
       set: function (a) {
         this.u = a
-      }
+      },
     },
     handle: {
       get: function () {
@@ -9877,7 +9877,7 @@
       set: function (a) {
         if (null !== a && !(a.part instanceof Je)) throw Error('new handle is not in an Adornment: ' + a)
         this.l = a
-      }
+      },
     },
     adornedObject: {
       get: function () {
@@ -9886,7 +9886,7 @@
       set: function (a) {
         if (null !== a && a.part instanceof Je) throw Error('new handle must not be in an Adornment: ' + a)
         this.ie = a
-      }
+      },
     },
     minSize: {
       get: function () {
@@ -9900,7 +9900,7 @@
           isNaN(a) && (a = 0)
           this.eg.h(b, a)
         }
-      }
+      },
     },
     maxSize: {
       get: function () {
@@ -9914,7 +9914,7 @@
           isNaN(a) && (a = Infinity)
           this.dg.h(b, a)
         }
-      }
+      },
     },
     cellSize: {
       get: function () {
@@ -9922,7 +9922,7 @@
       },
       set: function (a) {
         this.Pg.w(a) || this.Pg.assign(a)
-      }
+      },
     },
     isGridSnapEnabled: {
       get: function () {
@@ -9930,7 +9930,7 @@
       },
       set: function (a) {
         this.I = a
-      }
+      },
     },
     dragsMembers: {
       get: function () {
@@ -9938,7 +9938,7 @@
       },
       set: function (a) {
         this.T = a
-      }
+      },
     },
     oppositePoint: {
       get: function () {
@@ -9946,18 +9946,18 @@
       },
       set: function (a) {
         this.Ds.w(a) || this.Ds.assign(a)
-      }
+      },
     },
     originalDesiredSize: {
       get: function () {
         return this.Bx
-      }
+      },
     },
     originalLocation: {
       get: function () {
         return this.lp
-      }
-    }
+      },
+    },
   })
   vg.className = 'ResizingTool'
   Na(
@@ -10145,7 +10145,7 @@
       },
       set: function (a) {
         this.u = a
-      }
+      },
     },
     handle: {
       get: function () {
@@ -10154,7 +10154,7 @@
       set: function (a) {
         if (null !== a && !(a.part instanceof Je)) throw Error('new handle is not in an Adornment: ' + a)
         this.l = a
-      }
+      },
     },
     adornedObject: {
       get: function () {
@@ -10163,7 +10163,7 @@
       set: function (a) {
         if (null !== a && a.part instanceof Je) throw Error('new handle must not be in an Adornment: ' + a)
         this.ie = a
-      }
+      },
     },
     snapAngleMultiple: {
       get: function () {
@@ -10171,7 +10171,7 @@
       },
       set: function (a) {
         this.La = a
-      }
+      },
     },
     snapAngleEpsilon: {
       get: function () {
@@ -10179,12 +10179,12 @@
       },
       set: function (a) {
         this.Ka = a
-      }
+      },
     },
     originalAngle: {
       get: function () {
         return this.Ax
-      }
+      },
     },
     rotationPoint: {
       get: function () {
@@ -10192,7 +10192,7 @@
       },
       set: function (a) {
         this.Ms = a.copy()
-      }
+      },
     },
     handleAngle: {
       get: function () {
@@ -10200,7 +10200,7 @@
       },
       set: function (a) {
         this.I = a
-      }
+      },
     },
     handleDistance: {
       get: function () {
@@ -10208,8 +10208,8 @@
       },
       set: function (a) {
         this.T = a
-      }
-    }
+      },
+    },
   })
   Cg.className = 'RotatingTool'
   Na(
@@ -10362,7 +10362,7 @@
       },
       set: function (a) {
         this.Aj = a
-      }
+      },
     },
     isDoubleClick: {
       get: function () {
@@ -10370,7 +10370,7 @@
       },
       set: function (a) {
         this.u = a
-      }
+      },
     },
     isGridSnapEnabled: {
       get: function () {
@@ -10378,8 +10378,8 @@
       },
       set: function (a) {
         this.l = a
-      }
-    }
+      },
+    },
   })
   Fg.className = 'ClickCreatingTool'
   function Hg() {
@@ -10484,7 +10484,7 @@
       },
       set: function (a) {
         this.pl = a
-      }
+      },
     },
     isPartialInclusion: {
       get: function () {
@@ -10492,7 +10492,7 @@
       },
       set: function (a) {
         this.u = a
-      }
+      },
     },
     box: {
       get: function () {
@@ -10500,8 +10500,8 @@
       },
       set: function (a) {
         this.l = a
-      }
-    }
+      },
+    },
   })
   Hg.className = 'DragSelectingTool'
   function Ig() {
@@ -10574,13 +10574,13 @@
       },
       set: function (a) {
         this.Og = a
-      }
+      },
     },
     originalPosition: {
       get: function () {
         return this.gv
-      }
-    }
+      },
+    },
   })
   Ig.className = 'PanningTool'
   Na(
@@ -10638,7 +10638,7 @@
       },
       set: function (a) {
         this.I = a
-      }
+      },
     },
     show: {
       get: function () {
@@ -10646,7 +10646,7 @@
       },
       set: function (a) {
         this.u !== a && (this.u = a)
-      }
+      },
     },
     hide: {
       get: function () {
@@ -10654,7 +10654,7 @@
       },
       set: function (a) {
         this.l !== a && (this.l = a)
-      }
+      },
     },
     valueFunction: {
       get: function () {
@@ -10662,8 +10662,8 @@
       },
       set: function (a) {
         this.T = a
-      }
-    }
+      },
+    },
   })
   Te.className = 'HTMLInfo'
   function Jg(a, b, c) {
@@ -11058,7 +11058,7 @@
       set: function (a) {
         this.l = a
         this.zu = a instanceof Je ? a.adornedPart : null
-      }
+      },
     },
     defaultTouchContextMenu: {
       get: function () {
@@ -11068,7 +11068,7 @@
       set: function (a) {
         null === a && (Qg = !0)
         Mg = a
-      }
+      },
     },
     currentObject: {
       get: function () {
@@ -11076,13 +11076,13 @@
       },
       set: function (a) {
         this.u = a
-      }
+      },
     },
     mouseDownPoint: {
       get: function () {
         return this.yx
-      }
-    }
+      },
+    },
   })
   var Mg = null,
     Qg = !1,
@@ -11333,7 +11333,7 @@
       },
       set: function (a) {
         this.La = a
-      }
+      },
     },
     currentTextEditor: {
       get: function () {
@@ -11341,7 +11341,7 @@
       },
       set: function (a) {
         this.u = a
-      }
+      },
     },
     defaultTextEditor: {
       get: function () {
@@ -11349,7 +11349,7 @@
       },
       set: function (a) {
         this.l = a
-      }
+      },
     },
     starting: {
       get: function () {
@@ -11357,7 +11357,7 @@
       },
       set: function (a) {
         this.Ka = a
-      }
+      },
     },
     textValidation: {
       get: function () {
@@ -11365,7 +11365,7 @@
       },
       set: function (a) {
         this.Wi = a
-      }
+      },
     },
     minimumEditorScale: {
       get: function () {
@@ -11373,7 +11373,7 @@
       },
       set: function (a) {
         this.I = a
-      }
+      },
     },
     selectsTextOnActivate: {
       get: function () {
@@ -11381,7 +11381,7 @@
       },
       set: function (a) {
         this.T = a
-      }
+      },
     },
     state: {
       get: function () {
@@ -11389,8 +11389,8 @@
       },
       set: function (a) {
         this.ia !== a && (this.ia = a)
-      }
-    }
+      },
+    },
   })
   Vg.prototype.measureTemporaryTextBlock = Vg.prototype.Iy
   var kh = new D(Vg, 'LostFocus', 0),
@@ -11685,7 +11685,7 @@
     animationReasons: {
       get: function () {
         return this.Re
-      }
+      },
     },
     isEnabled: {
       get: function () {
@@ -11696,7 +11696,7 @@
           this.yj.each(function (a) {
             a.isAnimating || Infinity !== a.runCount || a.start()
           })
-      }
+      },
     },
     duration: {
       get: function () {
@@ -11705,17 +11705,17 @@
       set: function (a) {
         1 > a && wa(a, '>= 1', mh, 'duration')
         this.Xg = a
-      }
+      },
     },
     isAnimating: {
       get: function () {
         return this.jc
-      }
+      },
     },
     isTicking: {
       get: function () {
         return this.ls
-      }
+      },
     },
     isInitial: {
       get: function () {
@@ -11723,17 +11723,17 @@
       },
       set: function (a) {
         this.yi = a
-      }
+      },
     },
     defaultAnimation: {
       get: function () {
         return this.Rd
-      }
+      },
     },
     activeAnimations: {
       get: function () {
         return this.yj
-      }
+      },
     },
     initialAnimationStyle: {
       get: function () {
@@ -11741,8 +11741,8 @@
       },
       set: function (a) {
         this.Al = a
-      }
-    }
+      },
+    },
   })
   mh.prototype.stopAnimation = mh.prototype.Bc
   var Vh = null,
@@ -12007,7 +12007,7 @@
       set: function (a) {
         1 > a && wa(a, '>= 1', qh, 'duration')
         this.Xg = a
-      }
+      },
     },
     reversible: {
       get: function () {
@@ -12015,7 +12015,7 @@
       },
       set: function (a) {
         this.Ap = a
-      }
+      },
     },
     runCount: {
       get: function () {
@@ -12023,7 +12023,7 @@
       },
       set: function (a) {
         0 < a ? (this.jv = a) : B('Animation.runCount value must be a positive integer.')
-      }
+      },
     },
     finished: {
       get: function () {
@@ -12031,7 +12031,7 @@
       },
       set: function (a) {
         this.Xn !== a && (this.Xn = a)
-      }
+      },
     },
     easing: {
       get: function () {
@@ -12039,7 +12039,7 @@
       },
       set: function (a) {
         this.Hu = a
-      }
+      },
     },
     isViewportUnconstrained: {
       get: function () {
@@ -12047,13 +12047,13 @@
       },
       set: function (a) {
         this.l = a
-      }
+      },
     },
     isAnimating: {
       get: function () {
         return this.jc
-      }
-    }
+      },
+    },
   })
   qh.prototype.getTemporaryState = qh.prototype.nA
   qh.prototype.stop = qh.prototype.stop
@@ -12121,7 +12121,7 @@
       },
       set: function (a) {
         this.gf = a
-      }
+      },
     },
     animationSettings: {
       get: function () {
@@ -12129,7 +12129,7 @@
       },
       set: function (a) {
         this.bl = a
-      }
+      },
     },
     startCondition: {
       get: function () {
@@ -12137,8 +12137,8 @@
       },
       set: function (a) {
         this.Yp = a
-      }
-    }
+      },
+    },
   })
   var fi = new D(ei, 'Default', 1),
     gi = new D(ei, 'Immediate', 2),
@@ -12473,17 +12473,17 @@
     parts: {
       get: function () {
         return this.Ea.iterator
-      }
+      },
     },
     partsBackwards: {
       get: function () {
         return this.Ea.iteratorBackwards
-      }
+      },
     },
     diagram: {
       get: function () {
         return this.B
-      }
+      },
     },
     name: {
       get: function () {
@@ -12500,7 +12500,7 @@
           this.g('name', b, a)
           for (a = this.Ea.iterator; a.next(); ) a.value.layerName = this.oa
         }
-      }
+      },
     },
     opacity: {
       get: function () {
@@ -12514,7 +12514,7 @@
           this.g('opacity', b, a),
           (a = this.diagram),
           null !== a && a.M())
-      }
+      },
     },
     isTemporary: {
       get: function () {
@@ -12523,7 +12523,7 @@
       set: function (a) {
         var b = this.u
         b !== a && ((this.u = a), (this.isInDocumentBounds = !1), this.g('isTemporary', b, a))
-      }
+      },
     },
     visible: {
       get: function () {
@@ -12538,7 +12538,7 @@
           a = this.diagram
           null !== a && a.M()
         }
-      }
+      },
     },
     pickable: {
       get: function () {
@@ -12547,7 +12547,7 @@
       set: function (a) {
         var b = this.Oi
         b !== a && ((this.Oi = a), this.g('pickable', b, a))
-      }
+      },
     },
     isInDocumentBounds: {
       get: function () {
@@ -12555,7 +12555,7 @@
       },
       set: function (a) {
         this.l !== a && ((this.l = a), null !== this.diagram && this.diagram.Pa())
-      }
+      },
     },
     allowCopy: {
       get: function () {
@@ -12564,7 +12564,7 @@
       set: function (a) {
         var b = this.Zh
         b !== a && ((this.Zh = a), this.g('allowCopy', b, a))
-      }
+      },
     },
     allowDelete: {
       get: function () {
@@ -12573,7 +12573,7 @@
       set: function (a) {
         var b = this.$h
         b !== a && ((this.$h = a), this.g('allowDelete', b, a))
-      }
+      },
     },
     allowTextEdit: {
       get: function () {
@@ -12582,7 +12582,7 @@
       set: function (a) {
         var b = this.ii
         b !== a && ((this.ii = a), this.g('allowTextEdit', b, a))
-      }
+      },
     },
     allowGroup: {
       get: function () {
@@ -12591,7 +12591,7 @@
       set: function (a) {
         var b = this.ai
         b !== a && ((this.ai = a), this.g('allowGroup', b, a))
-      }
+      },
     },
     allowUngroup: {
       get: function () {
@@ -12600,7 +12600,7 @@
       set: function (a) {
         var b = this.ji
         b !== a && ((this.ji = a), this.g('allowUngroup', b, a))
-      }
+      },
     },
     allowLink: {
       get: function () {
@@ -12609,7 +12609,7 @@
       set: function (a) {
         var b = this.bi
         b !== a && ((this.bi = a), this.g('allowLink', b, a))
-      }
+      },
     },
     allowRelink: {
       get: function () {
@@ -12618,7 +12618,7 @@
       set: function (a) {
         var b = this.di
         b !== a && ((this.di = a), this.g('allowRelink', b, a))
-      }
+      },
     },
     allowMove: {
       get: function () {
@@ -12627,7 +12627,7 @@
       set: function (a) {
         var b = this.ci
         b !== a && ((this.ci = a), this.g('allowMove', b, a))
-      }
+      },
     },
     allowReshape: {
       get: function () {
@@ -12636,7 +12636,7 @@
       set: function (a) {
         var b = this.ei
         b !== a && ((this.ei = a), this.g('allowReshape', b, a))
-      }
+      },
     },
     allowResize: {
       get: function () {
@@ -12645,7 +12645,7 @@
       set: function (a) {
         var b = this.fi
         b !== a && ((this.fi = a), this.g('allowResize', b, a))
-      }
+      },
     },
     allowRotate: {
       get: function () {
@@ -12654,7 +12654,7 @@
       set: function (a) {
         var b = this.gi
         b !== a && ((this.gi = a), this.g('allowRotate', b, a))
-      }
+      },
     },
     allowSelect: {
       get: function () {
@@ -12663,8 +12663,8 @@
       set: function (a) {
         var b = this.hi
         b !== a && ((this.hi = a), this.g('allowSelect', b, a))
-      }
-    }
+      },
+    },
   })
   ji.prototype.findObjectsNear = ji.prototype.Dg
   ji.prototype.findObjectsIn = ji.prototype.yf
@@ -16288,17 +16288,17 @@
             this.redraw()
           }
         }
-      }
+      },
     },
     Wx: {
       get: function () {
         return this.Yo
-      }
+      },
     },
     pj: {
       get: function () {
         return this.qe
-      }
+      },
     },
     draggedLink: {
       get: function () {
@@ -16306,7 +16306,7 @@
       },
       set: function (a) {
         this.Or !== a && ((this.Or = a), null !== a && ((this.Bs = a.fromPort), (this.Cs = a.toPort)))
-      }
+      },
     },
     Jy: {
       get: function () {
@@ -16314,7 +16314,7 @@
       },
       set: function (a) {
         this.Bs = a
-      }
+      },
     },
     Ky: {
       get: function () {
@@ -16322,17 +16322,17 @@
       },
       set: function (a) {
         this.Cs = a
-      }
+      },
     },
     animationManager: {
       get: function () {
         return this.Vc
-      }
+      },
     },
     undoManager: {
       get: function () {
         return this.cc.undoManager
-      }
+      },
     },
     skipsUndoManager: {
       get: function () {
@@ -16341,7 +16341,7 @@
       set: function (a) {
         this.ug = a
         this.cc.skipsUndoManager = a
-      }
+      },
     },
     delaysLayout: {
       get: function () {
@@ -16349,7 +16349,7 @@
       },
       set: function (a) {
         this.Jr = a
-      }
+      },
     },
     opacity: {
       get: function () {
@@ -16358,7 +16358,7 @@
       set: function (a) {
         var b = this.hb
         b !== a && ((0 > a || 1 < a) && wa(a, '0 <= value <= 1', R, 'opacity'), (this.hb = a), this.g('opacity', b, a), this.M())
-      }
+      },
     },
     validCycle: {
       get: function () {
@@ -16367,12 +16367,12 @@
       set: function (a) {
         var b = this.qt
         b !== a && ((this.qt = a), this.g('validCycle', b, a))
-      }
+      },
     },
     layers: {
       get: function () {
         return this.Ma.iterator
-      }
+      },
     },
     isModelReadOnly: {
       get: function () {
@@ -16382,7 +16382,7 @@
       set: function (a) {
         var b = this.cc
         null !== b && (b.isReadOnly = a)
-      }
+      },
     },
     isReadOnly: {
       get: function () {
@@ -16391,7 +16391,7 @@
       set: function (a) {
         var b = this.Zf
         b !== a && ((this.Zf = a), this.g('isReadOnly', b, a))
-      }
+      },
     },
     isEnabled: {
       get: function () {
@@ -16400,7 +16400,7 @@
       set: function (a) {
         var b = this.nd
         b !== a && ((this.nd = a), this.g('isEnabled', b, a))
-      }
+      },
     },
     allowClipboard: {
       get: function () {
@@ -16409,7 +16409,7 @@
       set: function (a) {
         var b = this.jr
         b !== a && ((this.jr = a), this.g('allowClipboard', b, a))
-      }
+      },
     },
     allowCopy: {
       get: function () {
@@ -16418,7 +16418,7 @@
       set: function (a) {
         var b = this.Zh
         b !== a && ((this.Zh = a), this.g('allowCopy', b, a))
-      }
+      },
     },
     allowDelete: {
       get: function () {
@@ -16427,7 +16427,7 @@
       set: function (a) {
         var b = this.$h
         b !== a && ((this.$h = a), this.g('allowDelete', b, a))
-      }
+      },
     },
     allowDragOut: {
       get: function () {
@@ -16436,7 +16436,7 @@
       set: function (a) {
         var b = this.kr
         b !== a && ((this.kr = a), this.g('allowDragOut', b, a))
-      }
+      },
     },
     allowDrop: {
       get: function () {
@@ -16445,7 +16445,7 @@
       set: function (a) {
         var b = this.lr
         b !== a && ((this.lr = a), this.g('allowDrop', b, a))
-      }
+      },
     },
     allowTextEdit: {
       get: function () {
@@ -16454,7 +16454,7 @@
       set: function (a) {
         var b = this.ii
         b !== a && ((this.ii = a), this.g('allowTextEdit', b, a))
-      }
+      },
     },
     allowGroup: {
       get: function () {
@@ -16463,7 +16463,7 @@
       set: function (a) {
         var b = this.ai
         b !== a && ((this.ai = a), this.g('allowGroup', b, a))
-      }
+      },
     },
     allowUngroup: {
       get: function () {
@@ -16472,7 +16472,7 @@
       set: function (a) {
         var b = this.ji
         b !== a && ((this.ji = a), this.g('allowUngroup', b, a))
-      }
+      },
     },
     allowInsert: {
       get: function () {
@@ -16481,7 +16481,7 @@
       set: function (a) {
         var b = this.nr
         b !== a && ((this.nr = a), this.g('allowInsert', b, a))
-      }
+      },
     },
     allowLink: {
       get: function () {
@@ -16490,7 +16490,7 @@
       set: function (a) {
         var b = this.bi
         b !== a && ((this.bi = a), this.g('allowLink', b, a))
-      }
+      },
     },
     allowRelink: {
       get: function () {
@@ -16499,7 +16499,7 @@
       set: function (a) {
         var b = this.di
         b !== a && ((this.di = a), this.g('allowRelink', b, a))
-      }
+      },
     },
     allowMove: {
       get: function () {
@@ -16508,7 +16508,7 @@
       set: function (a) {
         var b = this.ci
         b !== a && ((this.ci = a), this.g('allowMove', b, a))
-      }
+      },
     },
     allowReshape: {
       get: function () {
@@ -16517,7 +16517,7 @@
       set: function (a) {
         var b = this.ei
         b !== a && ((this.ei = a), this.g('allowReshape', b, a))
-      }
+      },
     },
     allowResize: {
       get: function () {
@@ -16526,7 +16526,7 @@
       set: function (a) {
         var b = this.fi
         b !== a && ((this.fi = a), this.g('allowResize', b, a))
-      }
+      },
     },
     allowRotate: {
       get: function () {
@@ -16535,7 +16535,7 @@
       set: function (a) {
         var b = this.gi
         b !== a && ((this.gi = a), this.g('allowRotate', b, a))
-      }
+      },
     },
     allowSelect: {
       get: function () {
@@ -16544,7 +16544,7 @@
       set: function (a) {
         var b = this.hi
         b !== a && ((this.hi = a), this.g('allowSelect', b, a))
-      }
+      },
     },
     allowUndo: {
       get: function () {
@@ -16553,7 +16553,7 @@
       set: function (a) {
         var b = this.pr
         b !== a && ((this.pr = a), this.g('allowUndo', b, a))
-      }
+      },
     },
     allowZoom: {
       get: function () {
@@ -16562,7 +16562,7 @@
       set: function (a) {
         var b = this.rr
         b !== a && ((this.rr = a), this.g('allowZoom', b, a))
-      }
+      },
     },
     hasVerticalScrollbar: {
       get: function () {
@@ -16571,7 +16571,7 @@
       set: function (a) {
         var b = this.wl
         b !== a && ((this.wl = a), Zi(this), this.M(), this.g('hasVerticalScrollbar', b, a), Wi(this, !1))
-      }
+      },
     },
     hasHorizontalScrollbar: {
       get: function () {
@@ -16580,7 +16580,7 @@
       set: function (a) {
         var b = this.vl
         b !== a && ((this.vl = a), Zi(this), this.M(), this.g('hasHorizontalScrollbar', b, a), Wi(this, !1))
-      }
+      },
     },
     allowHorizontalScroll: {
       get: function () {
@@ -16589,7 +16589,7 @@
       set: function (a) {
         var b = this.mr
         b !== a && ((this.mr = a), this.g('allowHorizontalScroll', b, a), Wi(this, !1))
-      }
+      },
     },
     allowVerticalScroll: {
       get: function () {
@@ -16598,7 +16598,7 @@
       set: function (a) {
         var b = this.qr
         b !== a && ((this.qr = a), this.g('allowVerticalScroll', b, a), Wi(this, !1))
-      }
+      },
     },
     scrollHorizontalLineChange: {
       get: function () {
@@ -16608,7 +16608,7 @@
         var b = this.Ts
         b !== a &&
           (0 > a && wa(a, '>= 0', R, 'scrollHorizontalLineChange'), (this.Ts = a), this.g('scrollHorizontalLineChange', b, a))
-      }
+      },
     },
     scrollVerticalLineChange: {
       get: function () {
@@ -16618,7 +16618,7 @@
         var b = this.Xs
         b !== a &&
           (0 > a && wa(a, '>= 0', R, 'scrollVerticalLineChange'), (this.Xs = a), this.g('scrollVerticalLineChange', b, a))
-      }
+      },
     },
     lastInput: {
       get: function () {
@@ -16626,7 +16626,7 @@
       },
       set: function (a) {
         this.gh = a
-      }
+      },
     },
     previousInput: {
       get: function () {
@@ -16634,7 +16634,7 @@
       },
       set: function (a) {
         this.pd = a
-      }
+      },
     },
     firstInput: {
       get: function () {
@@ -16642,7 +16642,7 @@
       },
       set: function (a) {
         this.Vf = a
-      }
+      },
     },
     currentCursor: {
       get: function () {
@@ -16667,7 +16667,7 @@
                 b.style.cursor === d && ((b.style.cursor = a), (c.style.cursor = a))))
           }
         }
-      }
+      },
     },
     defaultCursor: {
       get: function () {
@@ -16677,7 +16677,7 @@
         '' === a && (a = 'auto')
         var b = this.Mn
         b !== a && ((this.Mn = a), this.g('defaultCursor', b, a))
-      }
+      },
     },
     click: {
       get: function () {
@@ -16686,7 +16686,7 @@
       set: function (a) {
         var b = this.Of
         b !== a && ((this.Of = a), this.g('click', b, a))
-      }
+      },
     },
     doubleClick: {
       get: function () {
@@ -16695,7 +16695,7 @@
       set: function (a) {
         var b = this.Tf
         b !== a && ((this.Tf = a), this.g('doubleClick', b, a))
-      }
+      },
     },
     contextClick: {
       get: function () {
@@ -16704,7 +16704,7 @@
       set: function (a) {
         var b = this.Pf
         b !== a && ((this.Pf = a), this.g('contextClick', b, a))
-      }
+      },
     },
     mouseOver: {
       get: function () {
@@ -16713,7 +16713,7 @@
       set: function (a) {
         var b = this.kg
         b !== a && ((this.kg = a), this.g('mouseOver', b, a))
-      }
+      },
     },
     mouseHover: {
       get: function () {
@@ -16722,7 +16722,7 @@
       set: function (a) {
         var b = this.ig
         b !== a && ((this.ig = a), this.g('mouseHover', b, a))
-      }
+      },
     },
     mouseHold: {
       get: function () {
@@ -16731,7 +16731,7 @@
       set: function (a) {
         var b = this.hg
         b !== a && ((this.hg = a), this.g('mouseHold', b, a))
-      }
+      },
     },
     mouseDragOver: {
       get: function () {
@@ -16740,7 +16740,7 @@
       set: function (a) {
         var b = this.ws
         b !== a && ((this.ws = a), this.g('mouseDragOver', b, a))
-      }
+      },
     },
     mouseDrop: {
       get: function () {
@@ -16749,7 +16749,7 @@
       set: function (a) {
         var b = this.fg
         b !== a && ((this.fg = a), this.g('mouseDrop', b, a))
-      }
+      },
     },
     handlesDragDropForTopLevelParts: {
       get: function () {
@@ -16758,7 +16758,7 @@
       set: function (a) {
         var b = this.Yr
         b !== a && ((this.Yr = a), this.g('handlesDragDropForTopLevelParts', b, a))
-      }
+      },
     },
     mouseEnter: {
       get: function () {
@@ -16767,7 +16767,7 @@
       set: function (a) {
         var b = this.gg
         b !== a && ((this.gg = a), this.g('mouseEnter', b, a))
-      }
+      },
     },
     mouseLeave: {
       get: function () {
@@ -16776,7 +16776,7 @@
       set: function (a) {
         var b = this.jg
         b !== a && ((this.jg = a), this.g('mouseLeave', b, a))
-      }
+      },
     },
     toolTip: {
       get: function () {
@@ -16785,7 +16785,7 @@
       set: function (a) {
         var b = this.vg
         b !== a && ((this.vg = a), this.g('toolTip', b, a))
-      }
+      },
     },
     contextMenu: {
       get: function () {
@@ -16794,7 +16794,7 @@
       set: function (a) {
         var b = this.Qf
         b !== a && ((this.Qf = a), this.g('contextMenu', b, a))
-      }
+      },
     },
     commandHandler: {
       get: function () {
@@ -16802,7 +16802,7 @@
       },
       set: function (a) {
         this.xr !== a && ((this.xr = a), a.ee(this))
-      }
+      },
     },
     toolManager: {
       get: function () {
@@ -16810,7 +16810,7 @@
       },
       set: function (a) {
         this.mt !== a && ((this.mt = a), (a.diagram = this))
-      }
+      },
     },
     defaultTool: {
       get: function () {
@@ -16819,7 +16819,7 @@
       set: function (a) {
         var b = this.Ir
         b !== a && ((this.Ir = a), (a.diagram = this), this.currentTool === b && (this.currentTool = a))
-      }
+      },
     },
     currentTool: {
       get: function () {
@@ -16830,12 +16830,12 @@
         null !== b && (b.isActive && b.doDeactivate(), b.cancelWaitAfter(), b.doStop())
         null === a && (a = this.defaultTool)
         null !== a && ((this.Fr = a), (a.diagram = this), a.doStart())
-      }
+      },
     },
     selection: {
       get: function () {
         return this.lv
-      }
+      },
     },
     maxSelectionCount: {
       get: function () {
@@ -16856,7 +16856,7 @@
               this.R('ChangedSelection', this.selection)
             }
           } else wa(a, '>= 0', R, 'maxSelectionCount')
-      }
+      },
     },
     nodeSelectionAdornmentTemplate: {
       get: function () {
@@ -16865,7 +16865,7 @@
       set: function (a) {
         var b = this.fp
         b !== a && ((this.fp = a), this.g('nodeSelectionAdornmentTemplate', b, a))
-      }
+      },
     },
     groupSelectionAdornmentTemplate: {
       get: function () {
@@ -16874,7 +16874,7 @@
       set: function (a) {
         var b = this.mo
         b !== a && ((this.mo = a), this.g('groupSelectionAdornmentTemplate', b, a))
-      }
+      },
     },
     linkSelectionAdornmentTemplate: {
       get: function () {
@@ -16883,12 +16883,12 @@
       set: function (a) {
         var b = this.Go
         b !== a && ((this.Go = a), this.g('linkSelectionAdornmentTemplate', b, a))
-      }
+      },
     },
     highlighteds: {
       get: function () {
         return this.Ou
-      }
+      },
     },
     isModified: {
       get: function () {
@@ -16902,7 +16902,7 @@
           !a && b.isEnabled && (this.Xd = b.historyIndex)
           a || Yj(this)
         }
-      }
+      },
     },
     model: {
       get: function () {
@@ -16946,7 +16946,7 @@
           this.Sb || this.M()
           null !== b && a.undoManager.copyProperties(b.undoManager)
         }
-      }
+      },
     },
     Z: {
       get: function () {
@@ -16954,12 +16954,12 @@
       },
       set: function (a) {
         this.Yu = a
-      }
+      },
     },
     Vt: {
       get: function () {
         return this.wx
-      }
+      },
     },
     skipsModelSourceBindings: {
       get: function () {
@@ -16967,7 +16967,7 @@
       },
       set: function (a) {
         this.mv = a
-      }
+      },
     },
     ju: {
       get: function () {
@@ -16975,7 +16975,7 @@
       },
       set: function (a) {
         this.dt = a
-      }
+      },
     },
     nodeTemplate: {
       get: function () {
@@ -16984,7 +16984,7 @@
       set: function (a) {
         var b = this.df.G('')
         b !== a && (this.df.add('', a), this.g('nodeTemplate', b, a), this.undoManager.isUndoingRedoing || this.Md())
-      }
+      },
     },
     nodeTemplateMap: {
       get: function () {
@@ -16993,7 +16993,7 @@
       set: function (a) {
         var b = this.df
         b !== a && ((this.df = a), this.g('nodeTemplateMap', b, a), this.undoManager.isUndoingRedoing || this.Md())
-      }
+      },
     },
     groupTemplate: {
       get: function () {
@@ -17002,7 +17002,7 @@
       set: function (a) {
         var b = this.eh.G('')
         b !== a && (this.eh.add('', a), this.g('groupTemplate', b, a), this.undoManager.isUndoingRedoing || this.Md())
-      }
+      },
     },
     groupTemplateMap: {
       get: function () {
@@ -17011,7 +17011,7 @@
       set: function (a) {
         var b = this.eh
         b !== a && ((this.eh = a), this.g('groupTemplateMap', b, a), this.undoManager.isUndoingRedoing || this.Md())
-      }
+      },
     },
     linkTemplate: {
       get: function () {
@@ -17020,7 +17020,7 @@
       set: function (a) {
         var b = this.ag.G('')
         b !== a && (this.ag.add('', a), this.g('linkTemplate', b, a), this.undoManager.isUndoingRedoing || this.Md())
-      }
+      },
     },
     linkTemplateMap: {
       get: function () {
@@ -17029,7 +17029,7 @@
       set: function (a) {
         var b = this.ag
         b !== a && ((this.ag = a), this.g('linkTemplateMap', b, a), this.undoManager.isUndoingRedoing || this.Md())
-      }
+      },
     },
     isMouseCaptured: {
       get: function () {
@@ -17083,7 +17083,7 @@
                 this.removeEventListener(x, 'selectstart', this.preventDefault, !1),
                 this.addEventListener(b, 'wheel', this.Lk, !1)),
             (this.Uu = a)))
-      }
+      },
     },
     position: {
       get: function () {
@@ -17101,7 +17101,7 @@
           if (!this.Sb) this.onViewportBoundsChanged(c, this.viewportBounds, this.Aa, !1)
         }
         J.free(b)
-      }
+      },
     },
     initialPosition: {
       get: function () {
@@ -17109,7 +17109,7 @@
       },
       set: function (a) {
         this.$r.w(a) || (this.$r = a.H())
-      }
+      },
     },
     initialScale: {
       get: function () {
@@ -17117,7 +17117,7 @@
       },
       set: function (a) {
         this.bs !== a && (this.bs = a)
-      }
+      },
     },
     grid: {
       get: function () {
@@ -17138,7 +17138,7 @@
           this.M()
           this.g('grid', b, a)
         }
-      }
+      },
     },
     viewportBounds: {
       get: function () {
@@ -17147,7 +17147,7 @@
           c = this.Aa
         a.h(b.x, b.y, Math.max(this.ya, 0) / c, Math.max(this.xa, 0) / c)
         return a
-      }
+      },
     },
     viewSize: {
       get: function () {
@@ -17156,7 +17156,7 @@
       set: function (a) {
         var b = this.viewSize
         b.w(a) || ((this.qm = a = a.H()), (this.ya = a.width), (this.xa = a.height), this.Pa(), this.g('viewSize', b, a))
-      }
+      },
     },
     fixedBounds: {
       get: function () {
@@ -17170,7 +17170,7 @@
           (this.Vr = a = a.H()),
           this.Pa(),
           this.g('fixedBounds', b, a))
-      }
+      },
     },
     scrollMargin: {
       get: function () {
@@ -17180,7 +17180,7 @@
         'number' === typeof a && (a = new kc(a))
         var b = this.Si
         b.w(a) || ((this.Si = a = a.H()), this.g('scrollMargin', b, a), this.Uq())
-      }
+      },
     },
     scrollMode: {
       get: function () {
@@ -17189,7 +17189,7 @@
       set: function (a) {
         var b = this.Ti
         b !== a && ((this.Ti = a), a === Xh && Wi(this, !1), this.g('scrollMode', b, a), this.M())
-      }
+      },
     },
     scrollsPageOnFocus: {
       get: function () {
@@ -17198,7 +17198,7 @@
       set: function (a) {
         var b = this.Ys
         b !== a && ((this.Ys = a), this.g('scrollsPageOnFocus', b, a))
-      }
+      },
     },
     positionComputation: {
       get: function () {
@@ -17207,7 +17207,7 @@
       set: function (a) {
         var b = this.Ks
         b !== a && ((this.Ks = a), Wi(this, !1), this.g('positionComputation', b, a))
-      }
+      },
     },
     scaleComputation: {
       get: function () {
@@ -17216,12 +17216,12 @@
       set: function (a) {
         var b = this.Rs
         b !== a && ((this.Rs = a), Wj(this, this.scale, this.scale), this.g('scaleComputation', b, a))
-      }
+      },
     },
     documentBounds: {
       get: function () {
         return this.On
-      }
+      },
     },
     isVirtualized: {
       get: function () {
@@ -17230,7 +17230,7 @@
       set: function (a) {
         var b = this.ns
         b !== a && ((this.ns = a), this.g('isVirtualized', b, a))
-      }
+      },
     },
     scale: {
       get: function () {
@@ -17239,7 +17239,7 @@
       set: function (a) {
         var b = this.Aa
         b !== a && Wj(this, b, a)
-      }
+      },
     },
     defaultScale: {
       get: function () {
@@ -17247,7 +17247,7 @@
       },
       set: function (a) {
         this.Nn = a
-      }
+      },
     },
     autoScale: {
       get: function () {
@@ -17256,7 +17256,7 @@
       set: function (a) {
         var b = this.Ng
         b !== a && ((this.Ng = a), this.g('autoScale', b, a), a !== Jh && Wi(this, !1))
-      }
+      },
     },
     initialAutoScale: {
       get: function () {
@@ -17265,7 +17265,7 @@
       set: function (a) {
         var b = this.Xf
         b !== a && ((this.Xf = a), this.g('initialAutoScale', b, a))
-      }
+      },
     },
     initialViewportSpot: {
       get: function () {
@@ -17275,7 +17275,7 @@
         var b = this.cs
         b !== a &&
           (a.kb() || B('initialViewportSpot must be a specific Spot: ' + a), (this.cs = a), this.g('initialViewportSpot', b, a))
-      }
+      },
     },
     initialDocumentSpot: {
       get: function () {
@@ -17285,7 +17285,7 @@
         var b = this.Zr
         b !== a &&
           (a.kb() || B('initialViewportSpot must be a specific Spot: ' + a), (this.Zr = a), this.g('initialDocumentSpot', b, a))
-      }
+      },
     },
     minScale: {
       get: function () {
@@ -17295,7 +17295,7 @@
         var b = this.ts
         b !== a &&
           (0 < a ? ((this.ts = a), this.g('minScale', b, a), a > this.scale && (this.scale = a)) : wa(a, '> 0', R, 'minScale'))
-      }
+      },
     },
     maxScale: {
       get: function () {
@@ -17305,7 +17305,7 @@
         var b = this.rs
         b !== a &&
           (0 < a ? ((this.rs = a), this.g('maxScale', b, a), a < this.scale && (this.scale = a)) : wa(a, '> 0', R, 'maxScale'))
-      }
+      },
     },
     zoomPoint: {
       get: function () {
@@ -17313,7 +17313,7 @@
       },
       set: function (a) {
         this.ut.w(a) || (this.ut = a = a.H())
-      }
+      },
     },
     contentAlignment: {
       get: function () {
@@ -17322,7 +17322,7 @@
       set: function (a) {
         var b = this.Dj
         b.w(a) || ((this.Dj = a = a.H()), this.g('contentAlignment', b, a), Wi(this, !1))
-      }
+      },
     },
     initialContentAlignment: {
       get: function () {
@@ -17331,7 +17331,7 @@
       set: function (a) {
         var b = this.po
         b.w(a) || ((this.po = a = a.H()), this.g('initialContentAlignment', b, a))
-      }
+      },
     },
     padding: {
       get: function () {
@@ -17341,7 +17341,7 @@
         'number' === typeof a && (a = new kc(a))
         var b = this.ib
         b.w(a) || ((this.ib = a = a.H()), this.Pa(), this.g('padding', b, a))
-      }
+      },
     },
     partManager: {
       get: function () {
@@ -17354,22 +17354,22 @@
           null !== b && b.ee(null),
           (this.La = a),
           a.ee(this))
-      }
+      },
     },
     nodes: {
       get: function () {
         return this.partManager.nodes.iterator
-      }
+      },
     },
     links: {
       get: function () {
         return this.partManager.links.iterator
-      }
+      },
     },
     parts: {
       get: function () {
         return this.partManager.parts.iterator
-      }
+      },
     },
     layout: {
       get: function () {
@@ -17378,7 +17378,7 @@
       set: function (a) {
         var b = this.kc
         b !== a && ((this.kc = a), (a.diagram = this), (a.group = null), (this.Mg = !0), this.g('layout', b, a), this.Db())
-      }
+      },
     },
     isTreePathToChildren: {
       get: function () {
@@ -17388,7 +17388,7 @@
         var b = this.ms
         if (b !== a && ((this.ms = a), this.g('isTreePathToChildren', b, a), !this.undoManager.isUndoingRedoing))
           for (a = this.nodes; a.next(); ) Fk(a.value)
-      }
+      },
     },
     treeCollapsePolicy: {
       get: function () {
@@ -17400,7 +17400,7 @@
           (a !== si && a !== Gk && a !== Hk && B('Unknown Diagram.treeCollapsePolicy: ' + a),
           (this.ot = a),
           this.g('treeCollapsePolicy', b, a))
-      }
+      },
     },
     Le: {
       get: function () {
@@ -17408,7 +17408,7 @@
       },
       set: function (a) {
         this.Ru = a
-      }
+      },
     },
     autoScrollInterval: {
       get: function () {
@@ -17417,7 +17417,7 @@
       set: function (a) {
         var b = this.nn
         b !== a && ((this.nn = a), this.g('autoScrollInterval', b, a))
-      }
+      },
     },
     autoScrollRegion: {
       get: function () {
@@ -17427,8 +17427,8 @@
         'number' === typeof a && (a = new kc(a))
         var b = this.pn
         b.w(a) || ((this.pn = a = a.H()), this.Pa(), this.g('autoScrollRegion', b, a))
-      }
-    }
+      },
+    },
   })
   na.Object.defineProperties(R, {
     licenseKey: {
@@ -17437,13 +17437,13 @@
       },
       set: function (a) {
         Ik.add(a)
-      }
+      },
     },
     version: {
       get: function () {
         return Jk
-      }
-    }
+      },
+    },
   })
   R.prototype.makeImageData = R.prototype.Gy
   R.prototype.makeImage = R.prototype.EA
@@ -17966,7 +17966,7 @@
       },
       set: function (a) {
         this.l = a
-      }
+      },
     },
     shifted: {
       get: function () {
@@ -17974,8 +17974,8 @@
       },
       set: function (a) {
         this.u = a
-      }
-    }
+      },
+    },
   })
   var Lk = 'DraggingInfo'
   cf.className = 'DraggingInfo'
@@ -18250,7 +18250,7 @@
           } else this.Tc(null), Sk(this), this.M()
           this.g('observed', b, a)
         }
-      }
+      },
     },
     box: {
       get: function () {
@@ -18259,7 +18259,7 @@
       set: function (a) {
         var b = this.l
         b !== a && ((this.l = a), this.remove(b), this.add(this.l), Sk(this), this.g('box', b, a))
-      }
+      },
     },
     drawsTemporaryLayers: {
       get: function () {
@@ -18267,7 +18267,7 @@
       },
       set: function (a) {
         this.T !== a && ((this.T = a), this.redraw())
-      }
+      },
     },
     drawsGrid: {
       get: function () {
@@ -18275,7 +18275,7 @@
       },
       set: function (a) {
         this.I !== a && ((this.I = a), this.redraw())
-      }
+      },
     },
     updateDelay: {
       get: function () {
@@ -18284,8 +18284,8 @@
       set: function (a) {
         0 > a && (a = 0)
         this.eb !== a && (this.eb = a)
-      }
-    }
+      },
+    },
   })
   Qk.className = 'Overview'
   function Rk() {
@@ -19073,7 +19073,7 @@
     diagram: {
       get: function () {
         return this.B
-      }
+      },
     },
     copiesClipboardData: {
       get: function () {
@@ -19081,7 +19081,7 @@
       },
       set: function (a) {
         this.u = a
-      }
+      },
     },
     copiesConnectedLinks: {
       get: function () {
@@ -19089,7 +19089,7 @@
       },
       set: function (a) {
         this.I = a
-      }
+      },
     },
     deletesConnectedLinks: {
       get: function () {
@@ -19097,7 +19097,7 @@
       },
       set: function (a) {
         this.eb = a
-      }
+      },
     },
     copiesTree: {
       get: function () {
@@ -19105,7 +19105,7 @@
       },
       set: function (a) {
         this.La = a
-      }
+      },
     },
     deletesTree: {
       get: function () {
@@ -19113,7 +19113,7 @@
       },
       set: function (a) {
         this.Tc = a
-      }
+      },
     },
     copiesParentKey: {
       get: function () {
@@ -19121,7 +19121,7 @@
       },
       set: function (a) {
         this.Ka = a
-      }
+      },
     },
     copiesGroupKey: {
       get: function () {
@@ -19129,7 +19129,7 @@
       },
       set: function (a) {
         this.T = a
-      }
+      },
     },
     archetypeGroupData: {
       get: function () {
@@ -19137,7 +19137,7 @@
       },
       set: function (a) {
         this.l = a
-      }
+      },
     },
     memberValidation: {
       get: function () {
@@ -19145,7 +19145,7 @@
       },
       set: function (a) {
         this.Ji = a
-      }
+      },
     },
     defaultScale: {
       get: function () {
@@ -19153,7 +19153,7 @@
       },
       set: function (a) {
         this.diagram.defaultScale = a
-      }
+      },
     },
     zoomFactor: {
       get: function () {
@@ -19162,7 +19162,7 @@
       set: function (a) {
         1 < a || B('zoomFactor must be larger than 1.0, not: ' + a)
         this.Od = a
-      }
+      },
     },
     isZoomToFitRestoreEnabled: {
       get: function () {
@@ -19170,7 +19170,7 @@
       },
       set: function (a) {
         this.Cc = a
-      }
+      },
     },
     scrollToPartPause: {
       get: function () {
@@ -19178,8 +19178,8 @@
       },
       set: function (a) {
         this.Uc = a
-      }
-    }
+      },
+    },
   })
   Uk.className = 'CommandHandler'
   wi = function () {
@@ -20292,7 +20292,7 @@
       set: function (a) {
         var b = this.cm
         b !== a && ((this.cm = a), this.M(), this.g('shadowVisible', b, a))
-      }
+      },
     },
     enabledChanged: {
       get: function () {
@@ -20302,7 +20302,7 @@
         el(this)
         var b = this.N.Tn
         b !== a && ((this.N.Tn = a), this.g('enabledChanged', b, a))
-      }
+      },
     },
     segmentOrientation: {
       get: function () {
@@ -20311,7 +20311,7 @@
       set: function (a) {
         var b = this.am
         b !== a && ((this.am = a), this.o(), this.g('segmentOrientation', b, a), a === ag && (this.angle = 0))
-      }
+      },
     },
     segmentIndex: {
       get: function () {
@@ -20321,7 +20321,7 @@
         a = Math.round(a)
         var b = this.Lp
         b !== a && ((this.Lp = a), this.o(), this.g('segmentIndex', b, a))
-      }
+      },
     },
     segmentFraction: {
       get: function () {
@@ -20331,7 +20331,7 @@
         isNaN(a) ? (a = 0) : 0 > a ? (a = 0) : 1 < a && (a = 1)
         var b = this.Zl
         b !== a && ((this.Zl = a), this.o(), this.g('segmentFraction', b, a))
-      }
+      },
     },
     segmentOffset: {
       get: function () {
@@ -20340,7 +20340,7 @@
       set: function (a) {
         var b = this.$l
         b.w(a) || ((this.$l = a = a.H()), this.o(), this.g('segmentOffset', b, a))
-      }
+      },
     },
     stretch: {
       get: function () {
@@ -20349,7 +20349,7 @@
       set: function (a) {
         var b = this.De
         b !== a && ((this.De = a), this.o(), this.g('stretch', b, a))
-      }
+      },
     },
     name: {
       get: function () {
@@ -20358,7 +20358,7 @@
       set: function (a) {
         var b = this.oa
         b !== a && ((this.oa = a), null !== this.part && (this.part.Xj = null), this.g('name', b, a))
-      }
+      },
     },
     opacity: {
       get: function () {
@@ -20373,7 +20373,7 @@
           (a = this.diagram),
           (b = this.part),
           null !== a && null !== b && a.M(Dj(b, b.actualBounds)))
-      }
+      },
     },
     visible: {
       get: function () {
@@ -20388,7 +20388,7 @@
           null !== b ? b.o() : this.Ef() && this.Ob(a),
           this.M(),
           Kl(this))
-      }
+      },
     },
     pickable: {
       get: function () {
@@ -20397,7 +20397,7 @@
       set: function (a) {
         var b = 0 !== (this.F & 2)
         b !== a && ((this.F ^= 2), this.g('pickable', b, a))
-      }
+      },
     },
     fromLinkableDuplicates: {
       get: function () {
@@ -20406,7 +20406,7 @@
       set: function (a) {
         var b = 0 !== (this.F & 4)
         b !== a && ((this.F ^= 4), this.g('fromLinkableDuplicates', b, a))
-      }
+      },
     },
     fromLinkableSelfNode: {
       get: function () {
@@ -20415,7 +20415,7 @@
       set: function (a) {
         var b = 0 !== (this.F & 8)
         b !== a && ((this.F ^= 8), this.g('fromLinkableSelfNode', b, a))
-      }
+      },
     },
     toLinkableDuplicates: {
       get: function () {
@@ -20424,7 +20424,7 @@
       set: function (a) {
         var b = 0 !== (this.F & 16)
         b !== a && ((this.F ^= 16), this.g('toLinkableDuplicates', b, a))
-      }
+      },
     },
     toLinkableSelfNode: {
       get: function () {
@@ -20433,7 +20433,7 @@
       set: function (a) {
         var b = 0 !== (this.F & 32)
         b !== a && ((this.F ^= 32), this.g('toLinkableSelfNode', b, a))
-      }
+      },
     },
     isPanelMain: {
       get: function () {
@@ -20442,7 +20442,7 @@
       set: function (a) {
         var b = 0 !== (this.F & 64)
         b !== a && ((this.F ^= 64), this.o(), this.g('isPanelMain', b, a))
-      }
+      },
     },
     isActionable: {
       get: function () {
@@ -20451,7 +20451,7 @@
       set: function (a) {
         var b = 0 !== (this.F & 128)
         b !== a && ((this.F ^= 128), this.g('isActionable', b, a))
-      }
+      },
     },
     areaBackground: {
       get: function () {
@@ -20465,7 +20465,7 @@
           (this.ec = a),
           this.M(),
           this.g('areaBackground', b, a))
-      }
+      },
     },
     background: {
       get: function () {
@@ -20479,7 +20479,7 @@
           (this.mb = a),
           this.M(),
           this.g('background', b, a))
-      }
+      },
     },
     part: {
       get: function () {
@@ -20491,7 +20491,7 @@
           a = a.panel
         }
         return null
-      }
+      },
     },
     svg: {
       get: function () {
@@ -20499,24 +20499,24 @@
       },
       set: function (a) {
         this.aq = a
-      }
+      },
     },
     panel: {
       get: function () {
         return this.ng
-      }
+      },
     },
     layer: {
       get: function () {
         var a = this.part
         return null !== a ? a.layer : null
-      }
+      },
     },
     diagram: {
       get: function () {
         var a = this.part
         return null !== a ? a.diagram : null
-      }
+      },
     },
     position: {
       get: function () {
@@ -20531,12 +20531,12 @@
         ;(e === b || (isNaN(e) && isNaN(b))) && (f === c || (isNaN(f) && isNaN(c)))
           ? this.iu()
           : ((a = a.copy()), this.zw(a, d) && this.g('position', d.copy(), a.copy()))
-      }
+      },
     },
     actualBounds: {
       get: function () {
         return this.xb
-      }
+      },
     },
     scale: {
       get: function () {
@@ -20549,7 +20549,7 @@
           (this.Aa = a),
           this.o(),
           this.g('scale', b, a))
-      }
+      },
     },
     angle: {
       get: function () {
@@ -20558,7 +20558,7 @@
       set: function (a) {
         var b = this.Yb
         b !== a && ((a %= 360), 0 > a && (a += 360), b !== a && ((this.Yb = a), Kl(this), this.o(), this.g('angle', b, a)))
-      }
+      },
     },
     desiredSize: {
       get: function () {
@@ -20576,7 +20576,7 @@
           this instanceof Kf && this.dc(),
           this.g('desiredSize', d, a),
           hl(this) && ((a = this.part), null !== a && (il(this, a, 'width'), il(this, a, 'height'))))
-      }
+      },
     },
     width: {
       get: function () {
@@ -20592,7 +20592,7 @@
           this instanceof Kf && this.dc(),
           this.g('desiredSize', b, a),
           hl(this) && ((a = this.part), null !== a && il(this, a, 'width')))
-      }
+      },
     },
     height: {
       get: function () {
@@ -20608,7 +20608,7 @@
           this instanceof Kf && this.dc(),
           this.g('desiredSize', b, a),
           hl(this) && ((a = this.part), null !== a && il(this, a, 'height')))
-      }
+      },
     },
     minSize: {
       get: function () {
@@ -20624,7 +20624,7 @@
           (this.eg = a),
           this.o(),
           this.g('minSize', b, a))
-      }
+      },
     },
     maxSize: {
       get: function () {
@@ -20640,17 +20640,17 @@
           (this.dg = a),
           this.o(),
           this.g('maxSize', b, a))
-      }
+      },
     },
     measuredBounds: {
       get: function () {
         return this.qc
-      }
+      },
     },
     naturalBounds: {
       get: function () {
         return this.rc
-      }
+      },
     },
     margin: {
       get: function () {
@@ -20660,19 +20660,19 @@
         'number' === typeof a && (a = new kc(a))
         var b = this.ih
         b.w(a) || ((this.ih = a = a.H()), this.o(), this.g('margin', b, a))
-      }
+      },
     },
     transform: {
       get: function () {
         ;(0 !== (this.F & 2048)) === !0 && tl(this)
         return this.sb
-      }
+      },
     },
     Fd: {
       get: function () {
         ;(0 !== (this.F & 4096)) === !0 && tl(this)
         return this.Yh
-      }
+      },
     },
     alignment: {
       get: function () {
@@ -20685,7 +20685,7 @@
           (this.yb = a = a.H()),
           Fl(this),
           this.g('alignment', b, a))
-      }
+      },
     },
     column: {
       get: function () {
@@ -20695,7 +20695,7 @@
         a = Math.round(a)
         var b = this.Qg
         b !== a && (0 > a && wa(a, '>= 0', Y, 'column'), (this.Qg = a), this.o(), this.g('column', b, a))
-      }
+      },
     },
     columnSpan: {
       get: function () {
@@ -20705,7 +20705,7 @@
         a = Math.round(a)
         var b = this.wn
         b !== a && (1 > a && wa(a, '>= 1', Y, 'columnSpan'), (this.wn = a), this.o(), this.g('columnSpan', b, a))
-      }
+      },
     },
     row: {
       get: function () {
@@ -20715,7 +20715,7 @@
         a = Math.round(a)
         var b = this.Ep
         b !== a && (0 > a && wa(a, '>= 0', Y, 'row'), (this.Ep = a), this.o(), this.g('row', b, a))
-      }
+      },
     },
     rowSpan: {
       get: function () {
@@ -20725,7 +20725,7 @@
         a = Math.round(a)
         var b = this.Fp
         b !== a && (1 > a && wa(a, '>= 1', Y, 'rowSpan'), (this.Fp = a), this.o(), this.g('rowSpan', b, a))
-      }
+      },
     },
     spanAllocation: {
       get: function () {
@@ -20734,7 +20734,7 @@
       set: function (a) {
         var b = this.Wp
         b !== a && ((this.Wp = a), this.o(), this.g('spanAllocation', b, a))
-      }
+      },
     },
     alignmentFocus: {
       get: function () {
@@ -20743,7 +20743,7 @@
       set: function (a) {
         var b = this.$k
         b.w(a) || ((this.$k = a = a.H()), this.o(), this.g('alignmentFocus', b, a))
-      }
+      },
     },
     portId: {
       get: function () {
@@ -20759,7 +20759,7 @@
           null !== a && null !== c && ((c.Mh = !0), Vl(c, this))
           this.g('portId', b, a)
         }
-      }
+      },
     },
     toSpot: {
       get: function () {
@@ -20769,7 +20769,7 @@
         this.Lc()
         var b = this.O.Bh
         b.w(a) || ((a = a.H()), (this.O.Bh = a), this.g('toSpot', b, a), Jl(this))
-      }
+      },
     },
     toEndSegmentLength: {
       get: function () {
@@ -20780,7 +20780,7 @@
         var b = this.O.zh
         b !== a &&
           (0 > a && wa(a, '>= 0', Y, 'toEndSegmentLength'), (this.O.zh = a), this.g('toEndSegmentLength', b, a), Jl(this))
-      }
+      },
     },
     toShortLength: {
       get: function () {
@@ -20790,7 +20790,7 @@
         this.Lc()
         var b = this.O.Ah
         b !== a && ((this.O.Ah = a), this.g('toShortLength', b, a), Jl(this))
-      }
+      },
     },
     toLinkable: {
       get: function () {
@@ -20800,7 +20800,7 @@
         this.Lc()
         var b = this.O.fq
         b !== a && ((this.O.fq = a), this.g('toLinkable', b, a))
-      }
+      },
     },
     toMaxLinks: {
       get: function () {
@@ -20810,7 +20810,7 @@
         this.Lc()
         var b = this.O.gq
         b !== a && (0 > a && wa(a, '>= 0', Y, 'toMaxLinks'), (this.O.gq = a), this.g('toMaxLinks', b, a))
-      }
+      },
     },
     fromSpot: {
       get: function () {
@@ -20820,7 +20820,7 @@
         this.Lc()
         var b = this.O.ah
         b.w(a) || ((a = a.H()), (this.O.ah = a), this.g('fromSpot', b, a), Jl(this))
-      }
+      },
     },
     fromEndSegmentLength: {
       get: function () {
@@ -20831,7 +20831,7 @@
         var b = this.O.Zg
         b !== a &&
           (0 > a && wa(a, '>= 0', Y, 'fromEndSegmentLength'), (this.O.Zg = a), this.g('fromEndSegmentLength', b, a), Jl(this))
-      }
+      },
     },
     fromShortLength: {
       get: function () {
@@ -20841,7 +20841,7 @@
         this.Lc()
         var b = this.O.$g
         b !== a && ((this.O.$g = a), this.g('fromShortLength', b, a), Jl(this))
-      }
+      },
     },
     fromLinkable: {
       get: function () {
@@ -20851,7 +20851,7 @@
         this.Lc()
         var b = this.O.$n
         b !== a && ((this.O.$n = a), this.g('fromLinkable', b, a))
-      }
+      },
     },
     fromMaxLinks: {
       get: function () {
@@ -20861,7 +20861,7 @@
         this.Lc()
         var b = this.O.ao
         b !== a && (0 > a && wa(a, '>= 0', Y, 'fromMaxLinks'), (this.O.ao = a), this.g('fromMaxLinks', b, a))
-      }
+      },
     },
     cursor: {
       get: function () {
@@ -20870,7 +20870,7 @@
       set: function (a) {
         var b = this.ni
         b !== a && ((this.ni = a), this.g('cursor', b, a))
-      }
+      },
     },
     click: {
       get: function () {
@@ -20880,7 +20880,7 @@
         el(this)
         var b = this.N.Of
         b !== a && ((this.N.Of = a), this.g('click', b, a))
-      }
+      },
     },
     doubleClick: {
       get: function () {
@@ -20890,7 +20890,7 @@
         el(this)
         var b = this.N.Tf
         b !== a && ((this.N.Tf = a), this.g('doubleClick', b, a))
-      }
+      },
     },
     contextClick: {
       get: function () {
@@ -20900,7 +20900,7 @@
         el(this)
         var b = this.N.Pf
         b !== a && ((this.N.Pf = a), this.g('contextClick', b, a))
-      }
+      },
     },
     mouseEnter: {
       get: function () {
@@ -20910,7 +20910,7 @@
         el(this)
         var b = this.N.gg
         b !== a && ((this.N.gg = a), this.g('mouseEnter', b, a))
-      }
+      },
     },
     mouseLeave: {
       get: function () {
@@ -20920,7 +20920,7 @@
         el(this)
         var b = this.N.jg
         b !== a && ((this.N.jg = a), this.g('mouseLeave', b, a))
-      }
+      },
     },
     mouseOver: {
       get: function () {
@@ -20930,7 +20930,7 @@
         el(this)
         var b = this.N.kg
         b !== a && ((this.N.kg = a), this.g('mouseOver', b, a))
-      }
+      },
     },
     mouseHover: {
       get: function () {
@@ -20940,7 +20940,7 @@
         el(this)
         var b = this.N.ig
         b !== a && ((this.N.ig = a), this.g('mouseHover', b, a))
-      }
+      },
     },
     mouseHold: {
       get: function () {
@@ -20950,7 +20950,7 @@
         el(this)
         var b = this.N.hg
         b !== a && ((this.N.hg = a), this.g('mouseHold', b, a))
-      }
+      },
     },
     mouseDragEnter: {
       get: function () {
@@ -20960,7 +20960,7 @@
         el(this)
         var b = this.N.Vo
         b !== a && ((this.N.Vo = a), this.g('mouseDragEnter', b, a))
-      }
+      },
     },
     mouseDragLeave: {
       get: function () {
@@ -20970,7 +20970,7 @@
         el(this)
         var b = this.N.Wo
         b !== a && ((this.N.Wo = a), this.g('mouseDragLeave', b, a))
-      }
+      },
     },
     mouseDrop: {
       get: function () {
@@ -20980,7 +20980,7 @@
         el(this)
         var b = this.N.fg
         b !== a && ((this.N.fg = a), this.g('mouseDrop', b, a))
-      }
+      },
     },
     actionDown: {
       get: function () {
@@ -20990,7 +20990,7 @@
         el(this)
         var b = this.N.dn
         b !== a && ((this.N.dn = a), this.g('actionDown', b, a))
-      }
+      },
     },
     actionMove: {
       get: function () {
@@ -21000,7 +21000,7 @@
         el(this)
         var b = this.N.en
         b !== a && ((this.N.en = a), this.g('actionMove', b, a))
-      }
+      },
     },
     actionUp: {
       get: function () {
@@ -21010,7 +21010,7 @@
         el(this)
         var b = this.N.fn
         b !== a && ((this.N.fn = a), this.g('actionUp', b, a))
-      }
+      },
     },
     actionCancel: {
       get: function () {
@@ -21020,7 +21020,7 @@
         el(this)
         var b = this.N.cn
         b !== a && ((this.N.cn = a), this.g('actionCancel', b, a))
-      }
+      },
     },
     toolTip: {
       get: function () {
@@ -21030,7 +21030,7 @@
         el(this)
         var b = this.N.vg
         b !== a && ((this.N.vg = a), this.g('toolTip', b, a))
-      }
+      },
     },
     contextMenu: {
       get: function () {
@@ -21040,8 +21040,8 @@
         el(this)
         var b = this.N.Qf
         b !== a && ((this.N.Qf = a), this.g('contextMenu', b, a))
-      }
-    }
+      },
+    },
   })
   Y.prototype.trigger = Y.prototype.Lw
   Y.prototype.setProperties = Y.prototype.Aw
@@ -21100,7 +21100,7 @@
         _buttonStrokeOver: '#9E9E9E',
         _buttonFillPressed: '#BDBDBD',
         _buttonStrokePressed: '#9E9E9E',
-        _buttonFillDisabled: '#E5E5E5'
+        _buttonFillDisabled: '#E5E5E5',
       },
       Ml(Kf, {
         name: 'ButtonBorder',
@@ -21110,7 +21110,7 @@
         parameter1: 2,
         parameter2: 2,
         fill: '#F5F5F5',
-        stroke: '#BDBDBD'
+        stroke: '#BDBDBD',
       })
     )
     b.mouseEnter = function (a, b) {
@@ -21269,7 +21269,7 @@
         fill: '#F5F5F5',
         stroke: '#F0F0F0',
         spot1: new O(0, 0, 4, 6),
-        spot2: new O(1, 1, -4, -4)
+        spot2: new O(1, 1, -4, -4),
       })
     )
   })
@@ -21303,7 +21303,7 @@
           _buttonFillOver: 'rgba(0, 0, 0, .2)',
           _buttonStrokeOver: null,
           _buttonFillPressed: 'rgba(0, 0, 0, .4)',
-          _buttonStrokePressed: null
+          _buttonStrokePressed: null,
         },
         Ml(
           Kf,
@@ -21341,7 +21341,7 @@
           strokeWidth: 2,
           stretch: td,
           geometryStretch: Bg,
-          visible: !1
+          visible: !1,
         },
         '' !== b ? new Fi('visible', b).Hy() : []
       )
@@ -21382,7 +21382,7 @@
       actionCancel: a.actionCancel,
       actionMove: a.actionMove,
       click: a.click,
-      _buttonClick: a.click
+      _buttonClick: a.click,
     })
     a.mouseEnter = null
     a.mouseLeave = null
@@ -21539,7 +21539,7 @@
       },
       set: function (a) {
         this.Ja.width = a
-      }
+      },
     },
     height: {
       get: function () {
@@ -21547,13 +21547,13 @@
       },
       set: function (a) {
         this.Ja.height = a
-      }
+      },
     },
     style: {
       get: function () {
         return this.Ja.style
-      }
-    }
+      },
+    },
   })
   Cj.className = 'SVGSurface'
   function Yl(a) {
@@ -21752,7 +21752,7 @@
       shadowOffsetX: this.shadowOffsetX,
       shadowOffsetY: this.shadowOffsetY,
       strokeStyle: this.strokeStyle,
-      textAlign: this.textAlign
+      textAlign: this.textAlign,
     })
     for (var a = [], b = 0; b < this.path.length; b++) a.push(this.path[b])
     this.stack.push(a)
@@ -22069,7 +22069,7 @@
       },
       set: function (a) {
         this.Ja.width = a
-      }
+      },
     },
     height: {
       get: function () {
@@ -22077,13 +22077,13 @@
       },
       set: function (a) {
         this.Ja.height = a
-      }
+      },
     },
     style: {
       get: function () {
         return this.Ja.style
-      }
-    }
+      },
+    },
   })
   Ek.className = 'CanvasSurface'
   function Al(a) {
@@ -22220,7 +22220,7 @@
       },
       set: function (a) {
         this.uu !== a && (this.uu = this.Y.fillStyle = a)
-      }
+      },
     },
     font: {
       get: function () {
@@ -22228,7 +22228,7 @@
       },
       set: function (a) {
         this.vu !== a && (this.vu = this.Y.font = a)
-      }
+      },
     },
     globalAlpha: {
       get: function () {
@@ -22236,7 +22236,7 @@
       },
       set: function (a) {
         this.Y.globalAlpha = a
-      }
+      },
     },
     lineCap: {
       get: function () {
@@ -22244,7 +22244,7 @@
       },
       set: function (a) {
         this.Y.lineCap = a
-      }
+      },
     },
     lineDashOffset: {
       get: function () {
@@ -22252,7 +22252,7 @@
       },
       set: function (a) {
         this.Y.lineDashOffset = a
-      }
+      },
     },
     lineJoin: {
       get: function () {
@@ -22260,7 +22260,7 @@
       },
       set: function (a) {
         this.Y.lineJoin = a
-      }
+      },
     },
     lineWidth: {
       get: function () {
@@ -22268,7 +22268,7 @@
       },
       set: function (a) {
         this.Y.lineWidth = a
-      }
+      },
     },
     miterLimit: {
       get: function () {
@@ -22276,7 +22276,7 @@
       },
       set: function (a) {
         this.Y.miterLimit = a
-      }
+      },
     },
     shadowBlur: {
       get: function () {
@@ -22284,7 +22284,7 @@
       },
       set: function (a) {
         this.Y.shadowBlur = a
-      }
+      },
     },
     shadowColor: {
       get: function () {
@@ -22292,7 +22292,7 @@
       },
       set: function (a) {
         this.Y.shadowColor = a
-      }
+      },
     },
     shadowOffsetX: {
       get: function () {
@@ -22300,7 +22300,7 @@
       },
       set: function (a) {
         this.Y.shadowOffsetX = a
-      }
+      },
     },
     shadowOffsetY: {
       get: function () {
@@ -22308,7 +22308,7 @@
       },
       set: function (a) {
         this.Y.shadowOffsetY = a
-      }
+      },
     },
     strokeStyle: {
       get: function () {
@@ -22316,7 +22316,7 @@
       },
       set: function (a) {
         this.wu !== a && (this.wu = this.Y.strokeStyle = a)
-      }
+      },
     },
     textAlign: {
       get: function () {
@@ -22324,7 +22324,7 @@
       },
       set: function (a) {
         this.Y.textAlign = a
-      }
+      },
     },
     imageSmoothingEnabled: {
       get: function () {
@@ -22332,7 +22332,7 @@
       },
       set: function (a) {
         this.Y.imageSmoothingEnabled = a
-      }
+      },
     },
     clipInsteadOfFill: {
       get: function () {
@@ -22340,8 +22340,8 @@
       },
       set: function (a) {
         this.vn = a
-      }
-    }
+      },
+    },
   })
   var bm = Object.freeze([])
   Al.className = 'CanvasSurfaceContext'
@@ -22618,7 +22618,7 @@
         this.start.nc() && (a === Cl ? (this.start = uc) : a === xl && (this.start = zc))
         this.end.nc() && (a === Cl ? (this.end = Cc) : a === xl && (this.end = zc))
         this.ke = null
-      }
+      },
     },
     color: {
       get: function () {
@@ -22628,7 +22628,7 @@
         this.v && va(this, a)
         this.fl = a
         this.ke = null
-      }
+      },
     },
     start: {
       get: function () {
@@ -22638,7 +22638,7 @@
         this.v && va(this, a)
         this.Dd = a.H()
         this.ke = null
-      }
+      },
     },
     end: {
       get: function () {
@@ -22648,7 +22648,7 @@
         this.v && va(this, a)
         this.sl = a.H()
         this.ke = null
-      }
+      },
     },
     startRadius: {
       get: function () {
@@ -22659,7 +22659,7 @@
         0 > a && wa(a, '>= zero', wl, 'startRadius')
         this.gt = a
         this.ke = null
-      }
+      },
     },
     endRadius: {
       get: function () {
@@ -22670,7 +22670,7 @@
         0 > a && wa(a, '>= zero', wl, 'endRadius')
         this.Rr = a
         this.ke = null
-      }
+      },
     },
     colorStops: {
       get: function () {
@@ -22680,7 +22680,7 @@
         this.v && va(this, a)
         this.je = a
         this.ke = null
-      }
+      },
     },
     pattern: {
       get: function () {
@@ -22690,8 +22690,8 @@
         this.v && va(this, a)
         this.Gs = a
         this.ke = null
-      }
-    }
+      },
+    },
   })
   wl.prototype.isDark = wl.prototype.Ey
   wl.prototype.darkenBy = wl.prototype.Gz
@@ -22778,13 +22778,13 @@
       },
       set: function (a) {
         this.oa = a
-      }
+      },
     },
     classType: {
       get: function () {
         return X
-      }
-    }
+      },
+    },
   })
   Ql.prototype.remeasureObject = Ql.prototype.PA
   Ql.prototype.arrangeElement = Ql.prototype.uz
@@ -25629,17 +25629,17 @@
           this.qa === X.Grid ? (this.isAtomic = !0) : this.qa === X.Table && Ym(this),
           this.o(),
           this.g('type', b, a))
-      }
+      },
     },
     elements: {
       get: function () {
         return this.W.iterator
-      }
+      },
     },
     naturalBounds: {
       get: function () {
         return this.rc
-      }
+      },
     },
     padding: {
       get: function () {
@@ -25654,7 +25654,7 @@
             0 > a.bottom && wa(a.bottom, '>= 0', X, 'padding:value.bottom'))
         var b = this.ib
         b.w(a) || ((this.ib = a = a.H()), this.o(), this.g('padding', b, a))
-      }
+      },
     },
     defaultAlignment: {
       get: function () {
@@ -25663,7 +25663,7 @@
       set: function (a) {
         var b = this.Jn
         b.w(a) || ((this.Jn = a = a.H()), this.o(), this.g('defaultAlignment', b, a))
-      }
+      },
     },
     defaultStretch: {
       get: function () {
@@ -25672,7 +25672,7 @@
       set: function (a) {
         var b = this.Rf
         b !== a && ((this.Rf = a), this.o(), this.g('defaultStretch', b, a))
-      }
+      },
     },
     defaultSeparatorPadding: {
       get: function () {
@@ -25684,7 +25684,7 @@
           var b = this.Fj
           b.w(a) || ((this.Fj = a = a.H()), this.o(), this.g('defaultSeparatorPadding', b, a))
         }
-      }
+      },
     },
     defaultRowSeparatorStroke: {
       get: function () {
@@ -25695,7 +25695,7 @@
         b !== a &&
           (null === a || 'string' === typeof a || a instanceof wl) &&
           (a instanceof wl && a.freeze(), (this.ri = a), this.M(), this.g('defaultRowSeparatorStroke', b, a))
-      }
+      },
     },
     defaultRowSeparatorStrokeWidth: {
       get: function () {
@@ -25706,7 +25706,7 @@
           var b = this.Tg
           b !== a && isFinite(a) && 0 <= a && ((this.Tg = a), this.o(), this.g('defaultRowSeparatorStrokeWidth', b, a))
         }
-      }
+      },
     },
     defaultRowSeparatorDashArray: {
       get: function () {
@@ -25733,7 +25733,7 @@
             this.g('defaultRowSeparatorDashArray', b, a)
           }
         }
-      }
+      },
     },
     defaultColumnSeparatorStroke: {
       get: function () {
@@ -25746,7 +25746,7 @@
             (null === a || 'string' === typeof a || a instanceof wl) &&
             (a instanceof wl && a.freeze(), (this.Rg = a), this.M(), this.g('defaultColumnSeparatorStroke', b, a))
         }
-      }
+      },
     },
     defaultColumnSeparatorStrokeWidth: {
       get: function () {
@@ -25757,7 +25757,7 @@
           var b = this.Sg
           b !== a && isFinite(a) && 0 <= a && ((this.Sg = a), this.o(), this.g('defaultColumnSeparatorStrokeWidth', b, a))
         }
-      }
+      },
     },
     defaultColumnSeparatorDashArray: {
       get: function () {
@@ -25784,7 +25784,7 @@
             this.g('defaultColumnSeparatorDashArray', b, a)
           }
         }
-      }
+      },
     },
     viewboxStretch: {
       get: function () {
@@ -25793,7 +25793,7 @@
       set: function (a) {
         var b = this.kq
         b !== a && ((this.kq = a), this.o(), this.g('viewboxStretch', b, a))
-      }
+      },
     },
     gridCellSize: {
       get: function () {
@@ -25809,7 +25809,7 @@
           this.M()
           this.g('gridCellSize', b, a)
         }
-      }
+      },
     },
     gridOrigin: {
       get: function () {
@@ -25825,7 +25825,7 @@
           this.M()
           this.g('gridOrigin', b, a)
         }
-      }
+      },
     },
     graduatedMin: {
       get: function () {
@@ -25838,7 +25838,7 @@
           this.o(),
           this.g('graduatedMin', b, a),
           hl(this) && ((a = this.part), null !== a && il(this, a, 'graduatedRange')))
-      }
+      },
     },
     graduatedMax: {
       get: function () {
@@ -25851,12 +25851,12 @@
           this.o(),
           this.g('graduatedMax', b, a),
           hl(this) && ((a = this.part), null !== a && il(this, a, 'graduatedRange')))
-      }
+      },
     },
     graduatedRange: {
       get: function () {
         return this.graduatedMax - this.graduatedMin
-      }
+      },
     },
     graduatedTickUnit: {
       get: function () {
@@ -25865,7 +25865,7 @@
       set: function (a) {
         var b = this.io
         b !== a && 0 < a && ((this.io = a), this.o(), this.g('graduatedTickUnit', b, a))
-      }
+      },
     },
     graduatedTickBase: {
       get: function () {
@@ -25874,7 +25874,7 @@
       set: function (a) {
         var b = this.ho
         b !== a && ((this.ho = a), this.o(), this.g('graduatedTickBase', b, a))
-      }
+      },
     },
     Mh: {
       get: function () {
@@ -25882,17 +25882,17 @@
       },
       set: function (a) {
         ;(0 !== (this.F & 8388608)) !== a && (this.F ^= 8388608)
-      }
+      },
     },
     rowCount: {
       get: function () {
         return void 0 === this.qb ? 0 : this.qb.length
-      }
+      },
     },
     columnCount: {
       get: function () {
         return void 0 === this.nb ? 0 : this.nb.length
-      }
+      },
     },
     rowSizing: {
       get: function () {
@@ -25903,7 +25903,7 @@
           var b = this.dk
           b !== a && ((this.dk = a), this.o(), this.g('rowSizing', b, a))
         }
-      }
+      },
     },
     columnSizing: {
       get: function () {
@@ -25914,7 +25914,7 @@
           var b = this.Cj
           b !== a && ((this.Cj = a), this.o(), this.g('columnSizing', b, a))
         }
-      }
+      },
     },
     topIndex: {
       get: function () {
@@ -25929,7 +25929,7 @@
             this.o(),
             this.g('topIndex', b, a))
         }
-      }
+      },
     },
     leftIndex: {
       get: function () {
@@ -25944,7 +25944,7 @@
             this.o(),
             this.g('leftIndex', b, a))
         }
-      }
+      },
     },
     data: {
       get: function () {
@@ -25968,7 +25968,7 @@
           this.g('data', b, a)
           ;(null !== d && d.undoManager.isUndoingRedoing) || (null !== a && this.Da())
         }
-      }
+      },
     },
     itemIndex: {
       get: function () {
@@ -25977,7 +25977,7 @@
       set: function (a) {
         var b = this.yo
         b !== a && ((this.yo = a), this.g('itemIndex', b, a))
-      }
+      },
     },
     itemArray: {
       get: function () {
@@ -25994,7 +25994,7 @@
           this.g('itemArray', b, a)
           ;(null !== c && c.undoManager.isUndoingRedoing) || this.bu()
         }
-      }
+      },
     },
     itemTemplate: {
       get: function () {
@@ -26012,7 +26012,7 @@
           this.g('itemTemplate', b, a),
           (a = this.diagram),
           (null !== a && a.undoManager.isUndoingRedoing) || this.bu())
-      }
+      },
     },
     itemTemplateMap: {
       get: function () {
@@ -26027,7 +26027,7 @@
           a = this.diagram
           ;(null !== a && a.undoManager.isUndoingRedoing) || this.bu()
         }
-      }
+      },
     },
     itemCategoryProperty: {
       get: function () {
@@ -26036,7 +26036,7 @@
       set: function (a) {
         var b = this.Jl
         b !== a && ((this.Jl = a), this.g('itemCategoryProperty', b, a))
-      }
+      },
     },
     isAtomic: {
       get: function () {
@@ -26045,7 +26045,7 @@
       set: function (a) {
         var b = 0 !== (this.F & 1048576)
         b !== a && ((this.F ^= 1048576), this.g('isAtomic', b, a))
-      }
+      },
     },
     isClipping: {
       get: function () {
@@ -26062,7 +26062,7 @@
           this instanceof U && (this.Za = null),
           this.o(),
           this.g('isClipping', b, a))
-      }
+      },
     },
     isOpposite: {
       get: function () {
@@ -26071,7 +26071,7 @@
       set: function (a) {
         var b = 0 !== (this.F & 33554432)
         b !== a && ((this.F ^= 33554432), this.o(), this.g('isOpposite', b, a))
-      }
+      },
     },
     isEnabled: {
       get: function () {
@@ -26086,7 +26086,7 @@
           b = this.diagram
           ;(null !== b && b.undoManager.isUndoingRedoing) || (c && jn(this, this, a))
         }
-      }
+      },
     },
     alignmentFocusName: {
       get: function () {
@@ -26095,70 +26095,70 @@
       set: function (a) {
         var b = this.Kg
         b !== a && ((this.Kg = a), this.o(), this.g('alignmentFocusName', b, a))
-      }
-    }
+      },
+    },
   })
   na.Object.defineProperties(X, {
     Position: {
       get: function () {
         return Pl.G('Position')
-      }
+      },
     },
     Horizontal: {
       get: function () {
         return Pl.G('Horizontal')
-      }
+      },
     },
     Vertical: {
       get: function () {
         return Pl.G('Vertical')
-      }
+      },
     },
     Spot: {
       get: function () {
         return Pl.G('Spot')
-      }
+      },
     },
     Auto: {
       get: function () {
         return Pl.G('Auto')
-      }
+      },
     },
     Table: {
       get: function () {
         return Pl.G('Table')
-      }
+      },
     },
     Viewbox: {
       get: function () {
         return Pl.G('Viewbox')
-      }
+      },
     },
     TableRow: {
       get: function () {
         return Pl.G('TableRow')
-      }
+      },
     },
     TableColumn: {
       get: function () {
         return Pl.G('TableColumn')
-      }
+      },
     },
     Link: {
       get: function () {
         return Pl.G('Link')
-      }
+      },
     },
     Grid: {
       get: function () {
         return Pl.G('Grid')
-      }
+      },
     },
     Graduated: {
       get: function () {
         return Pl.G('Graduated')
-      }
-    }
+      },
+    },
   })
   X.prototype.findItemPanelForData = X.prototype.py
   X.prototype.rebuildItemElements = X.prototype.bu
@@ -26337,7 +26337,7 @@
     panel: {
       get: function () {
         return this.ng
-      }
+      },
     },
     isRow: {
       get: function () {
@@ -26345,7 +26345,7 @@
       },
       set: function (a) {
         this.js = a
-      }
+      },
     },
     index: {
       get: function () {
@@ -26353,7 +26353,7 @@
       },
       set: function (a) {
         this.Qa = a
-      }
+      },
     },
     height: {
       get: function () {
@@ -26367,7 +26367,7 @@
           (this.actual = this.ha),
           null !== this.panel && this.panel.o(),
           this.Bb('height', b, a))
-      }
+      },
     },
     width: {
       get: function () {
@@ -26381,7 +26381,7 @@
           (this.actual = this.ha),
           null !== this.panel && this.panel.o(),
           this.Bb('width', b, a))
-      }
+      },
     },
     minimum: {
       get: function () {
@@ -26395,7 +26395,7 @@
           (this.actual = this.ha),
           null !== this.panel && this.panel.o(),
           this.Bb('minimum', b, a))
-      }
+      },
     },
     maximum: {
       get: function () {
@@ -26409,7 +26409,7 @@
           (this.actual = this.ha),
           null !== this.panel && this.panel.o(),
           this.Bb('maximum', b, a))
-      }
+      },
     },
     alignment: {
       get: function () {
@@ -26418,7 +26418,7 @@
       set: function (a) {
         var b = this.yb
         b.w(a) || ((this.yb = a.H()), null !== this.panel && this.panel.o(), this.Bb('alignment', b, a))
-      }
+      },
     },
     stretch: {
       get: function () {
@@ -26427,7 +26427,7 @@
       set: function (a) {
         var b = this.De
         b !== a && ((this.De = a), null !== this.panel && this.panel.o(), this.Bb('stretch', b, a))
-      }
+      },
     },
     separatorPadding: {
       get: function () {
@@ -26438,7 +26438,7 @@
         var b = this.rg
         ;(null !== a && null !== b && b.w(a)) ||
           (null !== a && (a = a.H()), (this.rg = a), null !== this.panel && this.panel.o(), this.Bb('separatorPadding', b, a))
-      }
+      },
     },
     separatorStroke: {
       get: function () {
@@ -26452,7 +26452,7 @@
           (this.Pp = a),
           null !== this.panel && this.panel.o(),
           this.Bb('separatorStroke', b, a))
-      }
+      },
     },
     separatorStrokeWidth: {
       get: function () {
@@ -26461,7 +26461,7 @@
       set: function (a) {
         var b = this.Qp
         b !== a && ((this.Qp = a), null !== this.panel && this.panel.o(), this.Bb('separatorStrokeWidth', b, a))
-      }
+      },
     },
     separatorDashArray: {
       get: function () {
@@ -26486,7 +26486,7 @@
           null !== this.panel && this.panel.M()
           this.Bb('separatorDashArray', b, a)
         }
-      }
+      },
     },
     background: {
       get: function () {
@@ -26500,7 +26500,7 @@
           (this.mb = a),
           null !== this.panel && this.panel.M(),
           this.Bb('background', b, a))
-      }
+      },
     },
     coversSeparators: {
       get: function () {
@@ -26509,7 +26509,7 @@
       set: function (a) {
         var b = this.Fn
         b !== a && ((this.Fn = a), null !== this.panel && this.panel.M(), this.Bb('coversSeparators', b, a))
-      }
+      },
     },
     sizing: {
       get: function () {
@@ -26518,7 +26518,7 @@
       set: function (a) {
         var b = this.Tp
         b !== a && ((this.Tp = a), null !== this.panel && this.panel.o(), this.Bb('sizing', b, a))
-      }
+      },
     },
     actual: {
       get: function () {
@@ -26526,7 +26526,7 @@
       },
       set: function (a) {
         this.ha = isNaN(this.bd) ? Math.max(Math.min(this.kh, a), this.mh) : Math.max(Math.min(this.kh, this.bd), this.mh)
-      }
+      },
     },
     measured: {
       get: function () {
@@ -26534,7 +26534,7 @@
       },
       set: function (a) {
         this.bc = a
-      }
+      },
     },
     total: {
       get: function () {
@@ -26543,7 +26543,7 @@
       set: function (a) {
         this.ha = isNaN(this.bd) ? Math.max(Math.min(this.kh, a), this.mh) : Math.max(Math.min(this.kh, this.bd), this.mh)
         this.ha = Math.max(0, this.ha - this.wc())
-      }
+      },
     },
     position: {
       get: function () {
@@ -26551,8 +26551,8 @@
       },
       set: function (a) {
         this.la = a
-      }
-    }
+      },
+    },
   })
   Tj.prototype.bind = Tj.prototype.bind
   Tj.prototype.computeEffectiveSpacing = Tj.prototype.wc
@@ -27633,7 +27633,7 @@
           this.g('geometry', b || c, a)
           hl(this) && ((a = this.part), null !== a && il(this, a, 'geometryString'))
         }
-      }
+      },
     },
     geometryString: {
       get: function () {
@@ -27645,7 +27645,7 @@
         this.geometry = a
         this.position = a = J.allocAt(-b.x, -b.y)
         J.free(a)
-      }
+      },
     },
     isGeometryPositioned: {
       get: function () {
@@ -27654,7 +27654,7 @@
       set: function (a) {
         var b = this.qo
         b !== a && ((this.qo = a), this.o(), this.g('isGeometryPositioned', b, a))
-      }
+      },
     },
     fill: {
       get: function () {
@@ -27664,7 +27664,7 @@
         var b = this.tl
         b !== a &&
           (null !== a && Tl(a, 'Shape.fill'), a instanceof wl && a.freeze(), (this.tl = a), this.M(), this.g('fill', b, a))
-      }
+      },
     },
     stroke: {
       get: function () {
@@ -27674,7 +27674,7 @@
         var b = this.Hc
         b !== a &&
           (null !== a && Tl(a, 'Shape.stroke'), a instanceof wl && a.freeze(), (this.Hc = a), this.M(), this.g('stroke', b, a))
-      }
+      },
     },
     strokeWidth: {
       get: function () {
@@ -27690,7 +27690,7 @@
             null !== c && (c.jh = NaN)
             this.g('strokeWidth', b, a)
           } else wa(a, 'value >= 0', Kf, 'strokeWidth:value')
-      }
+      },
     },
     strokeCap: {
       get: function () {
@@ -27702,7 +27702,7 @@
           ('string' !== typeof a || ('butt' !== a && 'round' !== a && 'square' !== a)
             ? wa(a, '"butt", "round", or "square"', Kf, 'strokeCap')
             : ((this.im = a), this.M(), this.g('strokeCap', b, a)))
-      }
+      },
     },
     strokeJoin: {
       get: function () {
@@ -27714,7 +27714,7 @@
           ('string' !== typeof a || ('miter' !== a && 'bevel' !== a && 'round' !== a)
             ? wa(a, '"miter", "bevel", or "round"', Kf, 'strokeJoin')
             : ((this.jm = a), this.M(), this.g('strokeJoin', b, a)))
-      }
+      },
     },
     strokeMiterLimit: {
       get: function () {
@@ -27729,7 +27729,7 @@
           null !== c && (c.jh = NaN)
           this.g('strokeMiterLimit', b, a)
         }
-      }
+      },
     },
     strokeDashArray: {
       get: function () {
@@ -27754,7 +27754,7 @@
           this.M()
           this.g('strokeDashArray', b, a)
         }
-      }
+      },
     },
     strokeDashOffset: {
       get: function () {
@@ -27763,7 +27763,7 @@
       set: function (a) {
         var b = this.uh
         b !== a && 0 <= a && ((this.uh = a), this.M(), this.g('strokeDashOffset', b, a))
-      }
+      },
     },
     figure: {
       get: function () {
@@ -27783,7 +27783,7 @@
             this.o(),
             this.g('figure', b, c))
         }
-      }
+      },
     },
     toArrow: {
       get: function () {
@@ -27798,7 +27798,7 @@
             ? B('Unknown Shape.toArrow: ' + a)
             : b !== c && ((this.pm = c), (this.Ed = null), this.dc(), this.o(), An(this), this.g('toArrow', b, c))
         }
-      }
+      },
     },
     fromArrow: {
       get: function () {
@@ -27813,7 +27813,7 @@
             ? B('Unknown Shape.fromArrow: ' + a)
             : b !== c && ((this.ul = c), (this.Ed = null), this.dc(), this.o(), An(this), this.g('fromArrow', b, c))
         }
-      }
+      },
     },
     spot1: {
       get: function () {
@@ -27822,7 +27822,7 @@
       set: function (a) {
         var b = this.nf
         b.w(a) || ((this.nf = a = a.H()), this.o(), this.g('spot1', b, a))
-      }
+      },
     },
     spot2: {
       get: function () {
@@ -27831,7 +27831,7 @@
       set: function (a) {
         var b = this.pf
         b.w(a) || ((this.pf = a = a.H()), this.o(), this.g('spot2', b, a))
-      }
+      },
     },
     parameter1: {
       get: function () {
@@ -27840,7 +27840,7 @@
       set: function (a) {
         var b = this.np
         b !== a && ((this.np = a), this.dc(), this.o(), this.g('parameter1', b, a))
-      }
+      },
     },
     parameter2: {
       get: function () {
@@ -27849,13 +27849,13 @@
       set: function (a) {
         var b = this.op
         b !== a && ((this.op = a), this.dc(), this.o(), this.g('parameter2', b, a))
-      }
+      },
     },
     naturalBounds: {
       get: function () {
         var a = this.desiredSize
         return a.s() || null === this.na ? new N(0, 0, a.width, a.height) : (this.rc.assign(this.na.bounds), this.rc)
-      }
+      },
     },
     pathPattern: {
       get: function () {
@@ -27864,7 +27864,7 @@
       set: function (a) {
         var b = this.qp
         b !== a && ((this.qp = a), this.M(), this.g('pathPattern', b, a))
-      }
+      },
     },
     geometryStretch: {
       get: function () {
@@ -27873,7 +27873,7 @@
       set: function (a) {
         var b = this.co
         b !== a && ((this.co = a), this.o(), this.g('geometryStretch', b, a))
-      }
+      },
     },
     interval: {
       get: function () {
@@ -27891,7 +27891,7 @@
           null !== c && (c.dh = null)
           this.g('interval', b, a)
         }
-      }
+      },
     },
     graduatedStart: {
       get: function () {
@@ -27900,7 +27900,7 @@
       set: function (a) {
         var b = this.Wd
         b !== a && (0 > a ? (a = 0) : 1 < a && (a = 1), (this.Wd = a), this.o(), this.g('graduatedStart', b, a))
-      }
+      },
     },
     graduatedEnd: {
       get: function () {
@@ -27909,7 +27909,7 @@
       set: function (a) {
         var b = this.Ud
         b !== a && (0 > a ? (a = 0) : 1 < a && (a = 1), (this.Ud = a), this.o(), this.g('graduatedEnd', b, a))
-      }
+      },
     },
     graduatedSkip: {
       get: function () {
@@ -27918,8 +27918,8 @@
       set: function (a) {
         var b = this.Vd
         b !== a && ((this.Vd = a), this.o(), this.g('graduatedSkip', b, a))
-      }
-    }
+      },
+    },
   })
   Kf.prototype.intersectsRect = Kf.prototype.Nc
   Kf.prototype.containedInRect = Kf.prototype.Ih
@@ -28387,7 +28387,7 @@
       set: function (a) {
         var b = this.ne
         b !== a && ((this.ne = a), (this.oe = null), this.o(), this.g('font', b, a))
-      }
+      },
     },
     text: {
       get: function () {
@@ -28397,7 +28397,7 @@
         var b = this.Ub
         null !== a && void 0 !== a ? (a = a.toString()) : (a = '')
         b !== a && ((this.Ub = a), this.o(), this.g('text', b, a))
-      }
+      },
     },
     textAlign: {
       get: function () {
@@ -28408,7 +28408,7 @@
         b === a ||
           ('start' !== a && 'end' !== a && 'left' !== a && 'right' !== a && 'center' !== a) ||
           ((this.Vi = a), this.M(), this.g('textAlign', b, a))
-      }
+      },
     },
     flip: {
       get: function () {
@@ -28417,7 +28417,7 @@
       set: function (a) {
         var b = this.Td
         b !== a && ((this.Td = a), this.M(), this.g('flip', b, a))
-      }
+      },
     },
     verticalAlignment: {
       get: function () {
@@ -28426,7 +28426,7 @@
       set: function (a) {
         var b = this.aj
         b.w(a) || ((this.aj = a = a.H()), Fl(this), this.g('verticalAlignment', b, a))
-      }
+      },
     },
     naturalBounds: {
       get: function () {
@@ -28442,7 +28442,7 @@
           Sb(this.rc, b, a)
         }
         return this.rc
-      }
+      },
     },
     isMultiline: {
       get: function () {
@@ -28451,7 +28451,7 @@
       set: function (a) {
         var b = this.Pj
         b !== a && ((this.Pj = a), this.o(), this.g('isMultiline', b, a))
-      }
+      },
     },
     isUnderline: {
       get: function () {
@@ -28460,7 +28460,7 @@
       set: function (a) {
         var b = this.Ai
         b !== a && ((this.Ai = a), this.M(), this.g('isUnderline', b, a))
-      }
+      },
     },
     isStrikethrough: {
       get: function () {
@@ -28469,7 +28469,7 @@
       set: function (a) {
         var b = this.zi
         b !== a && ((this.zi = a), this.M(), this.g('isStrikethrough', b, a))
-      }
+      },
     },
     wrap: {
       get: function () {
@@ -28478,7 +28478,7 @@
       set: function (a) {
         var b = this.yg
         b !== a && ((this.yg = a), this.o(), this.g('wrap', b, a))
-      }
+      },
     },
     overflow: {
       get: function () {
@@ -28487,7 +28487,7 @@
       set: function (a) {
         var b = this.lg
         b !== a && ((this.lg = a), this.o(), this.g('overflow', b, a))
-      }
+      },
     },
     stroke: {
       get: function () {
@@ -28501,12 +28501,12 @@
           (this.Hc = a),
           this.M(),
           this.g('stroke', b, a))
-      }
+      },
     },
     lineCount: {
       get: function () {
         return this.$c
-      }
+      },
     },
     editable: {
       get: function () {
@@ -28515,7 +28515,7 @@
       set: function (a) {
         var b = this.Sn
         b !== a && ((this.Sn = a), this.g('editable', b, a))
-      }
+      },
     },
     textEditor: {
       get: function () {
@@ -28524,7 +28524,7 @@
       set: function (a) {
         var b = this.eq
         b !== a && ((this.eq = a), this.g('textEditor', b, a))
-      }
+      },
     },
     errorFunction: {
       get: function () {
@@ -28533,7 +28533,7 @@
       set: function (a) {
         var b = this.md
         b !== a && ((this.md = a), this.g('errorFunction', b, a))
-      }
+      },
     },
     interval: {
       get: function () {
@@ -28549,7 +28549,7 @@
           null !== c && (c.dh = null)
           this.g('interval', b, a)
         }
-      }
+      },
     },
     graduatedStart: {
       get: function () {
@@ -28558,7 +28558,7 @@
       set: function (a) {
         var b = this.Wd
         b !== a && (0 > a ? (a = 0) : 1 < a && (a = 1), (this.Wd = a), this.o(), this.g('graduatedStart', b, a))
-      }
+      },
     },
     graduatedEnd: {
       get: function () {
@@ -28567,7 +28567,7 @@
       set: function (a) {
         var b = this.Ud
         b !== a && (0 > a ? (a = 0) : 1 < a && (a = 1), (this.Ud = a), this.o(), this.g('graduatedEnd', b, a))
-      }
+      },
     },
     graduatedFunction: {
       get: function () {
@@ -28576,7 +28576,7 @@
       set: function (a) {
         var b = this.Lj
         b !== a && ((this.Lj = a), this.o(), this.g('graduatedFunction', b, a))
-      }
+      },
     },
     graduatedSkip: {
       get: function () {
@@ -28585,7 +28585,7 @@
       set: function (a) {
         var b = this.Vd
         b !== a && ((this.Vd = a), this.o(), this.g('graduatedSkip', b, a))
-      }
+      },
     },
     textValidation: {
       get: function () {
@@ -28594,7 +28594,7 @@
       set: function (a) {
         var b = this.Wi
         b !== a && ((this.Wi = a), this.g('textValidation', b, a))
-      }
+      },
     },
     textEdited: {
       get: function () {
@@ -28603,7 +28603,7 @@
       set: function (a) {
         var b = this.cq
         b !== a && ((this.cq = a), this.g('textEdited', b, a))
-      }
+      },
     },
     spacingAbove: {
       get: function () {
@@ -28612,7 +28612,7 @@
       set: function (a) {
         var b = this.lf
         b !== a && ((this.lf = a), this.o(), this.g('spacingAbove', b, a))
-      }
+      },
     },
     spacingBelow: {
       get: function () {
@@ -28621,7 +28621,7 @@
       set: function (a) {
         var b = this.mf
         b !== a && ((this.mf = a), this.o(), this.g('spacingBelow', b, a))
-      }
+      },
     },
     formatting: {
       get: function () {
@@ -28630,7 +28630,7 @@
       set: function (a) {
         var b = this.si
         b !== a && ((this.si = a), this.o(), this.g('formatting', b, a))
-      }
+      },
     },
     maxLines: {
       get: function () {
@@ -28640,7 +28640,7 @@
         var b = this.ve
         b !== a &&
           ((a = Math.floor(a)), 0 >= a && wa(a, '> 0', Wg, 'maxLines'), (this.ve = a), this.o(), this.g('maxLines', b, a))
-      }
+      },
     },
     metrics: {
       get: function () {
@@ -28648,9 +28648,9 @@
           arrSize: null !== this.Qb ? this.Qb : [this.vb],
           arrText: null !== this.lb ? this.lb : [this.me],
           maxLineWidth: this.vb,
-          fontHeight: this.oe
+          fontHeight: this.oe,
         }
-      }
+      },
     },
     choices: {
       get: function () {
@@ -28659,8 +28659,8 @@
       set: function (a) {
         var b = this.un
         b !== a && ((this.un = a), this.g('choices', b, a))
-      }
-    }
+      },
+    },
   })
   var Sn = null,
     Tn = null,
@@ -29019,7 +29019,7 @@
           this.g('element', b, a)
           this.M()
         }
-      }
+      },
     },
     source: {
       get: function () {
@@ -29062,7 +29062,7 @@
           }
           this.g('source', b, a)
         }
-      }
+      },
     },
     sourceCrossOrigin: {
       get: function () {
@@ -29076,7 +29076,7 @@
             : null !== a && (this.element.crossOrigin = a(this))
           this.element.src = b
         }
-      }
+      },
     },
     sourceRect: {
       get: function () {
@@ -29085,7 +29085,7 @@
       set: function (a) {
         var b = this.sh
         b.w(a) || ((this.sh = a = a.H()), this.M(), this.g('sourceRect', b, a))
-      }
+      },
     },
     imageStretch: {
       get: function () {
@@ -29094,7 +29094,7 @@
       set: function (a) {
         var b = this.yl
         b !== a && ((this.yl = a), this.M(), this.g('imageStretch', b, a))
-      }
+      },
     },
     flip: {
       get: function () {
@@ -29103,7 +29103,7 @@
       set: function (a) {
         var b = this.Td
         b !== a && ((this.Td = a), this.M(), this.g('flip', b, a))
-      }
+      },
     },
     imageAlignment: {
       get: function () {
@@ -29112,7 +29112,7 @@
       set: function (a) {
         var b = this.xl
         b.w(a) || ((this.xl = a = a.H()), this.M(), this.g('imageAlignment', b, a))
-      }
+      },
     },
     errorFunction: {
       get: function () {
@@ -29121,7 +29121,7 @@
       set: function (a) {
         var b = this.md
         b !== a && ((this.md = a), this.g('errorFunction', b, a))
-      }
+      },
     },
     successFunction: {
       get: function () {
@@ -29130,13 +29130,13 @@
       set: function (a) {
         var b = this.wh
         b !== a && ((this.wh = a), this.g('successFunction', b, a))
-      }
+      },
     },
     naturalBounds: {
       get: function () {
         return this.rc
-      }
-    }
+      },
+    },
   })
   bk.prototype.redraw = bk.prototype.redraw
   bk.prototype.reloadSource = bk.prototype.OA
@@ -29476,7 +29476,7 @@
     Line: 'm 0,0 l 0,8',
     DoubleLine: 'm 0,0 l 0,8 m 2,0 l 0,-8',
     TripleLine: 'm 0,0 l 0,8 m 2,0 l 0,-8 m 2,0 l 0,8',
-    PentagonArrow: 'F1 m 8,4 l -4,-4 -4,0 0,8 4,0 4,-4 z'
+    PentagonArrow: 'F1 m 8,4 l -4,-4 -4,0 0,8 4,0 4,-4 z',
   }
   function V(a) {
     X.call(this, a)
@@ -30169,23 +30169,23 @@
       get: function () {
         var a = this.diagram
         if (null !== a) return a.model.ja(this.data)
-      }
+      },
     },
     adornments: {
       get: function () {
         return null === this.Kf ? db : this.Kf.iteratorValues
-      }
+      },
     },
     layer: {
       get: function () {
         return this.Ei
-      }
+      },
     },
     diagram: {
       get: function () {
         var a = this.Ei
         return null !== a ? a.diagram : null
-      }
+      },
     },
     layerName: {
       get: function () {
@@ -30217,7 +30217,7 @@
               }
             }
         }
-      }
+      },
     },
     layerChanged: {
       get: function () {
@@ -30226,7 +30226,7 @@
       set: function (a) {
         var b = this.Co
         b !== a && ((this.Co = a), this.g('layerChanged', b, a))
-      }
+      },
     },
     zOrder: {
       get: function () {
@@ -30242,7 +30242,7 @@
           a = this.diagram
           null !== a && a.M()
         }
-      }
+      },
     },
     locationObject: {
       get: function () {
@@ -30257,7 +30257,7 @@
               : (this.cf = this)
         }
         return this.cf.visible ? this.cf : this
-      }
+      },
     },
     minLocation: {
       get: function () {
@@ -30266,7 +30266,7 @@
       set: function (a) {
         var b = this.To
         b.w(a) || ((this.To = a = a.H()), this.g('minLocation', b, a))
-      }
+      },
     },
     maxLocation: {
       get: function () {
@@ -30275,7 +30275,7 @@
       set: function (a) {
         var b = this.Lo
         b.w(a) || ((this.Lo = a = a.H()), this.g('maxLocation', b, a))
-      }
+      },
     },
     locationObjectName: {
       get: function () {
@@ -30284,7 +30284,7 @@
       set: function (a) {
         var b = this.Jo
         b !== a && ((this.Jo = a), (this.cf = null), this.o(), this.g('locationObjectName', b, a))
-      }
+      },
     },
     locationSpot: {
       get: function () {
@@ -30293,7 +30293,7 @@
       set: function (a) {
         var b = this.Ko
         b.w(a) || ((this.Ko = a = a.H()), this.o(), this.g('locationSpot', b, a))
-      }
+      },
     },
     location: {
       get: function () {
@@ -30319,7 +30319,7 @@
                 ((f = c.copy()), c.h(c.x + (b.x - d.x), c.y + (b.y - d.y)), Co(this, e, c, f), this.g('position', f, c.copy())),
               (b = !0)),
           b && this.g('location', d.copy(), a.copy()))
-      }
+      },
     },
     category: {
       get: function () {
@@ -30356,7 +30356,7 @@
                         ((d = this.location.copy()), Fo(this, c, b, a), this.location.s() || (this.location = d)))),
                 null !== e && ((b = this.clone()), b.W.addAll(this.W), this.g('self', e, b))))
         }
-      }
+      },
     },
     self: {
       get: function () {
@@ -30364,7 +30364,7 @@
       },
       set: function (a) {
         Fo(this, a, this.category, a.category)
-      }
+      },
     },
     copyable: {
       get: function () {
@@ -30373,7 +30373,7 @@
       set: function (a) {
         var b = 0 !== (this.D & 1)
         b !== a && ((this.D ^= 1), this.g('copyable', b, a))
-      }
+      },
     },
     deletable: {
       get: function () {
@@ -30382,7 +30382,7 @@
       set: function (a) {
         var b = 0 !== (this.D & 2)
         b !== a && ((this.D ^= 2), this.g('deletable', b, a))
-      }
+      },
     },
     textEditable: {
       get: function () {
@@ -30391,7 +30391,7 @@
       set: function (a) {
         var b = 0 !== (this.D & 4)
         b !== a && ((this.D ^= 4), this.g('textEditable', b, a), this.Lb())
-      }
+      },
     },
     groupable: {
       get: function () {
@@ -30400,7 +30400,7 @@
       set: function (a) {
         var b = 0 !== (this.D & 8)
         b !== a && ((this.D ^= 8), this.g('groupable', b, a))
-      }
+      },
     },
     movable: {
       get: function () {
@@ -30409,7 +30409,7 @@
       set: function (a) {
         var b = 0 !== (this.D & 16)
         b !== a && ((this.D ^= 16), this.g('movable', b, a))
-      }
+      },
     },
     selectionAdorned: {
       get: function () {
@@ -30418,7 +30418,7 @@
       set: function (a) {
         var b = 0 !== (this.D & 32)
         b !== a && ((this.D ^= 32), this.g('selectionAdorned', b, a), this.Lb())
-      }
+      },
     },
     isInDocumentBounds: {
       get: function () {
@@ -30432,7 +30432,7 @@
           null !== c && c.Pa()
           this.g('isInDocumentBounds', b, a)
         }
-      }
+      },
     },
     isLayoutPositioned: {
       get: function () {
@@ -30441,7 +30441,7 @@
       set: function (a) {
         var b = 0 !== (this.D & 128)
         b !== a && ((this.D ^= 128), this.g('isLayoutPositioned', b, a), this.C(a ? 4 : 8))
-      }
+      },
     },
     selectable: {
       get: function () {
@@ -30450,7 +30450,7 @@
       set: function (a) {
         var b = 0 !== (this.D & 256)
         b !== a && ((this.D ^= 256), this.g('selectable', b, a), this.Lb())
-      }
+      },
     },
     reshapable: {
       get: function () {
@@ -30459,7 +30459,7 @@
       set: function (a) {
         var b = 0 !== (this.D & 512)
         b !== a && ((this.D ^= 512), this.g('reshapable', b, a), this.Lb())
-      }
+      },
     },
     resizable: {
       get: function () {
@@ -30468,7 +30468,7 @@
       set: function (a) {
         var b = 0 !== (this.D & 1024)
         b !== a && ((this.D ^= 1024), this.g('resizable', b, a), this.Lb())
-      }
+      },
     },
     rotatable: {
       get: function () {
@@ -30477,7 +30477,7 @@
       set: function (a) {
         var b = 0 !== (this.D & 2048)
         b !== a && ((this.D ^= 2048), this.g('rotatable', b, a), this.Lb())
-      }
+      },
     },
     isSelected: {
       get: function () {
@@ -30505,7 +30505,7 @@
             null !== c && (c.Db(), (c.skipsUndoManager = d))
           }
         }
-      }
+      },
     },
     isHighlighted: {
       get: function () {
@@ -30522,7 +30522,7 @@
           a = this.highlightedChanged
           null !== a && a(this)
         }
-      }
+      },
     },
     isShadowed: {
       get: function () {
@@ -30531,7 +30531,7 @@
       set: function (a) {
         var b = 0 !== (this.D & 8192)
         b !== a && ((this.D ^= 8192), this.g('isShadowed', b, a), this.M())
-      }
+      },
     },
     isAnimated: {
       get: function () {
@@ -30540,7 +30540,7 @@
       set: function (a) {
         var b = 0 !== (this.D & 262144)
         b !== a && ((this.D ^= 262144), this.g('isAnimated', b, a))
-      }
+      },
     },
     highlightedChanged: {
       get: function () {
@@ -30549,7 +30549,7 @@
       set: function (a) {
         var b = this.oo
         b !== a && ((this.oo = a), this.g('highlightedChanged', b, a))
-      }
+      },
     },
     selectionObjectName: {
       get: function () {
@@ -30558,7 +30558,7 @@
       set: function (a) {
         var b = this.Op
         b !== a && ((this.Op = a), (this.rh = null), this.g('selectionObjectName', b, a))
-      }
+      },
     },
     selectionAdornmentTemplate: {
       get: function () {
@@ -30567,7 +30567,7 @@
       set: function (a) {
         var b = this.Mp
         b !== a && ((this.Mp = a), this.g('selectionAdornmentTemplate', b, a))
-      }
+      },
     },
     selectionObject: {
       get: function () {
@@ -30580,7 +30580,7 @@
               : (this.rh = this)
         }
         return this.rh
-      }
+      },
     },
     selectionChanged: {
       get: function () {
@@ -30589,7 +30589,7 @@
       set: function (a) {
         var b = this.Np
         b !== a && ((this.Np = a), this.g('selectionChanged', b, a))
-      }
+      },
     },
     resizeAdornmentTemplate: {
       get: function () {
@@ -30598,7 +30598,7 @@
       set: function (a) {
         var b = this.xp
         b !== a && ((this.xp = a), this.g('resizeAdornmentTemplate', b, a))
-      }
+      },
     },
     resizeObjectName: {
       get: function () {
@@ -30607,13 +30607,13 @@
       set: function (a) {
         var b = this.zp
         b !== a && ((this.zp = a), this.g('resizeObjectName', b, a))
-      }
+      },
     },
     resizeObject: {
       get: function () {
         var a = this.resizeObjectName
         return '' !== a && ((a = this.bb(a)), null !== a) ? a : this
-      }
+      },
     },
     resizeCellSize: {
       get: function () {
@@ -30622,7 +30622,7 @@
       set: function (a) {
         var b = this.yp
         b.w(a) || ((this.yp = a = a.H()), this.g('resizeCellSize', b, a))
-      }
+      },
     },
     rotateAdornmentTemplate: {
       get: function () {
@@ -30631,7 +30631,7 @@
       set: function (a) {
         var b = this.Bp
         b !== a && ((this.Bp = a), this.g('rotateAdornmentTemplate', b, a))
-      }
+      },
     },
     rotateObjectName: {
       get: function () {
@@ -30640,13 +30640,13 @@
       set: function (a) {
         var b = this.Cp
         b !== a && ((this.Cp = a), this.g('rotateObjectName', b, a))
-      }
+      },
     },
     rotateObject: {
       get: function () {
         var a = this.rotateObjectName
         return '' !== a && ((a = this.bb(a)), null !== a) ? a : this
-      }
+      },
     },
     rotationSpot: {
       get: function () {
@@ -30655,7 +30655,7 @@
       set: function (a) {
         var b = this.Dp
         b.w(a) || ((this.Dp = a = a.H()), this.g('rotationSpot', b, a))
-      }
+      },
     },
     text: {
       get: function () {
@@ -30664,7 +30664,7 @@
       set: function (a) {
         var b = this.Ub
         b !== a && ((this.Ub = a), this.g('text', b, a))
-      }
+      },
     },
     containingGroup: {
       get: function () {
@@ -30706,7 +30706,7 @@
             null !== a && ((b = a.layer), null !== b && ni(b, -1, a))
           }
         } else B('cannot set the Part.containingGroup of a Link or Adornment')
-      }
+      },
     },
     containingGroupChanged: {
       get: function () {
@@ -30715,12 +30715,12 @@
       set: function (a) {
         var b = this.xn
         b !== a && ((this.xn = a), this.g('containingGroupChanged', b, a))
-      }
+      },
     },
     isTopLevel: {
       get: function () {
         return null !== this.containingGroup || (this instanceof W && null !== this.labeledLink) ? !1 : !0
-      }
+      },
     },
     layoutConditions: {
       get: function () {
@@ -30729,7 +30729,7 @@
       set: function (a) {
         var b = this.Do
         b !== a && ((this.Do = a), this.g('layoutConditions', b, a))
-      }
+      },
     },
     dragComputation: {
       get: function () {
@@ -30738,7 +30738,7 @@
       set: function (a) {
         var b = this.Pn
         b !== a && ((this.Pn = a), this.g('dragComputation', b, a))
-      }
+      },
     },
     shadowOffset: {
       get: function () {
@@ -30747,7 +30747,7 @@
       set: function (a) {
         var b = this.Sp
         b.w(a) || ((this.Sp = a = a.H()), this.M(), this.g('shadowOffset', b, a))
-      }
+      },
     },
     shadowColor: {
       get: function () {
@@ -30756,7 +30756,7 @@
       set: function (a) {
         var b = this.Rp
         b !== a && ((this.Rp = a), this.M(), this.g('shadowColor', b, a))
-      }
+      },
     },
     shadowBlur: {
       get: function () {
@@ -30765,8 +30765,8 @@
       set: function (a) {
         var b = this.tg
         b !== a && ((this.tg = a), this.M(), this.g('shadowBlur', b, a))
-      }
-    }
+      },
+    },
   })
   V.prototype.invalidateLayout = V.prototype.C
   V.prototype.findCommonContainingGroup = V.prototype.ny
@@ -30859,7 +30859,7 @@
     placeholder: {
       get: function () {
         return this.Ra
-      }
+      },
     },
     adornedObject: {
       get: function () {
@@ -30872,19 +30872,19 @@
         null === b || (null !== a && b === c) || b.Gf(this.category)
         this.ie = a
         null !== c && c.Fh(this.category, this)
-      }
+      },
     },
     adornedPart: {
       get: function () {
         var a = this.ie
         return null !== a ? a.part : null
-      }
+      },
     },
     containingGroup: {
       get: function () {
         return null
-      }
-    }
+      },
+    },
   })
   var Po = []
   Je.className = 'Adornment'
@@ -31483,7 +31483,7 @@
           this.g('portSpreading', b, a),
           (a = this.diagram),
           (null !== a && a.undoManager.isUndoingRedoing) || this.td())
-      }
+      },
     },
     avoidable: {
       get: function () {
@@ -31497,7 +31497,7 @@
           null !== c && zk(c, this)
           this.g('avoidable', b, a)
         }
-      }
+      },
     },
     avoidableMargin: {
       get: function () {
@@ -31512,12 +31512,12 @@
           null !== c && zk(c, this)
           this.g('avoidableMargin', b, a)
         }
-      }
+      },
     },
     linksConnected: {
       get: function () {
         return this.$a.iterator
-      }
+      },
     },
     linkConnected: {
       get: function () {
@@ -31526,7 +31526,7 @@
       set: function (a) {
         var b = this.Eo
         b !== a && ((this.Eo = a), this.g('linkConnected', b, a))
-      }
+      },
     },
     linkDisconnected: {
       get: function () {
@@ -31535,7 +31535,7 @@
       set: function (a) {
         var b = this.Fo
         b !== a && ((this.Fo = a), this.g('linkDisconnected', b, a))
-      }
+      },
     },
     linkValidation: {
       get: function () {
@@ -31544,12 +31544,12 @@
       set: function (a) {
         var b = this.Hi
         b !== a && ((this.Hi = a), this.g('linkValidation', b, a))
-      }
+      },
     },
     isLinkLabel: {
       get: function () {
         return null !== this.Kl
-      }
+      },
     },
     labeledLink: {
       get: function () {
@@ -31583,18 +31583,18 @@
           Fl(this)
           this.g('labeledLink', b, a)
         }
-      }
+      },
     },
     port: {
       get: function () {
         return this.Gt('')
-      }
+      },
     },
     ports: {
       get: function () {
         null === this.tc && Yo(this)
         return this.tc.iteratorValues
-      }
+      },
     },
     isTreeExpanded: {
       get: function () {
@@ -31615,7 +31615,7 @@
           }
           null !== c && c.undoManager.isUndoingRedoing ? this.Ob(a) : a ? this.expandTree() : this.collapseTree()
         }
-      }
+      },
     },
     wasTreeExpanded: {
       get: function () {
@@ -31624,7 +31624,7 @@
       set: function (a) {
         var b = 0 !== (this.P & 2)
         b !== a && ((this.P ^= 2), this.g('wasTreeExpanded', b, a))
-      }
+      },
     },
     treeExpandedChanged: {
       get: function () {
@@ -31633,7 +31633,7 @@
       set: function (a) {
         var b = this.iq
         b !== a && ((this.iq = a), this.g('treeExpandedChanged', b, a))
-      }
+      },
     },
     isTreeLeaf: {
       get: function () {
@@ -31642,8 +31642,8 @@
       set: function (a) {
         var b = 0 !== (this.P & 4)
         b !== a && ((this.P ^= 4), this.g('isTreeLeaf', b, a))
-      }
-    }
+      },
+    },
   })
   W.prototype.expandTree = W.prototype.expandTree
   W.prototype.collapseTree = W.prototype.collapseTree
@@ -31970,7 +31970,7 @@
     placeholder: {
       get: function () {
         return this.Ra
-      }
+      },
     },
     computesBoundsAfterDrag: {
       get: function () {
@@ -31979,7 +31979,7 @@
       set: function (a) {
         var b = 0 !== (this.P & 2048)
         b !== a && ((this.P ^= 2048), this.g('computesBoundsAfterDrag', b, a))
-      }
+      },
     },
     computesBoundsIncludingLinks: {
       get: function () {
@@ -31988,7 +31988,7 @@
       set: function (a) {
         var b = 0 !== (this.P & 4096)
         b !== a && ((this.P ^= 4096), this.g('computesBoundsIncludingLinks', b, a))
-      }
+      },
     },
     computesBoundsIncludingLocation: {
       get: function () {
@@ -31997,7 +31997,7 @@
       set: function (a) {
         var b = 0 !== (this.P & 8192)
         b !== a && ((this.P ^= 8192), this.g('computesBoundsIncludingLocation', b, a))
-      }
+      },
     },
     handlesDragDropForMembers: {
       get: function () {
@@ -32006,12 +32006,12 @@
       set: function (a) {
         var b = 0 !== (this.P & 16384)
         b !== a && ((this.P ^= 16384), this.g('handlesDragDropForMembers', b, a))
-      }
+      },
     },
     memberParts: {
       get: function () {
         return this.Qo.iterator
-      }
+      },
     },
     layout: {
       get: function () {
@@ -32028,7 +32028,7 @@
           this.g('layout', b, a)
           null !== c && c.Db()
         }
-      }
+      },
     },
     memberAdded: {
       get: function () {
@@ -32037,7 +32037,7 @@
       set: function (a) {
         var b = this.Po
         b !== a && ((this.Po = a), this.g('memberAdded', b, a))
-      }
+      },
     },
     memberRemoved: {
       get: function () {
@@ -32046,7 +32046,7 @@
       set: function (a) {
         var b = this.Ro
         b !== a && ((this.Ro = a), this.g('memberRemoved', b, a))
-      }
+      },
     },
     memberValidation: {
       get: function () {
@@ -32055,7 +32055,7 @@
       set: function (a) {
         var b = this.Ji
         b !== a && ((this.Ji = a), this.g('memberValidation', b, a))
-      }
+      },
     },
     ungroupable: {
       get: function () {
@@ -32064,7 +32064,7 @@
       set: function (a) {
         var b = 0 !== (this.P & 256)
         b !== a && ((this.P ^= 256), this.g('ungroupable', b, a))
-      }
+      },
     },
     isSubGraphExpanded: {
       get: function () {
@@ -32092,7 +32092,7 @@
               ? this.expandSubGraph()
               : this.collapseSubGraph()
         }
-      }
+      },
     },
     wasSubGraphExpanded: {
       get: function () {
@@ -32101,7 +32101,7 @@
       set: function (a) {
         var b = 0 !== (this.P & 1024)
         b !== a && ((this.P ^= 1024), this.g('wasSubGraphExpanded', b, a))
-      }
+      },
     },
     subGraphExpandedChanged: {
       get: function () {
@@ -32110,7 +32110,7 @@
       set: function (a) {
         var b = this.Zp
         b !== a && ((this.Zp = a), this.g('subGraphExpandedChanged', b, a))
-      }
+      },
     },
     Qh: {
       get: function () {
@@ -32118,8 +32118,8 @@
       },
       set: function (a) {
         ;(0 !== (this.P & 32768)) !== a && (this.P ^= 32768)
-      }
-    }
+      },
+    },
   })
   U.prototype.expandSubGraph = U.prototype.expandSubGraph
   U.prototype.collapseSubGraph = U.prototype.collapseSubGraph
@@ -32248,8 +32248,8 @@
         'number' === typeof a && (a = new kc(a))
         var b = this.ib
         b.w(a) || ((this.ib = a = a.H()), this.g('padding', b, a), this.o())
-      }
-    }
+      },
+    },
   })
   xg.className = 'Placeholder'
   function S() {
@@ -34278,7 +34278,7 @@
           this.g('fromNode', b, a)
           Oo(this)
         }
-      }
+      },
     },
     fromPortId: {
       get: function () {
@@ -34307,13 +34307,13 @@
           mp(this)
           this.g('fromPortId', b, a)
         }
-      }
+      },
     },
     fromPort: {
       get: function () {
         var a = this.We
         return null === a ? null : a.Gt(this.Xe)
-      }
+      },
     },
     fromPortChanged: {
       get: function () {
@@ -34322,7 +34322,7 @@
       set: function (a) {
         var b = this.bo
         b !== a && ((this.bo = a), this.g('fromPortChanged', b, a))
-      }
+      },
     },
     toNode: {
       get: function () {
@@ -34351,7 +34351,7 @@
           this.g('toNode', b, a)
           Oo(this)
         }
-      }
+      },
     },
     toPortId: {
       get: function () {
@@ -34380,13 +34380,13 @@
           mp(this)
           this.g('toPortId', b, a)
         }
-      }
+      },
     },
     toPort: {
       get: function () {
         var a = this.qf
         return null === a ? null : a.Gt(this.rf)
-      }
+      },
     },
     toPortChanged: {
       get: function () {
@@ -34395,7 +34395,7 @@
       set: function (a) {
         var b = this.hq
         b !== a && ((this.hq = a), this.g('toPortChanged', b, a))
-      }
+      },
     },
     fromSpot: {
       get: function () {
@@ -34410,7 +34410,7 @@
           this.g('fromSpot', b, a),
           (b.Pc() || a.Pc()) && null !== this.fromNode && To(this.fromPort),
           this.Ua())
-      }
+      },
     },
     fromEndSegmentLength: {
       get: function () {
@@ -34421,7 +34421,7 @@
         var b = this.O.Zg
         b !== a &&
           (0 > a && wa(a, '>= 0', S, 'fromEndSegmentLength'), (this.O.Zg = a), this.g('fromEndSegmentLength', b, a), this.Ua())
-      }
+      },
     },
     fromShortLength: {
       get: function () {
@@ -34431,7 +34431,7 @@
         this.Lc()
         var b = this.O.$g
         b !== a && ((this.O.$g = a), this.dc(), this.g('fromShortLength', b, a))
-      }
+      },
     },
     toSpot: {
       get: function () {
@@ -34446,7 +34446,7 @@
           this.g('toSpot', b, a),
           (b.Pc() || a.Pc()) && null !== this.toNode && To(this.toPort),
           this.Ua())
-      }
+      },
     },
     toEndSegmentLength: {
       get: function () {
@@ -34457,7 +34457,7 @@
         var b = this.O.zh
         b !== a &&
           (0 > a && wa(a, '>= 0', S, 'toEndSegmentLength'), (this.O.zh = a), this.g('toEndSegmentLength', b, a), this.Ua())
-      }
+      },
     },
     toShortLength: {
       get: function () {
@@ -34467,17 +34467,17 @@
         this.Lc()
         var b = this.O.Ah
         b !== a && ((this.O.Ah = a), this.dc(), this.g('toShortLength', b, a))
-      }
+      },
     },
     isLabeledLink: {
       get: function () {
         return null === this.od ? !1 : 0 < this.od.count
-      }
+      },
     },
     labelNodes: {
       get: function () {
         return null === this.od ? db : this.od.iterator
-      }
+      },
     },
     relinkableFrom: {
       get: function () {
@@ -34486,7 +34486,7 @@
       set: function (a) {
         var b = 0 !== (this.Ga & 1)
         b !== a && ((this.Ga ^= 1), this.g('relinkableFrom', b, a), this.Lb())
-      }
+      },
     },
     relinkableTo: {
       get: function () {
@@ -34495,7 +34495,7 @@
       set: function (a) {
         var b = 0 !== (this.Ga & 2)
         b !== a && ((this.Ga ^= 2), this.g('relinkableTo', b, a), this.Lb())
-      }
+      },
     },
     resegmentable: {
       get: function () {
@@ -34504,7 +34504,7 @@
       set: function (a) {
         var b = 0 !== (this.Ga & 4)
         b !== a && ((this.Ga ^= 4), this.g('resegmentable', b, a), this.Lb())
-      }
+      },
     },
     isTreeLink: {
       get: function () {
@@ -34517,13 +34517,13 @@
           this.g('isTreeLink', b, a),
           null !== this.fromNode && Fk(this.fromNode),
           null !== this.toNode && Fk(this.toNode))
-      }
+      },
     },
     path: {
       get: function () {
         var a = this.tb()
         return a instanceof Kf ? a : null
-      }
+      },
     },
     routeBounds: {
       get: function () {
@@ -34572,19 +34572,19 @@
           this.qv.h(b - a.x, c - a.y)
         }
         return a
-      }
+      },
     },
     midPoint: {
       get: function () {
         this.xj()
         return this.computeMidPoint(new J())
-      }
+      },
     },
     midAngle: {
       get: function () {
         this.xj()
         return this.computeMidAngle()
-      }
+      },
     },
     flattenedLengths: {
       get: function () {
@@ -34602,7 +34602,7 @@
           }
         }
         return this.Wr
-      }
+      },
     },
     flattenedTotalLength: {
       get: function () {
@@ -34612,7 +34612,7 @@
           this.Nu = a
         }
         return a
-      }
+      },
     },
     points: {
       get: function () {
@@ -34652,12 +34652,12 @@
           null !== a && (a.pj || a.undoManager.isUndoingRedoing || a.Vt.add(this), a.animationManager.sc && (this.pg = c))
           this.g('points', b, c)
         }
-      }
+      },
     },
     pointsCount: {
       get: function () {
         return this.Ab.count
-      }
+      },
     },
     jd: {
       get: function () {
@@ -34665,7 +34665,7 @@
       },
       set: function (a) {
         ;(0 !== (this.Ga & 16)) !== a && (this.Ga ^= 16)
-      }
+      },
     },
     suspendsRouting: {
       get: function () {
@@ -34673,7 +34673,7 @@
       },
       set: function (a) {
         ;(0 !== (this.Ga & 32)) !== a && (this.Ga ^= 32)
-      }
+      },
     },
     zt: {
       get: function () {
@@ -34681,7 +34681,7 @@
       },
       set: function (a) {
         ;(0 !== (this.Ga & 64)) !== a && (this.Ga ^= 64)
-      }
+      },
     },
     defaultFromPoint: {
       get: function () {
@@ -34689,7 +34689,7 @@
       },
       set: function (a) {
         this.u = a.copy()
-      }
+      },
     },
     defaultToPoint: {
       get: function () {
@@ -34697,17 +34697,17 @@
       },
       set: function (a) {
         this.I = a.copy()
-      }
+      },
     },
     isOrthogonal: {
       get: function () {
         return 2 === (this.ck.value & 2)
-      }
+      },
     },
     isAvoiding: {
       get: function () {
         return 4 === (this.ck.value & 4)
-      }
+      },
     },
     Xm: {
       get: function () {
@@ -34715,24 +34715,24 @@
       },
       set: function (a) {
         ;(0 !== (this.Ga & 128)) !== a && (this.Ga ^= 128)
-      }
+      },
     },
     geometry: {
       get: function () {
         this.Xm || (this.xj(), (this.na = this.makeGeometry()))
         return this.na
-      }
+      },
     },
     firstPickIndex: {
       get: function () {
         return 2 >= this.pointsCount ? 0 : this.isOrthogonal || !sp(this.computeSpot(!0)) ? 1 : 0
-      }
+      },
     },
     lastPickIndex: {
       get: function () {
         var a = this.pointsCount
         return 0 === a ? 0 : 2 >= a ? a - 1 : this.isOrthogonal || !sp(this.computeSpot(!1)) ? a - 2 : a - 1
-      }
+      },
     },
     adjusting: {
       get: function () {
@@ -34741,7 +34741,7 @@
       set: function (a) {
         var b = this.Yk
         b !== a && ((this.Yk = a), this.g('adjusting', b, a))
-      }
+      },
     },
     corner: {
       get: function () {
@@ -34750,7 +34750,7 @@
       set: function (a) {
         var b = this.En
         b !== a && ((this.En = a), this.dc(), this.g('corner', b, a))
-      }
+      },
     },
     curve: {
       get: function () {
@@ -34760,7 +34760,7 @@
         var b = this.Gn
         b !== a &&
           ((this.Gn = a), this.Ua(), this.dc(), pp(this, b === $f || b === Zf || a === $f || a === Zf), this.g('curve', b, a))
-      }
+      },
     },
     curviness: {
       get: function () {
@@ -34769,7 +34769,7 @@
       set: function (a) {
         var b = this.Hn
         b !== a && ((this.Hn = a), this.Ua(), this.dc(), this.g('curviness', b, a))
-      }
+      },
     },
     routing: {
       get: function () {
@@ -34783,7 +34783,7 @@
           this.Ua(),
           pp(this, 2 === (b.value & 2) || 2 === (a.value & 2)),
           this.g('routing', b, a))
-      }
+      },
     },
     smoothness: {
       get: function () {
@@ -34792,14 +34792,14 @@
       set: function (a) {
         var b = this.Up
         b !== a && ((this.Up = a), this.dc(), this.g('smoothness', b, a))
-      }
+      },
     },
     key: {
       get: function () {
         var a = this.diagram
         if (null !== a && a.model.qj()) return a.model.Wb(this.data)
-      }
-    }
+      },
+    },
   })
   S.prototype.invalidateOtherJumpOvers = S.prototype.Kq
   S.prototype.findClosestSegment = S.prototype.Qz
@@ -35143,7 +35143,7 @@
     bounds: {
       get: function () {
         return new N(this.Ad, this.Bd, this.Mo - this.Ad, this.No - this.Bd)
-      }
+      },
     },
     uq: {
       get: function () {
@@ -35151,7 +35151,7 @@
       },
       set: function (a) {
         0 < a && a !== this.fc && ((this.fc = a), this.initialize(this.bounds))
-      }
+      },
     },
     tq: {
       get: function () {
@@ -35159,8 +35159,8 @@
       },
       set: function (a) {
         0 < a && a !== this.gc && ((this.gc = a), this.initialize(this.bounds))
-      }
-    }
+      },
+    },
   })
   var yk = 0,
     Gp = 1,
@@ -35878,7 +35878,7 @@
       },
       set: function (a) {
         this.B = a
-      }
+      },
     },
     group: {
       get: function () {
@@ -35886,7 +35886,7 @@
       },
       set: function (a) {
         this.u !== a && ((this.u = a), null !== a && (this.B = a.diagram))
-      }
+      },
     },
     isOngoing: {
       get: function () {
@@ -35894,7 +35894,7 @@
       },
       set: function (a) {
         this.so !== a && (this.so = a)
-      }
+      },
     },
     isInitial: {
       get: function () {
@@ -35903,7 +35903,7 @@
       set: function (a) {
         this.yi = a
         a || (this.wo = !0)
-      }
+      },
     },
     isViewportSized: {
       get: function () {
@@ -35911,7 +35911,7 @@
       },
       set: function (a) {
         this.xo !== a && (this.xo = a) && this.C()
-      }
+      },
     },
     isRouting: {
       get: function () {
@@ -35919,7 +35919,7 @@
       },
       set: function (a) {
         this.uo !== a && (this.uo = a)
-      }
+      },
     },
     isRealtime: {
       get: function () {
@@ -35927,7 +35927,7 @@
       },
       set: function (a) {
         this.to !== a && (this.to = a)
-      }
+      },
     },
     isValidLayout: {
       get: function () {
@@ -35935,7 +35935,7 @@
       },
       set: function (a) {
         this.wo !== a && ((this.wo = a), a || ((a = this.diagram), null !== a && (a.Mg = !0)))
-      }
+      },
     },
     network: {
       get: function () {
@@ -35943,7 +35943,7 @@
       },
       set: function (a) {
         this.l !== a && ((this.l = a), null !== a && (a.layout = this))
-      }
+      },
     },
     boundsComputation: {
       get: function () {
@@ -35951,7 +35951,7 @@
       },
       set: function (a) {
         this.sn !== a && ((this.sn = a), this.C())
-      }
+      },
     },
     arrangementOrigin: {
       get: function () {
@@ -35959,7 +35959,7 @@
       },
       set: function (a) {
         this.kn.w(a) || (this.kn.assign(a), this.C())
-      }
+      },
     },
     id: {
       get: function () {
@@ -35967,7 +35967,7 @@
       },
       set: function (a) {
         this.I = a
-      }
+      },
     },
     mayUseWorkerFunction: {
       get: function () {
@@ -35975,7 +35975,7 @@
       },
       set: function (a) {
         this.Oo !== a && (this.Oo = a)
-      }
+      },
     },
     workerStateChanged: {
       get: function () {
@@ -35983,8 +35983,8 @@
       },
       set: function (a) {
         this.lq !== a && (this.lq = a)
-      }
-    }
+      },
+    },
   })
   zi.prototype.useWorker = zi.prototype.Pw
   zi.declareWorkerLayout = eq
@@ -36305,18 +36305,18 @@
       },
       set: function (a) {
         null !== a && (this.kc = a)
-      }
+      },
     },
     vertexes: {
       get: function () {
         return this.sf
-      }
+      },
     },
     edges: {
       get: function () {
         return this.le
-      }
-    }
+      },
+    },
   })
   Zp.prototype.findAllParts = Zp.prototype.Pz
   Zp.prototype.splitIntoSubNetworks = Zp.prototype.Wy
@@ -36453,12 +36453,12 @@
     sourceEdgesArrayAccess: {
       get: function () {
         return this.ud._dataArray
-      }
+      },
     },
     destinationEdgesArrayAccess: {
       get: function () {
         return this.Gd._dataArray
-      }
+      },
     },
     data: {
       get: function () {
@@ -36475,7 +36475,7 @@
           this.u.h(d / 2, b / 2)
           this.l.h(a, c, d, b)
         }
-      }
+      },
     },
     node: {
       get: function () {
@@ -36502,7 +36502,7 @@
           }
           this.u.h(f / 2, d / 2)
         }
-      }
+      },
     },
     bounds: {
       get: function () {
@@ -36510,7 +36510,7 @@
       },
       set: function (a) {
         this.l.w(a) || this.l.assign(a)
-      }
+      },
     },
     focus: {
       get: function () {
@@ -36518,7 +36518,7 @@
       },
       set: function (a) {
         this.u.w(a) || this.u.assign(a)
-      }
+      },
     },
     centerX: {
       get: function () {
@@ -36527,7 +36527,7 @@
       set: function (a) {
         var b = this.l
         b.x + this.u.x !== a && (b.ea(), (b.x = a - this.u.x), b.freeze())
-      }
+      },
     },
     centerY: {
       get: function () {
@@ -36536,7 +36536,7 @@
       set: function (a) {
         var b = this.l
         b.y + this.u.y !== a && (b.ea(), (b.y = a - this.u.y), b.freeze())
-      }
+      },
     },
     focusX: {
       get: function () {
@@ -36545,7 +36545,7 @@
       set: function (a) {
         var b = this.u
         b.x !== a && (b.ea(), (b.x = a), b.freeze())
-      }
+      },
     },
     focusY: {
       get: function () {
@@ -36554,7 +36554,7 @@
       set: function (a) {
         var b = this.u
         b.y !== a && (b.ea(), (b.y = a), b.freeze())
-      }
+      },
     },
     x: {
       get: function () {
@@ -36563,7 +36563,7 @@
       set: function (a) {
         var b = this.l
         b.x !== a && (b.ea(), (b.x = a), b.freeze())
-      }
+      },
     },
     y: {
       get: function () {
@@ -36572,7 +36572,7 @@
       set: function (a) {
         var b = this.l
         b.y !== a && (b.ea(), (b.y = a), b.freeze())
-      }
+      },
     },
     width: {
       get: function () {
@@ -36581,7 +36581,7 @@
       set: function (a) {
         var b = this.l
         b.width !== a && (b.ea(), (b.width = a), b.freeze())
-      }
+      },
     },
     height: {
       get: function () {
@@ -36590,7 +36590,7 @@
       set: function (a) {
         var b = this.l
         b.height !== a && (b.ea(), (b.height = a), b.freeze())
-      }
+      },
     },
     network: {
       get: function () {
@@ -36598,49 +36598,49 @@
       },
       set: function (a) {
         this.Uc = a
-      }
+      },
     },
     sourceVertexes: {
       get: function () {
         for (var a = new G(), b = this.sourceEdges; b.next(); ) a.add(b.value.fromVertex)
         return a.iterator
-      }
+      },
     },
     destinationVertexes: {
       get: function () {
         for (var a = new G(), b = this.destinationEdges; b.next(); ) a.add(b.value.toVertex)
         return a.iterator
-      }
+      },
     },
     vertexes: {
       get: function () {
         for (var a = new G(), b = this.sourceEdges; b.next(); ) a.add(b.value.fromVertex)
         for (b = this.destinationEdges; b.next(); ) a.add(b.value.toVertex)
         return a.iterator
-      }
+      },
     },
     sourceEdges: {
       get: function () {
         return this.ud.iterator
-      }
+      },
     },
     destinationEdges: {
       get: function () {
         return this.Gd.iterator
-      }
+      },
     },
     edges: {
       get: function () {
         for (var a = new E(), b = this.sourceEdges; b.next(); ) a.add(b.value)
         for (b = this.destinationEdges; b.next(); ) a.add(b.value)
         return a.iterator
-      }
+      },
     },
     edgesCount: {
       get: function () {
         return this.ud.count + this.Gd.count
-      }
-    }
+      },
+    },
   })
   mq.prototype.deleteDestinationEdge = mq.prototype.Hv
   mq.prototype.addDestinationEdge = mq.prototype.xv
@@ -36726,7 +36726,7 @@
       },
       set: function (a) {
         this.Tc = a
-      }
+      },
     },
     data: {
       get: function () {
@@ -36734,7 +36734,7 @@
       },
       set: function (a) {
         this.ob !== a && (this.ob = a)
-      }
+      },
     },
     link: {
       get: function () {
@@ -36742,7 +36742,7 @@
       },
       set: function (a) {
         this.Nl !== a && (this.Nl = a)
-      }
+      },
     },
     fromVertex: {
       get: function () {
@@ -36750,7 +36750,7 @@
       },
       set: function (a) {
         this.Zc !== a && (this.Zc = a)
-      }
+      },
     },
     toVertex: {
       get: function () {
@@ -36758,8 +36758,8 @@
       },
       set: function (a) {
         this.fd !== a && (this.fd = a)
-      }
-    }
+      },
+    },
   })
   nq.prototype.getOtherVertex = nq.prototype.yy
   nq.className = 'LayoutEdge'
@@ -37011,7 +37011,7 @@
       },
       set: function (a) {
         this.nq !== a && (0 < a || isNaN(a)) && ((this.nq = a), (this.isViewportSized = isNaN(a)), this.C())
-      }
+      },
     },
     wrappingColumn: {
       get: function () {
@@ -37019,7 +37019,7 @@
       },
       set: function (a) {
         this.mq !== a && (0 < a || isNaN(a)) && ((this.mq = a), this.C())
-      }
+      },
     },
     cellSize: {
       get: function () {
@@ -37027,7 +37027,7 @@
       },
       set: function (a) {
         this.Pg.w(a) || (this.Pg.assign(a), this.C())
-      }
+      },
     },
     spacing: {
       get: function () {
@@ -37035,7 +37035,7 @@
       },
       set: function (a) {
         this.kf.w(a) || (this.kf.assign(a), this.C())
-      }
+      },
     },
     alignment: {
       get: function () {
@@ -37043,7 +37043,7 @@
       },
       set: function (a) {
         this.yb === a || (a !== uq && a !== Cq) || ((this.yb = a), this.C())
-      }
+      },
     },
     arrangement: {
       get: function () {
@@ -37051,7 +37051,7 @@
       },
       set: function (a) {
         this.Eb === a || (a !== vq && a !== Bq) || ((this.Eb = a), this.C())
-      }
+      },
     },
     sorting: {
       get: function () {
@@ -37059,7 +37059,7 @@
       },
       set: function (a) {
         this.cd === a || (a !== zq && a !== Aq && a !== wq && a !== yq) || ((this.cd = a), this.C())
-      }
+      },
     },
     comparer: {
       get: function () {
@@ -37067,8 +37067,8 @@
       },
       set: function (a) {
         this.Xc !== a && ((this.Xc = a), this.C())
-      }
-    }
+      },
+    },
   })
   var Cq = new D(Pk, 'Position', 0),
     uq = new D(Pk, 'Location', 1),
@@ -37631,22 +37631,22 @@
     nodes: {
       get: function () {
         return this.gp
-      }
+      },
     },
     links: {
       get: function () {
         return this.Io
-      }
+      },
     },
     parts: {
       get: function () {
         return this.Ea
-      }
+      },
     },
     diagram: {
       get: function () {
         return this.B
-      }
+      },
     },
     addsToTemporaryLayer: {
       get: function () {
@@ -37654,8 +37654,8 @@
       },
       set: function (a) {
         this.ir = a
-      }
-    }
+      },
+    },
   })
   ui.prototype.updateAllRelationshipsFromData = ui.prototype.er
   ui.prototype.findLinksByExample = ui.prototype.Et
@@ -39321,7 +39321,7 @@
       set: function (a) {
         var b = this.oa
         b !== a && ((this.oa = a), this.g('name', b, a))
-      }
+      },
     },
     dataFormat: {
       get: function () {
@@ -39330,7 +39330,7 @@
       set: function (a) {
         var b = this.In
         b !== a && ((this.In = a), this.g('dataFormat', b, a))
-      }
+      },
     },
     isReadOnly: {
       get: function () {
@@ -39339,7 +39339,7 @@
       set: function (a) {
         var b = this.Zf
         b !== a && ((this.Zf = a), this.g('isReadOnly', b, a))
-      }
+      },
     },
     modelData: {
       get: function () {
@@ -39348,7 +39348,7 @@
       set: function (a) {
         var b = this.l
         b !== a && ((this.l = a), this.g('modelData', b, a), this.Da(a))
-      }
+      },
     },
     undoManager: {
       get: function () {
@@ -39357,7 +39357,7 @@
       set: function (a) {
         var b = this.u
         b !== a && (null !== b && b.Oy(this), (this.u = a), null !== a && a.Tx(this))
-      }
+      },
     },
     skipsUndoManager: {
       get: function () {
@@ -39365,7 +39365,7 @@
       },
       set: function (a) {
         this.ug = a
-      }
+      },
     },
     nodeKeyProperty: {
       get: function () {
@@ -39378,7 +39378,7 @@
           0 < this.Wa.count && B('Cannot set Model.nodeKeyProperty when there is existing node data'),
           (this.Mi = a),
           this.g('nodeKeyProperty', b, a))
-      }
+      },
     },
     makeUniqueKeyFunction: {
       get: function () {
@@ -39387,7 +39387,7 @@
       set: function (a) {
         var b = this.Pl
         b !== a && ((this.Pl = a), this.g('makeUniqueKeyFunction', b, a))
-      }
+      },
     },
     nodeDataArray: {
       get: function () {
@@ -39418,7 +39418,7 @@
           for (b = 0; b < c; b++) (d = a[b]), this.Nm(d), this.Mm(d)
           Array.isArray(a) || (this.isReadOnly = !0)
         }
-      }
+      },
     },
     copyNodeDataFunction: {
       get: function () {
@@ -39427,7 +39427,7 @@
       set: function (a) {
         var b = this.il
         b !== a && ((this.il = a), this.g('copyNodeDataFunction', b, a))
-      }
+      },
     },
     copiesArrays: {
       get: function () {
@@ -39436,7 +39436,7 @@
       set: function (a) {
         var b = this.An
         b !== a && ((this.An = a), this.g('copiesArrays', b, a))
-      }
+      },
     },
     copiesArrayObjects: {
       get: function () {
@@ -39445,7 +39445,7 @@
       set: function (a) {
         var b = this.zn
         b !== a && ((this.zn = a), this.g('copiesArrayObjects', b, a))
-      }
+      },
     },
     copiesKey: {
       get: function () {
@@ -39454,7 +39454,7 @@
       set: function (a) {
         var b = this.Cn
         b !== a && ((this.Cn = a), this.g('copiesKey', b, a))
-      }
+      },
     },
     afterCopyFunction: {
       get: function () {
@@ -39463,7 +39463,7 @@
       set: function (a) {
         var b = this.gn
         b !== a && ((this.gn = a), this.g('afterCopyFunction', b, a))
-      }
+      },
     },
     nodeCategoryProperty: {
       get: function () {
@@ -39472,13 +39472,13 @@
       set: function (a) {
         var b = this.Yj
         b !== a && ((this.Yj = a), this.g('nodeCategoryProperty', b, a))
-      }
+      },
     },
     type: {
       get: function () {
         return 'Model'
-      }
-    }
+      },
+    },
   })
   Z.prototype.setCategoryForNodeData = Z.prototype.Rm
   Z.prototype.getCategoryForNodeData = Z.prototype.Dq
@@ -39715,7 +39715,7 @@
       set: function (a) {
         this.v && va(this)
         this.l = a
-      }
+      },
     },
     targetProperty: {
       get: function () {
@@ -39724,7 +39724,7 @@
       set: function (a) {
         this.v && va(this)
         this.nm = a
-      }
+      },
     },
     sourceName: {
       get: function () {
@@ -39734,7 +39734,7 @@
         this.v && va(this)
         this.et = a
         null !== a && (this.vo = !1)
-      }
+      },
     },
     isToModel: {
       get: function () {
@@ -39743,7 +39743,7 @@
       set: function (a) {
         this.v && va(this)
         this.vo = a
-      }
+      },
     },
     sourceProperty: {
       get: function () {
@@ -39752,7 +39752,7 @@
       set: function (a) {
         this.v && va(this)
         this.fm = a
-      }
+      },
     },
     converter: {
       get: function () {
@@ -39761,7 +39761,7 @@
       set: function (a) {
         this.v && va(this)
         this.yn = a
-      }
+      },
     },
     backConverter: {
       get: function () {
@@ -39770,7 +39770,7 @@
       set: function (a) {
         this.v && va(this)
         this.rn = a
-      }
+      },
     },
     mode: {
       get: function () {
@@ -39779,8 +39779,8 @@
       set: function (a) {
         this.v && va(this)
         this.Uo = a
-      }
-    }
+      },
+    },
   })
   Fi.prototype.updateSource = Fi.prototype.fr
   Fi.prototype.updateTarget = Fi.prototype.Ow
@@ -40654,7 +40654,7 @@
       set: function (a) {
         var b = this.Aj
         b !== a && ((this.Aj = a), this.g('archetypeNodeData', b, a))
-      }
+      },
     },
     linkFromKeyProperty: {
       get: function () {
@@ -40663,7 +40663,7 @@
       set: function (a) {
         var b = this.af
         b !== a && ((this.af = a), this.g('linkFromKeyProperty', b, a))
-      }
+      },
     },
     linkToKeyProperty: {
       get: function () {
@@ -40672,7 +40672,7 @@
       set: function (a) {
         var b = this.bf
         b !== a && ((this.bf = a), this.g('linkToKeyProperty', b, a))
-      }
+      },
     },
     linkFromPortIdProperty: {
       get: function () {
@@ -40681,7 +40681,7 @@
       set: function (a) {
         var b = this.Uj
         b !== a && ((this.Uj = a), this.g('linkFromPortIdProperty', b, a))
-      }
+      },
     },
     linkToPortIdProperty: {
       get: function () {
@@ -40690,7 +40690,7 @@
       set: function (a) {
         var b = this.Vj
         b !== a && ((this.Vj = a), this.g('linkToPortIdProperty', b, a))
-      }
+      },
     },
     linkLabelKeysProperty: {
       get: function () {
@@ -40699,7 +40699,7 @@
       set: function (a) {
         var b = this.ae
         b !== a && ((this.ae = a), this.g('linkLabelKeysProperty', b, a))
-      }
+      },
     },
     linkDataArray: {
       get: function () {
@@ -40733,7 +40733,7 @@
           rr(this, 'linkDataArray', xe, 'linkDataArray', this, b, a)
           for (b = 0; b < c; b++) Ar(this, a[b])
         }
-      }
+      },
     },
     linkKeyProperty: {
       get: function () {
@@ -40752,7 +40752,7 @@
           }
           this.g('linkKeyProperty', b, a)
         }
-      }
+      },
     },
     makeUniqueLinkKeyFunction: {
       get: function () {
@@ -40761,7 +40761,7 @@
       set: function (a) {
         var b = this.Ql
         b !== a && ((this.Ql = a), this.g('makeUniqueLinkKeyFunction', b, a))
-      }
+      },
     },
     copyLinkDataFunction: {
       get: function () {
@@ -40770,7 +40770,7 @@
       set: function (a) {
         var b = this.hl
         b !== a && ((this.hl = a), this.g('copyLinkDataFunction', b, a))
-      }
+      },
     },
     nodeIsGroupProperty: {
       get: function () {
@@ -40779,7 +40779,7 @@
       set: function (a) {
         var b = this.Ul
         b !== a && ((this.Ul = a), this.g('nodeIsGroupProperty', b, a))
-      }
+      },
     },
     nodeGroupKeyProperty: {
       get: function () {
@@ -40788,7 +40788,7 @@
       set: function (a) {
         var b = this.ze
         b !== a && ((this.ze = a), this.g('nodeGroupKeyProperty', b, a))
-      }
+      },
     },
     rk: {
       get: function () {
@@ -40796,7 +40796,7 @@
       },
       set: function (a) {
         this.Bn !== a && (this.Bn = a)
-      }
+      },
     },
     linkCategoryProperty: {
       get: function () {
@@ -40805,13 +40805,13 @@
       set: function (a) {
         var b = this.Tj
         b !== a && ((this.Tj = a), this.g('linkCategoryProperty', b, a))
-      }
+      },
     },
     type: {
       get: function () {
         return 'GraphLinksModel'
-      }
-    }
+      },
+    },
   })
   wr.prototype.setCategoryForLinkData = wr.prototype.Zq
   wr.prototype.getCategoryForLinkData = wr.prototype.It
@@ -41045,7 +41045,7 @@
       set: function (a) {
         var b = this.Ae
         b !== a && ((this.Ae = a), this.g('nodeParentKeyProperty', b, a))
-      }
+      },
     },
     sk: {
       get: function () {
@@ -41053,7 +41053,7 @@
       },
       set: function (a) {
         this.Dn !== a && (this.Dn = a)
-      }
+      },
     },
     parentLinkCategoryProperty: {
       get: function () {
@@ -41062,7 +41062,7 @@
       set: function (a) {
         var b = this.$j
         b !== a && ((this.$j = a), this.g('parentLinkCategoryProperty', b, a))
-      }
+      },
     },
     linkCategoryProperty: {
       get: function () {
@@ -41070,13 +41070,13 @@
       },
       set: function (a) {
         this.parentLinkCategoryProperty = a
-      }
+      },
     },
     type: {
       get: function () {
         return 'TreeModel'
-      }
-    }
+      },
+    },
   })
   Br.prototype.setParentLinkCategoryForNodeData = Br.prototype.hu
   Br.prototype.getParentLinkCategoryForNodeData = Br.prototype.Lt
@@ -41698,7 +41698,7 @@
       },
       set: function (a) {
         this.vp !== a && (0 < a || isNaN(a)) && ((this.vp = a), this.C())
-      }
+      },
     },
     aspectRatio: {
       get: function () {
@@ -41706,7 +41706,7 @@
       },
       set: function (a) {
         this.mn !== a && 0 < a && ((this.mn = a), this.C())
-      }
+      },
     },
     startAngle: {
       get: function () {
@@ -41714,7 +41714,7 @@
       },
       set: function (a) {
         this.Xp !== a && ((this.Xp = a), this.C())
-      }
+      },
     },
     sweepAngle: {
       get: function () {
@@ -41722,7 +41722,7 @@
       },
       set: function (a) {
         this.km !== a && (0 < a && 360 >= a ? (this.km = a) : (this.km = 360), this.C())
-      }
+      },
     },
     arrangement: {
       get: function () {
@@ -41730,7 +41730,7 @@
       },
       set: function (a) {
         this.Eb === a || (a !== Rr && a !== Dr && a !== Qr && a !== Pr) || ((this.Eb = a), this.C())
-      }
+      },
     },
     direction: {
       get: function () {
@@ -41738,7 +41738,7 @@
       },
       set: function (a) {
         this.K === a || (a !== Fr && a !== Or && a !== Mr && a !== Nr) || ((this.K = a), this.C())
-      }
+      },
     },
     sorting: {
       get: function () {
@@ -41746,7 +41746,7 @@
       },
       set: function (a) {
         this.cd === a || (a !== Kr && a !== Lr && a !== Ir && !Jr && a !== Gr) || ((this.cd = a), this.C())
-      }
+      },
     },
     comparer: {
       get: function () {
@@ -41754,7 +41754,7 @@
       },
       set: function (a) {
         this.Xc !== a && ((this.Xc = a), this.C())
-      }
+      },
     },
     spacing: {
       get: function () {
@@ -41762,7 +41762,7 @@
       },
       set: function (a) {
         this.kf !== a && ((this.kf = a), this.C())
-      }
+      },
     },
     nodeDiameterFormula: {
       get: function () {
@@ -41770,28 +41770,28 @@
       },
       set: function (a) {
         this.ep === a || (a !== Hr && a !== Sr) || ((this.ep = a), this.C())
-      }
+      },
     },
     actualXRadius: {
       get: function () {
         return this.$b
-      }
+      },
     },
     actualYRadius: {
       get: function () {
         return this.be
-      }
+      },
     },
     actualSpacing: {
       get: function () {
         return this.Ij
-      }
+      },
     },
     actualCenter: {
       get: function () {
         return this.hx
-      }
-    }
+      },
+    },
   })
   var Dr = new D(Cr, 'ConstantSpacing', 0),
     Qr = new D(Cr, 'ConstantDistance', 1),
@@ -41882,7 +41882,7 @@
       },
       set: function (a) {
         this.Gj !== a && (this.Gj = a)
-      }
+      },
     },
     actualAngle: {
       get: function () {
@@ -41890,8 +41890,8 @@
       },
       set: function (a) {
         this.I !== a && (this.I = a)
-      }
-    }
+      },
+    },
   })
   gs.className = 'CircularVertex'
   function hs(a) {
@@ -42504,7 +42504,7 @@
     currentIteration: {
       get: function () {
         return this.zo
-      }
+      },
     },
     arrangementSpacing: {
       get: function () {
@@ -42512,7 +42512,7 @@
       },
       set: function (a) {
         this.Pd.w(a) || (this.Pd.assign(a), this.C())
-      }
+      },
     },
     arrangesToOrigin: {
       get: function () {
@@ -42520,7 +42520,7 @@
       },
       set: function (a) {
         this.ln !== a && ((this.ln = a), this.C())
-      }
+      },
     },
     setsPortSpots: {
       get: function () {
@@ -42528,7 +42528,7 @@
       },
       set: function (a) {
         this.jf !== a && ((this.jf = a), this.C())
-      }
+      },
     },
     comments: {
       get: function () {
@@ -42536,7 +42536,7 @@
       },
       set: function (a) {
         this.kd !== a && ((this.kd = a), this.C())
-      }
+      },
     },
     maxIterations: {
       get: function () {
@@ -42544,7 +42544,7 @@
       },
       set: function (a) {
         this.Rl !== a && 0 <= a && ((this.Rl = a), this.C())
-      }
+      },
     },
     epsilonDistance: {
       get: function () {
@@ -42552,7 +42552,7 @@
       },
       set: function (a) {
         this.Un !== a && 0 < a && ((this.Un = a), this.C())
-      }
+      },
     },
     infinityDistance: {
       get: function () {
@@ -42560,7 +42560,7 @@
       },
       set: function (a) {
         this.Wf !== a && 1 < a && ((this.Wf = a), this.C())
-      }
+      },
     },
     moveLimit: {
       get: function () {
@@ -42568,7 +42568,7 @@
       },
       set: function (a) {
         this.Xo !== a && 1 < a && ((this.Xo = a), this.C())
-      }
+      },
     },
     randomNumberGenerator: {
       get: function () {
@@ -42580,7 +42580,7 @@
             'function' !== typeof a.random &&
             B('ForceDirectedLayout.randomNumberGenerator must have a "random()" function on it: ' + a),
           (this.wp = a))
-      }
+      },
     },
     defaultSpringStiffness: {
       get: function () {
@@ -42588,7 +42588,7 @@
       },
       set: function (a) {
         this.ol !== a && ((this.ol = a), this.C())
-      }
+      },
     },
     defaultSpringLength: {
       get: function () {
@@ -42596,7 +42596,7 @@
       },
       set: function (a) {
         this.nl !== a && ((this.nl = a), this.C())
-      }
+      },
     },
     defaultElectricalCharge: {
       get: function () {
@@ -42604,7 +42604,7 @@
       },
       set: function (a) {
         this.ll !== a && ((this.ll = a), this.C())
-      }
+      },
     },
     defaultGravitationalMass: {
       get: function () {
@@ -42612,7 +42612,7 @@
       },
       set: function (a) {
         this.ml !== a && ((this.ml = a), this.C())
-      }
+      },
     },
     defaultCommentSpringLength: {
       get: function () {
@@ -42620,7 +42620,7 @@
       },
       set: function (a) {
         this.Ln !== a && ((this.Ln = a), this.C())
-      }
+      },
     },
     defaultCommentElectricalCharge: {
       get: function () {
@@ -42628,8 +42628,8 @@
       },
       set: function (a) {
         this.Kn !== a && ((this.Kn = a), this.C())
-      }
-    }
+      },
+    },
   })
   is.className = 'ForceDirectedLayout'
   function rs() {
@@ -42675,7 +42675,7 @@
       },
       set: function (a) {
         this.La !== a && (this.La = a)
-      }
+      },
     },
     charge: {
       get: function () {
@@ -42683,7 +42683,7 @@
       },
       set: function (a) {
         this.I !== a && (this.I = a)
-      }
+      },
     },
     mass: {
       get: function () {
@@ -42691,7 +42691,7 @@
       },
       set: function (a) {
         this.eb !== a && (this.eb = a)
-      }
+      },
     },
     forceX: {
       get: function () {
@@ -42699,7 +42699,7 @@
       },
       set: function (a) {
         this.T !== a && (this.T = a)
-      }
+      },
     },
     forceY: {
       get: function () {
@@ -42707,8 +42707,8 @@
       },
       set: function (a) {
         this.Ka !== a && (this.Ka = a)
-      }
-    }
+      },
+    },
   })
   vs.className = 'ForceDirectedVertex'
   function ws(a) {
@@ -42733,7 +42733,7 @@
       },
       set: function (a) {
         this.u !== a && (this.u = a)
-      }
+      },
     },
     length: {
       get: function () {
@@ -42741,8 +42741,8 @@
       },
       set: function (a) {
         this.l !== a && (this.l = a)
-      }
-    }
+      },
+    },
   })
   ws.className = 'ForceDirectedEdge'
   function us() {
@@ -44652,7 +44652,7 @@
       },
       set: function (a) {
         this.ue !== a && 0 <= a && ((this.ue = a), this.C())
-      }
+      },
     },
     columnSpacing: {
       get: function () {
@@ -44660,7 +44660,7 @@
       },
       set: function (a) {
         this.Zb !== a && 0 < a && ((this.Zb = a), this.C())
-      }
+      },
     },
     direction: {
       get: function () {
@@ -44671,7 +44671,7 @@
           (0 === a || 90 === a || 180 === a || 270 === a
             ? ((this.K = a), this.C())
             : B('LayeredDigraphLayout.direction must be 0, 90, 180, or 270'))
-      }
+      },
     },
     cycleRemoveOption: {
       get: function () {
@@ -44679,7 +44679,7 @@
       },
       set: function (a) {
         this.jl === a || (a !== Rs && a !== ys && a !== Ds) || ((this.jl = a), this.C())
-      }
+      },
     },
     layeringOption: {
       get: function () {
@@ -44687,7 +44687,7 @@
       },
       set: function (a) {
         this.Ml === a || (a !== zs && a !== Ws && a !== Ys) || ((this.Ml = a), this.C())
-      }
+      },
     },
     initializeOption: {
       get: function () {
@@ -44695,7 +44695,7 @@
       },
       set: function (a) {
         this.Bl === a || (a !== As && a !== dt && a !== bt) || ((this.Bl = a), this.C())
-      }
+      },
     },
     iterations: {
       get: function () {
@@ -44703,7 +44703,7 @@
       },
       set: function (a) {
         this.Rj !== a && 0 <= a && ((this.Rj = a), this.C())
-      }
+      },
     },
     aggressiveOption: {
       get: function () {
@@ -44711,7 +44711,7 @@
       },
       set: function (a) {
         this.Zk === a || (a !== ht && a !== Bs && a !== it) || ((this.Zk = a), this.C())
-      }
+      },
     },
     packOption: {
       get: function () {
@@ -44719,7 +44719,7 @@
       },
       set: function (a) {
         this.mg !== a && 0 <= a && 8 > a && ((this.mg = a), this.C())
-      }
+      },
     },
     setsPortSpots: {
       get: function () {
@@ -44727,7 +44727,7 @@
       },
       set: function (a) {
         this.jf !== a && ((this.jf = a), this.C())
-      }
+      },
     },
     linkSpacing: {
       get: function () {
@@ -44735,33 +44735,33 @@
       },
       set: function (a) {
         this.Ho !== a && 0 <= a && ((this.Ho = a), this.C())
-      }
+      },
     },
     maxLayer: {
       get: function () {
         return this.sa
-      }
+      },
     },
     maxIndex: {
       get: function () {
         return this.Ii
-      }
+      },
     },
     maxColumn: {
       get: function () {
         return this.Ca
-      }
+      },
     },
     minIndexLayer: {
       get: function () {
         return this.lh
-      }
+      },
     },
     maxIndexLayer: {
       get: function () {
         return this.pc
-      }
-    }
+      },
+    },
   })
   var ys = new D(xs, 'CycleDepthFirst', 0),
     Rs = new D(xs, 'CycleGreedy', 1),
@@ -44857,7 +44857,7 @@
       },
       set: function (a) {
         this.Ei !== a && (this.Ei = a)
-      }
+      },
     },
     column: {
       get: function () {
@@ -44865,7 +44865,7 @@
       },
       set: function (a) {
         this.Qg !== a && (this.Qg = a)
-      }
+      },
     },
     index: {
       get: function () {
@@ -44873,7 +44873,7 @@
       },
       set: function (a) {
         this.Qa !== a && (this.Qa = a)
-      }
+      },
     },
     component: {
       get: function () {
@@ -44881,7 +44881,7 @@
       },
       set: function (a) {
         this.I !== a && (this.I = a)
-      }
+      },
     },
     near: {
       get: function () {
@@ -44889,8 +44889,8 @@
       },
       set: function (a) {
         this.T !== a && (this.T = a)
-      }
-    }
+      },
+    },
   })
   st.className = 'LayeredDigraphVertex'
   function tt(a) {
@@ -44927,7 +44927,7 @@
       },
       set: function (a) {
         this.Zc !== a && (this.Zc = a)
-      }
+      },
     },
     toVertex: {
       get: function () {
@@ -44935,7 +44935,7 @@
       },
       set: function (a) {
         this.fd !== a && (this.fd = a)
-      }
+      },
     },
     valid: {
       get: function () {
@@ -44943,7 +44943,7 @@
       },
       set: function (a) {
         this.eb !== a && (this.eb = a)
-      }
+      },
     },
     rev: {
       get: function () {
@@ -44951,7 +44951,7 @@
       },
       set: function (a) {
         this.La !== a && (this.La = a)
-      }
+      },
     },
     forest: {
       get: function () {
@@ -44959,7 +44959,7 @@
       },
       set: function (a) {
         this.l !== a && (this.l = a)
-      }
+      },
     },
     portFromPos: {
       get: function () {
@@ -44967,7 +44967,7 @@
       },
       set: function (a) {
         this.I !== a && (this.I = a)
-      }
+      },
     },
     portToPos: {
       get: function () {
@@ -44975,7 +44975,7 @@
       },
       set: function (a) {
         this.Ka !== a && (this.Ka = a)
-      }
+      },
     },
     portFromColOffset: {
       get: function () {
@@ -44983,7 +44983,7 @@
       },
       set: function (a) {
         this.u !== a && (this.u = a)
-      }
+      },
     },
     portToColOffset: {
       get: function () {
@@ -44991,8 +44991,8 @@
       },
       set: function (a) {
         this.T !== a && (this.T = a)
-      }
-    }
+      },
+    },
   })
   tt.className = 'LayeredDigraphEdge'
   function ut() {
@@ -46592,7 +46592,7 @@
       },
       set: function (a) {
         this.Jb !== a && ((this.Jb = a), this.C())
-      }
+      },
     },
     path: {
       get: function () {
@@ -46600,7 +46600,7 @@
       },
       set: function (a) {
         this.pp !== a && ((this.pp = a), this.C())
-      }
+      },
     },
     treeStyle: {
       get: function () {
@@ -46608,7 +46608,7 @@
       },
       set: function (a) {
         this.Eb === a || (a !== xt && a !== Qt && a !== Rt && a !== Pt) || ((this.jq = a), this.C())
-      }
+      },
     },
     layerStyle: {
       get: function () {
@@ -46616,7 +46616,7 @@
       },
       set: function (a) {
         this.Eb === a || (a !== yt && a !== Lt && a !== Kt) || ((this.ps = a), this.C())
-      }
+      },
     },
     comments: {
       get: function () {
@@ -46624,7 +46624,7 @@
       },
       set: function (a) {
         this.kd !== a && ((this.kd = a), this.C())
-      }
+      },
     },
     arrangement: {
       get: function () {
@@ -46632,7 +46632,7 @@
       },
       set: function (a) {
         this.Eb === a || (a !== zt && a !== Fu && a !== Ct) || ((this.Eb = a), this.C())
-      }
+      },
     },
     arrangementSpacing: {
       get: function () {
@@ -46640,7 +46640,7 @@
       },
       set: function (a) {
         this.Pd.w(a) || (this.Pd.assign(a), this.C())
-      }
+      },
     },
     rootDefaults: {
       get: function () {
@@ -46648,7 +46648,7 @@
       },
       set: function (a) {
         this.U !== a && ((this.U = a), this.C())
-      }
+      },
     },
     alternateDefaults: {
       get: function () {
@@ -46656,7 +46656,7 @@
       },
       set: function (a) {
         this.V !== a && ((this.V = a), this.C())
-      }
+      },
     },
     sorting: {
       get: function () {
@@ -46664,7 +46664,7 @@
       },
       set: function (a) {
         this.U.sorting === a || (a !== St && a !== Tt && a !== Ut && !Vt) || ((this.U.sorting = a), this.C())
-      }
+      },
     },
     comparer: {
       get: function () {
@@ -46672,7 +46672,7 @@
       },
       set: function (a) {
         this.U.comparer !== a && ((this.U.comparer = a), this.C())
-      }
+      },
     },
     angle: {
       get: function () {
@@ -46683,7 +46683,7 @@
           (0 === a || 90 === a || 180 === a || 270 === a
             ? ((this.U.angle = a), this.C())
             : B('TreeLayout.angle must be 0, 90, 180, or 270'))
-      }
+      },
     },
     alignment: {
       get: function () {
@@ -46691,7 +46691,7 @@
       },
       set: function (a) {
         this.U.alignment !== a && ((this.U.alignment = a), this.C())
-      }
+      },
     },
     nodeIndent: {
       get: function () {
@@ -46699,7 +46699,7 @@
       },
       set: function (a) {
         this.U.nodeIndent !== a && 0 <= a && ((this.U.nodeIndent = a), this.C())
-      }
+      },
     },
     nodeIndentPastParent: {
       get: function () {
@@ -46707,7 +46707,7 @@
       },
       set: function (a) {
         this.U.nodeIndentPastParent !== a && 0 <= a && 1 >= a && ((this.U.nodeIndentPastParent = a), this.C())
-      }
+      },
     },
     nodeSpacing: {
       get: function () {
@@ -46715,7 +46715,7 @@
       },
       set: function (a) {
         this.U.nodeSpacing !== a && ((this.U.nodeSpacing = a), this.C())
-      }
+      },
     },
     layerSpacing: {
       get: function () {
@@ -46723,7 +46723,7 @@
       },
       set: function (a) {
         this.U.layerSpacing !== a && ((this.U.layerSpacing = a), this.C())
-      }
+      },
     },
     layerSpacingParentOverlap: {
       get: function () {
@@ -46731,7 +46731,7 @@
       },
       set: function (a) {
         this.U.layerSpacingParentOverlap !== a && 0 <= a && 1 >= a && ((this.U.layerSpacingParentOverlap = a), this.C())
-      }
+      },
     },
     compaction: {
       get: function () {
@@ -46739,7 +46739,7 @@
       },
       set: function (a) {
         this.U.compaction === a || (a !== bu && a !== iu) || ((this.U.compaction = a), this.C())
-      }
+      },
     },
     breadthLimit: {
       get: function () {
@@ -46747,7 +46747,7 @@
       },
       set: function (a) {
         this.U.breadthLimit !== a && 0 <= a && ((this.U.breadthLimit = a), this.C())
-      }
+      },
     },
     rowSpacing: {
       get: function () {
@@ -46755,7 +46755,7 @@
       },
       set: function (a) {
         this.U.rowSpacing !== a && ((this.U.rowSpacing = a), this.C())
-      }
+      },
     },
     rowIndent: {
       get: function () {
@@ -46763,7 +46763,7 @@
       },
       set: function (a) {
         this.U.rowIndent !== a && 0 <= a && ((this.U.rowIndent = a), this.C())
-      }
+      },
     },
     commentSpacing: {
       get: function () {
@@ -46771,7 +46771,7 @@
       },
       set: function (a) {
         this.U.commentSpacing !== a && ((this.U.commentSpacing = a), this.C())
-      }
+      },
     },
     commentMargin: {
       get: function () {
@@ -46779,7 +46779,7 @@
       },
       set: function (a) {
         this.U.commentMargin !== a && ((this.U.commentMargin = a), this.C())
-      }
+      },
     },
     setsPortSpot: {
       get: function () {
@@ -46787,7 +46787,7 @@
       },
       set: function (a) {
         this.U.setsPortSpot !== a && ((this.U.setsPortSpot = a), this.C())
-      }
+      },
     },
     portSpot: {
       get: function () {
@@ -46795,7 +46795,7 @@
       },
       set: function (a) {
         this.U.portSpot.w(a) || ((this.U.portSpot = a), this.C())
-      }
+      },
     },
     setsChildPortSpot: {
       get: function () {
@@ -46803,7 +46803,7 @@
       },
       set: function (a) {
         this.U.setsChildPortSpot !== a && ((this.U.setsChildPortSpot = a), this.C())
-      }
+      },
     },
     childPortSpot: {
       get: function () {
@@ -46811,7 +46811,7 @@
       },
       set: function (a) {
         this.U.childPortSpot.w(a) || ((this.U.childPortSpot = a), this.C())
-      }
+      },
     },
     alternateSorting: {
       get: function () {
@@ -46819,7 +46819,7 @@
       },
       set: function (a) {
         this.V.sorting === a || (a !== St && a !== Tt && a !== Ut && !Vt) || ((this.V.sorting = a), this.C())
-      }
+      },
     },
     alternateComparer: {
       get: function () {
@@ -46827,7 +46827,7 @@
       },
       set: function (a) {
         this.V.comparer !== a && ((this.V.comparer = a), this.C())
-      }
+      },
     },
     alternateAngle: {
       get: function () {
@@ -46835,7 +46835,7 @@
       },
       set: function (a) {
         this.V.angle === a || (0 !== a && 90 !== a && 180 !== a && 270 !== a) || ((this.V.angle = a), this.C())
-      }
+      },
     },
     alternateAlignment: {
       get: function () {
@@ -46843,7 +46843,7 @@
       },
       set: function (a) {
         this.V.alignment !== a && ((this.V.alignment = a), this.C())
-      }
+      },
     },
     alternateNodeIndent: {
       get: function () {
@@ -46851,7 +46851,7 @@
       },
       set: function (a) {
         this.V.nodeIndent !== a && 0 <= a && ((this.V.nodeIndent = a), this.C())
-      }
+      },
     },
     alternateNodeIndentPastParent: {
       get: function () {
@@ -46859,7 +46859,7 @@
       },
       set: function (a) {
         this.V.nodeIndentPastParent !== a && 0 <= a && 1 >= a && ((this.V.nodeIndentPastParent = a), this.C())
-      }
+      },
     },
     alternateNodeSpacing: {
       get: function () {
@@ -46867,7 +46867,7 @@
       },
       set: function (a) {
         this.V.nodeSpacing !== a && ((this.V.nodeSpacing = a), this.C())
-      }
+      },
     },
     alternateLayerSpacing: {
       get: function () {
@@ -46875,7 +46875,7 @@
       },
       set: function (a) {
         this.V.layerSpacing !== a && ((this.V.layerSpacing = a), this.C())
-      }
+      },
     },
     alternateLayerSpacingParentOverlap: {
       get: function () {
@@ -46883,7 +46883,7 @@
       },
       set: function (a) {
         this.V.layerSpacingParentOverlap !== a && 0 <= a && 1 >= a && ((this.V.layerSpacingParentOverlap = a), this.C())
-      }
+      },
     },
     alternateCompaction: {
       get: function () {
@@ -46891,7 +46891,7 @@
       },
       set: function (a) {
         this.V.compaction === a || (a !== bu && a !== iu) || ((this.V.compaction = a), this.C())
-      }
+      },
     },
     alternateBreadthLimit: {
       get: function () {
@@ -46899,7 +46899,7 @@
       },
       set: function (a) {
         this.V.breadthLimit !== a && 0 <= a && ((this.V.breadthLimit = a), this.C())
-      }
+      },
     },
     alternateRowSpacing: {
       get: function () {
@@ -46907,7 +46907,7 @@
       },
       set: function (a) {
         this.V.rowSpacing !== a && ((this.V.rowSpacing = a), this.C())
-      }
+      },
     },
     alternateRowIndent: {
       get: function () {
@@ -46915,7 +46915,7 @@
       },
       set: function (a) {
         this.V.rowIndent !== a && 0 <= a && ((this.V.rowIndent = a), this.C())
-      }
+      },
     },
     alternateCommentSpacing: {
       get: function () {
@@ -46923,7 +46923,7 @@
       },
       set: function (a) {
         this.V.commentSpacing !== a && ((this.V.commentSpacing = a), this.C())
-      }
+      },
     },
     alternateCommentMargin: {
       get: function () {
@@ -46931,7 +46931,7 @@
       },
       set: function (a) {
         this.V.commentMargin !== a && ((this.V.commentMargin = a), this.C())
-      }
+      },
     },
     alternateSetsPortSpot: {
       get: function () {
@@ -46939,7 +46939,7 @@
       },
       set: function (a) {
         this.V.setsPortSpot !== a && ((this.V.setsPortSpot = a), this.C())
-      }
+      },
     },
     alternatePortSpot: {
       get: function () {
@@ -46947,7 +46947,7 @@
       },
       set: function (a) {
         this.V.portSpot.w(a) || ((this.V.portSpot = a), this.C())
-      }
+      },
     },
     alternateSetsChildPortSpot: {
       get: function () {
@@ -46955,7 +46955,7 @@
       },
       set: function (a) {
         this.V.setsChildPortSpot !== a && ((this.V.setsChildPortSpot = a), this.C())
-      }
+      },
     },
     alternateChildPortSpot: {
       get: function () {
@@ -46963,8 +46963,8 @@
       },
       set: function (a) {
         this.V.childPortSpot.w(a) || ((this.V.childPortSpot = a), this.C())
-      }
-    }
+      },
+    },
   })
   var vt = new D(ut, 'PathDefault', -1),
     wt = new D(ut, 'PathDestination', 0),
@@ -47092,7 +47092,7 @@
       },
       set: function (a) {
         this.Ka !== a && (this.Ka = a)
-      }
+      },
     },
     parent: {
       get: function () {
@@ -47100,7 +47100,7 @@
       },
       set: function (a) {
         this.Cc !== a && (this.Cc = a)
-      }
+      },
     },
     children: {
       get: function () {
@@ -47111,7 +47111,7 @@
           if (null !== a) for (var b = a.length, c = 0; c < b; c++);
           this.I = a
         }
-      }
+      },
     },
     level: {
       get: function () {
@@ -47119,7 +47119,7 @@
       },
       set: function (a) {
         this.La !== a && (this.La = a)
-      }
+      },
     },
     descendantCount: {
       get: function () {
@@ -47127,7 +47127,7 @@
       },
       set: function (a) {
         this.T !== a && (this.T = a)
-      }
+      },
     },
     maxChildrenCount: {
       get: function () {
@@ -47135,7 +47135,7 @@
       },
       set: function (a) {
         this.eb !== a && (this.eb = a)
-      }
+      },
     },
     maxGenerationCount: {
       get: function () {
@@ -47143,7 +47143,7 @@
       },
       set: function (a) {
         this.Tc !== a && (this.Tc = a)
-      }
+      },
     },
     comments: {
       get: function () {
@@ -47154,7 +47154,7 @@
           if (null !== a) for (var b = a.length, c = 0; c < b; c++);
           this.kd = a
         }
-      }
+      },
     },
     sorting: {
       get: function () {
@@ -47162,7 +47162,7 @@
       },
       set: function (a) {
         this.cd !== a && (this.cd = a)
-      }
+      },
     },
     comparer: {
       get: function () {
@@ -47170,7 +47170,7 @@
       },
       set: function (a) {
         this.Xc !== a && (this.Xc = a)
-      }
+      },
     },
     angle: {
       get: function () {
@@ -47178,7 +47178,7 @@
       },
       set: function (a) {
         this.Yb !== a && (this.Yb = a)
-      }
+      },
     },
     alignment: {
       get: function () {
@@ -47186,7 +47186,7 @@
       },
       set: function (a) {
         this.yb !== a && (this.yb = a)
-      }
+      },
     },
     nodeIndent: {
       get: function () {
@@ -47194,7 +47194,7 @@
       },
       set: function (a) {
         this.ys !== a && (this.ys = a)
-      }
+      },
     },
     nodeIndentPastParent: {
       get: function () {
@@ -47202,7 +47202,7 @@
       },
       set: function (a) {
         this.zs !== a && (this.zs = a)
-      }
+      },
     },
     nodeSpacing: {
       get: function () {
@@ -47210,7 +47210,7 @@
       },
       set: function (a) {
         this.As !== a && (this.As = a)
-      }
+      },
     },
     layerSpacing: {
       get: function () {
@@ -47218,7 +47218,7 @@
       },
       set: function (a) {
         this.ue !== a && (this.ue = a)
-      }
+      },
     },
     layerSpacingParentOverlap: {
       get: function () {
@@ -47226,7 +47226,7 @@
       },
       set: function (a) {
         this.os !== a && (this.os = a)
-      }
+      },
     },
     compaction: {
       get: function () {
@@ -47234,7 +47234,7 @@
       },
       set: function (a) {
         this.Ar !== a && (this.Ar = a)
-      }
+      },
     },
     breadthLimit: {
       get: function () {
@@ -47242,7 +47242,7 @@
       },
       set: function (a) {
         this.sr !== a && (this.sr = a)
-      }
+      },
     },
     rowSpacing: {
       get: function () {
@@ -47250,7 +47250,7 @@
       },
       set: function (a) {
         this.Os !== a && (this.Os = a)
-      }
+      },
     },
     rowIndent: {
       get: function () {
@@ -47258,7 +47258,7 @@
       },
       set: function (a) {
         this.Ns !== a && (this.Ns = a)
-      }
+      },
     },
     commentSpacing: {
       get: function () {
@@ -47266,7 +47266,7 @@
       },
       set: function (a) {
         this.zr !== a && (this.zr = a)
-      }
+      },
     },
     commentMargin: {
       get: function () {
@@ -47274,7 +47274,7 @@
       },
       set: function (a) {
         this.yr !== a && (this.yr = a)
-      }
+      },
     },
     setsPortSpot: {
       get: function () {
@@ -47282,7 +47282,7 @@
       },
       set: function (a) {
         this.at !== a && (this.at = a)
-      }
+      },
     },
     portSpot: {
       get: function () {
@@ -47290,7 +47290,7 @@
       },
       set: function (a) {
         this.Js.w(a) || (this.Js = a)
-      }
+      },
     },
     setsChildPortSpot: {
       get: function () {
@@ -47298,7 +47298,7 @@
       },
       set: function (a) {
         this.$s !== a && (this.$s = a)
-      }
+      },
     },
     childPortSpot: {
       get: function () {
@@ -47306,12 +47306,12 @@
       },
       set: function (a) {
         this.vr.w(a) || (this.vr = a)
-      }
+      },
     },
     childrenCount: {
       get: function () {
         return this.children.length
-      }
+      },
     },
     relativePosition: {
       get: function () {
@@ -47319,7 +47319,7 @@
       },
       set: function (a) {
         this.S.set(a)
-      }
+      },
     },
     subtreeSize: {
       get: function () {
@@ -47327,7 +47327,7 @@
       },
       set: function (a) {
         this.ua.set(a)
-      }
+      },
     },
     subtreeOffset: {
       get: function () {
@@ -47335,8 +47335,8 @@
       },
       set: function (a) {
         this.fa.set(a)
-      }
-    }
+      },
+    },
   })
   Bt.className = 'TreeVertex'
   function Hu(a) {
@@ -47584,7 +47584,7 @@
       },
       set: function (a) {
         this.Zc !== a && (this.Zc = a)
-      }
+      },
     },
     toVertex: {
       get: function () {
@@ -47592,7 +47592,7 @@
       },
       set: function (a) {
         this.fd !== a && (this.fd = a)
-      }
+      },
     },
     relativePoint: {
       get: function () {
@@ -47600,8 +47600,8 @@
       },
       set: function (a) {
         this.hv.set(a)
-      }
-    }
+      },
+    },
   })
   Hu.className = 'TreeEdge'
   Pa.prototype.initializeStandardTools = function () {
@@ -47725,7 +47725,7 @@
       TreeLayout: ut,
       TreeNetwork: At,
       TreeVertex: Bt,
-      TreeEdge: Hu
+      TreeEdge: Hu,
     }
   'object' === typeof Iu &&
     Iu.version &&

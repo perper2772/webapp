@@ -18,10 +18,10 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
     vue({
       template: {
         compilerOptions: {
-          isCustomElement: (tag) => /^micro-app/.test(tag)
-        }
-      }
-    })
+          isCustomElement: (tag) => /^micro-app/.test(tag),
+        },
+      },
+    }),
     /*
     AutoImport({
       resolvers: [ElementPlusResolver()],
@@ -43,33 +43,33 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
       // Suppress warning
       __VUE_I18N_LEGACY_API__: false,
       __VUE_I18N_FULL_INSTALL__: false,
-      __INTLIFY_PROD_DEVTOOLS__: false
+      __INTLIFY_PROD_DEVTOOLS__: false,
     },
     server: {
       host: 'localhost',
       port: 3080,
       open: true,
       cors: true,
-      strictPort: false
+      strictPort: false,
     },
     // alias 现在会被传递给 @rollup/plugin-alias 并不再需要开始/结尾处的斜线了。
     // 此行为目前是一个直接替换，所以 1.0 风格的目录别名需要删除其结尾处的斜线：
     resolve: {
       alias: [
         { find: '@', replacement: pathResolve('src') },
-        { find: '@public', replacement: pathResolve('public') }
+        { find: '@public', replacement: pathResolve('public') },
         // 解决警告You are running the esm-bundler build of vue-i18n. It is recommended to configure your bundler to explicitly replace feature flag globals with boolean literals to get proper tree-shaking in the final bundle.
         /*{
           find: 'vue-i18n',
           replacement: 'vue-i18n/dist/vue-i18n.cjs.js'
         }
         */
-      ]
+      ],
     },
     // 引入第三方的配置
     optimizeDeps: {
       include: [],
-      exclude: []
+      exclude: [],
     },
     build: {
       target: 'esnext',
@@ -84,16 +84,16 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
         output: {
           chunkFileNames: 'static/js/[name]-[hash].js',
           entryFileNames: 'static/js/[name]-[hash].js',
-          assetFileNames: 'static/[ext]/[name]-[hash].[ext]'
-        }
+          assetFileNames: 'static/[ext]/[name]-[hash].[ext]',
+        },
       },
       terserOptions: {
         compress: {
           // 生产环境去除console
-          drop_console: false
-        }
-      }
-    }
+          drop_console: false,
+        },
+      },
+    },
   })
 }
 export default config
