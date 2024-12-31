@@ -1,10 +1,5 @@
 <template>
   <el-form label-position="top" v-if="data" :key="data.key">
-    <widgetOptionsConfig v-if="hasKey('options')" :module="select" />
-
-    <!--  自定义配置项  -->
-    <component :is="component" :module="select" v-if="data.type !== 'grid' && data.type !== 'position'"></component>
-
     <el-form-item label="字段标识" v-if="data.type !== 'grid' && data.type !== 'position'">
       <el-input v-model="data.model" />
     </el-form-item>
@@ -142,7 +137,7 @@
       <el-switch v-model="data.options.showLabel" />
     </el-form-item>
 
-    <eventList v-if="hasKey('event')" :module="select" />
+    <eventList v-if="hasKey('eventList')" :module="select" />
 
     <template v-if="data.type === 'time'">
       <el-form-item label="默认值">
@@ -273,6 +268,11 @@
       </el-form-item>
     </template>
 
+    <widgetOptionsConfig v-if="hasKey('options') && data.type !== 'v_combogrid'" :module="select" />
+
+    <!--  自定义配置项  -->
+    <component :is="component" :module="select" v-if="data.type !== 'grid' && data.type !== 'position'"></component>
+
     <template v-if="data.type !== 'grid' && data.type !== 'position'">
       <el-form-item label="操作属性" v-if="hasKey('rules') || hasKey('readonly') || hasKey('disabled') || hasKey('allowClear')">
         <el-checkbox v-if="hasKey('rules')" v-model="data.options.rules.required">必填</el-checkbox>
@@ -283,14 +283,12 @@
 
       <template v-if="hasKey('rules')">
         <h4>验证规则</h4>
-
         <!-- <el-form-item label="触发时机">
           <el-radio-group v-model="data.options.rules.trigger">
             <el-radio-button value="blur">Blur</el-radio-button>
             <el-radio-button value="change">Change</el-radio-button>
           </el-radio-group>
         </el-form-item> -->
-
         <el-form-item label="枚举类型">
           <el-input v-model="data.options.rules.enum" />
         </el-form-item>
@@ -331,7 +329,7 @@
             <el-option value="url">URL地址</el-option>
             <el-option value="hex">十六进制</el-option>
             <el-option value="email">邮箱地址</el-option>
-            <el-option value="any">任意类型</el-option>
+            <el-option value="">任意类型</el-option>
           </el-select>
         </el-form-item>
       </template>
@@ -346,7 +344,7 @@
   import eventList from '../components/eventList.vue'
   import widgetOptionsConfig from '../components/widgetOptionsConfig.vue'
   export default defineComponent({
-    name: 'ElWidgetConfig',
+    name: 'widgetConfig',
     components: {
       Draggable,
       SvgIcon,

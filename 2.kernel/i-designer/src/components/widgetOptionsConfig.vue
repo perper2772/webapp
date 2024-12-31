@@ -1,28 +1,5 @@
 <template>
   <el-form-item label="选项">
-    <template v-if="module.type === 'v_combogrid'">
-      <div>表格列设置</div>
-      <Draggable
-        tag="ul"
-        item-key="index"
-        ghostClass="ghost"
-        handle=".drag-item"
-        :group="{ name: 'options' }"
-        :list="module.options.options"
-      >
-        <template #item="{ element, index }">
-          <div style="display: flex; align-items: center; margin-bottom: 5px">
-            <SvgIcon style="margin: 0 5px; cursor: move" iconClass="RemoveFilled" className="drag-item" />
-            <el-input v-model="element.value" />
-            <el-input v-model="element.label" />
-            <el-input v-model.number="element.width" placeholder="列宽" />
-            <el-button type="primary" circle @click="handleOptionsRemove(index)">
-              <SvgIcon iconClass="delete" />
-            </el-button>
-          </div>
-        </template>
-      </Draggable>
-    </template>
     <el-radio-group v-model="module.options.remote">
       <el-radio-button :value="false">静态数据</el-radio-button>
       <el-radio-button :value="true">远端数据</el-radio-button>
@@ -34,9 +11,7 @@
       <el-input v-model="module.options.props.label">
         <template #prepend> 标签 </template>
       </el-input>
-      <el-input v-model="module.options.props.value">
-        <template #prepend> 值 </template>
-      </el-input>
+      <el-input v-model="module.options.props.value"> <template #prepend> 值 </template></el-input>
     </el-space>
     <template v-else>
       <template v-if="module.type === 'radio' || (module.type === 'select' && !module.options.multiple)">
