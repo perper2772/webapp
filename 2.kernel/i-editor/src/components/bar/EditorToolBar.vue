@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2024-12-30 18:34:48
+ * @LastEditors: actor
+ * @LastEditTime: 2024-12-31 09:50:46
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -13,14 +13,14 @@
       <!-- 一级工具栏 -->
       <div
         v-for="(item, index) of toolBarJson"
-        :key="item.name"
+        :key="item.label"
         :class="['toolbar-tabs-item pt-5 pb-3 m-lr-8 cur-ptr fx-row-c', toobarActiveIndex == index ? 'active' : '']"
         @click="handleToobarClick(item, index)"
       >
         <svg class="icon svg-icon" aria-hidden="true" style="width: 14px; height: 14px">
           <use :xlink:href="'#icon-edit-' + item.icon"></use>
         </svg>
-        <span class="pl-2">{{ item.name }}</span>
+        <span class="pl-2">{{ item.label }}</span>
       </div>
     </div>
 
@@ -32,7 +32,7 @@
       >
         <div
           v-for="(child, index) of toobarDroDownJson"
-          :key="child.name"
+          :key="child.label"
           class="toobar-droDown-item fx-row-t pos-rel"
           @mouseleave="handleToobarMouseleave()"
           @mouseenter="handleToobarMouseMove($event, child, index)"
@@ -47,7 +47,7 @@
             <svg class="icon svg-icon" aria-hidden="true" :style="isTooltip ? { width: '16px', height: '16px' } : ''">
               <use :xlink:href="'#icon-edit-' + child.icon"></use>
             </svg>
-            <span v-if="!isTooltip" class="w-px-max-50 tx-c">{{ child.name }}</span>
+            <span v-if="!isTooltip" class="w-px-max-50 tx-c">{{ child.label }}</span>
             <span>{{ child.keyboard }}</span>
             <svg
               v-if="!!child.type && child.type == ElementType.DROP_DOWN"
