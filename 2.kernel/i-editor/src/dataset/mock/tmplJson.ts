@@ -1,8 +1,10 @@
+import { values } from 'lodash'
+
 /*
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2024-12-30 11:47:39
+ * @LastEditTime: 2024-12-31 12:57:51
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -50,7 +52,35 @@ const elementList = {
       fontFamily: '微软雅黑',
     },
     {
-      value: '电子病历系统，持续开发者......\n',
+      value: '测试：加粗，字体颜色，背景色，斜体，下划线\n',
+      bold: true,
+      color: 'red',
+      italic: true,
+      backgroundColor: '#f1f7ff',
+      underLine: true,
+    },
+    {
+      value: '412412\n',
+    },
+    // {
+    //   value: '测试：加粗',
+    //   bold: true,
+    //   color: '#f9ff00',
+    //   italic: true,
+    //   backgroundColor: '#76e4ff',
+    //   // lineThrough: true,
+    //   fontSize: 30,
+    // },
+    {
+      value: '测试：加粗，字体颜色，背景色，斜体，删除线\n',
+      bold: true,
+      color: '#f9ff00',
+      italic: true,
+      backgroundColor: '#76e4ff',
+      lineThrough: true,
+    },
+    {
+      value: '电子病历系统，持续开发中......\n',
       fontSize: 40,
       fontFamily: 'SimSun',
     },
