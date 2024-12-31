@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-14 16:45:31
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2024-12-11 16:57:41
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2024-12-31 16:38:41
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IToolBar.ts
  * @Description: 工具配置
  */
@@ -16,6 +16,8 @@ export interface IToolBar extends ILabelValue {
   keyboard?: string // 快捷键
   isRightPartLine?: boolean // 右侧分割线
   isBottomPartLine?: boolean // 下侧分割线
+  width?: string // 宽度
+  columnNumber?: number // 列数
 }
 
 export interface IEditorToolBar extends IToolBar {
