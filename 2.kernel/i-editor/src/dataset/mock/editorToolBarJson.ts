@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-05 17:03:28
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2024-12-30 13:55:45
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2024-12-31 17:17:12
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\editorToolBarJson.ts
  * @Description:
  */
@@ -105,6 +105,7 @@ const edit: IEditorToolBar[] = [
     label: '字体',
     icon: IconClass.FONT,
     type: ElementType.DROP_DOWN,
+
     children: [
       { label: '宋体' },
       { label: '新宋体' },
@@ -180,6 +181,33 @@ const edit: IEditorToolBar[] = [
     label: '字体颜色',
     icon: IconClass.FONT_COLOR,
     type: ElementType.DROP_DOWN,
+    width: '300px',
+    columnNumber: 8,
+    children: [
+      { label: '黑色', value: '#000000' },
+      { label: '白色', value: '#FFFFFF' },
+      { label: '红色', value: '#FF0000' },
+      { label: '绿色', value: '#00FF00' },
+      { label: '蓝色', value: '#0000FF' },
+      { label: '黄色', value: '#FFFF00' },
+      { label: '青色', value: '#00FFFF' },
+      { label: '洋红色', value: '#FF00FF' },
+      { label: '灰色', value: '#808080' },
+      { label: '深灰色', value: '#404040' },
+      { label: '浅灰色', value: '#C0C0C0' },
+      { label: '深红色', value: '#800000' },
+      { label: '深绿色', value: '#008000' },
+      { label: '深蓝色', value: '#000080' },
+      { label: '橙色', value: '#FFA500' },
+      { label: '紫色', value: '#800080' },
+      { label: '浅蓝色', value: '#ADD8E6' },
+      { label: '浅绿色', value: '#90EE90' },
+      { label: '浅黄色', value: '#FFFFE0' },
+      { label: '浅粉色', value: '#FFB6C1' },
+      { label: '浅紫色', value: '#D8BFD8' },
+      { label: '浅青色', value: '#AFEEEE' },
+      { label: '浅灰色', value: '#DCDCDC' },
+    ],
   },
   {
     label: '背景色',
