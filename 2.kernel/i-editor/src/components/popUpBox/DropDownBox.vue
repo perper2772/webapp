@@ -2,21 +2,21 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-27 17:36:58
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2024-12-30 18:14:01
+ * @LastEditTime: 2024-12-31 16:46:50
  * @FilePath: \webapp\2.kernel\i-editor\src\components\popUpBox\DropDownBox.vue
  * @Description: 下拉框封装
 -->
 <template>
   <div class="DropDownBox" :style="computedStyle" @mouseleave="DropDownMouseleave()" @mouseenter="DropDownMouseenter()">
-    <div v-for="(item, index) in state.data" :key="index" @click="handleClick(item)" :style="labelStyle">
-      <template> </template>
-      <p v-if="props.label">{{ item[props.label] }}</p>
+    <div v-for="(item, index) in state.data" :key="index" @click="handleClick(item)" :style="labelStyle(item)">
+      <slot name="footer" :item="item"> </slot>
+      <!-- <p>{{ item[props.label ? props.label : "label"] }}</p> -->
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-  import { defineProps, reactive, computed, watch, defineEmits } from 'vue'
+  import { defineProps, reactive, computed, watch, defineEmits, h } from 'vue'
   const emit = defineEmits<{
     (e: 'DropDownBox', flag?: any): void
   }>()
@@ -57,10 +57,15 @@
       type: Object,
       default: () => ({ x: 0, y: 0, left: 0, bottom: 0 }),
     },
+    columnNumber: {
+      type: Number,
+      default: 1,
+    },
   })
 
   const state = reactive({
     data: [] as any[],
+    border: {},
   })
   const DropDownMouseleave = () => {
     emit('DropDownBox', false) //鼠标移出
@@ -70,22 +75,36 @@
   }
   const computedStyle: any = computed(() => {
     return {
-      ...props.style,
       width: props.width,
-      height: '300px',
+      'max-height': '320px',
       position: 'fixed',
+      display: props.columnNumber == 1 ? 'block' : 'flex',
+      'flex-wrap': 'wrap',
       left: `${props.mousePosition.left ? props.mousePosition.left : props.mousePosition.x}px`,
       top: `${props.mousePosition.bottom ? props.mousePosition.bottom : props.mousePosition.y}px`,
       'overflow-y': 'auto',
+      ...props.style,
     }
   })
-  const labelStyle: any = computed(() => {
+  const labelStyle: any = (item: any) => {
+    let border: any = {}
+    if (item.isRightPartLine) {
+      border = {
+        'border-right': '1px solid #ccc',
+      }
+    } else if (item.isBottomPartLine) {
+      border = {
+        'border-bottom': '1px solid #ccc',
+      }
+    }
     return {
+      cursor: 'pointer',
       'line-height': '30px',
-      'border-bottom': '1px solid #ccc',
+      width: `${100 / props.columnNumber}%`,
+      ...border,
       ...props.labelStyle,
     }
-  })
+  }
 
   watch(
     () => props.data,

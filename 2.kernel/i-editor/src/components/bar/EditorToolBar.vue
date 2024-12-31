@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2024-12-31 09:50:46
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2024-12-31 17:16:25
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -79,17 +79,28 @@
     </Transition>
     <Tooltip
       placement="top"
-      v-if="state.toobarChildActiveIndex != -1"
-      :content="state.content"
+      v-if="state.toobarChildActiveIndex != -1 && isTooltip"
+      :content="state.currentElement.label"
       :mousePosition="state.mousePosition"
     ></Tooltip>
     <DropDownBox
       v-if="(state.toobarChildActiveIndex != -1 && state.dropDown) || state.demonstrate"
-      :data="state.downData"
+      :data="state.currentElement.children"
       label="label"
+      :width="state.currentElement.width"
+      :columnNumber="state.currentElement.columnNumber"
       @DropDownBox="DropDownBoxShow"
       :mousePosition="state.mousePosition"
-    ></DropDownBox>
+    >
+      <template v-slot:footer="{ item }">
+        <div v-if="state.currentElement.label == '字体颜色'" style="padding: 4px">
+          <div style="border: 1px solid #ccc; width: 30px; height: 30px" :style="{ 'background-color': item.value }"></div>
+        </div>
+        <div v-else>
+          {{ item.label }}
+        </div>
+      </template>
+    </DropDownBox>
   </div>
 </template>
 
@@ -106,12 +117,11 @@
     isTooltip: Ref<boolean> = ref(false)
 
   const state = reactive({
-    toobarChildActiveIndex: -1,
-    content: '',
-    downData: [] as any, // 下拉框数据
-    dropDown: false,
-    mousePosition: null as DOMRect | any,
-    demonstrate: false,
+    toobarChildActiveIndex: -1, // 当前鼠标经过的元素索引号
+    currentElement: null as any, // 当前鼠标经过的元素
+    dropDown: false, // 下拉框是否显示
+    mousePosition: null as DOMRect | any, // 当前鼠标经过的元素位置信息
+    demonstrate: false, // 下拉框是否显示
   })
   // 函数方法
   // 点击tabs切换
@@ -128,20 +138,25 @@
   // 鼠标经过tabs的下拉框
   const handleToobarMouseMove = (event: any, child: any, index: number) => {
     state.mousePosition = event.target.getBoundingClientRect()
-    state.content = child.label // 获取当前鼠标经过的元素
+    state.currentElement = child
     state.toobarChildActiveIndex = index // 设置当前鼠标经过的元素
-    state.downData = child.children // 设置下拉框数据
+    state.currentElement.width = child.width ? child.width : 'auto' // 设置下拉框宽度
+    state.currentElement.columnNumber = child.columnNumber ? child.columnNumber : 1 // 设置下拉框列数
+    setTimeout(() => {
+      state.toobarChildActiveIndex = index // 设置当前鼠标经过的元素
+    }, 10)
     // 判断是否是下拉框
-    if (child.type && child.type === ElementType.DROP_DOWN) {
+    if (state.currentElement.type && state.currentElement.type === ElementType.DROP_DOWN) {
       state.dropDown = true
     } else {
       state.dropDown = false
     }
   }
   const handleToobarMouseleave = () => {
+    //加入计时器，鼠标移入下拉框
     setTimeout(() => {
-      state.toobarChildActiveIndex = -1
-    }, 500)
+      // state.toobarChildActiveIndex = -1;
+    }, 10)
   }
 </script>
 
