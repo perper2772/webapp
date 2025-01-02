@@ -4,7 +4,7 @@ import { values } from 'lodash'
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2024-12-31 12:57:51
+ * @LastEditTime: 2024-12-31 18:26:08
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -45,14 +45,43 @@ const elementList = {
       color: 'blue',
       fontFamily: '微软雅黑',
     },
-    { value: '五年前得过脑震荡，经过3个月的治疗，      当时已完全康复 经过半年的观察期也无复发' },
+    { value: '五年前得过脑震荡，经过3个月的治疗，      当时已完全康复 经过半年的观察期也无复发²' },
     {
       value: '}\n',
       color: 'blue',
       fontFamily: '微软雅黑',
     },
+
     {
-      value: '测试：加粗，字体颜色，背景色，斜体，下划线\n',
+      value: '测试：加粗，字体颜色，背景色，7',
+      // bold: true,
+      color: 'red',
+      // italic: true,
+      backgroundColor: '#f1f7ff',
+      underLine: true,
+    },
+    {
+      value: '3',
+      actualSize: 12,
+      super: true,
+      // bold: true,
+      color: 'red',
+      // italic: true,
+      backgroundColor: '#f1f7ff',
+      underLine: true,
+    },
+    {
+      value: ',背景色，斜体，下划线，5',
+      bold: true,
+      color: 'red',
+      // italic: true,
+      backgroundColor: '#f1f7ff',
+      underLine: true,
+    },
+    {
+      value: '2',
+      actualSize: 12,
+      sub: true,
       bold: true,
       color: 'red',
       italic: true,
@@ -60,23 +89,16 @@ const elementList = {
       underLine: true,
     },
     {
-      value: '412412\n',
+      value: '\n412412\n',
     },
-    // {
-    //   value: '测试：加粗',
-    //   bold: true,
-    //   color: '#f9ff00',
-    //   italic: true,
-    //   backgroundColor: '#76e4ff',
-    //   // lineThrough: true,
-    //   fontSize: 30,
-    // },
+
     {
-      value: '测试：加粗，字体颜色，背景色，斜体，删除线\n',
+      value: '试：加粗，字体颜色，背景色，斜体，删除线\n',
       bold: true,
       color: '#f9ff00',
       italic: true,
       backgroundColor: '#76e4ff',
+      underLine: true,
       lineThrough: true,
     },
     {

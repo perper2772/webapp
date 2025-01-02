@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-27 17:03:34
+ * @LastEditTime: 2024-12-31 14:39:01
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -146,7 +146,7 @@ export default class Editor {
   public getFontStr(el: IElement): string {
     const { defaultFontSize, defaultFontFamily, scale } = this.size.getScaleEditorOption(),
       font: string = el.fontFamily || defaultFontFamily!,
-      size: number = el.fontSize! * scale! || defaultFontSize!
+      size: number = el.actualSize! * scale! || el.fontSize! * scale! || defaultFontSize!
     return `${el.italic ? 'italic ' : ''}${el.bold ? 'bold ' : ''}${size}px ${font}`
   }
 
