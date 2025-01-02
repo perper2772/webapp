@@ -1,4 +1,3 @@
-import { ElMessage } from 'element-plus'
 import type { AxiosInstance, AxiosRequestConfig, InternalAxiosRequestConfig, AxiosResponse, AxiosError } from 'axios'
 import { message } from '@e-hit/shared--utils'
 
