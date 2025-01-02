@@ -1,5 +1,5 @@
 import { tool, func } from '@e-hit/shared--utils'
-import { baseHttp } from '@e-hit/shared--installs'
+import { http } from '@e-hit/shared--utils'
 import { APP_GLOBAL } from '@e-hit/shared--constants'
 //用户登录验证
 export const UA_VERIFY = (USER_CODE: string, USER_PWD: string, UA_ID: string, paramObj: any) => {
@@ -7,7 +7,7 @@ export const UA_VERIFY = (USER_CODE: string, USER_PWD: string, UA_ID: string, pa
     //用户密码验证
     const url = APP_GLOBAL.API['BASE']['login']
     const params = { loginName: USER_CODE, loginPassword: USER_PWD ? tool.EncryptB64(USER_PWD) : null, accId: UA_ID, ...paramObj }
-    baseHttp
+    http
       .requestJSON('post', url, params)
       .then((response) => {
         resolve(response.data)

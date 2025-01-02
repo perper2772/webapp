@@ -22,12 +22,4 @@ export default (app: any) => {
   app.use(useIOperation)
   //注册路由
   app.use(router)
-
-  /*
-  if (import.meta.env.DEV) {
-    APP_GLOBAL.CONFIG.BASE_URL = 'http://localhost:8020'
-  } else {
-    APP_GLOBAL.CONFIG.BASE_URL = window.location.protocol + '//' + window.location.host
-  }
-  */
 }

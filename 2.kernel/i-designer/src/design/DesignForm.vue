@@ -50,7 +50,7 @@
       </el-dialog>
 
       <el-dialog v-model="previewVisible" title="预览" :width="800">
-        <generateForm ref="generateFormRef" v-if="previewVisible" :data="widgetForm" />
+        <generateForm ref="generateFormRef" v-if="previewVisible" v-model="form" :data="widgetForm" />
         <template #footer>
           <el-button @click="handleReset">重置</el-button>
           <el-button type="primary" @click="handleGetData">获取数据</el-button>
@@ -105,7 +105,7 @@
   import '../styles/index.scss'
 
   export default defineComponent({
-    name: 'ElDesignForm',
+    name: 'designForm',
     components: {
       ElCustomHeader,
       ComponentGroup,
@@ -153,6 +153,7 @@
           'switch',
           'slider',
           'text',
+          'v_combogrid',
         ],
       },
       advanceFields: {
@@ -188,6 +189,7 @@
         dataCodeTemplate: '',
         codeLanguage: CodeType.Vue,
         jsonEg: JSON.stringify(element.widgetForm, null, 2),
+        form: {},
       })
 
       const handleUploadJson = () => {

@@ -16,6 +16,7 @@ export interface MessageConfigContext {
 export interface messageList {
   msg: String
   info: any
+  expand: boolean
 }
 
 export const messageDefaults = mutable({

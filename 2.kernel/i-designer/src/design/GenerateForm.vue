@@ -1,9 +1,9 @@
 <template>
   <div calss="previewCase">
     <el-form
-      ref="generateForm"
+      ref="generateFormRef"
       label-suffix=":"
-      v-model="model"
+      :model="formModel"
       :rules="rules"
       :size="widgetForm.config.size"
       :label-position="widgetForm.config.labelPosition"
@@ -11,7 +11,7 @@
       style="height: 600px"
       :hide-required-asterisk="widgetForm.config.hideRequiredAsterisk"
     >
-      <template v-for="(element, index) of widgetForm.list">
+      <template v-for="(element, index) of widgetForm.list" :key="element.model">
         <template v-if="element.type === 'grid'">
           <el-row
             type="flex"
@@ -22,21 +22,40 @@
             :align="element.options.align"
           >
             <el-col v-for="(col, colIndex) of element.columns" :key="colIndex" :span="col.span ?? 0">
-              <ElWidgetFormItem :element="colItem" :config="widgetForm.config" v-for="colItem of col.list" :key="colItem.key" />
+              <generateFormItem
+                v-model="formModel[element.model]"
+                :model="formModel"
+                :element="colItem"
+                :config="widgetForm.config"
+                v-for="colItem of col.list"
+                :key="colItem.key"
+                :disabled="disabled"
+              />
             </el-col>
           </el-row>
         </template>
         <template v-if="element.type === 'position'">
           <div class="locationAttribute" :style="locationAttribute(element.options)">
             <template v-for="(col, colIndex) of element.columns" :key="colIndex">
-              <ElWidgetFormItem :element="colItem" :config="widgetForm.config" v-for="colItem of col.list" :key="colItem.key" />
+              <generateFormItem
+                v-model="formModel[element.model]"
+                :model="formModel"
+                :element="colItem"
+                :config="widgetForm.config"
+                v-for="colItem of col.list"
+                :key="colItem.key"
+                :disabled="disabled"
+              />
             </template>
           </div>
         </template>
-        <ElWidgetFormItem
+        <generateFormItem
           v-if="element.type !== 'grid' && element.type !== 'position'"
           :element="element"
+          v-model="formModel[element.model]"
+          :model="formModel"
           :config="widgetForm.config"
+          :disabled="disabled"
         />
       </template>
     </el-form>
@@ -44,17 +63,17 @@
 </template>
 
 <script lang="ts">
-  import { defineComponent, onMounted, reactive, toRefs, watch, nextTick, toRaw } from 'vue'
+  import { computed, defineComponent, onMounted, reactive, toRefs, watch, nextTick, provide } from 'vue'
   import { ElMessage } from 'element-plus'
-  import GenerateFormItem from './GenerateFormItem.vue'
-  import ElWidgetFormItem from './WidgetFormItem.vue'
+  import generateFormItem from './GenerateFormItem.vue'
+  import widgetFormItem from './GenerateFormItem.vue'
   import * as element from '../config'
   import '../styles/index.scss'
   export default defineComponent({
     name: 'generateForm',
     components: {
-      GenerateFormItem,
-      ElWidgetFormItem,
+      generateFormItem,
+      widgetFormItem,
     },
     props: {
       data: {
@@ -68,29 +87,38 @@
         type: Boolean,
         default: false,
       },
+      modelValue: {
+        type: Object as any,
+      },
     },
-    setup(props) {
+    emits: ['update:modelValue'],
+    setup(props, { emit }) {
       const state = reactive({
-        generateForm: null as any,
+        generateFormRef: null as any,
         model: {} as any,
         rules: {} as any,
         widgetForm: (props.data && props.data) ?? element.widgetForm,
       })
 
+      const formModel = computed({
+        get: () => props.modelValue,
+        set: (val) => {
+          emit('update:modelValue', val)
+        },
+      })
+
       const generateModel = (list: any[]) => {
         for (let index = 0; index < list.length; index++) {
           const model = list[index].model
-          if (!model) {
-            return
-          }
+          if (!model) return
+
           if (list[index].type === 'grid') {
             list[index].columns.forEach((col: any) => generateModel(col.list))
           } else {
-            if (props.value && Object.keys(props.value).includes(model)) {
-              state.model[model] = props.value[model]
-            } else {
-              state.model[model] = list[index].options.defaultValue
-            }
+            //   // 将默认值赋给formModel
+            //   // 将默认值赋给配置对象
+            list[index].options.defaultValue = formModel.value[model] || list[index].options.defaultValue
+
             if (list[index].options.rules) {
               state.rules[model] = [] as any
               state.rules[model].push(JSON.parse(JSON.stringify(list[index].options.rules)))
@@ -139,41 +167,36 @@
       }
       const reset = () => {
         nextTick(() => {
-          state.generateForm.resetFields()
+          state.generateFormRef.resetFields()
         })
       }
 
-      watch(
-        () => props.data,
-        (val) => {
-          state.widgetForm = (val && val) ?? element.widgetForm
-          generateModel(state.widgetForm.list)
-          generateOptions(state.widgetForm.list)
-          reset()
-        },
-        { deep: true, immediate: true }
-      )
-      onMounted(() => {
-        initialize()
-        // generateModel(state.widgetForm?.list ?? [])
-        // generateOptions(state.widgetForm?.list ?? [])
-        reset()
-      })
-
-      const initialize = () => {
+      // 初始化 onMounted
+      const initializeMounted = () => {
         if (state.widgetForm.config?.event) {
           eval(state.widgetForm.config.event['onMounted'])
         }
       }
 
+      onMounted(() => {
+        initializeMounted()
+      })
+
+      // 初始化
+      const initialize = () => {
+        state.widgetForm = (props.data && props.data) ?? element.widgetForm
+        generateModel(state.widgetForm?.list ?? [])
+        generateOptions(state.widgetForm?.list ?? [])
+      }
+
+      initialize()
+
       const getData = () => {
         return new Promise((resolve, reject) => {
-          state.generateForm
-            .validate()
-            .then((valid: boolean, fields: object) => {
-              console.log('ffffffffff', valid, state.model)
+          state.generateFormRef
+            .validate((valid: boolean, fields: object) => {
+              resolve({ valid, fields })
               if (valid) {
-                resolve(state.model)
               } else {
                 ElMessage.error('验证失败')
               }
@@ -184,8 +207,13 @@
         })
       }
 
+      // 组件
+      const Modules = import.meta.glob('../v_modules/**/**.vue')
+      provide('Modules', Modules)
+
       return {
         ...toRefs(state),
+        formModel,
         getData,
         reset,
         locationAttribute,
