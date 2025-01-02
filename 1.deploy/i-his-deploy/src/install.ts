@@ -7,7 +7,6 @@ import { useIContext, useISystem, useIBdp, useEventBus, useMicroApp } from '@e-h
 import VModule from '@e-hit/shared--modules'
 // import '@e-hit/shared--modules/lib/style.css'
 import Http from './utils/http'
-// import { http } from '@e-hit/shared--utils'
 //基础路由
 import router from './router/index.js'
 

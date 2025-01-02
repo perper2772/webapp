@@ -1,7 +1,6 @@
 import type { AxiosInstance, AxiosRequestConfig, InternalAxiosRequestConfig, AxiosResponse, AxiosError } from 'axios'
 import { message } from '@e-hit/shared--utils'
 
-// import httpSSO from '@/utils/network/v_httpSSO.js'
 // import storage from '@e-hit/shared--utils'
 
 /**
