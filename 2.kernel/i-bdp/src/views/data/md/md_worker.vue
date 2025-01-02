@@ -188,7 +188,7 @@
                   <el-form-item label="手术级别" prop="empSurgeryLevel">
                     <dictSelect
                       v-model="state.WForm.empSurgeryLevel"
-                      url="base/basicDictDictionary/basicDictDictionaryGetItemList"
+                      url="origin/base/basicDictDictionary/getItemList"
                       code="dictItemCode"
                       label="dictItemName"
                       :params="{ dictCode: 'FH0065', pageSize: 99, orgId: state.orgId, pageNum: 0 }"
@@ -205,7 +205,7 @@
                   <el-form-item label="抗菌药物等级" prop="empAntimicrobialGrade">
                     <dictSelect
                       v-model="state.WForm.empAntimicrobialGrade"
-                      url="base/basicDictDictionary/basicDictDictionaryGetItemList"
+                      url="origin/base/basicDictDictionary/getItemList"
                       code="dictItemCode"
                       label="dictItemName"
                       :params="{ dictCode: 'FH0031', pageSize: 99, orgId: state.orgId, pageNum: 0 }"
