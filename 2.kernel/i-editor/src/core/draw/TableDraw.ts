@@ -87,6 +87,7 @@ export class TableDraw {
           const heightPerRow = this.heightPerRow(inline.interiorcasing, cellWidth)
           textY = heightPerRow[whichRow]
           for (let x = 0; x < writings.length; x++) {
+            // ctx.font ="italic 50px Arial"
             ctx.font =
               writings[x].fontSize && writings[x].fontFamily
                 ? `${writings[x].fontSize}px ${writings[x].fontFamily}`

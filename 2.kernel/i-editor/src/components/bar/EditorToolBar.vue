@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2024-12-31 17:16:25
+ * @LastEditTime: 2025-01-02 15:21:57
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -92,13 +92,46 @@
       @DropDownBox="DropDownBoxShow"
       :mousePosition="state.mousePosition"
     >
-      <template v-slot:footer="{ item }">
-        <div v-if="state.currentElement.label == '字体颜色'" style="padding: 4px">
-          <div style="border: 1px solid #ccc; width: 30px; height: 30px" :style="{ 'background-color': item.value }"></div>
+      <template v-slot:footer="{ item, index }">
+        <!-- 字体颜色 -->
+        <div v-if="state.currentElement.value == 'fontColor'" style="display: flex">
+          <div
+            v-for="(items, i) of item.children"
+            :key="i"
+            style="border: 1px solid #ccc; width: 100%; height: 30px; margin: 2px; width: 20px; height: 20px"
+            :style="{ 'background-color': items.value }"
+            class="selectColor"
+          ></div>
         </div>
-        <div v-else>
-          {{ item.label }}
+        <!-- 背景颜色 -->
+        <div v-else-if="state.currentElement.value == 'backColor'" style="display: flex">
+          <div
+            v-for="(items, i) of item.children"
+            :key="i"
+            style="border: 1px solid #eee; width: 100%; height: 30px; margin: 2px; width: 20px; height: 20px"
+            :style="{ 'background-color': items.value }"
+            class="selectColor"
+          ></div>
         </div>
+        <!-- 插入表格 -->
+        <div v-else-if="state.currentElement.value == 'insertTable'" style="display: flex">
+          <div
+            class="fx-row-str"
+            v-for="(items, i) of item.children"
+            @click="insertTable(items, index, i)"
+            @mouseleave="insertTableMouseleave()"
+            @mouseenter="insertTableMouseMove(index, i)"
+            :key="i"
+            style="padding: 2px; margin: 2px; width: 20px; height: 20px; border: 1px solid #eee"
+            :class="{
+              insertTableActive: state.insertTables[0] >= index && state.insertTables[1] >= i,
+              insertTableMouseMove: state.insertTables[2] >= index && state.insertTables[3] >= i,
+            }"
+          ></div>
+        </div>
+      </template>
+      <template v-slot:bottom v-if="state.currentElement.value == 'insertTable'">
+        <el-button>确定</el-button>
       </template>
     </DropDownBox>
   </div>
@@ -122,6 +155,7 @@
     dropDown: false, // 下拉框是否显示
     mousePosition: null as DOMRect | any, // 当前鼠标经过的元素位置信息
     demonstrate: false, // 下拉框是否显示
+    insertTables: [] as any[], // 插入表格数据
   })
   // 函数方法
   // 点击tabs切换
@@ -134,6 +168,10 @@
   }
   const DropDownBoxShow = (payload: any) => {
     state.demonstrate = payload
+    // 插入表格数据初始化
+    if (!payload) {
+      state.insertTables.length = 0
+    }
   }
   // 鼠标经过tabs的下拉框
   const handleToobarMouseMove = (event: any, child: any, index: number) => {
@@ -152,10 +190,25 @@
       state.dropDown = false
     }
   }
+  // 插入表格选择事件
+  const insertTable = (item: any, index: number, i: number) => {
+    state.insertTables[0] = index
+    state.insertTables[1] = i
+  }
+  // 鼠标离开tabs的下拉框
+  const insertTableMouseleave = () => {
+    state.insertTables.length = 2
+  }
+  // 鼠标移动事件
+  const insertTableMouseMove = (index: number, i: number) => {
+    state.insertTables[2] = index
+    state.insertTables[3] = i
+  }
+
   const handleToobarMouseleave = () => {
     //加入计时器，鼠标移入下拉框
     setTimeout(() => {
-      // state.toobarChildActiveIndex = -1;
+      state.toobarChildActiveIndex = -1
     }, 10)
   }
 </script>
@@ -190,6 +243,21 @@
           background-color: var(--darkgray);
         }
       }
+    }
+  }
+  //插入表格，选择样式
+  .insertTableActive {
+    background-color: var(--lightBlue);
+  }
+  //插入表格，鼠标移动样式
+  .insertTableMouseMove {
+    background-color: var(--lightBlue, 0.5);
+  }
+  .selectColor {
+    &:hover {
+      width: 20px !important;
+      height: 20px !important;
+      border: 2px solid #eee !important;
     }
   }
 </style>
