@@ -6,15 +6,13 @@
   border-width: getCssVar("border-width");
   border-style: getCssVar("border-style");
   border-color: getCssVar("message", "border-color");
-  position: fixed;
-  left: 50%;
-  top: 10vh;
-  transform: translateX(-50%);
+  margin: 12vh auto;
   background-color: white;
   transition:
     opacity 0.2s,
-    transform 0.4s,
-    top 0.4s;
+    transform 0.1s,
+    top 0.1s;
+    
   // display: flex;
   // align-items: flex-start;
   // gap: 8px;
