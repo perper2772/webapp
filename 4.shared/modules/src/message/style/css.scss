@@ -15,7 +15,6 @@
     opacity 0.2s,
     transform 0.4s,
     top 0.4s;
-  padding: var(--theme-padding);
   // display: flex;
   // align-items: flex-start;
   // gap: 8px;
@@ -32,20 +31,25 @@
     margin-bottom: var(--small-padding);
     align-items: center;
     justify-content: space-between;
-    
-    .el-icon {
+    cursor: move;
+    color: white;
+    background-color: var(--theme-color);
+    padding: 0.4rem var(--theme-padding);
+    user-select: none;
+  .el-icon {
       cursor: pointer;
     }
   }
 
   .v-err-msg-box {
+    padding: var(--theme-padding);
  
     .v-err-msg-info {
       min-width: 560px;
+      max-width: 62vw;
       min-height: 60px;
       max-height: 35vh;
       overflow-y: auto;
-
       .v-err-msg-info-item {
         padding: var(--small-padding) 0;
         font-size: 1.2rem;
