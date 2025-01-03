@@ -3,7 +3,7 @@ import axios from 'axios'
 import type { AxiosInstance, AxiosRequestConfig, InternalAxiosRequestConfig, AxiosResponse, AxiosError } from 'axios'
 import { GET_TOKEN_KEY, GET_TOKEN } from '../func/storage'
 import { ElMessage } from 'element-plus'
-import { AutoAxiosRequestConfig, Result, ErrorCodes, AutoConfig } from './http.d'
+import { AutoAxiosRequestConfig, Result, ErrorCodes, AutoInternalAxiosRequestConfig } from './http.d'
 import * as Qs from 'qs'
 import { message } from '../tool'
 
@@ -48,8 +48,8 @@ export class baseHttp {
       'Content-Type': 'application/json',
     },
     transformRequest: [
-      function transformRequest(data: any) {
-        return JSON.stringify(data)
+      function transformRequest(data: any, headers) {
+        return Qs.stringify(data)
       },
     ],
   }
@@ -62,9 +62,14 @@ export class baseHttp {
         const TOKEN = GET_TOKEN()
         if (TOKEN) {
           //console.log(config)
-          config.headers[GET_TOKEN_KEY()] = TOKEN
-          //this.instance.defaults.headers.common[GET_TOKEN_KEY()] = TOKEN
+          config.headers[GET_TOKEN_KEY()] = TOKEN || ''
         }
+        // 取消重复请求
+        if (config?.clearRequest) {
+          removePendingRequest(config)
+          addPendingRequest(config)
+        }
+
         return config
       },
       (error: any) => {

@@ -1,6 +1,7 @@
 .v-message {
   width: fit-content;
-  max-width: calc(100% - 32px);
+  width: 45vw;
+  height: 35vh;
   box-sizing: border-box;
   border-radius: 4px;
   border-width: getCssVar("border-width");
@@ -12,7 +13,7 @@
     opacity 0.2s,
     transform 0.1s,
     top 0.1s;
-    
+
   // display: flex;
   // align-items: flex-start;
   // gap: 8px;
@@ -26,7 +27,6 @@
     display: inline-flex;
     border-bottom: 1px solid var(--theme-color);
     padding-bottom: var(--small-padding);
-    margin-bottom: var(--small-padding);
     align-items: center;
     justify-content: space-between;
     cursor: move;
@@ -34,20 +34,22 @@
     background-color: var(--theme-color);
     padding: 0.4rem var(--theme-padding);
     user-select: none;
-  .el-icon {
+    .el-icon {
       cursor: pointer;
     }
   }
 
   .v-err-msg-box {
-    padding: var(--theme-padding);
- 
+    position: relative;
+    height: calc(100% - 32px);
+
     .v-err-msg-info {
-      min-width: 560px;
-      max-width: 62vw;
+      width: 100%;
       min-height: 60px;
-      max-height: 35vh;
+      height: calc(100% - 36px);
       overflow-y: auto;
+      padding: var(--theme-padding) 0;
+
       .v-err-msg-info-item {
         padding: var(--small-padding) 0;
         font-size: 1.2rem;
@@ -60,12 +62,15 @@
           cursor: pointer;
         }
       }
-
     }
+
     .v-err-msg-footer {
       display: flex;
       justify-content: flex-end;
       cursor: pointer;
+      user-select: none;
+      padding: 8px 0;
+      padding-right: 32px;
       div {
         color: var(--theme-color);
       }
