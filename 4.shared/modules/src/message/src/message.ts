@@ -38,6 +38,7 @@ export const messageDefaults = mutable({
   repeatNum: 1,
   appendTo: isClient ? document.body : (undefined as never),
   messageList: [] as messageList[],
+  draggable: true,
 } as const)
 
 export const messageProps = buildProps({
@@ -154,6 +155,10 @@ export const messageProps = buildProps({
   messageList: {
     type: Array<messageList>,
     default: messageDefaults.messageList,
+  },
+  draggable: {
+    type: Boolean,
+    default: messageDefaults.draggable,
   },
 } as const)
 export type MessageProps = ExtractPropTypes<typeof messageProps>
