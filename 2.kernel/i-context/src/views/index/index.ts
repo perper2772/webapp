@@ -240,7 +240,7 @@ export const getDictsCommons = () => {
     pageSize: 10000,
   }
 
-  baseHttp.requestJSON('post', '/origin/base/basicDictDictionary/getItemList', params).then((res) => {
+  http.requestJSON('post', '/origin/base/basicDictDictionary/getItemList', params).then((res) => {
     if (res.data) {
       const DictStore = useDictStore()
       DictStore.SET_DICTS(res.data)
