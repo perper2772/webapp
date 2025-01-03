@@ -2,21 +2,30 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-27 17:36:58
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2024-12-31 16:46:50
+ * @LastEditTime: 2025-01-02 14:25:40
  * @FilePath: \webapp\2.kernel\i-editor\src\components\popUpBox\DropDownBox.vue
  * @Description: 下拉框封装
 -->
 <template>
   <div class="DropDownBox" :style="computedStyle" @mouseleave="DropDownMouseleave()" @mouseenter="DropDownMouseenter()">
-    <div v-for="(item, index) in state.data" :key="index" @click="handleClick(item)" :style="labelStyle(item)">
-      <slot name="footer" :item="item"> </slot>
-      <!-- <p>{{ item[props.label ? props.label : "label"] }}</p> -->
+    <div
+      v-for="(item, index) in state.data"
+      :key="index"
+      @click="handleClick(item)"
+      :style="labelStyle(item)"
+      :class="{ options: item.children == null }"
+    >
+      <slot name="footer" :item="item" :index="index">
+        <!-- 默认显示内容 -->
+        <p>{{ item[props.label ? props.label : 'label'] }}</p>
+      </slot>
     </div>
+    <slot name="bottom"> </slot>
   </div>
 </template>
 
 <script setup lang="ts">
-  import { defineProps, reactive, computed, watch, defineEmits, h } from 'vue'
+  import { defineProps, reactive, computed, watch, defineEmits } from 'vue'
   const emit = defineEmits<{
     (e: 'DropDownBox', flag?: any): void
   }>()
@@ -75,6 +84,7 @@
   }
   const computedStyle: any = computed(() => {
     return {
+      'min-width': '100px',
       width: props.width,
       'max-height': '320px',
       position: 'fixed',
@@ -117,9 +127,7 @@
     }
   )
 
-  const handleClick = (item: any) => {
-    console.log(item)
-  }
+  const handleClick = (item: any) => {}
 </script>
 
 <style scoped lang="scss">
@@ -127,14 +135,19 @@
     background-color: white;
     border: 1px solid #ccc;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    padding: 8px;
     border-radius: 4px;
     z-index: 1000;
+    padding: 4px;
+
     //动画
     transition: all 0.3s ease;
     &:hover {
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
     }
-    //超出显示滚动条
+    .options {
+      &:hover {
+        background-color: #f0f0f0;
+      }
+    }
   }
 </style>

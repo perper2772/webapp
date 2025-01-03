@@ -177,16 +177,16 @@ export const basicComponents = [
       remoteFunc: 'https://raw.githubusercontent.com/fuchengwei/vue-form-create/master/mock/mock.json',
       options: [
         {
-          label: 'Option 1',
-          value: 'Option 1',
+          label: 'label 1',
+          value: 'value 1',
         },
         {
-          label: 'Option 2',
-          value: 'Option 2',
+          label: 'label 2',
+          value: 'value 2',
         },
         {
-          label: 'Option 3',
-          value: 'Option 3',
+          label: 'label 3',
+          value: 'value 3',
         },
       ],
       remoteOptions: [],
@@ -342,6 +342,49 @@ export const basicComponents = [
     modulePath: 'v_text.vue',
     options: {
       defaultValue: 'This is a text',
+    },
+  },
+  {
+    label: '输入表格',
+    type: 'v_combogrid',
+    modulePath: 'v_combogrid.vue',
+    options: {
+      defaultValue: '',
+      showLabel: false,
+      inputlabel: '',
+      remote: false,
+      options: [
+        {
+          label: 'label 1',
+          value: 'value 1',
+        },
+      ],
+      props: {
+        value: 'value',
+        label: 'label',
+      },
+      disabled: false,
+      rules,
+      event: {},
+      required: false,
+      pattern: '',
+      placeholder: '',
+      width: 420,
+      style: '',
+      fields: ['value', 'label'],
+      remoteFunc: null,
+      columns: [
+        {
+          label: 'label',
+          prop: 'prop',
+        },
+      ],
+      eventList: [
+        { type: 'focus', function: '' },
+        { type: 'change', function: '' },
+        { type: 'blur', function: '' },
+        { type: 'rowDblclick', function: '' },
+      ],
     },
   },
 ]

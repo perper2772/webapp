@@ -2,7 +2,7 @@ import { App } from 'vue'
 import type { Plugin } from 'vue'
 import { withInstall } from '@e-hit/shared--utils'
 import components from './components'
-import './src/styles/index.scss'
+import './styles/index.scss'
 import { provideGlobalConfig } from './src/config-provider'
 export * from './src/index'
 

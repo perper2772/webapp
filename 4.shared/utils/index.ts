@@ -17,6 +17,7 @@ export * from './src/func'
 
 /*------------------http-----------------*/
 import http from './src/http'
+export * from './src/http'
 
 /*------------------vue-----------------*/
 import { withInstall } from './src/vue/install'

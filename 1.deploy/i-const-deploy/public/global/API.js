@@ -72,7 +72,7 @@ APP_GLOBAL.API = {
     'organization-update': '/basis/organization/organizationUpdateById',
     //科室/部门
     'department-findListByCondition': '/basis/department/departmentFindListByCondition', //部门查询
-    'department-listByCondition': '/system/sysDepartment/sysDepartmentListByCondition', //病区查询（可根据就诊类型、科室属性（临床）查科室）
+    'department-listByCondition': '/origin/base/origin/system/sysDepartment/listByCondition', //病区查询（可根据就诊类型、科室属性（临床）查科室）
     'department-pageByDeptId': '/basis/department/departmentPageByDeptId', //根据科室id查关联病区
     'department-query': '/basis/department/departmentPageList',
     'department-getById': '/basis/department/departmentGetById', //根据id查询
@@ -112,16 +112,16 @@ APP_GLOBAL.API = {
     'organiz-save': '/system/organization/organizationSave',
     'organiz-delete': '/system/organization/organizationDeleteByIds',
     'organiz-update': '/system/organization/organizationUpdateById',
-    'department-findListByCondition': '/system/department/departmentFindListByCondition', //部门查询
-    'department-listByCondition': '/system/sysDepartment/sysDepartmentListByCondition', //病区查询（可根据就诊类型、科室属性（临床）查科室）
+    'department-findListByCondition': '/origin/basis/department/findListByConditionForSend', //部门查询
+    'department-listByCondition': '/origin/base/origin/system/sysDepartment/listByCondition', //病区查询（可根据就诊类型、科室属性（临床）查科室）
     'department-pageByDeptId': '/system/sysDepartment/sysDepartmentPageByDeptId', //根据科室id查关联病区
     'department-query': '/basis/department/departmentPageList',
     'department-getById': '/system/department/departmentGetById', //根据id查询
-    'department-list': '/system/department/departmentFindListByCondition',
+    'department-list': '/origin/basis/department/findListByConditionForSend',
     'department-save': '/system/department/departmentSave',
     'department-update': '/system/department/departmentUpdate', //科室信息修改(可修改上级科室)
     'department-delete': '/system/department/departmentDeleteByIds',
-    'dict-query': '/base/basicDictDictionary/basicDictDictionaryGetItemList', //字典表查询
+    'dict-query': '/origin/base/basicDictDictionary/getItemList', //字典表查询
     'access-role-query': '/system/sysRole/sysRoleQueryConfigPageList', //配置页面角色列表查询
     'access-worker-query': '/system/sysWorker/sysWorkerQueryAccessWorkerList', //配置页面职工列表查询
 

@@ -171,13 +171,10 @@
   import { useRouter } from 'vue-router'
   import screenfull from 'screenfull'
   import AppSetting from '../components/AppSetting.vue'
-  // import MsgCard from '../../portal/components/MsgCard.vue'
   import RolesCard from '../components/role-card.vue'
   import ChangePassword from './components/ChangePassword.vue'
   import { useViewStore, useAppStore, useSessionStore } from '@e-hit/shared--stores'
   import { func } from '@e-hit/shared--utils'
-  // import httpSSO from '@/utils/network/v_httpSSO.js'
-  // import Avatar from '@/assets/layout/kzdz.png'
   const props = defineProps({
     asideShow: {
       type: Boolean,

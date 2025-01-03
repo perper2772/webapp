@@ -7,7 +7,7 @@ import type { MessageConfigContext } from '../../message/src/message'
 export const messageConfig: MessageConfigContext = {}
 
 const ConfigProvider = defineComponent({
-  name: 'ElConfigProvider',
+  name: 'vConfigProvider',
   props: configProviderProps,
 
   setup(props, { slots }) {

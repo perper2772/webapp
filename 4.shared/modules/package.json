@@ -9,8 +9,5 @@
     "build": "vue-tsc && vite build",
     "preview": "vite preview"
   },
-  "dependencies": {
-    "@element-plus/hooks": "^0.0.5",
-    "@element-plus/utils": "^0.0.5"
-  }
+  "dependencies": {}
 }
