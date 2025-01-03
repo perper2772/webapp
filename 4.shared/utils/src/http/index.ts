@@ -40,7 +40,7 @@ export class baseHttp {
   instance: AxiosInstance
   // 基础配置，url和超时时间
   baseConfig: AutoAxiosRequestConfig = {
-    baseURL: APP_GLOBAL.CONFIG.BASE_URL,
+    baseURL: window.APP_GLOBAL ? window.APP_GLOBAL.CONFIG.BASE_URL : '/',
     timeout: 60000,
     withCredentials: false,
     headers: {
