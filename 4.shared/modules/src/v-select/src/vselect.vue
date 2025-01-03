@@ -18,75 +18,20 @@
 </template>
 
 <script lang="ts" setup>
-  import { getCurrentInstance, reactive, computed, watch } from 'vue'
+  import { getCurrentInstance, reactive, computed, watch, nextTick } from 'vue'
+  import { baseProps } from './baseProps'
 
   defineOptions({ name: 'VSelect' })
 
-  export interface Option {
-    label: string
-    code: string
-  }
-
-  export type modelValue = string | number | null | Array<any>
-  export type url = string
-  export type inputlabel = string | number | null | Array<any>
-  export type placeholder = string
-  export type code = string
-  export type label = string
-  export type params = Record<string, unknown>
-  export type type = string
-  export type options = Option[]
-  export type filterable = true | false // 是否过滤搜索
-  export type remote = true | false // 是否远程搜索
-  export type autoSelect = true | false // 默认是否选中第一条
-  export type initFetch = true | false //首次是否请求   默认请求
-  export type clearable = true | false //是否可以清除
-
-  /**
-   * @typedef {string} autoSelect
-   * @property {boolean} modelValue - 自动选择第一个数据
-   * @property {string} inputlabel - 属性inputlabel的说明
-   * @property {string} placeholder - placeholder
-   * @property {string} url - url
-   */
-  export interface Props {
-    modelValue?: modelValue
-    inputlabel?: inputlabel
-    placeholder?: placeholder
-    url?: url
-    code?: code
-    label?: label
-    params?: params
-    type?: type
-    options?: options
-    filterable?: filterable
-    remote?: remote
-    autoSelect?: autoSelect
-    initFetch?: initFetch
-    clearable?: clearable
-  }
-
   const { proxy } = getCurrentInstance()!
+  const props = defineProps(baseProps)
 
   const state = reactive<{
     loading: boolean
-    options: options
+    options: Record<string, any>[]
   }>({
     loading: false,
     options: [],
-  })
-
-  const props = withDefaults(defineProps<Props>(), {
-    type: 'post',
-    modelValue: '',
-    placeholder: '请选择',
-    label: 'label',
-    code: 'value',
-    filterable: true, // 默认都可以搜索
-    remote: false,
-    autoSelect: false,
-    initFetch: true,
-    clearable: true,
   })
 
   const emits = defineEmits([
@@ -124,7 +69,7 @@
     () => props.options,
     (n, o) => {
       state.options = []
-      proxy.$nextTick(() => {
+      nextTick(() => {
         state.options = n
       })
     }

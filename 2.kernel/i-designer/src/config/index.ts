@@ -366,6 +366,25 @@ export const basicComponents = [
       disabled: false,
       rules,
       event: {},
+      required: false,
+      pattern: '',
+      placeholder: '',
+      width: 420,
+      style: '',
+      fields: ['value', 'label'],
+      remoteFunc: null,
+      columns: [
+        {
+          label: 'label',
+          prop: 'prop',
+        },
+      ],
+      eventList: [
+        { type: 'focus', function: '' },
+        { type: 'change', function: '' },
+        { type: 'blur', function: '' },
+        { type: 'rowDblclick', function: '' },
+      ],
     },
   },
 ]

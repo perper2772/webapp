@@ -55,7 +55,7 @@ export const configProviderProps = buildProps({
    */
   namespace: {
     type: String,
-    default: 'el',
+    default: 'v',
   },
 } as const)
 export type ConfigProviderProps = ExtractPropTypes<typeof configProviderProps>

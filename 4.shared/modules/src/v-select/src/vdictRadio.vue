@@ -11,53 +11,19 @@
 
 <script lang="ts" setup>
   import { getCurrentInstance, reactive, computed, watch } from 'vue'
+  import { baseProps } from './baseProps'
 
-  export interface Option {
-    label: string
-    code: string
-  }
-
-  export type modelValue = string | number | null
-  export type inputlabel = string | number | null
-  export type url = string
-  export type code = string
-  export type label = string
-  export type params = Record<string, unknown>
-  export type type = string
-  export type options = Option[]
-  export type initFetch = true | false //首次是否请求   默认请求
-  export type enterkey = string | number // 当显示为其他时，需要输入内容的
-
-  export interface Props {
-    modelValue?: modelValue
-    inputlabel?: inputlabel
-    url?: url
-    code?: code
-    label?: label
-    params?: params
-    type?: type
-    options?: options
-    initFetch?: initFetch
-    enterkey?: enterkey
-  }
+  const props = defineProps(baseProps)
 
   defineOptions({ name: 'v-dictRadio' })
-  const { proxy } = getCurrentInstance() as any
+  const { proxy } = getCurrentInstance()!
 
   const state = reactive<{
     loading: boolean
-    options: options
+    options: Record<string, any>[]
   }>({
     loading: false,
     options: [],
-  })
-
-  const props = withDefaults(defineProps<Props>(), {
-    type: 'post',
-    modelValue: '',
-    label: 'label',
-    code: 'value',
-    initFetch: true,
   })
 
   const emits = defineEmits(['update:modelValue', 'update:inputlabel', 'change'])

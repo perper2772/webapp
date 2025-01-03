@@ -6,7 +6,7 @@ import { ElMessage } from 'element-plus'
 import { AutoAxiosRequestConfig, Result, ErrorCodes, AutoConfig } from './http.d'
 import * as Qs from 'qs'
 import { message } from '../tool'
-import { APP_GLOBAL } from '@e-hit/shared--constants'
+
 // 1、根据当前请求信息生成请求key
 function generateReqKey(config) {
   const { method, url, params, data } = config
@@ -35,31 +35,28 @@ function removePendingRequest(config) {
 }
 
 // 导出Request类，可以用来自定义传递配置来创建实例
-export class http {
+export class baseHttp {
   // axios 实例
   instance: AxiosInstance
   // 基础配置，url和超时时间
   baseConfig: AutoAxiosRequestConfig = {
-    //baseURL: '/',
-    baseURL: APP_GLOBAL.CONFIG.SERVER_URL,
+    baseURL: window.APP_GLOBAL ? window.APP_GLOBAL.CONFIG.BASE_URL : '/',
     timeout: 60000,
     withCredentials: false,
     headers: {
       'Access-Control-Allow-Origin': '*',
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/x-www-form-urlencoded',
     },
-    // transformRequest: [
-    //   function transformRequest(data, headers) {
-    //     return qs.stringify(data)
-    //   }
-    // ],
-    filterData: true, // 自定义是否只返回 data 数据结构
+    transformRequest: [
+      function transformRequest(data, headers) {
+        return qs.stringify(data)
+      },
+    ],
   }
 
   constructor(config: AutoAxiosRequestConfig) {
     // 使用axios.create创建axios实例
     this.instance = axios.create(Object.assign(this.baseConfig, config))
-
     this.instance.interceptors.request.use(
       (config: InternalAxiosRequestConfig) => {
         const TOKEN = sessionStorage && sessionStorage.getItem(GET_TOKEN_KEY())
@@ -81,13 +78,17 @@ export class http {
     )
 
     this.instance.interceptors.response.use(
-      (response: AxiosResponse) => {
-        const { config: AutoConfig } = response
+      (res: AxiosResponse) => {
+        const { config: AutoConfig } = res
         // 使用系统实例化时自定义返回数据格式方法
-        if (config.autoResponse) return config.autoResponse(response)
+        if (config.autoResponse) return config.autoResponse(res)
 
         // 默认返回过滤数据只返回 data 数据结构
-        return config.filterData ? Promise.resolve(response.data) : Promise.resolve(response)
+        if (res.status === 200 || res.status === 201) {
+          return Promise.resolve(res.data)
+        } else {
+          return Promise.reject(res)
+        }
       },
       (error: AxiosError) => {
         if (error.code === 'ERR_CANCELED') return // 取消重复请求的不用报错
@@ -160,47 +161,23 @@ export class http {
         console.log(`不明的 method: ${method}`)
     }
   }
-
-  // 定义请求方法
-  public request(method: string, url: string, data?: any, config?: AxiosRequestConfig): Promise<AxiosResponse> {
+  public request = function (method, url, data, config = {}) {
     method = method.toLowerCase()
     switch (method) {
       case 'post':
         return this.post(url, data, config)
       case 'get':
-        return this.get(url, config)
+        return this.get(url, { params: data }, config)
       case 'delete':
-        return this.delete(url, config)
+        return this.delete(url, { params: data }, config)
       case 'put':
         return this.put(url, data, config)
       default:
-        return Promise.reject(`不明的 method: ${method}`)
+        console.log(`不明的 method: ${method}`)
+        return false
     }
-  }
-
-  public requestApi = async function (params, urlName = 'diagnosis-type-ary', apiName = 'DRM', method = 'post') {
-    return new Promise((resolve, reject) => {
-      const url = window?.APP_GLOBAL.API[apiName][urlName]
-      this.requestJSON(method, url, params).then((res) => {
-        resolve(res)
-      })
-    })
-  }
-
-  //File类型的数据请求
-  public requestFormData = function (url, data) {
-    return new Promise((resolve, reject) => {
-      const config = {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-        },
-      }
-      this.post(url, data, config).then((res) => {
-        resolve(res)
-      })
-    })
   }
 }
 
 // 默认导出http实例
-export default new http({})
+export default new baseHttp({})

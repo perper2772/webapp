@@ -1,4 +1,4 @@
-import { baseHttp } from '@e-hit/shared--installs'
+import { http } from '@e-hit/shared--utils'
 import { useViewStore, useGlobalStore } from '@e-hit/shared--stores'
 import { tool, GET_LOGON, GET_APP_CONFIG, func, message, getUrlParam } from '@e-hit/shared--utils'
 import { useDictStore } from '@e-hit/shared--stores'
@@ -14,7 +14,7 @@ const GetAppConfig = function () {
   const url = APP_GLOBAL.API['BASIS']['app-config-query']
   const params = { userId: LOGON['USER.ID'], roleId: LOGON['ROLE.ID'] }
 
-  baseHttp.requestJSON('post', url, params).then((response) => {
+  http.requestJSON('post', url, params).then((response) => {
     if (response.data) {
       const config = JSON.parse(response.data.sdata)
       if (config) {
@@ -52,7 +52,7 @@ export const initApp = () => {
 
   const url = APP_GLOBAL.API['BASIS']['role-menu-query']
   const params = { role_id: LOGON['ROLE.ID'], wf_id: LOGON['ROLE.WF'] }
-  return baseHttp.requestJSON('post', url, params).then((response) => {
+  return http.requestJSON('post', url, params).then((response) => {
     const Menu_Ary = response.data
     generateMenu(Menu_Ary)
 
@@ -202,7 +202,7 @@ export const paramter = () => {
 
   const url = APP_GLOBAL.API['BASE']['parameter-table-list']
 
-  baseHttp.requestJSON('post', url, {}).then((response) => {
+  http.requestJSON('post', url, {}).then((response) => {
     if (response.data) {
       const data = response.data
       data.map((item: any) => {
@@ -240,7 +240,7 @@ export const getDictsCommons = () => {
     pageSize: 10000,
   }
 
-  baseHttp.requestJSON('post', '/base/basicDictDictionary/basicDictDictionaryGetItemList', params).then((res) => {
+  http.requestJSON('post', '/base/basicDictDictionary/basicDictDictionaryGetItemList', params).then((res) => {
     if (res.data) {
       const DictStore = useDictStore()
       DictStore.SET_DICTS(res.data)
