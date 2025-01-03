@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-31 14:39:01
+ * @LastEditTime: 2025-01-03 18:26:31
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -258,12 +258,17 @@ export default class Editor {
 
         // 开始绘制
         for (let i: number = 0; i < elementList.length; i++) {
-          let rowList: IRowList = elementList[i],
-            rowAscentHeight: number = rowList.height! + rowList.ascent! // 当前行的信息自身占的高度  和  上升距离
+          let rowList: IRowList = elementList[i]
 
-          // 在绘制的时候，第一行不需要添加上一行的的下降高度，则其他行都需要添加
-          renderHeight += rowAscentHeight + (i > 0 ? elementList[i - 1].descent! : 0)
-          this.draw.render({ ...params, renderHeight, rowList, zone })
+          // 当前行高度为0，代表是不占位置的换行符，则不进行绘制
+          if (rowList.height! > 0) {
+            // 当前行的信息自身占的高度 和 上升距离
+            let rowAscentHeight: number = rowList.height! + rowList.ascent!
+
+            // 在绘制的时候，第一行不需要添加上一行的的下降高度，则其他行都需要添加
+            renderHeight += rowAscentHeight + (i > 0 ? elementList[i - 1].descent! : 0)
+            this.draw.render({ ...params, renderHeight, rowList, zone })
+          }
         }
       }
 
@@ -323,7 +328,7 @@ export default class Editor {
     // 计算每一页正文的绘制数据
     this.computePageElmentList.computedPageData(isPagingMode)
 
-    // 绘制元素
+    // // 绘制元素
     this.drawPage()
   }
 }

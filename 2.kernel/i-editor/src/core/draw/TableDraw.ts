@@ -7,23 +7,18 @@ export class TableDraw {
     this.editor = editor
     this.size = editor.getSize()
   }
-  public render(ctx: any, renderHeight: any, tableData: any, startPosition: any) {
+  public render(ctx: CanvasRenderingContext2D, tableData: any, y: number, x: number) {
     // { scale } = this.size.getScaleEditorOption()
     // 绘制单个单元格
     for (let i = 0; i < tableData.tableData.length; i++) {
-      let cellY = renderHeight // 单元格的Y坐标
+      let cellY = y // 单元格的Y坐标
       // 计算单元格的Y坐标
       for (let h = 0; h < i; h++) {
         cellY += tableData.columnHeights[h]
       }
       for (let j = 0; j < tableData.tableData[i].inline.length; j++) {
         const cellX =
-          j === 0
-            ? startPosition.bodyOffsetX
-            : tableData.columnWidths.reduce(
-                (acc: any, currVal: any, idx: any) => (idx < j ? acc + currVal : acc),
-                startPosition.bodyOffsetX
-              )
+          j === 0 ? x : tableData.columnWidths.reduce((acc: any, currVal: any, idx: any) => (idx < j ? acc + currVal : acc), x)
         const cellWidth = tableData.columnWidths[j] // 当前单元格的宽度
         const inline = tableData.tableData[i].inline[j] // 单元格内的内容
 

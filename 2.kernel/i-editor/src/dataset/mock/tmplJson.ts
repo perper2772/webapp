@@ -1,35 +1,39 @@
-import { values } from 'lodash'
-
 /*
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2024-12-31 18:26:08
+ * @LastEditTime: 2025-01-03 18:33:16
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
 const elementList = {
   header: [
     {
-      value: '科卓科技电子病历系统[总院]\n',
-      fontSize: 30,
+      value: '电子病厉标准系统[总院]',
+      fontSize: 28,
       bold: true,
     },
     {
-      value: '病历文书名称',
+      value: '3\n',
+      actualSize: 28,
+      super: true,
+      color: 'red',
+    },
+    {
+      value: '病历文书名称\n',
       fontSize: 22,
       lineSpace: 1,
       bold: true,
     },
     {
-      value: '\n姓名：张三   性别：女   年龄：18   科室：儿一科   就诊号:421424214124124\n',
+      value: '姓名：张三   性别：女   年龄：18   科室：儿一科   就诊号:421424214124124',
       fontSize: 14,
     },
   ],
   body: [
     { value: '主诉：', bold: true },
     {
-      value: '{',
+      value: '[{',
       color: 'blue',
       fontFamily: '微软雅黑',
     },
@@ -51,12 +55,19 @@ const elementList = {
       color: 'blue',
       fontFamily: '微软雅黑',
     },
-
+    {
+      value: '测',
+      bold: true,
+      color: 'red',
+      italic: true,
+      backgroundColor: '#f1f7ff',
+      underLine: true,
+    },
     {
       value: '测试：加粗，字体颜色，背景色，7',
-      // bold: true,
+      bold: true,
       color: 'red',
-      // italic: true,
+      italic: true,
       backgroundColor: '#f1f7ff',
       underLine: true,
     },
@@ -64,9 +75,9 @@ const elementList = {
       value: '3',
       actualSize: 12,
       super: true,
-      // bold: true,
+      bold: true,
       color: 'red',
-      // italic: true,
+      italic: true,
       backgroundColor: '#f1f7ff',
       underLine: true,
     },
@@ -74,12 +85,12 @@ const elementList = {
       value: ',背景色，斜体，下划线，5',
       bold: true,
       color: 'red',
-      // italic: true,
+      italic: true,
       backgroundColor: '#f1f7ff',
       underLine: true,
     },
     {
-      value: '2',
+      value: '2\n',
       actualSize: 12,
       sub: true,
       bold: true,
@@ -89,9 +100,15 @@ const elementList = {
       underLine: true,
     },
     {
-      value: '\n412412\n',
+      value: '412412\n',
     },
-
+    {
+      value: '测',
+      bold: true,
+      color: 'red',
+      backgroundColor: '#f1f7ff',
+      underLine: true,
+    },
     {
       value: '试：加粗，字体颜色，背景色，斜体，删除线\n',
       bold: true,
@@ -102,7 +119,7 @@ const elementList = {
       lineThrough: true,
     },
     {
-      value: '电子病历系统，持续开发中......\n',
+      value: '电子病历系统，持续开发中......',
       fontSize: 40,
       fontFamily: 'SimSun',
     },
@@ -110,7 +127,7 @@ const elementList = {
       type: 'table',
       value: '',
       borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
-      columnWidths: [200, 200, 200], // 列宽
+      columnWidths: [180, 120, 150], // 列宽
       columnHeights: [70, 70, 70, 88], // 行高
       borderWidth: 1,
       mergedCells: [[0, 0, 1, 1]], // 合并单元格--对应数据索引
@@ -298,7 +315,10 @@ const elementList = {
       ],
     },
     {
-      value: '\n[',
+      value: '测试测试r424124\n',
+    },
+    {
+      value: '[',
       color: 'blue',
       fontFamily: '微软雅黑',
     },
@@ -326,7 +346,7 @@ const elementList = {
     },
     {
       value:
-        '测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试',
+        '测试测试测试测试测试测试测试测试测 试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试1111',
     },
     {
       id: '60ee9910-b90a-eab0-edc7-c2c5c232c7fa',
@@ -337,10 +357,7 @@ const elementList = {
     },
     {
       value:
-        '\n测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试',
-    },
-    {
-      value: '\n', //
+        '测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试试测试测试222',
     },
     {
       id: '60ee9910-b90a-eab0-edc7-c2c5c232c7fa424',
@@ -350,13 +367,16 @@ const elementList = {
       height: 650,
     },
     {
-      value: '\n电子病历包含以下内容：',
+      value: '5555\n',
+    },
+    {
+      value: '电子病历包含以下内容：\n',
       bold: true,
       fontSzie: 20,
     },
     {
       value:
-        '\n1. 患者基本信息：包括姓名、性别、出生日期、身份证号、联系方式等。\n2. 诊疗信息：包括病史、症状、体格检查、诊断、治疗方案、用药情况、手术记录等。\n3. 医嘱信息：医生的医嘱内容，如药物用法、饮食指导等。\n4. 检验检查结果：包括各类实验室检验报告、影像学检查报告等。\n5. 医学影像资料：如X光、CT、MRI等影像资料，通常以数字化形式存储。\n6. 住院信息：住院日期、手术日期及详细信息。\n7. 医嘱执行与响应：包括药品发放记录、治疗过程记录等。\n8. 随访与健康宣教：包括出院后的随访计划、健康宣教资料等。\n    电子病历是医疗信息化的一种表现形式，其内容包括了患者的所有医疗相关信息。这些信息被数字化后存储在数据库中，方便医生查询和调用，从而提高医疗效率和质量。电子病历不仅包括了患者的静态基本信息，更重要的是包含了患者的动态诊疗信息，如病情发展、治疗过程和效果等。此外，电子病历还具备查询统计功能，能够帮助医疗机构进行医疗质量评估和流行病学调查等。电子病历的规范化管理和使用对医疗行业的现代化有着重要的推动作用。',
+        '1. 患者基本信息：包括姓名、性别、出生日期、身份证号、联系方式等。\n2. 诊疗信息：包括病史、症状、体格检查、诊断、治疗方案、用药情况、手术记录等。\n3. 医嘱信息：医生的医嘱内容，如药物用法、饮食指导等。\n4. 检验检查结果：包括各类实验室检验报告、影像学检查报告等。\n5. 医学影像资料：如X光、CT、MRI等影像资料，通常以数字化形式存储。\n6. 住院信息：住院日期、手术日期及详细信息。\n7. 医嘱执行与响应：包括药品发放记录、治疗过程记录等。\n8. 随访与健康宣教：包括出院后的随访计划、健康宣教资料等。\n    电子病历是医疗信息化的一种表现形式，其内容包括了患者的所有医疗相关信息。这些信息被数字化后存储在数据库中，方便医生查询和调用，从而提高医疗效率和质量。电子病历不仅包括了患者的静态基本信息，更重要的是包含了患者的动态诊疗信息，如病情发展、治疗过程和效果等。此外，电子病历还具备查询统计功能，能够帮助医疗机构进行医疗质量评估和流行病学调查等。电子病历的规范化管理和使用对医疗行业的现代化有着重要的推动作用。',
     },
   ],
   footer: [
@@ -375,14 +395,6 @@ export const tmplJson = {
     footer: elementList.footer,
   },
   editorOption: {
-    mode: 'edit',
-    defaultFontColor: '#000000',
-    defaultFontFamily: '宋体',
-    defaultFontSize: 16,
-    defaultFontlineHeight: 16,
-    defaultFontlineSpace: 1.5,
-    minFontSize: 5,
-    maxFontSize: 72,
     currentPaper: {
       name: 'A5',
       width: Math.floor(210 * (96 / 25.4)),

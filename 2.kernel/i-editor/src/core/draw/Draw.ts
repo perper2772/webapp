@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-31 18:20:50
+ * @LastEditTime: 2025-01-03 16:41:57
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -54,6 +54,7 @@ export class Draw {
     let renderWidth = offsetX
     renderHeight += offsetY
 
+    // console.log(888888888888, rowList)
     // 绘制文本
     rowList.elementList.forEach((item: any, index: number) => {
       // 跳过换行符
@@ -61,12 +62,16 @@ export class Draw {
 
       // 绘制内容
       if (item.type && item.type === 'image') {
+        let x: number = JSON.parse(JSON.stringify(renderWidth)),
+          y: Number = JSON.parse(JSON.stringify(renderHeight - item.height)),
+          w: Number = JSON.parse(JSON.stringify(item.width)),
+          h: Number = JSON.parse(JSON.stringify(item.height))
         const img: HTMLImageElement = new Image()
         img.src = item.url!
-        img.onload = (): void => ctx.drawImage(img, renderWidth, renderHeight - item.height, item.width, item.height)
+        img.onload = (): void => ctx.drawImage(img, x, y, w, h)
       } else if (item.type && item.type === 'table') {
         // 绘制表格
-        this.tableDraw.render(ctx, renderHeight - item.metrics.height, item, startPosition)
+        this.tableDraw.render(ctx, item, renderHeight - item.metrics.height, renderWidth)
       } else {
         ctx.save()
 
@@ -130,11 +135,11 @@ export class Draw {
           ctx.stroke()
           // ctx.restore()
         }
-
-        // 更新当前行绘制到的宽度
-        renderWidth += item.metrics.width
         ctx.restore()
       }
+      // 更新当前行绘制到的宽度
+      renderWidth += item.metrics.width
+      // ctx.restore()
     })
     // // 测试辅助线
     // ctx.moveTo(0, renderHeight)

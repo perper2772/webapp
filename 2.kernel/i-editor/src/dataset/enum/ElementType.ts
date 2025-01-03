@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-09 16:20:16
+ * @LastEditTime: 2025-01-02 14:07:08
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\enum\ElementType.ts
  * @Description: 绘制canvas节点的类型
  */
@@ -41,4 +41,12 @@ export enum Component {
   TOOTH = 'tooth', // 牙位图
   MENSTRUAL = 'menstrual', // 月经图
   FETUS = 'fetus', // 胎位图
+}
+
+export enum textAlign {
+  LEFT = 'left', // 左对齐
+  RIGHT = 'right', // 右对齐
+  CENTER = 'center', // 居中对齐
+  END = 'end', // 两端对齐
+  SPACE_AROUND = 'spaceAround', // 分散对齐
 }
