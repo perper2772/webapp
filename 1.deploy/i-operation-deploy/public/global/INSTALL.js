@@ -13,7 +13,7 @@ function nameSpace(name, alias) {
 //var vframe = window.NameSpace || {};
 nameSpace('APP_GLOBAL')
 
-const __ENV__ = 'PRO'
+const __ENV__ = 'DEV'
 
 //应用地址--开发
 APP_GLOBAL.ENV = {}

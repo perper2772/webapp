@@ -6,7 +6,7 @@ import { ElMessage } from 'element-plus'
 import { AutoAxiosRequestConfig, Result, ErrorCodes, AutoConfig } from './http.d'
 import * as Qs from 'qs'
 import { message } from '../tool'
-
+import { APP_GLOBAL } from '@e-hit/shared--constants'
 // 1、根据当前请求信息生成请求key
 function generateReqKey(config) {
   const { method, url, params, data } = config
@@ -40,12 +40,13 @@ export class http {
   instance: AxiosInstance
   // 基础配置，url和超时时间
   baseConfig: AutoAxiosRequestConfig = {
-    baseURL: '/',
+    //baseURL: '/',
+    baseURL: APP_GLOBAL.CONFIG.SERVER_URL,
     timeout: 60000,
     withCredentials: false,
     headers: {
       'Access-Control-Allow-Origin': '*',
-      'Content-Type': 'application/x-www-form-urlencoded',
+      'Content-Type': 'application/json',
     },
     // transformRequest: [
     //   function transformRequest(data, headers) {
@@ -160,20 +161,20 @@ export class http {
     }
   }
 
-  public request = function (method, url, data, config = {}) {
+  // 定义请求方法
+  public request(method: string, url: string, data?: any, config?: AxiosRequestConfig): Promise<AxiosResponse> {
     method = method.toLowerCase()
     switch (method) {
       case 'post':
         return this.post(url, data, config)
       case 'get':
-        return this.get(url, { params: data })
+        return this.get(url, config)
       case 'delete':
-        return this.delete(url, { params: data })
+        return this.delete(url, config)
       case 'put':
-        return this.put(url, data)
+        return this.put(url, data, config)
       default:
-        console.log(`不明的 method: ${method}`)
-        return false
+        return Promise.reject(`不明的 method: ${method}`)
     }
   }
 
@@ -202,4 +203,4 @@ export class http {
 }
 
 // 默认导出http实例
-export default http
+export default new http({})
