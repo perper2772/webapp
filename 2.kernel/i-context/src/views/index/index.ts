@@ -2,7 +2,7 @@ import { http } from '@e-hit/shared--utils'
 import { useViewStore, useGlobalStore } from '@e-hit/shared--stores'
 import { tool, GET_LOGON, GET_APP_CONFIG, func, message, getUrlParam } from '@e-hit/shared--utils'
 import { useDictStore } from '@e-hit/shared--stores'
-
+import { APP_GLOBAL } from '@e-hit/shared--constants'
 // 获取系统配置信息
 const GetAppConfig = function () {
   const LOGON = GET_LOGON()
@@ -44,6 +44,13 @@ export const initApp = () => {
     home = LOGON['ROLE.HOME']
   }
   GetAppConfig() //初始化无数据使用该内置配置维护数据
+
+  if (APP_GLOBAL.WORK_FLOW && APP_GLOBAL.WORK_FLOW.length > 0) {
+    //使用配置数据
+    generateMenu(APP_GLOBAL.WORK_FLOW)
+    return
+  }
+
   //generateMenu(Menu_Ary);
   //打开首页
   //if (home) generateRoute(home,true)

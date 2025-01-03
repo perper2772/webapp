@@ -1,7 +1,7 @@
 // import qs from 'qs'
 import axios from 'axios'
 import type { AxiosInstance, AxiosRequestConfig, InternalAxiosRequestConfig, AxiosResponse, AxiosError } from 'axios'
-import { GET_TOKEN_KEY } from '../func/storage'
+import { GET_TOKEN_KEY, GET_TOKEN } from '../func/storage'
 import { ElMessage } from 'element-plus'
 import { AutoAxiosRequestConfig, Result, ErrorCodes, AutoConfig } from './http.d'
 import * as Qs from 'qs'
@@ -40,16 +40,16 @@ export class baseHttp {
   instance: AxiosInstance
   // 基础配置，url和超时时间
   baseConfig: AutoAxiosRequestConfig = {
-    baseURL: window.APP_GLOBAL ? window.APP_GLOBAL.CONFIG.BASE_URL : '/',
+    baseURL: '', //window.APP_GLOBAL ? window.APP_GLOBAL.CONFIG.BASE_URL : '/',
     timeout: 60000,
     withCredentials: false,
     headers: {
       'Access-Control-Allow-Origin': '*',
-      'Content-Type': 'application/x-www-form-urlencoded',
+      'Content-Type': 'application/json',
     },
     transformRequest: [
-      function transformRequest(data, headers) {
-        return qs.stringify(data)
+      function transformRequest(data: any) {
+        return JSON.stringify(data)
       },
     ],
   }
@@ -59,16 +59,12 @@ export class baseHttp {
     this.instance = axios.create(Object.assign(this.baseConfig, config))
     this.instance.interceptors.request.use(
       (config: InternalAxiosRequestConfig) => {
-        const TOKEN = sessionStorage && sessionStorage.getItem(GET_TOKEN_KEY())
-
-        config.headers[GET_TOKEN_KEY()] = TOKEN || ''
-
-        // 取消重复请求
-        if (config?.clearRequest) {
-          removePendingRequest(config)
-          addPendingRequest(config)
+        const TOKEN = GET_TOKEN()
+        if (TOKEN) {
+          //console.log(config)
+          config.headers[GET_TOKEN_KEY()] = TOKEN
+          //this.instance.defaults.headers.common[GET_TOKEN_KEY()] = TOKEN
         }
-
         return config
       },
       (error: any) => {
