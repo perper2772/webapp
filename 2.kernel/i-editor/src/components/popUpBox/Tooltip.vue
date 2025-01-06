@@ -2,6 +2,7 @@
   <div
     ref="refTooltipElement"
     class="tooltip"
+    v-show="state.modelValue"
     :style="{
       backgroundColor: props.theme,
       color: props.color,
@@ -24,12 +25,17 @@
     bottom: string | number
     arrowTop: string | number
     arrowLeft: string | number
+    modelValue: boolean
   }
   import { ref, reactive, watch, nextTick, onMounted, onUnmounted } from 'vue'
   /**
    * 父组件值
    * */
   const props: any = defineProps({
+    modelValue: {
+      type: Boolean,
+      default: false,
+    },
     theme: {
       // 主体色
       type: String,
@@ -43,7 +49,7 @@
     content: {
       // 提示信息
       type: String,
-      default: '请传入提示显示的内容',
+      default: '',
     },
     placement: {
       // 出现的位置（top、left、right、bottom）
@@ -67,6 +73,7 @@
       bottom: 'initial',
       arrowTop: 0,
       arrowLeft: 0,
+      modelValue: false,
     })
   /**
    * 定义向父组件传值的事件
@@ -79,7 +86,17 @@
    * 监听器
    * */
   watch(
-    (): void => props.mousePosition,
+    () => props.modelValue,
+    (newVal) => {
+      state.modelValue = newVal
+    },
+    {
+      deep: true,
+      immediate: true,
+    }
+  )
+  watch(
+    (): void => props.content,
     (): void => {
       nextTick((): void => {
         let placement: string = props.placement

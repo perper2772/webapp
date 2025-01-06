@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-02 15:21:57
+ * @LastEditTime: 2025-01-03 14:10:17
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -31,19 +31,13 @@
         v-show="toobarDroDownJson.length > 0"
       >
         <div
-          v-for="(child, index) of toobarDroDownJson"
+          v-for="child of toobarDroDownJson"
           :key="child.label"
           class="toobar-droDown-item fx-row-t pos-rel"
           @mouseleave="handleToobarMouseleave()"
-          @mouseenter="handleToobarMouseMove($event, child, index)"
+          @mouseenter="handleToobarMouseMove($event, child)"
         >
-          <div
-            :class="[
-              'p-all-5 br-all-4 cur-ptr m-lr-2',
-              isTooltip ? 'fx-row-c' : 'fx-col-c',
-              state.toobarChildActiveIndex == index ? 'active' : '',
-            ]"
-          >
+          <div :class="['p-all-5 br-all-4 cur-ptr m-lr-2', isTooltip ? 'fx-row-c' : 'fx-col-c']">
             <svg class="icon svg-icon" aria-hidden="true" :style="isTooltip ? { width: '16px', height: '16px' } : ''">
               <use :xlink:href="'#icon-edit-' + child.icon"></use>
             </svg>
@@ -79,18 +73,20 @@
     </Transition>
     <Tooltip
       placement="top"
-      v-if="state.toobarChildActiveIndex != -1 && isTooltip"
-      :content="state.currentElement.label"
+      v-if="isTooltip"
+      :content="state.markedWords"
       :mousePosition="state.mousePosition"
+      :modelValue="state.modelValue"
     ></Tooltip>
     <DropDownBox
-      v-if="(state.toobarChildActiveIndex != -1 && state.dropDown) || state.demonstrate"
+      v-if="state.dropDown"
       :data="state.currentElement.children"
       label="label"
       :width="state.currentElement.width"
       :columnNumber="state.currentElement.columnNumber"
       @DropDownBox="DropDownBoxShow"
       :mousePosition="state.mousePosition"
+      :modelValue="state.modelValue"
     >
       <template v-slot:footer="{ item, index }">
         <!-- 字体颜色 -->
@@ -150,12 +146,13 @@
     isTooltip: Ref<boolean> = ref(false)
 
   const state = reactive({
-    toobarChildActiveIndex: -1, // 当前鼠标经过的元素索引号
-    currentElement: null as any, // 当前鼠标经过的元素
+    currentElement: { label: '' } as any, // 当前鼠标经过的元素
     dropDown: false, // 下拉框是否显示
     mousePosition: null as DOMRect | any, // 当前鼠标经过的元素位置信息
     demonstrate: false, // 下拉框是否显示
     insertTables: [] as any[], // 插入表格数据
+    modelValue: false as boolean, // 当前鼠标经过的元素是否显示下拉框
+    markedWords: '' as string, // 提示框的文字内容
   })
   // 函数方法
   // 点击tabs切换
@@ -164,25 +161,26 @@
     toobarDroDownJson.value = isCurIndex ? [] : flag.children
     toobarActiveIndex.value = isCurIndex ? -1 : index
     isTooltip.value = flag.type === ElementType.EDIT || flag.type === ElementType.TABLE
-    state.toobarChildActiveIndex = -1
   }
+
+  // 下拉框移入移除事件 payload为false为移除下拉框，true为移入下拉框
   const DropDownBoxShow = (payload: any) => {
-    state.demonstrate = payload
     // 插入表格数据初始化
     if (!payload) {
       state.insertTables.length = 0
     }
   }
   // 鼠标经过tabs的下拉框
-  const handleToobarMouseMove = (event: any, child: any, index: number) => {
+  const handleToobarMouseMove = (event: any, child: any) => {
     state.mousePosition = event.target.getBoundingClientRect()
     state.currentElement = child
-    state.toobarChildActiveIndex = index // 设置当前鼠标经过的元素
     state.currentElement.width = child.width ? child.width : 'auto' // 设置下拉框宽度
     state.currentElement.columnNumber = child.columnNumber ? child.columnNumber : 1 // 设置下拉框列数
-    setTimeout(() => {
-      state.toobarChildActiveIndex = index // 设置当前鼠标经过的元素
-    }, 10)
+    state.modelValue = true // 设置当前鼠标经过的元素
+    // 判断是否是提示框
+    if (isTooltip) {
+      state.markedWords = child.label
+    }
     // 判断是否是下拉框
     if (state.currentElement.type && state.currentElement.type === ElementType.DROP_DOWN) {
       state.dropDown = true
@@ -197,19 +195,21 @@
   }
   // 鼠标离开tabs的下拉框
   const insertTableMouseleave = () => {
-    state.insertTables.length = 2
+    state.insertTables.length = 2 //移除移入时数据
   }
-  // 鼠标移动事件
+  // 鼠标移入事件
   const insertTableMouseMove = (index: number, i: number) => {
     state.insertTables[2] = index
     state.insertTables[3] = i
   }
 
+  /**
+   * 处理工具栏鼠标移出事件。
+   *
+   * @returns {void} 无返回值。
+   */
   const handleToobarMouseleave = () => {
-    //加入计时器，鼠标移入下拉框
-    setTimeout(() => {
-      state.toobarChildActiveIndex = -1
-    }, 10)
+    state.modelValue = false
   }
 </script>
 
@@ -232,7 +232,7 @@
       background-color: var(--white);
       .toobar-droDown-item {
         > div {
-          &.active {
+          &:hover {
             background-color: var(--whiteGray);
           }
         }

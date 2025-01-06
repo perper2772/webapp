@@ -1,18 +1,117 @@
-<!--
- * @Author: 李开浪 997041674@qq.com
- * @Date: 2025-01-02 10:18:40
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-02 10:18:52
- * @FilePath: \webapp\2.kernel\i-editor\src\components\popUpBox\Elastic.vue
- * @Description: 弹出层组件
--->
 <template>
-  <div> </div>
+  <div class="Elastic" :style="computedStyle" v-if="state.visible">
+    <div class="content">
+      <div class="header">
+        <slot name="header">
+          <span>提示</span>
+        </slot>
+        <div class="close" @click="$emit('update:visible', false)">x</div>
+      </div>
+      <div class="body">
+        <slot></slot>
+      </div>
+      <div class="footer">
+        <slot name="footer"></slot>
+      </div>
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
-  import { defineProps, reactive, computed, watch, defineEmits } from 'vue'
-  const props = defineProps({})
+  import { defineProps, ref, computed, reactive, watch, onMounted } from 'vue'
+
+  const props = defineProps({
+    width: {
+      type: String,
+      default: '800px', // 可以是具体的像素值，如 "300px"，或者 "auto" 表示自适应
+    },
+    height: {
+      type: String,
+      default: '600px', // 可以是具体的像素值，如 "200px"，或者 "auto" 表示自适应
+    },
+    style: {
+      type: Object,
+      default: () => ({}),
+    },
+    visible: {
+      type: Boolean,
+      default: false,
+    },
+  })
+  const state = reactive({
+    visible: false,
+  })
+  watch(
+    () => props.visible,
+    (newVal) => {
+      state.visible = newVal
+    },
+    {
+      deep: true,
+      immediate: true,
+    }
+  )
+  const computedStyle: any = computed(() => {
+    return {
+      width: props.width,
+      height: props.height,
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      right: '8px',
+      bottom: 0,
+      margin: 'auto',
+      backgroundColor: 'white',
+      boxShadow: '0 2px 10px rgba(0, 0, 0, 0.1)',
+      borderRadius: '4px',
+      boxSizing: 'border-box',
+      overflow: 'auto',
+      ...props.style,
+    }
+  })
+  const targetElement = ref<HTMLElement | null>(null)
+  onMounted(() => {
+    const elements = document.querySelectorAll('.my-class')
+    if (elements.length > 0) {
+      targetElement.value = elements[0] as HTMLElement
+      console.log('Found element:', targetElement.value)
+    } else {
+      console.log('Element with class my-class not found')
+    }
+  })
 </script>
 
-<style scoped></style>
+<style scoped lang="scss">
+  .Elastic {
+    z-index: 1000;
+    background-color: rgba(0, 0, 0, 0.5); // 半透明背景
+    padding: 10px;
+  }
+
+  .content {
+    width: 100%;
+    height: 100%;
+    background-color: #fff;
+    .header {
+      padding: 10px 0;
+      border-bottom: #999 1px solid;
+      display: flex;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .body {
+      padding: 10px 0;
+    }
+    .footer {
+      position: absolute;
+      bottom: 0;
+      left: 10px;
+      right: 10px;
+      border-top: #999 1px solid;
+      padding: 10px 0;
+      display: flex;
+      justify-content: center;
+    }
+  }
+</style>

@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 10:01:51
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2024-12-27 11:32:13
+ * @LastEditTime: 2025-01-03 17:33:24
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\CanvasEvent.ts
  * @Description: Canvas画布事件监听器
  */
@@ -19,9 +19,10 @@ import Editor from '../Editor'
 export class CanvasEvent {
   private pageContainer: HTMLDivElement
   private pressedState: boolean // 鼠标是否按下
-  //   private editor: Editor
+  private editor: Editor
   constructor(editor: Editor) {
     this.pageContainer = editor.getContainer()
+    this.editor = editor
     this.pressedState = false
   }
   /**
@@ -43,6 +44,9 @@ export class CanvasEvent {
   }
   public isPressed(): boolean {
     return this.pressedState
+  }
+  public getEditor(): Editor {
+    return this.editor
   }
   /**
    * 处理鼠标移动事件
