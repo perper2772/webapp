@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2024-12-30 10:00:35
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-01-06 11:22:51
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -17,7 +17,6 @@
       <div class="editor-container">
         <!-- 编辑器加载创建的元素节点 -->
         <div ref="refCanvasContainer" class="canvas-container"></div>
-
         <!-- 公共组件 -->
       </div>
     </div>
@@ -28,15 +27,31 @@
       @updateFullScreen="getUpdateFullScreen"
       @updateEditorScale="getUpdateEditorScale"
     />
+    <!-- 弹出框 -->
+    <Elastic :visible="state.PopUp.visible" :width="state.PopUp.width" :height="state.PopUp.height">
+      <template v-slot:header> {{ state.PopUp.title }} </template>
+      <div>1</div>
+      <template v-slot:footer>
+        <el-button>确定</el-button>
+      </template>
+    </Elastic>
+    <!-- 下拉框 -->
+    <DropDownBox
+      :modelValue="state.dropDownBoxData.modelValue"
+      :data="state.dropDownBoxData.data"
+      :mousePosition="state.dropDownBoxData.mousePosition"
+    >
+    </DropDownBox>
   </div>
 </template>
 
 <script setup lang="ts">
-  import { nextTick, Ref, ref, watch } from 'vue'
+  import { nextTick, Ref, ref, watch, defineAsyncComponent, reactive } from 'vue'
   import '../assets/font/iconfont'
   import EditorToolBar from '../components/bar/EditorToolBar.vue'
   import EditorBottomBar from '../components/bar/EditorBottomBar.vue'
   import { editorOption } from '../dataset/constant/Editor'
+  import { popUp, dropDownBoxs } from '../dataset/constant/PopupData'
   // import { IEditorConfig } from '../interface/IEditor'
   import { IconClass } from '../dataset/enum/IconClass'
   import EditorInstance from './Index'
@@ -44,6 +59,8 @@
   //模拟后端返回来传到当前组件的文书数据(即为调用该组件父组件穿过的props值)
   import { tmplJson } from '../dataset/mock/tmplJson'
 
+  const DropDownBox = defineAsyncComponent(() => import('../components/popUpBox/DropDownBox.vue'))
+  const Elastic = defineAsyncComponent(() => import('../components/popUpBox/Elastic.vue'))
   /**
    * 父组件值
    */
@@ -57,7 +74,6 @@
       default: '',
     },
   })
-  console.log('----------进入到编辑器页面')
 
   /**
    * 初始化数据
@@ -65,6 +81,12 @@
   let refCanvasContainer: Ref<HTMLDivElement | null> = ref(null),
     refEditMain: Ref<HTMLDivElement | null> = ref(null),
     tmplData: Ref<any> = ref({})
+
+  //下拉框 弹出框数据
+  const state = reactive({
+    dropDownBoxData: dropDownBoxs,
+    PopUp: popUp,
+  })
 
   /**
    * 监听器
@@ -100,6 +122,7 @@
       refEditMain.value!.classList.add(IconClass.EXIT_FULL_SCREEN)
     }
   }
+
   // 放大缩小编辑器
   const getUpdateEditorScale = (val: number) => {
     tmplData.value.scale = val
@@ -142,6 +165,7 @@
 
   .canvas-editor-main {
     border: 1px solid var(--whiteBlue);
+    position: relative;
   }
 
   .editor-main {
