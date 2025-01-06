@@ -2,11 +2,12 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 10:34:53
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2024-12-19 16:14:47
+ * @LastEditTime: 2025-01-06 11:34:26
  * @FilePath: \webapp\2.kernel\i-editor\src\event\incident\click.ts
  * @Description: 点击事件
  */
 import { CanvasEvent } from '../CanvasEvent'
+import { alterpopUp, alterDropDownBoxs } from '../../../dataset/constant/PopupData'
 /**
  * 处理点击事件
  *
@@ -20,6 +21,7 @@ import { CanvasEvent } from '../CanvasEvent'
  * 2. 当点击文字时，光标位置显示在文字上。
  */
 export function click(evt: MouseEvent, host: CanvasEvent) {
+  alterDropDownBoxs({ modelValue: false }) // 隐藏下拉框
   console.log(evt, host, '点击事件')
   // 点击事件
   /* 
