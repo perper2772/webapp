@@ -10,22 +10,22 @@ export class TableDraw {
   public render(ctx: CanvasRenderingContext2D, tableData: any, y: number, x: number) {
     // { scale } = this.size.getScaleEditorOption()
     // 绘制单个单元格
-    for (let i = 0; i < tableData.tableData.length; i++) {
+    for (let i = 0; i < tableData.trArr.length; i++) {
       let cellY = y // 单元格的Y坐标
       // 计算单元格的Y坐标
       for (let h = 0; h < i; h++) {
         cellY += tableData.columnHeights[h]
       }
-      for (let j = 0; j < tableData.tableData[i].inline.length; j++) {
+      for (let j = 0; j < tableData.trArr[i].length; j++) {
         const cellX =
           j === 0 ? x : tableData.columnWidths.reduce((acc: any, currVal: any, idx: any) => (idx < j ? acc + currVal : acc), x)
         const cellWidth = tableData.columnWidths[j] // 当前单元格的宽度
-        const inline = tableData.tableData[i].inline[j] // 单元格内的内容
+        const tdArr = tableData.trArr[i][j] // 单元格内的内容
 
         // 绘制单元格边框
         ctx.lineJoin = 'bevel'
         ctx.strokeStyle = '#000' // 设置边框颜色为黑色
-        ctx.lineWidth = tableData.borderWidth
+        ctx.lineWidth = 1
         let textX = 0 // 文本的X坐标
         let textY = 0 //文本的y坐标
         let whichRow = 0
@@ -41,10 +41,10 @@ export class TableDraw {
           const mergedHeight = tableData.columnHeights
             .slice(i, i + mergeCols + 1)
             .reduce((acc: any, currVal: any) => acc + currVal, 0)
-          const heightPerRow = this.heightPerRow(inline.interiorcasing, mergedWidth)
+          const heightPerRow = this.heightPerRow(tdArr.tdVal, mergedWidth)
           textY = heightPerRow[whichRow]
           // 绘制每个单元格内的文本
-          const writings = inline.interiorcasing
+          const writings = tdArr.tdVal
           for (let x = 0; x < writings.length; x++) {
             ctx.font =
               writings[x].fontSize && writings[x].fontFamily
@@ -65,21 +65,21 @@ export class TableDraw {
           }
           ctx.strokeRect(cellX, cellY, mergedWidth, mergedHeight)
           //绘制表格内线
-          if (inline.style === 'bias') {
+          if (tdArr.style === 'bias') {
             this.drawDiagonalLineBias(ctx, cellX, cellY, mergedWidth, mergedHeight)
-          } else if (inline.style === 'bias_reverse') {
+          } else if (tdArr.style === 'bias_reverse') {
             this.drawDiagonalLineBiasReverse(ctx, cellX, cellY, mergedWidth, mergedHeight)
-          } else if (inline.style === 'vertical') {
+          } else if (tdArr.style === 'vertical') {
             this.drawDiagonalLineVertical(ctx, cellX, cellY, mergedWidth, mergedHeight)
-          } else if (inline.style === 'horizontal') {
+          } else if (tdArr.style === 'horizontal') {
             this.drawDiagonalLineHorizontal(ctx, cellX, cellY, mergedWidth, mergedHeight)
           }
         } else if (!this.isInMergedCell(i, j, tableData.mergedCells)) {
           /* 检查当前单元格是否在合并单元格范围内,如果是则不绘制边框 */
           // 绘制单元格内容
           // 绘制每个单元格内的文本
-          const writings = inline.interiorcasing
-          const heightPerRow = this.heightPerRow(inline.interiorcasing, cellWidth)
+          const writings = tdArr.tdVal
+          const heightPerRow = this.heightPerRow(tdArr.tdVal, cellWidth)
           textY = heightPerRow[whichRow]
           for (let x = 0; x < writings.length; x++) {
             // ctx.font ="italic 50px Arial"
@@ -104,13 +104,13 @@ export class TableDraw {
           }
           ctx.strokeRect(cellX, cellY, cellWidth, tableData.columnHeights[i])
           //绘制表格内线
-          if (inline.style === 'bias') {
+          if (tdArr.style === 'bias') {
             this.drawDiagonalLineBias(ctx, cellX, cellY, cellWidth, tableData.columnHeights[i])
-          } else if (inline.style === 'bias_reverse') {
+          } else if (tdArr.style === 'bias_reverse') {
             this.drawDiagonalLineBiasReverse(ctx, cellX, cellY, cellWidth, tableData.columnHeights[i])
-          } else if (inline.style === 'vertical') {
+          } else if (tdArr.style === 'vertical') {
             this.drawDiagonalLineVertical(ctx, cellX, cellY, cellWidth, tableData.columnHeights[i])
-          } else if (inline.style === 'horizontal') {
+          } else if (tdArr.style === 'horizontal') {
             this.drawDiagonalLineHorizontal(ctx, cellX, cellY, cellWidth, tableData.columnHeights[i])
           }
         }
@@ -126,19 +126,19 @@ export class TableDraw {
     }
     return false
   }
-  private heightPerRow(inline: any, width: number) {
+  private heightPerRow(tdArr: any, width: number) {
     let heightPerRow = []
     let maximal = 14 // 最大字体，默认14px
     let accumulativeTotal = 0 // 单行累计值
-    for (let i = 0; i < inline.length; i++) {
-      accumulativeTotal += inline[i].fontSize || maximal
-      maximal = maximal < inline[i].fontSize ? inline[i].fontSize : maximal
+    for (let i = 0; i < tdArr.length; i++) {
+      accumulativeTotal += tdArr[i].fontSize || maximal
+      maximal = maximal < tdArr[i].fontSize ? tdArr[i].fontSize : maximal
       // 判断是否需要换行
-      if (accumulativeTotal + (inline[i].fontSize || maximal) > width || inline[i].value == '\n') {
+      if (accumulativeTotal + (tdArr[i].fontSize || maximal) > width || tdArr[i].value == '\n') {
         heightPerRow.push(maximal) // 存储当前行最大高度
         maximal = 14
         accumulativeTotal = 0
-      } else if (i + 1 == inline.length) {
+      } else if (i + 1 == tdArr.length) {
         heightPerRow.push(maximal) // 存储当前行最大高度
       }
     }
