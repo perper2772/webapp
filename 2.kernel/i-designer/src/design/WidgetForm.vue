@@ -187,7 +187,7 @@
   }
 
   export default defineComponent({
-    name: 'ElWidgetForm',
+    name: 'widgetForm',
     components: {
       SvgIcon,
       Draggable,

@@ -18,15 +18,14 @@
           <el-button type="primary" :loading="state.loading" @click="saveData">保存</el-button>
         </div>
       </div>
-      <DesignForm ref="designFormRef" />
+      <designForm ref="designFormRef" />
     </template>
   </vMain>
 </template>
 
 <script setup>
   import { reactive, ref, getCurrentInstance, onMounted, nextTick } from 'vue'
-  import { usePagin } from '@e-hit/shared--hooks'
-  import DesignForm from '../../../../i-designer/src/design/DesignForm.vue'
+  import designForm from '../../../../i-designer/src/design/DesignForm.vue'
 
   import { GET_LOGON } from '@e-hit/shared--utils'
 

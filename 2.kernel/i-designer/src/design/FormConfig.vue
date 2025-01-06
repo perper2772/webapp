@@ -17,7 +17,7 @@
         <el-radio-group v-model="data.size">
           <el-radio-button value="large">大</el-radio-button>
           <el-radio-button value="default">默认</el-radio-button>
-          <el-radio-button label="small">小</el-radio-button>
+          <el-radio-button value="small">小</el-radio-button>
         </el-radio-group>
       </el-form-item>
 

@@ -1,56 +1,56 @@
 <template>
-  <!-- <teleport to="body" :disabled="!appendToBody"> -->
-  <transition name="dialog-fade" @after-enter="afterEnter" @after-leave="afterLeave" @before-leave="beforeLeave">
-    <v-overlay v-show="visible" :mask="modal" custom-mask-event :overlay-class="modalClass" :z-index="zIndex">
-      <div
-        role="dialog"
-        aria-modal="true"
-        class="v-overlay-dialog"
-        ref="vdialogContent"
-        :aria-label="title || undefined"
-        :aria-describedby="bodyId"
-        :style="overlayDialogStyle"
-        @click="overlayEvent.onClick"
-        @mousedown="overlayEvent.onMousedown"
-        @mouseup="overlayEvent.onMouseup"
-      >
-        <VFocusTrap
-          loop
-          :trapped="visible"
-          focus-start-el="container"
-          @focus-after-trapped="onOpenAutoFocus"
-          @focus-after-released="onCloseAutoFocus"
-          @focusout-prevented="onFocusoutPrevented"
-          @release-requested="onCloseRequested"
+  <teleport to="body" :disabled="!appendToBody">
+    <transition name="dialog-fade" @after-enter="afterEnter" @after-leave="afterLeave" @before-leave="beforeLeave">
+      <v-overlay v-show="visible" :mask="modal" custom-mask-event :overlay-class="modalClass" :z-index="zIndex">
+        <div
+          role="dialog"
+          aria-modal="true"
+          class="v-overlay-dialog"
+          ref="vdialogContent"
+          :aria-label="title || undefined"
+          :aria-describedby="bodyId"
+          :style="overlayDialogStyle"
+          @click="overlayEvent.onClick"
+          @mousedown="overlayEvent.onMousedown"
+          @mouseup="overlayEvent.onMouseup"
         >
-          <div :ref="composedDialogRef" class="v-dialog" :style="style" v-bind="$attrs">
-            <v-content
-              ref="dialogContentRef"
-              :center="center"
-              :align-center="alignCenter"
-              :title="title"
-              :loading="loading"
-              :draggable="draggable"
-              :closable="closable"
-              :fullscreen="fullscreen"
-              @close="handleClose"
-              v-bind="$attrs"
-            >
-              <template #head>
-                <slot v-if="!$slots.title" name="head" :close="handleClose" :title-class="'title'" />
-                <slot v-else name="title" />
-              </template>
-              <slot />
-              <template v-if="$slots.footer || footer" #footer>
-                <slot name="footer" />
-              </template>
-            </v-content>
-          </div>
-        </VFocusTrap>
-      </div>
-    </v-overlay>
-  </transition>
-  <!-- </teleport> -->
+          <VFocusTrap
+            loop
+            :trapped="visible"
+            focus-start-el="container"
+            @focus-after-trapped="onOpenAutoFocus"
+            @focus-after-released="onCloseAutoFocus"
+            @focusout-prevented="onFocusoutPrevented"
+            @release-requested="onCloseRequested"
+          >
+            <div :ref="composedDialogRef" class="v-dialog" :style="style" v-bind="$attrs">
+              <v-content
+                ref="dialogContentRef"
+                :center="center"
+                :align-center="alignCenter"
+                :title="title"
+                :loading="loading"
+                :draggable="draggable"
+                :closable="closable"
+                :fullscreen="fullscreen"
+                @close="handleClose"
+                v-bind="$attrs"
+              >
+                <template #head>
+                  <slot v-if="!$slots.title" name="head" :close="handleClose" :title-class="'title'" />
+                  <slot v-else name="title" />
+                </template>
+                <slot />
+                <template v-if="$slots.footer || footer" #footer>
+                  <slot name="footer" />
+                </template>
+              </v-content>
+            </div>
+          </VFocusTrap>
+        </div>
+      </v-overlay>
+    </transition>
+  </teleport>
 </template>
 
 <script lang="ts" setup>

@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-26 18:48:48
+ * @LastEditTime: 2024-12-30 10:00:35
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -57,7 +57,7 @@
       default: '',
     },
   })
-  console.log('-----------------进入到编辑器页面')
+  console.log('----------进入到编辑器页面')
 
   /**
    * 初始化数据
@@ -72,7 +72,7 @@
   watch(
     () => props.tmplData,
     () => {
-      console.log('传入到编辑器的数据', JSON.parse(props.tmplData))
+      console.log('----------传入到编辑器的数据', JSON.parse(props.tmplData))
       // tmplData.value = JSON.parse(props.tmplData)
       // 模拟数据
       tmplData.value = tmplJson
@@ -162,6 +162,7 @@
     height: 100%;
     animation: zoomIn 0.2s ease-out;
     z-index: 99999999;
+    background-color: #fff;
   }
   .exitFullScreen {
     animation: zoomOut 0.2s ease-out;

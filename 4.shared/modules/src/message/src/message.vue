@@ -1,46 +1,46 @@
 <template>
   <transition @before-leave="onClose" @after-leave="$emit('destroy')">
-    <div
-      v-show="visible"
-      :id="id"
-      ref="messageRef"
-      :class="['v-message', customClass]"
-      :style="customStyle"
-      role="alert"
-      @mouseenter="clearTimer"
-      @mouseleave="startTimer"
-    >
-      <slot>
-        <template v-if="grouping">
-          <div class="v-err-msg-header">
-            提示
-            <el-icon v-if="showClose" @click.stop="close">
-              <Close />
-            </el-icon>
-          </div>
-          <div class="v-err-msg-box">
-            <div class="v-err-msg-info">
-              <div class="v-err-msg-info-item" v-for="(item, index) in messageList">
-                <span class="v-err-msg-txt"> {{ index + 1 }}： {{ item.msg }}</span>
-                <span v-if="item.expand"> {{ item.info }}</span>
-                <span v-else>
-                  <span class="v-msg-detail" @click.stop="item.expand = true">查看详情</span>
-                </span>
+    <v-overlay v-show="visible" :mask="false" custom-mask-event :z-index="customStyle.zIndex">
+      <div
+        v-show="visible"
+        :id="id"
+        ref="messageRef"
+        :class="['v-message', customClass]"
+        :style="customStyle"
+        role="alert"
+        @mouseenter="clearTimer"
+        @mouseleave="startTimer"
+      >
+        <slot>
+          <template v-if="grouping">
+            <div ref="dragRef" class="v-err-msg-header">
+              提示
+              <el-icon v-if="showClose" @click.stop="close">
+                <Close />
+              </el-icon>
+            </div>
+            <div class="v-err-msg-box">
+              <div class="v-err-msg-info">
+                <div class="v-err-msg-info-item" v-for="(item, index) in messageList">
+                  <span class="v-err-msg-txt"> {{ index + 1 }}： {{ item.msg }}</span>
+                  <span v-if="item.expand"> {{ item.info }}</span>
+                  <span v-else>
+                    <span class="v-msg-detail" @click.stop="item.expand = true">查看详情</span>
+                  </span>
+                </div>
+              </div>
+              <div class="v-err-msg-footer">
+                <div @click.stop="onClearMsg">清空</div>
               </div>
             </div>
-            <div class="v-err-msg-footer">
-              <div @click.stop="onClearMsg">清空</div>
-            </div>
-          </div>
-        </template>
-
-        <template v-else>
-          <div v-if="!dangerouslyUseHTMLString"> {{ message }} </div>
-          <!-- Caution here, message could've been compromised, never use user's input as message -->
-          <p v-else v-html="message" />
-        </template>
-      </slot>
-    </div>
+          </template>
+          <template v-else>
+            <div v-if="!dangerouslyUseHTMLString"> {{ message }} </div>
+            <p v-else v-html="message" />
+          </template>
+        </slot>
+      </div>
+    </v-overlay>
   </transition>
 </template>
 
@@ -55,6 +55,8 @@
   import '../style/css.scss'
   import { useGlobalComponentSettings } from '../../config-provider'
   import { ElIcon } from 'element-plus'
+  import { useDraggable } from '@e-hit/shared--hooks'
+  import { VOverlay } from '../../overlay'
 
   const { Close } = TypeComponents
 
@@ -63,6 +65,10 @@
   })
 
   const props = defineProps(messageProps)
+
+  const dragRef = ref()
+  const draggable = computed(() => props.draggable)
+
   defineEmits(messageEmits)
 
   const { ns, zIndex } = useGlobalComponentSettings('vMessage')
@@ -72,14 +78,16 @@
   const messageRef = ref<HTMLDivElement>()
   const visible = ref(false)
   const height = ref(0)
+  useDraggable(messageRef, dragRef, draggable)
 
   let stopTimer: (() => void) | undefined = undefined
 
   const lastOffset = computed(() => getLastOffset(props.id))
   const offset = computed(() => getOffsetOrSpace(props.id, props.offset) + lastOffset.value)
+
   const bottom = computed((): number => height.value + offset.value)
   const customStyle = computed<CSSProperties>(() => ({
-    top: `${offset.value}px`,
+    marginTop: `${offset.value}px`,
     zIndex: currentZIndex.value,
   }))
 

@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-26 13:44:04
+ * @LastEditTime: 2025-01-03 18:26:31
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -17,6 +17,7 @@ import { Size } from './frame/Size'
 import { Position } from './position/Position'
 import { ComputeRowList } from './frame/ComputeRowList'
 import { ComputePageElmentList } from './frame/ComputePageElmentList'
+import { ConvertToCanvasData } from './convert/ConvertToCanvasData'
 import { Draw } from './draw/Draw'
 import { PageMode, EditorZone } from '../dataset/enum/Editor'
 import { IPosition } from '../interface/IPosition'
@@ -35,13 +36,15 @@ export default class Editor {
   private draw: Draw
   private keydown: Keydown
   private canvasEvent: CanvasEvent
+  private saveData: any
 
-  constructor(container: HTMLElement, data: IEditorConfig, isRender: boolean) {
+  constructor(container: HTMLElement, data: IEditorConfig) {
     /**
      * 注意：在注册属性和事件的时候，一定要注意使用的先后顺序！！！
      * */
     this.container = container // 加载canvas画布的容器
-    this.elementList = data.elementList! // 绘制的的节点数据
+    this.elementList = new ConvertToCanvasData(this).toCanvasData(data.elementList!) // 把传入的数据处理成绘图的数据格式
+    // this.elementList = data.elementList! // 绘制的的节点数据
     this.editorOption = data.editorOption! // 所有canvas编辑器的配置项
     this.pageCanvasList = [] // 所有canvas画布元素列表
     this.ctxCanvasList = [] // canvas画布上下文对象列表
@@ -52,10 +55,8 @@ export default class Editor {
     this.position = new Position(this) // 获取相关绘制的位置信息
     this.computePageElmentList = new ComputePageElmentList(this) // 计算正文中分页情况每一页的绘制数据
 
-    if (isRender) {
-      this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
-      this.createCanvas(0) // 创建第一个canvas画布
-    }
+    this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
+    this.createCanvas(0) // 创建第一个canvas画布
 
     this.draw = new Draw(this) // 绘制页面元素
     this.canvasEvent = new CanvasEvent(this) // 初始化canvas画布事件
@@ -64,13 +65,14 @@ export default class Editor {
     this.keydown.register() // 注册键盘事件
 
     // 开始渲染
-    if (isRender) {
-      this.render({
-        isInit: true,
-        isSetCursor: false,
-        isFirstRender: true,
-      })
-    }
+    this.render({
+      isInit: true,
+      isSetCursor: false,
+      isFirstRender: true,
+    })
+
+    // 保存的数据格式
+    this.saveData = new ConvertToCanvasData(this).saveData()
   }
 
   /**
@@ -132,12 +134,19 @@ export default class Editor {
   }
 
   /**
+   *  把canvau画图的数据属性相同的字符放到一起，便于保存，节约内存
+   */
+  public getData(): any {
+    return this.saveData
+  }
+
+  /**
    * 返回对应节点的样式字符串
    */
   public getFontStr(el: IElement): string {
     const { defaultFontSize, defaultFontFamily, scale } = this.size.getScaleEditorOption(),
       font: string = el.fontFamily || defaultFontFamily!,
-      size: number = el.fontSize! * scale! || defaultFontSize!
+      size: number = el.actualSize! * scale! || el.fontSize! * scale! || defaultFontSize!
     return `${el.italic ? 'italic ' : ''}${el.bold ? 'bold ' : ''}${size}px ${font}`
   }
 
@@ -249,12 +258,17 @@ export default class Editor {
 
         // 开始绘制
         for (let i: number = 0; i < elementList.length; i++) {
-          let rowList: IRowList = elementList[i],
-            rowAscentHeight: number = rowList.height! + rowList.ascent! // 当前行的信息自身占的高度  和  上升距离
+          let rowList: IRowList = elementList[i]
 
-          // 在绘制的时候，第一行不需要添加上一行的的下降高度，则其他行都需要添加
-          renderHeight += rowAscentHeight + (i > 0 ? elementList[i - 1].descent! : 0)
-          this.draw.render({ ...params, renderHeight, rowList, zone })
+          // 当前行高度为0，代表是不占位置的换行符，则不进行绘制
+          if (rowList.height! > 0) {
+            // 当前行的信息自身占的高度 和 上升距离
+            let rowAscentHeight: number = rowList.height! + rowList.ascent!
+
+            // 在绘制的时候，第一行不需要添加上一行的的下降高度，则其他行都需要添加
+            renderHeight += rowAscentHeight + (i > 0 ? elementList[i - 1].descent! : 0)
+            this.draw.render({ ...params, renderHeight, rowList, zone })
+          }
         }
       }
 
@@ -314,7 +328,7 @@ export default class Editor {
     // 计算每一页正文的绘制数据
     this.computePageElmentList.computedPageData(isPagingMode)
 
-    // 绘制元素
+    // // 绘制元素
     this.drawPage()
   }
 }

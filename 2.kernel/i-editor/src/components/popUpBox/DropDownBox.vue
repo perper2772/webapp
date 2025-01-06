@@ -1,0 +1,153 @@
+<!--
+ * @Author: 李开浪 997041674@qq.com
+ * @Date: 2024-12-27 17:36:58
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-01-02 14:25:40
+ * @FilePath: \webapp\2.kernel\i-editor\src\components\popUpBox\DropDownBox.vue
+ * @Description: 下拉框封装
+-->
+<template>
+  <div class="DropDownBox" :style="computedStyle" @mouseleave="DropDownMouseleave()" @mouseenter="DropDownMouseenter()">
+    <div
+      v-for="(item, index) in state.data"
+      :key="index"
+      @click="handleClick(item)"
+      :style="labelStyle(item)"
+      :class="{ options: item.children == null }"
+    >
+      <slot name="footer" :item="item" :index="index">
+        <!-- 默认显示内容 -->
+        <p>{{ item[props.label ? props.label : 'label'] }}</p>
+      </slot>
+    </div>
+    <slot name="bottom"> </slot>
+  </div>
+</template>
+
+<script setup lang="ts">
+  import { defineProps, reactive, computed, watch, defineEmits } from 'vue'
+  const emit = defineEmits<{
+    (e: 'DropDownBox', flag?: any): void
+  }>()
+  const props = defineProps({
+    data: {
+      type: Array,
+      default: () => [],
+    },
+    label: {
+      type: String,
+      default: '',
+    },
+    value: {
+      type: String,
+      default: '',
+    },
+    disabled: {
+      type: Boolean,
+      default: false,
+    },
+    width: {
+      type: String,
+      default: 'auto',
+    },
+    style: {
+      type: Object,
+      default: () => ({}),
+    },
+    labelStyle: {
+      type: Object,
+      default: () => ({}),
+    },
+    position: {
+      type: String,
+      default: 'element', // "element" 或 "mouse"
+    },
+    mousePosition: {
+      type: Object,
+      default: () => ({ x: 0, y: 0, left: 0, bottom: 0 }),
+    },
+    columnNumber: {
+      type: Number,
+      default: 1,
+    },
+  })
+
+  const state = reactive({
+    data: [] as any[],
+    border: {},
+  })
+  const DropDownMouseleave = () => {
+    emit('DropDownBox', false) //鼠标移出
+  }
+  const DropDownMouseenter = () => {
+    emit('DropDownBox', true) //鼠标移入
+  }
+  const computedStyle: any = computed(() => {
+    return {
+      'min-width': '100px',
+      width: props.width,
+      'max-height': '320px',
+      position: 'fixed',
+      display: props.columnNumber == 1 ? 'block' : 'flex',
+      'flex-wrap': 'wrap',
+      left: `${props.mousePosition.left ? props.mousePosition.left : props.mousePosition.x}px`,
+      top: `${props.mousePosition.bottom ? props.mousePosition.bottom : props.mousePosition.y}px`,
+      'overflow-y': 'auto',
+      ...props.style,
+    }
+  })
+  const labelStyle: any = (item: any) => {
+    let border: any = {}
+    if (item.isRightPartLine) {
+      border = {
+        'border-right': '1px solid #ccc',
+      }
+    } else if (item.isBottomPartLine) {
+      border = {
+        'border-bottom': '1px solid #ccc',
+      }
+    }
+    return {
+      cursor: 'pointer',
+      'line-height': '30px',
+      width: `${100 / props.columnNumber}%`,
+      ...border,
+      ...props.labelStyle,
+    }
+  }
+
+  watch(
+    () => props.data,
+    (newVal) => {
+      state.data = newVal
+    },
+    {
+      deep: true,
+      immediate: true,
+    }
+  )
+
+  const handleClick = (item: any) => {}
+</script>
+
+<style scoped lang="scss">
+  .DropDownBox {
+    background-color: white;
+    border: 1px solid #ccc;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+    z-index: 1000;
+    padding: 4px;
+
+    //动画
+    transition: all 0.3s ease;
+    &:hover {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    }
+    .options {
+      &:hover {
+        background-color: #f0f0f0;
+      }
+    }
+  }
+</style>

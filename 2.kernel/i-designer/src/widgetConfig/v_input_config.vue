@@ -1,29 +1,4 @@
-<template>
-  <el-form-item label="事件">
-    <el-select v-model="module.options.eveName" @change="scriptVisible = true">
-      <el-option v-for="item in module.options.eventList" :value="item.type">{{ item.type }}</el-option>
-    </el-select>
-    <el-table :data="haveBeenUsed" style="width: 100%" @row-click="clickLine">
-      <el-table-column prop="type" label="事件名" min-width="80" show-overflow-tooltip />
-      <el-table-column prop="function" label="脚本" min-width="120" show-overflow-tooltip />
-    </el-table>
-  </el-form-item>
-  <el-dialog v-model="scriptVisible" title="脚本" :width="800">
-    <div>
-      <el-input
-        v-if="module.options.eveName"
-        v-model="module.options.event[module.options.eveName]"
-        style="width: 100%"
-        :rows="4"
-        type="textarea"
-        placeholder="请输入脚本"
-      />
-    </div>
-    <template #footer>
-      <el-button type="primary" @click="scriptVisible = false">确定</el-button>
-    </template>
-  </el-dialog>
-</template>
+<template></template>
 
 <script>
   import { defineComponent, getCurrentInstance, ref, computed } from 'vue'

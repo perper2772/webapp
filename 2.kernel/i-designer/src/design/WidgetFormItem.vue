@@ -18,10 +18,10 @@
   import { defineAsyncComponent, defineComponent, inject, markRaw, PropType, ref } from 'vue'
   import SvgIcon from '../components/SvgIcon.vue'
   import RichTextEditor from '../components/RichTextEditor.vue'
-  import { WidgetForm } from '../config/element'
+  import type { WidgetForm } from '../config/element'
 
   export default defineComponent({
-    name: 'WidgetFormItem',
+    name: 'widgetFormItem',
     components: {
       SvgIcon,
       RichTextEditor,
@@ -41,7 +41,7 @@
     },
     emits: ['copy', 'delete'],
     setup(props) {
-      const Modules = inject('Modules')
+      const Modules: any = inject('Modules')
       const component = ref()
 
       if (typeof props.element.modulePath === 'string') {

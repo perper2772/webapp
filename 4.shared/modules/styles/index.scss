@@ -1,28 +1,59 @@
+@import url("./vtable.scss");
+
+:root {
+  --v-base-font-size: 12px;
+  --v-primary-text-color: white;
+  --v-primary-backgroud-color: #409eff;
+}
+
 .i-button {
-    display: inline-block;
-    line-height: 1;
-    white-space: nowrap;
-    cursor: pointer;
-    background: #fff;
-    border: 1px solid #dcdfe6;
-    color: #000;
-    text-align: center;
-    box-sizing: border-box;
-    outline: none;
-    margin: 0;
-    transition: 0.1s;
-    font-weight: 500;
-    padding: 12px 20px;
-    font-size: 14px;
-    border-radius: 4px;
-  }
-  .i-button.i-button--primary {
+  display: inline-block;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid #dcdfe6;
+  color: #000;
+  text-align: center;
+  box-sizing: border-box;
+  outline: none;
+  margin: 0;
+  transition: 0.1s;
+  font-weight: 500;
+  padding: 12px 20px;
+  font-size: 14px;
+  border-radius: 4px;
+}
+
+.i-button.i-button--primary {
+  color: #fff;
+  background-color: #409eff;
+  border-color: #409eff;
+  &:hover {
+    background: #66b1ff;
+    border-color: #66b1ff;
     color: #fff;
-    background-color: #409eff;
-    border-color: #409eff;
-    &:hover {
-      background: #66b1ff;
-      border-color: #66b1ff;
-      color: #fff;
-    }
   }
+}
+
+
+.v-overlay-dialog {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: auto;
+}
+.v-dialog {
+  //         'border-color': theme.color,
+  margin: 0 auto;
+  // margin-top: calc(50vh - v-bind('props.height') / 2);
+  height: v-bind('props.height');
+  overflow: hidden;
+  background: white;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+

@@ -412,6 +412,7 @@
         state.Data_Form[k] = row[k]
       }
     }
+    state.Data_Form.roleStatus = row.roleStatus == '1' ? '1' : '0'
   }
   const rowClick = function (row, event, column) {
     state.CurRole = row

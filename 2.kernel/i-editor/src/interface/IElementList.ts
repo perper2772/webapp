@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2024-12-27 10:04:33
+ * @LastEditors: actor
+ * @LastEditTime: 2025-01-02 17:15:24
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IElementList.ts
  * @Description: 编辑画图的数据(canvas的页面内容)
  */
@@ -42,6 +42,7 @@ export interface IElement extends IWidthHeight, IAscentAndDescent {
   sub?: boolean // 下标
   super?: boolean // 上标
   actualSize?: number // 上下标字体大小
+  textAlign?: string // 文字对齐方式
   style?: string // font属性(文本样式canvas通过font属性进行设置)
   metrics?: IMetrics // 测量的信息
   type?: string // element类型
@@ -55,6 +56,7 @@ export interface IElement extends IWidthHeight, IAscentAndDescent {
 
 export interface IRowList extends IWidthHeight, IAscentAndDescent {
   elementList?: IElement[] // elment数据
+  textAlign?: string // 当前行对齐方式
   // originHeight?: number // 应用行高的原始高度
   // descent?: number // 以字体的大小计算当前行高文本顶部到行框顶部的距离和文本底部部到行框底部的距离
   // startOffsetX?: number // X轴开始绘制的位置(以绘制元素的基线为标准)
