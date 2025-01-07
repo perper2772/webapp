@@ -446,6 +446,14 @@ export const advanceComponents = [
       rules,
     },
   },
+  {
+    label: '富文本编辑器',
+    type: 'editor',
+    modulePath: 'v_editor.vue',
+    options: {
+      defaultValue: 'This is a editor',
+    },
+  },
 ]
 
 export const layoutComponents = [
