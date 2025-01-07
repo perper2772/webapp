@@ -13,7 +13,7 @@
     :loading="state.loading"
     :remote-method="remoteMethod"
   >
-    <el-option v-for="item in state.options" :value="item[code]" :label="item[label]" :key="item[code]" />
+    <el-option v-for="item in state.options" :value="item[code]" :label="item[label]" :key="item[code]"></el-option>
   </el-select>
 </template>
 
