@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-06 11:22:51
+ * @LastEditors: actor
+ * @LastEditTime: 2025-01-06 18:36:00
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -18,6 +18,7 @@
         <!-- 编辑器加载创建的元素节点 -->
         <div ref="refCanvasContainer" class="canvas-container"></div>
         <!-- 公共组件 -->
+        <div class="editor-cursor cursor-animation"></div>
       </div>
     </div>
 
@@ -140,7 +141,8 @@
 
   const getEditor = () => {
     let container: HTMLDivElement = refCanvasContainer.value!
-    return EditorInstance(container, tmplData.value, false)
+    let saveData = EditorInstance(container, tmplData.value, false).getCanvasData()
+    return saveData
   }
 
   // 暴露子组件的方法
@@ -190,5 +192,20 @@
   }
   .exitFullScreen {
     animation: zoomOut 0.2s ease-out;
+  }
+  .editor-cursor {
+    width: 1px;
+    height: 20px;
+    left: 305px;
+    top: 146px;
+    position: absolute;
+    outline: none;
+    background-color: #000;
+    pointer-events: none;
+    &.cursor-animation {
+      animation-duration: 1s;
+      animation-iteration-count: infinite;
+      animation-name: cursorAnimation;
+    }
   }
 </style>

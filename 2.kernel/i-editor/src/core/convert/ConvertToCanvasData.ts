@@ -3,13 +3,14 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-27 12:45:44
+ * @LastEditTime: 2025-01-06 18:45:45
  * @FilePath: \webapp\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
 import Editor from '../Editor'
 import { IElementList } from '../../interface/IElementList'
 import { objectsEqualExcept } from '../../utils/objectsEqualExcept'
+import { set } from 'lodash'
 export class ConvertToCanvasData {
   private editor: Editor
   constructor(editor: Editor) {
@@ -77,8 +78,19 @@ export class ConvertToCanvasData {
         }
       }
     }
-    console.log(2222222222, newElementList)
     return newElementList
+  }
+
+  /**
+   * 获取canvas的Url
+   */
+  public getCanvasUrl() {
+    let pageCanvasList: HTMLCanvasElement[] = this.editor.getPageCanvasList(),
+      dataUrlList: string[] = pageCanvasList.map((c: HTMLCanvasElement) => c.toDataURL())
+    // let img = document.createElement("img");
+    // img.src =  c.toDataURL()
+    // console.log(document.body.appendChild(img))
+    return dataUrlList
   }
 
   /**
@@ -103,6 +115,7 @@ export class ConvertToCanvasData {
           ],
         },
       ],
+      baseImagList: this.getCanvasUrl(),
     }
   }
 }

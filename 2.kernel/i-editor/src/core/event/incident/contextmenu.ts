@@ -8,7 +8,7 @@
  */
 import { CanvasEvent } from '../CanvasEvent'
 
-import { alterpopUp, alterDropDownBoxs } from '../../../dataset/constant/PopupData'
+import { alterDropDownBoxs } from '../../../dataset/constant/PopupData'
 export function contextmenu(evt: MouseEvent, host: CanvasEvent) {
   let dropDownShow = {
     modelValue: true,

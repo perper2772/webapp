@@ -60,6 +60,7 @@
   import { useVwindow } from './use-window'
   import { dialogInjectionKey } from './constants'
   import VContent from './v-content.vue'
+  import VOverlay from '../../overlay'
   import VFocusTrap from '../../focus-trap/src/focus-trap.vue'
   import { composeRefs } from '@e-hit/shared--utils'
   // import { vElementSize } from '@vueuse/components'

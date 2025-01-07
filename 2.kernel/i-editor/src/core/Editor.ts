@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-03 18:26:31
+ * @LastEditTime: 2025-01-06 18:33:55
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -36,7 +36,6 @@ export default class Editor {
   private draw: Draw
   private keydown: Keydown
   private canvasEvent: CanvasEvent
-  private saveData: any
 
   constructor(container: HTMLElement, data: IEditorConfig) {
     /**
@@ -72,7 +71,7 @@ export default class Editor {
     })
 
     // 保存的数据格式
-    this.saveData = new ConvertToCanvasData(this).saveData()
+    // this.saveData = new ConvertToCanvasData(this).saveData()
   }
 
   /**
@@ -136,8 +135,15 @@ export default class Editor {
   /**
    *  把canvau画图的数据属性相同的字符放到一起，便于保存，节约内存
    */
-  public getData(): any {
-    return this.saveData
+  public getCanvasData(): any {
+    return new ConvertToCanvasData(this).saveData()
+  }
+
+  /**
+   * 获取canvas页面
+   * */
+  public getPageCanvasList(): HTMLCanvasElement[] {
+    return this.pageCanvasList
   }
 
   /**
