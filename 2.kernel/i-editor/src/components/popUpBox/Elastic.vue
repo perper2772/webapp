@@ -10,8 +10,10 @@
       <div class="body">
         <slot></slot>
       </div>
-      <div class="footer">
-        <slot name="footer"></slot>
+      <div class="footer" v-if="props.button">
+        <slot name="footer">
+          <el-button>{{ props.buttonText }}</el-button>
+        </slot>
       </div>
     </div>
   </div>
@@ -36,6 +38,14 @@
     visible: {
       type: Boolean,
       default: false,
+    },
+    button: {
+      type: Boolean,
+      default: true,
+    },
+    buttonText: {
+      type: String,
+      default: '确定',
     },
   })
   const state = reactive({

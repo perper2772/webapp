@@ -2,14 +2,14 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-27 17:36:58
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-06 10:41:06
+ * @LastEditTime: 2025-01-06 16:34:10
  * @FilePath: \webapp\2.kernel\i-editor\src\components\popUpBox\DropDownBox.vue
  * @Description: 下拉框封装
 -->
 <template>
   <div
     class="DropDownBox"
-    v-if="props.modelValue"
+    v-if="state.modelValue"
     :style="computedStyle"
     @mouseleave="DropDownMouseleave()"
     @mouseenter="DropDownMouseenter()"
@@ -139,7 +139,18 @@
       immediate: true,
     }
   )
-
+  watch(
+    () => props.modelValue,
+    (newVal) => {
+      setTimeout(() => {
+        state.modelValue = newVal
+      }, 10)
+    },
+    {
+      deep: true,
+      immediate: true,
+    }
+  )
   const handleClick = (item: any) => {}
 </script>
 

@@ -1,5 +1,8 @@
+import { forEach } from 'lodash'
 import Editor from '../Editor'
 import { Size } from '../frame/Size'
+import { Draw } from './Draw'
+import { EditorZone } from '../../dataset/enum/Editor'
 export class TableDraw {
   private editor: Editor
   private size: Size
@@ -7,11 +10,21 @@ export class TableDraw {
     this.editor = editor
     this.size = editor.getSize()
   }
-  public render(ctx: CanvasRenderingContext2D, tableData: any, y: number, x: number) {
-    // { scale } = this.size.getScaleEditorOption()
+  /**
+   * 渲染表格数据到画布上。
+   *
+   * @param ctx CanvasRenderingContext2D - 画布渲染上下文。
+   * @param tableData any - 表格数据对象，包含行数组、列宽、列高等信息。
+   * @param y number - 表格在画布上的起始Y坐标。
+   * @param x number - 表格在画布上的起始X坐标。
+   * @param drawText DrawText - 绘制文本的方法。
+   */
+  public render(ctx: CanvasRenderingContext2D, tableData: any, y: number, x: number, Draw: Draw) {
+    console.log(3333333333333, tableData)
+
     // 绘制单个单元格
     for (let i = 0; i < tableData.trArr.length; i++) {
-      let cellY = y // 单元格的Y坐标
+      let cellY = y - tableData.height // 表格高度减去表格本身的y坐标，得到表格在画布上的起始Y坐标
       // 计算单元格的Y坐标
       for (let h = 0; h < i; h++) {
         cellY += tableData.columnHeights[h]
@@ -26,10 +39,6 @@ export class TableDraw {
         ctx.lineJoin = 'bevel'
         ctx.strokeStyle = '#000' // 设置边框颜色为黑色
         ctx.lineWidth = 1
-        let textX = 0 // 文本的X坐标
-        let textY = 0 //文本的y坐标
-        let whichRow = 0
-        let measureText = {} as any
         //是否在合并单元格
         let drawMergedCells = this.drawMergedCell(i, j, tableData.mergedCells)
         // 判断是否在合并单元格内
@@ -41,30 +50,22 @@ export class TableDraw {
           const mergedHeight = tableData.columnHeights
             .slice(i, i + mergeCols + 1)
             .reduce((acc: any, currVal: any) => acc + currVal, 0)
-          const heightPerRow = this.heightPerRow(tdArr.tdVal, mergedWidth)
-          textY = heightPerRow[whichRow]
+          // const heightPerRow = this.heightPerRow(tdArr.tdVal, mergedWidth)
+          // textY = heightPerRow[whichRow]
           // 绘制每个单元格内的文本
-          const writings = tdArr.tdVal
+          const writings = tdArr.rowList
+          let bodyOffsetY = 0 as number
           for (let x = 0; x < writings.length; x++) {
-            ctx.font =
-              writings[x].fontSize && writings[x].fontFamily
-                ? `${writings[x].fontSize}px ${writings[x].fontFamily}`
-                : tableData.style // 设置字体样式
-            ctx.fillStyle = writings[x].color ? writings[x].color : '#000' // 设置字体颜色
-            ctx.fillText(writings[x].value, cellX + textX, cellY + textY)
-            measureText = this.size.measureText(ctx, writings[x])
-            textX = textX + measureText.width // 下一个字符的X坐标
-            if (textX + measureText.width > mergedWidth || writings[x].value == '\n') {
-              textX = 0 // 重置文本的X坐标
-              whichRow = whichRow + 1
-              textY += heightPerRow[whichRow]
-              if (textY > mergedHeight) {
-                tableData.columnHeights[i] = textY + 8
-              }
+            bodyOffsetY += writings[x].height // 累加高度
+            let startPosition = {
+              bodyOffsetX: cellX,
+              bodyOffsetY: bodyOffsetY,
             }
+            // 绘制单元格内文本
+            Draw.render({ ctx, renderHeight: cellY, rowList: writings[x], startPosition, zone: EditorZone.BODY })
           }
-          ctx.strokeRect(cellX, cellY, mergedWidth, mergedHeight)
-          //绘制表格内线
+          ctx.strokeRect(cellX, cellY, mergedWidth, mergedHeight) // 绘制合并单元格的边框
+          // //绘制表格内线
           if (tdArr.style === 'bias') {
             this.drawDiagonalLineBias(ctx, cellX, cellY, mergedWidth, mergedHeight)
           } else if (tdArr.style === 'bias_reverse') {
@@ -77,33 +78,20 @@ export class TableDraw {
         } else if (!this.isInMergedCell(i, j, tableData.mergedCells)) {
           /* 检查当前单元格是否在合并单元格范围内,如果是则不绘制边框 */
           // 绘制单元格内容
-          // 绘制每个单元格内的文本
-          const writings = tdArr.tdVal
-          const heightPerRow = this.heightPerRow(tdArr.tdVal, cellWidth)
-          textY = heightPerRow[whichRow]
+          const writings = tdArr.rowList
+          // 起始位置
+          let bodyOffsetY = 0 as number
           for (let x = 0; x < writings.length; x++) {
-            // ctx.font ="italic 50px Arial"
-            ctx.font =
-              writings[x].fontSize && writings[x].fontFamily
-                ? `${writings[x].fontSize}px ${writings[x].fontFamily}`
-                : tableData.style // 设置字体样式
-            ctx.fillStyle = writings[x].color ? writings[x].color : '#000' // 设置字体颜色
-            ctx.fillText(writings[x].value, cellX + textX, cellY + textY)
-            measureText = this.size.measureText(ctx, writings[x]) // 测量文本信息
-            textX = textX + measureText.width // 下一个字符的Y坐标
-            // 判断是否需要换行，如果超出单元格宽度则换行
-            if ((x + 1 < writings.length && textX + measureText.width > cellWidth) || writings[x].value == '\n') {
-              textX = 0 // 重置文本的X坐标
-              whichRow = whichRow + 1 // 计算文本第几行
-              textY += heightPerRow[whichRow] // 计算文本的Y坐标
-              // 判断是否需要调整单元格高度
-              if (textY > tableData.columnHeights[i]) {
-                tableData.columnHeights[i] = textY + 8
-              }
+            bodyOffsetY += writings[x].height // 累加高度
+            let startPosition = {
+              bodyOffsetX: cellX,
+              bodyOffsetY: bodyOffsetY,
             }
+            // 绘制单元格内文本
+            Draw.render({ ctx, renderHeight: cellY, rowList: writings[x], startPosition, zone: EditorZone.BODY })
           }
           ctx.strokeRect(cellX, cellY, cellWidth, tableData.columnHeights[i])
-          //绘制表格内线
+          // //绘制表格内线
           if (tdArr.style === 'bias') {
             this.drawDiagonalLineBias(ctx, cellX, cellY, cellWidth, tableData.columnHeights[i])
           } else if (tdArr.style === 'bias_reverse') {

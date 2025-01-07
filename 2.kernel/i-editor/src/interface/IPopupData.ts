@@ -11,6 +11,8 @@ export interface IPopUp {
   title?: string
   width?: string
   height?: string
+  button?: boolean
+  buttonText?: string
 }
 export interface IDropDownBox {
   modelValue: boolean //是否显示

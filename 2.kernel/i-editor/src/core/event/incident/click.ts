@@ -7,7 +7,7 @@
  * @Description: 点击事件
  */
 import { CanvasEvent } from '../CanvasEvent'
-import { alterpopUp, alterDropDownBoxs } from '../../../dataset/constant/PopupData'
+import { conceal } from '../../../dataset/constant/PopupData'
 /**
  * 处理点击事件
  *
@@ -21,7 +21,7 @@ import { alterpopUp, alterDropDownBoxs } from '../../../dataset/constant/PopupDa
  * 2. 当点击文字时，光标位置显示在文字上。
  */
 export function click(evt: MouseEvent, host: CanvasEvent) {
-  alterDropDownBoxs({ modelValue: false }) // 隐藏下拉框
+  conceal() // 隐藏弹出框\下拉框等弹出元素
   console.log(evt, host, '点击事件')
   // 点击事件
   /* 
