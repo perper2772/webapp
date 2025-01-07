@@ -35,6 +35,7 @@
   import { useDraggable } from '@e-hit/shared--hooks'
   import { useVwindow } from './use-window'
   import { dialogContentEmits } from './v-content'
+  import { Close } from '@element-plus/icons-vue'
 
   const props = defineProps(windowProps)
   defineOptions({ name: 'vContent' })
