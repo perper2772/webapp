@@ -20,8 +20,6 @@ export class TableDraw {
    * @param drawText DrawText - 绘制文本的方法。
    */
   public render(ctx: CanvasRenderingContext2D, tableData: any, y: number, x: number, Draw: Draw) {
-    console.log(3333333333333, tableData)
-
     // 绘制单个单元格
     for (let i = 0; i < tableData.trArr.length; i++) {
       let cellY = y - tableData.height // 表格高度减去表格本身的y坐标，得到表格在画布上的起始Y坐标
