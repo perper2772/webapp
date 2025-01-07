@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-07 10:27:15
+ * @LastEditTime: 2025-01-07 15:02:52
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -126,7 +126,7 @@ const elementList = {
     {
       type: 'table',
       value: '',
-      borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
+      borderType: 'dashed', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框  dashed 虚线
       columnWidths: [180, 120, 150], // 列宽
       columnHeights: [70, 70, 70, 88], // 行高
       mergedCells: [[0, 0, 1, 1]], // 合并单元格--对应数据索引
@@ -136,14 +136,14 @@ const elementList = {
             style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
             serial: '1',
             value: '1',
-            borderType: [], // 边框类型 top_border 上边框  right_border 右边框 bottom_border 下边框 left_border 左边框
+            borderPosition: [], // 边框类型 top_border 上边框  right_border 右边框 bottom_border 下边框 left_border 左边框
             tdVal: [
               {
                 type: 'table',
                 value: '',
-                borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
+                borderType: 'none', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
                 columnWidths: [100, 100, 100], // 列宽
-                columnHeights: [70, 40, 30], // 行高
+                columnHeights: [50, 50, 40], // 行高
                 mergedCells: [[0, 0, 1, 1]], // 合并单元格--对应数据索引
                 trArr: [
                   [
@@ -151,11 +151,17 @@ const elementList = {
                       style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
                       serial: '1',
                       value: '1',
-                      borderType: [], // 边框类型 top_border 上边框  right_border 右边框 bottom_border 下边框 left_border 左边框
+                      borderPosition: ['bottom_border', 'right_border', 'top_border', 'left_border'], // 边框类型 top_border 上边框  right_border 右边框 bottom_border 下边框 left_border 左边框
                       tdVal: [
                         { value: '嵌', fontSize: 14, color: '#ac1919', fontFamily: 'SimSun' },
                         { value: '套', fontSize: 24, fontFamily: 'SimSun' },
                         { value: '表', fontSize: 24, fontFamily: 'SimSun' },
+                        { value: '格', fontSize: 40, color: 'red', fontFamily: 'SimSun' },
+                        { value: '格', fontSize: 40, color: 'red', fontFamily: 'SimSun' },
+                        { value: '格', fontSize: 40, color: 'red', fontFamily: 'SimSun' },
+                        { value: '格', fontSize: 40, color: 'red', fontFamily: 'SimSun' },
+                        { value: '格', fontSize: 40, color: 'red', fontFamily: 'SimSun' },
+                        { value: '格', fontSize: 40, color: 'red', fontFamily: 'SimSun' },
                         { value: '格', fontSize: 40, color: 'red', fontFamily: 'SimSun' },
                       ],
                     },
@@ -163,7 +169,7 @@ const elementList = {
                       style: '',
                       serial: '1',
                       value: '1',
-                      borderType: [],
+                      borderPosition: [],
                       tdVal: [
                         { value: '嵌', fontSize: 24, fontFamily: 'SimSun' },
                         { value: '1', fontSize: 24, color: 'red', fontFamily: 'SimSun' },
@@ -174,7 +180,7 @@ const elementList = {
                       style: '',
                       serial: '1',
                       value: '1',
-                      borderType: [],
+                      borderPosition: [],
                       tdVal: [
                         { value: '嵌', fontSize: 24, fontFamily: 'SimSun' },
                         { value: '1', fontSize: 24, fontFamily: 'SimSun' },
@@ -187,7 +193,7 @@ const elementList = {
                       style: '',
                       serial: '1',
                       value: '1',
-                      borderType: [],
+                      borderPosition: [],
                       tdVal: [
                         { value: '嵌', fontSize: 24, fontFamily: 'SimSun' },
                         { value: '2', fontSize: 24, fontFamily: 'SimSun' },
@@ -198,7 +204,7 @@ const elementList = {
                       style: '',
                       serial: '1',
                       value: '1',
-                      borderType: [],
+                      borderPosition: [],
                       tdVal: [
                         { value: '嵌', fontSize: 24, fontFamily: 'SimSun' },
                         { value: '2', fontSize: 24, fontFamily: 'SimSun' },
@@ -209,7 +215,7 @@ const elementList = {
                       style: '',
                       serial: '1',
                       value: '1',
-                      borderType: [],
+                      borderPosition: [],
                       tdVal: [
                         { value: '嵌', fontSize: 24, color: 'red', fontFamily: 'SimSun' },
                         { value: '2', fontSize: 24, fontFamily: 'SimSun' },
@@ -222,7 +228,7 @@ const elementList = {
                       style: '',
                       serial: '1',
                       value: '1',
-                      borderType: [],
+                      borderPosition: [],
                       tdVal: [
                         { value: '嵌', fontSize: 24, fontFamily: 'SimSun' },
                         { value: '3', fontSize: 24, fontFamily: 'SimSun' },
@@ -233,7 +239,7 @@ const elementList = {
                       style: '',
                       serial: '1',
                       value: '1',
-                      borderType: [],
+                      borderPosition: ['right_border'],
                       tdVal: [
                         { value: '嵌', fontSize: 24, fontFamily: 'SimSun' },
                         { value: '3', fontSize: 24, fontFamily: 'SimSun' },
@@ -244,7 +250,7 @@ const elementList = {
                       style: '',
                       serial: '1',
                       value: '1',
-                      borderType: [],
+                      borderPosition: [],
                       tdVal: [
                         { value: '嵌', fontSize: 24, fontFamily: 'SimSun' },
                         { value: '3', fontSize: 24, fontFamily: 'SimSun' },
@@ -260,7 +266,7 @@ const elementList = {
             style: '',
             serial: '1',
             value: '1',
-            borderType: [],
+            borderPosition: [],
             tdVal: [
               { value: '1', fontSize: 24, fontFamily: 'SimSun' },
               { value: '0', fontSize: 24, color: 'red', fontFamily: 'SimSun' },
@@ -271,7 +277,7 @@ const elementList = {
             style: '',
             serial: '1',
             value: '1',
-            borderType: [],
+            borderPosition: [],
             tdVal: [
               { value: '1', fontSize: 24, fontFamily: 'SimSun' },
               { value: '0', fontSize: 24, fontFamily: 'SimSun' },
@@ -284,7 +290,7 @@ const elementList = {
             style: 'outside_border',
             serial: '1',
             value: '1',
-            borderType: [],
+            borderPosition: [],
             tdVal: [
               { value: '2', fontSize: 24, fontFamily: 'SimSun' },
               { value: '0', fontSize: 24, fontFamily: 'SimSun' },
@@ -295,7 +301,7 @@ const elementList = {
             style: '',
             serial: '1',
             value: '1',
-            borderType: [],
+            borderPosition: [],
             tdVal: [
               { value: '2', fontSize: 24, fontFamily: 'SimSun' },
               { value: '0', fontSize: 24, fontFamily: 'SimSun' },
@@ -306,7 +312,7 @@ const elementList = {
             style: '',
             serial: '1',
             value: '1',
-            borderType: [],
+            borderPosition: [],
             tdVal: [
               { value: '2', fontSize: 24, color: 'red', fontFamily: 'SimSun' },
               { value: '0', fontSize: 24, fontFamily: 'SimSun' },
@@ -319,7 +325,7 @@ const elementList = {
             style: 'horizontal',
             serial: '1',
             value: '1',
-            borderType: [],
+            borderPosition: [],
             tdVal: [
               { value: '3', fontSize: 24, fontFamily: 'SimSun' },
               { value: '0', fontSize: 24, fontFamily: 'SimSun' },
@@ -330,7 +336,7 @@ const elementList = {
             style: '',
             serial: '1',
             value: '1',
-            borderType: [],
+            borderPosition: [],
             tdVal: [
               { value: '3', fontSize: 24, fontFamily: 'SimSun' },
               { value: '0', fontSize: 24, fontFamily: 'SimSun' },
@@ -341,7 +347,7 @@ const elementList = {
             style: '',
             serial: '1',
             value: '1',
-            borderType: [],
+            borderPosition: [],
             tdVal: [
               { value: '3', fontSize: 24, fontFamily: 'SimSun' },
               { value: '0', fontSize: 24, fontFamily: 'SimSun' },
@@ -354,7 +360,7 @@ const elementList = {
             style: 'bias_reverse',
             serial: '1',
             value: '1',
-            borderType: [],
+            borderPosition: [],
             tdVal: [
               { value: '肆', fontSize: 24, fontFamily: 'SimSun' },
               { value: '零', fontSize: 24, fontFamily: 'SimSun' },
@@ -365,7 +371,7 @@ const elementList = {
             style: '',
             serial: '1',
             value: '1',
-            borderType: [],
+            borderPosition: [],
             tdVal: [
               { value: '4', fontSize: 24, fontFamily: 'SimSun' },
               { value: '0', fontSize: 24, fontFamily: 'SimSun' },
@@ -376,7 +382,7 @@ const elementList = {
             style: '',
             serial: '1',
             value: '1',
-            borderType: [],
+            borderPosition: [],
             tdVal: [
               { value: '4', fontSize: 24, fontFamily: 'SimSun' },
               { value: '0', fontSize: 24, fontFamily: 'SimSun' },

@@ -3,6 +3,7 @@ import Editor from '../Editor'
 import { Size } from '../frame/Size'
 import { Draw } from './Draw'
 import { EditorZone } from '../../dataset/enum/Editor'
+import { BorderType, BorderPosition } from '../../dataset/enum/ElementType'
 export class TableDraw {
   private editor: Editor
   private size: Size
@@ -36,20 +37,20 @@ export class TableDraw {
         // 绘制单元格边框
         ctx.lineJoin = 'bevel'
         ctx.strokeStyle = '#000' // 设置边框颜色为黑色
-        ctx.lineWidth = 1
+        ctx.lineWidth = 0.5
         //是否在合并单元格
         let drawMergedCells = this.drawMergedCell(i, j, tableData.mergedCells)
         // 判断是否在合并单元格内
         if (drawMergedCells) {
           const [mergeCols, mergeRows] = drawMergedCells // 合并的单元格
+          //单元格宽度计算
           const mergedWidth = tableData.columnWidths
             .slice(j, j + mergeRows + 1)
             .reduce((acc: any, currVal: any) => acc + currVal, 0)
+          //单元格高度计算
           const mergedHeight = tableData.columnHeights
             .slice(i, i + mergeCols + 1)
             .reduce((acc: any, currVal: any) => acc + currVal, 0)
-          // const heightPerRow = this.heightPerRow(tdArr.tdVal, mergedWidth)
-          // textY = heightPerRow[whichRow]
           // 绘制每个单元格内的文本
           const writings = tdArr.rowList
           let bodyOffsetY = 0 as number
@@ -62,7 +63,80 @@ export class TableDraw {
             // 绘制单元格内文本
             Draw.render({ ctx, renderHeight: cellY, rowList: writings[x], startPosition, zone: EditorZone.BODY })
           }
-          ctx.strokeRect(cellX, cellY, mergedWidth, mergedHeight) // 绘制合并单元格的边框
+          ctx.translate(0.5, 0.5)
+          // 绘制边框线
+          if (tableData.borderType == BorderType.SOLID) {
+            /* 绘制实线边框线 */
+            ctx.strokeRect(cellX, cellY, mergedWidth, mergedHeight)
+          } else if (tableData.borderType == BorderType.INSIDE_BORDER) {
+            /* 绘制内边框 */
+            //绘制上边框线
+            if (i != 0) {
+              this.drawSingleLine(ctx, cellX, cellY, cellX + mergedWidth, cellY)
+            }
+            if (j != 0) {
+              //绘制左边框线
+              this.drawSingleLine(ctx, cellX, cellY, cellX, cellY + mergedHeight)
+            }
+            if (j + 1 != tableData.trArr[i].length) {
+              //绘制右边框线
+              this.drawSingleLine(ctx, cellX + mergedWidth, cellY, cellX + mergedWidth, cellY + mergedHeight)
+            }
+            if (i + 1 != tableData.trArr.length) {
+              //绘制下边框线
+              this.drawSingleLine(ctx, cellX, cellY + mergedHeight, cellX + mergedWidth, cellY + mergedHeight)
+            }
+          } else if (tableData.borderType == BorderType.OUTSIDE_BORDER) {
+            /* 绘制外边框 */
+            //绘制上边框线
+            if (i == 0) {
+              this.drawSingleLine(ctx, cellX, cellY, cellX + mergedWidth, cellY)
+            }
+            if (j == 0) {
+              //绘制左边框线
+              this.drawSingleLine(ctx, cellX, cellY, cellX, cellY + mergedHeight)
+            }
+            if (j + 1 == tableData.trArr[i].length) {
+              //绘制右边框线
+              this.drawSingleLine(ctx, cellX + mergedWidth, cellY, cellX + mergedWidth, cellY + mergedHeight)
+            }
+            if (i + 1 == tableData.trArr.length) {
+              //绘制下边框线
+              this.drawSingleLine(ctx, cellX, cellY + mergedHeight, cellX + mergedWidth, cellY + mergedHeight)
+            }
+          } else if (tableData.borderType == BorderType.DASHED) {
+            /*绘制虚线 */
+            ctx.setLineDash([4, 2])
+            //绘制上边框线
+            this.drawSingleLine(ctx, cellX, cellY, cellX + mergedWidth, cellY)
+            //绘制左边框线
+            this.drawSingleLine(ctx, cellX, cellY, cellX, cellY + mergedHeight)
+            if (j + 1 == tableData.trArr[i].length) {
+              //绘制右边框线
+              this.drawSingleLine(ctx, cellX + mergedWidth, cellY, cellX + mergedWidth, cellY + mergedHeight)
+            }
+            if (i + 1 == tableData.trArr.length) {
+              //绘制下边框线
+              this.drawSingleLine(ctx, cellX, cellY + mergedHeight, cellX + mergedWidth, cellY + mergedHeight)
+            }
+          } else if (tableData.borderType == BorderType.NONE || tableData.borderType == '') {
+            //无边框
+            tdArr.borderPosition.forEach((item: string) => {
+              if (item === BorderPosition.TOP) {
+                //绘制上边框线
+                this.drawSingleLine(ctx, cellX, cellY, cellX + mergedWidth, cellY)
+              } else if (item === BorderPosition.BOTTOM) {
+                //绘制下边框线
+                this.drawSingleLine(ctx, cellX, cellY + mergedHeight, cellX + mergedWidth, cellY + mergedHeight)
+              } else if (item === BorderPosition.LEFT) {
+                //绘制左边框线
+                this.drawSingleLine(ctx, cellX, cellY, cellX, cellY + mergedHeight)
+              } else if (item === BorderPosition.RIGHT) {
+                //绘制右边框线
+                this.drawSingleLine(ctx, cellX + mergedWidth, cellY, cellX + mergedWidth, cellY + mergedHeight)
+              }
+            })
+          }
           // //绘制表格内线
           if (tdArr.style === 'bias') {
             this.drawDiagonalLineBias(ctx, cellX, cellY, mergedWidth, mergedHeight)
@@ -73,6 +147,7 @@ export class TableDraw {
           } else if (tdArr.style === 'horizontal') {
             this.drawDiagonalLineHorizontal(ctx, cellX, cellY, mergedWidth, mergedHeight)
           }
+          ctx.translate(-0.5, -0.5)
         } else if (!this.isInMergedCell(i, j, tableData.mergedCells)) {
           /* 检查当前单元格是否在合并单元格范围内,如果是则不绘制边框 */
           // 绘制单元格内容
@@ -88,7 +163,105 @@ export class TableDraw {
             // 绘制单元格内文本
             Draw.render({ ctx, renderHeight: cellY, rowList: writings[x], startPosition, zone: EditorZone.BODY })
           }
-          ctx.strokeRect(cellX, cellY, cellWidth, tableData.columnHeights[i])
+          ctx.translate(0.5, 0.5)
+          // 绘制边框线
+          if (tableData.borderType == BorderType.SOLID) {
+            //绘制边框线
+            ctx.strokeRect(cellX, cellY, cellWidth, tableData.columnHeights[i])
+          } else if (tableData.borderType == BorderType.INSIDE_BORDER) {
+            //绘制内边框
+            if (i != 0) {
+              //绘制上边框线
+              this.drawSingleLine(ctx, cellX, cellY, cellX + cellWidth, cellY)
+            }
+            if (j != 0) {
+              //绘制左边框线
+              this.drawSingleLine(ctx, cellX, cellY, cellX, cellY + tableData.columnHeights[i])
+            }
+            if (j + 1 != tableData.trArr[i].length) {
+              //绘制右边框线
+              this.drawSingleLine(ctx, cellX + cellWidth, cellY, cellX + cellWidth, cellY + tableData.columnHeights[i])
+            }
+            if (i + 1 != tableData.trArr.length) {
+              //绘制下边框线
+              this.drawSingleLine(
+                ctx,
+                cellX,
+                cellY + tableData.columnHeights[i],
+                cellX + cellWidth,
+                cellY + tableData.columnHeights[i]
+              )
+            }
+          } else if (tableData.borderType == BorderType.OUTSIDE_BORDER) {
+            //绘制外边框
+
+            if (i == 0) {
+              //绘制上边框线
+              this.drawSingleLine(ctx, cellX, cellY, cellX + cellWidth, cellY)
+            }
+            if (j == 0) {
+              //绘制左边框线
+              this.drawSingleLine(ctx, cellX, cellY, cellX, cellY + tableData.columnHeights[i])
+            }
+            if (j + 1 == tableData.trArr[i].length) {
+              //绘制右边框线
+              this.drawSingleLine(ctx, cellX + cellWidth, cellY, cellX + cellWidth, cellY + tableData.columnHeights[i])
+            }
+            if (i + 1 == tableData.trArr.length) {
+              //绘制下边框线
+              this.drawSingleLine(
+                ctx,
+                cellX,
+                cellY + tableData.columnHeights[i],
+                cellX + cellWidth,
+                cellY + tableData.columnHeights[i]
+              )
+            }
+          } else if (tableData.borderType == BorderType.DASHED) {
+            //绘制虚线
+            ctx.setLineDash([4, 2])
+            //绘制上边框线
+            this.drawSingleLine(ctx, cellX, cellY, cellX + cellWidth, cellY)
+            //绘制左边框线
+            this.drawSingleLine(ctx, cellX, cellY, cellX, cellY + tableData.columnHeights[i])
+            if (j + 1 == tableData.trArr[i].length) {
+              //绘制右边框线
+              this.drawSingleLine(ctx, cellX + cellWidth, cellY, cellX + cellWidth, cellY + tableData.columnHeights[i])
+            }
+            if (i + 1 == tableData.trArr.length) {
+              //绘制下边框线
+              this.drawSingleLine(
+                ctx,
+                cellX,
+                cellY + tableData.columnHeights[i],
+                cellX + cellWidth,
+                cellY + tableData.columnHeights[i]
+              )
+            }
+          } else if (tableData.borderType == BorderType.NONE || tableData.borderType == '') {
+            //无边框
+            tdArr.borderPosition.forEach((item: string) => {
+              if (item === BorderPosition.TOP) {
+                //绘制上边框线
+                this.drawSingleLine(ctx, cellX, cellY, cellX + cellWidth, cellY)
+              } else if (item === BorderPosition.BOTTOM) {
+                //绘制下边框线
+                this.drawSingleLine(
+                  ctx,
+                  cellX,
+                  cellY + tableData.columnHeights[i],
+                  cellX + cellWidth,
+                  cellY + tableData.columnHeights[i]
+                )
+              } else if (item === BorderPosition.LEFT) {
+                //绘制左边框线
+                this.drawSingleLine(ctx, cellX, cellY, cellX, cellY + tableData.columnHeights[i])
+              } else if (item === BorderPosition.RIGHT) {
+                //绘制右边框线
+                this.drawSingleLine(ctx, cellX + cellWidth, cellY, cellX + cellWidth, cellY + tableData.columnHeights[i])
+              }
+            })
+          }
           // //绘制表格内线
           if (tdArr.style === 'bias') {
             this.drawDiagonalLineBias(ctx, cellX, cellY, cellWidth, tableData.columnHeights[i])
@@ -99,6 +272,7 @@ export class TableDraw {
           } else if (tdArr.style === 'horizontal') {
             this.drawDiagonalLineHorizontal(ctx, cellX, cellY, cellWidth, tableData.columnHeights[i])
           }
+          ctx.translate(-0.5, -0.5)
         }
       }
     }
@@ -111,25 +285,6 @@ export class TableDraw {
       }
     }
     return false
-  }
-  private heightPerRow(tdArr: any, width: number) {
-    let heightPerRow = []
-    let maximal = 14 // 最大字体，默认14px
-    let accumulativeTotal = 0 // 单行累计值
-    for (let i = 0; i < tdArr.length; i++) {
-      accumulativeTotal += tdArr[i].fontSize || maximal
-      maximal = maximal < tdArr[i].fontSize ? tdArr[i].fontSize : maximal
-      // 判断是否需要换行
-      if (accumulativeTotal + (tdArr[i].fontSize || maximal) > width || tdArr[i].value == '\n') {
-        heightPerRow.push(maximal) // 存储当前行最大高度
-        maximal = 14
-        accumulativeTotal = 0
-      } else if (i + 1 == tdArr.length) {
-        heightPerRow.push(maximal) // 存储当前行最大高度
-      }
-    }
-
-    return heightPerRow ? heightPerRow : [maximal]
   }
   // 判断是否是合并单元格
   private drawMergedCell(row: number, col: number, mergedCells: any) {
@@ -149,6 +304,7 @@ export class TableDraw {
     cellWidth: number,
     cellHeight: number
   ) {
+    ctx.imageSmoothingEnabled = true // 启用抗锯齿
     ctx.beginPath()
     ctx.moveTo(cellX, cellY)
     ctx.lineTo(cellX + cellWidth, cellY + cellHeight)
@@ -162,6 +318,7 @@ export class TableDraw {
     cellWidth: number,
     cellHeight: number
   ) {
+    ctx.imageSmoothingEnabled = true // 启用抗锯齿
     ctx.beginPath()
     ctx.moveTo(cellX + cellWidth, cellY)
     ctx.lineTo(cellX, cellY + cellHeight)
@@ -191,6 +348,13 @@ export class TableDraw {
     ctx.beginPath()
     ctx.moveTo(cellX, cellY + cellHeight / 2)
     ctx.lineTo(cellX + cellWidth, cellY + cellHeight / 2)
+    ctx.stroke()
+  }
+  //单线  绘制
+  private drawSingleLine(ctx: CanvasRenderingContext2D, moveToX: number, moveToY: number, lineToX: number, lineToY: number) {
+    ctx.beginPath()
+    ctx.moveTo(moveToX, moveToY)
+    ctx.lineTo(lineToX, lineToY)
     ctx.stroke()
   }
 }
