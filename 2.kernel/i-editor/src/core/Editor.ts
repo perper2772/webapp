@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-06 18:33:55
+ * @LastEditTime: 2025-01-07 15:25:21
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -24,6 +24,7 @@ import { IPosition } from '../interface/IPosition'
 
 export default class Editor {
   private container: HTMLElement
+  private editorZone: string
   private elementList: IElementList
   private editorOption: IEditorOption
   private pageCanvasList: HTMLCanvasElement[]
@@ -42,6 +43,7 @@ export default class Editor {
      * 注意：在注册属性和事件的时候，一定要注意使用的先后顺序！！！
      * */
     this.container = container // 加载canvas画布的容器
+    this.editorZone = EditorZone.BODY // 当前可操作编辑的区域
     this.elementList = new ConvertToCanvasData(this).toCanvasData(data.elementList!) // 把传入的数据处理成绘图的数据格式
     // this.elementList = data.elementList! // 绘制的的节点数据
     this.editorOption = data.editorOption! // 所有canvas编辑器的配置项
@@ -72,6 +74,13 @@ export default class Editor {
 
     // 保存的数据格式
     // this.saveData = new ConvertToCanvasData(this).saveData()
+  }
+
+  /**
+   * 返回当前可操作编辑的区域
+   */
+  public getEditorZone(): string {
+    return this.editorZone
   }
 
   /**

@@ -1,8 +1,8 @@
 /*
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 10:01:51
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-03 17:33:24
+ * @LastEditors: actor
+ * @LastEditTime: 2025-01-07 16:16:10
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\CanvasEvent.ts
  * @Description: Canvas画布事件监听器
  */
@@ -10,6 +10,7 @@ import { mousemove } from './incident/mousemove'
 import { click } from './incident/click'
 import { dblclick } from './incident/dblclick'
 import { mousedown } from './incident/mousedown'
+import { mouseout } from './incident/mouseout'
 import { contextmenu } from './incident/contextmenu'
 import { mouseup } from './incident/mouseup'
 
@@ -33,6 +34,7 @@ export class CanvasEvent {
   public register() {
     this.pageContainer.addEventListener('click', this.click.bind(this)) // 点击事件
     this.pageContainer.addEventListener('mousemove', this.mousemove.bind(this)) // 鼠标移动事件
+    this.pageContainer.addEventListener('mouseout', this.mouseout.bind(this)) // 鼠标移动事件
     this.pageContainer.addEventListener('dblclick', this.dblclick.bind(this)) // 双击事件
     this.pageContainer.addEventListener('mousedown', this.mousedown.bind(this)) // 鼠标按下
     this.pageContainer.addEventListener('mouseout', this.mouseout.bind(this)) // 鼠标移开
@@ -114,5 +116,6 @@ export class CanvasEvent {
    */
   private mouseout(evt: MouseEvent) {
     console.log('鼠标移出')
+    mouseout(evt, this)
   }
 }
