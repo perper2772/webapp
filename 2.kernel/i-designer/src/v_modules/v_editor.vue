@@ -89,10 +89,6 @@ export default defineComponent({
         const blur = () => {
             eval(_this.module.options.event['blur'])
         }
-        // setTimeout(() => {
-        //             wangeditor();
-        //         }, 100)
-        // Initializer()
         onMounted(() => {
             Initializer();
             wangeditor();
@@ -107,7 +103,6 @@ export default defineComponent({
 })
 </script>
 <style lang="scss" scoped>
-
 :deep(.w-e-menu) {
     z-index: 2 !important;
 }
@@ -115,9 +110,8 @@ export default defineComponent({
 :deep(.w-e-toolbar) {
     z-index: 2 !important;
 }
+
 :deep(.w-e-text-container) {
     z-index: 2 !important;
 }
 </style>
-
-
