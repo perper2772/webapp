@@ -107,6 +107,7 @@ APP_GLOBAL.API = {
     'parameter-update-value': APP_GLOBAL.CONFIG.BASE_URL + '/origin/parameterOptionTemplate/updateById',
     'parameter-update-Status': APP_GLOBAL.CONFIG.BASE_URL + '/origin/parameterOptionTemplate/updateStatusById',
     'parameter-Code': APP_GLOBAL.CONFIG.BASE_URL + '/origin/parameterOptionTemplate/getVoByCode',
+    'dict-query': APP_GLOBAL.CONFIG.BASE_URL + '/origin/base/basicDictDictionary/getItemList', //字典表查询
   },
   BASE: {
     'app-store-save': APP_GLOBAL.CONFIG.BASE_URL + '/system/appStore/appStoreSave', //应用保存
@@ -137,7 +138,6 @@ APP_GLOBAL.API = {
     'department-save': APP_GLOBAL.CONFIG.BASE_URL + '/system/department/departmentSave',
     'department-update': APP_GLOBAL.CONFIG.BASE_URL + '/system/department/departmentUpdate', //科室信息修改(可修改上级科室)
     'department-delete': APP_GLOBAL.CONFIG.BASE_URL + '/system/department/departmentDeleteByIds',
-    'dict-query': APP_GLOBAL.CONFIG.BASE_URL + '/origin/base/basicDictDictionary/getItemList', //字典表查询
     'access-role-query': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysRole/queryConfigPageList', //配置页面角色列表查询
     'access-worker-query': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysWorker/queryAccessWorkerList', //配置页面职工列表查询
 

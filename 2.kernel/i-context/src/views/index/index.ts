@@ -247,7 +247,9 @@ export const getDictsCommons = () => {
     pageSize: 10000,
   }
 
-  http.requestJSON('post', '/origin/base/basicDictDictionary/getItemList', params).then((res) => {
+  const url = APP_GLOBAL.API['BASIS']['dict-query']
+
+  http.requestJSON('post', url, params).then((res) => {
     if (res.data) {
       const DictStore = useDictStore()
       DictStore.SET_DICTS(res.data)
