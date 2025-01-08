@@ -24,6 +24,7 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
   if (!!editorCursor) {
     editorCursor.style.top = curLoc.y + 'px'
     editorCursor.style.left = curLoc.x + 'px'
+    editorCursor.style.height = curLoc.h + 'px'
   }
 
   if (evt.button === 0) {
