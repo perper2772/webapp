@@ -108,6 +108,7 @@ APP_GLOBAL.API = {
     'parameter-update-Status': APP_GLOBAL.CONFIG.BASE_URL + '/origin/parameterOptionTemplate/updateStatusById',
     'parameter-Code': APP_GLOBAL.CONFIG.BASE_URL + '/origin/parameterOptionTemplate/getVoByCode',
     'dict-query': APP_GLOBAL.CONFIG.BASE_URL + '/origin/base/basicDictDictionary/getItemList', //字典表查询
+    'appview-list': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/appView/pageList',
   },
   BASE: {
     'app-store-save': APP_GLOBAL.CONFIG.BASE_URL + '/system/appStore/appStoreSave', //应用保存
