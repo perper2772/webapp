@@ -12,7 +12,7 @@ export const baseProps = buildProps({
    */
   modelValue: {
     type: [String, Number, null, Array<any>],
-    default: true,
+    default: '',
   },
   /**
    *  @description 请求后端 url 接口值
@@ -101,7 +101,7 @@ export const baseProps = buildProps({
    * @description 是否有清除按钮可以清除
    */
   clearable: {
-    type: String,
+    type: Boolean,
     default: true,
   },
 } as const)

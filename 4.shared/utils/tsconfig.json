@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "target": "es2015",
     "typeRoots": ["src/typings", "node_modules/@types"]
   },
   "include": ["./index.d.ts", "./**/*.ts", "./**/*.d.ts", "./index.ts"],

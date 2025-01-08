@@ -174,26 +174,6 @@
 <style scoped lang="scss">
   /*-------窗口组件------*/
 
-  .v-overlay-dialog {
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    overflow: auto;
-  }
-  .v-dialog {
-    //         'border-color': theme.color,
-    margin: 0 auto;
-    // margin-top: calc(50vh - v-bind('props.height') / 2);
-    height: v-bind('props.height');
-    overflow: hidden;
-    background: white;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-  }
-
   :deep(.el-form-item) {
     width: 100%;
     margin-bottom: 12px;
