@@ -26,14 +26,14 @@ export const baseProps = buildProps({
    */
   filterable: {
     type: Boolean,
-    default: true,
+    default: false,
   },
   /**
    * @description 是否远程搜索
    */
   remote: {
     type: Boolean,
-    default: true,
+    default: false,
   },
   /**
    *  手段传入数据，数据源值
