@@ -30,6 +30,7 @@
                 v-for="colItem of col.list"
                 :key="colItem.key"
                 :disabled="disabled"
+                v-if="!colItem.hidden"
               />
             </el-col>
           </el-row>
@@ -45,12 +46,13 @@
                 v-for="colItem of col.list"
                 :key="colItem.key"
                 :disabled="disabled"
+                v-if="!colItem.hidden"
               />
             </template>
           </div>
         </template>
         <generateFormItem
-          v-if="element.type !== 'grid' && element.type !== 'position'"
+          v-if="element.type !== 'grid' && element.type !== 'position' && !element.hidden"
           :element="element"
           v-model="formModel[element.model]"
           :model="formModel"
