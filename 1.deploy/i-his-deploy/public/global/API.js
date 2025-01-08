@@ -314,14 +314,13 @@ APP_GLOBAL.API = {
     'org-station-delete': APP_GLOBAL.CONFIG.BASE_URL + '/bdp/org/station/delete',
   },
   FORM_URL: {
-    dynamicMetadataSaveForms: APP_GLOBAL.CONFIG.BASE_URL + '/swiftdp/dynamicMetadata/dynamicMetadataSaveForms', //保存表单
+    dynamicMetadataSaveForms: APP_GLOBAL.CONFIG.BASE_URL + '/origin/swiftdp/dynamicMetadata/saveForms', //保存表单
     dynamicMetadataGetDynamicFormsMetadataPage:
-      APP_GLOBAL.CONFIG.BASE_URL + '/swiftdp/dynamicMetadata/dynamicMetadataGetDynamicFormsMetadataPage', // 根据条件获取表单
-    dynamicMetadataRemoveForms: APP_GLOBAL.CONFIG.BASE_URL + '/swiftdp/dynamicMetadata/dynamicMetadataRemoveForms', // 删除表单
-    dynamicMetadataSaveOrUpdateForms: APP_GLOBAL.CONFIG.BASE_URL + '/swiftdp/dynamicMetadata/dynamicMetadataSaveOrUpdateForms', // 保存或修改表单
-    dynamicMetadataSaveComponentsBatch:
-      APP_GLOBAL.CONFIG.BASE_URL + '/swiftdp/dynamicMetadata/dynamicMetadataSaveComponentsBatch', // 批量保存组件
+      APP_GLOBAL.CONFIG.BASE_URL + '/origin/swiftdp/dynamicMetadata/getDynamicFormsMetadataPage', // 根据条件获取表单
+    dynamicMetadataRemoveForms: APP_GLOBAL.CONFIG.BASE_URL + '/origin/swiftdp/dynamicMetadata/removeForms', // 删除表单
+    dynamicMetadataSaveOrUpdateForms: APP_GLOBAL.CONFIG.BASE_URL + '/origin/swiftdp/dynamicMetadata/saveOrUpdateForms', // 保存或修改表单
+    dynamicMetadataSaveComponentsBatch: APP_GLOBAL.CONFIG.BASE_URL + '/origin/swiftdp/dynamicMetadata/saveComponentsBatch', // 批量保存组件
     dynamicMetadataGetDynamicComponentsMetadataPage:
-      APP_GLOBAL.CONFIG.BASE_URL + '/swiftdp/dynamicMetadata/dynamicMetadataGetDynamicComponentsMetadataPage', // 批量保存组件
+      APP_GLOBAL.CONFIG.BASE_URL + '/origin/swiftdp/dynamicMetadata/getDynamicComponentsMetadataPage', // 批量保存组件
   },
 }

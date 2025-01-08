@@ -34,6 +34,67 @@ const rules: Rules = {
   type: 'any',
 }
 
+export type Control = Array<
+  | {
+      //通过内置条件控制,和`handle`二选一
+      value?: any
+      //内置的条件,可以和`value`组合使用
+      condition?:
+        | '=='
+        | '!='
+        | '<>'
+        | '>'
+        | '>='
+        | '<'
+        | '<='
+        | 'in'
+        | 'notIn'
+        | 'on'
+        | 'notOn'
+        | 'between'
+        | 'notBetween'
+        | 'empty'
+        | 'notEmpty'
+      //自定义控制条件
+      handle?: (val: any, api: Api) => boolean
+      //控制对应规则的显示,禁用,必填
+      method?: 'display' | 'disabled' | 'hidden' | 'required'
+      //控制的字段
+      rule: string[]
+    }
+  | {
+      //通过内置条件控制,和`handle`二选一
+      value?: any
+      //内置的条件,可以和`value`组合使用
+      condition?:
+        | '=='
+        | '!='
+        | '<>'
+        | '>'
+        | '>='
+        | '<'
+        | '<='
+        | 'in'
+        | 'notIn'
+        | 'on'
+        | 'notOn'
+        | 'between'
+        | 'notBetween'
+        | 'empty'
+        | 'notEmpty'
+      //自定义控制条件
+      handle?: (val: any, api: Api) => boolean
+      //控制的规则
+      rule: Rule[]
+      //条件达成时,将`rule`添加到对应字段后面
+      append?: string
+      //条件达成时,将`rule`添加到对应字段前面
+      prepend?: string
+      //条件达成时,将`rule`添加到对应字段的子级, 不配置`append`和`prepend`时,默认当前规则
+      child?: boolean
+    }
+>
+
 export const widgetForm: WidgetForm = {
   list: [],
   config: {
