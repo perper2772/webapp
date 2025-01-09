@@ -189,6 +189,13 @@
         generateOptions(state.widgetForm?.list ?? [])
       }
 
+      watch(
+        () => props.data,
+        () => {
+          initialize()
+        }
+      )
+
       initialize()
 
       const getData = () => {

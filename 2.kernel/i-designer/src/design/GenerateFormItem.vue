@@ -1,5 +1,4 @@
 <template>
-  {{ isShow }}
   <el-form-item :label="element.label" :prop="element.model">
     <component :is="component" :module="element"></component>
   </el-form-item>

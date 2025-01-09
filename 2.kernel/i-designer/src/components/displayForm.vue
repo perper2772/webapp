@@ -82,8 +82,6 @@
       }
     })
     state.formConfig = list
-    console.log('lisdesignFormRefdesignFormReftlistlist', list)
-    // generateFormRef.value.setJson(list)
   }
 
   // 表单验证

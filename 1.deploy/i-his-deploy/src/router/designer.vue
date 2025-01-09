@@ -1,7 +1,7 @@
 <template>
-  <DesignForm ref="designForm" />
+  <!-- <DesignForm ref="designForm" /> -->
   <el-button type="primary" @click="validate">validate</el-button>
-  <!-- <displayForm ref="designFormRef" v-model="form" :formConfig="json" /> -->
+  <displayForm ref="designFormRef" v-model="form" formId="88" />
 </template>
 
 <script setup>
