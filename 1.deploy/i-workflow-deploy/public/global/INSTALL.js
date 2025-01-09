@@ -16,7 +16,8 @@ nameSpace('APP_GLOBAL')
 //基础配置
 APP_GLOBAL.CONFIG = {
   NEED_TOKEN: 'N',
-  BASE_URL: 'http://192.168.124.43:8181/api/',
+  BASE_URL: 'http://10.8.0.130:8181/api/',
+  // BASE_URL: 'http://192.168.124.43:8181/api/',
   FILE_URL: 'http://127.0.0.1:8020/vframe',
   ORG_CODE: 'X00000000000000',
   ORG_NAME: '四川大学华西医院',
@@ -89,7 +90,7 @@ APP_GLOBAL.ENV.DEV = {
 APP_GLOBAL.ENV.PRO = {
   'basis--i-context': 'http://localhost:4004',
   'demo--i-test': 'http://localhost:4005',
-  'i-workflow': 'http://192.168.110.90/home/ideal-workflow',
+  'i-workflow': 'http://192.168.110.100:8081/workflow/',
 }
 //注册全局方法
 APP_GLOBAL.FUNC = {}
