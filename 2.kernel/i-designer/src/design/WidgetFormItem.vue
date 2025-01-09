@@ -1,7 +1,7 @@
 <template>
   <div class="widget-item-container">
     <el-form-item :label="element.label" :prop="element.model">
-      <component :is="component" :module="element"></component>
+      <component :is="component" :module="element" :list="list"></component>
     </el-form-item>
 
     <div class="widget-view-action" v-if="selectWidget?.key === element.key">
@@ -38,6 +38,7 @@
       selectWidget: {
         type: Object,
       },
+      list: Array,
     },
     emits: ['copy', 'delete'],
     setup(props) {

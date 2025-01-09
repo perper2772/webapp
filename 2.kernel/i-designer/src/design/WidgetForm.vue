@@ -57,6 +57,7 @@
                       v-if="element.key"
                       :key="element.key"
                       :element="element"
+                      :list="widgetForm.list"
                       :config="widgetForm.config"
                       :selectWidget="widgetFormSelect"
                       @click.stop="handleItemClick(element)"
@@ -105,6 +106,7 @@
                           v-if="element.key"
                           :key="element.key"
                           :element="element"
+                          :list="widgetForm.list"
                           :config="widgetForm.config"
                           :selectWidget="widgetFormSelect"
                           @click.stop="handleItemClick(element)"
@@ -128,6 +130,7 @@
               <ElWidgetFormItem
                 v-if="element.key"
                 :key="element.key"
+                :list="widgetForm.list"
                 :element="element"
                 :config="widgetForm.config"
                 :selectWidget="widgetFormSelect"

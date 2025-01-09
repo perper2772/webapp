@@ -14,8 +14,14 @@
         </el-input>
         <el-input v-model="module.options.props.value"> <template #prepend> 值 </template></el-input>
       </el-space>
-      <Draggable tag="ul" item-key="index" ghostClass="ghost" handle=".drag-item1" :group="{ name: 'params' }"
-        :list="module.options.params">
+      <Draggable
+        tag="ul"
+        item-key="index"
+        ghostClass="ghost"
+        handle=".drag-item1"
+        :group="{ name: 'params' }"
+        :list="module.options.params"
+      >
         <template #item="{ element, index }">
           <li style="display: flex; align-items: center; margin-bottom: 5px">
             <el-input v-model="element.value" />
@@ -32,13 +38,19 @@
     <template v-else>
       <template v-if="module.type === 'radio' || (module.type === 'select' && !module.options.multiple)">
         <el-radio-group v-model="module.options.defaultValue" style="margin-top: 8px">
-          <Draggable tag="ul" item-key="index" ghostClass="ghost" handle=".drag-item" :group="{ name: 'options' }"
-            :list="module.options.options">
+          <Draggable
+            tag="ul"
+            item-key="index"
+            ghostClass="ghost"
+            handle=".drag-item"
+            :group="{ name: 'options' }"
+            :list="module.options.options"
+          >
             <template #item="{ element, index }">
               <div style="display: flex; align-items: center; margin-bottom: 5px">
                 <el-radio :value="element.value" style="margin-right: 0px; margin-bottom: 0">
-                  <el-input style="width: 50%;margin-right: 5px;" v-model="element.value" />
-                  <el-input style="width: 50%;" v-model="element.label" />
+                  <el-input style="width: 50%; margin-right: 5px" v-model="element.value" />
+                  <el-input style="width: 50%" v-model="element.label" />
                 </el-radio>
                 <SvgIcon style="margin: 0 5px; cursor: move" iconClass="item" className="drag-item" />
                 <el-button type="primary" circle @click="handleOptionsRemove(index)">
@@ -52,14 +64,23 @@
 
       <template v-if="module.type === 'checkbox' || (module.type === 'select' && module.options.multiple)">
         <el-checkbox-group v-model="module.options.defaultValue" style="margin-top: 8px">
-          <Draggable tag="ul" item-key="index" ghostClass="ghost" handle=".drag-item" :group="{ name: 'options' }"
-            :list="module.options.options">
+          <Draggable
+            tag="ul"
+            item-key="index"
+            ghostClass="ghost"
+            handle=".drag-item"
+            :group="{ name: 'options' }"
+            :list="module.options.options"
+          >
             <template #item="{ element, index }">
               <li style="display: flex; align-items: center; margin-bottom: 5px">
                 <el-checkbox :label="element.value" style="margin-right: 0px; margin-bottom: 0">
-                  <el-input :style="{
-                    width: module.options.showLabel ? '90px' : '180px',
-                  }" v-model="element.value" />
+                  <el-input
+                    :style="{
+                      width: module.options.showLabel ? '90px' : '180px',
+                    }"
+                    v-model="element.value"
+                  />
                   <el-input v-if="module.options.showLabel" v-model="element.label" :style="{ width: '90px' }" />
                 </el-checkbox>
                 <SvgIcon style="margin: 0 5px; cursor: move" iconClass="item" className="drag-item" />
@@ -78,70 +99,70 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, getCurrentInstance, ref, computed, toRefs, reactive } from 'vue'
-import merge from 'deepmerge'
-import Draggable from 'vuedraggable'
-import SvgIcon from '../components/SvgIcon.vue'
+  import { defineComponent, getCurrentInstance, ref, computed, toRefs, reactive } from 'vue'
+  import merge from 'deepmerge'
+  import Draggable from 'vuedraggable'
+  import SvgIcon from '../components/SvgIcon.vue'
 
-export default defineComponent({
-  name: 'widgetOptionsConfig',
-  props: {
-    module: {
-      type: Object,
-      default: null,
+  export default defineComponent({
+    name: 'widgetOptionsConfig',
+    props: {
+      module: {
+        type: Object,
+        default: null,
+      },
     },
-  },
-  components: {
-    Draggable,
-    SvgIcon,
-  },
-  setup(props, context) {
-    const { proxy } = getCurrentInstance()! as any
-    const _this = proxy
-    const initConfig = {
-      //需要保存的配置项,初始化时将这部分挂载到module.options
-    }
-    const state = reactive({})
-
-    const Initializer = function () {
-      if (_this.module.options) {
-        _this.module.options = merge(_this.module.options, initConfig) //Object.assign(_this.options,_this.module.options)
+    components: {
+      Draggable,
+      SvgIcon,
+    },
+    setup(props, context) {
+      const { proxy } = getCurrentInstance()! as any
+      const _this = proxy
+      const initConfig = {
+        //需要保存的配置项,初始化时将这部分挂载到module.options
       }
-    }
-    Initializer()
+      const state = reactive({})
 
-    const handleOptionsRemove = (index: number) => {
-      if (_this.module.type === 'grid') {
-        _this.module.columns.splice(index, 1)
-      } else {
-        _this.module.options.options.splice(index, 1)
+      const Initializer = function () {
+        if (_this.module.options) {
+          _this.module.options = merge(_this.module.options, initConfig) //Object.assign(_this.options,_this.module.options)
+        }
       }
-    }
+      Initializer()
 
-    const handleInsertOption = () => {
-      const index = _this.module.options.options.length + 1
-      _this.module.options.options.push({
-        label: `label ${index}`,
-        value: `value ${index}`,
-      })
-    }
-    const handleInparameterOption = () => {
-      const index = _this.module.options.params.length + 1
-      _this.module.options.params.push({
-        label: `label ${index}`,
-        value: `value ${index}`,
-      })
-    }
-    const handleInparameterRemove = (index: number) => {
-      _this.module.options.params.splice(index, 1)
-    }
-    return {
-      handleOptionsRemove,
-      handleInsertOption,
-      handleInparameterOption,
-      handleInparameterRemove,
-      ...toRefs(state),
-    }
-  },
-})
+      const handleOptionsRemove = (index: number) => {
+        if (_this.module.type === 'grid') {
+          _this.module.columns.splice(index, 1)
+        } else {
+          _this.module.options.options.splice(index, 1)
+        }
+      }
+
+      const handleInsertOption = () => {
+        const index = _this.module.options.options.length + 1
+        _this.module.options.options.push({
+          label: `label ${index}`,
+          value: `value ${index}`,
+        })
+      }
+      const handleInparameterOption = () => {
+        const index = _this.module.options.params.length + 1
+        _this.module.options.params.push({
+          label: `label ${index}`,
+          value: `value ${index}`,
+        })
+      }
+      const handleInparameterRemove = (index: number) => {
+        _this.module.options.params.splice(index, 1)
+      }
+      return {
+        handleOptionsRemove,
+        handleInsertOption,
+        handleInparameterOption,
+        handleInparameterRemove,
+        ...toRefs(state),
+      }
+    },
+  })
 </script>

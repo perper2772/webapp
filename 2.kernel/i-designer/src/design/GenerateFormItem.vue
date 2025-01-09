@@ -77,8 +77,22 @@
         }
       )
 
+      const generateRule = (element: any) => {
+        console.log('fffffffff', props.model)
+        console.log('fffffffff', element.options.hidden.group[0].field, props.element.options.hidden.mode)
+        console.log('fffffffff', props.model[props.element.options.hidden.group[0].field])
+      }
+
+      const isShow = computed(() => {
+        if (props.element.options.hidden) {
+          return generateRule(props.element)
+        }
+        return true
+      })
+
       return {
         component,
+        isShow,
       }
     },
   })

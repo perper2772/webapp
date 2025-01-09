@@ -73,20 +73,20 @@ APP_GLOBAL.API = {
     'organization-delete': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/organization/deleteByIds',
     'organization-update': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/organization/updateById',
     //科室/部门
-    'department-findListByCondition': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/department/findListByCondition', //部门查询
-    'department-listByCondition': APP_GLOBAL.CONFIG.BASE_URL + '/origin/system/sysDepartment/listByCondition', //病区查询（可根据就诊类型、科室属性（临床）查科室）
-    'department-pageByDeptId': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/department/pageByDeptId', //根据科室id查关联病区
-    'department-query': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/department/pageList',
-    'department-getById': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/department/getById', //根据id查询
-    'department-list': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/department/findListByCondition',
-    'department-save': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/department/save',
-    'department-update': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/department/update', //科室信息修改(可修改上级科室)
-    'department-delete': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/department/deleteByIds',
+    'department-findListByCondition': '/origin/basis/department/findListByCondition', //部门查询
+    'department-listByCondition': '/origin/system/sysDepartment/listByCondition', //病区查询（可根据就诊类型、科室属性（临床）查科室）
+    'department-pageByDeptId': '/origin/basis/department/pageByDeptId', //根据科室id查关联病区
+    'department-query': '/origin/basis/department/pageList',
+    'department-getById': '/origin/basis/department/getById', //根据id查询
+    'department-list': '/origin/basis/department/findListByCondition',
+    'department-save': '/origin/basis/department/save',
+    'department-update': '/origin/basis/department/update', //科室信息修改(可修改上级科室)
+    'department-delete': '/origin/basis/department/deleteByIds',
     //职称维护
-    'title-query': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/basic/doctorTitle/getDoctorTitlePage',
-    'title-save': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/basic/doctorTitle/saveDoctorTitle',
-    'title-update': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/basic/doctorTitle/updateDoctorTitle',
-    'title-delete': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/basic/doctorTitle/removeDoctorTitle',
+    'title-query': '/origin/basis/basic/doctorTitle/getDoctorTitlePage',
+    'title-save': '/origin/basis/basic/doctorTitle/saveDoctorTitle',
+    'title-update': '/origin/basis/basic/doctorTitle/updateDoctorTitle',
+    'title-delete': '/origin/basis/basic/doctorTitle/removeDoctorTitle',
     //岗位
     'position-query': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysPosition/pageList', //职位列表
     'position-save': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysPosition/save', //职位保存
@@ -126,38 +126,39 @@ APP_GLOBAL.API = {
     //基础服务
     'get-count': APP_GLOBAL.CONFIG.BASE_URL + '/base/sysmgr/get-count', //判断数据重复
 
-    'organiz-query': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/organization/pageList',
-    'organiz-save': APP_GLOBAL.CONFIG.BASE_URL + '/system/organization/organizationSave',
-    'organiz-delete': APP_GLOBAL.CONFIG.BASE_URL + '/system/organization/organizationDeleteByIds',
-    'organiz-update': APP_GLOBAL.CONFIG.BASE_URL + '/system/organization/organizationUpdateById',
-    'department-findListByCondition': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/department/findListByConditionForSend', //部门查询
-    'department-listByCondition': APP_GLOBAL.CONFIG.BASE_URL + '/origin/system/sysDepartment/listByCondition', //病区查询（可根据就诊类型、科室属性（临床）查科室）
-    'department-pageByDeptId': APP_GLOBAL.CONFIG.BASE_URL + '/system/sysDepartment/sysDepartmentPageByDeptId', //根据科室id查关联病区
-    'department-query': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/department/pageList',
-    'department-getById': APP_GLOBAL.CONFIG.BASE_URL + '/system/department/departmentGetById', //根据id查询
-    'department-list': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/department/findListByConditionForSend',
-    'department-save': APP_GLOBAL.CONFIG.BASE_URL + '/system/department/departmentSave',
-    'department-update': APP_GLOBAL.CONFIG.BASE_URL + '/system/department/departmentUpdate', //科室信息修改(可修改上级科室)
-    'department-delete': APP_GLOBAL.CONFIG.BASE_URL + '/system/department/departmentDeleteByIds',
-    'access-role-query': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysRole/queryConfigPageList', //配置页面角色列表查询
-    'access-worker-query': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysWorker/queryAccessWorkerList', //配置页面职工列表查询
+    'organiz-query': '/origin/basis/organization/pageList',
+    'organiz-save': '/system/organization/organizationSave',
+    'organiz-delete': '/system/organization/organizationDeleteByIds',
+    'organiz-update': '/system/organization/organizationUpdateById',
+    'department-findListByCondition': '/origin/basis/department/findListByConditionForSend', //部门查询
+    'department-listByCondition': '/origin/system/sysDepartment/listByCondition', //病区查询（可根据就诊类型、科室属性（临床）查科室）
+    'department-pageByDeptId': '/system/sysDepartment/sysDepartmentPageByDeptId', //根据科室id查关联病区
+    'department-query': '/origin/basis/department/pageList',
+    'department-getById': '/system/department/departmentGetById', //根据id查询
+    'department-list': '/origin/basis/department/findListByConditionForSend',
+    'department-save': '/system/department/departmentSave',
+    'department-update': '/system/department/departmentUpdate', //科室信息修改(可修改上级科室)
+    'department-delete': '/system/department/departmentDeleteByIds',
+    'dict-query': '/origin/base/basicDictDictionary/getItemList', //字典表查询
+    'access-role-query': '/origin/basis/sysRole/queryConfigPageList', //配置页面角色列表查询
+    'access-worker-query': '/origin/basis/sysWorker/queryAccessWorkerList', //配置页面职工列表查询
 
     // deptId = 当前登录科室empType = FH0005.01-医生 FH0005.02-护士
-    'worker-findListByCondition': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysWorker/listByCondition', //人员列表（所有医生和护士都可查,公共）
-    'worker-query': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysWorker/pageList', //人员列表
-    'worker-pageByCondition': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysWorker/pageByCondition', //根据条件分页查询医护信息
-    'worker-update': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysWorker/updateById', //人员更新
-    'worker-save': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysWorker/saveSysWorker', //人员新增
-    'worker-delete': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysWorker/deleteByIds', //人员删除
+    'worker-findListByCondition': '/origin/basis/sysWorker/listByCondition', //人员列表（所有医生和护士都可查,公共）
+    'worker-query': '/origin/basis/sysWorker/pageList', //人员列表
+    'worker-pageByCondition': '/origin/basis/sysWorker/pageByCondition', //根据条件分页查询医护信息
+    'worker-update': '/origin/basis/sysWorker/updateById', //人员更新
+    'worker-save': '/origin/basis/sysWorker/saveSysWorker', //人员新增
+    'worker-delete': '/origin/basis/sysWorker/deleteByIds', //人员删除
 
-    'position-query': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysPosition/pageList', //职位列表
-    'position-save': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysPosition/save', //职位保存
-    'position-update': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysPosition/updateById', //职位保存
-    'position-delete': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysPosition/deleteByIds', //职位删除
-    'station-query': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysStation/pageList', //岗位列表
-    'station-save': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysStation/save', //岗位保存
-    'station-update': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysStation/updateById', //岗位保存
-    'station-delete': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysStation/deleteByIds', //岗位删除
+    'position-query': '/origin/basis/sysPosition/pageList', //职位列表
+    'position-save': '/origin/basis/sysPosition/save', //职位保存
+    'position-update': '/origin/basis/sysPosition/updateById', //职位保存
+    'position-delete': '/origin/basis/sysPosition/deleteByIds', //职位删除
+    'station-query': '/origin/basis/sysStation/pageList', //岗位列表
+    'station-save': '/origin/basis/sysStation/save', //岗位保存
+    'station-update': '/origin/basis/sysStation/updateById', //岗位保存
+    'station-delete': '/origin/basis/sysStation/deleteByIds', //岗位删除
 
     //职称维护
     'title-query': APP_GLOBAL.CONFIG.BASE_URL + '/base/doctorTitle/doctorTitleGetDoctorTitlePage',
@@ -199,21 +200,21 @@ APP_GLOBAL.API = {
 
     'update-password': APP_GLOBAL.CONFIG.BASE_URL + '/system/sysUser/sysUserUpdatePassword', //密码修改
 
-    'user-config-query': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysUser/queryConfigPageList', //用户配置页面用户查询
-    'work-unit-access-role-query': APP_GLOBAL.CONFIG.BASE_URL + '/system/workFlowMenu/workFlowMenuFindListByCondition', //角色权限查询
+    'user-config-query': '/origin/basis/sysUser/queryConfigPageList', //用户配置页面用户查询
+    'work-unit-access-role-query': '/system/workFlowMenu/workFlowMenuFindListByCondition', //角色权限查询
 
-    'role-query': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysRole/pageList', //角色查询
-    'role-delete': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysRole/deleteByIds', //角色删除
-    'role-save': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysRole/saveSysRole', //角色保存
-    'role-update': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysRole/updateById', //角色修改
-    'work-unit-access-query': APP_GLOBAL.CONFIG.BASE_URL + '/base/sysmgr/work-unit-access-query', //角色权限查询
-    'work-unit-access-save': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/workFlowMenuAccess/saveBatch', //角色权限保存
-    'role-sethome': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysRole/saveRoleHome', //设置角色首页
+    'role-query': '/origin/basis/sysRole/pageList', //角色查询
+    'role-delete': '/origin/basis/sysRole/deleteByIds', //角色删除
+    'role-save': '/origin/basis/sysRole/saveSysRole', //角色保存
+    'role-update': '/origin/basis/sysRole/updateById', //角色修改
+    'work-unit-access-query': '/base/sysmgr/work-unit-access-query', //角色权限查询
+    'work-unit-access-save': '/origin/basis/workFlowMenuAccess/saveBatch', //角色权限保存
+    'role-sethome': '/origin/basis/sysRole/saveRoleHome', //设置角色首页
 
-    'user-access-query': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysUserAccess/pageList', //访问设置查询
-    'user-access-save': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysUserAccess/save', //访问设置保存
-    'user-access-delete': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysUserAccess/deleteByIds', //访问删除
-    'user-access-update': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysUserAccess/updateById', //角色权限修改
+    'user-access-query': '/origin/basis/sysUserAccess/pageList', //访问设置查询
+    'user-access-save': '/origin/basis/sysUserAccess/save', //访问设置保存
+    'user-access-delete': '/origin/basis/sysUserAccess/deleteByIds', //访问删除
+    'user-access-update': '/origin/basis/sysUserAccess/updateById', //角色权限修改
 
     'work-flow-query': APP_GLOBAL.CONFIG.BASE_URL + '/system/workFlow/workFlowPageList', // 工作流查询
     'work-flow-save': APP_GLOBAL.CONFIG.BASE_URL + '/system/workFlow/workFlowSave', //工作流新增保存
@@ -314,14 +315,13 @@ APP_GLOBAL.API = {
     'org-station-delete': APP_GLOBAL.CONFIG.BASE_URL + '/bdp/org/station/delete',
   },
   FORM_URL: {
-    dynamicMetadataSaveForms: APP_GLOBAL.CONFIG.BASE_URL + '/swiftdp/dynamicMetadata/dynamicMetadataSaveForms', //保存表单
+    dynamicMetadataSaveForms: APP_GLOBAL.CONFIG.BASE_URL + '/origin/swiftdp/dynamicMetadata/saveForms', //保存表单
     dynamicMetadataGetDynamicFormsMetadataPage:
-      APP_GLOBAL.CONFIG.BASE_URL + '/swiftdp/dynamicMetadata/dynamicMetadataGetDynamicFormsMetadataPage', // 根据条件获取表单
-    dynamicMetadataRemoveForms: APP_GLOBAL.CONFIG.BASE_URL + '/swiftdp/dynamicMetadata/dynamicMetadataRemoveForms', // 删除表单
-    dynamicMetadataSaveOrUpdateForms: APP_GLOBAL.CONFIG.BASE_URL + '/swiftdp/dynamicMetadata/dynamicMetadataSaveOrUpdateForms', // 保存或修改表单
-    dynamicMetadataSaveComponentsBatch:
-      APP_GLOBAL.CONFIG.BASE_URL + '/swiftdp/dynamicMetadata/dynamicMetadataSaveComponentsBatch', // 批量保存组件
+      APP_GLOBAL.CONFIG.BASE_URL + '/origin/swiftdp/dynamicMetadata/getDynamicFormsMetadataPage', // 根据条件获取表单
+    dynamicMetadataRemoveForms: APP_GLOBAL.CONFIG.BASE_URL + '/origin/swiftdp/dynamicMetadata/removeForms', // 删除表单
+    dynamicMetadataSaveOrUpdateForms: APP_GLOBAL.CONFIG.BASE_URL + '/origin/swiftdp/dynamicMetadata/saveOrUpdateForms', // 保存或修改表单
+    dynamicMetadataSaveComponentsBatch: APP_GLOBAL.CONFIG.BASE_URL + '/origin/swiftdp/dynamicMetadata/saveComponentsBatch', // 批量保存组件
     dynamicMetadataGetDynamicComponentsMetadataPage:
-      APP_GLOBAL.CONFIG.BASE_URL + '/swiftdp/dynamicMetadata/dynamicMetadataGetDynamicComponentsMetadataPage', // 批量保存组件
+      APP_GLOBAL.CONFIG.BASE_URL + '/origin/swiftdp/dynamicMetadata/getDynamicComponentsMetadataPage', // 批量保存组件
   },
 }

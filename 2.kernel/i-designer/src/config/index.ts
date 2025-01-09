@@ -128,6 +128,16 @@ export const basicComponents = [
       disabled: false,
       clearable: false,
       readonly: false,
+      //需要保存的配置项,初始化时将这部分挂载到module.options
+      required: false,
+      size: 'default',
+      labelwidth: '0',
+      style: '',
+      eventList: [
+        { type: 'focus', function: '' },
+        { type: 'change', function: '' },
+        { type: 'blur', function: '' },
+      ],
       rules,
       event: {},
     },
@@ -186,6 +196,11 @@ export const basicComponents = [
       controls: true,
       disabled: false,
       readonly: false,
+      required: false,
+      size: 'default',
+      labelwidth: '0',
+      style: '',
+      options: [],
       rules,
       event: {},
     },
@@ -200,7 +215,7 @@ export const basicComponents = [
       inline: true,
       remote: false,
       showLabel: false,
-      remoteFunc: 'https://raw.githubusercontent.com/fuchengwei/vue-form-create/master/mock/mock.json',
+      remoteFunc: null,
       options: [
         {
           value: 'Option',
@@ -215,12 +230,16 @@ export const basicComponents = [
           label: 'Option 3',
         },
       ],
-      remoteOptions: [],
+      required: false,
+      placeholder: '',
+      disabled: false,
+      size: 'default',
+      labelwidth: '0',
+      style: '',
       props: {
         value: 'value',
         label: 'label',
       },
-      disabled: false,
       rules,
       event: {},
     },
@@ -235,7 +254,7 @@ export const basicComponents = [
       inline: true,
       remote: false,
       showLabel: false,
-      remoteFunc: 'https://raw.githubusercontent.com/fuchengwei/vue-form-create/master/mock/mock.json',
+      remoteFunc: '',
       options: [
         {
           label: 'label 1',
@@ -256,6 +275,13 @@ export const basicComponents = [
         label: 'label',
       },
       disabled: false,
+      //需要保存的配置项,初始化时将这部分挂载到module.options
+      required: false,
+      placeholder: '',
+      size: 'default',
+      labelwidth: '0',
+      style: '',
+      controls: false,
       rules,
       event: {},
     },
@@ -274,6 +300,13 @@ export const basicComponents = [
       editable: true,
       clearable: true,
       disabled: false,
+      required: false,
+      dataType: 'string',
+      pattern: '',
+      size: 'default',
+      labelwidth: '0',
+      style: '',
+      controls: false,
       rules,
       event: {},
     },
@@ -293,6 +326,12 @@ export const basicComponents = [
       editable: true,
       clearable: true,
       disabled: false,
+      required: false,
+      dataType: 'string',
+      pattern: '',
+      size: 'default',
+      labelwidth: '',
+      style: '',
       rules,
       event: {},
     },
@@ -347,32 +386,9 @@ export const basicComponents = [
         label: 'label',
         value: 'value',
       },
-      options: [
-        {
-          label: 'lable 1',
-          value: 'value 1',
-        },
-        {
-          label: 'lable 2',
-          value: 'value 2',
-        },
-        {
-          label: 'lable 3',
-          value: 'value 3',
-        },
-      ],
-      params:[
-        {
-          label:'label1',
-          value:'value1'
-        },
-        {
-          label:'label2',
-          value:'value2'
-        }
-      ],
-      remoteOptions: [
-      ],
+      options: [{ label: 'lable 1', value: 'value 1' }],
+      params: [{ label: 'label1', value: 'value1' }],
+      remoteOptions: [],
       remoteFunc: null,
       rules,
       event: {},
@@ -426,8 +442,8 @@ export const basicComponents = [
       remote: false,
       options: [
         {
-          label: 'label 1',
-          value: 'value 1',
+          label: 'label',
+          value: 'value',
         },
       ],
       props: {
@@ -435,7 +451,8 @@ export const basicComponents = [
         label: 'label',
       },
       disabled: false,
-      pagination:false,
+      pagination: false,
+      pagination: false,
       rules,
       event: {},
       required: false,
@@ -445,15 +462,11 @@ export const basicComponents = [
       style: '',
       fields: ['value', 'label'],
       remoteFunc: null,
-      requestArgs:[
+      requestArgs: [
         {
-          label:'label1',
-          value:'value1'
+          label: 'label',
+          value: 'value',
         },
-        {
-          label:'label2',
-          value:'value2'
-        }
       ],
       columns: [
         {
@@ -517,14 +530,14 @@ export const advanceComponents = [
       disabled: false,
       clearable: false,
       filterable: false,
-      remote: true,
+      remote: false,
       remoteOptions: [],
       props: {
         label: 'label',
         value: 'value',
         children: 'children',
       },
-      remoteFunc: 'https://raw.githubusercontent.com/fuchengwei/vue-form-create/master/mock/mock.json',
+      remoteFunc: '',
       rules,
     },
   },

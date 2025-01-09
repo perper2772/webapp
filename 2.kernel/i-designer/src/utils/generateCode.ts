@@ -8,7 +8,7 @@ export enum CodeType {
   Html = 'html',
 }
 
-export default function (widgetForm: any, codeType: CodeType, platformType: Element) {
+export default function (widgetForm: any, codeType: CodeType, platformType?: Element) {
   if (codeType === CodeType.Vue) {
     return `<template>
   ${`<el-generate-form ref="generateFormRef" :data="widgetForm">
