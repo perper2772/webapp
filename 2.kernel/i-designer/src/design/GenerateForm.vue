@@ -23,7 +23,6 @@
           >
             <el-col v-for="(col, colIndex) of element.columns" :key="colIndex" :span="col.span ?? 0">
               <generateFormItem
-                v-model="formModel[element.model]"
                 :model="formModel"
                 :element="colItem"
                 :config="widgetForm.config"
@@ -38,7 +37,6 @@
           <div class="locationAttribute" :style="locationAttribute(element.options)">
             <template v-for="(col, colIndex) of element.columns" :key="colIndex">
               <generateFormItem
-                v-model="formModel[element.model]"
                 :model="formModel"
                 :element="colItem"
                 :config="widgetForm.config"
@@ -52,7 +50,6 @@
         <generateFormItem
           v-if="element.type !== 'grid' && element.type !== 'position' && !element.hidden"
           :element="element"
-          v-model="formModel[element.model]"
           :model="formModel"
           :config="widgetForm.config"
           :disabled="disabled"
@@ -118,6 +115,7 @@
             //   // 将默认值赋给formModel
             //   // 将默认值赋给配置对象
             list[index].options.defaultValue = formModel.value[model] || list[index].options.defaultValue
+            // formModel.value[model] = list[index].options.defaultValue
 
             if (list[index].options.rules) {
               state.rules[model] = [] as any
@@ -187,16 +185,18 @@
         state.widgetForm = (props.data && props.data) ?? element.widgetForm
         generateModel(state.widgetForm?.list ?? [])
         generateOptions(state.widgetForm?.list ?? [])
+        console.log(`formModelformModel->`, formModel.value)
       }
 
       watch(
         () => props.data,
         () => {
           initialize()
+        },
+        {
+          immediate: true,
         }
       )
-
-      initialize()
 
       const getData = () => {
         return new Promise((resolve, reject) => {
@@ -217,6 +217,17 @@
       // 组件
       const Modules = import.meta.glob('../v_modules/**/**.vue')
       provide('Modules', Modules)
+
+      const patchValue = (model: any, value: any) => {
+        formModel.value[model] = value
+
+        const index = state.widgetForm?.list.findIndex((item: any) => item.model === model)
+        if (index !== -1) {
+          state.widgetForm.list[index].options.defaultValue = value
+        }
+      }
+
+      provide('patchValue', patchValue)
 
       return {
         ...toRefs(state),

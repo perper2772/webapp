@@ -56,16 +56,6 @@
         }
       }
 
-      watch(
-        () => props.modelValue,
-        (val) => {
-          props.element.options.defaultValue = val
-        },
-        {
-          immediate: true,
-        }
-      )
-
       // 设置数据绑定
       watch(
         () => props.element.options.defaultValue,

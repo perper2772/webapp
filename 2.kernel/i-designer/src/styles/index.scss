@@ -77,7 +77,7 @@
       line-height: 32px;
     }
 
-    &>a {
+    & > a {
       color: #333;
       display: block;
       cursor: move;
@@ -116,7 +116,7 @@
       &:hover {
         border: 1px dashed #409eff;
 
-        &>a {
+        & > a {
           color: #409eff;
         }
       }
@@ -139,6 +139,13 @@
       .widget-item-container {
         position: relative;
 
+        .widget-view-mask {
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+        }
         .widget-view-action {
           position: absolute;
           right: 0;
@@ -485,12 +492,12 @@
   height: 100% !important;
 }
 
-.v-hit-designer .fc-container>.ant-layout,
+.v-hit-designer .fc-container > .ant-layout,
 .v-hit-designer .fc-container .el-container {
   background: #fff;
 }
 
-.v-hit-designer .fc-container .fc-main>.ant-layout,
+.v-hit-designer .fc-container .fc-main > .ant-layout,
 .v-hit-designer .fc-container .fc-main .el-container {
   position: absolute;
   top: 0;

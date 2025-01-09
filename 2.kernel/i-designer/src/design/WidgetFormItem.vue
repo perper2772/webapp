@@ -4,8 +4,9 @@
       <component :is="component" :module="element" :list="list"></component>
     </el-form-item>
 
+    <div class="widget-view-mask"></div>
     <div class="widget-view-action" v-if="selectWidget?.key === element.key">
-      <SvgIcon iconClass="copy" @click.stop="$emit('copy')" />
+      <SvgIcon iconClass="DocumentCopy" @click.stop="$emit('copy')" />
       <SvgIcon iconClass="delete" @click.stop="$emit('delete')" />
     </div>
     <div class="widget-view-drag" v-if="selectWidget?.key === element.key">
@@ -49,7 +50,11 @@
         const path = `../v_modules/${props.element.modulePath}`
         // 开发环境直接本地动态引入
         if (import.meta.env.DEV) {
-          component.value = markRaw(defineAsyncComponent(() => import(path)))
+          try {
+            component.value = markRaw(defineAsyncComponent(() => import(path)))
+          } catch (error) {
+            console.log(error)
+          }
         } else {
           if (Modules[path]) {
             Modules[path]().then((mod) => {
