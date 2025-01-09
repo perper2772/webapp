@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-08 12:58:19
+ * @LastEditTime: 2025-01-09 18:41:28
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -258,6 +258,6 @@
     user-select: none;
     pointer-events: none;
     transform: translate(5px, 5px);
-    box-shadow: 0 2px 4px var(--darkgray);
+    box-shadow: 0 0 5px var(--darkgray);
   }
 </style>

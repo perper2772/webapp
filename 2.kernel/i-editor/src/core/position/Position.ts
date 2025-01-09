@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-09 17:25:54
+ * @LastEditTime: 2025-01-09 18:47:53
  * @FilePath: \webapp\2.kernel\i-editor\src\core\position\Position.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -100,9 +100,6 @@ export class Position {
    * */
   public toCanvas(e: any, canvas: HTMLCanvasElement) {
     let { left, top } = canvas.getBoundingClientRect()
-    if (e.type == 'mousedown') {
-      console.log(11111111111111, e, canvas.getBoundingClientRect())
-    }
     return {
       x: e.clientX - left,
       y: e.clientY - top,
@@ -121,7 +118,7 @@ export class Position {
       elementList: IElementList = this.elementList,
       rowList: IRowList[] = elementList.body?.pageElmentList![page]!,
       diffNum: number = editorOption.defaultFontlineHeight! / 2, // 光标触发位置在两行之间，通过差值判断在哪一行，和那行差值越小，决定在哪一行
-      headerZoneSize: number = pos.headerHeight + pos.headerOffsetY, // 判断光标在不在页眉的区间
+      headerZoneSize: number = pos.bodyOffsetY, // 判断光标在不在页眉的区间
       footerZoneSize: number = pos.footerOffsetY, // 判断光标在不在页脚的区间
       cursorPosX: number = pos.bodyOffsetX, // 光标开始计算的X轴起点位置， 默认为最左侧
       cursorPosY: number = pos.bodyOffsetY, // 光标开始计算的Y轴起点位置， 默认为正文的起点
@@ -152,7 +149,7 @@ export class Position {
         // 1、第一行的时候不叠加上升距离
         // 2、不叠加换行符高度为零的
         let itemRow: IRowList = rowList[i],
-          itemRowHeight: number = itemRow.height! > 0 ? itemRow.height! + itemRow.ascent! + (i > 0 ? itemRow.ascent! : 0) : 0
+          itemRowHeight: number = itemRow.height! > 0 ? itemRow.height! + itemRow.ascent! : 0
         cursorPosY += itemRowHeight
 
         // 判断触发在那一行
@@ -192,12 +189,16 @@ export class Position {
           }
         }
       }
+      cursorPosY = currentPaper.height! * page + editorOption.pageGap! * page + cursorPosY - cursorHeight
       console.log('传入的参数：', x, y, page, isPrecise, '计算的参数：', cursorPosY, cursorPosX, curElment)
+    } else {
+      cursorPosX = x
+      cursorPosY = currentPaper.height! * page + editorOption.pageGap! * page + y
     }
 
     return {
       x: cursorPosX,
-      y: currentPaper.height! * page + editorOption.pageGap! * page + cursorPosY - cursorHeight,
+      y: cursorPosY,
       h: cursorHeight,
       page,
       zone,

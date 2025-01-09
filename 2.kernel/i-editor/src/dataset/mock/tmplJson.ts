@@ -1,22 +1,16 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-01-09 17:57:33
+ * @LastEditTime: 2025-01-09 18:51:35
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
 const elementList = {
   header: [
     {
-      value: '电子病厉标准系统[总院]',
+      value: '电子病厉标准系统[总院]\n',
       fontSize: 28,
       bold: true,
-    },
-    {
-      value: '3\n',
-      actualSize: 28,
-      super: true,
-      color: 'red',
     },
     {
       value: '病历文书名称\n',
@@ -84,7 +78,7 @@ const elementList = {
       lineThrough: true,
     },
     {
-      value: '电子病历系统，持续开发中......',
+      value: '电子病历系统，持续开发中......\n',
       fontSize: 40,
       fontFamily: 'SimSun',
     },
