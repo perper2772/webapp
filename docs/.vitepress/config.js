@@ -71,6 +71,10 @@ export default defineConfig({
               text: '通用方法',
               link: '/components/utils/index.md',
             },
+            {
+              text: '动态表单',
+              link: '/components/autoform/',
+            },
           ],
         },
         {

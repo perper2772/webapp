@@ -1,7 +1,10 @@
 <template>
-  <DesignForm ref="designForm" />
+  <!-- <DesignForm ref="designForm" /> -->
   <el-button type="primary" @click="validate">validate</el-button>
-  <!-- <displayForm ref="designFormRef" v-model="form" :formConfig="json" /> -->
+  <el-button type="primary" @click="form.number_4aa467438aa24dc9bb9d59858b115b7b++">form</el-button>
+  <el-button type="primary" @click="console.log('form', form)">form</el-button>
+  <displayForm ref="designFormRef" v-model="form" :formConfig="json" />
+  <!-- <displayForm ref="designFormRef" v-model="form" formId="88" /> -->
 </template>
 
 <script setup>
@@ -9,7 +12,7 @@
   import { ref } from 'vue'
 
   const designFormRef = ref('')
-  const form = ref({ input_1b8a5070e3bc4b688e5187d5d8fb339b: '' })
+  const form = ref({ number_4aa467438aa24dc9bb9d59858b115b7b: 66, input_07b18639914d4e82a523529ef66ee10e: '39914d4e82a' })
 
   const validate = () => {
     designFormRef.value.validate().then((res) => {
@@ -35,16 +38,14 @@
           rules: {
             trigger: 'blur',
             enum: '',
-            message: 'messagemessage',
+            message: '',
             pattern: '',
-            required: true,
-            type: '',
+            required: false,
+            type: 'any',
           },
           labelwidth: '0',
           style: '',
-          event: {
-            focus: 'console.log(_this, 1222222, _this,Initializer)',
-          },
+          event: {},
           eventList: [
             {
               type: 'focus',
@@ -69,60 +70,8 @@
           readonly: false,
           eveName: '',
         },
-        key: '1b8a5070e3bc4b688e5187d5d8fb339b',
-        model: 'input_1b8a5070e3bc4b688e5187d5d8fb339b',
-        rules: [],
-      },
-      {
-        label: '单选框组',
-        type: 'radio',
-        modulePath: 'v_radioGroup.vue',
-        options: {
-          defaultValue: 'Option 3',
-          required: false,
-          dataType: 'string',
-          pattern: '',
-          placeholder: '',
-          disabled: false,
-          size: 'default',
-          rules: {
-            trigger: 'blur',
-            enum: '',
-            message: '',
-            pattern: '',
-            required: false,
-            type: 'any',
-          },
-          labelwidth: '0',
-          style: '',
-          options: [
-            {
-              value: 'Option',
-              label: 'Option 1',
-            },
-            {
-              value: 'Option 2',
-              label: 'Option 2',
-            },
-            {
-              value: 'Option 3',
-              label: 'Option 3',
-            },
-          ],
-          width: '',
-          inline: true,
-          remote: false,
-          showLabel: false,
-          remoteFunc: 'https://raw.githubusercontent.com/fuchengwei/vue-form-create/master/mock/mock.json',
-          remoteOptions: [],
-          props: {
-            value: 'value',
-            label: 'label',
-          },
-          event: {},
-        },
-        key: '16c1947f7c8a4c1ea4ff4f3c3b602df2',
-        model: 'radio_16c1947f7c8a4c1ea4ff4f3c3b602df2',
+        key: '07b18639914d4e82a523529ef66ee10e',
+        model: 'input_07b18639914d4e82a523529ef66ee10e',
         rules: [],
       },
       {
@@ -130,7 +79,7 @@
         type: 'textarea',
         modulePath: 'v_input.vue',
         options: {
-          defaultValue: 'sddddddddddddfffffffffff',
+          defaultValue: '',
           required: false,
           dataType: 'string',
           pattern: '',
@@ -172,20 +121,22 @@
           readonly: false,
           eveName: '',
         },
-        key: '170649eb39e64325b5fac261934e75a3',
-        model: 'textarea_170649eb39e64325b5fac261934e75a3',
+        key: 'fcd34b9a00ae445fb92892e1898166cd',
+        model: 'textarea_fcd34b9a00ae445fb92892e1898166cd',
         rules: [],
       },
       {
-        label: '输入表格',
-        type: 'v_combogrid',
-        modulePath: 'v_combogrid.vue',
+        label: '单选框组',
+        type: 'radio',
+        modulePath: 'v_radioGroup.vue',
         options: {
+          defaultValue: '',
           required: false,
+          dataType: 'string',
           pattern: '',
           placeholder: '',
           disabled: false,
-          width: 420,
+          size: 'default',
           rules: {
             trigger: 'blur',
             enum: '',
@@ -194,29 +145,119 @@
             required: false,
             type: 'any',
           },
+          labelwidth: '0',
           style: '',
           options: [
             {
-              label: 'prop1prop1 1',
-              prop1: 'prop1 1',
-              prop2: 'prop1 1',
+              value: 'Option',
+              label: 'Option 1',
             },
             {
-              label: 'prop2prop2 1',
-              prop1: 'prop2 1',
-              prop2: 'prop2 1',
+              value: 'Option 2',
+              label: 'Option 2',
+            },
+            {
+              value: 'Option 3',
+              label: 'Option 3',
             },
           ],
-          fields: ['prop1', 'label'],
-          remoteFunc: null,
-          columns: [
+          width: '',
+          inline: true,
+          remote: false,
+          showLabel: false,
+          remoteFunc: 'https://raw.githubusercontent.com/fuchengwei/vue-form-create/master/mock/mock.json',
+          remoteOptions: [],
+          props: {
+            value: 'value',
+            label: 'label',
+          },
+          event: {},
+          hidden: {
+            mode: 'and',
+            group: [
+              {
+                type: 'field',
+                field: 'input_07b18639914d4e82a523529ef66ee10e',
+                condition: '==',
+                value: '666',
+              },
+              {
+                type: 'field',
+                field: 'input_07b18639914d4e82a523529ef66ee10e',
+                condition: '==',
+                value: '888',
+              },
+            ],
+          },
+        },
+        key: 'a0adf80ab86e4544bdab2b0e89c4d593',
+        model: 'radio_a0adf80ab86e4544bdab2b0e89c4d593',
+        rules: [],
+      },
+      {
+        label: '输入表格',
+        type: 'v_combogrid',
+        modulePath: 'v_combogrid.vue',
+        options: {
+          defaultValue: '',
+          showLabel: false,
+          inputlabel: '',
+          remote: false,
+          options: [
             {
-              label: 'label1',
-              prop: 'prop1',
+              label: 'label',
+              value: 'value1',
             },
             {
-              label: 'label1',
-              prop: 'prop2',
+              label: 'label 2',
+              value: 'value 2',
+            },
+            {
+              label: 'label 3',
+              value: 'value 3',
+            },
+          ],
+          props: {
+            value: 'value',
+            label: 'label',
+          },
+          disabled: false,
+          pagination: false,
+          rules: {
+            trigger: 'blur',
+            enum: '',
+            message: '',
+            pattern: '',
+            required: false,
+            type: 'any',
+          },
+          event: {
+            rowDblclick: `console.log(_this, row);
+              patchValue('input_27b', row.value);
+              patchValue('input_07b18639914d4e82a523529ef66ee10e', row.label);
+            `,
+          },
+          required: false,
+          pattern: '',
+          placeholder: '',
+          width: 420,
+          style: '',
+          fields: ['value', 'label'],
+          remoteFunc: null,
+          requestArgs: [
+            {
+              label: 'label',
+              value: 'value',
+            },
+          ],
+          columns: [
+            {
+              label: 'label',
+              prop: 'prop',
+            },
+            {
+              label: 'label 2',
+              prop: 'prop 2',
             },
           ],
           eventList: [
@@ -233,9 +274,37 @@
               function: '',
             },
             {
-              type: 'dblclick',
-              function: '',
+              type: 'rowDblclick',
+              function: 'console.log(row)',
             },
+          ],
+          eveName: '',
+        },
+        key: '1f73debdbe704baaa15ed6c285f01df6',
+        model: 'v_combogrid_1f73debdbe704baaa15ed6c285f01df6',
+        rules: [],
+      },
+      {
+        label: '单行文本fffffff',
+        type: 'input',
+        modulePath: 'v_input.vue',
+        options: {
+          width: '100%',
+          defaultValue: '',
+          placeholder: '',
+          maxlength: null,
+          prefix: '',
+          suffix: '',
+          prepend: '',
+          append: '',
+          disabled: false,
+          clearable: false,
+          readonly: false,
+          required: false,
+          size: 'default',
+          labelwidth: '0',
+          style: '',
+          eventList: [
             {
               type: 'focus',
               function: '',
@@ -248,25 +317,20 @@
               type: 'blur',
               function: '',
             },
-            {
-              type: 'dblclick',
-              function: '',
-            },
           ],
-          showLabel: false,
-          inputlabel: '',
-          remote: false,
-          props: {
-            value: 'value',
-            label: 'label',
+          rules: {
+            trigger: 'blur',
+            enum: '',
+            message: '',
+            pattern: '',
+            required: false,
+            type: 'any',
           },
-          event: {
-            rowDblclick: 'console.log(row, column, event, close)',
-          },
+          event: {},
           eveName: '',
         },
-        key: 'c3108b8aaa404c02a8e109a5fa69670b',
-        model: 'v_combogrid_c3108b8aaa404c02a8e109a5fa69670b',
+        key: '27bea2f4bcaf4ba6a6ba95a42a61b90a',
+        model: 'input_27b',
         rules: [],
       },
     ],

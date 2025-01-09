@@ -1,141 +1,10 @@
 <template>
   <el-form label-position="top" v-if="data" :key="data.key">
-    <el-form-item label="字段标识" v-if="data.type !== 'grid' && data.type !== 'position'">
-      <el-input v-model="data.model" />
-    </el-form-item>
-
-    <el-form-item label="标题" v-if="data.type !== 'grid' && data.type !== 'position'">
-      <el-input v-model="data.label" />
-    </el-form-item>
-
-    <el-form-item label="宽度" v-if="hasKey('width')">
-      <el-input v-model="data.options.width" />
-    </el-form-item>
-
-    <el-form-item label="占位内容" v-if="hasKey('placeholder')">
-      <el-input v-model="data.options.placeholder" />
-    </el-form-item>
-
-    <el-form-item
-      label="默认内容"
-      v-if="
-        hasKey('defaultValue') &&
-        (data.type === 'input' ||
-          data.type === 'password' ||
-          data.type === 'textarea' ||
-          data.type === 'text' ||
-          data.type === 'rate' ||
-          data.type === 'switch' ||
-          data.type === 'slider')
-      "
-    >
-      <el-input
-        v-if="data.type === 'input' || data.type === 'password' || data.type === 'text'"
-        v-model="data.options.defaultValue"
-      />
-      <el-input type="textarea" v-if="data.type === 'textarea'" v-model="data.options.defaultValue" />
-      <el-rate
-        v-if="data.type === 'rate'"
-        v-model="data.options.defaultValue"
-        :max="data.options.max"
-        :allowHalf="data.options.allowHalf"
-      />
-      <el-switch v-if="data.type === 'switch'" v-model="data.options.defaultValue" />
-      <template v-if="data.type === 'slider'">
-        <el-input-number v-if="!data.options.range" v-model.number="data.options.defaultValue" />
-        <template v-if="data.options.range">
-          <el-input-number v-model.number="data.options.defaultValue[0]" :max="data.options.max" />
-          <el-input-number v-model.number="data.options.defaultValue[1]" :max="data.options.max" />
-        </template>
-      </template>
-    </el-form-item>
-
-    <el-form-item label="最大长度" v-if="hasKey('maxlength')">
-      <el-input v-model.number="data.options.maxlength" />
-    </el-form-item>
-
-    <el-form-item label="最大值" v-if="hasKey('max')">
-      <el-input-number v-model.number="data.options.max" />
-    </el-form-item>
-
-    <el-form-item label="最小值" v-if="hasKey('min')">
-      <el-input-number v-model.number="data.options.min" />
-    </el-form-item>
-
-    <el-form-item label="步长" v-if="hasKey('step')">
-      <el-input-number v-model.number="data.options.step" :min="0" />
-    </el-form-item>
-
-    <el-form-item label="前缀" v-if="hasKey('prefix')">
-      <el-input v-model="data.options.prefix" />
-    </el-form-item>
-
-    <el-form-item label="后缀" v-if="hasKey('suffix')">
-      <el-input v-model="data.options.suffix" />
-    </el-form-item>
-
-    <el-form-item label="前置标签" v-if="hasKey('prepend')">
-      <el-input v-model="data.options.prepend" />
-    </el-form-item>
-
-    <el-form-item label="后置标签" v-if="hasKey('append')">
-      <el-input v-model="data.options.append" />
-    </el-form-item>
-
-    <el-form-item label="选中时的内容" v-if="hasKey('activeText')">
-      <el-input v-model="data.options.activeText" />
-    </el-form-item>
-
-    <el-form-item label="非选中时的内容" v-if="hasKey('inactiveText')">
-      <el-input v-model="data.options.inactiveText" />
-    </el-form-item>
-
-    <el-form-item label="文本框可输入" v-if="hasKey('editable')">
-      <el-switch v-model="data.options.editable" />
-    </el-form-item>
-
-    <el-form-item label="范围选择" v-if="hasKey('range')">
-      <el-switch v-model="data.options.range" @change="handleSliderModeChange" />
-    </el-form-item>
-
-    <el-form-item label="是否显示切换按钮" v-if="hasKey('showPassword')">
-      <el-switch v-model="data.options.showPassword" />
-    </el-form-item>
-
-    <el-form-item label="是否显示字数" v-if="hasKey('showWordLimit')">
-      <el-switch v-model="data.options.showWordLimit" />
-    </el-form-item>
-
-    <el-form-item label="是否自适应内容高度" v-if="hasKey('autosize')">
-      <el-switch v-model="data.options.autosize" />
-    </el-form-item>
-
-    <el-form-item label="行数" v-if="hasKey('rows') && !data.options.autosize">
-      <el-input-number v-model="data.options.rows" :min="0" />
-    </el-form-item>
-
-    <el-form-item label="是否允许半选" v-if="hasKey('allowHalf')">
-      <el-switch v-model="data.options.allowHalf" />
-    </el-form-item>
-
-    <el-form-item label="布局方式" v-if="hasKey('inline')">
-      <el-radio-group v-model="data.options.inline">
-        <el-radio-button :value="true">行内</el-radio-button>
-        <el-radio-button :value="false">块级</el-radio-button>
-      </el-radio-group>
-    </el-form-item>
-
-    <el-form-item label="是否多选" v-if="hasKey('multiple')">
-      <el-switch v-model="data.options.multiple" @change="handleSelectModeChange" />
-    </el-form-item>
-
-    <el-form-item label="是否可搜索" v-if="hasKey('filterable')">
-      <el-switch v-model="data.options.filterable" />
-    </el-form-item>
-
-    <el-form-item label="是否显示标签" v-if="hasKey('showLabel')">
-      <el-switch v-model="data.options.showLabel" />
-    </el-form-item>
+    <el-collapse v-model="baseolapse">
+      <el-collapse-item title="基础配置" name="base">
+        <basicConfig :module="select" />
+      </el-collapse-item>
+    </el-collapse>
 
     <eventList v-if="hasKey('eventList')" :module="select" />
 
@@ -268,6 +137,8 @@
       </el-form-item>
     </template>
 
+    <advancedConfig :module="select" :list="list" />
+
     <widgetOptionsConfig v-if="hasKey('options') && data.type !== 'v_combogrid'" :module="select" />
 
     <!--  自定义配置项  -->
@@ -338,16 +209,20 @@
 </template>
 
 <script lang="ts">
-  import { defineComponent, defineAsyncComponent, ref, watch, markRaw, inject } from 'vue'
+  import { defineComponent, defineAsyncComponent, ref, watch, markRaw, inject, reactive, toRefs } from 'vue'
   import Draggable from 'vuedraggable'
   import SvgIcon from '../components/SvgIcon.vue'
   import eventList from '../components/eventList.vue'
+  import basicConfig from '../components/widgetConfig/basicConfig.vue'
+  import advancedConfig from '../components/widgetConfig/advancedConfig.vue'
   import widgetOptionsConfig from '../components/widgetOptionsConfig.vue'
   export default defineComponent({
     name: 'widgetConfig',
     components: {
       Draggable,
       SvgIcon,
+      basicConfig,
+      advancedConfig,
       eventList,
       widgetOptionsConfig,
     },
@@ -355,11 +230,15 @@
       select: {
         type: Object,
       },
+      list: Array,
     },
     emits: ['update:select'],
     setup(props, context) {
       const data = ref<any>(props.select)
 
+      const baseCrap = reactive({
+        baseolapse: 'base',
+      })
       // 配置文件
       const ModulesConfig = inject('ModulesConfig')
       const component = ref()
@@ -444,6 +323,7 @@
         handleSliderModeChange,
         handleSelectModeChange,
         component,
+        ...toRefs(baseCrap),
       }
     },
   })

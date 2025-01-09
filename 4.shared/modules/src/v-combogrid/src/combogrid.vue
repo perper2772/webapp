@@ -236,12 +236,20 @@
     state.index = -1
 
     //服务端查询
-    let params = {
+    let params: any = {
       ...props.requestArgs,
-      pageSize: pageSize.value,
-      pageNum: pageNum.value,
-      [props.filterCode]: state.modelValue,
       ...state.queryParams,
+    }
+
+    // 如果有分页，将分页参数加入请求参数
+    if (props.pagination) {
+      params.pageSize = pageSize.value
+      params.pageNum = pageNum.value
+    }
+
+    // 如果有过滤字段，将过滤字段加入请求参数
+    if (props.filterCode) {
+      params[props.filterCode] = state.modelValue
     }
 
     state.loading = true

@@ -79,7 +79,7 @@ export default defineComponent({
                 left: '0px',
               } as CSSProperties,
             },
-            [renderSlot(slots, 'default'), 'ns.b()']
+            [renderSlot(slots, 'default')]
           )
     }
   },

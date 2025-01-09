@@ -32,17 +32,43 @@
       <el-radio-button :value="false">静态数据</el-radio-button>
       <el-radio-button :value="true">远端数据</el-radio-button>
     </el-radio-group>
-    <el-space v-if="module.options.remote" alignment="start" direction="vertical" style="margin-top: 6px">
-      <el-input v-model="module.options.remoteFunc">
-        <template #prepend> 远端方法 </template>
-      </el-input>
-      <el-input v-model="module.options.props.label">
-        <template #prepend> 标签 </template>
-      </el-input>
-      <el-input v-model="module.options.props.value">
-        <template #prepend> 值 </template>
-      </el-input>
-    </el-space>
+    <template v-if="module.options.remote">
+      <el-space alignment="start" direction="vertical" style="margin-top: 6px; margin-bottom: 6px">
+        <el-input v-model="module.options.remoteFunc">
+          <template #prepend> 远端方法 </template>
+        </el-input>
+        <el-input v-model="module.options.props.label">
+          <template #prepend> 标签 </template>
+        </el-input>
+        <el-input v-model="module.options.props.value">
+          <template #prepend> 值 </template>
+        </el-input>
+      </el-space>
+      <Draggable
+        tag="ul"
+        item-key="index"
+        ghostClass="ghost"
+        handle=".drag-item1"
+        :group="{ name: 'params' }"
+        :list="module.options.requestArgs"
+      >
+        <template #item="{ element, index }">
+          <li style="display: flex; align-items: center; margin-bottom: 5px">
+            <el-input v-model="element.value" />
+            <el-input v-model="element.label" />
+            <SvgIcon style="margin: 0 5px; cursor: move" iconClass="item" className="drag-item1" />
+            <el-button type="primary" circle @click="handleInparameterRemove(index)">
+              <SvgIcon iconClass="delete" />
+            </el-button>
+          </li>
+        </template>
+      </Draggable>
+
+      <el-button type="primary" @click="handleInparameterOption">添加入参</el-button>
+      <el-form-item label="搜索关键字" style="width: 100%; margin-top: 6px">
+        <el-input v-model="module.options.filterCode"> </el-input>
+      </el-form-item>
+    </template>
     <template v-else>
       <Draggable
         tag="ul"
@@ -67,6 +93,12 @@
 
       <el-button type="primary" @click="handleInsertOption">添加选项</el-button>
     </template>
+  </el-form-item>
+  <el-form-item label="是否分页">
+    <el-radio-group v-model="module.options.pagination">
+      <el-radio-button :value="false">否</el-radio-button>
+      <el-radio-button :value="true">是</el-radio-button>
+    </el-radio-group>
   </el-form-item>
 </template>
 
@@ -145,6 +177,13 @@
           value: `value ${index}`,
         })
       }
+      const handleInparameterOption = () => {
+        const index = _this.module.options.requestArgs.length + 1
+        _this.module.options.requestArgs.push({
+          label: `label ${index}`,
+          value: `value ${index}`,
+        })
+      }
 
       const handleOptionsRemove = (index: number) => {
         if (_this.module.type === 'grid') {
@@ -152,6 +191,9 @@
         } else {
           _this.module.options.options.splice(index, 1)
         }
+      }
+      const handleInparameterRemove = (index: number) => {
+        _this.module.options.requestArgs.splice(index, 1)
       }
 
       return {
@@ -162,6 +204,8 @@
         handleInsertColumns,
         handleOptionsRemove,
         handleInsertOption,
+        handleInparameterRemove,
+        handleInparameterOption,
         // ...toRefs(state),
       }
     },

@@ -32,7 +32,7 @@
                 <div class="config-tab" :class="{ active: configTab === 'form' }" @click="configTab = 'form'"> 表单属性 </div>
               </el-header>
               <el-main class="config-content">
-                <ElWidgetConfig v-show="configTab === 'widget'" v-model:select="widgetFormSelect" />
+                <ElWidgetConfig v-show="configTab === 'widget'" v-model:select="widgetFormSelect" :list="widgetForm.list" />
                 <ElFormConfig v-show="configTab === 'form'" v-model:config="widgetForm.config" />
               </el-main>
             </el-container>
@@ -40,49 +40,49 @@
         </el-container>
       </el-main>
 
-      <el-dialog v-model="uploadJsonVisible" title="导入JSON" :width="800">
+      <v-window v-model="uploadJsonVisible" title="导入JSON" :width="800">
         <el-alert type="info" title="JSON格式如下，直接复制生成的json覆盖此处代码点击确定即可" style="margin-bottom: 10px" />
         <CodeEditor v-model:value="jsonEg" language="json" />
         <template #footer>
           <el-button @click="() => (uploadJsonVisible = false)">取消</el-button>
           <el-button type="primary" @click="handleUploadJson">导入</el-button>
         </template>
-      </el-dialog>
+      </v-window>
 
-      <el-dialog v-model="previewVisible" title="预览" :width="800">
+      <v-window v-model="previewVisible" title="预览" :width="800">
         <generateForm ref="generateFormRef" v-if="previewVisible" v-model="form" :data="widgetForm" />
         <template #footer>
           <el-button @click="handleReset">重置</el-button>
           <el-button type="primary" @click="handleGetData">获取数据</el-button>
         </template>
 
-        <el-dialog v-model="dataJsonVisible" title="获取数据" :width="800">
+        <v-window v-model="dataJsonVisible" title="获取数据" :width="800">
           <CodeEditor :modelValue="dataJsonTemplate" v-if="dataJsonVisible" language="json" readonly />
 
           <template #footer>
             <el-button @click="() => (dataJsonVisible = false)">取消</el-button>
             <el-button type="primary" @click="handleCopyClick(dataJsonTemplate)">Copy</el-button>
           </template>
-        </el-dialog>
-      </el-dialog>
+        </v-window>
+      </v-window>
 
-      <el-dialog v-model="generateJsonVisible" title="生成JSON" :width="800">
+      <v-window v-model="generateJsonVisible" title="生成JSON" :width="800" height="80vh">
         <CodeEditor :modelValue="generateJsonTemplate" v-if="generateJsonVisible" language="json" readonly />
 
         <template #footer>
           <el-button @click="() => (generateJsonVisible = false)">取消</el-button>
           <el-button type="primary" @click="handleCopyClick(generateJsonTemplate)">Copy</el-button>
         </template>
-      </el-dialog>
+      </v-window>
 
-      <el-dialog v-model="dataCodeVisible" title="生产代码" :width="800" height="80vh">
+      <v-window v-model="dataCodeVisible" title="生产代码" :width="800" height="80vh">
         <CodeEditor :modelValue="dataCodeTemplate" v-if="dataCodeVisible" language="json" readonly />
 
         <template #footer>
           <el-button @click="() => (dataCodeVisible = false)">取消</el-button>
           <el-button type="primary" @click="handleCopyClick(dataCodeTemplate)">Copy</el-button>
         </template>
-      </el-dialog>
+      </v-window>
     </el-container>
   </div>
 </template>

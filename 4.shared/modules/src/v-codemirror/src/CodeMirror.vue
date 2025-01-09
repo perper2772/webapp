@@ -32,6 +32,7 @@
   })
   const extensions = props.dark ? [vue(), oneDark, xml(), javascript(), java()] : [vue(), xml(), javascript(), java()]
   const codeValue = ref(props.code)
+  defineOptions({ name: 'v-codemirror' })
   watch(
     () => props.code,
     (newVal, oldVal) => {

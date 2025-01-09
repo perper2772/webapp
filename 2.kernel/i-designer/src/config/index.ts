@@ -34,6 +34,67 @@ const rules: Rules = {
   type: 'any',
 }
 
+export type Control = Array<
+  | {
+      //通过内置条件控制,和`handle`二选一
+      value?: any
+      //内置的条件,可以和`value`组合使用
+      condition?:
+        | '=='
+        | '!='
+        | '<>'
+        | '>'
+        | '>='
+        | '<'
+        | '<='
+        | 'in'
+        | 'notIn'
+        | 'on'
+        | 'notOn'
+        | 'between'
+        | 'notBetween'
+        | 'empty'
+        | 'notEmpty'
+      //自定义控制条件
+      handle?: (val: any, api: Api) => boolean
+      //控制对应规则的显示,禁用,必填
+      method?: 'display' | 'disabled' | 'hidden' | 'required'
+      //控制的字段
+      rule: string[]
+    }
+  | {
+      //通过内置条件控制,和`handle`二选一
+      value?: any
+      //内置的条件,可以和`value`组合使用
+      condition?:
+        | '=='
+        | '!='
+        | '<>'
+        | '>'
+        | '>='
+        | '<'
+        | '<='
+        | 'in'
+        | 'notIn'
+        | 'on'
+        | 'notOn'
+        | 'between'
+        | 'notBetween'
+        | 'empty'
+        | 'notEmpty'
+      //自定义控制条件
+      handle?: (val: any, api: Api) => boolean
+      //控制的规则
+      rule: Rule[]
+      //条件达成时,将`rule`添加到对应字段后面
+      append?: string
+      //条件达成时,将`rule`添加到对应字段前面
+      prepend?: string
+      //条件达成时,将`rule`添加到对应字段的子级, 不配置`append`和`prepend`时,默认当前规则
+      child?: boolean
+    }
+>
+
 export const widgetForm: WidgetForm = {
   list: [],
   config: {
@@ -67,6 +128,16 @@ export const basicComponents = [
       disabled: false,
       clearable: false,
       readonly: false,
+      //需要保存的配置项,初始化时将这部分挂载到module.options
+      required: false,
+      size: 'default',
+      labelwidth: '0',
+      style: '',
+      eventList: [
+        { type: 'focus', function: '' },
+        { type: 'change', function: '' },
+        { type: 'blur', function: '' },
+      ],
       rules,
       event: {},
     },
@@ -125,6 +196,11 @@ export const basicComponents = [
       controls: true,
       disabled: false,
       readonly: false,
+      required: false,
+      size: 'default',
+      labelwidth: '0',
+      style: '',
+      options: [],
       rules,
       event: {},
     },
@@ -139,7 +215,7 @@ export const basicComponents = [
       inline: true,
       remote: false,
       showLabel: false,
-      remoteFunc: 'https://raw.githubusercontent.com/fuchengwei/vue-form-create/master/mock/mock.json',
+      remoteFunc: null,
       options: [
         {
           value: 'Option',
@@ -154,12 +230,16 @@ export const basicComponents = [
           label: 'Option 3',
         },
       ],
-      remoteOptions: [],
+      required: false,
+      placeholder: '',
+      disabled: false,
+      size: 'default',
+      labelwidth: '0',
+      style: '',
       props: {
         value: 'value',
         label: 'label',
       },
-      disabled: false,
       rules,
       event: {},
     },
@@ -174,7 +254,7 @@ export const basicComponents = [
       inline: true,
       remote: false,
       showLabel: false,
-      remoteFunc: 'https://raw.githubusercontent.com/fuchengwei/vue-form-create/master/mock/mock.json',
+      remoteFunc: '',
       options: [
         {
           label: 'label 1',
@@ -195,6 +275,13 @@ export const basicComponents = [
         label: 'label',
       },
       disabled: false,
+      //需要保存的配置项,初始化时将这部分挂载到module.options
+      required: false,
+      placeholder: '',
+      size: 'default',
+      labelwidth: '0',
+      style: '',
+      controls: false,
       rules,
       event: {},
     },
@@ -213,6 +300,13 @@ export const basicComponents = [
       editable: true,
       clearable: true,
       disabled: false,
+      required: false,
+      dataType: 'string',
+      pattern: '',
+      size: 'default',
+      labelwidth: '0',
+      style: '',
+      controls: false,
       rules,
       event: {},
     },
@@ -232,6 +326,12 @@ export const basicComponents = [
       editable: true,
       clearable: true,
       disabled: false,
+      required: false,
+      dataType: 'string',
+      pattern: '',
+      size: 'default',
+      labelwidth: '',
+      style: '',
       rules,
       event: {},
     },
@@ -286,23 +386,10 @@ export const basicComponents = [
         label: 'label',
         value: 'value',
       },
-      options: [
-        {
-          label: 'Option 1',
-          value: 'Option 1',
-        },
-        {
-          label: 'Option 2',
-          value: 'Option 2',
-        },
-        {
-          label: 'Option 3',
-          value: 'Option 3',
-        },
-      ],
-
+      options: [{ label: 'lable 1', value: 'value 1' }],
+      params: [{ label: 'label1', value: 'value1' }],
       remoteOptions: [],
-      remoteFunc: 'https://raw.githubusercontent.com/fuchengwei/vue-form-create/master/mock/mock.json',
+      remoteFunc: null,
       rules,
       event: {},
     },
@@ -355,8 +442,8 @@ export const basicComponents = [
       remote: false,
       options: [
         {
-          label: 'label 1',
-          value: 'value 1',
+          label: 'label',
+          value: 'value',
         },
       ],
       props: {
@@ -364,6 +451,8 @@ export const basicComponents = [
         label: 'label',
       },
       disabled: false,
+      pagination: false,
+      pagination: false,
       rules,
       event: {},
       required: false,
@@ -373,6 +462,12 @@ export const basicComponents = [
       style: '',
       fields: ['value', 'label'],
       remoteFunc: null,
+      requestArgs: [
+        {
+          label: 'label',
+          value: 'value',
+        },
+      ],
       columns: [
         {
           label: 'label',
@@ -435,14 +530,14 @@ export const advanceComponents = [
       disabled: false,
       clearable: false,
       filterable: false,
-      remote: true,
+      remote: false,
       remoteOptions: [],
       props: {
         label: 'label',
         value: 'value',
         children: 'children',
       },
-      remoteFunc: 'https://raw.githubusercontent.com/fuchengwei/vue-form-create/master/mock/mock.json',
+      remoteFunc: '',
       rules,
     },
   },

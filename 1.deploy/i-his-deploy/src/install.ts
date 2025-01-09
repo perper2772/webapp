@@ -6,9 +6,9 @@ import directives from '@e-hit/shared--directives'
 import { useIContext, useISystem, useIBdp, useEventBus, useMicroApp } from '@e-hit/shared--installs'
 import VModule from '@e-hit/shared--modules'
 // import '@e-hit/shared--modules/lib/style.css'
-import Http from './utils/http'
 //基础路由
 import router from './router/index.js'
+import { http } from '@e-hit/shared--utils'
 
 export default (app: any) => {
   //事件总线
@@ -30,6 +30,6 @@ export default (app: any) => {
   //注册路由
   app.use(router)
   app.use(useMicroApp)
-  app.config.globalProperties.$http = Http
+  app.config.globalProperties.$http = http
   // app.use(useHttp)
 }

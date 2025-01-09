@@ -29,26 +29,7 @@
     setup(props, context) {
       const { proxy } = getCurrentInstance()
       const _this = proxy
-      const initConfig = {
-        //需要保存的配置项,初始化时将这部分挂载到module.options
-        defaultValue: 0,
-        required: false,
-        dataType: 'string',
-        pattern: '',
-        placeholder: '',
-        disabled: false,
-        size: 'default',
-        rules: {},
-        labelwidth: '0',
-        style: '',
-        controls: true,
-      }
 
-      const Initializer = function () {
-        if (_this.module.options) {
-          _this.module.options = merge(initConfig, _this.module.options) //Object.assign(_this.options,_this.module.options)
-        }
-      }
       const focus = () => {
         eval(_this.module.options.event['focus'])
       }
@@ -58,7 +39,6 @@
       const blur = () => {
         eval(_this.module.options.event['blur'])
       }
-      Initializer()
 
       return {
         focus,

@@ -9,13 +9,14 @@ import { VTitle } from './src/v-title'
 import { VTable } from './src/v-table'
 import { VIcon, VIconOption } from './src/v-icon'
 import { VMain } from './src/v-main'
-import { VForm } from './src/v-form'
+import { VForm, VFormItem } from './src/v-form'
 import { VWindow } from './src/v-window'
 import { VSelect, VDictRadio, VDictionary } from './src/v-select'
 import { VOverlay } from './src/overlay'
 import { VCalc } from './src/v-calc'
 import { VTabs, VTabsPane } from './src/v-tabs'
 import { VunivForm, VunivFormItem } from './src/vunivForm'
+import { VCodeMirror } from './src/v-codemirror'
 
 export default [
   VCard,
@@ -29,6 +30,7 @@ export default [
   VTitle,
   VTable,
   VForm,
+  VFormItem,
   VWindow,
   VSelect,
   VOverlay,
@@ -39,4 +41,5 @@ export default [
   VDictionary,
   VDictRadio,
   VDictionary,
+  VCodeMirror,
 ] as Plugin[]
