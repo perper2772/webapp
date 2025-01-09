@@ -49,7 +49,7 @@ export class baseHttp {
     },
     transformRequest: [
       function transformRequest(data, headers) {
-        return qs.stringify(data)
+        return Qs.stringify(data)
       },
     ],
   }

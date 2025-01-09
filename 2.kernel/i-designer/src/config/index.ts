@@ -288,21 +288,31 @@ export const basicComponents = [
       },
       options: [
         {
-          label: 'Option 1',
-          value: 'Option 1',
+          label: 'lable 1',
+          value: 'value 1',
         },
         {
-          label: 'Option 2',
-          value: 'Option 2',
+          label: 'lable 2',
+          value: 'value 2',
         },
         {
-          label: 'Option 3',
-          value: 'Option 3',
+          label: 'lable 3',
+          value: 'value 3',
         },
       ],
-
-      remoteOptions: [],
-      remoteFunc: 'https://raw.githubusercontent.com/fuchengwei/vue-form-create/master/mock/mock.json',
+      params:[
+        {
+          label:'label1',
+          value:'value1'
+        },
+        {
+          label:'label2',
+          value:'value2'
+        }
+      ],
+      remoteOptions: [
+      ],
+      remoteFunc: null,
       rules,
       event: {},
     },
@@ -364,6 +374,7 @@ export const basicComponents = [
         label: 'label',
       },
       disabled: false,
+      pagination:false,
       rules,
       event: {},
       required: false,
@@ -373,6 +384,16 @@ export const basicComponents = [
       style: '',
       fields: ['value', 'label'],
       remoteFunc: null,
+      requestArgs:[
+        {
+          label:'label1',
+          value:'value1'
+        },
+        {
+          label:'label2',
+          value:'value2'
+        }
+      ],
       columns: [
         {
           label: 'label',
