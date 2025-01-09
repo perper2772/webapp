@@ -4,15 +4,37 @@
       <el-radio-button :value="false">静态数据</el-radio-button>
       <el-radio-button :value="true">远端数据</el-radio-button>
     </el-radio-group>
-    <el-space v-if="module.options.remote" alignment="start" direction="vertical" style="margin-top: 6px">
-      <el-input v-model="module.options.remoteFunc">
-        <template #prepend> 远端方法 </template>
-      </el-input>
-      <el-input v-model="module.options.props.label">
-        <template #prepend> 标签 </template>
-      </el-input>
-      <el-input v-model="module.options.props.value"> <template #prepend> 值 </template></el-input>
-    </el-space>
+    <template v-if="module.options.remote">
+      <el-space alignment="start" direction="vertical" style="margin-top: 6px">
+        <el-input v-model="module.options.remoteFunc">
+          <template #prepend> 远端方法 </template>
+        </el-input>
+        <el-input v-model="module.options.props.label">
+          <template #prepend> 标签 </template>
+        </el-input>
+        <el-input v-model="module.options.props.value"> <template #prepend> 值 </template></el-input>
+      </el-space>
+      <Draggable
+        tag="ul"
+        item-key="index"
+        ghostClass="ghost"
+        handle=".drag-item1"
+        :group="{ name: 'params' }"
+        :list="module.options.params"
+      >
+        <template #item="{ element, index }">
+          <li style="display: flex; align-items: center; margin-bottom: 5px">
+            <el-input v-model="element.value" />
+            <el-input v-model="element.label" />
+            <SvgIcon style="margin: 0 5px; cursor: move" iconClass="item" className="drag-item1" />
+            <el-button type="primary" circle @click="handleInparameterRemove(index)">
+              <SvgIcon iconClass="delete" />
+            </el-button>
+          </li>
+        </template>
+      </Draggable>
+      <el-button type="primary" @click="handleInparameterOption">添加入参</el-button>
+    </template>
     <template v-else>
       <template v-if="module.type === 'radio' || (module.type === 'select' && !module.options.multiple)">
         <el-radio-group v-model="module.options.defaultValue" style="margin-top: 8px">
@@ -27,19 +49,8 @@
             <template #item="{ element, index }">
               <div style="display: flex; align-items: center; margin-bottom: 5px">
                 <el-radio :value="element.value" style="margin-right: 0px; margin-bottom: 0">
-                  <el-input
-                    :style="{
-                      width: module.options.showLabel ? '90px' : '180px',
-                    }"
-                    v-model="element.value"
-                  />
-                  <el-input
-                    v-if="module.options.showLabel"
-                    :style="{
-                      width: '90px',
-                    }"
-                    v-model="element.label"
-                  />
+                  <el-input style="width: 50%; margin-right: 5px" v-model="element.value" />
+                  <el-input style="width: 50%" v-model="element.label" />
                 </el-radio>
                 <SvgIcon style="margin: 0 5px; cursor: move" iconClass="item" className="drag-item" />
                 <el-button type="primary" circle @click="handleOptionsRemove(index)">
@@ -135,10 +146,21 @@
           value: `value ${index}`,
         })
       }
-
+      const handleInparameterOption = () => {
+        const index = _this.module.options.params.length + 1
+        _this.module.options.params.push({
+          label: `label ${index}`,
+          value: `value ${index}`,
+        })
+      }
+      const handleInparameterRemove = (index: number) => {
+        _this.module.options.params.splice(index, 1)
+      }
       return {
         handleOptionsRemove,
         handleInsertOption,
+        handleInparameterOption,
+        handleInparameterRemove,
         ...toRefs(state),
       }
     },

@@ -12,7 +12,7 @@ import { useComponents } from './useComponents'
 
 // 基于element-plus二次封装基础组件
 import svmp from '@e-hit/shared--modules'
-// import svmp from '../../../shared/modules/dist/svmp.es.js'
+import '@e-hit/shared--modules/lib/style.css'
 // import svmps from 'svmp'
 // import '../../public/css/index.css'
 

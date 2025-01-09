@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-30 10:00:35
+ * @LastEditTime: 2025-01-07 16:32:36
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -19,6 +19,17 @@
         <div ref="refCanvasContainer" class="canvas-container"></div>
 
         <!-- 公共组件 -->
+        <!-- 光标 -->
+        <div class="editor-cursor cursor-animation"></div>
+
+        <!-- 页眉，页脚操作区框 -->
+        <div class="editor-zone">
+          <!-- <span class="info">页眉</span>
+          <span class="line"></span> -->
+        </div>
+
+        <!-- 页眉，页脚操作提示文字 -->
+        <span class="editor-handle-info fs-px-13 p-all-5 br-all-4"></span>
       </div>
     </div>
 
@@ -28,15 +39,34 @@
       @updateFullScreen="getUpdateFullScreen"
       @updateEditorScale="getUpdateEditorScale"
     />
+    <!-- 弹出框 -->
+    <Elastic
+      :visible="state.PopUp.visible"
+      :width="state.PopUp.width"
+      :height="state.PopUp.height"
+      :button="state.PopUp.button"
+      :buttonText="state.PopUp.buttonText"
+    >
+      <template v-slot:header> {{ state.PopUp.title }} </template>
+      <div>1</div>
+    </Elastic>
+    <!-- 下拉框 -->
+    <DropDownBox
+      :modelValue="state.dropDownBoxData.modelValue"
+      :data="state.dropDownBoxData.data"
+      :mousePosition="state.dropDownBoxData.mousePosition"
+    >
+    </DropDownBox>
   </div>
 </template>
 
 <script setup lang="ts">
-  import { nextTick, Ref, ref, watch } from 'vue'
+  import { nextTick, Ref, ref, watch, defineAsyncComponent, reactive } from 'vue'
   import '../assets/font/iconfont'
   import EditorToolBar from '../components/bar/EditorToolBar.vue'
   import EditorBottomBar from '../components/bar/EditorBottomBar.vue'
   import { editorOption } from '../dataset/constant/Editor'
+  import { popUp, dropDownBoxs } from '../dataset/constant/PopupData'
   // import { IEditorConfig } from '../interface/IEditor'
   import { IconClass } from '../dataset/enum/IconClass'
   import EditorInstance from './Index'
@@ -44,6 +74,8 @@
   //模拟后端返回来传到当前组件的文书数据(即为调用该组件父组件穿过的props值)
   import { tmplJson } from '../dataset/mock/tmplJson'
 
+  const DropDownBox = defineAsyncComponent(() => import('../components/popUpBox/DropDownBox.vue'))
+  const Elastic = defineAsyncComponent(() => import('../components/popUpBox/Elastic.vue'))
   /**
    * 父组件值
    */
@@ -57,7 +89,6 @@
       default: '',
     },
   })
-  console.log('----------进入到编辑器页面')
 
   /**
    * 初始化数据
@@ -65,6 +96,12 @@
   let refCanvasContainer: Ref<HTMLDivElement | null> = ref(null),
     refEditMain: Ref<HTMLDivElement | null> = ref(null),
     tmplData: Ref<any> = ref({})
+
+  //下拉框 弹出框数据
+  const state = reactive({
+    dropDownBoxData: dropDownBoxs,
+    PopUp: popUp,
+  })
 
   /**
    * 监听器
@@ -100,6 +137,7 @@
       refEditMain.value!.classList.add(IconClass.EXIT_FULL_SCREEN)
     }
   }
+
   // 放大缩小编辑器
   const getUpdateEditorScale = (val: number) => {
     tmplData.value.scale = val
@@ -117,7 +155,8 @@
 
   const getEditor = () => {
     let container: HTMLDivElement = refCanvasContainer.value!
-    return EditorInstance(container, tmplData.value, false)
+    let saveData = EditorInstance(container, tmplData.value, false).getCanvasData()
+    return saveData
   }
 
   // 暴露子组件的方法
@@ -142,6 +181,7 @@
 
   .canvas-editor-main {
     border: 1px solid var(--whiteBlue);
+    position: relative;
   }
 
   .editor-main {
@@ -162,9 +202,62 @@
     height: 100%;
     animation: zoomIn 0.2s ease-out;
     z-index: 99999999;
-    background-color: #fff;
+    background-color: var(--white);
   }
   .exitFullScreen {
     animation: zoomOut 0.2s ease-out;
+  }
+  .editor-cursor {
+    width: 2px;
+    height: 20px;
+    left: 305px;
+    top: 146px;
+    position: absolute;
+    outline: none;
+    background-color: var(--black);
+    pointer-events: none;
+    &.cursor-animation {
+      animation-duration: 1s;
+      animation-iteration-count: infinite;
+      animation-name: cursorAnimation;
+    }
+  }
+  .editor-zone {
+    .line {
+      position: absolute;
+      top: 30px;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      border-top: 1px dashed var(--jetBlack);
+    }
+    .info {
+      font-size: 14px;
+      background: var(--whiteBlue);
+      padding: 0 10px;
+      position: absolute;
+      top: 30px;
+      left: 5px;
+    }
+  }
+  .editor-handle-info {
+    color: var(--white);
+    background-color: var(--black);
+    min-width: 88px;
+    display: none;
+    align-items: center;
+    height: 30px;
+    white-space: nowrap;
+    position: fixed;
+    opacity: 0.9;
+    padding: 0 5px;
+    border-radius: 4px;
+    z-index: 9;
+    transition: all 0.3s;
+    outline: none;
+    user-select: none;
+    pointer-events: none;
+    transform: translate(5px, 5px);
+    box-shadow: 0 2px 4px var(--darkgray);
   }
 </style>

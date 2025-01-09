@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-01-03 16:46:28
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-01-06 17:41:47
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -81,6 +81,26 @@ export class ComputeRowList {
       if (element.type && element.type === ElementType.TABLE) {
         element.height = element.columnHeights.reduce((acc: number, currVal: number) => acc + currVal, 0)
         element.width = element.columnWidths.reduce((acc: number, currVal: number) => acc + currVal, 0)
+        for (let i = 0; i < element.trArr!.length; i++) {
+          for (let j = 0; j < element.trArr[i].length; j++) {
+            //计算当前单元格宽度
+            let drawMergedCells = this.drawMergedCell(i, j, element.mergedCells) as number[]
+            let mergedWidth = 0
+            if (drawMergedCells) {
+              const [mergeCols, mergeRows] = drawMergedCells // 合并的单元格
+              mergedWidth = element.columnWidths.slice(j, j + mergeRows + 1).reduce((acc: any, currVal: any) => acc + currVal, 0)
+            } else {
+              mergedWidth = element.columnWidths[j]
+            }
+            //
+            element.trArr[i][j].rowList = []
+            this.computedRowData({
+              innerWidth: mergedWidth,
+              elementList: element.trArr[i][j].tdVal,
+              rowList: element.trArr[i][j].rowList,
+            })
+          }
+        }
       }
 
       // 如果下一个元素是上标或者小标，需要先测量出宽度，与附着在当前的这个元素在同一行能不能一起放下，放不下，连同当前元素放到下一行
@@ -148,5 +168,14 @@ export class ComputeRowList {
         }
       }
     }
+  }
+  // 判断是否是合并单元格
+  private drawMergedCell(row: number, col: number, mergedCells: any) {
+    for (const [rowStart, colStart, rowEnd, colEnd] of mergedCells) {
+      if (row == rowStart && col == colStart) {
+        return [rowEnd, colEnd] //是合并单元格
+      }
+    }
+    return false
   }
 }

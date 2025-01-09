@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-03 18:27:34
+ * @LastEditTime: 2025-01-07 18:52:04
  * @FilePath: \webapp\2.kernel\i-editor\src\core\position\Position.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -11,7 +11,7 @@ import Editor from '../Editor'
 import { Size } from '../frame/Size'
 import { IElementList, IRowList } from '../../interface/IElementList'
 import { IEditorOption } from '../../interface/IEditor'
-import { IPaperOption } from '../../interface/IPaperConfig'
+import { ICurrentPaper, IPaperOption } from '../../interface/IPaperConfig'
 import { IPosition } from '../../interface/IPosition'
 import { EditorZone } from '../../dataset/enum/Editor'
 
@@ -95,5 +95,88 @@ export class Position {
       position.footerOffsetY = height - margin.marginBottom!
     }
     return position
+  }
+
+  /**
+   * 将相对于浏览器窗口的坐标转换成相对于页面canvas
+   * */
+  public toCanvas(e: any, canvas: HTMLCanvasElement) {
+    let { left, top } = canvas.getBoundingClientRect()
+    if (e.type == 'mousedown') {
+      console.log(11111111111111, e, canvas.getBoundingClientRect())
+    }
+    return {
+      x: e.clientX - left,
+      y: e.clientY - top,
+    }
+  }
+
+  /**
+   * 获取坐标所在的元素的位置
+   */
+  public getCursorPosition(x: number, y: number, page: number, isPrecise: boolean = true) {
+    // 判断光标触发的区域是在页眉，正文，还是页脚，默认状态下赋予正文
+    // 1、如果y值小于页眉加上边距的和，触发区域一定在页眉; 如果大于页眉加上边距的和，但是差小于默认行高值的一半，认为是触发的页眉
+    // 2、如果y值大于页眉加上边距加正文的和，触发区域一定在页脚; 如果大于页眉加上边距加正文的和，但是差大于默认行高值的一半，认为是触发的页脚
+    // 3、除以上2种情况，则认为触发的正文
+    let zone: string = EditorZone.BODY,
+      pos: IPosition = this.startPosition(),
+      editorOption: IEditorOption = this.size.getScaleEditorOption(),
+      currentPaper: ICurrentPaper = editorOption.currentPaper!,
+      elementList: IElementList = this.elementList,
+      rowList: IRowList[] = elementList.body?.rowList!,
+      diffNum: number = editorOption.defaultFontlineHeight! / 2,
+      headerZoneSize: number = pos.headerHeight + pos.headerOffsetY,
+      footerZoneSize: number = pos.footerOffsetY,
+      startY: number = pos.bodyOffsetY, // 光标开始算的起点位置，默认为正文的起点
+      curRow: IRowList = {}, // 精准到那一行
+      precise: boolean = !!isPrecise // 鼠标光标是否精准定位到某个元素
+
+    if (y <= headerZoneSize || y - headerZoneSize < diffNum) {
+      zone = EditorZone.HEADER
+      rowList = elementList.header?.rowList!
+      startY = pos.headerOffsetY
+    }
+    if (y > footerZoneSize && y - footerZoneSize > diffNum && y <= currentPaper.height!) {
+      zone = EditorZone.FOOTER
+      rowList = elementList.footer?.rowList!
+      startY = pos.footerOffsetY
+    }
+
+    // 查找鼠标光标精准到那一个元素的后面
+    if (precise) {
+      for (let i: number = 0; i < rowList.length; i++) {
+        let itemRow: IRowList = rowList[i]
+        startY += itemRow.height! + itemRow.descent! + (i > 0 ? itemRow.ascent! : 0)
+
+        // 没有超过某一行， 判断是不是再行的范围之内
+        // if(startY <= y && y <= ){
+
+        // }
+
+        // 超过触发行的位置，判断超过当前行多少，如果小于当前行的下降距离，则取当前行， 超过当前行的下降距离， 取下一行作为当前行
+        if (startY > y) {
+          curRow = startY - y <= itemRow.descent! ? itemRow : rowList[i + 1]
+          break
+        }
+
+        // 如果查找到最后一行，没有查到，直接默认最后一行为当前行
+        if (i === rowList.length - 1 && startY <= y) {
+          curRow = rowList[rowList.length - 1]
+        }
+        // if (i === 5) {
+        //   break;
+        // }
+        // console.log(i);
+      }
+      console.log(3333, y, startY, curRow)
+    }
+
+    return {
+      x,
+      y: currentPaper.height! * page + editorOption.pageGap! * page + y,
+      page,
+      zone,
+    }
   }
 }

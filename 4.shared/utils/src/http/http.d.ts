@@ -24,6 +24,10 @@ export interface AutoConfig extends InternalAxiosRequestConfig {
   autoResponse?: (data: Function) => void
 }
 
+export interface AutoInternalAxiosRequestConfig extends InternalAxiosRequestConfig {
+  clearRequest: Boolean
+}
+
 export interface ErrorCodes {
   [k: number]: string
 }

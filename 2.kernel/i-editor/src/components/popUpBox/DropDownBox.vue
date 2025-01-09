@@ -2,12 +2,18 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-27 17:36:58
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-02 14:25:40
+ * @LastEditTime: 2025-01-06 16:34:10
  * @FilePath: \webapp\2.kernel\i-editor\src\components\popUpBox\DropDownBox.vue
  * @Description: 下拉框封装
 -->
 <template>
-  <div class="DropDownBox" :style="computedStyle" @mouseleave="DropDownMouseleave()" @mouseenter="DropDownMouseenter()">
+  <div
+    class="DropDownBox"
+    v-if="state.modelValue"
+    :style="computedStyle"
+    @mouseleave="DropDownMouseleave()"
+    @mouseenter="DropDownMouseenter()"
+  >
     <div
       v-for="(item, index) in state.data"
       :key="index"
@@ -30,6 +36,10 @@
     (e: 'DropDownBox', flag?: any): void
   }>()
   const props = defineProps({
+    modelValue: {
+      type: Boolean,
+      default: false,
+    },
     data: {
       type: Array,
       default: () => [],
@@ -58,10 +68,6 @@
       type: Object,
       default: () => ({}),
     },
-    position: {
-      type: String,
-      default: 'element', // "element" 或 "mouse"
-    },
     mousePosition: {
       type: Object,
       default: () => ({ x: 0, y: 0, left: 0, bottom: 0 }),
@@ -75,11 +81,18 @@
   const state = reactive({
     data: [] as any[],
     border: {},
+    modelValue: false,
   })
   const DropDownMouseleave = () => {
+    setTimeout(() => {
+      state.modelValue = false
+    }, 10)
     emit('DropDownBox', false) //鼠标移出
   }
   const DropDownMouseenter = () => {
+    setTimeout(() => {
+      state.modelValue = true
+    }, 10)
     emit('DropDownBox', true) //鼠标移入
   }
   const computedStyle: any = computed(() => {
@@ -126,7 +139,18 @@
       immediate: true,
     }
   )
-
+  watch(
+    () => props.modelValue,
+    (newVal) => {
+      setTimeout(() => {
+        state.modelValue = newVal
+      }, 10)
+    },
+    {
+      deep: true,
+      immediate: true,
+    }
+  )
   const handleClick = (item: any) => {}
 </script>
 

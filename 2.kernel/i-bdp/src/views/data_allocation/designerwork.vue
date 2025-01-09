@@ -27,7 +27,7 @@
   import { reactive, ref, getCurrentInstance, onMounted, nextTick } from 'vue'
   import designForm from '../../../../i-designer/src/design/DesignForm.vue'
 
-  import { GET_LOGON } from '@e-hit/shared--utils'
+  import { GET_LOGON, message } from '@e-hit/shared--utils'
 
   const designFormRef = ref()
 
@@ -99,7 +99,7 @@
   // 弹框表格数据
   const saveData = () => {
     // console.log(designFormRef.value)
-    // const Json = designFormRef.value.getJson()
+    const Json = designFormRef.value.getJson()
     const list = formData(Json)
 
     state.loading = true
@@ -110,6 +110,7 @@
       .then((res) => {
         if (res.code == 'KZ0000') {
           //
+          message(res.message, 'success')
         }
       })
       .finally(() => {

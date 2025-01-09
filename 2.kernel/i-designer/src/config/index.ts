@@ -34,6 +34,67 @@ const rules: Rules = {
   type: 'any',
 }
 
+export type Control = Array<
+  | {
+      //通过内置条件控制,和`handle`二选一
+      value?: any
+      //内置的条件,可以和`value`组合使用
+      condition?:
+        | '=='
+        | '!='
+        | '<>'
+        | '>'
+        | '>='
+        | '<'
+        | '<='
+        | 'in'
+        | 'notIn'
+        | 'on'
+        | 'notOn'
+        | 'between'
+        | 'notBetween'
+        | 'empty'
+        | 'notEmpty'
+      //自定义控制条件
+      handle?: (val: any, api: Api) => boolean
+      //控制对应规则的显示,禁用,必填
+      method?: 'display' | 'disabled' | 'hidden' | 'required'
+      //控制的字段
+      rule: string[]
+    }
+  | {
+      //通过内置条件控制,和`handle`二选一
+      value?: any
+      //内置的条件,可以和`value`组合使用
+      condition?:
+        | '=='
+        | '!='
+        | '<>'
+        | '>'
+        | '>='
+        | '<'
+        | '<='
+        | 'in'
+        | 'notIn'
+        | 'on'
+        | 'notOn'
+        | 'between'
+        | 'notBetween'
+        | 'empty'
+        | 'notEmpty'
+      //自定义控制条件
+      handle?: (val: any, api: Api) => boolean
+      //控制的规则
+      rule: Rule[]
+      //条件达成时,将`rule`添加到对应字段后面
+      append?: string
+      //条件达成时,将`rule`添加到对应字段前面
+      prepend?: string
+      //条件达成时,将`rule`添加到对应字段的子级, 不配置`append`和`prepend`时,默认当前规则
+      child?: boolean
+    }
+>
+
 export const widgetForm: WidgetForm = {
   list: [],
   config: {
@@ -288,21 +349,30 @@ export const basicComponents = [
       },
       options: [
         {
-          label: 'Option 1',
-          value: 'Option 1',
+          label: 'lable 1',
+          value: 'value 1',
         },
         {
-          label: 'Option 2',
-          value: 'Option 2',
+          label: 'lable 2',
+          value: 'value 2',
         },
         {
-          label: 'Option 3',
-          value: 'Option 3',
+          label: 'lable 3',
+          value: 'value 3',
         },
       ],
-
+      params: [
+        {
+          label: 'label1',
+          value: 'value1',
+        },
+        {
+          label: 'label2',
+          value: 'value2',
+        },
+      ],
       remoteOptions: [],
-      remoteFunc: 'https://raw.githubusercontent.com/fuchengwei/vue-form-create/master/mock/mock.json',
+      remoteFunc: null,
       rules,
       event: {},
     },
@@ -364,6 +434,7 @@ export const basicComponents = [
         label: 'label',
       },
       disabled: false,
+      pagination: false,
       rules,
       event: {},
       required: false,
@@ -373,6 +444,16 @@ export const basicComponents = [
       style: '',
       fields: ['value', 'label'],
       remoteFunc: null,
+      requestArgs: [
+        {
+          label: 'label1',
+          value: 'value1',
+        },
+        {
+          label: 'label2',
+          value: 'value2',
+        },
+      ],
       columns: [
         {
           label: 'label',
@@ -444,6 +525,14 @@ export const advanceComponents = [
       },
       remoteFunc: 'https://raw.githubusercontent.com/fuchengwei/vue-form-create/master/mock/mock.json',
       rules,
+    },
+  },
+  {
+    label: '富文本编辑器',
+    type: 'editor',
+    modulePath: 'v_editor.vue',
+    options: {
+      defaultValue: 'This is a editor',
     },
   },
 ]

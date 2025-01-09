@@ -32,6 +32,7 @@
               <div class="v-err-msg-footer">
                 <div @click.stop="onClearMsg">清空</div>
               </div>
+              <div class="v-window-resizable" @pointerdown="MakeResizable"></div>
             </div>
           </template>
           <template v-else>
@@ -126,6 +127,61 @@
       startTimer()
     }
   )
+
+  const MakeResizable = (e: any) => {
+    var eve = e || window.event
+    var pointerId = e.pointerId
+    const dragbar = e.target
+    const CtlEl: any = messageRef.value
+    if (typeof dragbar.setPointerCapture != 'undefined') {
+      //SetCapture捕捉鼠标到指定的元素
+      //dragAry.setCapture();
+      dragbar.setPointerCapture(pointerId)
+    }
+    if (typeof dragbar.setPointerCapture != 'undefined') {
+      //SetCapture捕捉鼠标到指定的元素
+      //dragAry.setCapture();
+      dragbar.setPointerCapture(pointerId)
+    }
+    let ElPos = {
+      __point_s_x__: e.clientX, //点击鼠标时储存x轴
+      __point_s_y__: e.clientY, //点击鼠标时储存y轴
+      __e_rect_x__: CtlEl.offsetLeft,
+      __e_rect_y__: CtlEl.offsetTop,
+      __e_rect_w__: CtlEl.offsetWidth,
+      __e_rect_h__: CtlEl.offsetHeight,
+    }
+    document.onmousemove = function (e) {
+      var e = e || window.event
+      if (e.preventDefault) {
+        e.preventDefault()
+      }
+      const CtlEl: any = messageRef.value
+      var iE = e
+      if (iE.clientY == 0) {
+        //向左移动
+        messageRef.value!.style.width = ElPos.__e_rect_w__ + (iE.clientX - ElPos.__point_s_x__) + 'px'
+      } else if (iE.clientX == 0) {
+        //向右移动
+        messageRef.value!.style.height = ElPos.__e_rect_h__ + (iE.clientY - ElPos.__point_s_y__) + 'px'
+      } else if (iE.clientY != 0 && iE.clientX != 0) {
+        //同时移动
+        messageRef.value!.style.width = ElPos.__e_rect_w__ + (iE.clientX - ElPos.__point_s_x__) + 'px'
+        messageRef.value!.style.height = ElPos.__e_rect_h__ + (iE.clientY - ElPos.__point_s_y__) + 'px'
+      }
+      // if (typeof props.onresize == 'function') {
+      //   props.onresize(CtlEl.offsetWidth, CtlEl.offsetHeight)
+      // }
+    }
+    document.onmouseup = function (e) {
+      //当鼠标弹起来的时候不再移动
+      this.onmousemove = null
+      //修复低版本ie bug
+      if (typeof dragbar.releasePointerCapture != 'undefined') {
+        dragbar.releasePointerCapture(pointerId)
+      }
+    }
+  }
 
   useEventListener(document, 'keydown', keydown)
 
