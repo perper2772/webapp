@@ -23,14 +23,14 @@
       :data="module.options.options"
       :disabled="module.options.disabled"
       :columns="module.options.columns"
-       :pagination="module.options.pagination"
+      :pagination="module.options.pagination"
       @rowDblclick="rowDblclick"
     />
   </template>
 </template>
 
 <script>
-  import { computed, defineComponent, getCurrentInstance,onMounted} from 'vue'
+  import { computed, defineComponent, getCurrentInstance, onMounted } from 'vue'
   import merge from 'deepmerge'
   export default defineComponent({
     name: 'v_combogrid',
@@ -58,20 +58,20 @@
       const rowDblclick = (row, column, event, close) => {
         eval(_this.module.options.event['rowDblclick'])
       }
-      const aryToObj=((ary)=>{
-         const resultObject = {};
-         ary.forEach(item => {
-          const key = item.label.replace(/\s+/g, '');
-             resultObject[key] = item.value;
-         });
+      const aryToObj = (ary) => {
+        const resultObject = {}
+        ary.forEach((item) => {
+          const key = item.label.replace(/\s+/g, '')
+          resultObject[key] = item.value
+        })
         return resultObject
-      })
+      }
       return {
         focus,
         change,
         blur,
         rowDblclick,
-        aryToObj
+        aryToObj,
         // ...toRefs(state),
       }
     },

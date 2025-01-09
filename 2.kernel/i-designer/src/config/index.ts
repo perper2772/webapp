@@ -452,6 +452,7 @@ export const basicComponents = [
       },
       disabled: false,
       pagination: false,
+      pagination: false,
       rules,
       event: {},
       required: false,
