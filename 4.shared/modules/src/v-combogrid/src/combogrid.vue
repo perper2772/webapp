@@ -249,7 +249,7 @@
 
     // 如果有过滤字段，将过滤字段加入请求参数
     if (props.filterCode) {
-      params.pageSize[props.filterCode] = state.modelValue
+      params[props.filterCode] = state.modelValue
     }
 
     state.loading = true
