@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-06 13:10:22
+ * @LastEditTime: 2025-01-09 17:57:12
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawText.ts
  * @Description: 绘制文字信息
  */
@@ -40,9 +40,9 @@ export class DrawText {
       ctx.fillStyle = item.backgroundColor
       ctx.fillRect(
         renderWidth,
-        renderHeight - rowList.height - rowList.ascent,
+        renderHeight - rowList.height - rowList.ascent / 2,
         item.metrics.width,
-        rowList.height + rowList.ascent + rowList.descent
+        rowList.height + rowList.ascent
       )
       // ctx.restore()
     }

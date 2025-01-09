@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-07 14:13:28
+ * @LastEditors: actor
+ * @LastEditTime: 2025-01-09 16:18:58
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\enum\ElementType.ts
  * @Description: 绘制canvas节点的类型
  */
@@ -30,6 +30,7 @@ export enum ElementType {
   EDIT = 'edit', // 编辑
   CONTROL = 'control', // 功能控件
   EXPRESSION = 'expression', // 表达式（例如体温单， 月经史等之类的）
+  PH_SYMBOL = 'phSymbol', // 占位符号， 例如：控件的{ }等
 }
 
 export enum Component {
@@ -50,6 +51,7 @@ export enum textAlign {
   END = 'end', // 两端对齐
   SPACE_AROUND = 'spaceAround', // 分散对齐
 }
+
 export enum BorderType {
   SOLID = 'solid', // 实线
   INSIDE_BORDER = 'inside_border', // 内边框
@@ -57,6 +59,7 @@ export enum BorderType {
   DASHED = 'dashed', // 虚线
   NONE = 'none', // 无边框
 }
+
 export enum BorderPosition {
   TOP = 'top_border', // 上边框
   BOTTOM = 'bottom_border', // 下边框

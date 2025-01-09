@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-07 10:26:43
+ * @LastEditors: actor
+ * @LastEditTime: 2025-01-09 17:39:14
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -37,6 +37,7 @@ export class Draw {
     // 初始化设置数据
     let offsetX: number = startPosition.bodyOffsetX, // X轴的位置
       offsetY: number = 0, // Y轴的位置
+      offsetRowY: number = rowList.ascent! / 2, // 绘制每一行向Y轴上方移动的偏移值
       lineSkew: boolean = false // 画线X方向是否居右偏移
 
     // 判断是绘制的页眉，正文， 还是页脚， 对应的起点Y轴位置是不一样的
@@ -57,9 +58,8 @@ export class Draw {
 
     // 当前行绘制到的宽度
     let renderWidth = offsetX
-    renderHeight += offsetY
+    renderHeight += offsetY - offsetRowY
 
-    // console.log(888888888888, rowList)
     // 绘制文本
     rowList.elementList.forEach((item: any, index: number) => {
       // 跳过换行符

@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-06 17:38:47
+ * @LastEditors: actor
+ * @LastEditTime: 2025-01-09 15:04:19
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IElementList.ts
  * @Description: 编辑画图的数据(canvas的页面内容)
  */
@@ -15,7 +15,7 @@ type Base64Image = any & {
 
 export interface IAscentAndDescent {
   ascent?: number // 上升的距离（文本顶部到行框顶部的距离）
-  descent?: number // 下降的距离（文本底部到行框底部的距离）
+  // descent?: number // 下降的距离（文本底部到行框底部的距离）
 }
 
 export interface IMetrics extends IWidthHeight, IAscentAndDescent {
@@ -53,6 +53,8 @@ export interface IElement extends IWidthHeight, IAscentAndDescent {
   columnHeights?: any
   columnWidths?: any
   mergedCells?: any
+
+  [key: string]: any
 }
 
 export interface IRowList extends IWidthHeight, IAscentAndDescent {

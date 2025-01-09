@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 18:17:23
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-18 18:22:27
+ * @LastEditTime: 2025-01-09 14:28:30
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\Common.ts
  * @Description: 公共的一些配置
  */
@@ -28,4 +28,18 @@ export const PUNCTUATION_LIST = [
   '？',
   '!',
   '！',
+]
+/// ┍{ }┙
+
+export const INHERIT_STYLE = [
+  'fontFamily',
+  'fontSize',
+  'color',
+  'backgroundColor',
+  'lineSpace',
+  'bold',
+  'italic',
+  'underLine',
+  'lineThrough',
+  'textAlign',
 ]

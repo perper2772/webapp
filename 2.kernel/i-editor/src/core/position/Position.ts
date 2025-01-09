@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-08 13:00:11
+ * @LastEditTime: 2025-01-09 17:25:54
  * @FilePath: \webapp\2.kernel\i-editor\src\core\position\Position.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -52,11 +52,9 @@ export class Position {
         let rowList: IRowList[] = elementList[key]?.rowList
         if (!!rowList && rowList.length > 0) {
           for (let i: number = 0; i < rowList.length; i++) {
-            // 注意: 第一行的时候少叠加一个上升或者下降距离(两个值都是相等的)
-            //       当前行高度为0，代表不占位置的换行符(\n)，则不进行绘制, 也不计算到页面高度之中
+            // 注意: 当前行高度为0，代表不占位置的换行符(\n)，不计算到页面高度之中
             let row: IRowList = rowList[i],
-              rowHeight: number = row.height! > 0 ? row.height! + row.descent! + (i > 0 ? row.ascent! : 0) : 0
-
+              rowHeight: number = row.height! > 0 ? row.height! + row.ascent! : 0
             switch (key) {
               case EditorZone.HEADER:
                 position.headerHeight += rowHeight!
@@ -154,7 +152,7 @@ export class Position {
         // 1、第一行的时候不叠加上升距离
         // 2、不叠加换行符高度为零的
         let itemRow: IRowList = rowList[i],
-          itemRowHeight: number = itemRow.height! > 0 ? itemRow.height! + itemRow.descent! + (i > 0 ? itemRow.ascent! : 0) : 0
+          itemRowHeight: number = itemRow.height! > 0 ? itemRow.height! + itemRow.ascent! + (i > 0 ? itemRow.ascent! : 0) : 0
         cursorPosY += itemRowHeight
 
         // 判断触发在那一行

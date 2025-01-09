@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-01-07 18:56:35
+ * @LastEditTime: 2025-01-09 17:57:33
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -21,7 +21,7 @@ const elementList = {
     {
       value: '病历文书名称\n',
       fontSize: 22,
-      lineSpace: 1,
+      // lineSpace: 5,
       bold: true,
     },
     {
@@ -31,52 +31,24 @@ const elementList = {
   ],
   body: [
     { value: '主诉：', bold: true },
-    {
-      value: '[{',
-      color: 'blue',
-      fontFamily: '微软雅黑',
-    },
-    { value: '脑壳痛，咳嗽厉害！' },
-    {
-      value: '}\n',
-      color: 'blue',
-      fontFamily: '微软雅黑',
-    },
+    { value: '脑壳痛，咳嗽厉害！\n' },
     { value: '既往史：', bold: true },
+    { value: '五年前得过脑震荡，经过3个月的治疗，     当时已完全康复 经过半年的观察期也无复发²\n\n\n\n' },
     {
-      value: '{',
-      color: 'blue',
-      fontFamily: '微软雅黑',
-    },
-    { value: '五年前得过脑震荡，经过3个月的治疗，      当时已完全康复 经过半年的观察期也无复发²' },
-    {
-      value: '}\n',
-      color: 'blue',
-      fontFamily: '微软雅黑',
+      value: '测试：加粗，字体颜色，背景色',
+      bold: true,
+      color: 'red',
+      italic: true,
+      backgroundColor: '#f1f7ff',
+      underLine: true,
     },
     {
       value: '测',
-      bold: true,
-      color: 'red',
-      // italic: true,
-      backgroundColor: '#f1f7ff',
-      underLine: true,
-    },
-    {
-      value: '测试：加粗，字体颜色，背景色，7',
-      bold: true,
-      color: 'red',
-      // italic: true,
-      backgroundColor: '#f1f7ff',
-      underLine: true,
-    },
-    {
-      value: '3',
-      actualSize: 12,
+      actualSize: 14,
       super: true,
       bold: true,
       color: 'red',
-      // italic: true,
+      italic: true,
       backgroundColor: '#f1f7ff',
       underLine: true,
     },
@@ -84,17 +56,17 @@ const elementList = {
       value: ',背景色，斜体，下划线，5',
       bold: true,
       color: 'red',
-      // italic: true,
+      italic: true,
       backgroundColor: '#f1f7ff',
       underLine: true,
     },
     {
       value: '2\n',
-      actualSize: 12,
+      actualSize: 14,
       sub: true,
       bold: true,
       color: 'red',
-      // italic: true,
+      italic: true,
       backgroundColor: '#f1f7ff',
       underLine: true,
     },
@@ -102,16 +74,10 @@ const elementList = {
       value: '412412\n',
     },
     {
-      value: '测',
+      value: '加粗，字体颜色，背景色，斜体，删除线\n',
       bold: true,
-      color: 'red',
-      backgroundColor: '#f1f7ff',
-      underLine: true,
-    },
-    {
-      value: '试：加粗，字体颜色，背景色，斜体，删除线\n',
-      bold: true,
-      color: '#f9ff00',
+      color: '#fff',
+      lineSpace: 4,
       // italic: true,
       backgroundColor: '#76e4ff',
       underLine: true,
@@ -392,20 +358,11 @@ const elementList = {
     {
       value: '测试测试r424124\n',
     },
-    {
-      value: '[',
-      color: 'blue',
-      fontFamily: '微软雅黑',
-    },
+
     { value: '病历特点', bold: true },
     {
       value:
-        '：病历特点的信息内容，病历特点的信息内容，病历特点的信息内容，病历特点的信息内容，病历特点的信息内容，病历特点的信息内容，病历特点的信息内容，病历特点的信息内容，病历特点的信息内容，病历特点的信息内容。。。。。。。',
-    },
-    {
-      value: ']\n',
-      color: 'blue',
-      fontFamily: '微软雅黑',
+        '：病历特点的信息内容，病历特点的信息内容，病历特点的信息内容，病历特点的信息内容，病历特点的信息内容，病历特点的信息内容，病历特点的信息内容，病历特点的信息内容，病历特点的信息内容，病历特点的信息内容。。。。。。。\n',
     },
     {
       value: 'LY', // 文字内容

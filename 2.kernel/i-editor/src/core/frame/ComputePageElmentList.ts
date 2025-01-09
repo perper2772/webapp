@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-03 18:32:27
+ * @LastEditTime: 2025-01-09 17:22:44
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputePageElmentList.ts
  * @Description: 计算分页情况下正文每一页绘制的数据
  */
@@ -42,7 +42,7 @@ export class ComputePageElmentList {
           // 注意: 第一行的时候少叠加一个上升或者下降距离(两个值都是相等的)
           //       当前行高度为0，代表不占位置的换行符(\n)，则不进行绘制, 也不计算到页面高度之中
           let row: IRowList = bodyRowList[i],
-            itemHeight: number = row.height! > 0 ? row.height! + row.descent! + (i > 0 ? row.ascent! : 0) : 0
+            itemHeight: number = row.height! > 0 ? row.height! + row.ascent! : 0
 
           if (pageHeight + itemHeight <= position.bodyHeight) {
             pageElment.push(row)
