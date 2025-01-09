@@ -30,7 +30,6 @@
                 v-for="colItem of col.list"
                 :key="colItem.key"
                 :disabled="disabled"
-                v-if="!colItem.hidden"
               />
             </el-col>
           </el-row>
@@ -46,7 +45,6 @@
                 v-for="colItem of col.list"
                 :key="colItem.key"
                 :disabled="disabled"
-                v-if="!colItem.hidden"
               />
             </template>
           </div>

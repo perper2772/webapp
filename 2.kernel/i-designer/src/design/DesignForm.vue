@@ -32,7 +32,7 @@
                 <div class="config-tab" :class="{ active: configTab === 'form' }" @click="configTab = 'form'"> 表单属性 </div>
               </el-header>
               <el-main class="config-content">
-                <ElWidgetConfig v-show="configTab === 'widget'" v-model:select="widgetFormSelect" />
+                <ElWidgetConfig v-show="configTab === 'widget'" v-model:select="widgetFormSelect" :list="widgetForm.list" />
                 <ElFormConfig v-show="configTab === 'form'" v-model:config="widgetForm.config" />
               </el-main>
             </el-container>

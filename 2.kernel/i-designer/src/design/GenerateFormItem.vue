@@ -1,4 +1,5 @@
 <template>
+  {{ isShow }}
   <el-form-item :label="element.label" :prop="element.model">
     <component :is="component" :module="element"></component>
   </el-form-item>
@@ -77,8 +78,22 @@
         }
       )
 
+      const generateRule = (element: any) => {
+        console.log('fffffffff', props.model)
+        console.log('fffffffff', element.options.hidden.group[0].field, props.element.options.hidden.mode)
+        console.log('fffffffff', props.model[props.element.options.hidden.group[0].field])
+      }
+
+      const isShow = computed(() => {
+        if (props.element.options.hidden) {
+          return generateRule(props.element)
+        }
+        return true
+      })
+
       return {
         component,
+        isShow,
       }
     },
   })

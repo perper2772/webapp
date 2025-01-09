@@ -137,7 +137,7 @@
       </el-form-item>
     </template>
 
-    <advancedConfig :module="select" />
+    <advancedConfig :module="select" :list="list" />
 
     <widgetOptionsConfig v-if="hasKey('options') && data.type !== 'v_combogrid'" :module="select" />
 
@@ -230,6 +230,7 @@
       select: {
         type: Object,
       },
+      list: Array,
     },
     emits: ['update:select'],
     setup(props, context) {
