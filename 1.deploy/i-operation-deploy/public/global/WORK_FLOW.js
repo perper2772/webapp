@@ -1,0 +1,90 @@
+//配置工作流菜单
+APP_GLOBAL.WORK_FLOW = [
+  {
+    MENU_PID: '',
+    MENU_ID: '1',
+    MENU_CODE: '1',
+    MENU_NAME: '系统管理',
+    MENU_OPEN: 'TAB',
+    MENU_ICON: 'el#Setting',
+    MENU_KEEP: 'N',
+    MENU_VIEW: {
+      VIEW_UNIT: [],
+    },
+  },
+  {
+    MENU_PID: '1',
+    MENU_ID: '2',
+    MENU_CODE: '2',
+    MENU_NAME: '组件仓库',
+    MENU_OPEN: 'TAB',
+    MENU_ICON: 'el#Setting',
+    MENU_KEEP: 'N',
+    MENU_VIEW: {
+      VIEW_UNIT: [
+        {
+          UNIT_I: '1',
+          UNIT_PI: '',
+          UNIT_LAYOUT: 'singlepanel',
+          UNIT_W: '100%',
+          UNIT_H: '100%',
+          UNIT_X: '0',
+          UNIT_Y: '0',
+          APP_CODE: 'kernel--i-operation',
+          MOD_TYPE: 'vue',
+          MOD_PATH: 'kernel/i-operation/src/views/bundle/bundleMgr.vue',
+        },
+      ],
+    },
+  },
+  {
+    MENU_PID: '1',
+    MENU_ID: '3',
+    MENU_CODE: '3',
+    MENU_NAME: '流程管理',
+    MENU_OPEN: 'TAB',
+    MENU_ICON: 'el#Setting',
+    MENU_KEEP: 'N',
+    MENU_VIEW: {
+      VIEW_UNIT: [
+        {
+          UNIT_I: '1',
+          UNIT_PI: '',
+          UNIT_LAYOUT: 'singlepanel',
+          UNIT_W: '100%',
+          UNIT_H: '100%',
+          UNIT_X: '0',
+          UNIT_Y: '0',
+          APP_CODE: 'kernel--i-operation',
+          MOD_TYPE: 'vue',
+          MOD_PATH: 'kernel/i-operation/src/views/process/procMgr.vue',
+        },
+      ],
+    },
+  },
+  {
+    MENU_PID: '1',
+    MENU_ID: '4',
+    MENU_CODE: '4',
+    MENU_NAME: '安装管理',
+    MENU_OPEN: 'TAB',
+    MENU_ICON: 'el#Setting',
+    MENU_KEEP: 'N',
+    MENU_VIEW: {
+      VIEW_UNIT: [
+        {
+          UNIT_I: '1',
+          UNIT_PI: '',
+          UNIT_LAYOUT: 'singlepanel',
+          UNIT_W: '100%',
+          UNIT_H: '100%',
+          UNIT_X: '0',
+          UNIT_Y: '0',
+          APP_CODE: 'kernel--i-operation',
+          MOD_TYPE: 'vue',
+          MOD_PATH: 'kernel/i-operation/src/views/feature/featureMgr.vue',
+        },
+      ],
+    },
+  },
+]

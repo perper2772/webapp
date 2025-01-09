@@ -1,10 +1,11 @@
 /*
  * @Date: 2024-12-18 10:50:50
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2024-12-27 11:31:26
+ * @LastEditors: actor
+ * @LastEditTime: 2025-01-07 18:47:40
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\mousemove.ts
  * @Description: 处理鼠标移动事件
  */
+import { EditorZone } from '../../../dataset/enum/Editor'
 import { CanvasEvent } from '../CanvasEvent'
 /**
  * 处理鼠标移动事件
@@ -13,6 +14,29 @@ import { CanvasEvent } from '../CanvasEvent'
  * @param host 画布事件对象
  */
 export function mousemove(evt: MouseEvent, host: CanvasEvent) {
+  let editor: any = (host as any).editor,
+    container: HTMLDivElement = editor.getContainer(),
+    loc: any = editor.position.toCanvas(evt, evt.target as HTMLCanvasElement),
+    page: number = Number((evt.target as HTMLCanvasElement).getAttribute('page') as string),
+    curLoc: any = editor.position.getCursorPosition(loc.x, loc.y, page, false),
+    editorZone: string = editor.getEditorZone(),
+    spanInfo: HTMLSpanElement | null = container.querySelector('.editor-handle-info'),
+    spanInfoStyle: CSSStyleDeclaration = (spanInfo as HTMLSpanElement).style
+
+  // 送鼠标移动在编辑画布的时候， 提示那个区域不可编辑
+  if (curLoc.zone != editorZone) {
+    let text: string = curLoc.zone === EditorZone.HEADER ? '页眉' : curLoc.zone === EditorZone.FOOTER ? '页脚' : '正文'
+    ;(evt.target as HTMLCanvasElement).style.cursor = 'no-drop'
+    ;(spanInfo as HTMLSpanElement).innerText = '双击编辑' + text
+    spanInfoStyle.position = 'absolute'
+    spanInfoStyle.display = 'flex'
+    spanInfoStyle.left = curLoc.x + 'px'
+    spanInfoStyle.top = curLoc.y + 'px'
+  } else {
+    ;(spanInfo as HTMLSpanElement).style.display = 'none'
+    ;(evt.target as HTMLCanvasElement).style.cursor = 'text'
+  }
+
   //鼠标是否按下
   if (host.isPressed()) {
     console.log('mousemove', evt)

@@ -37,7 +37,7 @@
         <v-combogrid
           v-model="state.menuForm.viewId"
           v-model:inputlabel="state.menuForm.viewName"
-          :url="'/origin/basis/appView/pageList'"
+          :url="state.appviewUrl"
           pagination
           filterCode="keyword"
           :pageSizes="[10, 20, 50, 100]"
@@ -135,6 +135,7 @@
 
   const state = reactive({
     menuForm: { ...props.form },
+    appviewUrl: APP_GLOBAL.API['BASIS']['appview-list'],
   })
 
   // 业务操作

@@ -158,7 +158,7 @@
       },
       advanceFields: {
         type: Array as PropType<Array<string>>,
-        default: () => ['img-upload', 'richtext-editor', 'cascader','editor'],
+        default: () => ['img-upload', 'richtext-editor', 'cascader', 'editor'],
       },
       layoutFields: {
         type: Array as PropType<Array<string>>,

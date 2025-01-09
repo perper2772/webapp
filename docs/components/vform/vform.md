@@ -14,6 +14,14 @@ vform/base
 
 :::
 
+也可以使用 v-form、 v-form-item 组件
+
+::: demo
+
+vform/formItem
+
+:::
+
 ### 行展示
 
 通过设置`inline`属性，让表格横向自定义展示

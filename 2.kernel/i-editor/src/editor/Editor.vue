@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-07 10:22:40
+ * @LastEditors: actor
+ * @LastEditTime: 2025-01-07 16:32:36
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -17,8 +17,19 @@
       <div class="editor-container">
         <!-- 编辑器加载创建的元素节点 -->
         <div ref="refCanvasContainer" class="canvas-container"></div>
+
         <!-- 公共组件 -->
+        <!-- 光标 -->
         <div class="editor-cursor cursor-animation"></div>
+
+        <!-- 页眉，页脚操作区框 -->
+        <div class="editor-zone">
+          <!-- <span class="info">页眉</span>
+          <span class="line"></span> -->
+        </div>
+
+        <!-- 页眉，页脚操作提示文字 -->
+        <span class="editor-handle-info fs-px-13 p-all-5 br-all-4"></span>
       </div>
     </div>
 
@@ -191,24 +202,62 @@
     height: 100%;
     animation: zoomIn 0.2s ease-out;
     z-index: 99999999;
-    background-color: #fff;
+    background-color: var(--white);
   }
   .exitFullScreen {
     animation: zoomOut 0.2s ease-out;
   }
   .editor-cursor {
-    width: 1px;
+    width: 2px;
     height: 20px;
     left: 305px;
     top: 146px;
     position: absolute;
     outline: none;
-    background-color: #000;
+    background-color: var(--black);
     pointer-events: none;
     &.cursor-animation {
       animation-duration: 1s;
       animation-iteration-count: infinite;
       animation-name: cursorAnimation;
     }
+  }
+  .editor-zone {
+    .line {
+      position: absolute;
+      top: 30px;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      border-top: 1px dashed var(--jetBlack);
+    }
+    .info {
+      font-size: 14px;
+      background: var(--whiteBlue);
+      padding: 0 10px;
+      position: absolute;
+      top: 30px;
+      left: 5px;
+    }
+  }
+  .editor-handle-info {
+    color: var(--white);
+    background-color: var(--black);
+    min-width: 88px;
+    display: none;
+    align-items: center;
+    height: 30px;
+    white-space: nowrap;
+    position: fixed;
+    opacity: 0.9;
+    padding: 0 5px;
+    border-radius: 4px;
+    z-index: 9;
+    transition: all 0.3s;
+    outline: none;
+    user-select: none;
+    pointer-events: none;
+    transform: translate(5px, 5px);
+    box-shadow: 0 2px 4px var(--darkgray);
   }
 </style>

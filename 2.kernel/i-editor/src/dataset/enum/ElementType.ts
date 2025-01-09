@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-01-02 14:07:08
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-01-07 14:13:28
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\enum\ElementType.ts
  * @Description: 绘制canvas节点的类型
  */
@@ -49,4 +49,17 @@ export enum textAlign {
   CENTER = 'center', // 居中对齐
   END = 'end', // 两端对齐
   SPACE_AROUND = 'spaceAround', // 分散对齐
+}
+export enum BorderType {
+  SOLID = 'solid', // 实线
+  INSIDE_BORDER = 'inside_border', // 内边框
+  OUTSIDE_BORDER = 'outside_border', // 外边框
+  DASHED = 'dashed', // 虚线
+  NONE = 'none', // 无边框
+}
+export enum BorderPosition {
+  TOP = 'top_border', // 上边框
+  BOTTOM = 'bottom_border', // 下边框
+  LEFT = 'left_border', // 左边框
+  RIGHT = 'right_border', // 右边框
 }

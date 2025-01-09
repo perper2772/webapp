@@ -557,6 +557,9 @@
     //   else state.DepForm[k] = ''
     // }
     // state.DepForm[k] = ''
+    for (let k in state.DepForm) {
+      state.DepForm[k] = ''
+    }
     if (!state.formInline.orgId) {
       message('请选择一个组织机构!', 'error')
       return
