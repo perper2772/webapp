@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 16:45:31
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2024-12-31 16:38:41
+ * @LastEditTime: 2025-01-09 16:46:57
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IToolBar.ts
  * @Description: 工具配置
  */
@@ -11,7 +11,8 @@
 import { ILabelValue } from './ICommon'
 export interface IToolBar extends ILabelValue {
   icon?: string // 图标
-  type?: string // 类型
+  type?: string // 操作类型(例如: 触发下拉框组件， 弹窗组件。。。)
+  elementType?: string // 当前元素的标识类型（例如：是文本框，下拉框。。。）
   children?: any // 子集元素
   keyboard?: string // 快捷键
   isRightPartLine?: boolean // 右侧分割线
