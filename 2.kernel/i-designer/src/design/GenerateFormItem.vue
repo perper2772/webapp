@@ -1,5 +1,5 @@
 <template>
-  <el-form-item :label="element.label" :prop="element.model">
+  <el-form-item :label="element.label" :prop="element.model" v-if="!isHidden">
     <component :is="component" :module="element"></component>
   </el-form-item>
 </template>
@@ -67,22 +67,44 @@
         }
       )
 
+
+      // 根据条件控制隐藏
       const generateRule = (element: any) => {
-        console.log('fffffffff', props.model)
-        console.log('fffffffff', element.options.hidden.group[0].field, props.element.options.hidden.mode)
-        console.log('fffffffff', props.model[props.element.options.hidden.group[0].field])
+        let flag = true
+        let arrResult: Boolean[] = []
+        const mode = props.element.options.hidden.mode
+        if (element.options.hidden.group) {
+          const group = element.options.hidden.group
+          for (let i = 0; i < group.length; i++) {
+            const item = group[i]
+            if (item.condition === '==') arrResult.push(props.model[item.field] == item.value)
+            if (item.condition === '!=') arrResult.push(props.model[item.field] != item.value)
+            if (item.condition === '>') arrResult.push(props.model[item.field] > item.value)
+            if (item.condition === '<') arrResult.push(props.model[item.field] < item.value)
+            if (item.condition === '>=') arrResult.push(props.model[item.field] >= item.value)
+            if (item.condition === '<=') arrResult.push(props.model[item.field] <= item.value)
+          }
+        }
+        if (mode === 'AND') {
+          flag = arrResult.every((item) => item === true)
+        } else if (mode === 'OR') {
+          flag = arrResult.some((item) => item === true)
+        }
+
+        console.log(`output->`, arrResult,  )
+        return flag
       }
 
-      const isShow = computed(() => {
+      const isHidden = computed(() => {
         if (props.element.options.hidden) {
           return generateRule(props.element)
         }
-        return true
+        return props.element.options.hiding
       })
 
       return {
         component,
-        isShow,
+        isHidden,
       }
     },
   })

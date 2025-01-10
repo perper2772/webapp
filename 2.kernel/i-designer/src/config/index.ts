@@ -127,6 +127,7 @@ export const basicComponents = [
       append: '',
       disabled: false,
       clearable: false,
+      hiding: false,
       readonly: false,
       //需要保存的配置项,初始化时将这部分挂载到module.options
       required: false,

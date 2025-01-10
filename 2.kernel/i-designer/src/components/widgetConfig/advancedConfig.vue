@@ -1,7 +1,17 @@
 <template>
   <div>
     <h4>高级配置</h4>
-    <el-button @click="dialogVisible = true" style="width: 100%"> 隐藏条件 {{ module.options.hidden?.group.length }}</el-button>
+    <el-button
+      @click="dialogVisible = true"
+      :style="{
+        width: '100%',
+        color: module.options.hidden?.group.length ? 'var(--theme-color)' : '',
+
+        border: module.options.hidden?.group.length ? '1px dashed var(--theme-color)' : '',
+      }"
+    >
+      隐藏条件 {{ module.options.hidden?.group.length }}</el-button
+    >
   </div>
 
   <statusConfig v-if="dialogVisible" v-model="dialogVisible" :module="module" :list="list" />
