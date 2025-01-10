@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-09 18:47:53
+ * @LastEditTime: 2025-01-10 10:02:09
  * @FilePath: \webapp\2.kernel\i-editor\src\core\position\Position.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -146,8 +146,6 @@ export class Position {
     if (precise) {
       // 查找是在哪一行，行的位置即为光标Y轴的位置
       for (let i: number = 0; i < rowList.length; i++) {
-        // 1、第一行的时候不叠加上升距离
-        // 2、不叠加换行符高度为零的
         let itemRow: IRowList = rowList[i],
           itemRowHeight: number = itemRow.height! > 0 ? itemRow.height! + itemRow.ascent! : 0
         cursorPosY += itemRowHeight
@@ -163,11 +161,11 @@ export class Position {
           let isHeightZero: boolean = rowList[rowList.length - 1].height == 0
           curRow = rowList[rowList.length - (isHeightZero ? 2 : 1)]
         }
-        // console.log(i);
       }
 
       // 从确定的行中，找某一个具体的元素， 具体元素X轴的位置即为光标X轴的位置
       // 如果光标触发的位置，小于等于最左侧的边界值，直接定位到最左侧边界值的位置
+      // 如果光标触发的位置，大于等于最右侧的边界值，直接定位到最右侧边界值的位置
       if (x > cursorPosX) {
         if (!!curRow.elementList && curRow.elementList.length > 0) {
           for (let j: number = 0; j < curRow.elementList.length; j++) {
@@ -181,16 +179,19 @@ export class Position {
                 curElment = curRow.elementList[j - 1]
                 cursorPosX = cursorPosX - itemElWidth
               }
-              if (!!curElment) {
-                cursorHeight = curElment.metrics?.height! + curElment.metrics?.ascent!
-              }
               break
+            } else {
+              if (j + 1 === curRow.elementList.length) {
+                curElment = curRow.elementList[j]
+              }
             }
           }
         }
       }
-      cursorPosY = currentPaper.height! * page + editorOption.pageGap! * page + cursorPosY - cursorHeight
-      console.log('传入的参数：', x, y, page, isPrecise, '计算的参数：', cursorPosY, cursorPosX, curElment)
+      if (!!curElment) {
+        cursorHeight = curElment.metrics?.height! + 8
+      }
+      cursorPosY = currentPaper.height! * page + editorOption.pageGap! * page + cursorPosY - cursorHeight - curRow.ascent! / 2 + 4
     } else {
       cursorPosX = x
       cursorPosY = currentPaper.height! * page + editorOption.pageGap! * page + y
