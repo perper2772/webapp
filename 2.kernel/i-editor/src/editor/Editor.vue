@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-01-09 18:41:28
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-01-10 09:57:00
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -40,16 +40,7 @@
       @updateEditorScale="getUpdateEditorScale"
     />
     <!-- 弹出框 -->
-    <Elastic
-      :visible="state.PopUp.visible"
-      :width="state.PopUp.width"
-      :height="state.PopUp.height"
-      :button="state.PopUp.button"
-      :buttonText="state.PopUp.buttonText"
-    >
-      <template v-slot:header> {{ state.PopUp.title }} </template>
-      <div>1</div>
-    </Elastic>
+    <ElasticArea :PopUp="state.PopUp"></ElasticArea>
     <!-- 下拉框 -->
     <DropDownBox
       :modelValue="state.dropDownBoxData.modelValue"
@@ -75,7 +66,7 @@
   import { tmplJson } from '../dataset/mock/tmplJson'
 
   const DropDownBox = defineAsyncComponent(() => import('../components/popUpBox/DropDownBox.vue'))
-  const Elastic = defineAsyncComponent(() => import('../components/popUpBox/Elastic.vue'))
+  const ElasticArea = defineAsyncComponent(() => import('../components/exhibition/ElasticArea.vue'))
   /**
    * 父组件值
    */
