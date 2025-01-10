@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-09 17:39:14
+ * @LastEditTime: 2025-01-10 17:05:25
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -69,6 +69,7 @@ export class Draw {
       if (item.type && item.type === 'image') {
         // 绘制图片
         this.drawImage.render({ ctx, renderWidth, renderHeight, item })
+        window.requestAnimationFrame(this.render)
       } else if (item.type && item.type === 'table') {
         // 绘制表格
         this.tableDraw.render(ctx, item, renderHeight, renderWidth, this)

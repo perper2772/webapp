@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-10 11:14:52
+ * @LastEditTime: 2025-01-10 18:22:30
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -30,6 +30,7 @@ export default class Editor {
   private editorOption: IEditorOption
   private pageCanvasList: HTMLCanvasElement[]
   private ctxCanvasList: CanvasRenderingContext2D[]
+  private cursorElement: IElement[]
   private size: Size
   private marginLine: MarginLine
   private computedRowList: ComputeRowList
@@ -51,12 +52,12 @@ export default class Editor {
     this.editorOption = data.editorOption! // 所有canvas编辑器的配置项
     this.pageCanvasList = [] // 所有canvas画布元素列表
     this.ctxCanvasList = [] // canvas画布上下文对象列表
+    this.cursorElement = [] // 存放光标位置前后元素
 
     this.size = new Size(this.editorOption) // 获取设置配置的所有大小对应的数值
     this.marginLine = new MarginLine(this) // 设置纸张边界的辅助线
     this.computedRowList = new ComputeRowList(this) // 计算每一行的数据
     this.position = new Position(this) // 获取相关绘制的位置信息
-    this.cursor = new Cursor(this) // 光标位置
     this.computePageElmentList = new ComputePageElmentList(this) // 计算正文中分页情况每一页的绘制数据
 
     this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
@@ -65,6 +66,7 @@ export default class Editor {
     this.draw = new Draw(this) // 绘制页面元素
     this.canvasEvent = new CanvasEvent(this) // 初始化canvas画布事件
     this.keydown = new Keydown(this) // 初始化keydown按键监听事件
+    this.cursor = new Cursor(this, this.canvasEvent) // 光标位置以及事件
     this.canvasEvent.register() // 注册canvas画布事件
     this.keydown.register() // 注册键盘事件
 
@@ -159,7 +161,7 @@ export default class Editor {
   }
 
   /**
-   * 获取canvas页面
+   * 返回canvas页面
    * */
   public getPageCanvasList(): HTMLCanvasElement[] {
     return this.pageCanvasList
@@ -176,15 +178,36 @@ export default class Editor {
   }
 
   /**
-   * 初始化上下文配置
-   */
-  public initPageContext(ctx: CanvasRenderingContext2D) {
-    const dpr = this.size.getPagePixelRatio()
-    ctx.scale(dpr, dpr)
-    // 重置以下属性是因部分浏览器(chrome)会应用css样式
-    ctx.letterSpacing = '0px'
-    ctx.wordSpacing = '0px'
-    ctx.direction = 'ltr'
+   * 获取鼠标光标前后的元素
+   * */
+  public getCursorElement(): IElement[] {
+    return this.cursorElement
+  }
+
+  /**
+   * 设置鼠标光标前后的元素
+   * */
+  public setCursorElement(val: number[]) {
+    // if(val) this.cursorElement=[val]
+
+    // let allElementList: IElementList = this.getElementList(),
+    //   elementList: IElement[] | undefined = allElementList.body?.elementList
+    // if(this.getEditorZone() == EditorZone.HEADER){
+    //   elementList = allElementList.header?.elementList
+    // }
+    // if(this.getEditorZone() == EditorZone.FOOTER){
+    //   elementList = allElementList.body?.elementList
+    // }
+
+    // if(!elementList) return
+
+    // // this.cursorElement = val
+    // for(let i:number=0; i<elementList?.length; i++){
+    //   if(JSON.stringify(elementList[i]) === JSON.stringify(val) && !!elementList[i+1]){
+    //     this.cursorElement.push(elementList[i+1])
+    //   }
+    // }
+    console.log('-----------------', val, this.cursorElement)
   }
 
   /**
@@ -196,6 +219,18 @@ export default class Editor {
     mainEdtiorContainer!.style.position = 'relative'
     mainEdtiorContainer!.style.width = `${width}px`
     mainEdtiorContainer!.style.margin = '0 auto'
+  }
+
+  /**
+   * 初始化上下文配置
+   */
+  public initPageContext(ctx: CanvasRenderingContext2D) {
+    const dpr = this.size.getPagePixelRatio()
+    ctx.scale(dpr, dpr)
+    // 重置以下属性是因部分浏览器(chrome)会应用css样式
+    ctx.letterSpacing = '0px'
+    ctx.wordSpacing = '0px'
+    ctx.direction = 'ltr'
   }
 
   /**
@@ -233,6 +268,15 @@ export default class Editor {
   }
 
   /**
+   * 清空画布内容
+   * */
+  public clearPage(pageNo: number) {
+    const ctx = this.ctxCanvasList[pageNo]
+    const pageDom = this.pageCanvasList[pageNo]
+    ctx.clearRect(0, 0, Math.max(pageDom.width, this.size.getWidth()), Math.max(pageDom.height, this.size.getHeight()))
+  }
+
+  /**
    * 绘制元素
    */
   public drawPage() {
@@ -256,6 +300,9 @@ export default class Editor {
         renderHeight = 0
       }
       ctx = this.ctxCanvasList[pageNo!]
+
+      // 清空画布内容
+      this.clearPage(pageNo)
 
       // 绘制页面元素
       let params: any = { ctx, startPosition }
@@ -348,7 +395,7 @@ export default class Editor {
     // 计算每一页正文的绘制数据
     this.computePageElmentList.computedPageData(isPagingMode)
 
-    // // 绘制元素
+    // 绘制元素
     this.drawPage()
   }
 }

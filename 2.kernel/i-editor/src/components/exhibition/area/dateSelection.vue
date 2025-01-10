@@ -1,0 +1,51 @@
+<!--
+ * @Author: 李开浪 997041674@qq.com
+ * @Date: 2025-01-10 14:40:14
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-01-10 17:42:26
+ * @FilePath: \webapp\2.kernel\i-editor\src\components\exhibition\area\dateSelection.vue
+ * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+-->
+<template>
+  <div>
+    <el-form :model="props.data" label-width="auto">
+      <el-form-item label="日期格式">
+        <el-select v-model="props.data.layout" placeholder="请选择需要添加的类型">
+          <el-option v-for="item in state.options" :key="item.value" :label="item.label" :value="item.value" />
+        </el-select>
+      </el-form-item>
+      <el-form-item>
+        <datePanel :format="props.data.layout" @update="handleUpdate"></datePanel>
+      </el-form-item>
+    </el-form>
+  </div>
+</template>
+
+<script setup lang="ts">
+  import { defineAsyncComponent, reactive, defineProps } from 'vue'
+  import { IdateInput } from '../../../interface/IPopupData' // 引入类型
+  import { dateInput, dateLayout } from '../../../dataset/constant/ElasticArea' // 引入数据
+  const datePanel = defineAsyncComponent(() => import('../../popUpBox/datePanel.vue'))
+
+  const props = defineProps({
+    data: {
+      type: Object as () => IdateInput,
+      default: dateInput,
+    },
+  })
+
+  const state = reactive({
+    options: dateLayout,
+  })
+
+  // 时间选择器改变数据后 更新数据
+  const handleUpdate = (val: string) => {
+    props.data.value = val
+  }
+</script>
+
+<style scoped lang="scss">
+  .popperDate {
+    display: block !important; // 确保一直都显示
+  }
+</style>

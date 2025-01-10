@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-09 17:47:45
+ * @LastEditTime: 2025-01-10 18:01:14
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -140,7 +140,7 @@
   import { ElementType, editHandleType } from '../../dataset/enum/ElementType'
   const DropDownBox = defineAsyncComponent(() => import('../popUpBox/DropDownBox.vue'))
   const Tooltip = defineAsyncComponent(() => import('../popUpBox/Tooltip.vue'))
-  const Elastic = defineAsyncComponent(() => import('../popUpBox/Elastic.vue'))
+  import { popUp, alterpopUp } from '../../dataset/constant/PopupData'
   // 数据初始化
   let toolBarJson: Ref<any> = ref(editorToolBarJson),
     toobarDroDownJson: Ref<any> = ref([]),
@@ -215,8 +215,20 @@
   }
 
   const secondLevelClick = (child: any) => {
-    if (ElementType.INPUT == child.elementType) {
-      //点击文本框
+    if (child.type == editHandleType.DIALOG) {
+      let PopUp = JSON.parse(JSON.stringify(popUp))
+      if (ElementType.INPUT == child.elementType) {
+        PopUp.visible = true
+        PopUp.elementType = child.elementType
+        //点击文本框
+      }
+      if (ElementType.DATE == child.elementType) {
+        PopUp.visible = true
+        PopUp.height = '580px'
+        PopUp.elementType = child.elementType
+        //点击文本框
+      }
+      alterpopUp(PopUp)
     }
   }
 </script>

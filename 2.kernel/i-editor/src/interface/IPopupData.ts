@@ -2,10 +2,12 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-03 13:51:06
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-06 10:52:47
+ * @LastEditTime: 2025-01-10 15:01:32
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IPopupData.TS
  * @Description: 下拉弹出框数据配置
  */
+
+// 弹窗数据配置
 export interface IPopUp {
   visible: boolean
   title?: string
@@ -13,7 +15,10 @@ export interface IPopUp {
   height?: string
   button?: boolean
   buttonText?: string
+  elementType?: string
+  data?: any
 }
+// 下拉框数据
 export interface IDropDownBox {
   modelValue: boolean //是否显示
   data?: Array<any> //数据
@@ -24,4 +29,21 @@ export interface IDropDownBox {
   mousePosition?: any //鼠标位置
   labelStyle?: any //标签样式
   style?: any //样式
+}
+// 弹窗文本框数据配置
+export interface ITextInput {
+  default?: string
+  TextInputType?: string
+}
+
+//时间选择数据配置
+export interface IdateInput {
+  layout?: string
+  value?: string
+}
+
+// 选择数据通用配置
+export interface IOptionsType {
+  label?: string
+  value?: string
 }

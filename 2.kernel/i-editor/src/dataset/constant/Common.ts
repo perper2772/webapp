@@ -29,7 +29,7 @@ export const PUNCTUATION_LIST = [
   '!',
   '！',
 ]
-/// ┍{ }┙
+/// ┍ ┙ { }
 
 export const INHERIT_STYLE = [
   'fontFamily',
