@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 10:01:51
  * @LastEditors: actor
- * @LastEditTime: 2025-01-07 16:16:10
+ * @LastEditTime: 2025-01-10 14:56:38
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\CanvasEvent.ts
  * @Description: Canvas画布事件监听器
  */
@@ -13,6 +13,7 @@ import { mousedown } from './incident/mousedown'
 import { mouseout } from './incident/mouseout'
 import { contextmenu } from './incident/contextmenu'
 import { mouseup } from './incident/mouseup'
+import { input } from './incident/input'
 
 import Editor from '../Editor'
 
@@ -20,11 +21,13 @@ import Editor from '../Editor'
 export class CanvasEvent {
   private pageContainer: HTMLDivElement
   private pressedState: boolean // 鼠标是否按下
+  private isCompositing: boolean // 是否正在输入拼音
   private editor: Editor
   constructor(editor: Editor) {
     this.pageContainer = editor.getContainer()
     this.editor = editor
     this.pressedState = false
+    this.isCompositing = false
   }
   /**
    * 注册页面容器上的各种事件监听器。
@@ -44,18 +47,34 @@ export class CanvasEvent {
 
     // this.addEvent() //
   }
+
   public isPressed(): boolean {
     return this.pressedState
   }
+
   public getEditor(): Editor {
     return this.editor
+  }
+
+  /**
+   * 设置是否正在输入拼音
+   */
+  public setIsCompositing(val: boolean) {
+    this.isCompositing = val
+  }
+
+  /**
+   * 返回是否正在输入拼音
+   */
+  public getIsCompositing(): boolean {
+    return this.isCompositing
   }
   /**
    * 处理鼠标移动事件
    *
    * @param evt MouseEvent - 鼠标事件对象
    */
-  private mousemove(evt: MouseEvent) {
+  public mousemove(evt: MouseEvent) {
     mousemove(evt, this)
   }
   /**
@@ -63,7 +82,7 @@ export class CanvasEvent {
    *
    * @param evt 鼠标事件对象
    */
-  private click(evt: MouseEvent) {
+  public click(evt: MouseEvent) {
     click(evt, this)
   }
   /**
@@ -71,7 +90,7 @@ export class CanvasEvent {
    *
    * @param evt 鼠标事件对象
    */
-  private dblclick(evt: MouseEvent) {
+  public dblclick(evt: MouseEvent) {
     dblclick(evt, this)
   }
   /**
@@ -79,7 +98,7 @@ export class CanvasEvent {
    *
    * @param evt MouseEvent - 鼠标事件对象
    */
-  private mousedown(evt: MouseEvent) {
+  public mousedown(evt: MouseEvent) {
     this.pressedState = true // 设置pressedState为true，表示鼠标已按下
     mousedown(evt, this)
   }
@@ -87,7 +106,7 @@ export class CanvasEvent {
    * 处理鼠标释放事件
    * @param evt 鼠标事件对象
    */
-  private mouseup(evt: MouseEvent) {
+  public mouseup(evt: MouseEvent) {
     this.pressedState = false // 设置pressedState为false，表示鼠标已经释放
     // 调用名为mouseup的函数处理进一步的逻辑
     mouseup(evt, this)
@@ -97,7 +116,7 @@ export class CanvasEvent {
    *
    * @param evt MouseEvent - 触发事件的鼠标事件对象
    */
-  private contextmenu(evt: MouseEvent) {
+  public contextmenu(evt: MouseEvent) {
     evt.preventDefault()
     contextmenu(evt, this)
   }
@@ -106,7 +125,7 @@ export class CanvasEvent {
    *
    * @param evt MouseEvent 鼠标事件对象
    */
-  private mouseenter(evt: MouseEvent) {
+  public mouseenter(evt: MouseEvent) {
     console.log('鼠标移入')
   }
   /**
@@ -114,8 +133,12 @@ export class CanvasEvent {
    *
    * @param evt 鼠标事件对象
    */
-  private mouseout(evt: MouseEvent) {
+  public mouseout(evt: MouseEvent) {
     console.log('鼠标移出')
     mouseout(evt, this)
+  }
+
+  public input(data: string) {
+    input(data, this)
   }
 }

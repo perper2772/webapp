@@ -3,11 +3,12 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-10 11:39:36
+ * @LastEditTime: 2025-01-10 18:09:27
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
 import Editor from '../Editor'
+import { CanvasEvent } from '../event/CanvasEvent'
 import { Size } from '../frame/Size'
 import { Position } from '../position/Position'
 import { IElement, IElementList, IRowList } from '../../interface/IElementList'
@@ -18,15 +19,17 @@ import { EditorZone } from '../../dataset/enum/Editor'
 
 export class Cursor {
   private editor: Editor
+  private canvasEvent: CanvasEvent
   private elementList: IElementList
   private size: Size
   private position: Position
 
-  constructor(editor: Editor) {
+  constructor(editor: Editor, canvasEvent: CanvasEvent) {
     ;(this.editor = editor),
       (this.elementList = this.editor.getElementList()),
       (this.size = editor.getSize()),
-      (this.position = editor.getPosition())
+      (this.position = editor.getPosition()),
+      (this.canvasEvent = canvasEvent)
   }
 
   /**
@@ -48,6 +51,7 @@ export class Cursor {
       cursorHeight: number = 20, // 光标的高度
       curRow: IRowList = {}, // 精准到那一行
       curElment: IElement = {}, // 精准到哪一个元素
+      curElmentRowCol: number[] = [], // 精准那一个元素多少行，行当中的那一个位置
       precise: boolean = !!isPrecise // 鼠标光标是否精准定位到某个元素
 
     // 判断光标触发的区域是在页眉，正文，还是页脚，默认状态下赋予正文
@@ -66,7 +70,7 @@ export class Cursor {
     }
 
     // 查找鼠标光标精准到那一个元素的后面
-    if (precise) {
+    if (precise && !!rowList && rowList.length > 0) {
       // 查找是在哪一行，行的位置即为光标Y轴的位置
       for (let i: number = 0; i < rowList.length; i++) {
         let itemRow: IRowList = rowList[i],
@@ -84,6 +88,7 @@ export class Cursor {
           let isHeightZero: boolean = rowList[rowList.length - 1].height == 0
           curRow = rowList[rowList.length - (isHeightZero ? 2 : 1)]
         }
+        curElmentRowCol = [i]
       }
 
       // 从确定的行中，找某一个具体的元素， 具体元素X轴的位置即为光标X轴的位置
@@ -98,21 +103,26 @@ export class Cursor {
             if (x <= cursorPosX) {
               if (cursorPosX - x < itemElWidth / 2) {
                 curElment = curRow.elementList[j]
+                curElmentRowCol.push(j)
               } else {
                 curElment = curRow.elementList[j - 1]
                 cursorPosX = cursorPosX - itemElWidth
+                curElmentRowCol.push(j - 1)
               }
               break
             } else {
               if (j + 1 === curRow.elementList.length) {
                 curElment = curRow.elementList[j]
+                curElmentRowCol.push(j)
               }
             }
           }
         }
       }
+
       if (!!curElment) {
         cursorHeight = curElment.metrics?.height! + 8
+        this.editor.setCursorElement(curElmentRowCol)
       }
       cursorPosY = currentPaper.height! * page + editorOption.pageGap! * page + cursorPosY - cursorHeight - curRow.ascent! / 2 + 4
     } else {
@@ -130,15 +140,38 @@ export class Cursor {
   }
 
   /**
-   * 通过textarea聚焦
+   * 通过textarea聚焦绑定输入事件
    */
-
   public getTextareaFocus(x: number, y: number) {
     let textareaEl: HTMLTextAreaElement | null = document.querySelector('.editor-textarea')
     if (!!textareaEl) {
       textareaEl.style.top = y - 30 + 'px'
       textareaEl.style.left = x + 'px'
+      textareaEl.innerText = ''
       textareaEl.focus()
+
+      // 事件
+      // 监听textarea的输入事件
+      textareaEl.addEventListener('input', this.input.bind(this))
+      // 输入拼音阶段会触发compositionstart
+      textareaEl.addEventListener('compositionstart', () => {
+        this.canvasEvent.setIsCompositing(true)
+      })
+      // 输入好的中文填入时触发compositionend
+      textareaEl.addEventListener('compositionend', () => {
+        this.canvasEvent.setIsCompositing(false)
+      })
     }
+  }
+
+  /**
+   * 输入事件
+   */
+  public input(evt: Event) {
+    setTimeout(() => {
+      const data = (<InputEvent>evt).data
+      if (!data || this.canvasEvent.getIsCompositing()) return
+      this.canvasEvent.input(data)
+    }, 0)
   }
 }
