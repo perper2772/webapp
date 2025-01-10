@@ -103,6 +103,7 @@
   import { useRouter } from 'vue-router'
   import { vFocus } from '@e-hit/shared--directives'
   import { debounce } from 'lodash-es' //防抖
+  import { ElMessage, ElNotification } from 'element-plus'
   const router = useRouter()
 
   const { VITE_APP_NAME, VITE_APP_NAME_EN } = import.meta.env
@@ -227,6 +228,7 @@
               state.foucs = null
             })
           } else {
+            ElMessage.error(response.message)
             clearLoginRule()
             state.loginFlag = false
             state.foucs = null
