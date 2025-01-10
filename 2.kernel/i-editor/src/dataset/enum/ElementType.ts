@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-01-09 16:18:58
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-01-10 09:48:34
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\enum\ElementType.ts
  * @Description: 绘制canvas节点的类型
  */
@@ -32,7 +32,15 @@ export enum ElementType {
   EXPRESSION = 'expression', // 表达式（例如体温单， 月经史等之类的）
   PH_SYMBOL = 'phSymbol', // 占位符号， 例如：控件的{ }等
 }
-
+export enum editHandleType {
+  DROP_DOWN = 'dropDown', // 下拉框（指可以有option类的选择下拉框）
+  DIALOG = 'dialog', // 弹框
+  FILE = 'file', // 文件
+  EDIT = 'edit', // 编辑
+  CONTROL = 'control', // 功能控件
+  EXPRESSION = 'expression', // 表达式（例如体温单， 月经史等之类的）
+  TABLE = 'table', // 表格
+}
 export enum Component {
   UL = 'ul', // 有序列表
   OL = 'ol', // 无序列表

@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-03 14:10:17
+ * @LastEditTime: 2025-01-09 17:47:45
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -36,6 +36,7 @@
           class="toobar-droDown-item fx-row-t pos-rel"
           @mouseleave="handleToobarMouseleave()"
           @mouseenter="handleToobarMouseMove($event, child)"
+          @click="secondLevelClick(child)"
         >
           <div :class="['p-all-5 br-all-4 cur-ptr m-lr-2', isTooltip ? 'fx-row-c' : 'fx-col-c']">
             <svg class="icon svg-icon" aria-hidden="true" :style="isTooltip ? { width: '16px', height: '16px' } : ''">
@@ -44,7 +45,7 @@
             <span v-if="!isTooltip" class="w-px-max-50 tx-c">{{ child.label }}</span>
             <span>{{ child.keyboard }}</span>
             <svg
-              v-if="!!child.type && child.type == ElementType.DROP_DOWN"
+              v-if="!!child.type && child.type == editHandleType.DROP_DOWN"
               :class="['icon svg-icon', isTooltip ? 'ml-5' : '']"
               aria-hidden="true"
               style="width: 10px; height: 10px"
@@ -136,9 +137,10 @@
 <script setup lang="ts">
   import { Ref, ref, defineAsyncComponent, reactive } from 'vue'
   import { editorToolBarJson } from '../../dataset/mock/editorToolBarJson'
-  import { ElementType } from '../../dataset/enum/ElementType'
+  import { ElementType, editHandleType } from '../../dataset/enum/ElementType'
   const DropDownBox = defineAsyncComponent(() => import('../popUpBox/DropDownBox.vue'))
   const Tooltip = defineAsyncComponent(() => import('../popUpBox/Tooltip.vue'))
+  const Elastic = defineAsyncComponent(() => import('../popUpBox/Elastic.vue'))
   // 数据初始化
   let toolBarJson: Ref<any> = ref(editorToolBarJson),
     toobarDroDownJson: Ref<any> = ref([]),
@@ -160,7 +162,7 @@
     let isCurIndex: boolean = toobarActiveIndex.value == index
     toobarDroDownJson.value = isCurIndex ? [] : flag.children
     toobarActiveIndex.value = isCurIndex ? -1 : index
-    isTooltip.value = flag.type === ElementType.EDIT || flag.type === ElementType.TABLE
+    isTooltip.value = flag.type === editHandleType.EDIT || flag.type === editHandleType.TABLE
   }
 
   // 下拉框移入移除事件 payload为false为移除下拉框，true为移入下拉框
@@ -182,7 +184,7 @@
       state.markedWords = child.label
     }
     // 判断是否是下拉框
-    if (state.currentElement.type && state.currentElement.type === ElementType.DROP_DOWN) {
+    if (state.currentElement.type && state.currentElement.type === editHandleType.DROP_DOWN) {
       state.dropDown = true
     } else {
       state.dropDown = false
@@ -210,6 +212,12 @@
    */
   const handleToobarMouseleave = () => {
     state.modelValue = false
+  }
+
+  const secondLevelClick = (child: any) => {
+    if (ElementType.INPUT == child.elementType) {
+      //点击文本框
+    }
   }
 </script>
 

@@ -5,7 +5,7 @@
         <slot name="header">
           <span>提示</span>
         </slot>
-        <div class="close" @click="$emit('update:visible', false)">x</div>
+        <div class="close" @click="close()">x</div>
       </div>
       <div class="body">
         <slot></slot>
@@ -80,6 +80,10 @@
     }
   })
   const targetElement = ref<HTMLElement | null>(null)
+
+  const close = () => {
+    state.visible = false
+  }
   onMounted(() => {
     const elements = document.querySelectorAll('.my-class')
     if (elements.length > 0) {
@@ -109,6 +113,13 @@
       justify-content: space-between;
       font-size: 18px;
       font-weight: 600;
+      .close {
+        font-size: 20px;
+        font-weight: 500;
+        cursor: pointer;
+        position: relative;
+        top: -12px;
+      }
     }
     .body {
       padding: 10px 0;
