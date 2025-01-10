@@ -3,11 +3,13 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-10 09:48:34
+ * @LastEditTime: 2025-01-10 14:37:03
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\enum\ElementType.ts
  * @Description: 绘制canvas节点的类型
  */
 export enum ElementType {
+  INPUT = 'input', // 文本框
+  DATE = 'date', // 日期
   TEXT = 'text', // 文本文字
   IMAGE = 'image', // 图片
   TABLE = 'table', // 表格
@@ -16,11 +18,9 @@ export enum ElementType {
   SUB = 'sub', // 下标
   SEPARATOR = 'separator', // 分隔符(横线)
   PAGE_BREAK = 'pageBreak', // 分页符
-  INPUT = 'input', // 文本输入框
   TEXTAREA = 'textarea', // 多行文本输入框(编辑区)
   CHECKBOX = 'checkbox', // 复选框
   RADIO = 'radio', // 单选框
-  DATE = 'date', // 日期
   BLOCK = 'block', // 块级元素
   LINE_BLOCK = 'lineBlock', // 行类块级元素
   LIST = 'list', // 列表

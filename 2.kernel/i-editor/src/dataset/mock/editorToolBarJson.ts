@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:03:28
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-09 16:52:37
+ * @LastEditTime: 2025-01-10 15:24:07
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\editorToolBarJson.ts
  * @Description:
  */
@@ -610,6 +610,7 @@ const feature: IEditorToolBar[] = [
     label: '文本框',
     icon: IconClass.TEXT_BOX,
     elementType: ElementType.INPUT,
+    type: editHandleType.DIALOG,
   },
   {
     label: '下拉框',
@@ -619,6 +620,8 @@ const feature: IEditorToolBar[] = [
   {
     label: '日期',
     icon: IconClass.DATE,
+    elementType: ElementType.DATE,
+    type: editHandleType.DIALOG,
   },
   {
     label: '复选框',

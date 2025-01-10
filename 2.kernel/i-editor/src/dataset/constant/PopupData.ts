@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-03 11:55:13
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-06 11:41:52
+ * @LastEditTime: 2025-01-10 15:09:29
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\popupData.ts
  * @Description:下拉弹出框数据定义
  */
@@ -13,10 +13,12 @@ import { reactive } from 'vue'
 const popUp: IPopUp = reactive({
   visible: false,
   title: '测试',
-  width: '800px',
-  height: '500px',
+  width: '400px',
+  height: '300px',
   button: true,
   buttonText: '确定',
+  elementType: '',
+  data: {},
 })
 
 // 下拉框数据定义

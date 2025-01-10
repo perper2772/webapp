@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-09 17:43:38
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-09 18:07:55
+ * @LastEditTime: 2025-01-10 14:53:38
  * @FilePath: \webapp\2.kernel\i-editor\src\components\exhibition\ElasticArea.vue
  * @Description:弹出窗封装内容区
 -->
@@ -15,9 +15,16 @@
       :height="state.PopUp.height"
       :button="state.PopUp.button"
       :buttonText="state.PopUp.buttonText"
+      @confirm="confirm"
     >
       <template v-slot:header> {{ state.PopUp.title }} </template>
-      <div>1</div>
+      <!-- 内容区 -->
+      <div>
+        <!-- 文本选择框 -->
+        <textInput v-if="state.PopUp.elementType == ElementType.INPUT" :data="state.PopUp.data"></textInput>
+        <!-- 时间选择框 -->
+        <dateSelection v-if="state.PopUp.elementType == ElementType.DATE" :data="state.PopUp.data"></dateSelection>
+      </div>
     </Elastic>
   </div>
 </template>
@@ -25,8 +32,11 @@
 <script setup lang="ts">
   import { nextTick, Ref, ref, watch, defineAsyncComponent, reactive, defineProps } from 'vue'
   import { IPopUp } from '../../interface/IPopupData'
+  import { ElementType, editHandleType } from '../../dataset/enum/ElementType'
 
   const Elastic = defineAsyncComponent(() => import('../popUpBox/Elastic.vue'))
+  const textInput = defineAsyncComponent(() => import('./area/textInput.vue'))
+  const dateSelection = defineAsyncComponent(() => import('./area/dateSelection.vue'))
 
   const props = defineProps({
     PopUp: {
@@ -34,8 +44,6 @@
       default: (): IPopUp => ({
         visible: false,
         title: '',
-        width: '500px',
-        height: '300px',
         button: false,
         buttonText: '',
       }),
@@ -46,12 +54,16 @@
   const state = reactive({
     PopUp: { ...props.PopUp } as IPopUp,
   })
-
+  const confirm = () => {
+    state.PopUp.visible = false
+    console.log('确定数据', state.PopUp.data)
+  }
   watch(
     () => props.PopUp,
     (newValue) => {
-      console.log('state.PopUp', state.PopUp)
-      state.PopUp = newValue
+      nextTick(() => {
+        state.PopUp = newValue
+      })
     },
     {
       deep: true,

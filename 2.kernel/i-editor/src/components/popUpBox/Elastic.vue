@@ -7,12 +7,12 @@
         </slot>
         <div class="close" @click="close()">x</div>
       </div>
-      <div class="body">
+      <div class="body" style="height: calc(100% - 80px)">
         <slot></slot>
       </div>
       <div class="footer" v-if="props.button">
         <slot name="footer">
-          <el-button>{{ props.buttonText }}</el-button>
+          <el-button @click="confirm()">{{ props.buttonText }}</el-button>
         </slot>
       </div>
     </div>
@@ -20,16 +20,18 @@
 </template>
 
 <script setup lang="ts">
-  import { defineProps, ref, computed, reactive, watch, onMounted } from 'vue'
-
+  import { defineProps, ref, computed, reactive, watch, onMounted, defineEmits } from 'vue'
+  const emit = defineEmits<{
+    (e: 'confirm'): void
+  }>()
   const props = defineProps({
     width: {
       type: String,
-      default: '800px', // 可以是具体的像素值，如 "300px"，或者 "auto" 表示自适应
+      default: 'auto', // 可以是具体的像素值，如 "300px"，或者 "auto" 表示自适应
     },
     height: {
       type: String,
-      default: '600px', // 可以是具体的像素值，如 "200px"，或者 "auto" 表示自适应
+      default: '200', // 可以是具体的像素值，如 "200px"，或者 "auto" 表示自适应
     },
     style: {
       type: Object,
@@ -61,6 +63,9 @@
       immediate: true,
     }
   )
+  const confirm = () => {
+    emit('confirm') //鼠标移出
+  }
   const computedStyle: any = computed(() => {
     return {
       width: props.width,
@@ -123,6 +128,7 @@
     }
     .body {
       padding: 10px 0;
+      overflow: auto;
     }
     .footer {
       position: absolute;
