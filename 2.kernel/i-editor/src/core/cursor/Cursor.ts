@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-10 11:10:05
+ * @LastEditTime: 2025-01-10 11:39:36
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -126,6 +126,19 @@ export class Cursor {
       h: cursorHeight,
       page,
       zone,
+    }
+  }
+
+  /**
+   * 通过textarea聚焦
+   */
+
+  public getTextareaFocus(x: number, y: number) {
+    let textareaEl: HTMLTextAreaElement | null = document.querySelector('.editor-textarea')
+    if (!!textareaEl) {
+      textareaEl.style.top = y - 30 + 'px'
+      textareaEl.style.left = x + 'px'
+      textareaEl.focus()
     }
   }
 }

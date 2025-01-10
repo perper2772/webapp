@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 14:39:07
  * @LastEditors: actor
- * @LastEditTime: 2025-01-10 11:15:21
+ * @LastEditTime: 2025-01-10 11:38:31
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\mousedown.ts
  * @Description: 鼠标按下事件，用于鼠标按下时触发
  */
@@ -25,6 +25,11 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
     editorCursor.style.top = curLoc.y + 'px'
     editorCursor.style.left = curLoc.x + 'px'
     editorCursor.style.height = curLoc.h + 'px'
+
+    // 通过textarea输入框来聚焦
+    setTimeout(() => {
+      editor.getCursor().getTextareaFocus(curLoc.x, curLoc.y)
+    })
   }
 
   if (evt.button === 0) {
