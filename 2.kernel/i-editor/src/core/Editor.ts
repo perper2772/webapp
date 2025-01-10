@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-09 17:31:29
+ * @LastEditTime: 2025-01-10 11:14:52
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -15,6 +15,7 @@ import { CanvasEvent } from './event/CanvasEvent'
 import { Keydown } from './event/Keydown'
 import { Size } from './frame/Size'
 import { Position } from './position/Position'
+import { Cursor } from './cursor/Cursor'
 import { ComputeRowList } from './frame/ComputeRowList'
 import { ComputePageElmentList } from './frame/ComputePageElmentList'
 import { ConvertToCanvasData } from './convert/ConvertToCanvasData'
@@ -33,6 +34,7 @@ export default class Editor {
   private marginLine: MarginLine
   private computedRowList: ComputeRowList
   private position: Position
+  private cursor: Cursor
   private computePageElmentList: ComputePageElmentList
   private draw: Draw
   private keydown: Keydown
@@ -54,6 +56,7 @@ export default class Editor {
     this.marginLine = new MarginLine(this) // 设置纸张边界的辅助线
     this.computedRowList = new ComputeRowList(this) // 计算每一行的数据
     this.position = new Position(this) // 获取相关绘制的位置信息
+    this.cursor = new Cursor(this) // 光标位置
     this.computePageElmentList = new ComputePageElmentList(this) // 计算正文中分页情况每一页的绘制数据
 
     this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
@@ -95,6 +98,13 @@ export default class Editor {
    */
   public getPosition(): Position {
     return this.position
+  }
+
+  /**
+   * 返回光标的位置
+   */
+  public getCursor(): Cursor {
+    return this.cursor
   }
 
   /**
