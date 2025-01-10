@@ -30,10 +30,10 @@
     if (value === '') {
       callback(new Error('请输入密码'))
     } else {
-      const isNumberic = /^\d+$/.test(value)
-      if (isNumberic) {
-        return callback(new Error('密码不能为纯数字'))
-      }
+      // const isNumberic = /^\d+$/.test(value)
+      // if (isNumberic) {
+      //   return callback(new Error('密码不能为纯数字'))
+      // }
       if (ruleForm.checkNewPwd !== '') {
         if (!ruleFormRef.value) return
         ruleFormRef.value.validateField('checkNewPwd', () => null)
@@ -75,10 +75,11 @@
   const submitForm = (formEl: FormInstance | undefined) => {
     if (!formEl) return
     formEl.validate((valid) => {
+      console.log(valid)
       if (valid) {
         console.log('submit!')
 
-        const url = APP_GLOBAL.API['BASE']['update-password']
+        const url = APP_GLOBAL.API['BASIS']['update-password']
         let params = {
           newPassword: tool.EncryptB64(ruleForm.newPwd),
           oldPassword: tool.EncryptB64(ruleForm.oldPwd),
