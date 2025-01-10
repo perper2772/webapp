@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-09 18:41:28
+ * @LastEditTime: 2025-01-10 11:44:00
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -21,6 +21,7 @@
         <!-- 公共组件 -->
         <!-- 光标 -->
         <div class="editor-cursor cursor-animation"></div>
+        <textarea class="editor-textarea" autocomplete="off"></textarea>
 
         <!-- 页眉，页脚操作区框 -->
         <div class="editor-zone">
@@ -40,16 +41,7 @@
       @updateEditorScale="getUpdateEditorScale"
     />
     <!-- 弹出框 -->
-    <Elastic
-      :visible="state.PopUp.visible"
-      :width="state.PopUp.width"
-      :height="state.PopUp.height"
-      :button="state.PopUp.button"
-      :buttonText="state.PopUp.buttonText"
-    >
-      <template v-slot:header> {{ state.PopUp.title }} </template>
-      <div>1</div>
-    </Elastic>
+    <ElasticArea :PopUp="state.PopUp"></ElasticArea>
     <!-- 下拉框 -->
     <DropDownBox
       :modelValue="state.dropDownBoxData.modelValue"
@@ -75,7 +67,7 @@
   import { tmplJson } from '../dataset/mock/tmplJson'
 
   const DropDownBox = defineAsyncComponent(() => import('../components/popUpBox/DropDownBox.vue'))
-  const Elastic = defineAsyncComponent(() => import('../components/popUpBox/Elastic.vue'))
+  const ElasticArea = defineAsyncComponent(() => import('../components/exhibition/ElasticArea.vue'))
   /**
    * 父组件值
    */
@@ -210,8 +202,6 @@
   .editor-cursor {
     width: 1px;
     height: 20px;
-    left: 305px;
-    top: 146px;
     position: absolute;
     outline: none;
     background-color: var(--black);
@@ -221,6 +211,28 @@
       animation-iteration-count: infinite;
       animation-name: cursorAnimation;
     }
+  }
+  .editor-textarea {
+    width: 100px;
+    height: 30px;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    left: 0;
+    top: 0;
+    letter-spacing: 0;
+    font-size: 12px;
+    position: absolute;
+    z-index: -1;
+    outline: none;
+    resize: none;
+    border: none;
+    overflow: hidden;
+    color: transparent;
+    user-select: none;
+    caret-color: transparent;
+    background-color: transparent;
   }
   .editor-zone {
     .line {

@@ -24,7 +24,7 @@ export interface IEditorOption {
   maxFontSize?: number // 最大字号。默认：72
   defaultFontlineHeight?: number // 默认行高值。默认：16(对应行间距为1)
   defaultFontlineSpace?: number // 默认行高倍数。默认：1.5
-  defaultTextAlgin: string // 默认对齐的方式（两端对齐）
+  defaultTextAlgin?: string // 默认对齐的方式（两端对齐）
   currentPaper?: ICurrentPaper // 当前的纸张配置。纸张的边界margin最小为8mm， 默认是中等大小
   minTopBottomMargin?: number // 纸张的上下最小边界值(页眉和页脚到纸张上下边界的距离)， 默认为8mm
   rate?: PxMmRate // mm 和px之间的转换率。 转换率：96/25.4

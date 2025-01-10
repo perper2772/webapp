@@ -3,21 +3,21 @@
  * @Date: 2024-12-05 17:03:28
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-02 14:48:24
+ * @LastEditTime: 2025-01-09 16:52:37
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\editorToolBarJson.ts
  * @Description:
  */
 
 import { IEditorToolBar } from '../../interface/IToolBar'
 import { IconClass } from '../enum/IconClass'
-import { ElementType } from '../enum/ElementType'
+import { ElementType, editHandleType } from '../enum/ElementType'
 
 // 文件部分对应的数据结构
 const file: IEditorToolBar[] = [
   {
     label: '选择模板',
     icon: IconClass.TEMPLATE,
-    type: ElementType.DIALOG,
+    type: editHandleType.DIALOG,
   },
   {
     label: '保存',
@@ -28,7 +28,7 @@ const file: IEditorToolBar[] = [
     label: '新建',
     icon: IconClass.NEW_ADD_TEMPLATE,
     keyboard: 'Ctr+N',
-    type: ElementType.DIALOG,
+    type: editHandleType.DIALOG,
   },
   {
     label: '删除',
@@ -38,28 +38,28 @@ const file: IEditorToolBar[] = [
   {
     label: '页边距',
     icon: IconClass.PAGE_MARGIN,
-    type: ElementType.DROP_DOWN,
+    type: editHandleType.DROP_DOWN,
   },
   {
     label: '纸张大小',
     icon: IconClass.PAPER_SIZE,
-    type: ElementType.DROP_DOWN,
+    type: editHandleType.DROP_DOWN,
   },
   {
     label: '纸张方向',
     icon: IconClass.PAPER_ORIENTATION,
-    type: ElementType.DROP_DOWN,
+    type: editHandleType.DROP_DOWN,
     isRightPartLine: true,
   },
   {
     label: '插入页眉',
     icon: IconClass.PAPE_HEADER,
-    type: ElementType.DROP_DOWN,
+    type: editHandleType.DROP_DOWN,
   },
   {
     label: '插入页脚',
     icon: IconClass.PAPE_FOOTER,
-    type: ElementType.DROP_DOWN,
+    type: editHandleType.DROP_DOWN,
     isRightPartLine: true,
   },
   {
@@ -99,12 +99,12 @@ const edit: IEditorToolBar[] = [
   // {
   //   label: '正文',
   //   icon: IconClass.TEXT_OR_HEAD,
-  //   type: ElementType.DROP_DOWN,
+  //   type: editHandleType.DROP_DOWN,
   // },
   {
     label: '字体',
     icon: IconClass.FONT,
-    type: ElementType.DROP_DOWN,
+    type: editHandleType.DROP_DOWN,
     children: [
       { label: '宋体' },
       { label: '新宋体' },
@@ -131,7 +131,7 @@ const edit: IEditorToolBar[] = [
   {
     label: '字体大小',
     icon: IconClass.FONT_SIZE,
-    type: ElementType.DROP_DOWN,
+    type: editHandleType.DROP_DOWN,
     children: [
       { label: '初号', value: '56' },
       { label: '一号', value: '34' },
@@ -179,7 +179,7 @@ const edit: IEditorToolBar[] = [
   {
     label: '字体颜色',
     icon: IconClass.FONT_COLOR,
-    type: ElementType.DROP_DOWN,
+    type: editHandleType.DROP_DOWN,
     value: 'fontColor',
     children: [
       {
@@ -299,7 +299,7 @@ const edit: IEditorToolBar[] = [
   {
     label: '背景色',
     icon: IconClass.FONT_BACKGROUND_COLOR,
-    type: ElementType.DROP_DOWN,
+    type: editHandleType.DROP_DOWN,
     value: 'backColor',
     children: [
       {
@@ -420,7 +420,7 @@ const edit: IEditorToolBar[] = [
     label: '行距',
     icon: IconClass.LINE_HEIGHT,
     isRightPartLine: true,
-    type: ElementType.DROP_DOWN,
+    type: editHandleType.DROP_DOWN,
     children: [
       { label: '1' },
       { label: '1.15' },
@@ -497,7 +497,7 @@ const edit: IEditorToolBar[] = [
   {
     label: '有序列表',
     icon: IconClass.LIST_TO_NUM1,
-    type: ElementType.DROP_DOWN,
+    type: editHandleType.DROP_DOWN,
     children: [
       {
         label: '数字有序列表1',
@@ -544,7 +544,7 @@ const edit: IEditorToolBar[] = [
   {
     label: '无序列表',
     icon: IconClass.DISORDER_LIST_TO_SOLID_DOT,
-    type: ElementType.DROP_DOWN,
+    type: editHandleType.DROP_DOWN,
     isRightPartLine: true,
     children: [
       {
@@ -609,10 +609,12 @@ const feature: IEditorToolBar[] = [
   {
     label: '文本框',
     icon: IconClass.TEXT_BOX,
+    elementType: ElementType.INPUT,
   },
   {
     label: '下拉框',
     icon: IconClass.DROP_DOWN_BOX,
+    type: 'dropDownBox',
   },
   {
     label: '日期',
@@ -691,7 +693,7 @@ const table: IEditorToolBar[] = [
     label: '插入表格',
     value: 'insertTable',
     icon: IconClass.TABLE,
-    type: ElementType.DROP_DOWN,
+    type: editHandleType.DROP_DOWN,
     isRightPartLine: true,
     children: [
       {
@@ -962,31 +964,31 @@ export const editorToolBarJson: IEditorToolBar[] = [
   {
     label: '文件',
     icon: IconClass.FILE,
-    type: ElementType.FILE,
+    type: editHandleType.FILE,
     children: file,
   },
   {
     label: '编辑',
     icon: IconClass.EDIT,
-    type: ElementType.EDIT,
+    type: editHandleType.EDIT,
     children: edit,
   },
   {
     label: '功能',
     icon: IconClass.FEATURE,
-    type: ElementType.CONTROL,
+    type: editHandleType.CONTROL,
     children: feature,
   },
   {
     label: '表达式',
     icon: IconClass.EXPRESSION,
-    type: ElementType.EXPRESSION,
+    type: editHandleType.EXPRESSION,
     children: medicalExpression,
   },
   {
     label: '表格',
     icon: IconClass.TABLE,
-    type: ElementType.TABLE,
+    type: editHandleType.TABLE,
     children: table,
   },
 ]

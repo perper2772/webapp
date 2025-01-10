@@ -36,6 +36,7 @@ export class TableDraw {
 
         // 绘制单元格边框
         ctx.lineJoin = 'bevel'
+        ctx.setLineDash([0, 0]) // 默认设置边框样式为实线
         ctx.strokeStyle = '#000' // 设置边框颜色为黑色
         ctx.lineWidth = 0.5
         //是否在合并单元格
