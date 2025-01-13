@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-13 18:13:38
+ * @LastEditTime: 2025-01-13 18:21:15
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -219,10 +219,7 @@
   }
 
   const secondLevelClick = (child: any) => {
-    console.log(child)
-
     if (child.type == editHandleType.DIALOG) {
-      let PopUp = JSON.parse(JSON.stringify(popUp))
       // if (ElementType.INPUT == child.elementType) {
       //   PopUp.visible = true;
       //   PopUp.elementType = child.elementType;
@@ -245,7 +242,7 @@
         state.PopUp.data = Signature // 初始化签名数据
         state.PopUp.elementType = child.elementType
       }
-      alterpopUp(PopUp)
+      alterpopUp(state.PopUp)
     }
     //点击日期
     if (ElementType.IMAGE == child.elementType) {
