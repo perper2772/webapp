@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:03:28
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-10 15:24:07
+ * @LastEditTime: 2025-01-13 16:16:34
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\editorToolBarJson.ts
  * @Description:
  */
@@ -610,7 +610,6 @@ const feature: IEditorToolBar[] = [
     label: '文本框',
     icon: IconClass.TEXT_BOX,
     elementType: ElementType.INPUT,
-    type: editHandleType.DIALOG,
   },
   {
     label: '下拉框',
@@ -634,6 +633,7 @@ const feature: IEditorToolBar[] = [
   {
     label: '图片',
     icon: IconClass.IMAGE,
+    elementType: ElementType.IMAGE,
   },
   {
     label: '条形码',
@@ -646,14 +646,18 @@ const feature: IEditorToolBar[] = [
   {
     label: '签名',
     icon: IconClass.SIGNATURE,
+    elementType: ElementType.SIGNATURE,
+    type: editHandleType.DIALOG,
   },
   {
     label: '分割线',
     icon: IconClass.PART_LINE,
+    type: editHandleType.DROP_DOWN,
   },
   {
     label: '分页符',
     icon: IconClass.BREAK_PAGE_SYMBOL,
+    type: editHandleType.DROP_DOWN,
   },
 ]
 

@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-09 17:43:38
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-10 14:53:38
+ * @LastEditTime: 2025-01-13 17:46:17
  * @FilePath: \webapp\2.kernel\i-editor\src\components\exhibition\ElasticArea.vue
  * @Description:弹出窗封装内容区
 -->
@@ -24,6 +24,8 @@
         <textInput v-if="state.PopUp.elementType == ElementType.INPUT" :data="state.PopUp.data"></textInput>
         <!-- 时间选择框 -->
         <dateSelection v-if="state.PopUp.elementType == ElementType.DATE" :data="state.PopUp.data"></dateSelection>
+        <!-- 签名 -->
+        <Signature v-if="state.PopUp.elementType == ElementType.SIGNATURE" :data="state.PopUp.data"></Signature>
       </div>
     </Elastic>
   </div>
@@ -32,11 +34,12 @@
 <script setup lang="ts">
   import { nextTick, Ref, ref, watch, defineAsyncComponent, reactive, defineProps } from 'vue'
   import { IPopUp } from '../../interface/IPopupData'
+  import { popUpConfirmed } from '../../dataset/constant/PopupData'
   import { ElementType, editHandleType } from '../../dataset/enum/ElementType'
-
   const Elastic = defineAsyncComponent(() => import('../popUpBox/Elastic.vue'))
   const textInput = defineAsyncComponent(() => import('./area/textInput.vue'))
   const dateSelection = defineAsyncComponent(() => import('./area/dateSelection.vue'))
+  const Signature = defineAsyncComponent(() => import('./area/Signature.vue'))
 
   const props = defineProps({
     PopUp: {
@@ -55,8 +58,7 @@
     PopUp: { ...props.PopUp } as IPopUp,
   })
   const confirm = () => {
-    state.PopUp.visible = false
-    console.log('确定数据', state.PopUp.data)
+    popUpConfirmed()
   }
   watch(
     () => props.PopUp,

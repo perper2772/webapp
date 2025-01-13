@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-13 18:25:51
+ * @LastEditTime: 2025-01-13 19:00:50
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -12,7 +12,7 @@ import { TableDraw } from './TableDraw'
 import { DrawImage } from './DrawImage'
 import { DrawText } from './DrawText'
 import { EditorZone } from '../../dataset/enum/Editor'
-
+import { ElementType } from '../../dataset/enum/ElementType'
 export class Draw {
   private editor: Editor
   private tableDraw: TableDraw
@@ -71,11 +71,11 @@ export class Draw {
       if (item.value === '\n') return
 
       // 绘制内容
-      if (item.type && item.type === 'image') {
+      if (item.type && item.type === ElementType.IMAGE) {
         // 绘制图片
         this.drawImage.render({ ctx, renderWidth, renderHeight, item })
         window.requestAnimationFrame(this.render)
-      } else if (item.type && item.type === 'table') {
+      } else if (item.type && item.type === ElementType.TABLE) {
         // 绘制表格
         this.tableDraw.render(ctx, item, renderHeight, renderWidth, this)
       } else {

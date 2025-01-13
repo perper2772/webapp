@@ -7,12 +7,21 @@
     <el-calendar v-model="selectedDate" ref="calendar">
       <template #header>
         <el-button-group>
-          <el-button size="small" @click="selectDate('prev-year')">&lt;&lt;</el-button>
-          <el-button size="small" @click="selectDate('prev-month')">&lt;</el-button>
-          <el-button size="small" @click="selectDate('today')">今日</el-button>
+          <el-tooltip effect="dark" content="上一年" placement="top-start">
+            <el-button size="small" @click="selectDate('prev-year')">&lt;&lt;</el-button>
+          </el-tooltip>
+          <el-tooltip effect="dark" content="上一月" placement="top-start">
+            <el-button size="small" @click="selectDate('prev-month')">&lt;</el-button>
+          </el-tooltip>
+
           <!-- <span>{{ date }}</span> -->
-          <el-button size="small" @click="selectDate('next-month')"> > </el-button>
-          <el-button size="small" @click="selectDate('next-year')">>></el-button>
+          <el-button size="small" @click="selectDate('today')">今日</el-button>
+          <el-tooltip effect="dark" content="下一月" placement="top-start">
+            <el-button size="small" @click="selectDate('next-month')"> > </el-button>
+          </el-tooltip>
+          <el-tooltip effect="dark" content="下一年" placement="top-start">
+            <el-button size="small" @click="selectDate('next-year')">>></el-button>
+          </el-tooltip>
         </el-button-group>
       </template>
     </el-calendar>
@@ -121,16 +130,21 @@
     align-items: flex-start;
   }
   :deep(.el-calendar-day) {
-    height: 48px;
-    line-height: 48px;
+    height: 33px;
+    line-height: 33px;
     text-align: center;
     padding: 0;
   }
   :deep(.el-calendar__body) {
-    padding: 0 20px;
+    padding: 0 16px;
   }
   :deep(.el-calendar__header) {
     justify-content: center;
-    padding: 4px 20px;
+    padding: 4px 16px;
+    position: relative;
+  }
+  .today {
+    position: absolute;
+    right: 0;
   }
 </style>

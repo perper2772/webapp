@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-10 18:01:14
+ * @LastEditTime: 2025-01-13 18:21:15
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -131,6 +131,7 @@
         <el-button>确定</el-button>
       </template>
     </DropDownBox>
+    <input type="file" v-show="false" ref="fileInput" @change="handleFileChange" accept="image/*" />
   </div>
 </template>
 
@@ -138,14 +139,16 @@
   import { Ref, ref, defineAsyncComponent, reactive } from 'vue'
   import { editorToolBarJson } from '../../dataset/mock/editorToolBarJson'
   import { ElementType, editHandleType } from '../../dataset/enum/ElementType'
+  import { dateInput, Signature } from '../../dataset/constant/ElasticArea' // 引入数据
   const DropDownBox = defineAsyncComponent(() => import('../popUpBox/DropDownBox.vue'))
   const Tooltip = defineAsyncComponent(() => import('../popUpBox/Tooltip.vue'))
-  import { popUp, alterpopUp } from '../../dataset/constant/PopupData'
+  import { popUp, alterpopUp, popUpConfirmed } from '../../dataset/constant/PopupData'
   // 数据初始化
   let toolBarJson: Ref<any> = ref(editorToolBarJson),
     toobarDroDownJson: Ref<any> = ref([]),
     toobarActiveIndex: Ref<number> = ref(-1),
-    isTooltip: Ref<boolean> = ref(false)
+    isTooltip: Ref<boolean> = ref(false),
+    fileInput: Ref<any> = ref(null)
 
   const state = reactive({
     currentElement: { label: '' } as any, // 当前鼠标经过的元素
@@ -155,6 +158,7 @@
     insertTables: [] as any[], // 插入表格数据
     modelValue: false as boolean, // 当前鼠标经过的元素是否显示下拉框
     markedWords: '' as string, // 提示框的文字内容
+    PopUp: popUp,
   })
   // 函数方法
   // 点击tabs切换
@@ -162,7 +166,7 @@
     let isCurIndex: boolean = toobarActiveIndex.value == index
     toobarDroDownJson.value = isCurIndex ? [] : flag.children
     toobarActiveIndex.value = isCurIndex ? -1 : index
-    isTooltip.value = flag.type === editHandleType.EDIT || flag.type === editHandleType.TABLE
+    isTooltip.value = flag.type === ElementType.EDIT || flag.type === ElementType.TABLE
   }
 
   // 下拉框移入移除事件 payload为false为移除下拉框，true为移入下拉框
@@ -216,20 +220,60 @@
 
   const secondLevelClick = (child: any) => {
     if (child.type == editHandleType.DIALOG) {
-      let PopUp = JSON.parse(JSON.stringify(popUp))
-      if (ElementType.INPUT == child.elementType) {
-        PopUp.visible = true
-        PopUp.elementType = child.elementType
-        //点击文本框
-      }
+      // if (ElementType.INPUT == child.elementType) {
+      //   PopUp.visible = true;
+      //   PopUp.elementType = child.elementType;
+      //   //点击文本框
+      // }
+      state.PopUp.title = child.label
+      //点击日期
       if (ElementType.DATE == child.elementType) {
-        PopUp.visible = true
-        PopUp.height = '580px'
-        PopUp.elementType = child.elementType
-        //点击文本框
+        state.PopUp.width = '320px'
+        state.PopUp.visible = true
+        state.PopUp.button = true
+        state.PopUp.data = dateInput //初始化日期数据
+        state.PopUp.elementType = child.elementType
       }
-      alterpopUp(PopUp)
+      //点击签名
+      if (ElementType.SIGNATURE == child.elementType) {
+        state.PopUp.width = '520px'
+        state.PopUp.visible = true
+        state.PopUp.button = false
+        state.PopUp.data = Signature // 初始化签名数据
+        state.PopUp.elementType = child.elementType
+      }
+      alterpopUp(state.PopUp)
     }
+    //点击日期
+    if (ElementType.IMAGE == child.elementType) {
+      state.PopUp.elementType = child.elementType
+      state.PopUp.data = Signature // 初始化签名数据
+      fileInput.value.click()
+    }
+  }
+  // 图片转换base64
+  const handleFileChange = (event: any) => {
+    //图片流转Base64
+    const file = event.target.files[0]
+    console.log('file:', file)
+    const reader = new FileReader()
+    reader.onload = (e: any) => {
+      const base64Data = e.target.result
+      // 创建 Image 对象
+      const img = new Image()
+      img.onload = () => {
+        const width = img.width
+        const height = img.height
+        // 在这里可以对 base64Data 和尺寸进行进一步处理
+        state.PopUp.data.value = base64Data
+        state.PopUp.data.width = width
+        state.PopUp.data.height = height
+      }
+      img.src = base64Data
+      popUpConfirmed() // 调用数据确定
+      // 在这里可以对base64Data进行进一步处理，例如上传到服务器
+    }
+    reader.readAsDataURL(file)
   }
 </script>
 

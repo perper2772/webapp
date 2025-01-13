@@ -5,9 +5,18 @@
         <slot name="header">
           <span>提示</span>
         </slot>
-        <div class="close" @click="close()">x</div>
+        <!-- <i class="icon iconfont-editor icon-edit-table"></i> -->
+        <!-- <span class="iconfont-edit">&#xe774;</span> -->
+        <svg
+          class="icon svg-icon icon-edit-close pos-abs r-pos-px-5 t-pos-px-5 cur-ptr close"
+          aria-hidden="true"
+          style="width: 10px; height: 10px"
+          @click="close()"
+        >
+          <use xlink:href="#icon-edit-close"></use>
+        </svg>
       </div>
-      <div class="body" style="height: calc(100% - 80px)">
+      <div class="body" ref="bodyRef">
         <slot></slot>
       </div>
       <div class="footer" v-if="props.button">
@@ -20,7 +29,8 @@
 </template>
 
 <script setup lang="ts">
-  import { defineProps, ref, computed, reactive, watch, onMounted, defineEmits } from 'vue'
+  import { defineProps, ref, computed, reactive, watch, onMounted, defineEmits, nextTick, onUnmounted } from 'vue'
+  import { dataRecovery } from '../../dataset/constant/PopupData'
   const emit = defineEmits<{
     (e: 'confirm'): void
   }>()
@@ -31,7 +41,7 @@
     },
     height: {
       type: String,
-      default: '200', // 可以是具体的像素值，如 "200px"，或者 "auto" 表示自适应
+      default: 'auto', // 可以是具体的像素值，如 "200px"，或者 "auto" 表示自适应
     },
     style: {
       type: Object,
@@ -50,6 +60,7 @@
       default: '确定',
     },
   })
+  const bodyRef = ref<HTMLElement | null>(null)
   const state = reactive({
     visible: false,
   })
@@ -64,47 +75,41 @@
     }
   )
   const confirm = () => {
-    emit('confirm') //鼠标移出
+    emit('confirm') //
+    dataRecovery()
   }
   const computedStyle: any = computed(() => {
     return {
       width: props.width,
       height: props.height,
       position: 'absolute',
-      top: 0,
+      top: '20%',
       left: 0,
       right: '8px',
-      bottom: 0,
       margin: 'auto',
       backgroundColor: 'white',
       boxShadow: '0 2px 10px rgba(0, 0, 0, 0.1)',
-      borderRadius: '4px',
       boxSizing: 'border-box',
       overflow: 'auto',
       ...props.style,
     }
   })
-  const targetElement = ref<HTMLElement | null>(null)
 
   const close = () => {
-    state.visible = false
+    dataRecovery()
   }
-  onMounted(() => {
-    const elements = document.querySelectorAll('.my-class')
-    if (elements.length > 0) {
-      targetElement.value = elements[0] as HTMLElement
-      console.log('Found element:', targetElement.value)
-    } else {
-      console.log('Element with class my-class not found')
-    }
-  })
 </script>
-
+<style lang="scss">
+  /**
+  * 公用样式
+  */
+  @import '../../assets/style/base.scss';
+</style>
 <style scoped lang="scss">
   .Elastic {
     z-index: 1000;
     background-color: rgba(0, 0, 0, 0.5); // 半透明背景
-    padding: 10px;
+    display: inline-block;
   }
 
   .content {
@@ -112,31 +117,27 @@
     height: 100%;
     background-color: #fff;
     .header {
-      padding: 10px 0;
-      border-bottom: #999 1px solid;
+      background-color: var(--v-primary-backgroud-color);
+      color: var(--v-primary-text-color);
       display: flex;
       justify-content: space-between;
-      font-size: 18px;
-      font-weight: 600;
+      font-size: 14px;
+      line-height: 30px;
+      padding-left: 12px;
       .close {
-        font-size: 20px;
+        color: var(--v-primary-text-color);
+        font-size: 10px;
         font-weight: 500;
         cursor: pointer;
-        position: relative;
-        top: -12px;
       }
     }
     .body {
-      padding: 10px 0;
-      overflow: auto;
+      padding: 10px;
     }
     .footer {
-      position: absolute;
-      bottom: 0;
-      left: 10px;
-      right: 10px;
-      border-top: #999 1px solid;
-      padding: 10px 0;
+      border-bottom: 0.5px solid #dcdfe6;
+      padding: 0 0 10px 0;
+      margin-bottom: 10px;
       display: flex;
       justify-content: center;
     }
