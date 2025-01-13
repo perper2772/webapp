@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-10 14:00:43
+ * @LastEditTime: 2025-01-13 11:41:43
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -76,6 +76,7 @@
       type: String,
       default: '',
     },
+    // tmplData 父组件转成字符串的形式传入进来
     tmplData: {
       type: String,
       default: '',
@@ -101,7 +102,11 @@
   watch(
     () => props.tmplData,
     () => {
-      console.log('----------传入到编辑器的数据', JSON.parse(props.tmplData))
+      // console.log('----------传入到编辑器的数据', JSON.parse(props.tmplData))
+      // 传入到编辑器数据(JSON.parse(props.tmplData))的三种类型：
+      // 1、数组 ———— 多个文书
+      // 2、对象 ———— 单个文书
+      // 3、空对象或者字符串 ———— 新增的文书
       // tmplData.value = JSON.parse(props.tmplData)
       // 模拟数据
       tmplData.value = tmplJson
