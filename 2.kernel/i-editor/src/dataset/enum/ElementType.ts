@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-10 14:37:03
+ * @LastEditors: actor
+ * @LastEditTime: 2025-01-13 16:26:11
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\enum\ElementType.ts
  * @Description: 绘制canvas节点的类型
  */
@@ -23,33 +23,30 @@ export enum ElementType {
   RADIO = 'radio', // 单选框
   BLOCK = 'block', // 块级元素
   LINE_BLOCK = 'lineBlock', // 行类块级元素
-  LIST = 'list', // 列表
-  DROP_DOWN = 'dropDown', // 下拉框（指可以有option类的选择下拉框）
+  DROP_DOWN = 'dropDown',
   DIALOG = 'dialog', // 弹框
   FILE = 'file', // 文件
   EDIT = 'edit', // 编辑
+
   CONTROL = 'control', // 功能控件
-  EXPRESSION = 'expression', // 表达式（例如体温单， 月经史等之类的）
-  PH_SYMBOL = 'phSymbol', // 占位符号， 例如：控件的{ }等
-}
-export enum editHandleType {
-  DROP_DOWN = 'dropDown', // 下拉框（指可以有option类的选择下拉框）
-  DIALOG = 'dialog', // 弹框
-  FILE = 'file', // 文件
-  EDIT = 'edit', // 编辑
-  CONTROL = 'control', // 功能控件
-  EXPRESSION = 'expression', // 表达式（例如体温单， 月经史等之类的）
-  TABLE = 'table', // 表格
-}
-export enum Component {
-  UL = 'ul', // 有序列表
-  OL = 'ol', // 无序列表
   CHECKBOX_GROUP = 'checkboxGroup', // 复选框组
   RADIO_GROUP = 'radioGroup', // 单选框组
   SIGNATURE = 'signature', // 签名
+  PH_SYMBOL = 'phSymbol', // 占位符号， 例如：控件的{ }等
+
+  LIST = 'list', // 列表
+  UL = 'ul', // 有序列表
+  OL = 'ol', // 无序列表
+
+  EXPRESSION = 'expression', // 表达式（例如体温单， 月经史等之类的）
   TOOTH = 'tooth', // 牙位图
   MENSTRUAL = 'menstrual', // 月经图
   FETUS = 'fetus', // 胎位图
+}
+
+export enum editHandleType {
+  DROP_DOWN = 'dropDown', // 下拉框（指可以有option类的选择下拉框）
+  DIALOG = 'dialog', // 弹框
 }
 
 export enum textAlign {
@@ -62,15 +59,17 @@ export enum textAlign {
 
 export enum BorderType {
   SOLID = 'solid', // 实线
-  INSIDE_BORDER = 'inside_border', // 内边框
-  OUTSIDE_BORDER = 'outside_border', // 外边框
   DASHED = 'dashed', // 虚线
+  DOTTED = 'dotted', // 点线
+  DOUBLE = 'double', // 双线
+  INSIDE_BORDER = 'inside_border', // 内边框（只要针对表格）
+  OUTSIDE_BORDER = 'outside_border', // 外边框（只要针对表格）
   NONE = 'none', // 无边框
 }
 
 export enum BorderPosition {
-  TOP = 'top_border', // 上边框
-  BOTTOM = 'bottom_border', // 下边框
-  LEFT = 'left_border', // 左边框
-  RIGHT = 'right_border', // 右边框
+  TOP = 'top', // 上边框
+  BOTTOM = 'bottom', // 下边框
+  LEFT = 'left', // 左边框
+  RIGHT = 'right', // 右边框
 }

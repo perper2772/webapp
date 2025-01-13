@@ -82,6 +82,7 @@
       type: String,
       default: '',
     },
+    // tmplData 父组件转成字符串的形式传入进来
     tmplData: {
       type: String,
       default: '',
@@ -107,7 +108,11 @@
   watch(
     () => props.tmplData,
     () => {
-      console.log('----------传入到编辑器的数据', JSON.parse(props.tmplData))
+      // console.log('----------传入到编辑器的数据', JSON.parse(props.tmplData))
+      // 传入到编辑器数据(JSON.parse(props.tmplData))的三种类型：
+      // 1、数组 ———— 多个文书
+      // 2、对象 ———— 单个文书
+      // 3、空对象或者字符串 ———— 新增的文书
       // tmplData.value = JSON.parse(props.tmplData)
       // 模拟数据
       tmplData.value = tmplJson

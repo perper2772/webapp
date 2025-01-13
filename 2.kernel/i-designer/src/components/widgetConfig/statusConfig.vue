@@ -1,9 +1,8 @@
 <template>
   <v-window title="配置" v-model="dialogVisible" width="880px">
     <h4>设置条件</h4>
-
-    <div style="display: flex;width: 100%;">
-      <div>
+    <div style="display: flex; width: 100%">
+      <div style="width: 80px">
         <v-select
           v-model="state.mode"
           :options="[
@@ -13,7 +12,7 @@
           :clearable="false"
         />
       </div>
-      <div >
+      <div style="flex: 1">
         <el-row v-for="(item, index) in state.ruleArr" :key="index" style="margin-bottom: 12px">
           <el-col :span="4">
             <v-select v-model="item.type" :options="[{ label: '字段', value: 'field' }]" :clearable="false"
@@ -39,11 +38,7 @@
       </div>
     </div>
 
-    <el-button link @click="handleInsert"> +添加条件 </el-button>
-    <!-- <el-form :model="item" label-width="45" onsubmit="return false;">
-      <el-form-item>
-      </el-form-item>
-    </el-form> -->
+    <el-button type="primary" @click="handleInsert"> +添加条件 </el-button>
     <template #footer>
       <el-button @click="dialogVisible = false">取消</el-button>
       <el-button type="primary" @click="onSaveM" :loading="state.loading">保存</el-button>
@@ -77,6 +72,7 @@
       type: Object,
       default: () => ({}),
     },
+    configType: String,
     list: Array,
   })
 
@@ -133,7 +129,7 @@
   const onSaveM = function (data) {
     // 数据处理后，调用父组件刷新页面
     state.loading = false
-    props.module.options.hidden = {
+    props.module.options[props.configType] = {
       mode: state.mode,
       group: state.ruleArr,
     }
