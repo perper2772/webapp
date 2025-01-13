@@ -136,6 +136,10 @@
   <el-form-item label="是否显示标签" v-if="hasKey('showLabel')">
     <el-switch v-model="module.options.showLabel" />
   </el-form-item>
+
+  <el-form-item label="是否隐藏组件" v-if="hasKey('hiding')">
+    <el-switch v-model="module.options.hiding" />
+  </el-form-item>
 </template>
 
 <script lang="ts">
@@ -162,19 +166,15 @@
         state.eventName = row.type
       }
       const haveBeenUsed = computed(() => {
-        let adc = []
+        let adc: Record<string, any>[] = []
         if (_this.module.options.eventList) {
           Object.keys(_this.module.options.event).forEach((item) => {
-            adc.push({
-              type: item,
-              function: _this.module.options.event[item],
-            })
+            adc.push({ type: item, function: _this.module.options.event[item] })
           })
         }
         return adc
       })
       const addEvent = (name) => {
-        console.log('addEventaddEvent', name)
         if (_this.module.options.eventList) {
           if (!_this.module.options.event[name]) {
             _this.module.options.event[name] = ''
@@ -182,11 +182,36 @@
         }
       }
 
+      const handleSelectModeChange = (val: boolean) => {
+        if (_this.module.type === 'img-upload') {
+          return
+        }
+        if (val) {
+          if (_this.module.options.defaultValue) {
+            if (!(_this.module.options.defaultValue instanceof Array)) {
+              _this.module.options.defaultValue = [_this.module.options.defaultValue]
+            }
+          } else {
+            _this.module.options.defaultValue = []
+          }
+        } else {
+          _this.module.options.defaultValue.length
+            ? (_this.module.options.defaultValue = _this.module.options.defaultValue[0])
+            : (_this.module.options.defaultValue = null)
+        }
+      }
+
+      const handleSliderModeChange = (checked: boolean) => {
+        checked ? (_this.module.options.defaultValue = [10, 90]) : (_this.module.options.defaultValue = 0)
+      }
+
       return {
         haveBeenUsed,
         clickLine,
         addEvent,
         hasKey,
+        handleSelectModeChange,
+        handleSliderModeChange,
         ...toRefs(state),
       }
     },
