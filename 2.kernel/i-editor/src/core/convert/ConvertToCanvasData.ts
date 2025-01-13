@@ -3,14 +3,14 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-06 18:45:45
+ * @LastEditTime: 2025-01-13 18:18:52
  * @FilePath: \webapp\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
 import Editor from '../Editor'
 import { IElementList } from '../../interface/IElementList'
 import { objectsEqualExcept } from '../../utils/objectsEqualExcept'
-import { set } from 'lodash'
+
 export class ConvertToCanvasData {
   private editor: Editor
   constructor(editor: Editor) {
@@ -18,7 +18,7 @@ export class ConvertToCanvasData {
   }
 
   /**
-   *  传入进来的数据进行拆分处理成canvas画图结构的数据
+   *  @param payload 传入进来的数据进行拆分处理成canvas画图结构的数据
    */
   public toCanvasData(payload: IElementList) {
     let elementList: IElementList = payload,

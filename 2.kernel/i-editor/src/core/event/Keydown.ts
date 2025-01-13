@@ -1,9 +1,9 @@
 /*
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-19 09:59:09
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2024-12-19 16:16:09
- * @FilePath: \webapp\2.kernel\i-editor\src\core\event\keydown.ts
+ * @LastEditors: actor
+ * @LastEditTime: 2025-01-13 18:50:41
+ * @FilePath: \webapp\2.kernel\i-editor\src\core\event\Keydown.ts
  * @Description: 按键监听
  */
 import Editor from '../Editor'
@@ -11,10 +11,10 @@ import { isApple } from '../../dataset/constant/Ua'
 // 按键监听
 export class Keydown {
   private editor: Editor
-  private pageContainer: HTMLDivElement
+  private pageContainer: HTMLElement
   constructor(editor: Editor) {
     this.editor = editor
-    this.pageContainer = editor.getContainer()
+    this.pageContainer = editor.getContainerParentNode()
   }
   /**
    * 注册事件监听器。

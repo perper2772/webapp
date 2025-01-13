@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-18 10:50:50
  * @LastEditors: actor
- * @LastEditTime: 2025-01-10 11:20:15
+ * @LastEditTime: 2025-01-13 18:50:01
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\mousemove.ts
  * @Description: 处理鼠标移动事件
  */
@@ -15,7 +15,7 @@ import { CanvasEvent } from '../CanvasEvent'
  */
 export function mousemove(evt: MouseEvent, host: CanvasEvent) {
   let editor: any = (host as any).editor,
-    container: HTMLDivElement = editor.getContainer(),
+    container: HTMLElement = editor.getContainerParentNode(),
     loc: any = editor.getPosition().toCanvas(evt, evt.target as HTMLCanvasElement),
     page: number = Number((evt.target as HTMLCanvasElement).getAttribute('page') as string),
     curLoc: any = editor.getCursor().getCursorPosition(loc.x, loc.y, page, false),

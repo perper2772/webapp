@@ -3,52 +3,53 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-08 15:04:59
+ * @LastEditTime: 2025-01-13 17:28:34
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\Size.ts
  * @Description: 计算相关的大小比例
  */
+import Editor from '../Editor'
 import { ICurrentPaper } from '../../interface/IPaperConfig'
 import { IEditorOption } from '../../interface/IEditor'
 import { IMetrics, IElement } from '../../interface/IElementList'
 import { PaperDirection } from '../../dataset/enum/Editor'
 
 export class Size {
-  private editorOption: IEditorOption
+  private editor: Editor
 
-  constructor(editorOption: IEditorOption) {
-    this.editorOption = editorOption
+  constructor(editor: Editor) {
+    this.editor = editor
   }
 
   /**
    * 返回缩放比例下对应的一些基础配置的数值
    * */
   public getScaleEditorOption(): IEditorOption {
-    const {
-      scale,
-      defaultFontSize,
-      minFontSize,
-      maxFontSize,
-      defaultFontlineHeight,
-      minTopBottomMargin,
-      pageGap,
-      marginIndicatorSize,
-      currentPaper,
-    } = this.editorOption
-    const paper: ICurrentPaper = {
-      ...currentPaper,
-      // headerMaxHeight: currentPaper!.headerMaxHeight! * scale!,
-      // footerMaxHeight: currentPaper!.footerMaxHeight! * scale!,
-      height: currentPaper!.height! * scale!,
-      width: currentPaper!.width! * scale!,
-      margin: {
-        marginBottom: currentPaper?.margin!.marginBottom! * scale!,
-        marginTop: currentPaper?.margin!.marginTop! * scale!,
-        marginLeft: currentPaper?.margin!.marginLeft! * scale!,
-        marginRight: currentPaper?.margin!.marginRight! * scale!,
-      },
-    }
+    const editorOption: any = JSON.parse(JSON.stringify(this.editor.getEditorOption())),
+      {
+        scale,
+        defaultFontSize,
+        minFontSize,
+        maxFontSize,
+        defaultFontlineHeight,
+        minTopBottomMargin,
+        pageGap,
+        marginIndicatorSize,
+        currentPaper,
+      } = editorOption,
+      paper: ICurrentPaper = {
+        ...currentPaper,
+        height: currentPaper!.height! * scale!,
+        width: currentPaper!.width! * scale!,
+        margin: {
+          marginBottom: currentPaper?.margin!.marginBottom! * scale!,
+          marginTop: currentPaper?.margin!.marginTop! * scale!,
+          marginLeft: currentPaper?.margin!.marginLeft! * scale!,
+          marginRight: currentPaper?.margin!.marginRight! * scale!,
+        },
+      }
+
     return {
-      ...this.editorOption,
+      ...editorOption,
       defaultFontSize: defaultFontSize! * scale!, // 默认字号。
       minFontSize: minFontSize! * scale!, // 最小字号。
       maxFontSize: maxFontSize! * scale!, // 最大字号。
@@ -80,7 +81,7 @@ export class Size {
    * 返回页面的像素比
    */
   public getPagePixelRatio(): number {
-    return this.editorOption.pagePixelRatio || window.devicePixelRatio
+    return this.editor.getEditorOption().pagePixelRatio || window.devicePixelRatio
   }
 
   /**
@@ -95,6 +96,9 @@ export class Size {
   /**
    * 返回测量文本相关的数据
    * 测量的是scale放大或者缩小下行间距为1的相关测量数据
+   *
+   * @param ctx 哪一个画布
+   * @param element 哪一个元素
    */
   public measureText(ctx: CanvasRenderingContext2D, element: IElement): IMetrics {
     const textMetrics: TextMetrics = ctx.measureText(element.value as any)

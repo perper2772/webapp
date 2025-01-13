@@ -86,8 +86,8 @@
   /**
    * 初始化数据
    */
-  let refCanvasContainer: Ref<HTMLDivElement | null> = ref(null),
-    refEditMain: Ref<HTMLDivElement | null> = ref(null),
+  let refCanvasContainer: Ref<HTMLElement | null> = ref(null),
+    refEditMain: Ref<HTMLElement | null> = ref(null),
     tmplData: Ref<any> = ref({})
 
   //下拉框 弹出框数据
@@ -111,7 +111,7 @@
       // 模拟数据
       tmplData.value = tmplJson
       nextTick(() => {
-        let container: HTMLDivElement = refCanvasContainer.value!
+        let container: HTMLElement = refCanvasContainer.value!
         EditorInstance(container, tmplData.value, true)
       })
     },
@@ -151,7 +151,7 @@
   // }
 
   const getEditor = () => {
-    let container: HTMLDivElement = refCanvasContainer.value!
+    let container: HTMLElement = refCanvasContainer.value!
     let saveData = EditorInstance(container, tmplData.value, false).getCanvasData()
     return saveData
   }

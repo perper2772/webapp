@@ -3,12 +3,11 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-10 17:05:25
+ * @LastEditTime: 2025-01-13 18:25:51
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
 import Editor from '../Editor'
-import { Size } from '../frame/Size'
 import { TableDraw } from './TableDraw'
 import { DrawImage } from './DrawImage'
 import { DrawText } from './DrawText'
@@ -16,18 +15,24 @@ import { EditorZone } from '../../dataset/enum/Editor'
 
 export class Draw {
   private editor: Editor
-  private size: Size
   private tableDraw: TableDraw
   private drawImage: DrawImage
   private drawText: DrawText
 
   constructor(editor: Editor) {
-    ;(this.editor = editor), (this.size = editor.getSize())
-    this.tableDraw = new TableDraw(this.editor) // 绘制表格
+    ;(this.editor = editor), (this.tableDraw = new TableDraw(this.editor)) // 绘制表格
     this.drawImage = new DrawImage() // 绘制图片
     this.drawText = new DrawText(this.editor) // 绘制文字信息
   }
 
+  /**
+   * @param payload 绘制的数据
+   * @param ctx 那个画布
+   * @param renderHeight 绘制Y轴元素的位置
+   * @param rowList 绘制每一行的数据
+   * @param startPosition 初始化对应页眉，正文，页脚相关的位置信息
+   * @param zone 那个区域
+   */
   public render(payload: any) {
     let { ctx, renderHeight, rowList, startPosition, zone } = payload
 

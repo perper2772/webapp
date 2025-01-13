@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 10:01:51
  * @LastEditors: actor
- * @LastEditTime: 2025-01-10 14:56:38
+ * @LastEditTime: 2025-01-13 18:50:25
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\CanvasEvent.ts
  * @Description: Canvas画布事件监听器
  */
@@ -19,12 +19,12 @@ import Editor from '../Editor'
 
 // 画布事件监听器
 export class CanvasEvent {
-  private pageContainer: HTMLDivElement
+  private pageContainer: HTMLElement
   private pressedState: boolean // 鼠标是否按下
   private isCompositing: boolean // 是否正在输入拼音
   private editor: Editor
   constructor(editor: Editor) {
-    this.pageContainer = editor.getContainer()
+    this.pageContainer = editor.getContainerParentNode()
     this.editor = editor
     this.pressedState = false
     this.isCompositing = false

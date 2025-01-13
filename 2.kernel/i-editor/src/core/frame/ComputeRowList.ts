@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-09 16:59:19
+ * @LastEditTime: 2025-01-13 17:14:10
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -30,6 +30,11 @@ export class ComputeRowList {
    * 2、计算表格中的文字，图片信息等等， 计算每行的数据是看有没有超过列的宽度，超高列的高度后，则需要改变列高
    * 3、如果是固定列高，信息超过列高需要动态生成一列跟随其后，超过的信息放到生成列中
    * 3、遇到换行符， 每一个换行符占用一行的数据（需要主要的是换行符占不占用高度的问题）
+   *
+   * @param payload 需要计算行的数据
+   * @param innerWidth 占用的宽度
+   * @param elementList 计算的元素列表
+   * @param rowList 当前行的元素
    */
   public computedRowData(payload: IComputeRowList) {
     let { innerWidth, elementList, rowList = [] } = payload,
@@ -122,7 +127,7 @@ export class ComputeRowList {
 
       // 如果下一个元素是上标或者小标，需要先测量出宽度，与附着在当前的这个元素在同一行能不能一起放下，放不下，连同当前元素放到下一行
       if (!!nextElementIsSubOrSuper) {
-        nextElementMeasureText = this.size.measureText(ctx, nextElement as Element)
+        nextElementMeasureText = this.size.measureText(ctx, nextElement as IElement)
       }
 
       // 获取测量的信息
