@@ -3,7 +3,7 @@
  * @Date: 2023-11-13 15:42:40
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-13 16:35:23
+ * @LastEditTime: 2025-01-13 17:46:41
  * @FilePath: \i-hos-app\project\i-emr\src\components\insert\Signature.vue
  * @Description: 签名插入组件
 -->
@@ -11,7 +11,7 @@
   <div class="signature">
     <canvas ref="canvas" width="500" height="260" class="signatureCanvas" tabindex="0" @mousedown="onMouseDown" @click.prevent />
     <footer class="dialog-footer">
-      <el-button>取消</el-button>
+      <el-button @click="cancel">取消</el-button>
       <el-button type="success" @click.prevent="clearPanel">清空签名</el-button>
       <el-button type="primary" @click="confirm">确认签名</el-button>
     </footer>
@@ -19,7 +19,7 @@
     <div ref="refInsertComponent" style="display: none">
       <img
         class="signature-img"
-        :src="imgUrl"
+        :src="props.data.value"
         :contenteditable="false"
         :config="JSON.stringify(state)"
         :type="state.type"
@@ -34,12 +34,13 @@
    * 文件和库导入
    * */
   import { ref, Ref, nextTick, reactive } from 'vue'
-  import { ITextInput } from '../../../interface/IPopupData' // 引入类型
-  import { textInput, textInputOptions } from '../../../dataset/constant/ElasticArea' // 引入数据
+  import { dataRecovery, popUpConfirmed } from '../../../dataset/constant/PopupData'
+  import { ISignature } from '../../../interface/IPopupData' // 引入类型
+  import { Signature } from '../../../dataset/constant/ElasticArea' // 引入数据
   const props = defineProps({
     data: {
-      type: Object as () => ITextInput,
-      default: textInput,
+      type: Object as () => ISignature,
+      default: Signature,
     },
   })
   /**
@@ -47,7 +48,6 @@
    * */
   const refInsertComponent: Ref<HTMLElement | null> = ref(null), // 初始化组件插入节点
     canvas: Ref<HTMLCanvasElement | null> = ref(null), // 初始化签名板节点
-    imgUrl: Ref<string> = ref(''), // 初始化签名完成的图片
     isCanvas: Ref<boolean> = ref(false), // 初始化签名版子是否有内容
     state = reactive({
       type: '电子签名',
@@ -86,6 +86,13 @@
     el.focus()
     isCanvas.value = true
   }
+  const cancel = () => {
+    dataRecovery()
+    setTimeout((): void => {
+      if (!isCanvas.value) return
+      clearPanel()
+    })
+  }
   // 清空签名
   const clearPanel = (): void => {
     nextTick((): void => {
@@ -103,14 +110,14 @@
         const blank = document.createElement('canvas') as HTMLCanvasElement
         blank.width = (canvas.value as HTMLCanvasElement).width
         blank.height = (canvas.value as HTMLCanvasElement).height
-        imgUrl.value = (canvas.value as HTMLCanvasElement).toDataURL()
+        props.data.value = (canvas.value as HTMLCanvasElement).toDataURL()
+        props.data.height = blank.height
+        props.data.width = blank.width
+        popUpConfirmed() // 确认签名
       } catch (e: any) {
         console.warn(e)
       }
-      setTimeout((): void => {
-        if (!isCanvas.value) return
-        clearPanel()
-      })
+      cancel()
     })
   }
 </script>

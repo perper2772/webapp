@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-09 17:43:38
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-13 16:20:52
+ * @LastEditTime: 2025-01-13 17:46:17
  * @FilePath: \webapp\2.kernel\i-editor\src\components\exhibition\ElasticArea.vue
  * @Description:弹出窗封装内容区
 -->
@@ -58,8 +58,7 @@
     PopUp: { ...props.PopUp } as IPopUp,
   })
   const confirm = () => {
-    state.PopUp.visible = false
-    popUpConfirmed(state.PopUp)
+    popUpConfirmed()
   }
   watch(
     () => props.PopUp,

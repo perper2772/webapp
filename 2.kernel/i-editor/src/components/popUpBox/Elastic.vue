@@ -30,6 +30,7 @@
 
 <script setup lang="ts">
   import { defineProps, ref, computed, reactive, watch, onMounted, defineEmits, nextTick, onUnmounted } from 'vue'
+  import { dataRecovery } from '../../dataset/constant/PopupData'
   const emit = defineEmits<{
     (e: 'confirm'): void
   }>()
@@ -74,7 +75,8 @@
     }
   )
   const confirm = () => {
-    emit('confirm') //鼠标移出
+    emit('confirm') //
+    dataRecovery()
   }
   const computedStyle: any = computed(() => {
     return {
@@ -94,7 +96,7 @@
   })
 
   const close = () => {
-    state.visible = false
+    dataRecovery()
   }
 </script>
 <style lang="scss">
@@ -113,7 +115,6 @@
   .content {
     width: 100%;
     height: 100%;
-    margin-bottom: 30px;
     background-color: #fff;
     .header {
       background-color: var(--v-primary-backgroud-color);
@@ -134,10 +135,6 @@
       padding: 10px;
     }
     .footer {
-      position: absolute;
-      bottom: 0;
-      left: 10px;
-      right: 10px;
       border-bottom: 0.5px solid #dcdfe6;
       padding: 0 0 10px 0;
       margin-bottom: 10px;

@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-03 13:51:06
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-10 18:22:26
+ * @LastEditTime: 2025-01-13 17:38:06
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IPopupData.TS
  * @Description: 下拉弹出框数据配置
  */
@@ -41,6 +41,12 @@ export interface ITextInput {
 //时间选择数据配置
 export interface IdateInput {
   layout?: string
+  value?: string
+}
+//签名配置
+export interface ISignature {
+  width?: number
+  height?: number
   value?: string
 }
 
