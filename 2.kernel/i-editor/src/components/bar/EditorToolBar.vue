@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-10 18:01:14
+ * @LastEditTime: 2025-01-13 16:24:24
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -131,6 +131,7 @@
         <el-button>确定</el-button>
       </template>
     </DropDownBox>
+    <input type="file" v-show="false" ref="fileInput" @change="handleFileChange" accept="image/*" />
   </div>
 </template>
 
@@ -145,7 +146,8 @@
   let toolBarJson: Ref<any> = ref(editorToolBarJson),
     toobarDroDownJson: Ref<any> = ref([]),
     toobarActiveIndex: Ref<number> = ref(-1),
-    isTooltip: Ref<boolean> = ref(false)
+    isTooltip: Ref<boolean> = ref(false),
+    fileInput: Ref<any> = ref(null)
 
   const state = reactive({
     currentElement: { label: '' } as any, // 当前鼠标经过的元素
@@ -215,21 +217,44 @@
   }
 
   const secondLevelClick = (child: any) => {
+    console.log(child)
+
     if (child.type == editHandleType.DIALOG) {
       let PopUp = JSON.parse(JSON.stringify(popUp))
-      if (ElementType.INPUT == child.elementType) {
-        PopUp.visible = true
-        PopUp.elementType = child.elementType
-        //点击文本框
-      }
+      // if (ElementType.INPUT == child.elementType) {
+      //   PopUp.visible = true;
+      //   PopUp.elementType = child.elementType;
+      //   //点击文本框
+      // }
+      //点击日期
       if (ElementType.DATE == child.elementType) {
         PopUp.visible = true
-        PopUp.height = '580px'
         PopUp.elementType = child.elementType
-        //点击文本框
+      }
+      //点击签名
+      if (ElementType.SIGNATURE == child.elementType) {
+        PopUp.width = '520px'
+        PopUp.visible = true
+        PopUp.elementType = child.elementType
       }
       alterpopUp(PopUp)
     }
+    //点击日期
+    if (ElementType.IMAGE == child.elementType) {
+      fileInput.value.click()
+    }
+  }
+  // 图片转换base64
+  const handleFileChange = (event: any) => {
+    //图片流转Base64
+    const file = event.target.files[0]
+    const reader = new FileReader()
+    reader.onload = (e: any) => {
+      const base64Data = e.target.result
+      // 在这里可以对base64Data进行进一步处理，例如上传到服务器
+      console.log('base64Data:', base64Data)
+    }
+    reader.readAsDataURL(file)
   }
 </script>
 

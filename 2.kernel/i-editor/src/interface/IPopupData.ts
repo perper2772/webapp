@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-03 13:51:06
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-10 15:01:32
+ * @LastEditTime: 2025-01-10 18:22:26
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IPopupData.TS
  * @Description: 下拉弹出框数据配置
  */
@@ -16,6 +16,7 @@ export interface IPopUp {
   button?: boolean
   buttonText?: string
   elementType?: string
+  top?: string
   data?: any
 }
 // 下拉框数据
@@ -33,6 +34,7 @@ export interface IDropDownBox {
 // 弹窗文本框数据配置
 export interface ITextInput {
   default?: string
+  description?: string
   TextInputType?: string
 }
 
