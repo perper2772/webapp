@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:03:28
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-13 16:16:34
+ * @LastEditTime: 2025-01-14 10:13:30
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\editorToolBarJson.ts
  * @Description:
  */
@@ -971,31 +971,31 @@ export const editorToolBarJson: IEditorToolBar[] = [
   {
     label: '文件',
     icon: IconClass.FILE,
-    type: editHandleType.FILE,
+    type: ElementType.FILE,
     children: file,
   },
   {
     label: '编辑',
     icon: IconClass.EDIT,
-    type: editHandleType.EDIT,
+    type: ElementType.EDIT,
     children: edit,
   },
   {
     label: '功能',
     icon: IconClass.FEATURE,
-    type: editHandleType.CONTROL,
+    type: ElementType.CONTROL,
     children: feature,
   },
   {
     label: '表达式',
     icon: IconClass.EXPRESSION,
-    type: editHandleType.EXPRESSION,
+    type: ElementType.EXPRESSION,
     children: medicalExpression,
   },
   {
     label: '表格',
     icon: IconClass.TABLE,
-    type: editHandleType.TABLE,
+    type: ElementType.TABLE,
     children: table,
   },
 ]

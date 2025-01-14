@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-01-14 18:36:16
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-01-14 09:57:05
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -51,7 +51,7 @@
       >
       </DropDownBox>
     </div>
-    <div class="right-config" style="width: 400px">
+    <div class="right-config" style="width: 400px; height: 100%">
       <Broadside></Broadside>
     </div>
   </div>
@@ -225,8 +225,7 @@
     animation: zoomOut 0.2s ease-out;
   }
   .editor-cursor {
-    display: none;
-    width: 2px;
+    width: 1px;
     height: 20px;
     position: absolute;
     outline: none;
