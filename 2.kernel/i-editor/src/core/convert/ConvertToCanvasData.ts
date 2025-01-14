@@ -3,13 +3,14 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-13 18:18:52
+ * @LastEditTime: 2025-01-14 12:39:27
  * @FilePath: \webapp\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
 import Editor from '../Editor'
 import { IElementList } from '../../interface/IElementList'
 import { objectsEqualExcept } from '../../utils/objectsEqualExcept'
+import { generateRandomString } from '../../utils/generateMixed'
 
 export class ConvertToCanvasData {
   private editor: Editor
@@ -34,6 +35,7 @@ export class ConvertToCanvasData {
             let char: string = obj.value.charAt(i)
             newElementList[key].elementList.push({
               ...obj,
+              id: generateRandomString(),
               value: char,
             })
           }

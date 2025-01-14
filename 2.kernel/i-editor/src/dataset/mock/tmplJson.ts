@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-01-13 16:27:21
+ * @LastEditTime: 2025-01-14 13:43:05
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -408,6 +408,34 @@ const elementList = {
 }
 
 // 模拟后端返回来的数据
+// 单文书
+// export const tmplJson = {
+//   elementList: {
+//     header: elementList.header,
+//     body: elementList.body,
+//     footer: elementList.footer,
+//   },
+//   editorOption: {
+//     currentPaper: {
+//       name: 'A5',
+//       width: Math.floor(210 * (96 / 25.4)),
+//       height: Math.floor(297 * (96 / 25.4)),
+//       direction: {
+//         label: '纵向',
+//         value: 'vertical',
+//       },
+//       margin: {
+//         name: '窄',
+//         marginTop: Math.floor(30 * (96 / 25.4)),
+//         marginBottom: Math.floor(25.4 * (96 / 25.4)),
+//         marginRight: Math.floor(19.1 * (96 / 25.4)),
+//         marginLeft: Math.floor(19.1 * (96 / 25.4)),
+//       },
+//     },
+//   },
+//   json: {},
+// }
+// 多文书
 export const tmplJson = [
   {
     elementList: {

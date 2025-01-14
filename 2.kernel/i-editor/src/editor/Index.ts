@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-13 18:54:37
+ * @LastEditTime: 2025-01-14 17:30:37
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -30,16 +30,12 @@ const instTmplDataFn = (tmplData: any) => {
     _elementList = {
       header: {
         elementList: tmplData.elementList.header,
-        rowList: [],
       },
       body: {
         elementList: tmplData.elementList.body,
-        rowList: [],
-        pageElmentList: [],
       },
       footer: {
         elementList: tmplData.elementList.footer,
-        rowList: [],
       },
     }
     _editorOption = {
@@ -69,44 +65,46 @@ export default function EditorInstance(container: HTMLElement, tmplData: any, is
 
   // 处理画图的数据，有数据返回则加载返回的数据， 无则添加初始化默认的数据
   // 初始化为新的文书（新增文书）
-  let data: any | null = null,
+  let initialData: any | null = null,
     instData: any | null = null
   if (isRender) {
     if (typeof tmplData === 'object' && Array.isArray(tmplData)) {
-      data = []
+      initialData = []
       for (let itemTmplData of tmplData) {
-        data.push(instTmplDataFn(itemTmplData))
+        initialData.push(instTmplDataFn(itemTmplData))
       }
     } else {
-      data = { ...instTmplDataFn(tmplData) }
+      initialData = { ...instTmplDataFn(tmplData) }
     }
 
     // 如果是多文书的数据， 需要进行合并处理
     // 多文书
-    if (typeof data === 'object' && Array.isArray(data)) {
+    if (typeof initialData === 'object' && Array.isArray(initialData)) {
       let bodyElementList: IElement[] = []
-      for (let i: number = 0; i < data.length; i++) {
-        data[i].elementList.body.elementList.unshift({ tempIndex: i })
-        bodyElementList = [...bodyElementList, ...data[i].elementList.body.elementList]
+      for (let i: number = 0; i < initialData.length; i++) {
+        // 在数据中增加一个文书与文书之间的分界标识，tempIndex代表是第几份文书
+        initialData[i].elementList.body.elementList.unshift({ tempIndex: i })
+        bodyElementList = [...bodyElementList, ...initialData[i].elementList.body.elementList]
       }
       instData = {
         elementList: {
-          header: data[0].elementList.header,
+          header: initialData[0].elementList.header,
           body: {
             elementList: bodyElementList,
             rowList: [],
             pageElmentList: [],
           },
-          footer: data[0].elementList.footer,
+          footer: initialData[0].elementList.footer,
         },
-        editorOption: data[0].editorOption,
+        editorOption: initialData[0].editorOption,
       }
     } else {
-      instData = data
+      // 单文书
+      instData = initialData
     }
 
     // 初始化编辑器实例
-    inst = new Editor(container, instData, data)
+    inst = new Editor(container, instData, initialData)
   }
 
   console.log('编辑器实例:', inst)

@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-13 16:23:27
+ * @LastEditors: actor
+ * @LastEditTime: 2025-01-14 18:36:16
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -225,7 +225,8 @@
     animation: zoomOut 0.2s ease-out;
   }
   .editor-cursor {
-    width: 1px;
+    display: none;
+    width: 2px;
     height: 20px;
     position: absolute;
     outline: none;

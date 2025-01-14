@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-13 17:14:10
+ * @LastEditTime: 2025-01-14 17:30:58
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -77,7 +77,8 @@ export class ComputeRowList {
         ascent: number = 0, // 当前元素的行间距里(行高倍数下的高度减去文字本身的高度， 上升和下降的距离的总和)
         nextElementIsSubOrSuper: boolean | undefined = !!nextElement && (nextElement.sub || nextElement.super), // 判断下一个元素是不是上标或者下标
         measureText: IMetrics = {}, // 存放获取测量文本的信息
-        nextElementMeasureText: IMetrics = {} // 存放下一个元素是上标或者下标测出来的文本信息
+        nextElementMeasureText: IMetrics = {}, // 存放下一个元素是上标或者下标测出来的文本信息
+        isNotMeasureText: boolean = element.hasOwnProperty('tempIndex') // 不需要测量文本信息（分界线标识[文书索引tempIndex]）
 
       // 遇到换行符（\n），上一个元素存在，样式需要使用上一个元素的情况
       if (element.value == WRAP && !!prevElement) {
@@ -131,11 +132,18 @@ export class ComputeRowList {
       }
 
       // 获取测量的信息
-      measureText = this.size.measureText(ctx, element) // 返回的是scale放大或者缩小下行间距为1测量的文本信息
-      ascent = Math.floor(elmentHeight - measureText.height!) // 上升和下降的总和
+      if (isNotMeasureText) {
+        measureText = {
+          width: 0,
+          height: 0,
+        }
+      } else {
+        measureText = this.size.measureText(ctx, element) // 返回的是scale放大或者缩小下行间距为1测量的文本信息
+        ascent = Math.floor(elmentHeight - measureText.height!) // 上升和下降的总和
+      }
 
       // 清除不需要上升和下降的情况
-      if (ascent < 0 || (!!elType && elementTypeArr.includes(elType))) {
+      if (ascent < 0 || (!!elType && elementTypeArr.includes(elType)) || isNotMeasureText) {
         ascent = 0
       }
 
@@ -146,35 +154,37 @@ export class ComputeRowList {
       }
 
       // 设置每一个元素测量的信息
-      let metrics: IMetrics = {
+      element.metrics = {
         width: measureText.width!,
         height: measureText.height!,
         ascent,
       }
-      element.metrics = metrics
       element.style = style
 
       // 计算那些元素属于同一行的元素， 判断当前行是否能容纳
-      // 1、如果遇到换行(\n)直接占用一行
+      // 1、如果遇到换行(\n)，多文书分界标识（tempIndex）直接占用一行
       // 2、如果遇到上标或者小标的元素， 附着上标和下标的元素，如果正好在上一行的结束位置，而上标和小标的的元素超过了一行的宽度， 需要把附着上标和下标的元素放到下一行去
-      let rowElementList: IElementList = rowList[rowList.length - 1].elementList
+      let rowElementList: IElementList = rowList[rowList.length - 1].elementList,
+        rowElemnt: IElement = rowElementList[rowElementList.length - 1],
+        isFillRow: boolean =
+          (!!rowElemnt && (rowElemnt.hasOwnProperty('tempIndex') || rowElemnt.value === WRAP)) ||
+          ((element.value === WRAP || element.hasOwnProperty('tempIndex')) && !!rowElementList.length)
       if (
-        curRow.width! + metrics.width! > innerWidth ||
-        (rowElementList.length > 0 && rowElementList[rowElementList.length - 1].value === WRAP) ||
-        (element.value === WRAP && (!rowElementList || rowElementList.length > 0)) ||
-        (!!nextElementIsSubOrSuper && curRow.width! + metrics.width! + nextElementMeasureText.width! > innerWidth)
+        isFillRow ||
+        curRow.width! + element.metrics!.width! > innerWidth ||
+        (!!nextElementIsSubOrSuper && curRow.width! + element.metrics!.width! + nextElementMeasureText.width! > innerWidth)
       ) {
         rowList.push({
-          width: metrics.width,
-          height: metrics.height!,
+          width: !!element.metrics! ? element.metrics!.width : 0,
+          height: !!element.metrics! ? element.metrics!.height! : 0,
           ascent,
           elementList: [element],
         })
       } else {
         curRow.elementList!.push(element)
-        curRow.width! += metrics.width!
-        curRow.height = Math.max(curRow.height!, metrics.height!)
-        curRow.ascent = Math.max(curRow.ascent!, metrics.ascent!)
+        curRow.width! += element.metrics!.width!
+        curRow.height = Math.max(curRow.height!, element.metrics!.height!)
+        curRow.ascent = Math.max(curRow.ascent!, element.metrics!.ascent!)
         if (element.textAlign) {
           curRow.textAlign = element.textAlign
         }

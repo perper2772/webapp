@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-13 19:00:50
+ * @LastEditTime: 2025-01-14 10:44:51
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -68,7 +68,7 @@ export class Draw {
     // 绘制文本
     rowList.elementList.forEach((item: any, index: number) => {
       // 跳过换行符
-      if (item.value === '\n') return
+      if (item.value === '\n' || !item.metrics) return
 
       // 绘制内容
       if (item.type && item.type === ElementType.IMAGE) {
