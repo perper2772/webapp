@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-13 15:06:23
+ * @LastEditTime: 2025-01-13 18:54:37
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -18,7 +18,7 @@ import { IElement } from '../interface/IElementList'
 // 初始化编辑器实例
 let inst: any = null
 
-// 处理文书
+// 处理文书数据公共方法
 const instTmplDataFn = (tmplData: any) => {
   let _elementList: IEditorConfig = elementList,
     _editorOption: IEditorOption = editorOption,
@@ -57,7 +57,7 @@ const instTmplDataFn = (tmplData: any) => {
 }
 
 export default function EditorInstance(container: HTMLElement, tmplData: any, isRender: boolean) {
-  // console.log('----------处理之后编辑器器的数据', tmplData)
+  console.log('----------文书数据', tmplData)
 
   /**
    * @param container  编辑器创建的节点
@@ -105,12 +105,10 @@ export default function EditorInstance(container: HTMLElement, tmplData: any, is
       instData = data
     }
 
-    console.log(11111, instData)
-
     // 初始化编辑器实例
-    inst = new Editor(container, instData)
+    inst = new Editor(container, instData, data)
   }
 
-  console.log('实例:', inst)
+  console.log('编辑器实例:', inst)
   return inst
 }
