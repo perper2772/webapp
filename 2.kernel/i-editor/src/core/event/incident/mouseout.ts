@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-18 10:50:50
  * @LastEditors: actor
- * @LastEditTime: 2025-01-07 16:18:54
+ * @LastEditTime: 2025-01-13 18:50:09
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\mouseout.ts
  * @Description: 处理鼠标移动事件
  */
@@ -14,7 +14,7 @@ import { CanvasEvent } from '../CanvasEvent'
  */
 export function mouseout(evt: MouseEvent, host: CanvasEvent) {
   let editor: any = (host as any).editor,
-    container: HTMLDivElement = editor.getContainer(),
+    container: HTMLElement = editor.getContainerParentNode(),
     spanInfo: HTMLSpanElement | null = container.querySelector('.editor-handle-info')
 
   // 鼠标离开画布，隐藏编辑提示

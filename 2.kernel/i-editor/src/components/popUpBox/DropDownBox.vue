@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-27 17:36:58
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-06 16:34:10
+ * @LastEditTime: 2025-01-13 11:12:05
  * @FilePath: \webapp\2.kernel\i-editor\src\components\popUpBox\DropDownBox.vue
  * @Description: 下拉框封装
 -->
@@ -23,7 +23,13 @@
     >
       <slot name="footer" :item="item" :index="index">
         <!-- 默认显示内容 -->
-        <p>{{ item[props.label ? props.label : 'label'] }}</p>
+
+        <p>
+          <svg class="icon svg-icon" aria-hidden="true" v-if="item.icon" style="width: 14px; height: 14px">
+            <use :xlink:href="'#icon-edit-' + item.icon"></use>
+          </svg>
+          {{ item[props.label ? props.label : 'label'] }}
+        </p>
       </slot>
     </div>
     <slot name="bottom"> </slot>

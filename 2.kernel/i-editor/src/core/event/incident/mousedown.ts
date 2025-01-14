@@ -15,7 +15,7 @@ import { CanvasEvent } from '../CanvasEvent'
  */
 export function mousedown(evt: MouseEvent, host: CanvasEvent) {
   let editor: any = (host as any).editor,
-    container: HTMLDivElement = editor.getContainer(),
+    container: HTMLDivElement = editor.getContainerParentNode(),
     loc: any = editor.getPosition().toCanvas(evt, evt.target as HTMLCanvasElement),
     page: number = Number((evt.target as HTMLCanvasElement).getAttribute('page') as string),
     curLoc: any = editor.getCursor().getCursorPosition(loc.x, loc.y, page),

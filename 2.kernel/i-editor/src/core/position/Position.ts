@@ -80,14 +80,16 @@ export class Position {
       }
       position.bodyOffsetY = position.headerHeight + minTopBottomMargin!
 
-      // 分页和连页的情况， 正文的高度也是不一样
-      if (this.editor.getIsPagingMode()) {
-        // 分页情况
-        position.bodyHeight = height - minTopBottomMargin! * 2 - position.headerHeight - position.footerHeight
-      } else {
-        // 连页情况
-        position.bodyHeight = position.bodyHeight < height ? height : position.bodyHeight
-      }
+      // 分页情况
+      position.bodyHeight = height - minTopBottomMargin! * 2 - position.headerHeight - position.footerHeight
+      // // 分页和连页的情况， 正文的高度也是不一样
+      // if (this.editor.getIsPagingMode()) {
+      //   // 分页情况
+      //   position.bodyHeight = height - minTopBottomMargin! * 2 - position.headerHeight - position.footerHeight
+      // } else {
+      //   // 连页情况
+      //   position.bodyHeight = position.bodyHeight < height ? height : position.bodyHeight
+      // }
 
       // 分页和连页，页脚绘制的起始点Y轴逻辑原则都是一样
       position.footerOffsetY = height - margin.marginBottom!
@@ -97,6 +99,9 @@ export class Position {
 
   /**
    * 将相对于浏览器窗口的坐标转换成相对于页面canvas
+   *
+   * @param e
+   * @param canvas canvas元素节点
    * */
   public toCanvas(e: any, canvas: HTMLCanvasElement) {
     let { left, top } = canvas.getBoundingClientRect()

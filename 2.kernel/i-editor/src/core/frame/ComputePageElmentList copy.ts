@@ -41,7 +41,7 @@ export class ComputePageElmentList {
           // 注意: 第一行的时候少叠加一个上升或者下降距离(两个值都是相等的)
           //       当前行高度为0，代表不占位置的换行符(\n)，则不进行绘制, 也不计算到页面高度之中
           let row: IRowList = bodyRowList[i],
-            itemHeight: number = row.height! > 0 ? row.height! + row.descent! + (i > 0 ? row.ascent! : 0) : 0
+            itemHeight: number = row.height! > 0 ? row.height! + row.ascent! : 0
           let special = row.elementList?.find((item: any) => item.type === 'table') as any
 
           // 表格特殊处理，表格高度超过一页的高度，则表格拆分到多页中绘制

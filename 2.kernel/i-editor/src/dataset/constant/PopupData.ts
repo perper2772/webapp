@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-03 11:55:13
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-10 15:09:29
+ * @LastEditTime: 2025-01-13 17:46:26
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\popupData.ts
  * @Description:下拉弹出框数据定义
  */
@@ -13,8 +13,9 @@ import { reactive } from 'vue'
 const popUp: IPopUp = reactive({
   visible: false,
   title: '测试',
-  width: '400px',
-  height: '300px',
+  width: '300px',
+  height: 'auto',
+  top: '20%',
   button: true,
   buttonText: '确定',
   elementType: '',
@@ -36,10 +37,25 @@ const dropDownBoxs: IDropDownBox = reactive({
 
 // 修改弹出框数据
 export const alterpopUp = (value: IPopUp) => {
-  popUp.visible = false
+  Object.assign(popUp, value)
+}
+export const popUpConfirmed = () => {
+  console.log('确定数据', popUp) // 根据 PopUp.elementType 进行处理数据
+}
+// 初始化弹出框数据
+export const dataRecovery = () => {
+  let value = {
+    visible: false,
+    title: '',
+    width: '300px',
+    height: 'auto',
+    top: '20%',
+    button: true,
+    buttonText: '确定',
+  }
   setTimeout(() => {
     Object.assign(popUp, value)
-  }, 10)
+  }, 100)
 }
 
 // 修改下拉框数据
@@ -51,8 +67,8 @@ export const alterDropDownBoxs = (value: IDropDownBox) => {
 }
 //  隐藏弹出框和数据下拉框
 export const conceal = () => {
-  popUp.visible = false
   dropDownBoxs.modelValue = false
+  dataRecovery()
 }
 
 // 导出数据

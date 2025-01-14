@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-10 18:09:27
+ * @LastEditTime: 2025-01-13 18:22:19
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -34,6 +34,11 @@ export class Cursor {
 
   /**
    * 获取坐标所在的元素的位置
+   *
+   * @param x 鼠标触发X轴的位置
+   * @param y 鼠标触发Y轴的位置
+   * @param page 鼠标触发的那个页面
+   * @param isPrecise 通过鼠标的位置，是否定精准定位到某个元素
    */
   public getCursorPosition(x: number, y: number, page: number, isPrecise: boolean = true) {
     // 初始化数据
@@ -141,6 +146,9 @@ export class Cursor {
 
   /**
    * 通过textarea聚焦绑定输入事件
+   *
+   * @param x 鼠标触发X轴的位置
+   * @param y 鼠标触发Y轴的位置
    */
   public getTextareaFocus(x: number, y: number) {
     let textareaEl: HTMLTextAreaElement | null = document.querySelector('.editor-textarea')
@@ -166,6 +174,8 @@ export class Cursor {
 
   /**
    * 输入事件
+   *
+   * @param evt 输入事件
    */
   public input(evt: Event) {
     setTimeout(() => {

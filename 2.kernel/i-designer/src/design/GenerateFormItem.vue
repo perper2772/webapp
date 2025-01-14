@@ -1,5 +1,5 @@
 <template>
-  <el-form-item :label="element.label" :prop="element.model" v-if="!isHidden">
+  <el-form-item :label="element.label" :prop="element.model" v-if="!isHidden" :rules="rules">
     <component :is="component" :module="element"></component>
   </el-form-item>
 </template>
@@ -67,7 +67,6 @@
         }
       )
 
-
       // 根据条件控制隐藏
       const generateRule = (element: any) => {
         let flag = true
@@ -90,8 +89,6 @@
         } else if (mode === 'OR') {
           flag = arrResult.some((item) => item === true)
         }
-
-        console.log(`output->`, arrResult,  )
         return flag
       }
 
@@ -102,9 +99,39 @@
         return props.element.options.hiding
       })
 
+      // 根据条件控制必填
+      const rules = computed(() => {
+        const ruleArr = []
+        let flag = true
+        if (props.element.options.$required) {
+          const requireds = props.element.options.$required.group
+          const mode = props.element.options.$required.mode
+
+          for (let i = 0; i < requireds.length; i++) {
+            const item = requireds[i]
+            if (item.condition === '==') ruleArr.push(props.model[item.field] == item.value)
+            if (item.condition === '!=') ruleArr.push(props.model[item.field] != item.value)
+            if (item.condition === '>') ruleArr.push(props.model[item.field] > item.value)
+            if (item.condition === '<') ruleArr.push(props.model[item.field] < item.value)
+            if (item.condition === '>=') ruleArr.push(props.model[item.field] >= item.value)
+            if (item.condition === '<=') ruleArr.push(props.model[item.field] <= item.value)
+          }
+
+          if (mode === 'AND') {
+            flag = ruleArr.every((item) => item === true)
+          } else if (mode === 'OR') {
+            flag = ruleArr.some((item) => item === true)
+          }
+
+          if (flag) return [{ required: true, message: `${props.element.label}是必填项`, trigger: 'blur' }]
+        }
+        return []
+      })
+
       return {
         component,
         isHidden,
+        rules,
       }
     },
   })
