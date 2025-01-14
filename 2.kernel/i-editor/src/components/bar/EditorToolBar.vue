@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-13 18:21:15
+ * @LastEditTime: 2025-01-14 10:13:00
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -163,6 +163,8 @@
   // 函数方法
   // 点击tabs切换
   const handleToobarClick = (flag: any, index: number) => {
+    console.log(flag)
+
     let isCurIndex: boolean = toobarActiveIndex.value == index
     toobarDroDownJson.value = isCurIndex ? [] : flag.children
     toobarActiveIndex.value = isCurIndex ? -1 : index
