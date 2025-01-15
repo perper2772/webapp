@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-14 17:30:58
+ * @LastEditTime: 2025-01-15 16:51:20
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -13,6 +13,7 @@ import { IComputeRowList } from '../../interface/IDraw'
 import { IElement, IRowList, IMetrics, IElementList } from '../../interface/IElementList'
 import { ElementType } from '../../dataset/enum/ElementType'
 import { WRAP, INHERIT_STYLE } from '../../dataset/constant/Common'
+import { excludeAttrFn } from '../../utils/index'
 
 export class ComputeRowList {
   private editor: Editor
@@ -78,7 +79,7 @@ export class ComputeRowList {
         nextElementIsSubOrSuper: boolean | undefined = !!nextElement && (nextElement.sub || nextElement.super), // 判断下一个元素是不是上标或者下标
         measureText: IMetrics = {}, // 存放获取测量文本的信息
         nextElementMeasureText: IMetrics = {}, // 存放下一个元素是上标或者下标测出来的文本信息
-        isNotMeasureText: boolean = element.hasOwnProperty('tempIndex') // 不需要测量文本信息（分界线标识[文书索引tempIndex]）
+        isNotMeasureText: boolean = excludeAttrFn(element) // 不需要测量文本信息（分界线标识[文书索引tempIndex]）
 
       // 遇到换行符（\n），上一个元素存在，样式需要使用上一个元素的情况
       if (element.value == WRAP && !!prevElement) {
@@ -167,8 +168,8 @@ export class ComputeRowList {
       let rowElementList: IElementList = rowList[rowList.length - 1].elementList,
         rowElemnt: IElement = rowElementList[rowElementList.length - 1],
         isFillRow: boolean =
-          (!!rowElemnt && (rowElemnt.hasOwnProperty('tempIndex') || rowElemnt.value === WRAP)) ||
-          ((element.value === WRAP || element.hasOwnProperty('tempIndex')) && !!rowElementList.length)
+          (!!rowElemnt && (excludeAttrFn(rowElemnt) || rowElemnt.value === WRAP)) ||
+          ((element.value === WRAP || excludeAttrFn(element)) && !!rowElementList.length)
       if (
         isFillRow ||
         curRow.width! + element.metrics!.width! > innerWidth ||

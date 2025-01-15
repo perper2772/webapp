@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-01-14 13:43:05
+ * @LastEditTime: 2025-01-15 14:15:50
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -27,7 +27,11 @@ const elementList = {
     { value: '主诉：', bold: true },
     { value: '脑壳痛，咳嗽厉害！\n' },
     { value: '既往史：', bold: true },
-    { value: '五年前得过脑震荡，经过3个月的治疗，     当时已完全康复 经过半年的观察期也无复发²\n\n\n\n' },
+    {
+      value: '五年前得过脑震荡，经过3个月的治疗，     当时已完全康复 经过半年的观察期也无复发²\n\n\n\n',
+      bold: true,
+      color: 'red',
+    },
     {
       value: '测试：加粗，字体颜色，背景色',
       bold: true,

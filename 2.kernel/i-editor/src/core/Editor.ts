@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-14 18:52:30
+ * @LastEditTime: 2025-01-15 18:30:39
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -19,6 +19,8 @@ import { Cursor } from './cursor/Cursor'
 import { ComputeRowList } from './frame/ComputeRowList'
 import { ComputePageElmentList } from './frame/ComputePageElmentList'
 import { ConvertToCanvasData } from './convert/ConvertToCanvasData'
+import { FindBoundaryAttr } from './range/findBoundaryAttr'
+import { InsertNewData } from './update/InsertNewData'
 import { Draw } from './draw/Draw'
 import { EditorZone } from '../dataset/enum/Editor'
 import { IPosition } from '../interface/IPosition'
@@ -38,6 +40,8 @@ export default class Editor {
   private position: Position
   private cursor: Cursor
   private computePageElmentList: ComputePageElmentList
+  private findBoundaryAttr: FindBoundaryAttr
+  private insertNewData: InsertNewData
   private draw: Draw
   private keydown: Keydown
   private canvasEvent: CanvasEvent
@@ -69,6 +73,8 @@ export default class Editor {
     this.computedRowList = new ComputeRowList(this) // 计算每一行的数据
     this.position = new Position(this) // 获取相关绘制的位置信息
     this.computePageElmentList = new ComputePageElmentList(this) // 计算正文中分页情况每一页的绘制数据
+    this.findBoundaryAttr = new FindBoundaryAttr(this) // 返回需要继承的属性
+    this.insertNewData = new InsertNewData(this) // 插入新的元素
 
     this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
     this.createCanvas(0) // 创建第一个canvas画布
@@ -84,7 +90,7 @@ export default class Editor {
     this.render({
       isInit: true,
       isSetCursor: false,
-      isFirstRender: true,
+      isCompute: true,
     })
 
     // 保存的数据格式
@@ -173,6 +179,18 @@ export default class Editor {
     return this.computePageElmentList
   }
   /**
+   * 返回需要的属性
+   */
+  public getFindBoundaryAttr(): FindBoundaryAttr {
+    return this.findBoundaryAttr
+  }
+  /**
+   * 返回插入新元素方法
+   */
+  public getInsertNewData(): InsertNewData {
+    return this.insertNewData
+  }
+  /**
    * 返回计算的一些位置信息
    */
   public getPosition(): Position {
@@ -250,7 +268,6 @@ export default class Editor {
    * */
   public setCursorElement(val: IElement[]) {
     this.cursorElement = val
-    console.log('-----------------', val, this.cursorElement)
   }
   /**
    * 主体容器宽度需跟随纸张宽度
@@ -395,9 +412,9 @@ export default class Editor {
     let { header, body, footer } = this.elementList, // 渲染的文本信息
       {
         isSubmitHistory = true,
-        isSetCursor = true,
+        isSetCursor = false,
         isCompute = true,
-        isLazy = true,
+        isLazy = false,
         isInit = false,
         isSourceHistory = false,
         isFirstRender = false,
@@ -419,8 +436,9 @@ export default class Editor {
       innerWidth
       // isPagingMode
     )
+
     //  开始计算文本信息
-    if (isCompute) {
+    if (!!isCompute) {
       // 循环处理页眉，正文，页脚的数据
       for (let key in this.elementList) {
         // 每次再计算的时候， 先把之前计算的清空掉
@@ -440,5 +458,10 @@ export default class Editor {
 
     // 绘制元素
     this.drawPage()
+
+    // 计算定位鼠标光标
+    // if(!!isSetCursor){
+    //   this.getCursor().getCursorPosition({precise:2})
+    // }
   }
 }
