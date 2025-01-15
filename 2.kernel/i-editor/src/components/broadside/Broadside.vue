@@ -2,19 +2,262 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-13 15:40:25
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-14 09:57:16
+ * @LastEditTime: 2025-01-15 15:07:09
  * @FilePath: \webapp\2.kernel\i-editor\src\components\broadside\broadside.vue
  * @Description: 侧边编辑栏
 -->
 <template>
-  <div class="Broadside"> </div>
+  <div class="Broadside" v-if="props.sideConfig.modelValue">
+    <el-form :model="props.sideConfig.data" label-width="auto" style="max-width: 600px">
+      <el-form-item label="公共标识" v-if="props.sideConfig.data.code !== undefined">
+        <el-tree-select
+          clearable
+          @clear="
+            () => {
+              state.special.code = ''
+            }
+          "
+          v-model="state.special.code"
+          :data="state.Metadata"
+          :render-after-expand="false"
+          :props="{ label: 'name', value: 'en', children: 'childList' }"
+        />
+      </el-form-item>
+      <el-form-item label="自定义标识" v-if="props.sideConfig.data.code !== undefined">
+        <el-input
+          clearable
+          :disabled="state.special.code !== '' && state.special.code !== undefined"
+          v-model="props.sideConfig.data.code"
+        />
+      </el-form-item>
+      <el-form-item label="关联标识" v-if="props.sideConfig.data.relevancyCode !== undefined">
+        <el-input v-model="props.sideConfig.data.relevancyCode" clearable />
+      </el-form-item>
+      <el-form-item label="描述值">
+        <el-input v-model="props.sideConfig.data.placeholder" clearable />
+      </el-form-item>
+      <el-form-item label="默认值" v-if="props.sideConfig.data.defaultValue !== undefined">
+        <el-input v-model="props.sideConfig.data.defaultValue" clearable />
+      </el-form-item>
+      <el-form-item label="选项值" v-if="props.sideConfig.data.option !== undefined">
+        <el-input v-model="props.sideConfig.data.option" clearable />
+      </el-form-item>
+      <el-form-item
+        label="格式"
+        v-if="
+          props.sideConfig.data.format !== undefined &&
+          props.sideConfig.data.type != ElementType.BAR_CODE &&
+          props.sideConfig.data.type != ElementType.QR_CODE
+        "
+      >
+        <el-select
+          v-model="props.sideConfig.data.format"
+          clearable
+          @clear="
+            () => {
+              props.sideConfig.data.format = ''
+            }
+          "
+        >
+          <el-option v-for="item in state.textFormat" :key="item.value" :value="item.value" :label="item.label"></el-option>
+        </el-select>
+      </el-form-item>
+      <el-form-item label="文本框类型" v-if="props.sideConfig.data.controlType !== undefined">
+        <el-radio-group v-model="props.sideConfig.data.controlType">
+          <el-radio v-for="item in state.options" :key="item.value" :value="item.value">{{ item.label }}</el-radio>
+        </el-radio-group>
+      </el-form-item>
+
+      <el-form-item label="是否必填" v-if="props.sideConfig.data.required !== undefined">
+        <el-switch v-model="props.sideConfig.data.required" />
+      </el-form-item>
+      <el-form-item label="是否多选" v-if="props.sideConfig.data.isSelection !== undefined">
+        <el-switch v-model="props.sideConfig.data.isSelection" />
+      </el-form-item>
+      <el-form-item label="是否可编辑" v-if="props.sideConfig.data.isEdit !== undefined">
+        <el-switch v-model="props.sideConfig.data.isEdit" />
+      </el-form-item>
+      <el-form-item label="最小宽度" v-if="props.sideConfig.data.minWidth !== undefined">
+        <el-input-number v-model="props.sideConfig.data.minWidth" :min="5" clearable />(mm)
+      </el-form-item>
+      <el-form-item label="背景颜色" v-if="props.sideConfig.data.backgroundColor !== undefined">
+        <span
+          @click="(event) => colorShow(event, 'backgroundColor')"
+          class="colorSelect"
+          :class="{ colorSelects: props.sideConfig.data.backgroundColor == '' }"
+          :style="{ backgroundColor: props.sideConfig.data.backgroundColor }"
+        ></span>
+      </el-form-item>
+      <el-form-item label="字体颜色" v-if="props.sideConfig.data.color !== undefined">
+        <span
+          @click="(event) => colorShow(event, 'color')"
+          class="colorSelect"
+          :class="{ colorSelects: props.sideConfig.data.color == '' }"
+          :style="{ backgroundColor: props.sideConfig.data.color }"
+        ></span>
+      </el-form-item>
+      <el-form-item label="边框" v-if="props.sideConfig.data.border !== undefined">
+        <el-select
+          v-model="props.sideConfig.data.border"
+          clearable
+          @clear="
+            () => {
+              props.sideConfig.data.border = ''
+            }
+          "
+        >
+          <el-option v-for="item in state.borderOptions" :key="item.value" :value="item.value" :label="item.label"></el-option>
+        </el-select>
+      </el-form-item>
+      <el-form-item label="边框类型" v-if="props.sideConfig.data.borderType !== undefined">
+        <el-select
+          v-model="props.sideConfig.data.borderType"
+          @clear="
+            () => {
+              props.sideConfig.data.borderType = ''
+            }
+          "
+          clearable
+        >
+          <el-option
+            v-for="item in state.borderTypeOptions"
+            :key="item.value"
+            :value="item.value"
+            :label="item.label"
+          ></el-option>
+        </el-select>
+      </el-form-item>
+      <el-form-item label="边框宽度" v-if="props.sideConfig.data.borderWidth !== undefined">
+        <el-input-number v-model="props.sideConfig.data.borderWidth" :min="0" :max="10" />(px)
+      </el-form-item>
+      <el-form-item label="边框颜色" v-if="props.sideConfig.data.borderColor !== undefined">
+        <span
+          @click="(event) => colorShow(event, 'borderColor')"
+          class="colorSelect"
+          :class="{ colorSelects: props.sideConfig.data.borderColor == '' }"
+          :style="{ backgroundColor: props.sideConfig.data.borderColor }"
+        ></span>
+      </el-form-item>
+      <!-- <el-form-item label="对应的值">
+        <el-input v-model="props.sideConfig.data.value" />
+      </el-form-item> -->
+    </el-form>
+    <div style="display: flex; justify-content: center">
+      <el-button type="primary">确定</el-button>
+      <el-button>取消</el-button>
+    </div>
+    <DropDownBox
+      :modelValue="state.dropDown"
+      :data="state.currentElement"
+      label="label"
+      @DropDownBox="DropDownBoxShow"
+      :mousePosition="state.mousePosition"
+    >
+      <template v-slot:footer="{ item }">
+        <!-- 字体颜色 -->
+        <div style="display: flex">
+          <div
+            v-for="(items, i) of item.children"
+            @click="chooseColor(items)"
+            :key="i"
+            style="border: 1px solid #ccc; width: 100%; height: 30px; margin: 2px; width: 16px; height: 16px"
+            :style="{ 'background-color': items.value }"
+            class="selectColor"
+          ></div>
+        </div>
+      </template>
+    </DropDownBox>
+  </div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+  import { nextTick, Ref, ref, watch, defineAsyncComponent, reactive, defineProps } from 'vue'
+  import {
+    textInputOptions,
+    textFormat,
+    dateLayout,
+    colorOptions,
+    borderOptions,
+    borderTypeOptions,
+    Metadata,
+  } from '../../dataset/constant/ElasticArea' // 引入默认数据
+  import { IOptionsType, IsideConfigForm } from '../../interface/IPopupData'
+  import { ElementType, editHandleType } from '../../dataset/enum/ElementType'
+  const DropDownBox = defineAsyncComponent(() => import('../popUpBox/DropDownBox.vue'))
+  const props = defineProps({
+    sideConfig: {
+      type: Object as () => IsideConfigForm,
+      default: {},
+    },
+  })
+  const state = reactive({
+    dropDown: false,
+    currentElement: colorOptions, //颜色数据
+    mousePosition: {}, //坐标数据
+    options: textInputOptions,
+    textFormat: props.sideConfig.data.type == ElementType.INPUT ? textFormat : dateLayout,
+    borderTypeOptions: borderTypeOptions,
+    borderOptions: borderOptions,
+    Metadata: Metadata, //公共标识
+    currentColor: '', // 当前点击的颜色选择器
+    special: {
+      code: '',
+    },
+  })
+  watch(
+    () => state.special.code,
+    (newValue, oldValue) => {
+      console.log(newValue, oldValue)
+      props.sideConfig.data.code = newValue // 监听公共标识变化，同步到自定义标识
+    },
+    { deep: true }
+  )
+  // 展示颜色选择器
+  const colorShow = (event: any, color: string) => {
+    state.currentColor = color
+    state.mousePosition = event.target.getBoundingClientRect()
+    state.dropDown = true
+  }
 
-<style scoped>
+  //移除移入
+  const DropDownBoxShow = (f: boolean) => {
+    state.dropDown = f
+  }
+  //选择颜色
+  const chooseColor = (item: IOptionsType) => {
+    props.sideConfig.data[state.currentColor] = item.value
+  }
+</script>
+
+<style scoped lang="scss">
   .Broadside {
     height: 100%;
     width: 100%;
+    padding: 12px;
+  }
+  .colorSelect {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+
+    border: 1px solid var(--lightGray);
+    cursor: pointer;
+  }
+  .colorSelects {
+    background-image: linear-gradient(45deg, #ccc 25%, transparent 0), linear-gradient(45deg, transparent 75%, #ccc 0),
+      linear-gradient(45deg, #ccc 25%, transparent 0), linear-gradient(45deg, transparent 75%, #ccc 0);
+    background-position:
+      0 0,
+      6px 6px,
+      6px 6px,
+      12px 12px;
+    background-size: 12px 12px;
+  }
+  .selectColor {
+    &:hover {
+      width: 16px !important;
+      height: 16px !important;
+      border: 2px solid #eee !important;
+    }
   }
 </style>
