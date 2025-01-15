@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-10 14:40:14
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-10 17:42:26
+ * @LastEditTime: 2025-01-15 10:34:09
  * @FilePath: \webapp\2.kernel\i-editor\src\components\exhibition\area\dateSelection.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -10,12 +10,12 @@
   <div>
     <el-form :model="props.data" label-width="auto">
       <el-form-item label="日期格式">
-        <el-select v-model="props.data.layout" placeholder="请选择需要添加的类型">
+        <el-select v-model="props.data.format" placeholder="请选择需要添加的类型">
           <el-option v-for="item in state.options" :key="item.value" :label="item.label" :value="item.value" />
         </el-select>
       </el-form-item>
       <el-form-item>
-        <datePanel :format="props.data.layout" @update="handleUpdate"></datePanel>
+        <datePanel :format="props.data.format" @update="handleUpdate"></datePanel>
       </el-form-item>
     </el-form>
   </div>

@@ -2,16 +2,19 @@
  * @Author: actor
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-01-13 16:26:11
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-01-15 13:58:31
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\enum\ElementType.ts
  * @Description: 绘制canvas节点的类型
  */
 export enum ElementType {
   INPUT = 'input', // 文本框
+  DROP_DOWN_BOX = 'dropDownBox', // 下拉框
   DATE = 'date', // 日期
   TEXT = 'text', // 文本文字
   IMAGE = 'image', // 图片
+  BAR_CODE = 'barCode', //条形码
+  QR_CODE = 'qrCode', //二维码
   TABLE = 'table', // 表格
   HYPER_LINK = 'hyperLink', // 超链接
   SUPER = 'super', // 上标

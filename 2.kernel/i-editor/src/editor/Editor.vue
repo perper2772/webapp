@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-14 09:57:05
+ * @LastEditTime: 2025-01-14 13:50:16
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -51,8 +51,8 @@
       >
       </DropDownBox>
     </div>
-    <div class="right-config" style="width: 400px; height: 100%">
-      <Broadside></Broadside>
+    <div class="right-config" style="width: 350px; height: 100%">
+      <Broadside :sideConfig="state.sideConfigForm"></Broadside>
     </div>
   </div>
 </template>
@@ -63,7 +63,7 @@
   import EditorToolBar from '../components/bar/EditorToolBar.vue'
   import EditorBottomBar from '../components/bar/EditorBottomBar.vue'
   import { editorOption } from '../dataset/constant/Editor'
-  import { popUp, dropDownBoxs } from '../dataset/constant/PopupData'
+  import { popUp, dropDownBoxs, sideConfigForm } from '../dataset/constant/PopupData'
   // import { IEditorConfig } from '../interface/IEditor'
   import { IconClass } from '../dataset/enum/IconClass'
   import EditorInstance from './Index'
@@ -96,10 +96,11 @@
     refEditMain: Ref<HTMLElement | null> = ref(null),
     tmplData: Ref<any> = ref({})
 
-  //下拉框 弹出框数据
+  //下拉框 弹出框、侧边配置项数据
   const state = reactive({
     dropDownBoxData: dropDownBoxs,
     PopUp: popUp,
+    sideConfigForm: sideConfigForm,
   })
 
   /**

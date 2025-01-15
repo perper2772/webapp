@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-14 10:13:00
+ * @LastEditTime: 2025-01-15 16:05:15
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -139,10 +139,20 @@
   import { Ref, ref, defineAsyncComponent, reactive } from 'vue'
   import { editorToolBarJson } from '../../dataset/mock/editorToolBarJson'
   import { ElementType, editHandleType } from '../../dataset/enum/ElementType'
-  import { dateInput, Signature } from '../../dataset/constant/ElasticArea' // 引入数据
+  import {
+    dateInput,
+    textImageInput,
+    textInput,
+    textdropDownBox,
+    textcheckInput,
+    textRadioInput,
+    textBarCodeInput,
+    textQrCodeInput,
+  } from '../../dataset/constant/ElasticArea' // 引入数据
   const DropDownBox = defineAsyncComponent(() => import('../popUpBox/DropDownBox.vue'))
   const Tooltip = defineAsyncComponent(() => import('../popUpBox/Tooltip.vue'))
-  import { popUp, alterpopUp, popUpConfirmed } from '../../dataset/constant/PopupData'
+  import { popUp } from '../../dataset/constant/PopupData'
+  import { alterpopUp, popUpConfirmed, sideConfigFormUp, dataRecovery } from '../../core/module/popup'
   // 数据初始化
   let toolBarJson: Ref<any> = ref(editorToolBarJson),
     toobarDroDownJson: Ref<any> = ref([]),
@@ -221,12 +231,8 @@
   }
 
   const secondLevelClick = (child: any) => {
+    state.PopUp.elementType = child.elementType
     if (child.type == editHandleType.DIALOG) {
-      // if (ElementType.INPUT == child.elementType) {
-      //   PopUp.visible = true;
-      //   PopUp.elementType = child.elementType;
-      //   //点击文本框
-      // }
       state.PopUp.title = child.label
       //点击日期
       if (ElementType.DATE == child.elementType) {
@@ -234,23 +240,67 @@
         state.PopUp.visible = true
         state.PopUp.button = true
         state.PopUp.data = dateInput //初始化日期数据
-        state.PopUp.elementType = child.elementType
       }
       //点击签名
       if (ElementType.SIGNATURE == child.elementType) {
         state.PopUp.width = '520px'
         state.PopUp.visible = true
         state.PopUp.button = false
-        state.PopUp.data = Signature // 初始化签名数据
-        state.PopUp.elementType = child.elementType
+        state.PopUp.data = textImageInput // 初始化签名数据
       }
       alterpopUp(state.PopUp)
+    } else {
+      dataRecovery() //未点击弹出框，弹出框数据初始化
     }
-    //点击日期
+    //点击图片
     if (ElementType.IMAGE == child.elementType) {
-      state.PopUp.elementType = child.elementType
-      state.PopUp.data = Signature // 初始化签名数据
+      state.PopUp.data = textImageInput // 初始化签名数据
       fileInput.value.click()
+    }
+    if (ElementType.INPUT == child.elementType) {
+      //点击文本框
+      sideConfigFormUp({
+        modelValue: true,
+        data: { ...textInput },
+        elementType: child.elementType,
+      })
+    } else if (ElementType.DROP_DOWN_BOX == child.elementType) {
+      sideConfigFormUp({
+        modelValue: true,
+        data: { ...textdropDownBox },
+        elementType: child.elementType,
+      })
+    } else if (ElementType.CHECKBOX == child.elementType) {
+      sideConfigFormUp({
+        modelValue: true,
+        data: { ...textcheckInput },
+        elementType: child.elementType,
+      })
+    } else if (ElementType.RADIO == child.elementType) {
+      sideConfigFormUp({
+        modelValue: true,
+        data: { ...textRadioInput },
+        elementType: child.elementType,
+      })
+    } else if (ElementType.BAR_CODE == child.elementType) {
+      sideConfigFormUp({
+        modelValue: true,
+        data: { ...textBarCodeInput },
+        elementType: child.elementType,
+      })
+    } else if (ElementType.QR_CODE == child.elementType) {
+      sideConfigFormUp({
+        modelValue: true,
+        data: { ...textQrCodeInput },
+        elementType: child.elementType,
+      })
+    } else {
+      // 未点击侧边框，侧边框数据初始化
+      sideConfigFormUp({
+        modelValue: false,
+        data: {},
+        elementType: child.elementType,
+      })
     }
   }
   // 图片转换base64
@@ -273,6 +323,7 @@
       }
       img.src = base64Data
       popUpConfirmed() // 调用数据确定
+
       // 在这里可以对base64Data进行进一步处理，例如上传到服务器
     }
     reader.readAsDataURL(file)

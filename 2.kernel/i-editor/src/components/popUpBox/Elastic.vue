@@ -30,7 +30,7 @@
 
 <script setup lang="ts">
   import { defineProps, ref, computed, reactive, watch, onMounted, defineEmits, nextTick, onUnmounted } from 'vue'
-  import { dataRecovery } from '../../dataset/constant/PopupData'
+  import { dataRecovery } from '../../core/module/popup'
   const emit = defineEmits<{
     (e: 'confirm'): void
   }>()
