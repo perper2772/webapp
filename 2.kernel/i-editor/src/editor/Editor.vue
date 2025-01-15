@@ -226,7 +226,8 @@
     animation: zoomOut 0.2s ease-out;
   }
   .editor-cursor {
-    width: 1px;
+    width: 2px;
+    display: none;
     height: 20px;
     position: absolute;
     outline: none;

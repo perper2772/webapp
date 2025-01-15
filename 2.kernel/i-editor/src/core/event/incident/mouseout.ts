@@ -7,7 +7,7 @@
  */
 import { CanvasEvent } from '../CanvasEvent'
 /**
- * 处理鼠标移动事件
+ * 处理鼠标移出事件
  *
  * @param evt 鼠标事件对象
  * @param host 画布事件对象

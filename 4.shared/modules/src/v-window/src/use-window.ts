@@ -60,6 +60,10 @@ export const useVwindow = (props: VWindowProps, targetRef: Ref<HTMLElement | und
 
         style[`height`] = addUnit(height)
       }
+
+      if (props.alignCenter) {
+        style[`margin`] = 'auto'
+      }
     }
     return style
   })

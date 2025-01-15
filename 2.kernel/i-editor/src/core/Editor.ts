@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-13 18:48:02
+ * @LastEditTime: 2025-01-14 18:52:30
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -248,26 +248,8 @@ export default class Editor {
   /**
    * 设置鼠标光标前后的元素
    * */
-  public setCursorElement(val: number[]) {
-    // if(val) this.cursorElement=[val]
-
-    // let allElementList: IElementList = this.getElementList(),
-    //   elementList: IElement[] | undefined = allElementList.body?.elementList
-    // if(this.getEditorZone() == EditorZone.HEADER){
-    //   elementList = allElementList.header?.elementList
-    // }
-    // if(this.getEditorZone() == EditorZone.FOOTER){
-    //   elementList = allElementList.body?.elementList
-    // }
-
-    // if(!elementList) return
-
-    // // this.cursorElement = val
-    // for(let i:number=0; i<elementList?.length; i++){
-    //   if(JSON.stringify(elementList[i]) === JSON.stringify(val) && !!elementList[i+1]){
-    //     this.cursorElement.push(elementList[i+1])
-    //   }
-    // }
+  public setCursorElement(val: IElement[]) {
+    this.cursorElement = val
     console.log('-----------------', val, this.cursorElement)
   }
   /**
