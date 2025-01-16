@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-16 09:46:49
+ * @LastEditTime: 2025-01-16 17:53:06
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -86,6 +86,7 @@
       :width="state.currentElement.width"
       :columnNumber="state.currentElement.columnNumber"
       @DropDownBox="DropDownBoxShow"
+      @click="clickDropDown"
       :mousePosition="state.mousePosition"
       :modelValue="state.modelValue"
     >
@@ -126,10 +127,43 @@
             }"
           ></div>
         </div>
-        <div v-else-if="state.currentElement.elementType == ElementType.DROP_DOWN" style="width: 100%">
-          <div>
-            {{ item.label }}
-          </div>
+        <div v-else-if="state.currentElement.elementType == ElementType.SEPARATOR" style="width: 250px" class="separator">
+          <el-tooltip effect="dark" :content="item.label" placement="top-start">
+            <div class="separator-vessel">
+              <div
+                :class="{
+                  separatorSolid: item.value == BorderType.SOLID,
+                  separatorDashed: item.value == BorderType.DASHED,
+                  separatorDotted: item.value == BorderType.DOTTED,
+                  separatorDouble: item.value == BorderType.DOUBLE,
+                }"
+              ></div>
+            </div>
+          </el-tooltip>
+        </div>
+        <div v-else-if="state.currentElement.elementType == ElementType.PAGE_BREAK" style="width: 250px" class="pageBreak">
+          <el-tooltip effect="dark" :content="item.label" placement="top-start">
+            <div class="pageBreak-vessel">
+              <div
+                :class="{
+                  separatorSolid: item.value == BorderType.SOLID,
+                  separatorDashed: item.value == BorderType.DASHED,
+                  separatorDotted: item.value == BorderType.DOTTED,
+                  separatorDouble: item.value == BorderType.DOUBLE,
+                }"
+              >
+                {{ item.label }}
+              </div>
+            </div>
+          </el-tooltip>
+        </div>
+        <div
+          v-else-if="state.currentElement.elementType == ElementType.UL || state.currentElement.elementType == ElementType.OL"
+          style="margin: 6px; border: 1px solid #ccc; width: 50px; height: 50px; text-align: center; line-height: 42px"
+        >
+          <el-tooltip effect="dark" :content="item.label" placement="top-start">
+            <span class="iconfont-edit" :class="'icon-edit-' + item.icon" style="font-size: 30px"></span>
+          </el-tooltip>
         </div>
       </template>
       <template v-slot:bottom v-if="state.currentElement.value == 'insertTable'">
@@ -143,7 +177,7 @@
 <script setup lang="ts">
   import { Ref, ref, defineAsyncComponent, reactive } from 'vue'
   import { editorToolBarJson } from '../../dataset/mock/editorToolBarJson'
-  import { ElementType, editHandleType } from '../../dataset/enum/ElementType'
+  import { ElementType, editHandleType, BorderType } from '../../dataset/enum/ElementType'
   import {
     dateInput,
     textImageInput,
@@ -198,7 +232,12 @@
     state.mousePosition = event.target.getBoundingClientRect()
     state.currentElement = child
     state.currentElement.width = child.width ? child.width : 'auto' // 设置下拉框宽度
-    state.currentElement.columnNumber = child.columnNumber ? child.columnNumber : 1 // 设置下拉框列数
+    if (child.elementType == ElementType.UL || child.elementType == ElementType.OL) {
+      state.currentElement.columnNumber = 3
+      state.currentElement.width = '192px'
+    } else {
+      state.currentElement.columnNumber = child.columnNumber ? child.columnNumber : 1 // 设置下拉框列数
+    }
     state.modelValue = true // 设置当前鼠标经过的元素
     // 判断是否是提示框
     if (isTooltip) {
@@ -308,11 +347,31 @@
       })
     }
   }
+  // 定义一个点击下拉菜单项的处理函数
+  const clickDropDown = (item: any) => {
+    // 打印点击的菜单项信息
+    //是否点击的分割线
+    if (
+      item.value == BorderType.SOLID ||
+      item.value == BorderType.DASHED ||
+      item.value == BorderType.DOTTED ||
+      item.value == BorderType.DOUBLE
+    ) {
+      sideConfigFormUp({
+        modelValue: true,
+        data: {
+          borderType: item.value,
+          borderWidth: 1,
+          borderColor: '#000000',
+        },
+        elementType: ElementType.SEPARATOR,
+      })
+    }
+  }
   // 图片转换base64
   const handleFileChange = (event: any) => {
     //图片流转Base64
     const file = event.target.files[0]
-    console.log('file:', file)
     const reader = new FileReader()
     reader.onload = (e: any) => {
       const base64Data = e.target.result
@@ -390,6 +449,71 @@
       width: 20px !important;
       height: 20px !important;
       border: 2px solid #eee !important;
+    }
+  }
+  .separator {
+    .separator-vessel {
+      padding: 2px;
+      .separatorSolid {
+        height: 1px;
+        background-color: #1d1b1b;
+        margin: 16px 2px;
+      }
+      .separatorDashed {
+        position: relative;
+        height: 1px;
+        margin: 16px 2px;
+        &::before {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 0;
+          right: 0;
+          transform: translateY(-50%);
+          height: 1px; /* 虚线的高度 */
+          border-top: 2px dashed #1d1b1b; /* 虚线的样式和颜色 */
+        }
+      }
+
+      .separatorDotted {
+        position: relative;
+        height: 1px;
+        margin: 16px 2px;
+        &::before {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 0;
+          right: 0;
+          transform: translateY(-50%);
+          height: 1px; /* 虚线的高度 */
+          border-top: 1px dashed #1d1b1b; /* 虚线的样式和颜色 */
+        }
+      }
+      .separatorDouble {
+        height: 1px;
+        margin: 16px 2px;
+        position: relative;
+        &::before,
+        &::after {
+          content: '';
+          position: absolute;
+          left: 0;
+          right: 0;
+          height: 1px; /* 横线的高度 */
+          border-top: 1px solid #000; /* 横线的样式和颜色 */
+        }
+
+        &::before {
+          top: 50%;
+          transform: translateY(-1px); /* 上移1px以确保两条线居中 */
+        }
+
+        &::after {
+          top: 50%;
+          transform: translateY(1px); /* 下移1px以确保两条线居中 */
+        }
+      }
     }
   }
 </style>

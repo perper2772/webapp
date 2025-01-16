@@ -2,13 +2,13 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-10 11:16:16
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-15 15:53:17
+ * @LastEditTime: 2025-01-16 14:32:46
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\ElasticArea.ts
  * @Description: 弹窗内容区默认数据
  */
 import { IOptionsType, IdateInput, ISignature, IMetadata } from '../../interface/IPopupData'
 import { IElement } from '../../interface/IElementList'
-import { ElementType, editHandleType } from '../../dataset/enum/ElementType'
+import { ElementType, BorderType } from '../../dataset/enum/ElementType'
 //文本框初始化数据,
 const textInput: IElement = {
   code: '', // 公共标识、自定义标识。//公共标识大约自定义标识
@@ -310,11 +310,11 @@ const borderOptions: IOptionsType[] = [
   { value: 'right', label: '右边框' },
 ]
 const borderTypeOptions: IOptionsType[] = [
-  { value: 'none', label: '无' },
-  { value: 'solid', label: '实线' },
-  { value: 'dashed', label: '虚线' },
-  { value: 'dotted', label: '点线' },
-  { value: 'double', label: '双线' },
+  { value: BorderType.NONE, label: '无' },
+  { value: BorderType.SOLID, label: '实线' },
+  { value: BorderType.DASHED, label: '虚线' },
+  { value: BorderType.DOTTED, label: '点线' },
+  { value: BorderType.DOUBLE, label: '双线' },
 ]
 const Metadata: IMetadata[] = [
   {

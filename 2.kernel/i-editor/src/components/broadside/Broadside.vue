@@ -2,13 +2,14 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-13 15:40:25
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-15 15:07:09
+ * @LastEditTime: 2025-01-16 14:38:55
  * @FilePath: \webapp\2.kernel\i-editor\src\components\broadside\broadside.vue
  * @Description: 侧边编辑栏
 -->
 <template>
   <div class="Broadside" v-if="props.sideConfig.modelValue">
     <el-form :model="props.sideConfig.data" label-width="auto" style="max-width: 600px">
+      <h3 class="tetleStyle">基础配置</h3>
       <el-form-item label="公共标识" v-if="props.sideConfig.data.code !== undefined">
         <el-tree-select
           clearable
@@ -33,7 +34,7 @@
       <el-form-item label="关联标识" v-if="props.sideConfig.data.relevancyCode !== undefined">
         <el-input v-model="props.sideConfig.data.relevancyCode" clearable />
       </el-form-item>
-      <el-form-item label="描述值">
+      <el-form-item label="描述值" v-if="props.sideConfig.data.placeholder !== undefined">
         <el-input v-model="props.sideConfig.data.placeholder" clearable />
       </el-form-item>
       <el-form-item label="默认值" v-if="props.sideConfig.data.defaultValue !== undefined">
@@ -77,6 +78,7 @@
       <el-form-item label="是否可编辑" v-if="props.sideConfig.data.isEdit !== undefined">
         <el-switch v-model="props.sideConfig.data.isEdit" />
       </el-form-item>
+      <h3 class="tetleStyle">样式配置</h3>
       <el-form-item label="最小宽度" v-if="props.sideConfig.data.minWidth !== undefined">
         <el-input-number v-model="props.sideConfig.data.minWidth" :min="5" clearable />(mm)
       </el-form-item>
@@ -259,5 +261,11 @@
       height: 16px !important;
       border: 2px solid #eee !important;
     }
+  }
+
+  .tetleStyle {
+    line-height: 30px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 4px;
   }
 </style>

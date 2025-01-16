@@ -2,13 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
-<<<<<<< HEAD
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-15 16:54:19
-=======
  * @LastEditors: actor
  * @LastEditTime: 2025-01-15 18:39:50
->>>>>>> fe667f9935fedb75566f22da4f461045977fb3ac
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\enum\ElementType.ts
  * @Description: 绘制canvas节点的类型
  */

@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:03:28
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-15 17:26:40
+ * @LastEditTime: 2025-01-16 16:52:15
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\editorToolBarJson.ts
  * @Description:
  */
@@ -273,6 +273,7 @@ const edit: IEditorToolBar[] = [
     label: '有序列表',
     icon: IconClass.LIST_TO_NUM1,
     type: editHandleType.DROP_DOWN,
+    elementType: ElementType.UL,
     children: [
       {
         label: '数字有序列表1',
@@ -321,6 +322,7 @@ const edit: IEditorToolBar[] = [
     icon: IconClass.DISORDER_LIST_TO_SOLID_DOT,
     type: editHandleType.DROP_DOWN,
     isRightPartLine: true,
+    elementType: ElementType.OL,
     children: [
       {
         label: '空心菱形无序列表',
@@ -456,7 +458,6 @@ const feature: IEditorToolBar[] = [
   {
     label: '分页符',
     icon: IconClass.BREAK_PAGE_SYMBOL,
-    type: editHandleType.DROP_DOWN,
     elementType: ElementType.PAGE_BREAK,
   },
 ]

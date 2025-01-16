@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-14 13:50:16
+ * @LastEditTime: 2025-01-16 17:28:59
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -60,6 +60,7 @@
 <script setup lang="ts">
   import { nextTick, Ref, ref, watch, defineAsyncComponent, reactive } from 'vue'
   import '../assets/font/iconfont'
+  import '../assets/font/iconfont.scss'
   import EditorToolBar from '../components/bar/EditorToolBar.vue'
   import EditorBottomBar from '../components/bar/EditorBottomBar.vue'
   import { editorOption } from '../dataset/constant/Editor'
