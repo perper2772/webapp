@@ -3,14 +3,14 @@
  * @Date: 2024-12-05 17:03:28
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-15 13:59:34
+ * @LastEditTime: 2025-01-15 17:26:40
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\editorToolBarJson.ts
  * @Description:
  */
 
 import { IEditorToolBar } from '../../interface/IToolBar'
 import { IconClass } from '../enum/IconClass'
-import { ElementType, editHandleType } from '../enum/ElementType'
+import { ElementType, editHandleType, BorderType } from '../enum/ElementType'
 import { colorOptions } from '../constant/ElasticArea'
 
 // 文件部分对应的数据结构
@@ -181,14 +181,14 @@ const edit: IEditorToolBar[] = [
     label: '字体颜色',
     icon: IconClass.FONT_COLOR,
     type: editHandleType.DROP_DOWN,
-    value: 'fontColor',
+    elementType: ElementType.FONT_COLOR,
     children: colorOptions,
   },
   {
     label: '背景色',
     icon: IconClass.FONT_BACKGROUND_COLOR,
     type: editHandleType.DROP_DOWN,
-    value: 'backColor',
+    elementType: ElementType.BACK_COLOR,
     children: colorOptions,
   },
   {
@@ -434,6 +434,24 @@ const feature: IEditorToolBar[] = [
     icon: IconClass.PART_LINE,
     type: editHandleType.DROP_DOWN,
     elementType: ElementType.SEPARATOR,
+    children: [
+      {
+        label: '实线',
+        value: BorderType.SOLID,
+      },
+      {
+        label: '虚线',
+        value: BorderType.DASHED,
+      },
+      {
+        label: '点线',
+        value: BorderType.DOTTED,
+      },
+      {
+        label: '双线',
+        value: BorderType.DOUBLE,
+      },
+    ],
   },
   {
     label: '分页符',
@@ -480,7 +498,7 @@ const medicalExpression: IEditorToolBar[] = [
 const table: IEditorToolBar[] = [
   {
     label: '插入表格',
-    value: 'insertTable',
+    elementType: ElementType.TABLE,
     icon: IconClass.TABLE,
     type: editHandleType.DROP_DOWN,
     isRightPartLine: true,

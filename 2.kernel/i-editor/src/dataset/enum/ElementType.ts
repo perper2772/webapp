@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-15 13:58:31
+ * @LastEditTime: 2025-01-15 16:54:19
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\enum\ElementType.ts
  * @Description: 绘制canvas节点的类型
  */
@@ -37,6 +37,8 @@ export enum ElementType {
   SIGNATURE = 'signature', // 签名
   PH_SYMBOL = 'phSymbol', // 占位符号， 例如：控件的{ }等
 
+  FONT_COLOR = 'fontColor', //字体颜色
+  BACK_COLOR = 'backColor', //背景颜色
   LIST = 'list', // 列表
   UL = 'ul', // 有序列表
   OL = 'ol', // 无序列表

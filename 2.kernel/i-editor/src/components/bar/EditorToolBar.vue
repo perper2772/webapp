@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-15 16:05:15
+ * @LastEditTime: 2025-01-16 09:46:49
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -91,7 +91,7 @@
     >
       <template v-slot:footer="{ item, index }">
         <!-- 字体颜色 -->
-        <div v-if="state.currentElement.value == 'fontColor'" style="display: flex">
+        <div v-if="state.currentElement.elementType == ElementType.FONT_COLOR" style="display: flex">
           <div
             v-for="(items, i) of item.children"
             :key="i"
@@ -101,7 +101,7 @@
           ></div>
         </div>
         <!-- 背景颜色 -->
-        <div v-else-if="state.currentElement.value == 'backColor'" style="display: flex">
+        <div v-else-if="state.currentElement.elementType == ElementType.BACK_COLOR" style="display: flex">
           <div
             v-for="(items, i) of item.children"
             :key="i"
@@ -111,7 +111,7 @@
           ></div>
         </div>
         <!-- 插入表格 -->
-        <div v-else-if="state.currentElement.value == 'insertTable'" style="display: flex">
+        <div v-else-if="state.currentElement.elementType == ElementType.TABLE" style="display: flex">
           <div
             class="fx-row-str"
             v-for="(items, i) of item.children"
@@ -125,6 +125,11 @@
               insertTableMouseMove: state.insertTables[2] >= index && state.insertTables[3] >= i,
             }"
           ></div>
+        </div>
+        <div v-else-if="state.currentElement.elementType == ElementType.DROP_DOWN" style="width: 100%">
+          <div>
+            {{ item.label }}
+          </div>
         </div>
       </template>
       <template v-slot:bottom v-if="state.currentElement.value == 'insertTable'">
@@ -334,42 +339,52 @@
   .editor-toolbar {
     background-color: var(--whiteGray);
     box-shadow: 0 0 5px var(--darkgray);
+
     .toolbar-tabs-item {
       border-bottom: 2px solid transparent;
+
       &.active {
         border-color: var(--lightBlue);
       }
+
       &:hover {
         border-color: var(--lightBlue);
       }
     }
+
     .toobar-droDown {
       width: calc(100% - 20px);
       box-shadow: 0px 2px 5px var(--mediumgray);
       background-color: var(--white);
+
       .toobar-droDown-item {
         > div {
           &:hover {
             background-color: var(--whiteGray);
           }
         }
+
         &.arrow {
           color: var(--jetBlack);
         }
+
         .right-colLine {
           background-color: var(--darkgray);
         }
       }
     }
   }
+
   //插入表格，选择样式
   .insertTableActive {
     background-color: var(--lightBlue);
   }
+
   //插入表格，鼠标移动样式
   .insertTableMouseMove {
     background-color: var(--lightBlue, 0.5);
   }
+
   .selectColor {
     &:hover {
       width: 20px !important;
