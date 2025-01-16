@@ -36,6 +36,8 @@ export enum ElementType {
   SIGNATURE = 'signature', // 签名
   PH_SYMBOL = 'phSymbol', // 占位符号， 例如：控件的{ }等
 
+  FONT_COLOR = 'fontColor', //字体颜色
+  BACK_COLOR = 'backColor', //背景颜色
   LIST = 'list', // 列表
   UL = 'ul', // 有序列表
   OL = 'ol', // 无序列表

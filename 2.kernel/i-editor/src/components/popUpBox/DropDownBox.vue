@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-27 17:36:58
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-13 11:12:05
+ * @LastEditTime: 2025-01-16 17:19:15
  * @FilePath: \webapp\2.kernel\i-editor\src\components\popUpBox\DropDownBox.vue
  * @Description: 下拉框封装
 -->
@@ -40,6 +40,7 @@
   import { defineProps, reactive, computed, watch, defineEmits } from 'vue'
   const emit = defineEmits<{
     (e: 'DropDownBox', flag?: any): void
+    (e: 'click', flag?: any): void
   }>()
   const props = defineProps({
     modelValue: {
@@ -90,10 +91,10 @@
     modelValue: false,
   })
   const DropDownMouseleave = () => {
-    setTimeout(() => {
-      state.modelValue = false
-    }, 10)
-    emit('DropDownBox', false) //鼠标移出
+    // setTimeout(() => {
+    //   state.modelValue = false
+    // }, 10)
+    // emit('DropDownBox', false) //鼠标移出
   }
   const DropDownMouseenter = () => {
     setTimeout(() => {
@@ -157,7 +158,9 @@
       immediate: true,
     }
   )
-  const handleClick = (item: any) => {}
+  const handleClick = (item: any) => {
+    emit('click', item) //鼠标移入
+  }
 </script>
 
 <style scoped lang="scss">
