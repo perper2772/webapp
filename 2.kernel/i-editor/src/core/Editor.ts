@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-15 18:30:39
+ * @LastEditTime: 2025-01-16 18:41:53
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -19,7 +19,7 @@ import { Cursor } from './cursor/Cursor'
 import { ComputeRowList } from './frame/ComputeRowList'
 import { ComputePageElmentList } from './frame/ComputePageElmentList'
 import { ConvertToCanvasData } from './convert/ConvertToCanvasData'
-import { FindBoundaryAttr } from './range/findBoundaryAttr'
+import { FindBoundaryAttr } from './range/FindBoundaryAttr'
 import { InsertNewData } from './update/InsertNewData'
 import { Draw } from './draw/Draw'
 import { EditorZone } from '../dataset/enum/Editor'
@@ -40,6 +40,7 @@ export default class Editor {
   private position: Position
   private cursor: Cursor
   private computePageElmentList: ComputePageElmentList
+  private pageNo: number
   private findBoundaryAttr: FindBoundaryAttr
   private insertNewData: InsertNewData
   private draw: Draw
@@ -67,6 +68,7 @@ export default class Editor {
     this.pageCanvasList = [] // 所有canvas画布元素列表
     this.ctxCanvasList = [] // canvas画布上下文对象列表
     this.cursorElement = [] // 存放光标位置前后元素
+    this.pageNo = 0 // 页码
 
     this.size = new Size(this) // 获取设置配置的所有大小对应的数值
     this.marginLine = new MarginLine(this) // 设置纸张边界的辅助线
@@ -203,6 +205,12 @@ export default class Editor {
   //   return this.editorOption.pageMode === PageMode.PAGING
   // }
   /**
+   * 返回页码
+   */
+  public getPageNo(): number {
+    return this.pageNo
+  }
+  /**
    * 返回当前哪一个canvas页面
    * @param pageNo 页码
    */
@@ -268,6 +276,18 @@ export default class Editor {
    * */
   public setCursorElement(val: IElement[]) {
     this.cursorElement = val
+  }
+  /**
+   * 设置当前操作编辑的区域
+   */
+  public setEditorZone(val: string) {
+    this.editorZone = val
+  }
+  /**
+   * 返回页码
+   */
+  public setPageNo(val: number) {
+    this.pageNo = val
   }
   /**
    * 主体容器宽度需跟随纸张宽度
@@ -418,6 +438,7 @@ export default class Editor {
         isInit = false,
         isSourceHistory = false,
         isFirstRender = false,
+        evtType,
       } = payload || {}, // 渲染的参数条件
       { curIndex } = payload || {},
       innerWidth: number = this.size.getInnerWidth() // 可以绘制文本信息的宽度
@@ -433,7 +454,8 @@ export default class Editor {
       isSourceHistory,
       isFirstRender,
       curIndex,
-      innerWidth
+      innerWidth,
+      evtType
       // isPagingMode
     )
 
@@ -460,8 +482,8 @@ export default class Editor {
     this.drawPage()
 
     // 计算定位鼠标光标
-    // if(!!isSetCursor){
-    //   this.getCursor().getCursorPosition({precise:2})
-    // }
+    if (!!isSetCursor) {
+      this.getCursor().setCursor(this.getCursor().getCursorPosition({ evtType }))
+    }
   }
 }

@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-15 18:28:04
+ * @LastEditTime: 2025-01-16 18:42:08
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -17,6 +17,7 @@ import { ICurrentPaper } from '../../interface/IPaperConfig'
 import { IPosition } from '../../interface/IPosition'
 import { EditorZone } from '../../dataset/enum/Editor'
 import { debounceFn, excludeAttrFn } from '../../utils/index'
+import { EventType } from '../../dataset/enum/EventType'
 
 export class Cursor {
   private editor: Editor
@@ -38,21 +39,19 @@ export class Cursor {
    *
    * @param x 鼠标触发X轴的位置
    * @param y 鼠标触发Y轴的位置
-   * @param page 鼠标触发的那个页面
-   * @param precise 通过鼠标的位置，是否定精准定位到某个元素，
-   *                  1：通过点击事件获取光标的位置来计算具体那个元素(鼠标点击事件)，
-   *                  2：已经存在光标具体元素，实时定位在某个元素(输入，删除文本信息事件)
+   * @param evtType 通过什么事件类型来定位光标位置的， 不传就默认鼠标移动事件，不会精准定位到某个元素
    */
   public getCursorPosition(payload: any) {
     // 初始化数据
-    let { x = 0, y = 0, page = 0, precise } = payload,
-      zone: string = EditorZone.BODY,
+    let { x = 0, y = 0, evtType } = payload,
+      zone: string = this.editor.getEditorZone(),
       pos: IPosition = this.position.startPosition(),
       innerWidth: number = this.size.getInnerWidth(),
       editorOption: IEditorOption = this.size.getScaleEditorOption(),
       currentPaper: ICurrentPaper = editorOption.currentPaper!,
       elementList: IElementList = this.elementList,
-      rowList: IRowList[] = elementList.body?.pageElmentList![page]!,
+      page: number = this.editor.getPageNo(),
+      rowList: IRowList[] = zone === EditorZone.BODY ? elementList[zone]!.pageElmentList![page]! : elementList[zone]!.rowList!,
       diffNum: number = editorOption.defaultFontlineHeight! / 2, // 光标触发位置在两行之间，通过差值判断在哪一行，和那行差值越小，决定在哪一行
       headerZoneSize: number = pos.bodyOffsetY, // 判断光标在不在页眉的区间
       footerZoneSize: number = pos.footerOffsetY, // 判断光标在不在页脚的区间
@@ -60,31 +59,17 @@ export class Cursor {
       cursorPosStartY: number = pos.bodyOffsetY, // 光标开始计算的Y轴起点位置， 默认为正文的起点
       cursorHeight: number = 20, // 光标的高度
       curRow: IRowList = {}, // 精准到那一行
-      curElmentArr: IElement[] = [] // 精准到哪一个元素
-
-    // 判断光标触发的区域是在页眉，正文，还是页脚，默认状态下赋予正文
-    // 1、如果y值小于页眉加上边距的和，触发区域一定在页眉; 如果大于页眉加上边距的和，但是差小于默认行高值的一半，认为是触发的页眉
-    // 2、如果y值大于页眉加上边距加正文的和，触发区域一定在页脚; 如果大于页眉加上边距加正文的和，但是差大于默认行高值的一半，认为是触发的页脚
-    // 3、除以上2种情况，则认为触发的正文
-    if (y <= headerZoneSize || y - headerZoneSize < diffNum) {
-      zone = EditorZone.HEADER
-      rowList = elementList.header?.rowList!
-      cursorPosStartY = pos.headerOffsetY
-    }
-    if (y > footerZoneSize && y - footerZoneSize > diffNum && y <= currentPaper.height!) {
-      zone = EditorZone.FOOTER
-      rowList = elementList.footer?.rowList!
-      cursorPosStartY = pos.footerOffsetY
-    }
+      curElmentArr: IElement[] = [], // 精准到哪一个元素
+      getCursorElement: IElement[] = this.editor.getCursorElement() // 鼠标介于那两个元素
 
     // 鼠标按下查找鼠标光标精准到某一个元素
-    if (!!precise) {
+    if (!!evtType) {
       if (!rowList || rowList.length == 0) return
 
       let curIndex: number = 0
 
-      // 鼠标按下
-      if (precise == 1) {
+      // 鼠标按下, 点击，双击
+      if (evtType == EventType.MOUSE_DOWN || evtType == EventType.CLICK || evtType == EventType.DB_CLICK) {
         // 根据鼠标按下Y轴的位置确定在哪一行
         for (let i: number = 0; i < rowList.length; i++) {
           let itemRow: IRowList = rowList[i],
@@ -188,26 +173,44 @@ export class Cursor {
       }
 
       // 输入，删除， 插入, 根据具体元素定位光标
-      // if(precise == 2) {
-      //   let getCursorElement: IElement[] = this.editor.getCursorElement() // 鼠标介于那两个元素
-      //   console.log(888888888, getCursorElement)
-      //   for (let i: number = 0; i < rowList.length; i++) {
-      //     let itemRow: IRowList = rowList[i],
-      //       itemRowHeight: number = itemRow.height! > 0 ? itemRow.height! + itemRow.ascent! : 0
-      //     cursorPosStartY += itemRowHeight
+      if (evtType == EventType.INPUT || evtType == EventType.INSERT_ELMENT || evtType == EventType.DELETE) {
+        let isSureRow: boolean = false // 确定是否找到当前元素所在的行
 
-      //     // 通过行找到介于鼠标之间的两个元素
-      //     if(!!itemRow.elementList && itemRow.elementList.length>0){
-      //       for(let item of itemRow.elementList){
-      //         let itemElWidth: number = item.metrics?.width!
-      //         cursorPosStartX += itemElWidth
-      //         if(!!item.id && item.id == getCursorElement[0].id){
-      //           break
-      //         }
-      //       }
-      //     }
-      //   }
-      // }
+        for (let i: number = 0; i < rowList.length; i++) {
+          if (isSureRow) break
+          let itemRow: IRowList = rowList[i],
+            itemRowHeight: number = itemRow.height! > 0 ? itemRow.height! + itemRow.ascent! : 0
+
+          cursorPosStartY += itemRowHeight
+          curRow = itemRow
+          cursorPosStartX = pos.bodyOffsetX
+
+          // 通过行找到介于鼠标之间的两个元素
+          if (itemRow.height! > 0 && !!itemRow.elementList && itemRow.elementList.length > 0) {
+            for (let j: number = 0; j < itemRow.elementList.length; j++) {
+              let item: IElement = itemRow.elementList[j],
+                itemElWidth: number = item.metrics?.width!
+
+              cursorPosStartX += itemElWidth
+
+              if (!!item.id && item.id == getCursorElement[0].id) {
+                curElmentArr[0] = item
+                curElmentArr[1] = getCursorElement[1]
+                isSureRow = true
+                break
+              }
+
+              // 如果找到当前页最后一行的最后一个元素都没有，再下一页继续查找
+              if (j === itemRow.elementList.length - 1 && i === rowList.length - 1) {
+                curElmentArr = getCursorElement
+                this.editor.setPageNo(page + 1)
+                this.editor.setCursorElement(getCursorElement)
+                this.editor.getCursor().getCursorPosition(evtType)
+              }
+            }
+          }
+        }
+      }
 
       // 计算光标的大小及位置
       for (let itemEL of curElmentArr) {
@@ -221,12 +224,22 @@ export class Cursor {
       cursorPosStartY =
         currentPaper.height! * page + editorOption.pageGap! * page + cursorPosStartY - cursorHeight - curRow.ascent! / 2 + 4
     } else {
+      if (y <= headerZoneSize || y - headerZoneSize < diffNum) {
+        zone = EditorZone.HEADER
+        cursorPosStartY = pos.headerOffsetY
+      }
+      if (y > footerZoneSize && y - footerZoneSize > diffNum && y <= currentPaper.height!) {
+        zone = EditorZone.FOOTER
+        cursorPosStartY = pos.footerOffsetY
+      }
       cursorPosStartX = x
       cursorPosStartY = currentPaper.height! * page + editorOption.pageGap! * page + y
     }
 
     // 保存鼠标定位前后的元素
-    if (!!precise) this.editor.setCursorElement(curElmentArr)
+    if (!!evtType) {
+      this.editor.setCursorElement(curElmentArr)
+    }
 
     // 返回鼠标的位置
     return {
@@ -244,11 +257,11 @@ export class Cursor {
    * @param x 鼠标触发X轴的位置
    * @param y 鼠标触发Y轴的位置
    */
-  public getTextareaFocus(x: number, y: number) {
+  public getTextareaFocus(x: number, y: number, h: number) {
     let container: HTMLElement = this.editor.getContainerParentNode(),
       textareaEl: HTMLTextAreaElement | null = container.querySelector('.editor-textarea')
     if (!!textareaEl) {
-      textareaEl.style.top = y - 30 + 'px'
+      textareaEl.style.top = y + h / 2 + 'px'
       textareaEl.style.left = x + 'px'
       textareaEl.value = ''
       textareaEl.focus()
@@ -264,6 +277,29 @@ export class Cursor {
       textareaEl.addEventListener('compositionend', () => {
         this.canvasEvent.setIsCompositing(false)
       })
+    }
+  }
+
+  /**
+   * 设置鼠标的位置
+   */
+  public setCursor(payload: any) {
+    let editor: any = this.editor,
+      container: HTMLDivElement = editor.getContainerParentNode(),
+      editorCursor: any = container.querySelector('.editor-cursor'),
+      textareaEl: HTMLTextAreaElement | null = container.querySelector('.editor-textarea')
+
+    if (!!editorCursor) {
+      editorCursor.style.display = 'block'
+      editorCursor.style.top = payload.y + 'px'
+      editorCursor.style.left = payload.x + 'px'
+      editorCursor.style.height = payload.h + 'px'
+    }
+    if (!!textareaEl) {
+      textareaEl.style.top = payload.y + payload.h / 2 + 'px'
+      textareaEl.style.left = payload.x + 'px'
+      textareaEl.value = ''
+      textareaEl.focus()
     }
   }
 

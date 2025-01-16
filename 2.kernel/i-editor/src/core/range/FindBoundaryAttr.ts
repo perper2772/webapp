@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-15 16:36:10
+ * @LastEditTime: 2025-01-16 17:44:46
  * @FilePath: \webapp\2.kernel\i-editor\src\core\range\findBoundaryAttr.ts
  * @Description: 查找鼠标定位边界元素的属性
  */
@@ -27,7 +27,7 @@ export class FindBoundaryAttr {
         attr[key] = payload[key]
       }
     }
-    return Object.keys(attr).length > 0 ? attr : false
+    return attr
   }
 
   /**

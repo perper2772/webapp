@@ -2,11 +2,12 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 14:39:07
  * @LastEditors: actor
- * @LastEditTime: 2025-01-15 16:22:31
+ * @LastEditTime: 2025-01-16 17:56:28
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\mousedown.ts
  * @Description: 鼠标按下事件，用于鼠标按下时触发
  */
 import { CanvasEvent } from '../CanvasEvent'
+import { EventType } from '../../../dataset/enum/EventType'
 /**
  * 处理鼠标按下事件
  *
@@ -18,10 +19,13 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
     console.log('鼠标左键按下')
     let editor: any = (host as any).editor,
       container: HTMLDivElement = editor.getContainerParentNode(),
+      editorCursor: any = container.querySelector('.editor-cursor'),
       loc: any = editor.getPosition().toCanvas(evt, evt.target as HTMLCanvasElement),
       page: number = Number((evt.target as HTMLCanvasElement).getAttribute('page') as string),
-      curLoc: any = editor.getCursor().getCursorPosition({ x: loc.x, y: loc.y, page, precise: 1 }),
-      editorCursor: any = container.querySelector('.editor-cursor')
+      curLoc: any =
+        // 设置页码以及获取鼠标位置
+        editor.setPageNo(page)
+    curLoc = editor.getCursor().getCursorPosition({ x: loc.x, y: loc.y, evtType: EventType.MOUSE_DOWN })
 
     if (!!editorCursor) {
       editorCursor.style.display = 'block'
@@ -31,7 +35,7 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
 
       // 通过textarea输入框来聚焦
       setTimeout(() => {
-        editor.getCursor().getTextareaFocus(curLoc.x, curLoc.y)
+        editor.getCursor().getTextareaFocus(curLoc.x, curLoc.y, curLoc.h)
       })
     }
   } else if (evt.button === 1) {

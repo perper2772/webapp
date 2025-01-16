@@ -24,4 +24,5 @@ export enum EventType {
   ARROW_DOWN = 'ArrowDown',
   TAB = 'Tab',
   ESCAPE = 'Escape',
+  INSERT_ELMENT = 'insertElment',
 }

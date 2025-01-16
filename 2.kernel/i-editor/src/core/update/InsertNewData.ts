@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-15 18:19:10
+ * @LastEditTime: 2025-01-16 17:49:20
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -22,7 +22,7 @@ export class InsertNewData {
   /**
    *  @param payload 传入进来的数据进行拆分处理成canvas画图结构的数据
    */
-  public insertAfterData(payload: IElement[], editType?: string) {
+  public insertAfterData(payload: IElement[], evtType?: string) {
     let editor: Editor = this.editor,
       editorZone: string = editor.getEditorZone(),
       elementList: IElementList = editor.getElementList(),
@@ -32,14 +32,8 @@ export class InsertNewData {
       findBoundaryAttr: IElement | boolean | undefined = editor.getFindBoundaryAttr().findRangeStyle(elementArr)!,
       newElement: IElement[] = payload
 
-    if (!!editType && editType === EventType.INPUT) {
-      if (
-        !!payload &&
-        payload.length > 0 &&
-        !!findBoundaryAttr &&
-        typeof findBoundaryAttr === 'object' &&
-        Object.keys(findBoundaryAttr).length > 0
-      ) {
+    if (!!evtType && evtType === EventType.INPUT) {
+      if (!!payload && payload.length > 0 && !!findBoundaryAttr && typeof findBoundaryAttr === 'object') {
         newElement = []
         for (let item of payload) {
           newElement.push({
@@ -78,6 +72,7 @@ export class InsertNewData {
     editor.render({
       isSetCursor: true,
       isCompute: true,
+      evtType,
     })
   }
 }
