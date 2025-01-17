@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-17 15:47:20
+ * @LastEditTime: 2025-01-17 18:37:16
  * @FilePath: \webapp\2.kernel\i-editor\src\core\mask\Mask.ts
  * @Description: 设置不可编辑区域的遮罩层
  */
@@ -37,7 +37,7 @@ export class Mask {
       element: IElementList = this.editor.getElementList()
 
     // 遮罩层的颜色
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.7)'
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.5)'
 
     // 绘制页眉不可编辑的遮罩层
     if (
@@ -54,7 +54,7 @@ export class Mask {
       !!element[EditorZone.FOOTER]?.elementList &&
       element[EditorZone.FOOTER]?.elementList?.length > 0
     ) {
-      ctx.fillRect(startPosition.footerOffsetX + 1, startPosition.footerOffsetY, innerWidth - 2, startPosition.footerHeight)
+      ctx.fillRect(startPosition.footerOffsetX + 1, startPosition.footerOffsetY, innerWidth - 2, startPosition.footerHeight + 5)
     }
 
     // 绘制正文不可编辑的遮罩层

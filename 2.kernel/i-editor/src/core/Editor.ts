@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-17 15:34:34
+ * @LastEditTime: 2025-01-17 18:35:23
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -11,6 +11,7 @@ import { IEditorConfig, IEditorOption } from '../interface/IEditor'
 import { IElement, IElementList, IRowList } from '../interface/IElementList'
 import { IDrawOption } from '../interface/IDraw'
 import { MarginLine } from './frame/MarginLine'
+import { PageNumber } from './frame/PageNumber'
 import { CanvasEvent } from './event/CanvasEvent'
 import { Keydown } from './event/Keydown'
 import { Size } from './frame/Size'
@@ -38,6 +39,7 @@ export default class Editor {
   private cursorElement: IElement[]
   private size: Size
   private marginLine: MarginLine
+  private pageNumber: PageNumber
   private mask: Mask
   private computedRowList: ComputeRowList
   private position: Position
@@ -77,6 +79,7 @@ export default class Editor {
     this.size = new Size(this) // 获取设置配置的所有大小对应的数值
     this.position = new Position(this) // 获取相关绘制的位置信息
     this.marginLine = new MarginLine(this) // 设置纸张边界的辅助线
+    this.pageNumber = new PageNumber(this) // 设置页码
     this.computedRowList = new ComputeRowList(this) // 计算每一行的数据
     this.mask = new Mask(this) // 设置不可编辑区域的遮罩层
     this.computePageElmentList = new ComputePageElmentList(this) // 计算正文中分页情况每一页的绘制数据
@@ -173,6 +176,12 @@ export default class Editor {
    */
   public getMarginLine(): MarginLine {
     return this.marginLine
+  }
+  /**
+   * 返回纸张边界辅助线
+   */
+  public getPageNumber(): PageNumber {
+    return this.pageNumber
   }
   /**
    * 返回不可编辑的遮罩
@@ -440,6 +449,9 @@ export default class Editor {
 
       // 绘制每一页边界辅助线
       this.marginLine.setMarginLine(ctx, pageNo)
+
+      // 绘制页码
+      this.pageNumber.setPageNumber(ctx, pageNo, pageElmentList.length)
 
       // 绘制不可编辑的遮罩层
       this.mask.setMask(ctx)
