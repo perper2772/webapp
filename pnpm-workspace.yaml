@@ -1,7 +1,8 @@
 packages:
   - '1.deploy/**'
   - '2.kernel/**'
-  - '3.project/**'
+  - '3.internal/**'
   - '4.shared/**'
-  - '5.static/**'
-  - 'docs'
+  - '5.project/**'
+  - '6.static/**'
+  - '7.docs'
