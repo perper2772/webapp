@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-16 18:41:53
+ * @LastEditTime: 2025-01-17 11:02:03
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -21,6 +21,7 @@ import { ComputePageElmentList } from './frame/ComputePageElmentList'
 import { ConvertToCanvasData } from './convert/ConvertToCanvasData'
 import { FindBoundaryAttr } from './range/FindBoundaryAttr'
 import { InsertNewData } from './update/InsertNewData'
+import { DeleteData } from './update/DeleteData'
 import { Draw } from './draw/Draw'
 import { EditorZone } from '../dataset/enum/Editor'
 import { IPosition } from '../interface/IPosition'
@@ -43,6 +44,7 @@ export default class Editor {
   private pageNo: number
   private findBoundaryAttr: FindBoundaryAttr
   private insertNewData: InsertNewData
+  private deleteData: DeleteData
   private draw: Draw
   private keydown: Keydown
   private canvasEvent: CanvasEvent
@@ -77,6 +79,7 @@ export default class Editor {
     this.computePageElmentList = new ComputePageElmentList(this) // 计算正文中分页情况每一页的绘制数据
     this.findBoundaryAttr = new FindBoundaryAttr(this) // 返回需要继承的属性
     this.insertNewData = new InsertNewData(this) // 插入新的元素
+    this.deleteData = new DeleteData(this) // 插入新的元素
 
     this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
     this.createCanvas(0) // 创建第一个canvas画布
@@ -191,6 +194,12 @@ export default class Editor {
    */
   public getInsertNewData(): InsertNewData {
     return this.insertNewData
+  }
+  /**
+   * 返回撒谎才能胡旧元素方法
+   */
+  public getDeleteData(): DeleteData {
+    return this.deleteData
   }
   /**
    * 返回计算的一些位置信息
