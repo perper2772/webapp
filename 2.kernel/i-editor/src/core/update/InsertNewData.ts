@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-16 17:49:20
+ * @LastEditTime: 2025-01-17 10:19:24
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -29,7 +29,7 @@ export class InsertNewData {
       elementArr: IElement[] = elementList[editorZone].elementList!,
       cursorElement: IElement[] = editor.getCursorElement(),
       cursorIndex: number = 0,
-      findBoundaryAttr: IElement | boolean | undefined = editor.getFindBoundaryAttr().findRangeStyle(elementArr)!,
+      findBoundaryAttr: IElement | undefined = editor.getFindBoundaryAttr().findRangeStyle(elementArr)!,
       newElement: IElement[] = payload
 
     if (!!evtType && evtType === EventType.INPUT) {

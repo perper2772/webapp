@@ -33,7 +33,7 @@ export class FindBoundaryAttr {
   /**
    *  @param payload 传入进来节点的数据
    */
-  public findRangeStyle(payload: IElement[]): IElement | boolean | undefined {
+  public findRangeStyle(payload: IElement[]): IElement | undefined {
     let editor: Editor = this.editor,
       cursorElement: IElement[] = editor.getCursorElement()
 
@@ -45,7 +45,7 @@ export class FindBoundaryAttr {
       } else {
         let index: number = payload.indexOf(cursorElement[0])
         if (index === -1) {
-          return false
+          return {}
         }
         while (index > 0) {
           const preElement = payload[index]
@@ -56,7 +56,7 @@ export class FindBoundaryAttr {
         }
       }
     } else {
-      return false
+      return {}
     }
   }
 }

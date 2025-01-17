@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-16 18:42:08
+ * @LastEditTime: 2025-01-17 10:19:17
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -62,7 +62,7 @@ export class Cursor {
       curElmentArr: IElement[] = [], // 精准到哪一个元素
       getCursorElement: IElement[] = this.editor.getCursorElement() // 鼠标介于那两个元素
 
-    // 鼠标按下查找鼠标光标精准到某一个元素
+    // 鼠标光标精准到某一个元素
     if (!!evtType) {
       if (!rowList || rowList.length == 0) return
 
