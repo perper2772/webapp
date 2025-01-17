@@ -88,7 +88,7 @@
 </template>
 
 <script lang="ts">
-  import { defineComponent, reactive, PropType, toRefs, watchEffect, provide, onMounted, getCurrentInstance } from 'vue'
+  import { defineComponent, reactive, PropType, toRefs, computed, watchEffect, provide, onMounted, getCurrentInstance } from 'vue'
   import { ElMessage } from 'element-plus'
   import { defaultsDeep } from 'lodash'
   import CodeEditor from '../components/CodeEditor.vue'
@@ -154,6 +154,7 @@
           'slider',
           'text',
           'v_combogrid',
+          'v_table',
         ],
       },
       advanceFields: {
@@ -263,6 +264,17 @@
       // 配置
       const ModulesConfig = import.meta.glob('../widgetConfig/**/**.vue')
       provide('ModulesConfig', ModulesConfig)
+
+      // 设置选中元素
+      const setSelectWidget = (val: any) => {
+        state.widgetFormSelect = val
+      }
+
+      const widgetSelect = computed(() => state.widgetFormSelect)
+
+      provide('setSelectWidget', setSelectWidget)
+      provide('widgetFormSelect', widgetSelect)
+
       return {
         ...toRefs(state),
 

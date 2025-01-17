@@ -23,6 +23,7 @@ export function conv2Panel(data) {
         modId: origin['modId'],
         modName: origin['modName'],
         modPath: origin['modPath'],
+        modType: origin['modType'],
         appCode: origin['appCode'],
         showLabel: origin['unitLabelShow'],
         labelIcon: origin['unitLabelIcon'],

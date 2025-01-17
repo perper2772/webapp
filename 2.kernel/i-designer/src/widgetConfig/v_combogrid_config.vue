@@ -121,37 +121,8 @@
       SvgIcon,
     },
     setup(props, context) {
-      const scriptVisible = ref(false)
       const { proxy } = getCurrentInstance()
       const _this = proxy
-      const initConfig = {
-        //需要保存的配置项,初始化时将这部分挂载到module.options
-        eveName: '',
-      }
-      const clickLine = (row) => {
-        _this.module.options.eveName = row.type
-        scriptVisible.value = true
-      }
-      const haveBeenUsed = computed(() => {
-        let adc = []
-        if (_this.module.options.eventList) {
-          _this.module.options.eventList.forEach((item) => {
-            if (_this.module.options.event[item.type]) {
-              adc.push({
-                type: item.type,
-                function: _this.module.options.event[item.type],
-              })
-            }
-          })
-        }
-        return adc
-      })
-      const Initializer = function () {
-        if (_this.module.options) {
-          _this.module.options = merge(_this.module.options, initConfig) //Object.assign(_this.options,_this.module.options)
-        }
-      }
-      Initializer()
 
       const handleColumnsRemove = (index: number) => {
         if (_this.module.type === 'grid') {
@@ -163,7 +134,6 @@
 
       const handleInsertColumns = () => {
         const index = _this.module.options.columns.length + 1
-        console.log(`output->_this`, _this)
         _this.module.options.columns.push({
           label: `label ${index}`,
           prop: `prop ${index}`,
@@ -197,16 +167,12 @@
       }
 
       return {
-        scriptVisible,
-        haveBeenUsed,
-        clickLine,
         handleColumnsRemove,
         handleInsertColumns,
         handleOptionsRemove,
         handleInsertOption,
         handleInparameterRemove,
         handleInparameterOption,
-        // ...toRefs(state),
       }
     },
   })

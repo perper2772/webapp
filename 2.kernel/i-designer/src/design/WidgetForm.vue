@@ -8,7 +8,33 @@
       :label-width="`${widgetForm.config.labelWidth}px`"
       :hide-required-asterisk="widgetForm.config.hideRequiredAsterisk"
     >
-      <Draggable
+      <!-- <nestedDraggable
+        class="widget-form-list"
+        item-key="key"
+        ghostClass="ghost"
+        handle=".drag-widget"
+        :animation="200"
+        :group="{ name: 'form-design' }"
+        :list="widgetForm.list"
+        @add="handleMoveAdd"
+        @end="positionMoveEnd"
+        @start="positionMoveStart"
+      >
+        <template #item="{ element, index }">
+          <widgetFormItem
+            v-if="element.key"
+            :key="element.key"
+            :list="widgetForm.list"
+            :element="element"
+            :config="widgetForm.config"
+            :selectWidget="widgetFormSelect"
+            @click="handleItemClick(element)"
+            @copy="handleCopyClick(index, widgetForm.list)"
+            @delete="handleDeleteClick(index, widgetForm.list)"
+          />
+        </template>
+      </nestedDraggable> -->
+      <nestedDraggable
         class="widget-form-list"
         item-key="key"
         ghostClass="ghost"
@@ -39,21 +65,21 @@
             :class="{ active: widgetFormSelect?.key === element.key }"
             @click="handleItemClick(element)"
           >
-            <template v-for="(col, colIndex) of element.columns" :key="colIndex">
-              <Draggable
+            <template v-for="(col, colIndex) of element.columns" :key="colIndex"
+              >fffff
+              <nestedDraggable
                 class="widget-col-list"
                 item-key="key"
                 ghostClass="ghost"
                 handle=".drag-widget"
                 :animation="200"
                 :group="{ name: 'form-design' }"
-                :no-transition-on-drag="true"
                 :list="col.list"
                 @add="positionMoveAdd($event, element, colIndex)"
               >
                 <template #item="{ element, index }">
                   <transition-group name="fade" tag="div">
-                    <ElWidgetFormItem
+                    <widgetFormItem
                       v-if="element.key"
                       :key="element.key"
                       :element="element"
@@ -66,7 +92,7 @@
                     />
                   </transition-group>
                 </template>
-              </Draggable>
+              </nestedDraggable>
             </template>
             <div class="widget-view-action widget-col-action" v-if="widgetFormSelect?.key === element.key">
               <SvgIcon iconClass="delete" @click.stop="handleDeleteClick(index, widgetForm.list)" />
@@ -77,6 +103,7 @@
           </transition-group>
           <transition-group name="fade" tag="div" v-else>
             <template v-if="element.type === 'grid'">
+              grid
               <el-row
                 class="widget-col widget-view"
                 type="flex"
@@ -102,7 +129,7 @@
                   >
                     <template #item="{ element, index }">
                       <transition-group name="fade" tag="div">
-                        <ElWidgetFormItem
+                        <widgetFormItem
                           v-if="element.key"
                           :key="element.key"
                           :element="element"
@@ -126,8 +153,9 @@
                 </div>
               </el-row>
             </template>
-            <template v-else>
-              <ElWidgetFormItem
+            <template v-else
+              >ffff
+              <widgetFormItem
                 v-if="element.key"
                 :key="element.key"
                 :list="widgetForm.list"
@@ -141,7 +169,7 @@
             </template>
           </transition-group>
         </template>
-      </Draggable>
+      </nestedDraggable>
     </el-form>
   </div>
 </template>
@@ -150,9 +178,10 @@
   import { defineComponent, nextTick, PropType } from 'vue'
   import Draggable from 'vuedraggable'
   import { v4 } from 'uuid'
-  import ElWidgetFormItem from './WidgetFormItem.vue'
+  import widgetFormItem from './WidgetFormItem.vue'
   import SvgIcon from '../components/SvgIcon.vue'
   import { WidgetForm } from '../config'
+  import nestedDraggable from '../components/nestedDraggable.vue'
 
   const handleListInsert = (key: string, list: any[], obj: any) => {
     const newList: any[] = []
@@ -194,7 +223,8 @@
     components: {
       SvgIcon,
       Draggable,
-      ElWidgetFormItem,
+      widgetFormItem,
+      nestedDraggable,
     },
     props: {
       widgetForm: {
@@ -312,7 +342,6 @@
         }
       }
       const handleColMoveAdd = (event: any, row: any, index: string | number | symbol) => {
-        console.log('listlistlistlistlistlistlist', event)
         const { newIndex, oldIndex, item } = event
         const list = JSON.parse(JSON.stringify(props.widgetForm.list))
 

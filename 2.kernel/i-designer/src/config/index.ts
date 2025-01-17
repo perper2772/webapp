@@ -453,6 +453,53 @@ export const basicComponents = [
       },
       disabled: false,
       pagination: false,
+      rules,
+      event: {},
+      required: false,
+      placeholder: '',
+      style: '',
+      fields: ['value', 'label'],
+      remoteFunc: null,
+      requestArgs: [
+        {
+          label: 'label',
+          value: 'value',
+        },
+      ],
+      columns: [
+        {
+          label: 'label',
+          prop: 'prop',
+        },
+      ],
+      eventList: [
+        { type: 'focus', function: '' },
+        { type: 'change', function: '' },
+        { type: 'blur', function: '' },
+        { type: 'rowDblclick', function: '' },
+      ],
+      elements: [],
+    },
+  },
+  {
+    label: '表格',
+    type: 'v_table',
+    modulePath: 'v_table.vue',
+    options: {
+      defaultValue: '',
+      showLabel: false,
+      inputlabel: '',
+      data: [
+        {
+          label: 'label',
+          value: 'value',
+        },
+      ],
+      props: {
+        value: 'value',
+        label: 'label',
+      },
+      disabled: false,
       pagination: false,
       rules,
       event: {},
