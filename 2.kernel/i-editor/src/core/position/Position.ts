@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-10 11:17:12
+ * @LastEditTime: 2025-01-17 15:11:42
  * @FilePath: \webapp\2.kernel\i-editor\src\core\position\Position.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -27,7 +27,7 @@ export class Position {
   /**
    * 页眉，正文，页脚 开始绘制的起点位置
    */
-  public startPosition() {
+  public startPosition(): any {
     let elementList: IElementList = this.elementList,
       editorOption: IEditorOption = this.size.getScaleEditorOption(),
       { minTopBottomMargin, currentPaper } = editorOption,

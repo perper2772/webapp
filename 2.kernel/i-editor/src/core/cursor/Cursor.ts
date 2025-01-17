@@ -238,6 +238,7 @@ export class Cursor {
 
     // 保存鼠标定位前后的元素
     if (!!evtType) {
+      console.log(55555555555, curElmentArr)
       this.editor.setCursorElement(curElmentArr)
     }
 

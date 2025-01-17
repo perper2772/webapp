@@ -2,12 +2,14 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-19 09:59:09
  * @LastEditors: actor
- * @LastEditTime: 2025-01-13 18:50:41
+ * @LastEditTime: 2025-01-17 14:35:45
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\Keydown.ts
  * @Description: 按键监听
  */
 import Editor from '../Editor'
 import { isApple } from '../../dataset/constant/Ua'
+import { EventType } from '../../dataset/enum/EventType'
+import { debounceFn } from '../../utils'
 // 按键监听
 export class Keydown {
   private editor: Editor
@@ -32,7 +34,7 @@ export class Keydown {
    * @param evt 事件对象，可以是键盘事件（KeyboardEvent）或鼠标事件（MouseEvent）
    * @returns 如果是苹果设备上的事件，则返回事件对象的 meta 键状态；否则返回事件对象的 ctrl 键状态
    */
-  private isMod(evt: KeyboardEvent | MouseEvent) {
+  public isMod(evt: KeyboardEvent | MouseEvent) {
     return isApple ? evt.metaKey : evt.ctrlKey
   }
   /**
@@ -40,14 +42,14 @@ export class Keydown {
    *
    * @param evt 键盘事件对象
    */
-  private _keydown(evt: KeyboardEvent) {
+  public _keydown(evt: KeyboardEvent) {
     // 键盘事件逻辑分发
-    if (evt.key === 'Backspace') {
-      //退格键
-      console.log('回车', evt)
-    } else if (evt.key === 'Delete') {
-      //删除
-      console.log('点击了Delete键', evt)
+    if (evt.key === EventType.BACK_SPACE) {
+      // 向前删除
+      this.editor.getDeleteData().deleteOldData(EventType.BACK_SPACE)
+    } else if (evt.key === EventType.DELETE) {
+      // 向后删除
+      this.editor.getDeleteData().deleteOldData(EventType.DELETE)
     } else if (evt.key === 'Enter') {
       //回车
       console.log('点击了Enter键', evt)
@@ -84,26 +86,26 @@ export class Keydown {
       console.log('点击了取消选中键', evt)
     } else if (evt.key === 'Tab') {
       //制表符
-      console.log('点击了制表符', evt)
+      console.log('点击了制表11111111111符', evt)
     }
   }
 
   //鼠标移入 滚轮监听
-  private addEvent(evt: MouseEvent) {
+  public addEvent(evt: MouseEvent) {
     //监听滚轮
     document.addEventListener('wheel', this.setPageScale, { passive: false })
-    //键盘监听
-    document.addEventListener('keydown', this._keydown.bind(this))
+    // 绑定键盘事件
+    document.onkeydown = debounceFn(this._keydown.bind(this), 0)
   }
   //鼠标移开 滚轮销毁
-  private removeEvent(evt: MouseEvent) {
+  public removeEvent(evt: MouseEvent) {
     //销毁滚轮
     document.removeEventListener('wheel', this.setPageScale)
     //销毁键盘
     document.removeEventListener('keydown', this._keydown)
   }
   // Ctrl+鼠标滚轮滑动
-  private setPageScale = (evt: WheelEvent) => {
+  public setPageScale = (evt: WheelEvent) => {
     console.log('滚轮事件')
     if (!evt.ctrlKey) return
     evt.preventDefault() // 阻止滚轮默认行为
