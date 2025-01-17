@@ -2,13 +2,14 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-01-17 10:19:24
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-01-17 15:40:00
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
 import Editor from '../Editor'
 import { IElement, IElementList } from '../../interface/IElementList'
+import { ElementType } from '../../dataset/enum/ElementType'
 import { EventType } from '../../dataset/enum/EventType'
 import { generateRandomString } from '../../utils/generateMixed'
 import { excludeAttrFn } from '../../utils/index'
@@ -22,7 +23,7 @@ export class InsertNewData {
   /**
    *  @param payload 传入进来的数据进行拆分处理成canvas画图结构的数据
    */
-  public insertAfterData(payload: IElement[], evtType?: string) {
+  public insertAfterData(payload: IElement[] | IElement, evtType?: string) {
     let editor: Editor = this.editor,
       editorZone: string = editor.getEditorZone(),
       elementList: IElementList = editor.getElementList(),
@@ -30,17 +31,36 @@ export class InsertNewData {
       cursorElement: IElement[] = editor.getCursorElement(),
       cursorIndex: number = 0,
       findBoundaryAttr: IElement | undefined = editor.getFindBoundaryAttr().findRangeStyle(elementArr)!,
-      newElement: IElement[] = payload
+      newElement: IElement[] = []
 
     if (!!evtType && evtType === EventType.INPUT) {
       if (!!payload && payload.length > 0 && !!findBoundaryAttr && typeof findBoundaryAttr === 'object') {
         newElement = []
-        for (let item of payload) {
+        for (let item of payload as IElement[]) {
           newElement.push({
             ...item,
             ...findBoundaryAttr,
             id: generateRandomString(),
           })
+        }
+      }
+    }
+    if (!!evtType && evtType === EventType.INSERT_ELMENT) {
+      newElement = []
+      // 插入新元素
+      let payloads = payload as IElement
+      // 获取默认值和占位符的值
+      console.log('插入的数据', payloads)
+      if (payloads.type == ElementType.IMAGE) {
+        newElement.push({ ...payloads, id: generateRandomString() })
+      } else {
+        let values = payloads.defaultValue ? payloads.defaultValue : payloads.placeholder
+        if (values) {
+          // 循环默认值
+          for (let index = 0; index < values.length; index++) {
+            // 循环插入多个元素
+            newElement.push({ ...payloads, value: values[index], id: generateRandomString() })
+          }
         }
       }
     } else {

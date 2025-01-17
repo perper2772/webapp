@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-16 17:53:06
+ * @LastEditTime: 2025-01-17 15:50:53
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -179,7 +179,7 @@
   import { editorToolBarJson } from '../../dataset/mock/editorToolBarJson'
   import { ElementType, editHandleType, BorderType } from '../../dataset/enum/ElementType'
   import {
-    dateInput,
+    textdateInput,
     textImageInput,
     textInput,
     textdropDownBox,
@@ -283,14 +283,14 @@
         state.PopUp.width = '320px'
         state.PopUp.visible = true
         state.PopUp.button = true
-        state.PopUp.data = dateInput //初始化日期数据
+        state.PopUp.data = { ...textdateInput } //初始化日期数据
       }
       //点击签名
       if (ElementType.SIGNATURE == child.elementType) {
         state.PopUp.width = '520px'
         state.PopUp.visible = true
         state.PopUp.button = false
-        state.PopUp.data = textImageInput // 初始化签名数据
+        state.PopUp.data = { ...textImageInput } // 初始化签名数据
       }
       alterpopUp(state.PopUp)
     } else {
@@ -298,7 +298,7 @@
     }
     //点击图片
     if (ElementType.IMAGE == child.elementType) {
-      state.PopUp.data = textImageInput // 初始化签名数据
+      state.PopUp.data = { ...textImageInput } // 初始化签名数据
       fileInput.value.click()
     }
     if (ElementType.INPUT == child.elementType) {
@@ -309,12 +309,14 @@
         elementType: child.elementType,
       })
     } else if (ElementType.DROP_DOWN_BOX == child.elementType) {
+      // 点击下拉框
       sideConfigFormUp({
         modelValue: true,
         data: { ...textdropDownBox },
         elementType: child.elementType,
       })
     } else if (ElementType.CHECKBOX == child.elementType) {
+      // 点击单选框
       sideConfigFormUp({
         modelValue: true,
         data: { ...textcheckInput },
@@ -381,12 +383,12 @@
         const width = img.width
         const height = img.height
         // 在这里可以对 base64Data 和尺寸进行进一步处理
-        state.PopUp.data.value = base64Data
         state.PopUp.data.width = width
         state.PopUp.data.height = height
+        state.PopUp.data.url = base64Data
+        popUpConfirmed() // 调用数据确定
       }
       img.src = base64Data
-      popUpConfirmed() // 调用数据确定
 
       // 在这里可以对base64Data进行进一步处理，例如上传到服务器
     }

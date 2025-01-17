@@ -29,7 +29,7 @@
 </template>
 
 <script setup lang="ts">
-  import { ref, computed, watch, defineProps, defineEmits } from 'vue'
+  import { ref, computed, watch, defineProps, defineEmits, onMounted } from 'vue'
   import type { CalendarDateType, CalendarInstance } from 'element-plus'
   const props = defineProps({
     format: {
@@ -56,9 +56,16 @@
     return formatDate(fullDateTime.value, props.format)
   })
 
-  watch(formattedDateTime, (newValue) => {
-    emit('update', newValue)
-  })
+  watch(
+    formattedDateTime,
+    (newValue) => {
+      emit('update', newValue)
+    },
+    {
+      deep: true,
+      immediate: true,
+    }
+  )
 
   const formattedDate = computed(() => {
     return formatDates(fullDateTime.value)
@@ -87,7 +94,6 @@
     if (yearMatch) {
       format = format.replace(yearMatch[0], (date.getFullYear() + '').substr(4 - yearMatch[0].length))
     }
-
     Object.entries(o).forEach(([key, value]) => {
       const match = format.match(new RegExp(`(${key})`))
       if (match) {

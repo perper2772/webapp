@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-03 13:48:44
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-15 16:09:17
+ * @LastEditTime: 2025-01-17 15:40:41
  * @FilePath: \webapp\2.kernel\i-editor\src\core\module\popup.ts
  * @Description: 下拉框、弹出框、侧边栏数据操作
  */
@@ -10,6 +10,8 @@ import { IsideConfigForm, IPopUp, IDropDownBox } from '../../interface/IPopupDat
 import { popUp, sideConfigForm, dropDownBoxs } from '../../dataset/constant/PopupData'
 import { ElementType } from '../../dataset/enum/ElementType'
 import { textdateInput, textImageInput } from '../../dataset/constant/ElasticArea' // 引入默认数据
+import { EventType } from '../../dataset/enum/EventType'
+import EditorInstance from '../../editor/Index'
 // 修改弹出框数据
 export const alterpopUp = (value: IPopUp) => {
   Object.assign(popUp, value)
@@ -17,23 +19,23 @@ export const alterpopUp = (value: IPopUp) => {
 export const sideConfigFormUp = (value: IsideConfigForm) => {
   Object.assign(sideConfigForm, value)
   if (value.modelValue) {
-    console.log('侧边框数据:', value)
+    EditorInstance().getInsertNewData().insertAfterData(value.data, EventType.INSERT_ELMENT)
   }
 }
 export const popUpConfirmed = () => {
-  console.log('确定数据', popUp) // 根据 PopUp.elementType 进行处理数据
   if (ElementType.DATE == popUp.elementType) {
     // 选择时间确定
     sideConfigFormUp({
       modelValue: true,
-      data: { ...textdateInput, ...{ defaultValue: popUp.data.value, format: popUp.data.format } },
+      data: { ...popUp.data, defaultValue: popUp.data.value },
       elementType: popUp.elementType,
     })
   } else if (ElementType.IMAGE == popUp.elementType) {
-    // 选择时间确定
+    console.log('选择图片', popUp.data)
+    // 选择图片
     sideConfigFormUp({
       modelValue: true,
-      data: { ...textImageInput },
+      data: { ...popUp.data },
       elementType: popUp.elementType,
     })
   } else {

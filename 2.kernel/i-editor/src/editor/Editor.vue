@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-01-16 18:47:47
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-01-17 11:15:07
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -120,7 +120,7 @@
       tmplData.value = tmplJson
       nextTick(() => {
         let container: HTMLElement = refCanvasContainer.value!
-        EditorInstance(container, tmplData.value, true)
+        EditorInstance(container, tmplData.value)
       })
     },
     {
@@ -159,8 +159,7 @@
   // }
 
   const getEditor = () => {
-    let container: HTMLElement = refCanvasContainer.value!
-    let saveData = EditorInstance(container, tmplData.value, false).getCanvasData()
+    let saveData = EditorInstance().getCanvasData()
     return saveData
   }
 

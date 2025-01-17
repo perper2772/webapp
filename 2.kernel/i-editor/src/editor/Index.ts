@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-01-14 17:30:37
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-01-17 11:14:37
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -52,7 +52,7 @@ const instTmplDataFn = (tmplData: any) => {
   }
 }
 
-export default function EditorInstance(container: HTMLElement, tmplData: any, isRender: boolean) {
+export default function EditorInstance(container?: HTMLElement, tmplData?: any) {
   console.log('----------文书数据', tmplData)
 
   /**
@@ -67,7 +67,7 @@ export default function EditorInstance(container: HTMLElement, tmplData: any, is
   // 初始化为新的文书（新增文书）
   let initialData: any | null = null,
     instData: any | null = null
-  if (isRender) {
+  if (!!container) {
     if (typeof tmplData === 'object' && Array.isArray(tmplData)) {
       initialData = []
       for (let itemTmplData of tmplData) {

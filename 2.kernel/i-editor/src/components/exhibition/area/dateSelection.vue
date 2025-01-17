@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-10 14:40:14
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-15 10:34:09
+ * @LastEditTime: 2025-01-17 14:15:52
  * @FilePath: \webapp\2.kernel\i-editor\src\components\exhibition\area\dateSelection.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -23,14 +23,13 @@
 
 <script setup lang="ts">
   import { defineAsyncComponent, reactive, defineProps } from 'vue'
-  import { IdateInput } from '../../../interface/IPopupData' // 引入类型
-  import { dateInput, dateLayout } from '../../../dataset/constant/ElasticArea' // 引入数据
+  import { IElement } from '../../../interface/IElementList' // 引入类型
+  import { textdateInput, dateLayout } from '../../../dataset/constant/ElasticArea' // 引入数据
   const datePanel = defineAsyncComponent(() => import('../../popUpBox/datePanel.vue'))
-
   const props = defineProps({
     data: {
-      type: Object as () => IdateInput,
-      default: dateInput,
+      type: Object as () => IElement,
+      default: textdateInput,
     },
   })
 

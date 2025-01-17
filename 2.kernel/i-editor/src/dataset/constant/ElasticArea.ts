@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-10 11:16:16
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-16 14:32:46
+ * @LastEditTime: 2025-01-17 15:32:24
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\ElasticArea.ts
  * @Description: 弹窗内容区默认数据
  */
@@ -33,7 +33,7 @@ const textInput: IElement = {
 const textdropDownBox: IElement = {
   code: '', // 公共标识、自定义标识。//公共标识大约自定义标识
   relevancyCode: '', // 公共标识、自定义标识。//公共标识大约自定义标识
-  placeholder: '日期', // 描述值
+  placeholder: '下拉框', // 描述值
   defaultValue: '', // 默认值
   isEdit: false, //是否可编辑
   isSelection: false, //是否多选
@@ -53,7 +53,7 @@ const textdropDownBox: IElement = {
 const textdateInput: IElement = {
   code: '', // 公共标识、自定义标识。//公共标识大约自定义标识
   placeholder: '日期', // 描述值
-  format: '', //文本格式
+  format: 'yyyy-MM-dd HH:mm:ss',
   defaultValue: '', // 默认值
   isEdit: false, //是否可编辑
   minWidth: 0, //最小宽度
@@ -102,7 +102,7 @@ const textRadioInput: IElement = {
 //条形码
 const textImageInput: IElement = {
   code: '', // 公共标识、自定义标识。//公共标识大约自定义标识
-  placeholder: '单选', // 描述值
+  placeholder: '图片', // 描述值
   option: '', //选项
   minWidth: 0, //最小宽度
   backgroundColor: '', //背景颜色
@@ -112,7 +112,7 @@ const textImageInput: IElement = {
   borderWidth: 0, //边框宽度
   borderColor: '', //边框颜色
   editHandleType: '', // 操作的类型
-  type: ElementType.DROP_DOWN_BOX,
+  type: ElementType.IMAGE,
   value: '',
 }
 const textBarCodeInput: IElement = {
@@ -149,7 +149,7 @@ const textInputOptions: IOptionsType[] = [
 
 //时间选择框数据
 const dateInput: IdateInput = {
-  format: '',
+  format: 'yyyy-MM-dd HH:mm:ss',
   value: '',
 }
 //签名数据,图片数据

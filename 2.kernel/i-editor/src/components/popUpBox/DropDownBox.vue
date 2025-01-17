@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-27 17:36:58
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-16 17:19:15
+ * @LastEditTime: 2025-01-16 17:59:31
  * @FilePath: \webapp\2.kernel\i-editor\src\components\popUpBox\DropDownBox.vue
  * @Description: 下拉框封装
 -->
@@ -91,10 +91,10 @@
     modelValue: false,
   })
   const DropDownMouseleave = () => {
-    // setTimeout(() => {
-    //   state.modelValue = false
-    // }, 10)
-    // emit('DropDownBox', false) //鼠标移出
+    setTimeout(() => {
+      state.modelValue = false
+    }, 10)
+    emit('DropDownBox', false) //鼠标移出
   }
   const DropDownMouseenter = () => {
     setTimeout(() => {
