@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-17 11:02:03
+ * @LastEditTime: 2025-01-17 15:34:34
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -22,6 +22,7 @@ import { ConvertToCanvasData } from './convert/ConvertToCanvasData'
 import { FindBoundaryAttr } from './range/FindBoundaryAttr'
 import { InsertNewData } from './update/InsertNewData'
 import { DeleteData } from './update/DeleteData'
+import { Mask } from './mask/Mask'
 import { Draw } from './draw/Draw'
 import { EditorZone } from '../dataset/enum/Editor'
 import { IPosition } from '../interface/IPosition'
@@ -37,6 +38,7 @@ export default class Editor {
   private cursorElement: IElement[]
   private size: Size
   private marginLine: MarginLine
+  private mask: Mask
   private computedRowList: ComputeRowList
   private position: Position
   private cursor: Cursor
@@ -73,9 +75,10 @@ export default class Editor {
     this.pageNo = 0 // 页码
 
     this.size = new Size(this) // 获取设置配置的所有大小对应的数值
+    this.position = new Position(this) // 获取相关绘制的位置信息
     this.marginLine = new MarginLine(this) // 设置纸张边界的辅助线
     this.computedRowList = new ComputeRowList(this) // 计算每一行的数据
-    this.position = new Position(this) // 获取相关绘制的位置信息
+    this.mask = new Mask(this) // 设置不可编辑区域的遮罩层
     this.computePageElmentList = new ComputePageElmentList(this) // 计算正文中分页情况每一页的绘制数据
     this.findBoundaryAttr = new FindBoundaryAttr(this) // 返回需要继承的属性
     this.insertNewData = new InsertNewData(this) // 插入新的元素
@@ -170,6 +173,12 @@ export default class Editor {
    */
   public getMarginLine(): MarginLine {
     return this.marginLine
+  }
+  /**
+   * 返回不可编辑的遮罩
+   */
+  public getMask(): Mask {
+    return this.mask
   }
   /**
    * 返回计算好每行的数据
@@ -431,6 +440,9 @@ export default class Editor {
 
       // 绘制每一页边界辅助线
       this.marginLine.setMarginLine(ctx, pageNo)
+
+      // 绘制不可编辑的遮罩层
+      this.mask.setMask(ctx)
     })
   }
 

@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-01-15 14:15:50
+ * @LastEditTime: 2025-01-17 15:48:04
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -19,7 +19,7 @@ const elementList = {
       bold: true,
     },
     {
-      value: '姓名：张三   性别：女   年龄：18   科室：儿一科   就诊号:421424214124124',
+      value: '姓名：张三   性别：女   年龄：18   科室：儿一科   就诊号:421424214124124\n\n',
       fontSize: 14,
     },
   ],
