@@ -2,63 +2,69 @@
  * @Author: actor
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-01-10 14:00:43
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-01-17 11:15:07
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
 <template>
-  <div ref="refEditMain" :class="['canvas-editor-main w-pct-100 h-pct-100 fx-col-c']">
-    <!-- 顶部工具栏目 -->
-    <EditorToolBar />
+  <div class="emr-editor">
+    <div ref="refEditMain" :class="['canvas-editor-main w-pct-100 h-pct-100 fx-col-c left-editor']">
+      <!-- 顶部工具栏目 -->
+      <EditorToolBar />
 
-    <!-- 编辑器主体 -->
-    <div class="editor-main w-pct-100 fx-col-c fx-1 pt-15">
-      <div class="editor-container">
-        <!-- 编辑器加载创建的元素节点 -->
-        <div ref="refCanvasContainer" class="canvas-container"></div>
+      <!-- 编辑器主体 -->
+      <div class="editor-main w-pct-100 fx-col-c fx-1 pt-15">
+        <div class="editor-container">
+          <!-- 编辑器加载创建的元素节点 -->
+          <div ref="refCanvasContainer" class="canvas-container"></div>
 
-        <!-- 公共组件 -->
-        <!-- 光标 -->
-        <div class="editor-cursor cursor-animation"></div>
-        <textarea class="editor-textarea" autocomplete="off"></textarea>
+          <!-- 公共组件 -->
+          <!-- 光标 -->
+          <div class="editor-cursor cursor-animation"></div>
+          <textarea class="editor-textarea" autocomplete="off"></textarea>
 
-        <!-- 页眉，页脚操作区框 -->
-        <div class="editor-zone">
-          <!-- <span class="info">页眉</span>
+          <!-- 页眉，页脚操作区框 -->
+          <div class="editor-zone">
+            <!-- <span class="info">页眉</span>
           <span class="line"></span> -->
+          </div>
+
+          <!-- 页眉，页脚操作提示文字 -->
+          <span class="editor-handle-info fs-px-13 p-all-5 br-all-4"></span>
         </div>
-
-        <!-- 页眉，页脚操作提示文字 -->
-        <span class="editor-handle-info fs-px-13 p-all-5 br-all-4"></span>
       </div>
-    </div>
 
-    <!-- 底部栏 -->
-    <EditorBottomBar
-      :scale="!!tmplData.scale ? tmplData.scale : editorOption.scale"
-      @updateFullScreen="getUpdateFullScreen"
-      @updateEditorScale="getUpdateEditorScale"
-    />
-    <!-- 弹出框 -->
-    <ElasticArea :PopUp="state.PopUp"></ElasticArea>
-    <!-- 下拉框 -->
-    <DropDownBox
-      :modelValue="state.dropDownBoxData.modelValue"
-      :data="state.dropDownBoxData.data"
-      :mousePosition="state.dropDownBoxData.mousePosition"
-    >
-    </DropDownBox>
+      <!-- 底部栏 -->
+      <EditorBottomBar
+        :scale="!!tmplData.scale ? tmplData.scale : editorOption.scale"
+        @updateFullScreen="getUpdateFullScreen"
+        @updateEditorScale="getUpdateEditorScale"
+      />
+      <!-- 弹出框 -->
+      <ElasticArea :PopUp="state.PopUp"></ElasticArea>
+      <!-- 下拉框 -->
+      <DropDownBox
+        :modelValue="state.dropDownBoxData.modelValue"
+        :data="state.dropDownBoxData.data"
+        :mousePosition="state.dropDownBoxData.mousePosition"
+      >
+      </DropDownBox>
+    </div>
+    <div class="right-config" style="width: 350px; height: 100%">
+      <Broadside :sideConfig="state.sideConfigForm"></Broadside>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
   import { nextTick, Ref, ref, watch, defineAsyncComponent, reactive } from 'vue'
   import '../assets/font/iconfont'
+  import '../assets/font/iconfont.scss'
   import EditorToolBar from '../components/bar/EditorToolBar.vue'
   import EditorBottomBar from '../components/bar/EditorBottomBar.vue'
   import { editorOption } from '../dataset/constant/Editor'
-  import { popUp, dropDownBoxs } from '../dataset/constant/PopupData'
+  import { popUp, dropDownBoxs, sideConfigForm } from '../dataset/constant/PopupData'
   // import { IEditorConfig } from '../interface/IEditor'
   import { IconClass } from '../dataset/enum/IconClass'
   import EditorInstance from './Index'
@@ -68,6 +74,7 @@
 
   const DropDownBox = defineAsyncComponent(() => import('../components/popUpBox/DropDownBox.vue'))
   const ElasticArea = defineAsyncComponent(() => import('../components/exhibition/ElasticArea.vue'))
+  const Broadside = defineAsyncComponent(() => import('../components/broadside/Broadside.vue'))
   /**
    * 父组件值
    */
@@ -76,6 +83,7 @@
       type: String,
       default: '',
     },
+    // tmplData 父组件转成字符串的形式传入进来
     tmplData: {
       type: String,
       default: '',
@@ -85,14 +93,15 @@
   /**
    * 初始化数据
    */
-  let refCanvasContainer: Ref<HTMLDivElement | null> = ref(null),
-    refEditMain: Ref<HTMLDivElement | null> = ref(null),
+  let refCanvasContainer: Ref<HTMLElement | null> = ref(null),
+    refEditMain: Ref<HTMLElement | null> = ref(null),
     tmplData: Ref<any> = ref({})
 
-  //下拉框 弹出框数据
+  //下拉框 弹出框、侧边配置项数据
   const state = reactive({
     dropDownBoxData: dropDownBoxs,
     PopUp: popUp,
+    sideConfigForm: sideConfigForm,
   })
 
   /**
@@ -101,13 +110,17 @@
   watch(
     () => props.tmplData,
     () => {
-      console.log('----------传入到编辑器的数据', JSON.parse(props.tmplData))
+      // console.log('----------传入到编辑器的数据', JSON.parse(props.tmplData))
+      // 传入到编辑器数据(JSON.parse(props.tmplData))的三种类型：
+      // 1、数组 ———— 多个文书
+      // 2、对象 ———— 单个文书
+      // 3、空对象或者字符串 ———— 新增的文书
       // tmplData.value = JSON.parse(props.tmplData)
       // 模拟数据
       tmplData.value = tmplJson
       nextTick(() => {
-        let container: HTMLDivElement = refCanvasContainer.value!
-        EditorInstance(container, tmplData.value, true)
+        let container: HTMLElement = refCanvasContainer.value!
+        EditorInstance(container, tmplData.value)
       })
     },
     {
@@ -146,8 +159,7 @@
   // }
 
   const getEditor = () => {
-    let container: HTMLDivElement = refCanvasContainer.value!
-    let saveData = EditorInstance(container, tmplData.value, false).getCanvasData()
+    let saveData = EditorInstance().getCanvasData()
     return saveData
   }
 
@@ -170,7 +182,21 @@
   * 公用样式
   */
   @import '../assets/style/base.scss';
-
+  //编辑器
+  .emr-editor {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    width: 100%;
+    height: 100%;
+    //编辑器主体
+    .left-editor {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+    }
+  }
   .canvas-editor-main {
     border: 1px solid var(--whiteBlue);
     position: relative;
@@ -200,7 +226,8 @@
     animation: zoomOut 0.2s ease-out;
   }
   .editor-cursor {
-    width: 1px;
+    width: 2px;
+    display: none;
     height: 20px;
     position: absolute;
     outline: none;

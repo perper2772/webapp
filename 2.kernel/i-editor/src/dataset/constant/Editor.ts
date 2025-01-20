@@ -3,13 +3,13 @@
  * @Date: 2024-10-14 17:04:45
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-09 17:38:06
+ * @LastEditTime: 2025-01-17 18:20:42
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\Editor.ts
  * @Description: 编辑器默认的配置数据
  */
 import { IEditorOption } from '../../interface/IEditor'
 import { ICurrentPaper } from '../../interface/IPaperConfig'
-import { EditorMode, PageMode, PaperMinMarin } from '../enum/Editor'
+import { EditorMode, PaperMinMarin } from '../enum/Editor'
 import { PxMmRate } from '../enum/ConvertRate'
 import { textAlign } from '../enum/ElementType'
 import { paperConfig } from '../constant/PaperConfig'
@@ -38,7 +38,7 @@ export const editorOption: IEditorOption = {
   marginIndicatorColor: '#999', // 四个角直角折线的颜色
   pagePixelRatio: null, // 页面的像素比
   pageNo: 0, // 当前所在页的页码， 默认为：0 (因为处理循环数据的时候所有都是从0开始的， 如果要显示出来，则+1即可)
-  pageMode: PageMode.PAGING, // 纸张模式
+  // pageMode: PageMode.PAGING, // 纸张模式
   isHeaderDisabled: false, // 页眉是否可以操作编辑
   isFooterDisabled: false, // 页脚是否可以操作编辑
 }

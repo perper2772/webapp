@@ -2,12 +2,12 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 10:34:53
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-06 11:34:26
+ * @LastEditTime: 2025-01-15 16:07:52
  * @FilePath: \webapp\2.kernel\i-editor\src\event\incident\click.ts
  * @Description: 点击事件
  */
 import { CanvasEvent } from '../CanvasEvent'
-import { conceal } from '../../../dataset/constant/PopupData'
+import { conceal } from '../../../core/module/popup'
 /**
  * 处理点击事件
  *
