@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-03 13:48:44
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-17 15:40:41
+ * @LastEditTime: 2025-01-17 16:36:25
  * @FilePath: \webapp\2.kernel\i-editor\src\core\module\popup.ts
  * @Description: 下拉框、弹出框、侧边栏数据操作
  */
@@ -30,8 +30,7 @@ export const popUpConfirmed = () => {
       data: { ...popUp.data, defaultValue: popUp.data.value },
       elementType: popUp.elementType,
     })
-  } else if (ElementType.IMAGE == popUp.elementType) {
-    console.log('选择图片', popUp.data)
+  } else if (ElementType.IMAGE == popUp.elementType || ElementType.SIGNATURE == popUp.elementType) {
     // 选择图片
     sideConfigFormUp({
       modelValue: true,

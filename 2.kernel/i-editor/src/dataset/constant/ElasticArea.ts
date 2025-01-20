@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-10 11:16:16
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-17 15:32:24
+ * @LastEditTime: 2025-01-17 16:34:13
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\ElasticArea.ts
  * @Description: 弹窗内容区默认数据
  */
@@ -16,7 +16,7 @@ const textInput: IElement = {
   defaultValue: '', // 默认值
   format: '', //文本格式
   required: false, //是否必填
-  isEdit: false, //是否可编辑
+  isEdit: true, //是否可编辑
   minWidth: 0, //最小宽度
   backgroundColor: '', //背景颜色
   color: '', //字体颜色
@@ -32,10 +32,9 @@ const textInput: IElement = {
 //下拉框初始化数据
 const textdropDownBox: IElement = {
   code: '', // 公共标识、自定义标识。//公共标识大约自定义标识
-  relevancyCode: '', // 公共标识、自定义标识。//公共标识大约自定义标识
   placeholder: '下拉框', // 描述值
   defaultValue: '', // 默认值
-  isEdit: false, //是否可编辑
+  isEdit: true, //是否可编辑
   isSelection: false, //是否多选
   minWidth: 0, //最小宽度
   backgroundColor: '', //背景颜色
@@ -55,7 +54,7 @@ const textdateInput: IElement = {
   placeholder: '日期', // 描述值
   format: 'yyyy-MM-dd HH:mm:ss',
   defaultValue: '', // 默认值
-  isEdit: false, //是否可编辑
+  isEdit: true, //是否可编辑
   minWidth: 0, //最小宽度
   backgroundColor: '', //背景颜色
   color: '', //字体颜色
@@ -99,7 +98,7 @@ const textRadioInput: IElement = {
   type: ElementType.DROP_DOWN_BOX,
   value: '',
 }
-//条形码
+//图片
 const textImageInput: IElement = {
   code: '', // 公共标识、自定义标识。//公共标识大约自定义标识
   placeholder: '图片', // 描述值
@@ -113,31 +112,44 @@ const textImageInput: IElement = {
   borderColor: '', //边框颜色
   editHandleType: '', // 操作的类型
   type: ElementType.IMAGE,
+  url: '',
   value: '',
 }
+//条形码
 const textBarCodeInput: IElement = {
   code: '', // 公共标识、自定义标识。//公共标识大约自定义标识
   placeholder: '条形码', // 描述值
   type: ElementType.BAR_CODE,
-  width: 1, //设置条之间的宽度
-  height: 30, //高度
-  value:
-    'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHoAAAA4CAYAAAAyyeyDAAAAAXNSR0IArs4c6QAAAupJREFUeF7tnMttwzAMhp0BCmSJ3nLsLJ0jx47Qo+foLDnmVnSHAB0ghZyooRlaVP2orfjLpYn1oMWf/ElKQjdf5/O54vPwGtgA9MNj3CwQoNeBM0CvBGeAXjXQry8vzfo/DocqfA9/wyc+j23yWewbFRfHxD56Lvk8jtFypZwuWZZc+c6pcZ5cvd44r3wu9aS/az1JPWqddulY6kS/r8bI6hvHmDEaoG9GLg0XoIX349EXFtR60MyIRyuj0SEghyqh7kuolR+oW+QeMt6nYj8x2qAskrFbIksyduUYsu77yoasW5WAVnbslU9eO+XVNWGijr6Yihfb9Z6BtTdBHX3drGHD5JZJe0wjKxU2TAYYEFk3WXeLxtkCFVl2zoZI36TJG+e1exSpE0AdrwEaoO8OikjGBsRSz2O9djya8qq1j0x5pSjaOmwgRt/O/mUJadXnmoFkH21s7SONjjtjnEdzHv1rKNZ5qnUOy6EGhxqta0qpna++SZM3zmsnGSMZIxmTmwjSY7gc2L5kyVUirhK18iDOozmPbgxCMiXXfQ2jyKnfScZIxkjGSMa4123WzTkU2rfe9cZ57VA31A11Q90FUbc++eB3+RrgPx6Uj2HWCgA6S03ldwLo8jHMWgFAZ6mp/E4AXT6GWSsYBejv06l63++rz+OxJfR5t6ve6rp62m4r3Ue2hUGp9rnnD+839/qy0Ex0GhXoICcCK2VGoGJ7VFzf38Fw5pz/v+UPBTmMB+i6bvQYPDbXUFcPtKRuTc0pD8xV3FzzW6FjzvX18fBJPDrlIZrGJchSoVZ876L6OEfXeM/IhoaWqeVrR5gNaC04B8wumpSJ2VhUahlTyfIXD3TKADyvG6P9UeTPBrRHfbK8sjzJGz9Glv4XlhkqzwpdQ+QvhrqnBmpsxZc232KAlnE1ZsapzZJIPWNtqKxBfh+6lmNGybqHvgTjp9cAQE+v40VIAOhFwDD9SwD09DpehASAXgQM07/ED42zu7uTWhhnAAAAAElFTkSuQmCC',
+  width: 160, //设置条之间的宽度
+  height: 50, //高度
+  url: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHoAAAA4CAYAAAAyyeyDAAAAAXNSR0IArs4c6QAAAupJREFUeF7tnMttwzAMhp0BCmSJ3nLsLJ0jx47Qo+foLDnmVnSHAB0ghZyooRlaVP2orfjLpYn1oMWf/ElKQjdf5/O54vPwGtgA9MNj3CwQoNeBM0CvBGeAXjXQry8vzfo/DocqfA9/wyc+j23yWewbFRfHxD56Lvk8jtFypZwuWZZc+c6pcZ5cvd44r3wu9aS/az1JPWqddulY6kS/r8bI6hvHmDEaoG9GLg0XoIX349EXFtR60MyIRyuj0SEghyqh7kuolR+oW+QeMt6nYj8x2qAskrFbIksyduUYsu77yoasW5WAVnbslU9eO+XVNWGijr6Yihfb9Z6BtTdBHX3drGHD5JZJe0wjKxU2TAYYEFk3WXeLxtkCFVl2zoZI36TJG+e1exSpE0AdrwEaoO8OikjGBsRSz2O9djya8qq1j0x5pSjaOmwgRt/O/mUJadXnmoFkH21s7SONjjtjnEdzHv1rKNZ5qnUOy6EGhxqta0qpna++SZM3zmsnGSMZIxmTmwjSY7gc2L5kyVUirhK18iDOozmPbgxCMiXXfQ2jyKnfScZIxkjGSMa4123WzTkU2rfe9cZ57VA31A11Q90FUbc++eB3+RrgPx6Uj2HWCgA6S03ldwLo8jHMWgFAZ6mp/E4AXT6GWSsYBejv06l63++rz+OxJfR5t6ve6rp62m4r3Ue2hUGp9rnnD+839/qy0Ex0GhXoICcCK2VGoGJ7VFzf38Fw5pz/v+UPBTmMB+i6bvQYPDbXUFcPtKRuTc0pD8xV3FzzW6FjzvX18fBJPDrlIZrGJchSoVZ876L6OEfXeM/IhoaWqeVrR5gNaC04B8wumpSJ2VhUahlTyfIXD3TKADyvG6P9UeTPBrRHfbK8sjzJGz9Glv4XlhkqzwpdQ+QvhrqnBmpsxZc232KAlnE1ZsapzZJIPWNtqKxBfh+6lmNGybqHvgTjp9cAQE+v40VIAOhFwDD9SwD09DpehASAXgQM07/ED42zu7uTWhhnAAAAAElFTkSuQmCC',
   format: 'CODE128', //选择要使用的条形码类型
-  fontSize: 14, //设置文本的大小
+  value: '',
   // backgroundColor: '#ddffff', //设置条形码的背景
   // color: '#333333', //设置条和文本的颜色。
 }
+//二维码
 const textQrCodeInput: IElement = {
   code: '', // 公共标识、自定义标识。//公共标识大约自定义标识
   placeholder: '二维码', // 描述值
   type: ElementType.QR_CODE,
-  width: 1, //设置条之间的宽度
-  height: 30, //高度
-  value:
-    'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHoAAAA4CAYAAAAyyeyDAAAAAXNSR0IArs4c6QAAAupJREFUeF7tnMttwzAMhp0BCmSJ3nLsLJ0jx47Qo+foLDnmVnSHAB0ghZyooRlaVP2orfjLpYn1oMWf/ElKQjdf5/O54vPwGtgA9MNj3CwQoNeBM0CvBGeAXjXQry8vzfo/DocqfA9/wyc+j23yWewbFRfHxD56Lvk8jtFypZwuWZZc+c6pcZ5cvd44r3wu9aS/az1JPWqddulY6kS/r8bI6hvHmDEaoG9GLg0XoIX349EXFtR60MyIRyuj0SEghyqh7kuolR+oW+QeMt6nYj8x2qAskrFbIksyduUYsu77yoasW5WAVnbslU9eO+XVNWGijr6Yihfb9Z6BtTdBHX3drGHD5JZJe0wjKxU2TAYYEFk3WXeLxtkCFVl2zoZI36TJG+e1exSpE0AdrwEaoO8OikjGBsRSz2O9djya8qq1j0x5pSjaOmwgRt/O/mUJadXnmoFkH21s7SONjjtjnEdzHv1rKNZ5qnUOy6EGhxqta0qpna++SZM3zmsnGSMZIxmTmwjSY7gc2L5kyVUirhK18iDOozmPbgxCMiXXfQ2jyKnfScZIxkjGSMa4123WzTkU2rfe9cZ57VA31A11Q90FUbc++eB3+RrgPx6Uj2HWCgA6S03ldwLo8jHMWgFAZ6mp/E4AXT6GWSsYBejv06l63++rz+OxJfR5t6ve6rp62m4r3Ue2hUGp9rnnD+839/qy0Ex0GhXoICcCK2VGoGJ7VFzf38Fw5pz/v+UPBTmMB+i6bvQYPDbXUFcPtKRuTc0pD8xV3FzzW6FjzvX18fBJPDrlIZrGJchSoVZ876L6OEfXeM/IhoaWqeVrR5gNaC04B8wumpSJ2VhUahlTyfIXD3TKADyvG6P9UeTPBrRHfbK8sjzJGz9Glv4XlhkqzwpdQ+QvhrqnBmpsxZc232KAlnE1ZsapzZJIPWNtqKxBfh+6lmNGybqHvgTjp9cAQE+v40VIAOhFwDD9SwD09DpehASAXgQM07/ED42zu7uTWhhnAAAAAElFTkSuQmCC',
+  width: 160, //设置条之间的宽度
+  height: 50, //高度
+  url: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHoAAAA4CAYAAAAyyeyDAAAAAXNSR0IArs4c6QAAAupJREFUeF7tnMttwzAMhp0BCmSJ3nLsLJ0jx47Qo+foLDnmVnSHAB0ghZyooRlaVP2orfjLpYn1oMWf/ElKQjdf5/O54vPwGtgA9MNj3CwQoNeBM0CvBGeAXjXQry8vzfo/DocqfA9/wyc+j23yWewbFRfHxD56Lvk8jtFypZwuWZZc+c6pcZ5cvd44r3wu9aS/az1JPWqddulY6kS/r8bI6hvHmDEaoG9GLg0XoIX349EXFtR60MyIRyuj0SEghyqh7kuolR+oW+QeMt6nYj8x2qAskrFbIksyduUYsu77yoasW5WAVnbslU9eO+XVNWGijr6Yihfb9Z6BtTdBHX3drGHD5JZJe0wjKxU2TAYYEFk3WXeLxtkCFVl2zoZI36TJG+e1exSpE0AdrwEaoO8OikjGBsRSz2O9djya8qq1j0x5pSjaOmwgRt/O/mUJadXnmoFkH21s7SONjjtjnEdzHv1rKNZ5qnUOy6EGhxqta0qpna++SZM3zmsnGSMZIxmTmwjSY7gc2L5kyVUirhK18iDOozmPbgxCMiXXfQ2jyKnfScZIxkjGSMa4123WzTkU2rfe9cZ57VA31A11Q90FUbc++eB3+RrgPx6Uj2HWCgA6S03ldwLo8jHMWgFAZ6mp/E4AXT6GWSsYBejv06l63++rz+OxJfR5t6ve6rp62m4r3Ue2hUGp9rnnD+839/qy0Ex0GhXoICcCK2VGoGJ7VFzf38Fw5pz/v+UPBTmMB+i6bvQYPDbXUFcPtKRuTc0pD8xV3FzzW6FjzvX18fBJPDrlIZrGJchSoVZ876L6OEfXeM/IhoaWqeVrR5gNaC04B8wumpSJ2VhUahlTyfIXD3TKADyvG6P9UeTPBrRHfbK8sjzJGz9Glv4XlhkqzwpdQ+QvhrqnBmpsxZc232KAlnE1ZsapzZJIPWNtqKxBfh+6lmNGybqHvgTjp9cAQE+v40VIAOhFwDD9SwD09DpehASAXgQM07/ED42zu7uTWhhnAAAAAElFTkSuQmCC',
   format: 'CODE128', //选择要使用的条形码类型
-  fontSize: 14, //设置文本的大小
+  value: '',
+  // backgroundColor: '#ddffff', //设置条形码的背景
+  // color: '#333333', //设置条和文本的颜色。
+}
+const textSignatureInput: IElement = {
+  code: '', // 公共标识、自定义标识。//公共标识大约自定义标识
+  placeholder: '签名', // 描述值
+  type: ElementType.SIGNATURE,
+  width: 160, //设置条之间的宽度
+  height: 50, //高度
+  url: '',
+  format: '', //选择要使用的条形码类型
+  value: '',
   // backgroundColor: '#ddffff', //设置条形码的背景
   // color: '#333333', //设置条和文本的颜色。
 }
@@ -401,4 +413,5 @@ export {
   textImageInput,
   textBarCodeInput,
   textQrCodeInput,
+  textSignatureInput,
 }

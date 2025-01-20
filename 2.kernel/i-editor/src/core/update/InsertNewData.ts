@@ -51,7 +51,12 @@ export class InsertNewData {
       let payloads = payload as IElement
       // 获取默认值和占位符的值
       console.log('插入的数据', payloads)
-      if (payloads.type == ElementType.IMAGE) {
+      if (
+        payloads.type == ElementType.IMAGE ||
+        payloads.type == ElementType.BAR_CODE ||
+        payloads.type == ElementType.QR_CODE ||
+        payloads.type == ElementType.SIGNATURE
+      ) {
         newElement.push({ ...payloads, id: generateRandomString() })
       } else {
         let values: string = !!payloads.defaultValue ? payloads.defaultValue! : payloads.placeholder!,
