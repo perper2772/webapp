@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-20 14:22:19
+ * @LastEditTime: 2025-01-20 18:14:47
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -39,7 +39,7 @@ export class ComputeRowList {
    */
   public computedRowData(payload: IComputeRowList) {
     let { innerWidth, elementList, rowList = [] } = payload,
-      { defaultFontlineSpace, defaultFontSize, scale, controlColor, controlFamily } = this.size.getScaleEditorOption(),
+      { defaultFontlineSpace, defaultFontSize, scale, controlColor } = this.size.getScaleEditorOption(),
       elementTypeArr: string[] = [
         `${ElementType.TABLE}`,
         `${ElementType.IMAGE}`,
@@ -86,7 +86,7 @@ export class ComputeRowList {
         let prevElType: string | null = !!prevElement.type ? prevElement.type : null // 上一个元素的类型
         if (!prevElType || (!!prevElType && !elementTypeArr.includes(prevElType))) {
           for (let key in prevElement) {
-            if (INHERIT_STYLE.includes(key) && key != 'value') element.key = prevElement[key]
+            if (INHERIT_STYLE.includes(key) && key != 'value') element[key] = prevElement[key]
           }
         }
       }
@@ -162,8 +162,9 @@ export class ComputeRowList {
 
       // 如果遇到多个换行符（\n），最后一个换行符的上升和下降，高度，宽度都为0，其他使用测量的
       if (element.value == WRAP) {
+        let h: number = Math.floor(fontSize * (element.lineSpace || 1))
         measureText.width = 0
-        measureText.height = !nextElement || nextElement == undefined || element.value !== nextElement?.value ? 0 : elmentHeight
+        measureText.height = !nextElement || nextElement == undefined || element.value !== nextElement?.value ? 0 : h
       }
 
       // 设置每一个元素测量的信息

@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-17 10:19:17
+ * @LastEditTime: 2025-01-20 17:55:58
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -173,7 +173,12 @@ export class Cursor {
       }
 
       // 输入，删除， 插入, 根据具体元素定位光标
-      if (evtType == EventType.INPUT || evtType == EventType.INSERT_ELMENT || evtType == EventType.DELETE) {
+      if (
+        evtType == EventType.INPUT ||
+        evtType == EventType.INSERT_ELMENT ||
+        evtType == EventType.DELETE ||
+        evtType == EventType.BACK_SPACE
+      ) {
         let isSureRow: boolean = false // 确定是否找到当前元素所在的行
 
         for (let i: number = 0; i < rowList.length; i++) {
@@ -223,6 +228,10 @@ export class Cursor {
       }
       cursorPosStartY =
         currentPaper.height! * page + editorOption.pageGap! * page + cursorPosStartY - cursorHeight - curRow.ascent! / 2 + 4
+
+      // 保存鼠标定位前后的元素
+      console.log('鼠标定位前后的元素', curElmentArr)
+      this.editor.setCursorElement(curElmentArr)
     } else {
       if (y <= headerZoneSize || y - headerZoneSize < diffNum) {
         zone = EditorZone.HEADER
@@ -234,12 +243,6 @@ export class Cursor {
       }
       cursorPosStartX = x
       cursorPosStartY = currentPaper.height! * page + editorOption.pageGap! * page + y
-    }
-
-    // 保存鼠标定位前后的元素
-    if (!!evtType) {
-      console.log(55555555555, curElmentArr)
-      this.editor.setCursorElement(curElmentArr)
     }
 
     // 返回鼠标的位置
@@ -289,7 +292,7 @@ export class Cursor {
       container: HTMLDivElement = editor.getContainerParentNode(),
       editorCursor: any = container.querySelector('.editor-cursor'),
       textareaEl: HTMLTextAreaElement | null = container.querySelector('.editor-textarea')
-
+    console.log('设置鼠标的位置:   ', payload)
     if (!!editorCursor) {
       editorCursor.style.display = 'block'
       editorCursor.style.top = payload.y + 'px'

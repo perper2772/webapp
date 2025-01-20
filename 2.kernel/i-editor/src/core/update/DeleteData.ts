@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-17 14:33:14
+ * @LastEditTime: 2025-01-20 16:46:35
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\deleteData.ts
  * @Description: 删除旧的元素
  */
@@ -30,6 +30,7 @@ export class DeleteData {
       elementArr: IElement[] = elementList[editorZone].elementList!,
       cursorElement: IElement[] = editor.getCursorElement()
 
+    console.log(1111111, deleteElement)
     for (let i = elementArr.length - 1; i >= 0; i--) {
       if (elementArr[i].id === deleteElement.id) {
         if (evtType == EventType.BACK_SPACE) {

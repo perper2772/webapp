@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-15 18:08:16
+ * @LastEditTime: 2025-01-20 17:52:27
  * @FilePath: \webapp\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -11,6 +11,7 @@ import Editor from '../Editor'
 import { IElementList } from '../../interface/IElementList'
 import { objectsEqualExcept } from '../../utils/objectsEqualExcept'
 import { generateRandomString } from '../../utils/generateMixed'
+import { excludeAttrFn } from '../../utils/index'
 
 export class ConvertToCanvasData {
   private editor: Editor
@@ -27,7 +28,6 @@ export class ConvertToCanvasData {
 
     for (let key in elementList) {
       newElementList[key].elementList = []
-
       // 循环处理传入进来的字符
       for (let obj of elementList[key].elementList) {
         if (!!obj.value && obj.value.length > 1) {
@@ -40,7 +40,14 @@ export class ConvertToCanvasData {
             })
           }
         } else {
-          newElementList[key].elementList.push(obj)
+          if (!excludeAttrFn(obj)) {
+            newElementList[key].elementList.push({
+              ...obj,
+              id: generateRandomString(),
+            })
+          } else {
+            newElementList[key].elementList.push(obj)
+          }
         }
       }
     }

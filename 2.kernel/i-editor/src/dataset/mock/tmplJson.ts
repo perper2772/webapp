@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-17 15:53:29
+ * @LastEditors: actor
+ * @LastEditTime: 2025-01-20 18:07:43
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -28,7 +28,7 @@ const elementList = {
     { value: '脑壳痛，咳嗽厉害！\n' },
     { value: '既往史：', bold: true },
     {
-      value: '五年前得过脑震荡，经过3个月的治疗，     当时已完全康复 经过半年的观察期也无复发²\n\n\n\n',
+      value: '五年前得过脑震荡，经过3个月的治疗，     当时已完全康复 经过半年的观察期也无复发\n\n\n\n',
       bold: true,
       color: 'red',
     },
@@ -57,6 +57,7 @@ const elementList = {
       italic: true,
       backgroundColor: '#f1f7ff',
       underLine: true,
+      // fontFamily:"微软雅黑"
     },
     {
       value: '2\n',
@@ -82,7 +83,7 @@ const elementList = {
       lineThrough: true,
     },
     {
-      value: '电子病历系统，持续开发中......\n',
+      value: '电子病历系统，持续开发中......\n\n\n',
       fontSize: 40,
       fontFamily: 'SimSun',
     },
