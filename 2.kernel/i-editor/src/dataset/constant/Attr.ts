@@ -27,6 +27,7 @@ export const EXTENTS_ATTR: string[] = [
   // 继承控件的属性
   'code',
   'controlId',
+  'controlParentId',
 
   // 继承样式属性
   'fontFamily',

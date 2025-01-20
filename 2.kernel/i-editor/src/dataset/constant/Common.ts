@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 18:17:23
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-09 14:28:30
+ * @LastEditTime: 2025-01-20 12:30:54
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\Common.ts
  * @Description: 公共的一些配置
  */
@@ -29,7 +29,16 @@ export const PUNCTUATION_LIST = [
   '!',
   '！',
 ]
-/// ┍ ┙ { }
+
+export const CONTROL_TYPE = {
+  TYPE1: 1, // 小括号
+  TYPE2: 2, // 大括号
+}
+
+export const CONTROL_SYMBOL = {
+  CONTROL_TYPE_1: '{}',
+  CONTROL_TYPE_2: '[]',
+}
 
 export const INHERIT_STYLE = [
   'fontFamily',

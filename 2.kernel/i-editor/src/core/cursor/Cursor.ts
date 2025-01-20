@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-01-17 10:19:17
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-01-20 13:51:22
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -18,6 +18,7 @@ import { IPosition } from '../../interface/IPosition'
 import { EditorZone } from '../../dataset/enum/Editor'
 import { debounceFn, excludeAttrFn } from '../../utils/index'
 import { EventType } from '../../dataset/enum/EventType'
+import { sideConfigFormUp } from '../../core/module/popup'
 
 export class Cursor {
   private editor: Editor
@@ -240,6 +241,34 @@ export class Cursor {
     if (!!evtType) {
       console.log(55555555555, curElmentArr)
       this.editor.setCursorElement(curElmentArr)
+      //判断点击位置是否存在侧边框
+      if (curElmentArr[0].value == '/n') {
+        if (curElmentArr[1].type) {
+          //点击文本框
+          sideConfigFormUp({
+            modelValue: true,
+            data: { ...curElmentArr[1] },
+          })
+        } else {
+          sideConfigFormUp({
+            modelValue: false,
+            data: {},
+          })
+        }
+      } else {
+        if (curElmentArr[0].type) {
+          //点击文本框
+          sideConfigFormUp({
+            modelValue: true,
+            data: { ...curElmentArr[0] },
+          })
+        } else {
+          sideConfigFormUp({
+            modelValue: false,
+            data: {},
+          })
+        }
+      }
     }
 
     // 返回鼠标的位置
