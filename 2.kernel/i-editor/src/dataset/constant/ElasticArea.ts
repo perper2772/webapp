@@ -1,14 +1,16 @@
 /*
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-10 11:16:16
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-20 11:29:30
+ * @LastEditors: actor
+ * @LastEditTime: 2025-01-20 14:32:11
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\ElasticArea.ts
  * @Description: 弹窗内容区默认数据
  */
 import { IOptionsType, IdateInput, ISignature, IMetadata } from '../../interface/IPopupData'
 import { IElement } from '../../interface/IElementList'
 import { ElementType, BorderType } from '../../dataset/enum/ElementType'
+import { CONTROL_TYPE } from './Common'
+
 //文本框初始化数据,
 const textInput: IElement = {
   code: '', // 公共标识、自定义标识。//公共标识大约自定义标识
@@ -25,7 +27,7 @@ const textInput: IElement = {
   borderWidth: 0, //边框宽度
   borderColor: '', //边框颜色
   value: '', // 对应的值
-  controlType: 1, // 文本框类型， 1花括号， 2中括号
+  controlType: CONTROL_TYPE.TYPE1, // 文本框类型， 1花括号， 2中括号
   editHandleType: '', // 操作的类型
   type: ElementType.INPUT,
 }
@@ -45,7 +47,8 @@ const textdropDownBox: IElement = {
   borderColor: '', //边框颜色
   value: '', // 对应的值
   editHandleType: '', // 操作的类型
-  option: [{ value: '选项一' }, { value: '选项二' }], //选项
+  controlType: CONTROL_TYPE.TYPE1,
+  option: '', //选项
   type: ElementType.DROP_DOWN_BOX,
 }
 //初始化日期数据
@@ -63,6 +66,7 @@ const textdateInput: IElement = {
   borderWidth: 0, //边框宽度
   borderColor: '', //边框颜色
   editHandleType: '', // 操作的类型
+  controlType: CONTROL_TYPE.TYPE1,
   type: ElementType.DROP_DOWN_BOX,
   value: '',
 }
@@ -79,6 +83,7 @@ const textcheckInput: IElement = {
   borderWidth: 0, //边框宽度
   borderColor: '', //边框颜色
   editHandleType: '', // 操作的类型
+  controlType: CONTROL_TYPE.TYPE1,
   type: ElementType.DROP_DOWN_BOX,
   value: '',
 }
@@ -95,6 +100,7 @@ const textRadioInput: IElement = {
   borderWidth: 0, //边框宽度
   borderColor: '', //边框颜色
   editHandleType: '', // 操作的类型
+  controlType: CONTROL_TYPE.TYPE1,
   type: ElementType.DROP_DOWN_BOX,
   value: '',
 }
@@ -150,13 +156,14 @@ const textSignatureInput: IElement = {
   url: '',
   format: '', //选择要使用的条形码类型
   value: '',
+  controlType: CONTROL_TYPE.TYPE1,
   // backgroundColor: '#ddffff', //设置条形码的背景
   // color: '#333333', //设置条和文本的颜色。
 }
 //文本框类型选项数据
 const textInputOptions: IOptionsType[] = [
-  { label: '{}', value: 1 },
-  { label: '「」', value: 2 },
+  { label: '{ }', value: 1 },
+  { label: '[ ]', value: 2 },
 ]
 
 //时间选择框数据

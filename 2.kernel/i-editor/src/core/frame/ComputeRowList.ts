@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-15 16:51:20
+ * @LastEditTime: 2025-01-20 14:22:19
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -12,7 +12,7 @@ import { Size } from './Size'
 import { IComputeRowList } from '../../interface/IDraw'
 import { IElement, IRowList, IMetrics, IElementList } from '../../interface/IElementList'
 import { ElementType } from '../../dataset/enum/ElementType'
-import { WRAP, INHERIT_STYLE } from '../../dataset/constant/Common'
+import { WRAP, INHERIT_STYLE, CONTROL_SYMBOL } from '../../dataset/constant/Common'
 import { excludeAttrFn } from '../../utils/index'
 
 export class ComputeRowList {
@@ -39,7 +39,7 @@ export class ComputeRowList {
    */
   public computedRowData(payload: IComputeRowList) {
     let { innerWidth, elementList, rowList = [] } = payload,
-      { defaultFontlineSpace, defaultFontSize, scale } = this.size.getScaleEditorOption(),
+      { defaultFontlineSpace, defaultFontSize, scale, controlColor, controlFamily } = this.size.getScaleEditorOption(),
       elementTypeArr: string[] = [
         `${ElementType.TABLE}`,
         `${ElementType.IMAGE}`,
@@ -88,6 +88,18 @@ export class ComputeRowList {
           for (let key in prevElement) {
             if (INHERIT_STYLE.includes(key) && key != 'value') element.key = prevElement[key]
           }
+        }
+      }
+
+      // 遇到控件符号，单独设置样式
+      if (!!element.value && !!element.controlId) {
+        if (
+          CONTROL_SYMBOL.CONTROL_TYPE_1.includes(String(element.value)) ||
+          CONTROL_SYMBOL.CONTROL_TYPE_2.includes(String(element.value))
+        ) {
+          element.color = controlColor
+          element.bold = true
+          delete element.italic
         }
       }
 

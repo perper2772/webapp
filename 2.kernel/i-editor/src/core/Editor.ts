@@ -524,5 +524,7 @@ export default class Editor {
     if (!!isSetCursor) {
       this.getCursor().setCursor(this.getCursor().getCursorPosition({ evtType }))
     }
+
+    console.log('绘制的元素', this.elementList)
   }
 }
