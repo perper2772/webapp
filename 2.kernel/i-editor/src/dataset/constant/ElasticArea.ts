@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-10 11:16:16
  * @LastEditors: actor
- * @LastEditTime: 2025-01-20 14:05:55
+ * @LastEditTime: 2025-01-20 14:32:11
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\ElasticArea.ts
  * @Description: 弹窗内容区默认数据
  */
@@ -27,7 +27,7 @@ const textInput: IElement = {
   borderWidth: 0, //边框宽度
   borderColor: '', //边框颜色
   value: '', // 对应的值
-  controlType: CONTROL_TYPE.TYPE2, // 文本框类型， 1花括号， 2中括号
+  controlType: CONTROL_TYPE.TYPE1, // 文本框类型， 1花括号， 2中括号
   editHandleType: '', // 操作的类型
   type: ElementType.INPUT,
 }
