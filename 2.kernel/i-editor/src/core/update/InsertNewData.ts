@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-20 10:10:10
+ * @LastEditTime: 2025-01-20 12:36:46
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -13,6 +13,7 @@ import { ElementType } from '../../dataset/enum/ElementType'
 import { EventType } from '../../dataset/enum/EventType'
 import { generateRandomString } from '../../utils/generateMixed'
 import { excludeAttrFn } from '../../utils/index'
+import { CONTROL_TYPE, CONTROL_SYMBOL } from '../../dataset/constant/Common'
 
 export class InsertNewData {
   private editor: Editor
@@ -59,8 +60,18 @@ export class InsertNewData {
       ) {
         newElement.push({ ...payloads, id: generateRandomString() })
       } else {
-        let values: string = !!payloads.defaultValue ? payloads.defaultValue! : payloads.placeholder!,
+        let controlType: number = payloads.controlType!,
+          values: string = !!payloads.defaultValue ? payloads.defaultValue! : payloads.placeholder!,
           controlId: string = 'control_' + generateRandomString(10)
+        if (!!controlType) {
+          if (controlType === CONTROL_TYPE.TYPE1) {
+            values = CONTROL_SYMBOL.CONTROL_TYPE_1[0] + values + CONTROL_SYMBOL.CONTROL_TYPE_1[1]
+          }
+          if (controlType === CONTROL_TYPE.TYPE2) {
+            values = CONTROL_SYMBOL.CONTROL_TYPE_2[0] + values + CONTROL_SYMBOL.CONTROL_TYPE_2[1]
+          }
+        }
+        console.log('wwwwwwwwwwww', values) // !!payloads.defaultValue ? payloads.defaultValue! : payloads.placeholder!,
         if (values) {
           // 循环默认值
           for (let index = 0; index < values.length; index++) {

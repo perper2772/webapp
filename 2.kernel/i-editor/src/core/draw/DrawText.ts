@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-13 18:29:54
+ * @LastEditTime: 2025-01-20 14:15:30
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawText.ts
  * @Description: 绘制文字信息
  */
@@ -28,12 +28,17 @@ export class DrawText {
    */
   public render(flag: any) {
     // 初始化数据
-    let { defaultFontColor } = this.editor.getSize().getScaleEditorOption(),
+    let { defaultFontColor, controlBackGroundColor } = this.editor.getSize().getScaleEditorOption(),
       { ctx, renderWidth, renderHeight, item, rowList, index, lineSkew = false } = flag
 
     ctx.save()
 
-    // 渲染背景色
+    // 渲染背景色 和 控件标记背景色
+    if (item.controlId) {
+      ctx.beginPath()
+      ctx.fillStyle = controlBackGroundColor
+      ctx.fillRect(renderWidth, renderHeight - rowList.height, item.metrics.width, rowList.height)
+    }
     if (item.backgroundColor) {
       // ctx.save()
       ctx.beginPath()
