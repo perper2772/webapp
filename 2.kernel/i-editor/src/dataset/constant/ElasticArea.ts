@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-10 11:16:16
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-17 16:34:13
+ * @LastEditTime: 2025-01-20 11:29:30
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\ElasticArea.ts
  * @Description: 弹窗内容区默认数据
  */
@@ -45,7 +45,7 @@ const textdropDownBox: IElement = {
   borderColor: '', //边框颜色
   value: '', // 对应的值
   editHandleType: '', // 操作的类型
-  option: '', //选项
+  option: [{ value: '选项一' }, { value: '选项二' }], //选项
   type: ElementType.DROP_DOWN_BOX,
 }
 //初始化日期数据
