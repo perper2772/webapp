@@ -2,13 +2,19 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-19 16:44:43
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-06 10:09:40
+ * @LastEditTime: 2025-01-15 16:07:38
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\contextmenu.ts
  * @Description: 右键点击事件
  */
 import { CanvasEvent } from '../CanvasEvent'
 
-import { alterDropDownBoxs } from '../../../dataset/constant/PopupData'
+import { alterDropDownBoxs } from '../../../core/module/popup'
+
+/**
+ * 右键事件
+ * @param evt MouseEvent - 鼠标事件对象
+ * @param host CanvasEvent - 画布事件对象
+ */
 export function contextmenu(evt: MouseEvent, host: CanvasEvent) {
   let dropDownShow = {
     modelValue: true,

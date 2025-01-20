@@ -3,32 +3,32 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-06 13:10:22
+ * @LastEditTime: 2025-01-13 18:29:54
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawText.ts
  * @Description: 绘制文字信息
  */
 import Editor from '../Editor'
-import { Size } from '../frame/Size'
 export class DrawText {
   private editor: Editor
-  private size: Size
   constructor(editor: Editor) {
     this.editor = editor
-    this.size = editor.getSize()
   }
 
-  // 渲染文字信息
+  /**
+   * 渲染文字信息
+   *
+   * @param flag 绘制文字的信息
+   * @param ctx 哪一个画布
+   * @param renderWidth X轴的位置
+   * @param renderHeight Y轴的位置
+   * @param item 绘制的元素
+   * @param rowList 行的数据
+   * @param index 绘制元素的索引
+   * @param lineSkew 画线X方向是否居右偏移（主要是下画线或者删除线）
+   */
   public render(flag: any) {
-    // ctx: 绘制的画布
-    // renderWidth： x轴的位置
-    // renderHeight: y轴绘制的位置
-    // item: 绘制的元素
-    // rowList: 绘制当前行的信息
-    // index： 绘制的元素的索引
-    // lineSkew: 画线X方向是否居右偏移（主要是下画线或者删除线）
-
     // 初始化数据
-    let { defaultFontColor } = this.size.getScaleEditorOption(),
+    let { defaultFontColor } = this.editor.getSize().getScaleEditorOption(),
       { ctx, renderWidth, renderHeight, item, rowList, index, lineSkew = false } = flag
 
     ctx.save()
@@ -40,9 +40,9 @@ export class DrawText {
       ctx.fillStyle = item.backgroundColor
       ctx.fillRect(
         renderWidth,
-        renderHeight - rowList.height - rowList.ascent,
+        renderHeight - rowList.height - rowList.ascent / 2,
         item.metrics.width,
-        rowList.height + rowList.ascent + rowList.descent
+        rowList.height + rowList.ascent
       )
       // ctx.restore()
     }

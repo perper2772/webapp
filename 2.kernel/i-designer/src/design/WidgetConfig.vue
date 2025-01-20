@@ -137,7 +137,7 @@
       </el-form-item>
     </template>
 
-    <advancedConfig :module="select" />
+    <advancedConfig :module="select" :list="list" />
 
     <widgetOptionsConfig v-if="hasKey('options') && data.type !== 'v_combogrid'" :module="select" />
 
@@ -230,6 +230,7 @@
       select: {
         type: Object,
       },
+      list: Array,
     },
     emits: ['update:select'],
     setup(props, context) {
@@ -239,7 +240,7 @@
         baseolapse: 'base',
       })
       // 配置文件
-      const ModulesConfig = inject('ModulesConfig')
+      const ModulesConfig: any = inject('ModulesConfig')
       const component = ref()
 
       watch(
@@ -290,37 +291,12 @@
         }
       }
 
-      const handleSliderModeChange = (checked: boolean) => {
-        checked ? (data.value.options.defaultValue = [10, 90]) : (data.value.options.defaultValue = 0)
-      }
-
-      const handleSelectModeChange = (val: boolean) => {
-        if (data.value.type === 'img-upload') {
-          return
-        }
-        if (val) {
-          if (data.value.options.defaultValue) {
-            if (!(data.value.options.defaultValue instanceof Array)) {
-              data.value.options.defaultValue = [data.value.options.defaultValue]
-            }
-          } else {
-            data.value.options.defaultValue = []
-          }
-        } else {
-          data.value.options.defaultValue.length
-            ? (data.value.options.defaultValue = data.value.options.defaultValue[0])
-            : (data.value.options.defaultValue = null)
-        }
-      }
-
       return {
         data,
         hasKey,
         handleInsertColumn,
         handleInsertOption,
         handleOptionsRemove,
-        handleSliderModeChange,
-        handleSelectModeChange,
         component,
         ...toRefs(baseCrap),
       }

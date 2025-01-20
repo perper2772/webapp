@@ -16,7 +16,6 @@
 
 <script>
   import { defineComponent, getCurrentInstance } from 'vue'
-  import merge from 'deepmerge'
   import SvgIcon from '../components/SvgIcon.vue'
   export default defineComponent({
     name: 'v_upload',
@@ -33,26 +32,8 @@
     setup(props, context) {
       const { proxy } = getCurrentInstance()
       const _this = proxy
-      const initConfig = {
-        //需要保存的配置项,初始化时将这部分挂载到module.options
-        defaultValue: [],
-        name: '',
-        action: '',
-        method: '',
-        listType: '',
-        accept: '',
-        limit: 1,
-        multiple: false,
-        disabled: false,
-      }
 
-      const Initializer = function () {
-        if (_this.module.options) {
-          _this.module.options = merge(initConfig, _this.module.options) //Object.assign(_this.options,_this.module.options)
-        }
-      }
       const handleUploadSuccess = (_res, _file, fileList) => {}
-      Initializer()
 
       return {
         handleUploadSuccess,

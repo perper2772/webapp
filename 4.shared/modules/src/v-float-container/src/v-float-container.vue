@@ -18,14 +18,14 @@
     height: [String, Number],
   })
   const float = ref(null)
-  const state = reactive({
-    target: props.target,
-    fix: { left: '0px', top: '45px', width: props.width + 'px', height: props.height + 'px' },
-  })
 
   const { nextZIndex } = useZIndex()
-
   const zIndex = ref(nextZIndex())
+
+  const state = reactive({
+    target: props.target,
+    fix: { left: '0px', top: '45px', width: props.width + 'px', height: props.height + 'px', zIndex: zIndex.value },
+  })
 
   watch(
     () => props.target,
@@ -146,7 +146,7 @@
       }
     }
     nextTick(() => {
-      state.fix = { left: left + 'px', top: top + 'px', width: width + 'px', height: height + 'px' }
+      state.fix = { left: left + 'px', top: top + 'px', width: width + 'px', height: height + 'px', zIndex: zIndex.value }
     })
   }
   //const emits = defineEmits(['update:modelValue']);
@@ -164,16 +164,12 @@
       })
     })
   })
-
-  onUnmounted(() => {})
-  console.log('nextZIndex', zIndex)
 </script>
 
-<style scoped rel="stylesheet/scss" lang="scss">
+<style scoped lang="scss">
   .v-float-container {
     background-color: #fff;
     position: absolute;
-    z-index: v-bind('zIndex');
     box-shadow: 0px 0px 4px rgb(0 0 0 / 35%);
     border-radius: 4px;
     flex: 1;

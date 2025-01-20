@@ -1,6 +1,6 @@
 <template>
   <div class="Wedit" style="width: 100%">
-    <div :type="module.type" name="editors" id="editors"> </div>
+    <div :type="module.type" name="editors" :id="randowId"> </div>
   </div>
 </template>
 
@@ -22,8 +22,10 @@
       const _this = proxy
       const editors = ref()
       const initConfig = {}
+
+      const randowId = ref(`edit${new Date().getTime()}`)
       const wangeditor = () => {
-        editors.value = new E('#editors')
+        editors.value = new E(`#${randowId.value}`)
         editors.value.config.uploadImgShowBase64 = true
         editors.value.config.onchangeTimeout = 400
 
@@ -93,6 +95,7 @@
         focus,
         change,
         blur,
+        randowId,
         // ...toRefs(state),
       }
     },

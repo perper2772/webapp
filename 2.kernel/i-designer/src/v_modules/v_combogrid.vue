@@ -30,8 +30,7 @@
 </template>
 
 <script>
-  import { computed, defineComponent, getCurrentInstance, onMounted } from 'vue'
-  import merge from 'deepmerge'
+  import { computed, defineComponent, getCurrentInstance, inject, onMounted } from 'vue'
   export default defineComponent({
     name: 'v_combogrid',
     props: {
@@ -44,6 +43,8 @@
     setup(props, context) {
       const { proxy } = getCurrentInstance()
       const _this = proxy
+
+      const patchValue = inject('patchValue', () => {})
 
       const focus = () => {
         eval(_this.module.options.event['focus'])

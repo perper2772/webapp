@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-27 12:27:49
+ * @LastEditTime: 2025-01-15 10:25:41
  * @FilePath: \webapp\2.kernel\i-editor\src\utils\objectsEqualExcept.ts
  * @Description: 对象比较
  */
@@ -16,6 +16,9 @@ const isIncludesKey = (ignoredPropArr: string[], str: string) => {
 
 /**
  * 验证两个对象除开某些属性，其他属性以及值是否相同
+ * @param obj1 比较对象1
+ * @param obj2 比较对象2
+ * @param ignoredPropArr 除开的属性
  * */
 export const objectsEqualExcept = (obj1: any, obj2: any, ignoredPropArr: string[]) => {
   // 获取两个对象的所有键

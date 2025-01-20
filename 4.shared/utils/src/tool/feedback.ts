@@ -25,6 +25,16 @@ export const message = function (msg: String, type: String = MessageType.success
       message: `${msg}`,
     })
   } else {
+    if (errorInfo === false) {
+      return ElMessage({
+        dangerouslyUseHTMLString: true,
+        type: type,
+        duration,
+        icon: '',
+        message: `${msg}`,
+      })
+    }
+
     const globStore = useGlobalStore()
     globStore.ADDMSGINFO({ msg: msg, info: errorInfo })
 
@@ -37,6 +47,7 @@ export const message = function (msg: String, type: String = MessageType.success
       icon: '',
       message: `${msg}`,
       messageList: globStore.GETMSGINFO(),
+      customClass: 'v-message-pop',
       onClearMsg: () => {
         globStore.CLEARMSGINFO() // 清空消息列表
       },
