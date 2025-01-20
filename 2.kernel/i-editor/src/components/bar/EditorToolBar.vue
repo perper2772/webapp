@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-17 15:50:53
+ * @LastEditTime: 2025-01-17 16:46:54
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -128,7 +128,7 @@
           ></div>
         </div>
         <div v-else-if="state.currentElement.elementType == ElementType.SEPARATOR" style="width: 250px" class="separator">
-          <el-tooltip effect="dark" :content="item.label" placement="top-start">
+          <el-tooltip :content="item.label" placement="top">
             <div class="separator-vessel">
               <div
                 :class="{
@@ -181,6 +181,7 @@
   import {
     textdateInput,
     textImageInput,
+    textSignatureInput,
     textInput,
     textdropDownBox,
     textcheckInput,
@@ -290,7 +291,7 @@
         state.PopUp.width = '520px'
         state.PopUp.visible = true
         state.PopUp.button = false
-        state.PopUp.data = { ...textImageInput } // 初始化签名数据
+        state.PopUp.data = { ...textSignatureInput } // 初始化签名数据
       }
       alterpopUp(state.PopUp)
     } else {
@@ -316,25 +317,28 @@
         elementType: child.elementType,
       })
     } else if (ElementType.CHECKBOX == child.elementType) {
-      // 点击单选框
+      // 点击复选框
       sideConfigFormUp({
         modelValue: true,
         data: { ...textcheckInput },
         elementType: child.elementType,
       })
     } else if (ElementType.RADIO == child.elementType) {
+      // 点击单选框
       sideConfigFormUp({
         modelValue: true,
         data: { ...textRadioInput },
         elementType: child.elementType,
       })
     } else if (ElementType.BAR_CODE == child.elementType) {
+      // 点击条形码
       sideConfigFormUp({
         modelValue: true,
         data: { ...textBarCodeInput },
         elementType: child.elementType,
       })
     } else if (ElementType.QR_CODE == child.elementType) {
+      // 点击二维码
       sideConfigFormUp({
         modelValue: true,
         data: { ...textQrCodeInput },

@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-13 15:40:25
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-16 14:38:55
+ * @LastEditTime: 2025-01-17 16:16:32
  * @FilePath: \webapp\2.kernel\i-editor\src\components\broadside\broadside.vue
  * @Description: 侧边编辑栏
 -->
@@ -22,13 +22,6 @@
           :data="state.Metadata"
           :render-after-expand="false"
           :props="{ label: 'name', value: 'en', children: 'childList' }"
-        />
-      </el-form-item>
-      <el-form-item label="自定义标识" v-if="props.sideConfig.data.code !== undefined">
-        <el-input
-          clearable
-          :disabled="state.special.code !== '' && state.special.code !== undefined"
-          v-model="props.sideConfig.data.code"
         />
       </el-form-item>
       <el-form-item label="关联标识" v-if="props.sideConfig.data.relevancyCode !== undefined">

@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-01-14 10:44:51
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-01-17 16:20:33
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -71,7 +71,13 @@ export class Draw {
       if (item.value === '\n' || !item.metrics) return
 
       // 绘制内容
-      if (item.type && item.type === ElementType.IMAGE) {
+      if (
+        item.type &&
+        (item.type === ElementType.IMAGE ||
+          item.type === ElementType.BAR_CODE ||
+          item.type === ElementType.QR_CODE ||
+          item.type === ElementType.SIGNATURE)
+      ) {
         // 绘制图片
         this.drawImage.render({ ctx, renderWidth, renderHeight, item })
         window.requestAnimationFrame(this.render)

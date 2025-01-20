@@ -3,7 +3,7 @@
  * @Date: 2023-11-13 15:42:40
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-15 16:06:52
+ * @LastEditTime: 2025-01-17 16:35:19
  * @FilePath: \i-hos-app\project\i-emr\src\components\insert\Signature.vue
  * @Description: 签名插入组件
 -->
@@ -112,7 +112,7 @@
         blank.width = (canvas.value as HTMLCanvasElement).width
         blank.height = (canvas.value as HTMLCanvasElement).height
         imgUrl.value = (canvas.value as HTMLCanvasElement).toDataURL()
-        props.data.value = imgUrl.value
+        props.data.url = imgUrl.value
         props.data.height = blank.height
         props.data.width = blank.width
         popUpConfirmed() // 确认签名

@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-17 15:53:18
+ * @LastEditTime: 2025-01-17 16:38:37
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -51,7 +51,12 @@ export class InsertNewData {
       let payloads = payload as IElement
       // 获取默认值和占位符的值
       console.log('插入的数据', payloads)
-      if (payloads.type == ElementType.IMAGE) {
+      if (
+        payloads.type == ElementType.IMAGE ||
+        payloads.type == ElementType.BAR_CODE ||
+        payloads.type == ElementType.QR_CODE ||
+        payloads.type == ElementType.SIGNATURE
+      ) {
         newElement.push({ ...payloads, id: generateRandomString() })
       } else {
         let values = payloads.defaultValue ? payloads.defaultValue : payloads.placeholder
