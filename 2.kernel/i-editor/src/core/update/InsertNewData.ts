@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-01-20 12:36:46
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-01-20 14:33:40
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -51,7 +51,7 @@ export class InsertNewData {
       // 插入新元素
       let payloads = payload as IElement
       // 获取默认值和占位符的值
-      console.log('插入的数据', payloads)
+      //处理图片、条形码、二维码、签名
       if (
         payloads.type == ElementType.IMAGE ||
         payloads.type == ElementType.BAR_CODE ||
@@ -84,7 +84,6 @@ export class InsertNewData {
               id: generateRandomString(),
             })
           }
-          console.log(12211221, newElement)
         }
       }
     } else {
@@ -108,6 +107,7 @@ export class InsertNewData {
     } else {
       elementArr = [...newElement]
     }
+    console.log(elementArr, 666666666)
 
     // 设置光标前后的元素
     editor.setCursorElement([newElement[newElement.length - 1], cursorElement[1]])
