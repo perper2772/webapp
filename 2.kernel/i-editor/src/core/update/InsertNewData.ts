@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-17 15:53:18
+ * @LastEditors: actor
+ * @LastEditTime: 2025-01-20 10:10:10
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -54,13 +54,21 @@ export class InsertNewData {
       if (payloads.type == ElementType.IMAGE) {
         newElement.push({ ...payloads, id: generateRandomString() })
       } else {
-        let values = payloads.defaultValue ? payloads.defaultValue : payloads.placeholder
+        let values: string = !!payloads.defaultValue ? payloads.defaultValue! : payloads.placeholder!,
+          controlId: string = 'control_' + generateRandomString(10)
         if (values) {
           // 循环默认值
           for (let index = 0; index < values.length; index++) {
             // 循环插入多个元素
-            newElement.push({ ...payloads, value: values[index], id: generateRandomString() })
+            newElement.push({
+              ...payloads,
+              ...findBoundaryAttr,
+              controlId,
+              value: values[index],
+              id: generateRandomString(),
+            })
           }
+          console.log(12211221, newElement)
         }
       }
     } else {

@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-17 13:50:16
+ * @LastEditTime: 2025-01-20 10:04:52
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IElementList.ts
  * @Description: 编辑画图的数据(canvas的页面内容)
  */
@@ -31,7 +31,8 @@ export interface IElement extends IWidthHeight, IAscentAndDescent {
   id?: string // 节点element的Id
   code?: string // 标识
   relevancyCode?: string // 关联的标识
-  controlId?: number // 控件ID
+  controlId?: string // 控件ID
+  controlParentId?: string // 控件父级控件的ID
   placeholder?: string // 描述值
   value?: string | number // el的value
   defaultValue?: string // 默认值
