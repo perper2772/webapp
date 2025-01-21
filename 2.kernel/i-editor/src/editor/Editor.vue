@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-17 11:15:07
+ * @LastEditors: actor
+ * @LastEditTime: 2025-01-20 16:25:05
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -121,6 +121,11 @@
       nextTick(() => {
         let container: HTMLElement = refCanvasContainer.value!
         EditorInstance(container, tmplData.value)
+
+        // 获取编辑器的数据
+        setTimeout(() => {
+          console.log('保存的数据:', EditorInstance().getCanvasData())
+        }, 3000)
       })
     },
     {

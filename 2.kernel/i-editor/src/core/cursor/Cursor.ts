@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-17 10:19:17
+ * @LastEditTime: 2025-01-21 10:26:37
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -18,6 +18,7 @@ import { IPosition } from '../../interface/IPosition'
 import { EditorZone } from '../../dataset/enum/Editor'
 import { debounceFn, excludeAttrFn } from '../../utils/index'
 import { EventType } from '../../dataset/enum/EventType'
+import { sideConfigFormUp } from '../../core/module/popup'
 
 export class Cursor {
   private editor: Editor
@@ -66,10 +67,21 @@ export class Cursor {
     if (!!evtType) {
       if (!rowList || rowList.length == 0) return
 
+      // 当前行索引
       let curIndex: number = 0
 
       // 鼠标按下, 点击，双击
       if (evtType == EventType.MOUSE_DOWN || evtType == EventType.CLICK || evtType == EventType.DB_CLICK) {
+        // 初始化鼠标按下, 点击，双击，此时鼠标触发的位置是否有超过指定的编辑器区域
+        if (
+          (zone === EditorZone.HEADER && y > pos.bodyOffsetY) ||
+          (zone === EditorZone.BODY && (y < pos.bodyOffsetY || y > pos.footerOffsetY)) ||
+          (zone === EditorZone.FOOTER && y < pos.footerOffsetY)
+        ) {
+          return
+        }
+        console.log(55555555555)
+
         // 根据鼠标按下Y轴的位置确定在哪一行
         for (let i: number = 0; i < rowList.length; i++) {
           let itemRow: IRowList = rowList[i],
@@ -173,7 +185,12 @@ export class Cursor {
       }
 
       // 输入，删除， 插入, 根据具体元素定位光标
-      if (evtType == EventType.INPUT || evtType == EventType.INSERT_ELMENT || evtType == EventType.DELETE) {
+      if (
+        evtType == EventType.INPUT ||
+        evtType == EventType.INSERT_ELMENT ||
+        evtType == EventType.DELETE ||
+        evtType == EventType.BACK_SPACE
+      ) {
         let isSureRow: boolean = false // 确定是否找到当前元素所在的行
 
         for (let i: number = 0; i < rowList.length; i++) {
@@ -223,6 +240,39 @@ export class Cursor {
       }
       cursorPosStartY =
         currentPaper.height! * page + editorOption.pageGap! * page + cursorPosStartY - cursorHeight - curRow.ascent! / 2 + 4
+
+      // 保存鼠标定位前后的元素
+      console.log('鼠标定位前后的元素', curElmentArr)
+      this.editor.setCursorElement(curElmentArr)
+
+      //判断点击位置是否存在侧边框
+      if (curElmentArr[0].value == '/n') {
+        if (curElmentArr[1].type) {
+          //点击文本框
+          sideConfigFormUp({
+            modelValue: true,
+            data: { ...curElmentArr[1] },
+          })
+        } else {
+          sideConfigFormUp({
+            modelValue: false,
+            data: {},
+          })
+        }
+      } else {
+        if (curElmentArr[0].type) {
+          //点击文本框
+          sideConfigFormUp({
+            modelValue: true,
+            data: { ...curElmentArr[0] },
+          })
+        } else {
+          sideConfigFormUp({
+            modelValue: false,
+            data: {},
+          })
+        }
+      }
     } else {
       if (y <= headerZoneSize || y - headerZoneSize < diffNum) {
         zone = EditorZone.HEADER
@@ -234,12 +284,6 @@ export class Cursor {
       }
       cursorPosStartX = x
       cursorPosStartY = currentPaper.height! * page + editorOption.pageGap! * page + y
-    }
-
-    // 保存鼠标定位前后的元素
-    if (!!evtType) {
-      console.log(55555555555, curElmentArr)
-      this.editor.setCursorElement(curElmentArr)
     }
 
     // 返回鼠标的位置
@@ -284,23 +328,27 @@ export class Cursor {
   /**
    * 设置鼠标的位置
    */
-  public setCursor(payload: any) {
+  public setCursor(payload?: any) {
     let editor: any = this.editor,
       container: HTMLDivElement = editor.getContainerParentNode(),
       editorCursor: any = container.querySelector('.editor-cursor'),
       textareaEl: HTMLTextAreaElement | null = container.querySelector('.editor-textarea')
-
+    console.log('设置鼠标的位置:   ', payload)
     if (!!editorCursor) {
-      editorCursor.style.display = 'block'
-      editorCursor.style.top = payload.y + 'px'
-      editorCursor.style.left = payload.x + 'px'
-      editorCursor.style.height = payload.h + 'px'
-    }
-    if (!!textareaEl) {
-      textareaEl.style.top = payload.y + payload.h / 2 + 'px'
-      textareaEl.style.left = payload.x + 'px'
-      textareaEl.value = ''
-      textareaEl.focus()
+      if (!!payload && Object.keys(payload).length > 0) {
+        editorCursor.style.display = 'block'
+        editorCursor.style.top = payload.y + 'px'
+        editorCursor.style.left = payload.x + 'px'
+        editorCursor.style.height = payload.h + 'px'
+        if (!!textareaEl) {
+          textareaEl.style.top = payload.y + payload.h / 2 + 'px'
+          textareaEl.style.left = payload.x + 'px'
+          textareaEl.value = ''
+          textareaEl.focus()
+        }
+      } else {
+        editorCursor.style.display = 'none'
+      }
     }
   }
 

@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 14:39:07
  * @LastEditors: actor
- * @LastEditTime: 2025-01-16 17:56:28
+ * @LastEditTime: 2025-01-21 10:25:45
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\mousedown.ts
  * @Description: 鼠标按下事件，用于鼠标按下时触发
  */
@@ -27,7 +27,7 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
         editor.setPageNo(page)
     curLoc = editor.getCursor().getCursorPosition({ x: loc.x, y: loc.y, evtType: EventType.MOUSE_DOWN })
 
-    if (!!editorCursor) {
+    if (!!editorCursor && !!curLoc && Object.keys(curLoc).length > 0) {
       editorCursor.style.display = 'block'
       editorCursor.style.top = curLoc.y + 'px'
       editorCursor.style.left = curLoc.x + 'px'
@@ -37,6 +37,8 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
       setTimeout(() => {
         editor.getCursor().getTextareaFocus(curLoc.x, curLoc.y, curLoc.h)
       })
+    } else {
+      editorCursor.style.display = 'none'
     }
   } else if (evt.button === 1) {
     console.log('鼠标中键按下')

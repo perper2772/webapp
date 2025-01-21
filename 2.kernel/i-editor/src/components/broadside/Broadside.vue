@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-13 15:40:25
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-17 16:16:32
+ * @LastEditTime: 2025-01-20 14:29:11
  * @FilePath: \webapp\2.kernel\i-editor\src\components\broadside\broadside.vue
  * @Description: 侧边编辑栏
 -->
@@ -30,11 +30,11 @@
       <el-form-item label="描述值" v-if="props.sideConfig.data.placeholder !== undefined">
         <el-input v-model="props.sideConfig.data.placeholder" clearable />
       </el-form-item>
-      <el-form-item label="默认值" v-if="props.sideConfig.data.defaultValue !== undefined">
+      <!-- <el-form-item label="默认值" v-if="props.sideConfig.data.defaultValue !== undefined">
         <el-input v-model="props.sideConfig.data.defaultValue" clearable />
-      </el-form-item>
+      </el-form-item>-->
       <el-form-item label="选项值" v-if="props.sideConfig.data.option !== undefined">
-        <el-input v-model="props.sideConfig.data.option" clearable />
+        <el-input v-model="props.sideConfig.data.option" clearable type="textarea" />
       </el-form-item>
       <el-form-item
         label="格式"
@@ -138,7 +138,7 @@
       </el-form-item> -->
     </el-form>
     <div style="display: flex; justify-content: center">
-      <el-button type="primary">确定</el-button>
+      <el-button type="primary" @click="sideConfirm">确定</el-button>
       <el-button>取消</el-button>
     </div>
     <DropDownBox
@@ -178,6 +178,7 @@
   } from '../../dataset/constant/ElasticArea' // 引入默认数据
   import { IOptionsType, IsideConfigForm } from '../../interface/IPopupData'
   import { ElementType, editHandleType } from '../../dataset/enum/ElementType'
+  import { sideConfirmUp } from '../../core/module/popup'
   const DropDownBox = defineAsyncComponent(() => import('../popUpBox/DropDownBox.vue'))
   const props = defineProps({
     sideConfig: {
@@ -221,6 +222,14 @@
   //选择颜色
   const chooseColor = (item: IOptionsType) => {
     props.sideConfig.data[state.currentColor] = item.value
+  }
+  /**
+   * 确认侧边栏的操作
+   * 此函数用于处理侧边栏的确认操作，例如在用户点击确认按钮后，执行相应的逻辑
+   * 它可能涉及到数据的提交、重置或其他与侧边栏相关的操作
+   */
+  const sideConfirm = () => {
+    sideConfirmUp()
   }
 </script>
 

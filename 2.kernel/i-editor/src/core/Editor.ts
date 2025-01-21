@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-01-17 18:35:23
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-01-20 14:26:58
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -23,6 +23,7 @@ import { ConvertToCanvasData } from './convert/ConvertToCanvasData'
 import { FindBoundaryAttr } from './range/FindBoundaryAttr'
 import { InsertNewData } from './update/InsertNewData'
 import { DeleteData } from './update/DeleteData'
+import { EditData } from './update/EditData'
 import { Mask } from './mask/Mask'
 import { Draw } from './draw/Draw'
 import { EditorZone } from '../dataset/enum/Editor'
@@ -49,6 +50,7 @@ export default class Editor {
   private findBoundaryAttr: FindBoundaryAttr
   private insertNewData: InsertNewData
   private deleteData: DeleteData
+  private editData: EditData
   private draw: Draw
   private keydown: Keydown
   private canvasEvent: CanvasEvent
@@ -86,6 +88,7 @@ export default class Editor {
     this.findBoundaryAttr = new FindBoundaryAttr(this) // 返回需要继承的属性
     this.insertNewData = new InsertNewData(this) // 插入新的元素
     this.deleteData = new DeleteData(this) // 插入新的元素
+    this.editData = new EditData(this) // 插入编辑数据
 
     this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
     this.createCanvas(0) // 创建第一个canvas画布
@@ -212,6 +215,9 @@ export default class Editor {
    */
   public getInsertNewData(): InsertNewData {
     return this.insertNewData
+  }
+  public getEditData(): EditData {
+    return this.editData
   }
   /**
    * 返回撒谎才能胡旧元素方法
@@ -518,5 +524,7 @@ export default class Editor {
     if (!!isSetCursor) {
       this.getCursor().setCursor(this.getCursor().getCursorPosition({ evtType }))
     }
+
+    console.log('绘制的元素', this.elementList)
   }
 }
