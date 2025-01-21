@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-20 14:26:58
+ * @LastEditors: actor
+ * @LastEditTime: 2025-01-21 15:45:46
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -104,7 +104,6 @@ export default class Editor {
     this.render({
       isInit: true,
       isSetCursor: false,
-      isCompute: true,
     })
 
     // 保存的数据格式
@@ -462,6 +461,12 @@ export default class Editor {
       // 绘制不可编辑的遮罩层
       this.mask.setMask(ctx)
     })
+
+    // 移除多余页面
+    let canvasPage: NodeListOf<HTMLCanvasElement> = this.getContainer().querySelectorAll('canvas')
+    for (let i: number = canvasPage.length - 1; i >= pageElmentList.length; i--) {
+      canvasPage[i].remove()
+    }
   }
 
   /**
@@ -512,10 +517,10 @@ export default class Editor {
           ...this.elementList[key],
         })
       }
-    }
 
-    // 计算每一页正文的绘制数据
-    this.computePageElmentList.computedPageData()
+      // 计算每一页正文的绘制数据
+      this.computePageElmentList.computedPageData()
+    }
 
     // 绘制元素
     this.drawPage()

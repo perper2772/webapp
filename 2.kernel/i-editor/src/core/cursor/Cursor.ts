@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-21 14:19:44
+ * @LastEditors: actor
+ * @LastEditTime: 2025-01-21 14:40:56
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -49,9 +49,9 @@ export class Cursor {
       innerWidth: number = this.size.getInnerWidth(),
       editorOption: IEditorOption = this.size.getScaleEditorOption(),
       currentPaper: ICurrentPaper = editorOption.currentPaper!,
-      elementList: IElementList = this.elementList,
       page: number = this.editor.getPageNo(),
-      rowList: IRowList[] = zone === EditorZone.BODY ? elementList[zone]!.pageElmentList![page]! : elementList[zone]!.rowList!,
+      rowList: IRowList[] =
+        zone === EditorZone.BODY ? this.elementList[zone]!.pageElmentList![page]! : this.elementList[zone]!.rowList!,
       diffNum: number = editorOption.defaultFontlineHeight! / 2, // 光标触发位置在两行之间，通过差值判断在哪一行，和那行差值越小，决定在哪一行
       headerZoneSize: number = pos.bodyOffsetY, // 判断光标在不在页眉的区间
       footerZoneSize: number = pos.footerOffsetY, // 判断光标在不在页脚的区间
@@ -71,7 +71,7 @@ export class Cursor {
 
       // 鼠标按下, 点击，双击
       if (evtType == EventType.MOUSE_DOWN || evtType == EventType.CLICK || evtType == EventType.DB_CLICK) {
-        // 初始化鼠标按下, 点击，双击，此时鼠标触发的位置是否有超过指定的编辑器区域
+        // 鼠标按下, 点击，双击，此时鼠标触发的位置是否有超过指定的编辑器区域, 如果超过直接返回
         if (
           (zone === EditorZone.HEADER && y > pos.bodyOffsetY) ||
           (zone === EditorZone.BODY && (y < pos.bodyOffsetY || y > pos.footerOffsetY)) ||
@@ -79,7 +79,6 @@ export class Cursor {
         ) {
           return
         }
-        console.log(55555555555)
 
         // 根据鼠标按下Y轴的位置确定在哪一行
         for (let i: number = 0; i < rowList.length; i++) {
@@ -102,16 +101,24 @@ export class Cursor {
           }
         }
 
-        // 从确定的行中，找某一个具体的元素， 具体元素根据鼠标按下X轴的位置来定位到某一个具体的元素
-        // 鼠标按下的位置分为三种情况：
+        // 鼠标按下的位置的情况：
+        //    X轴分为三种情况：
         //       1、鼠标按下X轴的位置小于左侧的边界
         //       2、鼠标按下X轴的位置大于绘制数据宽度，即:左侧边界值+绘制数据的宽度（右侧边界）
         //       3、鼠标按下X轴的位置介于绘制数据宽度的范围内
+        //    Y轴分为三种情况
+        //       1、当前页的第一行
+        //       2、当前页的最后一行
+        //       3、处于当前页的中间某一行
+        // 注意：
+        //    需要根据鼠标按下的位置情况，在根据以上X，Y轴不同的情况，定位找鼠标光标前后的元素
+
         if (x < cursorPosStartX) {
           // 情况1
           // 注意: 上一行存不存在；如果存在，定位的元素是不是需要排除的元素（标识性的元素，如：多文书分界标识(tempIndex)元素，）
+          //       如果不存在，判断是页眉，页脚还是正文，正文则需要判断是不是第一页，不是第一页则需要取上一页查找
           let prevRow: IElement = rowList[curIndex - 1]
-          if (!!prevRow) {
+          if (!!prevRow && Object.keys(prevRow).length > 0) {
             let prevRowElementList: IElement[] = prevRow.elementList!
             if (!!prevRowElementList) {
               let isMarkElment: boolean = excludeAttrFn(prevRowElementList[prevRowElementList.length - 1])
@@ -120,20 +127,39 @@ export class Cursor {
               curElmentArr[0] = {}
             }
           } else {
-            curElmentArr[0] = {}
+            if (zone === EditorZone.BODY && page > 0) {
+              let prevPageElmentList: IRowList[] = this.elementList[zone]!.pageElmentList![page - 1]!,
+                prevRowList: IRowList = prevPageElmentList[prevPageElmentList.length - 1],
+                elementList: IElement[] = prevRowList.elementList!,
+                isMarkElment: boolean = excludeAttrFn(elementList[elementList.length - 1])
+              curElmentArr[0] = isMarkElment ? {} : elementList[elementList.length - 1]
+            } else {
+              curElmentArr[0] = {}
+            }
           }
           curElmentArr[1] = curRow.elementList![0]
         } else if (x > cursorPosStartX + innerWidth) {
           // 情况2
-          // 注意: 下一行存不存在；
+          // 注意: 下一行存不存在；如果存在，定位的元素是不是需要排除的元素（标识性的元素，如：多文书分界标识(tempIndex)元素，）
+          //       如果不存在，判断是页眉，页脚还是正文，正文则需要判断是不是最后一页，不是最后一页则需要取下一页查找
           let nextRow: IRowList = rowList[curIndex + 1]
           if (!!nextRow) {
             let nextRowElementList: IElement[] = rowList[curIndex + 1].elementList!
             curElmentArr[1] = !!nextRowElementList ? nextRowElementList[0] : {}
           } else {
-            curElmentArr[1] = {}
+            let totalPage: number = this.elementList[EditorZone.BODY]?.pageElmentList?.length! - 1
+            if (zone === EditorZone.BODY && page < totalPage) {
+              let nextPageElmentList: IRowList[] = this.elementList[zone]!.pageElmentList![page + 1]!,
+                nextRowList: IRowList = nextPageElmentList[0],
+                elementList: IElement[] = nextRowList.elementList!,
+                isMarkElment: boolean = excludeAttrFn(elementList[0])
+              curElmentArr[1] = isMarkElment ? {} : elementList[0]
+            } else {
+              curElmentArr[1] = {}
+            }
           }
           curElmentArr[0] = curRow.elementList![curRow.elementList!.length - 1]
+
           if (!!curRow.elementList && curRow.elementList.length > 0) {
             for (let j: number = 0; j < curRow.elementList.length; j++) {
               cursorPosStartX += curRow.elementList[j].metrics?.width!
@@ -148,20 +174,22 @@ export class Cursor {
               cursorPosStartX += itemElWidth
               if (x <= cursorPosStartX) {
                 if (cursorPosStartX - x < itemElWidth / 2) {
-                  curElmentArr[0] = curRow.elementList[j]
-                  curElmentArr[1] = curRow.elementList[j + 1]
+                  curElmentArr[0] = excludeAttrFn(curRow.elementList[j]) ? {} : curRow.elementList[j]
+                  curElmentArr[1] = excludeAttrFn(curRow.elementList[j + 1]) ? {} : curRow.elementList[j + 1]
                 } else {
                   // curRow.elementList[j]是不是当前行的第一个元素， 如果是，那么光标前的元素就是上一行最后一个元素
                   // curRow.elementList[j]不是当前行的第一个元素，光标前的元素就是当前元素的前一个元素
                   if (curRow.elementList[j].id === curRow.elementList[0].id && curIndex > 0) {
                     let prevRowElementList: IElement[] = rowList[curIndex - 1].elementList!
                     if (!!prevRowElementList) {
-                      curElmentArr[0] = prevRowElementList[prevRowElementList.length - 1]
-                      curElmentArr[1] = curRow.elementList[j]
+                      curElmentArr[0] = excludeAttrFn(prevRowElementList[prevRowElementList.length - 1])
+                        ? {}
+                        : prevRowElementList[prevRowElementList.length - 1]
+                      curElmentArr[1] = excludeAttrFn(curRow.elementList[j]) ? {} : curRow.elementList[j]
                     }
                   } else {
-                    curElmentArr[0] = curRow.elementList[j - 1]
-                    curElmentArr[1] = curRow.elementList[j]
+                    curElmentArr[0] = excludeAttrFn(curRow.elementList[j - 1]) ? {} : curRow.elementList[j - 1]
+                    curElmentArr[1] = excludeAttrFn(curRow.elementList[j]) ? {} : curRow.elementList[j]
                   }
                   cursorPosStartX = cursorPosStartX - itemElWidth
                 }
@@ -171,11 +199,11 @@ export class Cursor {
                   let nextRow: IRowList = rowList[curIndex + 1]
                   if (!!nextRow) {
                     let nextRowElementList: IElement[] = rowList[curIndex + 1].elementList!
-                    curElmentArr[1] = !!nextRowElementList ? nextRowElementList[0] : {}
+                    curElmentArr[1] = !!nextRowElementList && !excludeAttrFn(nextRowElementList[0]) ? nextRowElementList[0] : {}
                   } else {
                     curElmentArr[1] = {}
                   }
-                  curElmentArr[0] = curRow.elementList[j]
+                  curElmentArr[0] = excludeAttrFn(curRow.elementList[j]) ? {} : curRow.elementList[j]
                 }
               }
             }

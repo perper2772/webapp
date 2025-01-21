@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-21 11:21:05
+ * @LastEditors: actor
+ * @LastEditTime: 2025-01-21 13:42:58
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -472,13 +472,17 @@ export const tmplJson = [
     elementList: {
       header: elementList.header,
       body: [
-        { value: '\n\n' },
+        {
+          value: '第二份电子病历文书名称\n',
+          fontSize: 22,
+          bold: true,
+        },
         { value: '主诉：', bold: true },
         { value: '脑壳痛，咳嗽厉害！\n' },
         { value: '既往史：', bold: true },
         { value: '五年前得过脑震荡，经过3个月的治疗，     当时已完全康复 经过半年的观察期也无复发²\n\n\n\n' },
         {
-          value: '第二份文书测试：加粗，字体颜色，背景色',
+          value: '测试：加粗，字体颜色，背景色',
           bold: true,
           color: 'red',
           italic: true,

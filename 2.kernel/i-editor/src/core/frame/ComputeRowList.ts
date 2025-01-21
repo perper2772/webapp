@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-20 18:14:47
+ * @LastEditTime: 2025-01-21 12:17:50
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -39,7 +39,7 @@ export class ComputeRowList {
    */
   public computedRowData(payload: IComputeRowList) {
     let { innerWidth, elementList, rowList = [] } = payload,
-      { defaultFontlineSpace, defaultFontSize, scale, controlColor } = this.size.getScaleEditorOption(),
+      { defaultFontlineSpace, defaultFontSize, scale, controlColor, defaultFontlineHeight } = this.size.getScaleEditorOption(),
       elementTypeArr: string[] = [
         `${ElementType.TABLE}`,
         `${ElementType.IMAGE}`,
@@ -146,9 +146,10 @@ export class ComputeRowList {
 
       // 获取测量的信息
       if (isNotMeasureText) {
+        let tempIndex: number | undefined = element.tempIndex // 多文书的文书索引号
         measureText = {
           width: 0,
-          height: 0,
+          height: !!tempIndex && tempIndex != 0 ? defaultFontlineHeight! * 2 : 0,
         }
       } else {
         measureText = this.size.measureText(ctx, element) // 返回的是scale放大或者缩小下行间距为1测量的文本信息
