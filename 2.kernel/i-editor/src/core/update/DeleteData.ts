@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-20 16:46:35
+ * @LastEditTime: 2025-01-21 15:39:10
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\deleteData.ts
  * @Description: 删除旧的元素
  */
@@ -60,10 +60,13 @@ export class DeleteData {
       cursorElement: IElement[] = editor.getCursorElement()
 
     // 向前删除数据 或 向后删除数据
+    console.log('向前删除数据 或 向后删除数据', cursorElement)
     if (evtType == EventType.BACK_SPACE || evtType === EventType.DELETE) {
-      if (!!cursorElement[0] && typeof cursorElement[0] == 'object') {
-        let index: number = evtType == EventType.BACK_SPACE ? 0 : 1
+      let index: number = evtType == EventType.BACK_SPACE ? 0 : 1
+      if (!!cursorElement[index] && typeof cursorElement[index] == 'object' && Object.keys(cursorElement[index]).length > 0) {
         this.deleteElementArr(cursorElement[index], evtType)
+      } else {
+        return
       }
     }
   }

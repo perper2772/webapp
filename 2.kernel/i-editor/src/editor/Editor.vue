@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-01-20 16:25:05
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-01-21 17:12:20
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -51,7 +51,7 @@
       >
       </DropDownBox>
     </div>
-    <div class="right-config" style="width: 350px; height: 100%">
+    <div class="right-config" v-show="state.sideConfigForm.modelValue" style="width: 350px; height: 100%">
       <Broadside :sideConfig="state.sideConfigForm"></Broadside>
     </div>
   </div>

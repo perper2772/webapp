@@ -192,7 +192,7 @@
   const DropDownBox = defineAsyncComponent(() => import('../popUpBox/DropDownBox.vue'))
   const Tooltip = defineAsyncComponent(() => import('../popUpBox/Tooltip.vue'))
   import { popUp } from '../../dataset/constant/PopupData'
-  import { alterpopUp, popUpConfirmed, initialCreation, dataRecovery } from '../../core/module/popup'
+  import { alterpopUp, popUpConfirmed, initialization, dataRecovery } from '../../core/module/popup'
   // 数据初始化
   let toolBarJson: Ref<any> = ref(editorToolBarJson),
     toobarDroDownJson: Ref<any> = ref([]),
@@ -304,49 +304,49 @@
     }
     if (ElementType.INPUT == child.elementType) {
       //点击文本框
-      initialCreation({
+      initialization({
         modelValue: true,
         data: { ...textInput },
         elementType: child.elementType,
       })
     } else if (ElementType.DROP_DOWN_BOX == child.elementType) {
       // 点击下拉框
-      initialCreation({
+      initialization({
         modelValue: true,
         data: { ...textdropDownBox },
         elementType: child.elementType,
       })
     } else if (ElementType.CHECKBOX == child.elementType) {
       // 点击复选框
-      initialCreation({
+      initialization({
         modelValue: true,
         data: { ...textcheckInput },
         elementType: child.elementType,
       })
     } else if (ElementType.RADIO == child.elementType) {
       // 点击单选框
-      initialCreation({
+      initialization({
         modelValue: true,
         data: { ...textRadioInput },
         elementType: child.elementType,
       })
     } else if (ElementType.BAR_CODE == child.elementType) {
       // 点击条形码
-      initialCreation({
+      initialization({
         modelValue: true,
         data: { ...textBarCodeInput },
         elementType: child.elementType,
       })
     } else if (ElementType.QR_CODE == child.elementType) {
       // 点击二维码
-      initialCreation({
+      initialization({
         modelValue: true,
         data: { ...textQrCodeInput },
         elementType: child.elementType,
       })
     } else {
       // 未点击侧边框，侧边框数据初始化
-      initialCreation({
+      initialization({
         modelValue: false,
         data: {},
         elementType: child.elementType,
@@ -363,7 +363,7 @@
       item.value == BorderType.DOTTED ||
       item.value == BorderType.DOUBLE
     ) {
-      initialCreation({
+      initialization({
         modelValue: true,
         data: {
           borderType: item.value,
