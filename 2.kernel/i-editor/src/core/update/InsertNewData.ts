@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-21 14:15:42
+ * @LastEditTime: 2025-01-21 15:19:22
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -34,6 +34,13 @@ export class InsertNewData {
       findBoundaryAttr: IElement | undefined = editor.getFindBoundaryAttr().findRangeStyle(elementArr)!,
       newElement: IElement[] = []
 
+    // 找到光标之间前后存在id的元素
+    // cursorIndex为0，表示在光标前元素的后面写入新的元素
+    // cursorIndex为1，表示在光标后元素的前面写入新的元素
+    for (let i: number = 0; i < cursorElement.length; i++) {
+      if (!!cursorElement[i] && cursorElement[i].id) cursorIndex = i
+    }
+
     if (!!evtType && evtType === EventType.INPUT) {
       if (!!payload && payload.length > 0 && !!findBoundaryAttr && typeof findBoundaryAttr === 'object') {
         newElement = []
@@ -62,6 +69,7 @@ export class InsertNewData {
       } else {
         let controlType: number = payloads.controlType!,
           values: string = !!payloads.defaultValue ? payloads.defaultValue! : payloads.placeholder!,
+          controlParentId: string = cursorElement[cursorIndex].controlId ? (cursorElement[cursorIndex].controlId as string) : '',
           controlId: string = 'control_' + generateRandomString(10)
         if (!!controlType) {
           if (controlType === CONTROL_TYPE.TYPE1) {
@@ -71,7 +79,6 @@ export class InsertNewData {
             values = CONTROL_SYMBOL.CONTROL_TYPE_2[0] + values + CONTROL_SYMBOL.CONTROL_TYPE_2[1]
           }
         }
-        console.log('wwwwwwwwwwww', values) // !!payloads.defaultValue ? payloads.defaultValue! : payloads.placeholder!,
         if (values) {
           // 循环默认值
           for (let index = 0; index < values.length; index++) {
@@ -80,6 +87,7 @@ export class InsertNewData {
               ...payloads,
               ...findBoundaryAttr,
               controlId,
+              controlParentId,
               value: values[index],
               id: generateRandomString(),
             })
@@ -90,15 +98,6 @@ export class InsertNewData {
       for (let item of newElement) {
         if (excludeAttrFn(item) && !item.id) item.id = generateRandomString()
       }
-    }
-
-    // 找到光标之间前后存在id的元素
-    // cursorIndex为0，表示在光标前元素的后面写入新的元素
-    // cursorIndex为1，表示在光标后元素的前面写入新的元素
-    console.log(cursorElement)
-
-    for (let i: number = 0; i < cursorElement.length; i++) {
-      if (!!cursorElement[i] && cursorElement[i].id) cursorIndex = i
     }
 
     // 写入新的元素

@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-21 11:15:30
+ * @LastEditTime: 2025-01-21 15:36:23
  * @FilePath: \webapp\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -12,6 +12,8 @@ import { IElementList } from '../../interface/IElementList'
 import { objectsEqualExcept } from '../../utils/objectsEqualExcept'
 import { generateRandomString } from '../../utils/generateMixed'
 import { excludeAttrFn } from '../../utils/index'
+import { forEach } from 'lodash'
+import { log } from 'console'
 
 export class ConvertToCanvasData {
   private editor: Editor
@@ -103,10 +105,40 @@ export class ConvertToCanvasData {
     return dataUrlList
   }
   public toSaveDatajson() {
-    let elementList: IElementList = this.editor.getElementList()
+    let elementList: IElementList = this.editor.getElementList(),
+      jsonList: { key: string; value: string | number; controlId: string }[] = []
+
     for (let key in elementList) {
-      console.log('车市：', elementList[key].elementList)
+      elementList[key].elementList.forEach((element: IElementList, index: number) => {
+        if (element.code != undefined && element.code != null && element.code != '') {
+          // 判断这个组件controlId数据是否存在
+          let exist = jsonList.findIndex((item) => item.controlId === element.controlId)
+          // 判断这个组件controlParentId父级数据是否存在
+          let exists = jsonList.findIndex((item) => item.controlId === element.controlParentId)
+          if (exist != -1) {
+            jsonList[exist].value += element.value
+          } else if (exists != -1) {
+            jsonList[exists].value += '${' + element.code + '}'
+            jsonList.push({
+              key: element.code,
+              value: element.value,
+              controlId: element.controlId,
+            })
+          } else {
+            //判断code是否存在,不存在：增加数据。存在:忽略此条数据
+            let existcode = jsonList.findIndex((item) => item.key === element.code)
+            if (existcode == -1) {
+              jsonList.push({
+                key: element.code,
+                value: element.value,
+                controlId: element.controlId,
+              })
+            }
+          }
+        }
+      })
     }
+    console.log(1111111111111, jsonList)
   }
   /**
    * 返回保存给后端所有的数据
@@ -122,13 +154,11 @@ export class ConvertToCanvasData {
         { key: 'sex', value: '男' },
         {
           key: 'chiefComplaint',
-          value: '五年前得过脑震荡，${chief} 经过半年的观察期也无复发。',
-          children: [
-            {
-              key: 'chief',
-              value: '经过3个月的治疗，当时已完全康复。',
-            },
-          ],
+          value: '经过${chief} 治疗',
+        },
+        {
+          key: 'chief',
+          value: '3个月',
         },
       ],
       baseImagList: this.getCanvasUrl(),
