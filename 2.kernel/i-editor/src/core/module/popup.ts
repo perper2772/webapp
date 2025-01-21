@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-03 13:48:44
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-20 14:39:39
+ * @LastEditTime: 2025-01-21 16:08:33
  * @FilePath: \webapp\2.kernel\i-editor\src\core\module\popup.ts
  * @Description: 下拉框、弹出框、侧边栏数据操作
  */
@@ -15,11 +15,6 @@ import EditorInstance from '../../editor/Index'
 // 修改弹出框数据
 export const alterpopUp = (value: IPopUp) => {
   Object.assign(popUp, value)
-}
-//侧边栏数据初始化
-export const initialCreation = (value: IsideConfigForm) => {
-  Object.assign(sideConfigForm, value)
-  initialization(value)
 }
 //插入编辑器
 export const initialization = (value: IsideConfigForm) => {
@@ -42,20 +37,20 @@ export const sideConfirmUp = () => {
 export const popUpConfirmed = () => {
   if (ElementType.DATE == popUp.elementType) {
     // 选择时间确定
-    initialCreation({
+    initialization({
       modelValue: true,
       data: { ...popUp.data, defaultValue: popUp.data.value },
       elementType: popUp.elementType,
     })
   } else if (ElementType.IMAGE == popUp.elementType || ElementType.SIGNATURE == popUp.elementType) {
     // 选择图片
-    initialCreation({
+    initialization({
       modelValue: true,
       data: { ...popUp.data },
       elementType: popUp.elementType,
     })
   } else {
-    initialCreation({
+    initialization({
       modelValue: false,
       data: {},
       elementType: popUp.elementType,
