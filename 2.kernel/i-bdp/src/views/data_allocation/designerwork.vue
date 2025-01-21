@@ -76,9 +76,7 @@
       })
   }
 
-  onMounted(() => {
-    queryById()
-  })
+  queryById()
 
   const generateFormConfig = (data) => {
     const list = {

@@ -19,6 +19,10 @@ export interface WidgetForm {
     event: any
     labelWidth: number
     labelPosition: string
+    saveApi: string
+    setDataFun: string
+    getDataApi: string
+    setInitDataFun: string
   }
 }
 
@@ -108,6 +112,10 @@ export const widgetForm: WidgetForm = {
     event: {},
     labelWidth: 100,
     labelPosition: 'right',
+    saveApi: '',
+    getDataApi: '',
+    setDataFun: '',
+    setInitDataFun: '',
   },
 }
 
@@ -443,8 +451,8 @@ export const basicComponents = [
       remote: false,
       options: [
         {
-          label: 'label',
-          value: 'value',
+          prop1: 'prop1',
+          prop2: 'prop2',
         },
       ],
       props: {
@@ -458,8 +466,9 @@ export const basicComponents = [
       required: false,
       placeholder: '',
       style: '',
-      fields: ['value', 'label'],
+      fields: ['prop1', 'prop2'],
       remoteFunc: null,
+      slotHeader: false,
       requestArgs: [
         {
           label: 'label',
@@ -468,8 +477,12 @@ export const basicComponents = [
       ],
       columns: [
         {
-          label: 'label',
-          prop: 'prop',
+          label: '列名1',
+          prop: 'prop1',
+        },
+        {
+          label: '列名2',
+          prop: 'prop2',
         },
       ],
       eventList: [

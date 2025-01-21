@@ -42,7 +42,7 @@
 
       <v-window v-model="uploadJsonVisible" title="导入JSON" :width="800">
         <el-alert type="info" title="JSON格式如下，直接复制生成的json覆盖此处代码点击确定即可" style="margin-bottom: 10px" />
-        <CodeEditor v-model:value="jsonEg" language="json" />
+        <CodeEditor :modelValue="jsonEg" language="json" />
         <template #footer>
           <el-button @click="() => (uploadJsonVisible = false)">取消</el-button>
           <el-button type="primary" @click="handleUploadJson">导入</el-button>
@@ -169,9 +169,7 @@
     setup() {
       const { proxy } = getCurrentInstance() as any
       const _this = proxy
-      onMounted(() => {
-        console.log(_this.$http)
-      })
+
       const state = reactive({
         element,
         codeType: CodeType,
@@ -216,8 +214,7 @@
 
       const handleGetData = () => {
         state.generateFormRef.getData().then((res: any) => {
-          console.log(res, 222222)
-          state.dataJsonTemplate = JSON.stringify(res, null, 2)
+          state.dataJsonTemplate = JSON.stringify(state.form, null, 2)
           state.dataJsonVisible = true
         })
       }
@@ -248,7 +245,8 @@
 
       const setJson = (json: WidgetForm) => {
         state.widgetForm.list = []
-        defaultsDeep(state.widgetForm, json)
+        // defaultsDeep(state.widgetForm, json)
+        state.widgetForm = JSON.parse(JSON.stringify(json))
         if (json.list.length) {
           state.widgetFormSelect = json.list[0]
         }

@@ -103,7 +103,6 @@
           </transition-group>
           <transition-group name="fade" tag="div" v-else>
             <template v-if="element.type === 'grid'">
-              grid
               <el-row
                 class="widget-col widget-view"
                 type="flex"
@@ -153,8 +152,7 @@
                 </div>
               </el-row>
             </template>
-            <template v-else
-              >ffff
+            <template v-else>
               <widgetFormItem
                 v-if="element.key"
                 :key="element.key"

@@ -70,7 +70,8 @@
       </el-form-item>
     </template>
     <template v-else>
-      <Draggable
+      <el-input type="textarea" v-model="staticData" placeholder=""></el-input>
+      <!-- <Draggable
         tag="ul"
         item-key="index"
         ghostClass="ghost"
@@ -91,11 +92,17 @@
         </template>
       </Draggable>
 
-      <el-button type="primary" @click="handleInsertOption">添加选项</el-button>
+      <el-button type="primary" @click="handleInsertOption">添加选项</el-button> -->
     </template>
   </el-form-item>
   <el-form-item label="是否分页">
     <el-radio-group v-model="module.options.pagination">
+      <el-radio-button :value="false">否</el-radio-button>
+      <el-radio-button :value="true">是</el-radio-button>
+    </el-radio-group>
+  </el-form-item>
+  <el-form-item label="自定义查询区域">
+    <el-radio-group v-model="module.options.slotHeader">
       <el-radio-button :value="false">否</el-radio-button>
       <el-radio-button :value="true">是</el-radio-button>
     </el-radio-group>
@@ -105,7 +112,6 @@
 <script lang="ts">
   import { defineComponent, getCurrentInstance, ref, computed } from 'vue'
   import Draggable from 'vuedraggable'
-  import merge from 'deepmerge'
   import SvgIcon from '../components/SvgIcon.vue'
 
   export default defineComponent({
@@ -166,6 +172,15 @@
         _this.module.options.requestArgs.splice(index, 1)
       }
 
+      const staticData = computed({
+        get() {
+          return JSON.stringify(_this.module.options.options)
+        },
+        set(newVal) {
+          _this.module.options.options = JSON.parse(newVal)
+        },
+      })
+
       return {
         handleColumnsRemove,
         handleInsertColumns,
@@ -173,6 +188,7 @@
         handleInsertOption,
         handleInparameterRemove,
         handleInparameterOption,
+        staticData,
       }
     },
   })

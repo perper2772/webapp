@@ -1,5 +1,5 @@
 <template>
-  <div class="v_combogrid_header_slot">
+  <div class="v_combogrid_header_slot" v-if="module.options.slotHeader">
     <nestedDraggable
       class="widget-col-item"
       item-key="key"

@@ -8,7 +8,6 @@
       :size="widgetForm.config.size"
       :label-position="widgetForm.config.labelPosition"
       :label-width="`${widgetForm.config.labelWidth}px`"
-      style="height: 600px"
       :hide-required-asterisk="widgetForm.config.hideRequiredAsterisk"
     >
       <template v-for="(element, index) of widgetForm.list" :key="element.model">
@@ -185,7 +184,6 @@
         state.widgetForm = (props.data && props.data) ?? element.widgetForm
         generateModel(state.widgetForm?.list ?? [])
         generateOptions(state.widgetForm?.list ?? [])
-        console.log(`formModelformModel->`, formModel.value)
       }
 
       watch(
