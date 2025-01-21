@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-01-20 17:52:27
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-01-21 11:15:30
  * @FilePath: \webapp\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -65,6 +65,7 @@ export class ConvertToCanvasData {
         body: [],
         footer: [],
       }
+
     for (let key in cloneElementList) {
       // 循环处理过来的字符
       for (let obj of elementList[key].elementList) {
@@ -101,11 +102,17 @@ export class ConvertToCanvasData {
     // console.log(document.body.appendChild(img))
     return dataUrlList
   }
-
+  public toSaveDatajson() {
+    let elementList: IElementList = this.editor.getElementList()
+    for (let key in elementList) {
+      console.log('车市：', elementList[key].elementList)
+    }
+  }
   /**
    * 返回保存给后端所有的数据
    */
   public saveData() {
+    this.toSaveDatajson()
     return {
       elementList: this.toSaveData(),
       editorOption: this.editor.getSize().getScaleEditorOption(),

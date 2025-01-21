@@ -1,8 +1,8 @@
 /*
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-10 11:16:16
- * @LastEditors: actor
- * @LastEditTime: 2025-01-20 14:32:11
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-01-21 11:58:55
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\ElasticArea.ts
  * @Description: 弹窗内容区默认数据
  */
@@ -30,6 +30,7 @@ const textInput: IElement = {
   controlType: CONTROL_TYPE.TYPE1, // 文本框类型， 1花括号， 2中括号
   editHandleType: '', // 操作的类型
   type: ElementType.INPUT,
+  controlId: '',
 }
 //下拉框初始化数据
 const textdropDownBox: IElement = {
@@ -50,6 +51,7 @@ const textdropDownBox: IElement = {
   controlType: CONTROL_TYPE.TYPE1,
   option: '', //选项
   type: ElementType.DROP_DOWN_BOX,
+  controlId: '',
 }
 //初始化日期数据
 const textdateInput: IElement = {
@@ -69,6 +71,7 @@ const textdateInput: IElement = {
   controlType: CONTROL_TYPE.TYPE1,
   type: ElementType.DROP_DOWN_BOX,
   value: '',
+  controlId: '',
 }
 //复选框初始化数据
 const textcheckInput: IElement = {
@@ -86,6 +89,7 @@ const textcheckInput: IElement = {
   controlType: CONTROL_TYPE.TYPE1,
   type: ElementType.DROP_DOWN_BOX,
   value: '',
+  controlId: '',
 }
 //单选框
 const textRadioInput: IElement = {
@@ -103,6 +107,7 @@ const textRadioInput: IElement = {
   controlType: CONTROL_TYPE.TYPE1,
   type: ElementType.DROP_DOWN_BOX,
   value: '',
+  controlId: '',
 }
 //图片
 const textImageInput: IElement = {
@@ -120,6 +125,7 @@ const textImageInput: IElement = {
   type: ElementType.IMAGE,
   url: '',
   value: '',
+  controlId: '',
 }
 //条形码
 const textBarCodeInput: IElement = {
@@ -131,6 +137,7 @@ const textBarCodeInput: IElement = {
   url: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHoAAAA4CAYAAAAyyeyDAAAAAXNSR0IArs4c6QAAAupJREFUeF7tnMttwzAMhp0BCmSJ3nLsLJ0jx47Qo+foLDnmVnSHAB0ghZyooRlaVP2orfjLpYn1oMWf/ElKQjdf5/O54vPwGtgA9MNj3CwQoNeBM0CvBGeAXjXQry8vzfo/DocqfA9/wyc+j23yWewbFRfHxD56Lvk8jtFypZwuWZZc+c6pcZ5cvd44r3wu9aS/az1JPWqddulY6kS/r8bI6hvHmDEaoG9GLg0XoIX349EXFtR60MyIRyuj0SEghyqh7kuolR+oW+QeMt6nYj8x2qAskrFbIksyduUYsu77yoasW5WAVnbslU9eO+XVNWGijr6Yihfb9Z6BtTdBHX3drGHD5JZJe0wjKxU2TAYYEFk3WXeLxtkCFVl2zoZI36TJG+e1exSpE0AdrwEaoO8OikjGBsRSz2O9djya8qq1j0x5pSjaOmwgRt/O/mUJadXnmoFkH21s7SONjjtjnEdzHv1rKNZ5qnUOy6EGhxqta0qpna++SZM3zmsnGSMZIxmTmwjSY7gc2L5kyVUirhK18iDOozmPbgxCMiXXfQ2jyKnfScZIxkjGSMa4123WzTkU2rfe9cZ57VA31A11Q90FUbc++eB3+RrgPx6Uj2HWCgA6S03ldwLo8jHMWgFAZ6mp/E4AXT6GWSsYBejv06l63++rz+OxJfR5t6ve6rp62m4r3Ue2hUGp9rnnD+839/qy0Ex0GhXoICcCK2VGoGJ7VFzf38Fw5pz/v+UPBTmMB+i6bvQYPDbXUFcPtKRuTc0pD8xV3FzzW6FjzvX18fBJPDrlIZrGJchSoVZ876L6OEfXeM/IhoaWqeVrR5gNaC04B8wumpSJ2VhUahlTyfIXD3TKADyvG6P9UeTPBrRHfbK8sjzJGz9Glv4XlhkqzwpdQ+QvhrqnBmpsxZc232KAlnE1ZsapzZJIPWNtqKxBfh+6lmNGybqHvgTjp9cAQE+v40VIAOhFwDD9SwD09DpehASAXgQM07/ED42zu7uTWhhnAAAAAElFTkSuQmCC',
   format: 'CODE128', //选择要使用的条形码类型
   value: '',
+  controlId: '',
   // backgroundColor: '#ddffff', //设置条形码的背景
   // color: '#333333', //设置条和文本的颜色。
 }
@@ -144,6 +151,7 @@ const textQrCodeInput: IElement = {
   url: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHoAAAA4CAYAAAAyyeyDAAAAAXNSR0IArs4c6QAAAupJREFUeF7tnMttwzAMhp0BCmSJ3nLsLJ0jx47Qo+foLDnmVnSHAB0ghZyooRlaVP2orfjLpYn1oMWf/ElKQjdf5/O54vPwGtgA9MNj3CwQoNeBM0CvBGeAXjXQry8vzfo/DocqfA9/wyc+j23yWewbFRfHxD56Lvk8jtFypZwuWZZc+c6pcZ5cvd44r3wu9aS/az1JPWqddulY6kS/r8bI6hvHmDEaoG9GLg0XoIX349EXFtR60MyIRyuj0SEghyqh7kuolR+oW+QeMt6nYj8x2qAskrFbIksyduUYsu77yoasW5WAVnbslU9eO+XVNWGijr6Yihfb9Z6BtTdBHX3drGHD5JZJe0wjKxU2TAYYEFk3WXeLxtkCFVl2zoZI36TJG+e1exSpE0AdrwEaoO8OikjGBsRSz2O9djya8qq1j0x5pSjaOmwgRt/O/mUJadXnmoFkH21s7SONjjtjnEdzHv1rKNZ5qnUOy6EGhxqta0qpna++SZM3zmsnGSMZIxmTmwjSY7gc2L5kyVUirhK18iDOozmPbgxCMiXXfQ2jyKnfScZIxkjGSMa4123WzTkU2rfe9cZ57VA31A11Q90FUbc++eB3+RrgPx6Uj2HWCgA6S03ldwLo8jHMWgFAZ6mp/E4AXT6GWSsYBejv06l63++rz+OxJfR5t6ve6rp62m4r3Ue2hUGp9rnnD+839/qy0Ex0GhXoICcCK2VGoGJ7VFzf38Fw5pz/v+UPBTmMB+i6bvQYPDbXUFcPtKRuTc0pD8xV3FzzW6FjzvX18fBJPDrlIZrGJchSoVZ876L6OEfXeM/IhoaWqeVrR5gNaC04B8wumpSJ2VhUahlTyfIXD3TKADyvG6P9UeTPBrRHfbK8sjzJGz9Glv4XlhkqzwpdQ+QvhrqnBmpsxZc232KAlnE1ZsapzZJIPWNtqKxBfh+6lmNGybqHvgTjp9cAQE+v40VIAOhFwDD9SwD09DpehASAXgQM07/ED42zu7uTWhhnAAAAAElFTkSuQmCC',
   format: 'CODE128', //选择要使用的条形码类型
   value: '',
+  controlId: '',
   // backgroundColor: '#ddffff', //设置条形码的背景
   // color: '#333333', //设置条和文本的颜色。
 }
@@ -157,6 +165,7 @@ const textSignatureInput: IElement = {
   format: '', //选择要使用的条形码类型
   value: '',
   controlType: CONTROL_TYPE.TYPE1,
+  controlId: '',
   // backgroundColor: '#ddffff', //设置条形码的背景
   // color: '#333333', //设置条和文本的颜色。
 }

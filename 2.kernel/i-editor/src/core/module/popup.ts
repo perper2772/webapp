@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-03 13:48:44
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-20 14:31:54
+ * @LastEditTime: 2025-01-20 14:39:39
  * @FilePath: \webapp\2.kernel\i-editor\src\core\module\popup.ts
  * @Description: 下拉框、弹出框、侧边栏数据操作
  */
@@ -33,10 +33,10 @@ export const sideConfigFormUp = (value: IsideConfigForm) => {
 }
 export const sideConfirmUp = () => {
   EditorInstance().getEditData().editElementArr(sideConfigForm.data)
-  sideConfigFormUp({
-    modelValue: false,
-    data: {},
-  })
+  // sideConfigFormUp({
+  //   modelValue: false,
+  //   data: {},
+  // })
 }
 // 弹出框确定
 export const popUpConfirmed = () => {
