@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-17 16:20:33
+ * @LastEditors: actor
+ * @LastEditTime: 2025-01-21 12:21:10
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -86,7 +86,7 @@ export class Draw {
         this.tableDraw.render(ctx, item, renderHeight, renderWidth, this)
       } else {
         // 绘制文字信息
-        lineSkew = this.drawText.render({ ctx, renderWidth, renderHeight, item, rowList, index, lineSkew })
+        if (!!item.value) lineSkew = this.drawText.render({ ctx, renderWidth, renderHeight, item, rowList, index, lineSkew })
       }
       // 更新当前行绘制到的宽度
       renderWidth += item.metrics.width
