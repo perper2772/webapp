@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-13 15:40:25
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-20 14:29:11
+ * @LastEditTime: 2025-01-20 18:20:10
  * @FilePath: \webapp\2.kernel\i-editor\src\components\broadside\broadside.vue
  * @Description: 侧边编辑栏
 -->
@@ -15,17 +15,17 @@
           clearable
           @clear="
             () => {
-              state.special.code = ''
+              props.sideConfig.data.code = ''
             }
           "
-          v-model="state.special.code"
+          v-model="props.sideConfig.data.code"
           :data="state.Metadata"
           :render-after-expand="false"
           :props="{ label: 'name', value: 'en', children: 'childList' }"
         />
       </el-form-item>
-      <el-form-item label="关联标识" v-if="props.sideConfig.data.relevancyCode !== undefined">
-        <el-input v-model="props.sideConfig.data.relevancyCode" clearable />
+      <el-form-item label="关联标识" v-if="props.sideConfig.data.code !== undefined">
+        <el-input :disabled="props.sideConfig.data.code != ''" v-model="props.sideConfig.data.code" clearable />
       </el-form-item>
       <el-form-item label="描述值" v-if="props.sideConfig.data.placeholder !== undefined">
         <el-input v-model="props.sideConfig.data.placeholder" clearable />
@@ -56,7 +56,10 @@
           <el-option v-for="item in state.textFormat" :key="item.value" :value="item.value" :label="item.label"></el-option>
         </el-select>
       </el-form-item>
-      <el-form-item label="文本框类型" v-if="props.sideConfig.data.controlType !== undefined">
+      <el-form-item
+        label="文本框类型"
+        v-if="props.sideConfig.data.controlType !== undefined && props.sideConfig.data.type == ElementType.INPUT"
+      >
         <el-radio-group v-model="props.sideConfig.data.controlType">
           <el-radio v-for="item in state.options" :key="item.value" :value="item.value">{{ item.label }}</el-radio>
         </el-radio-group>
@@ -166,7 +169,7 @@
 </template>
 
 <script setup lang="ts">
-  import { nextTick, Ref, ref, watch, defineAsyncComponent, reactive, defineProps } from 'vue'
+  import { nextTick, Ref, ref, watch, defineAsyncComponent, reactive, defineProps, onMounted } from 'vue'
   import {
     textInputOptions,
     textFormat,

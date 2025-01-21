@@ -1,13 +1,14 @@
 /*
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 14:39:07
- * @LastEditors: actor
- * @LastEditTime: 2025-01-21 10:25:45
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-01-21 14:19:40
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\mousedown.ts
  * @Description: 鼠标按下事件，用于鼠标按下时触发
  */
 import { CanvasEvent } from '../CanvasEvent'
 import { EventType } from '../../../dataset/enum/EventType'
+import { sideConfigFormUp } from '../../../core/module/popup'
 /**
  * 处理鼠标按下事件
  *
@@ -39,6 +40,19 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
       })
     } else {
       editorCursor.style.display = 'none'
+    }
+    let curElmentArr = editor.getCursorElement()
+    if (curElmentArr[0].type == curElmentArr[1].type && curElmentArr[0].controlId) {
+      //点击文本框
+      sideConfigFormUp({
+        modelValue: true,
+        data: { ...curElmentArr[0] },
+      })
+    } else {
+      sideConfigFormUp({
+        modelValue: false,
+        data: {},
+      })
     }
   } else if (evt.button === 1) {
     console.log('鼠标中键按下')

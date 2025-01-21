@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-20 14:11:26
+ * @LastEditTime: 2025-01-21 14:17:14
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -13,7 +13,7 @@ import { ElementType } from '../../dataset/enum/ElementType'
 import { EventType } from '../../dataset/enum/EventType'
 import { generateRandomString } from '../../utils/generateMixed'
 import { excludeAttrFn } from '../../utils/index'
-
+import { CONTROL_TYPE, CONTROL_SYMBOL } from '../../dataset/constant/Common'
 export class EditData {
   private editor: Editor
   constructor(editor: Editor) {
@@ -22,11 +22,125 @@ export class EditData {
   /**
    *  @param payload 查询elementArr数组中controlId与payload相同的元素，有相同数据，则替换，没有相同数据，则插入
    */
-  public editElementArr(payload: IElement[]) {
+  public editElementArr(payload: IElement) {
     let editor: Editor = this.editor,
       editorZone: string = editor.getEditorZone(),
       elementList: IElementList = editor.getElementList(),
       elementArr: IElement[] = elementList[editorZone].elementList!,
-      cursorElement: IElement[] = editor.getCursorElement()
+      cursorElement: IElement[] = editor.getCursorElement(),
+      controlType: number = payload.controlType!,
+      newElement: IElement[] = []
+    // 遍历数组，查找是否有相同数据
+    elementArr.forEach((element, index) => {
+      if (element.controlId === payload.controlId) {
+        // 判断是否有文本框类型
+        if (!!controlType && payload.type === ElementType.INPUT) {
+          // 判断是否是同一种文本框类型
+          if (controlType == elementArr[index].controlType) {
+            // 替换匹配到的元素
+            elementArr[index] = { ...payload, value: elementArr[index].value, id: elementArr[index].id }
+          } else {
+            //改变文本框类型
+            if (
+              elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_1[0] ||
+              elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_2[0]
+            ) {
+              elementArr[index].value =
+                elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_1[0]
+                  ? CONTROL_SYMBOL.CONTROL_TYPE_2[0]
+                  : CONTROL_SYMBOL.CONTROL_TYPE_1[0]
+              elementArr[index].controlType = payload.controlType
+            } else if (
+              elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_1[1] ||
+              elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_2[1]
+            ) {
+              elementArr[index].value =
+                elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_1[1]
+                  ? CONTROL_SYMBOL.CONTROL_TYPE_2[1]
+                  : CONTROL_SYMBOL.CONTROL_TYPE_1[1]
+              elementArr[index].controlType = payload.controlType
+            } else {
+              elementArr[index] = { ...payload, value: elementArr[index].value, id: elementArr[index].id }
+            }
+          }
+        } else {
+          // 日期改变处理，未完成后面开发
+          // if (payload.type == ElementType.DROP_DOWN_BOX && elementArr[index].format != payload.format) {
+          //     let dateValue = "" as string | undefined;
+          //     dateValue = elementArr[index].value = this.formatDate(payload.defaultValue, payload.format || "yyyy-MM-dd HH:mm:ss")
+          //     if (dateValue) {
+          //         // 循环默认值
+          //         for (let index = 0; index < dateValue.length; index++) {
+          //             // 循环插入多个元素
+          //             newElement.push({
+          //                 ...payload,
+          //                 value: dateValue[index],
+          //             })
+          //         }
+          //     }
+          // }
+
+          elementArr[index] = { ...payload, value: elementArr[index].value, id: elementArr[index].id }
+        }
+      }
+    })
+
+    editor.render({
+      isSetCursor: true,
+      isCompute: true,
+    })
+  }
+  //时间格式处理
+  public formatDate(value: string | number | undefined, format: string) {
+    if (value && format) {
+      let date = new Date(value)
+      const o = {
+        'M+': date.getMonth() + 1, // 月份
+        'd+': date.getDate(), // 日
+        'H+': date.getHours(), // 小时
+        'm+': date.getMinutes(), // 分
+        's+': date.getSeconds(), // 秒
+        'q+': Math.floor((date.getMonth() + 3) / 3), // 季度
+        S: date.getMilliseconds(), // 毫秒
+      } as const
+
+      const yearMatch = format.match(/(y+)/)
+      if (yearMatch) {
+        format = format.replace(yearMatch[0], (date.getFullYear() + '').substr(4 - yearMatch[0].length))
+      }
+      Object.entries(o).forEach(([key, value]) => {
+        const match = format.match(new RegExp(`(${key})`))
+        if (match) {
+          format = format.replace(match[0], match[0].length === 1 ? value.toString() : ('00' + value).slice(-2))
+        }
+      })
+
+      // 添加对中文格式的支持
+      const chineseFormatMap = {
+        年: 'YYYY',
+        月: 'MM',
+        日: 'DD',
+        时: 'HH',
+        分: 'mm',
+        秒: 'ss',
+      }
+
+      Object.entries(chineseFormatMap).forEach(([chineseKey, regexKey]) => {
+        const match = format.match(new RegExp(`(${chineseKey})`))
+        if (match) {
+          const regex = new RegExp(`(${regexKey})`)
+          const regexMatch = format.match(regex)
+          if (regexMatch) {
+            format = format.replace(
+              match[0],
+              regexMatch[0].length === 1
+                ? o[regexKey as keyof typeof o].toString()
+                : ('00' + o[regexKey as keyof typeof o]).slice(-2)
+            )
+          }
+        }
+      })
+      return format
+    }
   }
 }

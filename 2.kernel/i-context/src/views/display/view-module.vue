@@ -150,6 +150,7 @@
                 <el-radio-group v-model="state.Module_Form.modType">
                   <el-radio label="vue">VUE组件</el-radio>
                   <el-radio label="url">外部地址</el-radio>
+                  <el-radio label="vform">动态表单</el-radio>
                 </el-radio-group>
               </el-form-item>
               <el-form-item label="组件编码" prop="modCode">
@@ -167,11 +168,23 @@
                 </el-input>
               </el-form-item>
               <el-form-item label="组件路径" prop="modPath">
-                <el-input v-model="state.Module_Form.modPath">
+                <el-input v-model="state.Module_Form.modPath" v-if="state.Module_Form.modType !== 'vform'">
                   <template #suffix>
                     <v-title :value="'el#edit'" />
                   </template>
                 </el-input>
+                <v-select
+                  v-else
+                  v-model="state.Module_Form.modPath"
+                  v-model:inputlabel="state.Module_Form.modPathName"
+                  :url="pageUrl"
+                  code="id"
+                  label="name"
+                  :params="{
+                    pageNum: 1,
+                    pageSize: 15,
+                  }"
+                />
               </el-form-item>
               <el-form-item label="生效状态" prop="modState">
                 <el-switch
@@ -202,6 +215,8 @@
 
   const { proxy } = getCurrentInstance()
   const _this = proxy
+
+  const pageUrl = APP_GLOBAL.API['FORM_URL']['dynamicMetadataGetDynamicFormsMetadataPage']
 
   const appform = ref(null)
   const moduleForm = ref(null)

@@ -9,7 +9,8 @@
         <span>{{ state.data.label }}</span>
       </div>
       <div class="cover-all">
-        <template v-if="state.data.appCode && state.data.appCode.indexOf('kernel--') !== -1">
+        <displayForm v-if="state.data.modType === 'vform' || !/\.vue$/.test(state.path)" :formId="state.path" />
+        <template v-else-if="state.data.appCode && state.data.appCode.indexOf('kernel--') !== -1">
           <component v-if="state.component" :is="state.component"></component>
           <iframe v-else style="border: none" width="100%" height="100%" v-bind:src="state.path"></iframe>
         </template>
@@ -54,6 +55,7 @@
   import { VIcon } from '@e-hit/shared--modules'
   import microApp from '@micro-zoe/micro-app'
   import { ElMessage } from 'element-plus'
+  import { displayForm } from '@e-hit/shared--i-designer'
   import {
     MA_SET_DATA,
     MA_SET_NAV,

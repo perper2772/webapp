@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-20 14:33:40
+ * @LastEditTime: 2025-01-21 14:15:42
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -95,6 +95,8 @@ export class InsertNewData {
     // 找到光标之间前后存在id的元素
     // cursorIndex为0，表示在光标前元素的后面写入新的元素
     // cursorIndex为1，表示在光标后元素的前面写入新的元素
+    console.log(cursorElement)
+
     for (let i: number = 0; i < cursorElement.length; i++) {
       if (!!cursorElement[i] && cursorElement[i].id) cursorIndex = i
     }
@@ -107,7 +109,6 @@ export class InsertNewData {
     } else {
       elementArr = [...newElement]
     }
-    console.log(elementArr, 666666666)
 
     // 设置光标前后的元素
     editor.setCursorElement([newElement[newElement.length - 1], cursorElement[1]])
