@@ -4,7 +4,6 @@
       <component :is="component" :module="element" :list="list"></component>
     </el-form-item>
 
-    <div class="widget-view-mask"></div>
     <div class="widget-view-action" v-if="selectWidget?.key === element.key">
       <SvgIcon iconClass="DocumentCopy" @click.stop="$emit('copy')" />
       <SvgIcon iconClass="delete" @click.stop="$emit('delete')" />
@@ -30,7 +29,6 @@
     props: {
       config: {
         type: Object as PropType<WidgetForm['config']>,
-        required: true,
       },
       element: {
         type: Object,

@@ -265,7 +265,7 @@ APP_GLOBAL.API = {
 
     'login-out': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysUser/loginOut', // 登出
     'user-role-query': APP_GLOBAL.CONFIG.BASE_URL + '/system/sysUser/getRoleList', // 查询当前用户角色列表
-    'user-role-login': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysUser/login', // 切换用户登录
+    'user-role-login': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/sysUser/changeDeptLogin', // 切换用户登录
 
     //系统参数
     'parameter-type-list': APP_GLOBAL.CONFIG.BASE_URL + '/parameterOptionTemplate/getParameterOptionTemplateParameterTypeList',

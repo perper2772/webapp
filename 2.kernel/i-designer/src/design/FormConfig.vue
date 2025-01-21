@@ -75,6 +75,19 @@
           <el-table-column prop="function" label="脚本" min-width="120" show-overflow-tooltip />
         </el-table>
       </el-form-item>
+      <h4>设置表单数据交互</h4>
+      <el-form-item label="获取数据接口">
+        <el-input v-model="config.getDataApi" />
+      </el-form-item>
+      <el-form-item label="获取数据处理">
+        <el-input v-model="config.setInitDataFun" type="textarea" :rows="4" />
+      </el-form-item>
+      <el-form-item label="保存数据接口">
+        <el-input v-model="config.saveApi" />
+      </el-form-item>
+      <el-form-item label="保存数据处理">
+        <el-input v-model="config.setDataFun" type="textarea" :rows="4" />
+      </el-form-item>
     </el-form>
     <el-dialog v-model="scriptVisible" title="脚本" :width="800">
       <div>
@@ -192,7 +205,7 @@
             data.value.styleSize.height = 297 + 'mm'
         }
       }
-      watch(data, () => context.emit('update:config', data))
+      // watch(data, () => context.emit('update:config', data))
 
       return {
         data,

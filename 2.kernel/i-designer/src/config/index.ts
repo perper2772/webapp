@@ -19,6 +19,10 @@ export interface WidgetForm {
     event: any
     labelWidth: number
     labelPosition: string
+    saveApi: string
+    setDataFun: string
+    getDataApi: string
+    setInitDataFun: string
   }
 }
 
@@ -108,6 +112,10 @@ export const widgetForm: WidgetForm = {
     event: {},
     labelWidth: 100,
     labelPosition: 'right',
+    saveApi: '',
+    getDataApi: '',
+    setDataFun: '',
+    setInitDataFun: '',
   },
 }
 
@@ -443,6 +451,59 @@ export const basicComponents = [
       remote: false,
       options: [
         {
+          prop1: 'prop1',
+          prop2: 'prop2',
+        },
+      ],
+      props: {
+        value: 'value',
+        label: 'label',
+      },
+      disabled: false,
+      pagination: false,
+      rules,
+      event: {},
+      required: false,
+      placeholder: '',
+      style: '',
+      fields: ['prop1', 'prop2'],
+      remoteFunc: null,
+      slotHeader: false,
+      requestArgs: [
+        {
+          label: 'label',
+          value: 'value',
+        },
+      ],
+      columns: [
+        {
+          label: '列名1',
+          prop: 'prop1',
+        },
+        {
+          label: '列名2',
+          prop: 'prop2',
+        },
+      ],
+      eventList: [
+        { type: 'focus', function: '' },
+        { type: 'change', function: '' },
+        { type: 'blur', function: '' },
+        { type: 'rowDblclick', function: '' },
+      ],
+      elements: [],
+    },
+  },
+  {
+    label: '表格',
+    type: 'v_table',
+    modulePath: 'v_table.vue',
+    options: {
+      defaultValue: '',
+      showLabel: false,
+      inputlabel: '',
+      data: [
+        {
           label: 'label',
           value: 'value',
         },
@@ -452,7 +513,6 @@ export const basicComponents = [
         label: 'label',
       },
       disabled: false,
-      pagination: false,
       pagination: false,
       rules,
       event: {},
