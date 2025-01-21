@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-20 18:39:59
+ * @LastEditTime: 2025-01-21 10:26:37
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -67,10 +67,21 @@ export class Cursor {
     if (!!evtType) {
       if (!rowList || rowList.length == 0) return
 
+      // 当前行索引
       let curIndex: number = 0
 
       // 鼠标按下, 点击，双击
       if (evtType == EventType.MOUSE_DOWN || evtType == EventType.CLICK || evtType == EventType.DB_CLICK) {
+        // 初始化鼠标按下, 点击，双击，此时鼠标触发的位置是否有超过指定的编辑器区域
+        if (
+          (zone === EditorZone.HEADER && y > pos.bodyOffsetY) ||
+          (zone === EditorZone.BODY && (y < pos.bodyOffsetY || y > pos.footerOffsetY)) ||
+          (zone === EditorZone.FOOTER && y < pos.footerOffsetY)
+        ) {
+          return
+        }
+        console.log(55555555555)
+
         // 根据鼠标按下Y轴的位置确定在哪一行
         for (let i: number = 0; i < rowList.length; i++) {
           let itemRow: IRowList = rowList[i],
@@ -317,23 +328,27 @@ export class Cursor {
   /**
    * 设置鼠标的位置
    */
-  public setCursor(payload: any) {
+  public setCursor(payload?: any) {
     let editor: any = this.editor,
       container: HTMLDivElement = editor.getContainerParentNode(),
       editorCursor: any = container.querySelector('.editor-cursor'),
       textareaEl: HTMLTextAreaElement | null = container.querySelector('.editor-textarea')
     console.log('设置鼠标的位置:   ', payload)
     if (!!editorCursor) {
-      editorCursor.style.display = 'block'
-      editorCursor.style.top = payload.y + 'px'
-      editorCursor.style.left = payload.x + 'px'
-      editorCursor.style.height = payload.h + 'px'
-    }
-    if (!!textareaEl) {
-      textareaEl.style.top = payload.y + payload.h / 2 + 'px'
-      textareaEl.style.left = payload.x + 'px'
-      textareaEl.value = ''
-      textareaEl.focus()
+      if (!!payload && Object.keys(payload).length > 0) {
+        editorCursor.style.display = 'block'
+        editorCursor.style.top = payload.y + 'px'
+        editorCursor.style.left = payload.x + 'px'
+        editorCursor.style.height = payload.h + 'px'
+        if (!!textareaEl) {
+          textareaEl.style.top = payload.y + payload.h / 2 + 'px'
+          textareaEl.style.left = payload.x + 'px'
+          textareaEl.value = ''
+          textareaEl.focus()
+        }
+      } else {
+        editorCursor.style.display = 'none'
+      }
     }
   }
 
