@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-19 09:59:09
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-21 10:36:12
+ * @LastEditTime: 2025-01-21 17:55:40
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\Keydown.ts
  * @Description: 按键监听
  */
@@ -81,6 +81,7 @@ export class Keydown {
       evt.preventDefault() // 阻止默认行为
     } else if (this.isMod(evt) && evt.key === 's') {
       //保存 ctrl + s
+      evt.preventDefault()
       console.log('点击了保存键', evt)
     } else if (evt.key === 'Escape') {
       //阻止浏览器默认行为
