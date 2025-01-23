@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-21 14:17:14
+ * @LastEditTime: 2025-01-22 11:36:41
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -31,14 +31,21 @@ export class EditData {
       controlType: number = payload.controlType!,
       newElement: IElement[] = []
     // 遍历数组，查找是否有相同数据
-    elementArr.forEach((element, index) => {
-      if (element.controlId === payload.controlId) {
+    for (let index = 0; index < elementArr.length; index++) {
+      if (elementArr[index].controlId === payload.controlId) {
         // 判断是否有文本框类型
         if (!!controlType && payload.type === ElementType.INPUT) {
           // 判断是否是同一种文本框类型
           if (controlType == elementArr[index].controlType) {
-            // 替换匹配到的元素
-            elementArr[index] = { ...payload, value: elementArr[index].value, id: elementArr[index].id }
+            if (
+              elementArr[index].value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] &&
+              elementArr[index].value != CONTROL_SYMBOL.CONTROL_TYPE_2[0] &&
+              elementArr[index].value != CONTROL_SYMBOL.CONTROL_TYPE_1[1] &&
+              elementArr[index].value != CONTROL_SYMBOL.CONTROL_TYPE_2[1]
+            ) {
+              // 替换匹配到的元素
+              elementArr[index] = { ...payload, value: elementArr[index].value, id: elementArr[index].id }
+            }
           } else {
             //改变文本框类型
             if (
@@ -64,27 +71,26 @@ export class EditData {
             }
           }
         } else {
-          // 日期改变处理，未完成后面开发
-          // if (payload.type == ElementType.DROP_DOWN_BOX && elementArr[index].format != payload.format) {
-          //     let dateValue = "" as string | undefined;
-          //     dateValue = elementArr[index].value = this.formatDate(payload.defaultValue, payload.format || "yyyy-MM-dd HH:mm:ss")
-          //     if (dateValue) {
-          //         // 循环默认值
-          //         for (let index = 0; index < dateValue.length; index++) {
-          //             // 循环插入多个元素
-          //             newElement.push({
-          //                 ...payload,
-          //                 value: dateValue[index],
-          //             })
-          //         }
-          //     }
-          // }
-
-          elementArr[index] = { ...payload, value: elementArr[index].value, id: elementArr[index].id }
+          if (payload.type == ElementType.DROP_DOWN_BOX && elementArr[index].format != payload.format) {
+            if (elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_1[0]) {
+              elementArr[index].format = payload.format
+            } else if (elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_1[1]) {
+              elementArr[index].format = payload.format
+              let defaultValue = this.formatDate(payload.defaultValue, payload.format || 'yyyy-MM-dd HH:mm:ss') as string
+              for (let i = 0; i < defaultValue.length; i++) {
+                elementArr.splice(index, 0, { ...payload, value: defaultValue[i] })
+                index = index + 1
+              }
+            } else {
+              elementArr.splice(index, 1)
+              index = index - 1
+            }
+          } else {
+            elementArr[index] = { ...payload, value: elementArr[index].value, id: elementArr[index].id }
+          }
         }
       }
-    })
-
+    }
     editor.render({
       isSetCursor: true,
       isComputeElment: true,

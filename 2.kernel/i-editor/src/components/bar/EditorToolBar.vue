@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-17 16:46:54
+ * @LastEditTime: 2025-01-22 10:06:12
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -192,6 +192,7 @@
   const DropDownBox = defineAsyncComponent(() => import('../popUpBox/DropDownBox.vue'))
   const Tooltip = defineAsyncComponent(() => import('../popUpBox/Tooltip.vue'))
   import { popUp } from '../../dataset/constant/PopupData'
+  import EditorInstance from '../../editor/Index'
   import { alterpopUp, popUpConfirmed, initialization, dataRecovery } from '../../core/module/popup'
   // 数据初始化
   let toolBarJson: Ref<any> = ref(editorToolBarJson),
@@ -376,6 +377,7 @@
   }
   // 图片转换base64
   const handleFileChange = (event: any) => {
+    const innerWidth: number = EditorInstance().getSize().getInnerWidth()
     //图片流转Base64
     const file = event.target.files[0]
     const reader = new FileReader()
@@ -384,8 +386,8 @@
       // 创建 Image 对象
       const img = new Image()
       img.onload = () => {
-        const width = img.width
-        const height = img.height
+        const width = img.width > innerWidth ? innerWidth : img.width
+        const height = img.height * (width / img.width)
         // 在这里可以对 base64Data 和尺寸进行进一步处理
         state.PopUp.data.width = width
         state.PopUp.data.height = height
