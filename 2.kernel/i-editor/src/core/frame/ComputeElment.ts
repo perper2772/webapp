@@ -3,13 +3,13 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-23 09:25:30
+ * @LastEditTime: 2025-01-23 11:10:47
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeElment.ts
  * @Description: 计算文本信息每一行的数据
  */
 import Editor from '../Editor'
 import { Size } from './Size'
-import { IElement, IMetrics, IElementList } from '../../interface/IElementList'
+import { IElement, IMetrics } from '../../interface/IElementList'
 import { ElementType } from '../../dataset/enum/ElementType'
 import { WRAP, INHERIT_STYLE, CONTROL_SYMBOL } from '../../dataset/constant/Common'
 import { excludeAttrFn } from '../../utils/index'
