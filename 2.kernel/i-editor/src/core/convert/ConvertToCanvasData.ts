@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-23 11:19:44
+ * @LastEditTime: 2025-01-23 14:21:37
  * @FilePath: \webapp\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -164,7 +164,7 @@ export class ConvertToCanvasData {
         }
       })
     }
-    console.log('json数据', jsonList)
+    // this.editor.setJson(jsonList) // 修改editor-json数据
     return jsonList
   }
   /**
