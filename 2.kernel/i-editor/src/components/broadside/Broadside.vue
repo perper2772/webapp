@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-13 15:40:25
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-22 18:35:59
+ * @LastEditTime: 2025-01-23 10:30:46
  * @FilePath: \webapp\2.kernel\i-editor\src\components\broadside\broadside.vue
  * @Description: 侧边编辑栏
 -->
@@ -16,17 +16,18 @@
           clearable
           @clear="
             () => {
-              props.sideConfig.data.code = ''
+              state.special.code = ''
             }
           "
-          v-model="props.sideConfig.data.code"
+          v-model="state.special.code"
           :data="state.Metadata"
+          @change="codeChange"
           :render-after-expand="false"
           :props="{ label: 'name', value: 'en', children: 'childList' }"
         />
       </el-form-item>
       <el-form-item label="关联标识" v-if="props.sideConfig.data.code !== undefined">
-        <el-input :disabled="isCodeValid" v-model="props.sideConfig.data.code" clearable />
+        <el-input @change="inputCodeChange" :disabled="state.special.code != ''" v-model="props.sideConfig.data.code" clearable />
       </el-form-item>
       <el-form-item label="描述值" v-if="props.sideConfig.data.placeholder !== undefined">
         <el-input v-model="props.sideConfig.data.placeholder" clearable />
@@ -205,21 +206,22 @@
       code: '',
     },
   })
-  // watch(
-  //   () => isCodeValid,
-  //   (newValue, oldValue) => {
-  //     if (newValue) {
-  //       state.special.code = props.sideConfig.data.code;
-  //     }
-  //   },
-  //   {
-  //     deep: true,
-  //   }
-  // );
-  const isCodeValid = computed(() => {
+  watch(
+    () => props.sideConfig.data.controlId,
+    (newValue, oldValue) => {
+      if (isCodeValid()) {
+        state.special.code = props.sideConfig.data.code
+      } else {
+        state.special.code = ''
+      }
+    },
+    {
+      deep: true,
+    }
+  )
+  const isCodeValid = () => {
     const selectedCode = props.sideConfig.data.code
     if (!selectedCode) return false // 如果没有选中值，则认为是有效的
-
     // 递归查找 Metadata 中是否存在 selectedCode
     const findInTree = (data: any[], value: string): boolean => {
       for (const item of data) {
@@ -232,7 +234,19 @@
     }
 
     return findInTree(state.Metadata, selectedCode)
-  })
+  }
+  const inputCodeChange = () => {
+    if (isCodeValid()) {
+      state.special.code = props.sideConfig.data.code
+    }
+  }
+  const codeChange = (value: string) => {
+    if (value) {
+      props.sideConfig.data.code = value
+    } else {
+      props.sideConfig.data.code = ''
+    }
+  }
   // 展示颜色选择器
   const colorShow = (event: any, color: string) => {
     state.currentColor = color
