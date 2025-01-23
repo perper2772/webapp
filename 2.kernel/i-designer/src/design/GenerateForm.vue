@@ -61,8 +61,8 @@
 <script lang="ts">
   import { computed, defineComponent, onMounted, reactive, toRefs, watch, nextTick, provide } from 'vue'
   import { ElMessage } from 'element-plus'
-  import generateFormItem from './GenerateFormItem.vue'
-  import widgetFormItem from './GenerateFormItem.vue'
+  import generateFormItem from './generateFormItem.vue'
+  import widgetFormItem from './generateFormItem.vue'
   import * as element from '../config'
   import '../styles/index.scss'
   export default defineComponent({

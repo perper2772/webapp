@@ -176,7 +176,7 @@
   import { defineComponent, nextTick, PropType } from 'vue'
   import Draggable from 'vuedraggable'
   import { v4 } from 'uuid'
-  import widgetFormItem from './WidgetFormItem.vue'
+  import widgetFormItem from './widgetFormItem.vue'
   import SvgIcon from '../components/SvgIcon.vue'
   import { WidgetForm } from '../config'
   import nestedDraggable from '../components/nestedDraggable.vue'

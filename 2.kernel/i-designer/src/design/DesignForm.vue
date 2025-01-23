@@ -33,7 +33,7 @@
               </el-header>
               <el-main class="config-content">
                 <ElWidgetConfig v-show="configTab === 'widget'" v-model:select="widgetFormSelect" :list="widgetForm.list" />
-                <ElFormConfig v-show="configTab === 'form'" v-model:config="widgetForm.config" />
+                <formConfig v-show="configTab === 'form'" v-model:config="widgetForm.config" />
               </el-main>
             </el-container>
           </el-aside>
@@ -94,10 +94,10 @@
   import CodeEditor from '../components/CodeEditor.vue'
   import ComponentGroup from '../components/ComponentGroup.vue'
   import ElCustomHeader from './CustomHeader.vue'
-  import ElWidgetForm from './WidgetForm.vue'
-  import generateForm from './GenerateForm.vue'
-  import ElWidgetConfig from './WidgetConfig.vue'
-  import ElFormConfig from './FormConfig.vue'
+  import ElWidgetForm from './widgetForm.vue'
+  import generateForm from './generateForm.vue'
+  import ElWidgetConfig from './widgetConfig.vue'
+  import formConfig from './formConfig.vue'
   import * as element from '../config'
   import { copy } from '../utils'
   import generateCode, { CodeType } from '../utils/generateCode'
@@ -113,7 +113,7 @@
       ElWidgetForm,
       generateForm,
       ElWidgetConfig,
-      ElFormConfig,
+      formConfig,
     },
     props: {
       preview: {

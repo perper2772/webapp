@@ -25,7 +25,7 @@
 
 <script setup>
   import { reactive, ref, getCurrentInstance, onMounted, nextTick } from 'vue'
-  import designForm from '../../../../i-designer/src/design/DesignForm.vue'
+  import { designForm } from '@e-hit/shared--i-designer'
 
   import { GET_LOGON, message } from '@e-hit/shared--utils'
 
