@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-23 11:24:00
+ * @LastEditTime: 2025-01-23 14:46:27
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -35,7 +35,6 @@ export default class Editor {
   private container: HTMLElement
   private editorZone: string
   private elementList: IElementList
-  private json: any
   private editorOption: IEditorOption
   private pageCanvasList: HTMLCanvasElement[]
   private ctxCanvasList: CanvasRenderingContext2D[]
@@ -75,7 +74,6 @@ export default class Editor {
     this.container = container // 加载canvas画布的容器
     this.editorZone = EditorZone.BODY // 当前可操作编辑的区域
     this.elementList = new ConvertToCanvasData(this).toCanvasData(data.elementList!) // 把传入的数据处理成绘图的数据格式
-    this.json = [] // 文书对应的json数据
     this.editorOption = data.editorOption! // 所有canvas编辑器的配置项
     this.pageCanvasList = [] // 所有canvas画布元素列表
     this.ctxCanvasList = [] // canvas画布上下文对象列表
@@ -124,12 +122,6 @@ export default class Editor {
    */
   public getInitialData(): any {
     return this.initialData
-  }
-  /**
-   * 返回文书的json数据
-   */
-  public getJson(): any {
-    return this.json
   }
   /**
    * 返回容纳编辑器canvas节点
@@ -321,12 +313,6 @@ export default class Editor {
   /**
    * @param 设置当前编辑器所有的属性或者方法
    */
-  /**
-   * 返回文书的json数据
-   */
-  public setJson(val: any) {
-    this.json = val
-  }
   /**
    * 设置鼠标光标前后的元素
    * */
@@ -527,15 +513,6 @@ export default class Editor {
       evtType
       // isPagingMode
     )
-
-    // 初始化的时候把json数据存起来
-    if (isInit) {
-      let jsonArr: any = []
-      for (let itemTmpl of this.initialData) {
-        jsonArr.push(!!itemTmpl && !!itemTmpl.json && itemTmpl.json.length > 0 ? itemTmpl.json : [])
-      }
-      this.setJson(jsonArr)
-    }
 
     // 处理页眉，正文，页脚的数据
     if (isComputeElment || isComputeRowAndPage) {

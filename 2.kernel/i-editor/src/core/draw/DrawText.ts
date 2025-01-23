@@ -3,11 +3,13 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-20 14:15:30
+ * @LastEditTime: 2025-01-23 14:35:30
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawText.ts
  * @Description: 绘制文字信息
  */
 import Editor from '../Editor'
+import { CONTROL_SYMBOL } from '../../dataset/constant/Common'
+
 export class DrawText {
   private editor: Editor
   constructor(editor: Editor) {
@@ -28,8 +30,11 @@ export class DrawText {
    */
   public render(flag: any) {
     // 初始化数据
-    let { defaultFontColor, controlBackGroundColor } = this.editor.getSize().getScaleEditorOption(),
-      { ctx, renderWidth, renderHeight, item, rowList, index, lineSkew = false } = flag
+    let { defaultFontColor, controlBackGroundColor, controlColor } = this.editor.getSize().getScaleEditorOption(),
+      { ctx, renderWidth, renderHeight, item, rowList, index, lineSkew = false } = flag,
+      isControlSymbol: boolean =
+        item.controlId &&
+        (CONTROL_SYMBOL.CONTROL_TYPE_1.includes(item.value) || CONTROL_SYMBOL.CONTROL_TYPE_2.includes(item.value))
 
     ctx.save()
 
@@ -53,8 +58,9 @@ export class DrawText {
     }
 
     // 渲染文字
-    ctx.font = item.style
-    ctx.fillStyle = item.color || defaultFontColor
+    if (isControlSymbol) item.style += ' bold'
+    ctx.font = item.style + (isControlSymbol ? ' bold' : '')
+    ctx.fillStyle = isControlSymbol ? controlColor : item.color || defaultFontColor
     ctx.textBaseline = 'bottom'
 
     // 判断当前的文本信息是上标还是小标

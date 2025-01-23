@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-23 14:21:37
+ * @LastEditors: actor
+ * @LastEditTime: 2025-01-23 14:52:59
  * @FilePath: \webapp\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -74,6 +74,7 @@ export class ConvertToCanvasData {
         // 删除newObj对象中的不需要的属性
         delete newObj.metrics
         delete newObj.style
+        delete newObj.id
 
         // 把比较相同的放在一起
         if (!newElementList[key].length) {

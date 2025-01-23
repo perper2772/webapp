@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-23 11:10:47
+ * @LastEditTime: 2025-01-23 13:57:19
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeElment.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -76,16 +76,16 @@ export class ComputeElment {
       }
 
       // 遇到控件符号，单独设置样式
-      if (!!element.value && !!element.controlId) {
-        if (
-          CONTROL_SYMBOL.CONTROL_TYPE_1.includes(String(element.value)) ||
-          CONTROL_SYMBOL.CONTROL_TYPE_2.includes(String(element.value))
-        ) {
-          element.color = controlColor
-          element.bold = true
-          delete element.italic
-        }
-      }
+      // if (!!element.value && !!element.controlId) {
+      //   if (
+      //     CONTROL_SYMBOL.CONTROL_TYPE_1.includes(String(element.value)) ||
+      //     CONTROL_SYMBOL.CONTROL_TYPE_2.includes(String(element.value))
+      //   ) {
+      //     element.color = controlColor
+      //     element.bold = true
+      //     delete element.italic
+      //   }
+      // }
 
       // 获取文本样式相关
       let fontSize: number = element.fontSize! * scale! || defaultFontSize!, // 当前元素的字体大小

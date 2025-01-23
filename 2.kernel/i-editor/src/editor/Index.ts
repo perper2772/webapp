@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-17 11:14:37
+ * @LastEditors: actor
+ * @LastEditTime: 2025-01-23 19:01:52
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -13,10 +13,44 @@ import { IEditorOption } from '../interface/IEditor'
 import { elementList, json } from '../dataset/constant/Element'
 import { editorOption } from '../dataset/constant/Editor'
 import Editor from '../core/Editor'
-import { IElement } from '../interface/IElementList'
+import { IElement, IElementList } from '../interface/IElementList'
+import { splitWithPlaceholders, findObjKey } from '../utils/index'
 
 // 初始化编辑器实例
 let inst: any = null
+
+// 根据后端返回的json数据回填对应的控件
+const setJsonToElment = (tmplData: any): any => {
+  console.log('文书', tmplData)
+
+  // 循环多文书模板
+  for (let iTmpl of tmplData) {
+    if (!!iTmpl.json && iTmpl.json.length > 0) {
+      // 获取多模版对应的json数据
+      let json: any = JSON.parse(JSON.stringify(iTmpl.json)),
+        elementList: IElementList = iTmpl.elementList
+
+      // 循环当前文书中的节点数据（页眉，正文，页脚）
+      for (let k in elementList) {
+        let elementArr: IElement[] = elementList[k]
+
+        // 当前区域的节点是否存在
+        if (!!elementArr && elementArr.length > 0) {
+          // 通过json的字段去找对应的节点并进行赋值
+          for (let iJson of json) {
+            iJson.value = splitWithPlaceholders(iJson.value)
+            for (let element of elementArr) {
+              if (!!element.controlId && element.code && element.code === iJson.key) {
+                element.value = '{' + iJson.value[0] + '}'
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  return tmplData
+}
 
 // 处理文书数据公共方法
 const instTmplDataFn = (tmplData: any) => {
@@ -54,7 +88,6 @@ const instTmplDataFn = (tmplData: any) => {
 
 export default function EditorInstance(container?: HTMLElement, tmplData?: any) {
   console.log('----------文书数据', tmplData)
-
   /**
    * @param container  编辑器创建的节点
    * @param tmplData   编辑绘制的数据
@@ -65,16 +98,21 @@ export default function EditorInstance(container?: HTMLElement, tmplData?: any) 
 
   // 处理画图的数据，有数据返回则加载返回的数据， 无则添加初始化默认的数据
   // 初始化为新的文书（新增文书）
+
   let initialData: any | null = null,
     instData: any | null = null
   if (!!container) {
-    if (typeof tmplData === 'object' && Array.isArray(tmplData)) {
+    let isMultTmpl = typeof tmplData === 'object' && Array.isArray(tmplData)
+    let data: any = setJsonToElment(isMultTmpl ? tmplData : [tmplData])
+    console.log(5555, data)
+
+    if (isMultTmpl) {
       initialData = []
-      for (let itemTmplData of tmplData) {
+      for (let itemTmplData of data) {
         initialData.push(instTmplDataFn(itemTmplData))
       }
     } else {
-      initialData = { ...instTmplDataFn(tmplData) }
+      initialData = { ...instTmplDataFn(data) }
     }
 
     // 如果是多文书的数据， 需要进行合并处理
@@ -103,6 +141,7 @@ export default function EditorInstance(container?: HTMLElement, tmplData?: any) 
       instData = initialData
     }
 
+    console.log('编辑器绘制的数据：', instData, '原始数据：', initialData)
     // 初始化编辑器实例
     inst = new Editor(container, instData, initialData)
   }
