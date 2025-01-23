@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-21 18:23:53
+ * @LastEditTime: 2025-01-23 09:53:34
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -15,6 +15,7 @@ import { generateRandomString } from '../../utils/generateMixed'
 import { excludeAttrFn } from '../../utils/index'
 import { CONTROL_TYPE, CONTROL_SYMBOL } from '../../dataset/constant/Common'
 import { sideConfigFormUp } from '../../core/module/popup'
+import { ElMessage } from 'element-plus'
 export class InsertNewData {
   private editor: Editor
   constructor(editor: Editor) {
@@ -24,7 +25,7 @@ export class InsertNewData {
   /**
    *  @param payload 传入进来的数据进行拆分处理成canvas画图结构的数据
    */
-  public insertAfterData(payload: IElement[] | IElement, evtType?: string) {
+  public insertAfterData(payload: IElement[], evtType?: string) {
     let editor: Editor = this.editor,
       editorZone: string = editor.getEditorZone(),
       elementList: IElementList = editor.getElementList(),
@@ -41,10 +42,12 @@ export class InsertNewData {
       if (!!cursorElement[i] && cursorElement[i].id) cursorIndex = i
     }
 
+    // 插入输入新的元素
     if (!!evtType && evtType === EventType.INPUT) {
       if (!!payload && payload.length > 0 && !!findBoundaryAttr && typeof findBoundaryAttr === 'object') {
+        console.log('元素输入：', payload)
         newElement = []
-        for (let item of payload as IElement[]) {
+        for (let item of payload) {
           newElement.push({
             ...item,
             ...findBoundaryAttr,
@@ -53,6 +56,8 @@ export class InsertNewData {
         }
       }
     }
+
+    // 插入新的控件元素
     if (!!evtType && evtType === EventType.INSERT_ELMENT) {
       newElement = []
       // 插入新元素
@@ -67,36 +72,46 @@ export class InsertNewData {
       ) {
         newElement.push({ ...payloads, id: generateRandomString() })
       } else {
-        let controlType: number = payloads.controlType!,
-          values: string = !!payloads.defaultValue ? payloads.defaultValue! : payloads.placeholder!,
-          controlParentId: string = cursorElement[cursorIndex].controlId ? (cursorElement[cursorIndex].controlId as string) : '',
-          controlId: string = 'control_' + generateRandomString(10)
-        if (!!controlType) {
-          if (controlType === CONTROL_TYPE.TYPE1) {
-            values = CONTROL_SYMBOL.CONTROL_TYPE_1[0] + values + CONTROL_SYMBOL.CONTROL_TYPE_1[1]
+        if (cursorElement[cursorIndex].controlType == CONTROL_TYPE.TYPE1) {
+          // 花括号不能插入
+          ElMessage({
+            message: '插入失败，此区域中不能插入！',
+            type: 'warning',
+          })
+        } else {
+          let controlType: number = payloads.controlType!,
+            values: string = !!payloads.defaultValue ? payloads.defaultValue! : payloads.placeholder!,
+            controlParentId: string = cursorElement[cursorIndex].controlId
+              ? (cursorElement[cursorIndex].controlId as string)
+              : '',
+            controlId: string = 'control_' + generateRandomString(10)
+          if (!!controlType) {
+            if (controlType === CONTROL_TYPE.TYPE1) {
+              values = CONTROL_SYMBOL.CONTROL_TYPE_1[0] + values + CONTROL_SYMBOL.CONTROL_TYPE_1[1]
+            }
+            if (controlType === CONTROL_TYPE.TYPE2) {
+              values = CONTROL_SYMBOL.CONTROL_TYPE_2[0] + values + CONTROL_SYMBOL.CONTROL_TYPE_2[1]
+            }
           }
-          if (controlType === CONTROL_TYPE.TYPE2) {
-            values = CONTROL_SYMBOL.CONTROL_TYPE_2[0] + values + CONTROL_SYMBOL.CONTROL_TYPE_2[1]
-          }
-        }
-        if (values) {
-          // 循环默认值
-          for (let index = 0; index < values.length; index++) {
-            // 循环插入多个元素
-            newElement.push({
-              ...payloads,
-              ...findBoundaryAttr,
-              controlId,
-              controlParentId,
-              value: values[index],
-              id: generateRandomString(),
+          if (values) {
+            // 循环默认值
+            for (let index = 0; index < values.length; index++) {
+              // 循环插入多个元素
+              newElement.push({
+                ...payloads,
+                ...findBoundaryAttr,
+                controlId,
+                controlParentId,
+                value: values[index],
+                id: generateRandomString(),
+              })
+            }
+            // 展示侧边框
+            sideConfigFormUp({
+              modelValue: true,
+              data: { ...newElement[1] },
             })
           }
-          // 展示侧边框
-          sideConfigFormUp({
-            modelValue: true,
-            data: { ...newElement[1] },
-          })
         }
       }
     } else {
@@ -104,24 +119,30 @@ export class InsertNewData {
         if (excludeAttrFn(item) && !item.id) item.id = generateRandomString()
       }
     }
+    //   判断是否有新的元素需要写入
+    if (newElement.length > 0) {
+      // 测量插入新的元素
+      newElement = this.editor.getComputeElment().render(newElement)!
 
-    // 写入新的元素
-    if (!!elementArr && elementArr.length > 0) {
-      // 找到指定对象的索引
-      let index = elementArr.findIndex((obj: IElement) => obj.id === cursorElement[cursorIndex].id)
-      elementArr.splice(index + (cursorIndex == 1 ? 0 : 1), 0, ...newElement)
-    } else {
-      elementArr = [...newElement]
+      // 写入新的元素
+      if (!!elementArr && elementArr.length > 0) {
+        // 找到指定对象的索引
+        let index = elementArr.findIndex((obj: IElement) => obj.id === cursorElement[cursorIndex].id)
+        elementArr.splice(index + (cursorIndex == 1 ? 0 : 1), 0, ...newElement)
+      } else {
+        elementArr = [...newElement]
+      }
+
+      // 设置光标前后的元素
+      editor.setCursorElement([newElement[newElement.length - 1], cursorElement[1]])
+
+      // 开始渲染
+      editor.render({
+        isSetCursor: true,
+        isComputeElment: false,
+        isComputeRowAndPage: true,
+        evtType,
+      })
     }
-
-    // 设置光标前后的元素
-    editor.setCursorElement([newElement[newElement.length - 1], cursorElement[1]])
-
-    // 开始渲染
-    editor.render({
-      isSetCursor: true,
-      isCompute: true,
-      evtType,
-    })
   }
 }

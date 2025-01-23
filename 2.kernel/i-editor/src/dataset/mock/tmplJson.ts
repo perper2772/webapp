@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-01-21 13:42:58
+ * @LastEditTime: 2025-01-23 11:13:26
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -466,7 +466,19 @@ export const tmplJson = [
         },
       },
     },
-    json: {},
+    json: [
+      { key: 'name', value: '张三' },
+      { key: 'age', value: '18' },
+      { key: 'sex', value: '男' },
+      {
+        key: 'chiefComplaint',
+        value: '经过${chief}治疗',
+      },
+      {
+        key: 'chief',
+        value: '3个月',
+      },
+    ],
   },
   {
     elementList: {
@@ -492,6 +504,10 @@ export const tmplJson = [
       ],
       footer: elementList.footer,
     },
+    json: [
+      { key: 'name', value: '李四' },
+      { key: 'age', value: '27' },
+    ],
   },
 ]
 

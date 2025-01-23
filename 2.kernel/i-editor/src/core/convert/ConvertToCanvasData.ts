@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-21 15:36:23
+ * @LastEditTime: 2025-01-23 11:19:44
  * @FilePath: \webapp\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -12,8 +12,7 @@ import { IElementList } from '../../interface/IElementList'
 import { objectsEqualExcept } from '../../utils/objectsEqualExcept'
 import { generateRandomString } from '../../utils/generateMixed'
 import { excludeAttrFn } from '../../utils/index'
-import { forEach } from 'lodash'
-import { log } from 'console'
+import { CONTROL_SYMBOL } from '../../dataset/constant/Common'
 
 export class ConvertToCanvasData {
   private editor: Editor
@@ -106,61 +105,76 @@ export class ConvertToCanvasData {
   }
   public toSaveDatajson() {
     let elementList: IElementList = this.editor.getElementList(),
-      jsonList: { key: string; value: string | number; controlId: string }[] = []
-
+      tempIndex: number = 0,
+      jsonList: { key: string; value: string | number; controlId: string }[][] = []
+    jsonList.push([]) // 创建新的数组
     for (let key in elementList) {
+      if (key !== 'body') {
+        tempIndex = 0 // 不是body的时候，重置索引
+      }
       elementList[key].elementList.forEach((element: IElementList, index: number) => {
-        if (element.code != undefined && element.code != null && element.code != '') {
-          // 判断这个组件controlId数据是否存在
-          let exist = jsonList.findIndex((item) => item.controlId === element.controlId)
-          // 判断这个组件controlParentId父级数据是否存在
-          let exists = jsonList.findIndex((item) => item.controlId === element.controlParentId)
-          if (exist != -1) {
-            jsonList[exist].value += element.value
-          } else if (exists != -1) {
-            jsonList[exists].value += '${' + element.code + '}'
-            jsonList.push({
-              key: element.code,
-              value: element.value,
-              controlId: element.controlId,
-            })
-          } else {
-            //判断code是否存在,不存在：增加数据。存在:忽略此条数据
-            let existcode = jsonList.findIndex((item) => item.key === element.code)
-            if (existcode == -1) {
-              jsonList.push({
+        if (element.tempIndex && tempIndex != element.tempIndex) {
+          tempIndex = element.tempIndex
+          jsonList.push([]) // 创建新的数组
+        } else {
+          if (element.code != undefined && element.code != null && element.code != '') {
+            // 判断这个组件controlId数据是否存在
+            let exist = jsonList[tempIndex].findIndex((item) => item.controlId === element.controlId)
+            // 判断这个组件controlParentId父级数据是否存在
+            let exists = jsonList[tempIndex].findIndex((item) => item.controlId === element.controlParentId)
+            if (
+              exist != -1 &&
+              element.value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] &&
+              element.value != CONTROL_SYMBOL.CONTROL_TYPE_1[1] &&
+              element.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0] &&
+              element.value != CONTROL_SYMBOL.CONTROL_TYPE_2[1]
+            ) {
+              jsonList[tempIndex][exist].value += element.value
+            } else if (
+              exists != -1 &&
+              element.value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] &&
+              element.value != CONTROL_SYMBOL.CONTROL_TYPE_1[1] &&
+              element.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0] &&
+              element.value != CONTROL_SYMBOL.CONTROL_TYPE_2[1]
+            ) {
+              jsonList[tempIndex][exists].value += '${' + element.code + '}'
+              jsonList[tempIndex].push({
                 key: element.code,
                 value: element.value,
                 controlId: element.controlId,
               })
+            } else {
+              //判断code是否存在,不存在：增加数据。存在:忽略此条数据
+              let existcode = jsonList[tempIndex].findIndex((item) => item.key === element.code)
+              if (
+                existcode == -1 &&
+                element.value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] &&
+                element.value != CONTROL_SYMBOL.CONTROL_TYPE_1[1] &&
+                element.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0] &&
+                element.value != CONTROL_SYMBOL.CONTROL_TYPE_2[1]
+              ) {
+                jsonList[tempIndex].push({
+                  key: element.code,
+                  value: element.value,
+                  controlId: element.controlId,
+                })
+              }
             }
           }
         }
       })
     }
-    console.log(1111111111111, jsonList)
+    console.log('json数据', jsonList)
+    return jsonList
   }
   /**
    * 返回保存给后端所有的数据
    */
   public saveData() {
-    this.toSaveDatajson()
     return {
       elementList: this.toSaveData(),
       editorOption: this.editor.getSize().getScaleEditorOption(),
-      json: [
-        { key: 'name', value: '张三' },
-        { key: 'age', value: '18' },
-        { key: 'sex', value: '男' },
-        {
-          key: 'chiefComplaint',
-          value: '经过${chief} 治疗',
-        },
-        {
-          key: 'chief',
-          value: '3个月',
-        },
-      ],
+      json: this.toSaveDatajson(),
       baseImagList: this.getCanvasUrl(),
     }
   }

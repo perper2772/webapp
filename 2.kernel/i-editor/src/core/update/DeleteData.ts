@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-21 15:39:10
+ * @LastEditTime: 2025-01-23 09:35:22
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\deleteData.ts
  * @Description: 删除旧的元素
  */
@@ -47,7 +47,8 @@ export class DeleteData {
     // 开始渲染
     editor.render({
       isSetCursor: true,
-      isCompute: true,
+      isComputeElment: false,
+      isComputeRowAndPage: true,
       evtType,
     })
   }

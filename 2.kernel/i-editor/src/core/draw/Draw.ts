@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-21 12:21:10
+ * @LastEditTime: 2025-01-22 18:10:37
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -83,7 +83,7 @@ export class Draw {
         window.requestAnimationFrame(this.render)
       } else if (item.type && item.type === ElementType.TABLE) {
         // 绘制表格
-        this.tableDraw.render(ctx, item, renderHeight, renderWidth, this)
+        // this.tableDraw.render(ctx, item, renderHeight, renderWidth, this)
       } else {
         // 绘制文字信息
         if (!!item.value) lineSkew = this.drawText.render({ ctx, renderWidth, renderHeight, item, rowList, index, lineSkew })
