@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-23 09:29:05
+ * @LastEditTime: 2025-01-23 11:24:00
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -35,6 +35,7 @@ export default class Editor {
   private container: HTMLElement
   private editorZone: string
   private elementList: IElementList
+  private json: any
   private editorOption: IEditorOption
   private pageCanvasList: HTMLCanvasElement[]
   private ctxCanvasList: CanvasRenderingContext2D[]
@@ -74,6 +75,7 @@ export default class Editor {
     this.container = container // 加载canvas画布的容器
     this.editorZone = EditorZone.BODY // 当前可操作编辑的区域
     this.elementList = new ConvertToCanvasData(this).toCanvasData(data.elementList!) // 把传入的数据处理成绘图的数据格式
+    this.json = [] // 文书对应的json数据
     this.editorOption = data.editorOption! // 所有canvas编辑器的配置项
     this.pageCanvasList = [] // 所有canvas画布元素列表
     this.ctxCanvasList = [] // canvas画布上下文对象列表
@@ -122,6 +124,12 @@ export default class Editor {
    */
   public getInitialData(): any {
     return this.initialData
+  }
+  /**
+   * 返回文书的json数据
+   */
+  public getJson(): any {
+    return this.json
   }
   /**
    * 返回容纳编辑器canvas节点
@@ -313,6 +321,12 @@ export default class Editor {
   /**
    * @param 设置当前编辑器所有的属性或者方法
    */
+  /**
+   * 返回文书的json数据
+   */
+  public setJson(val: any) {
+    this.json = val
+  }
   /**
    * 设置鼠标光标前后的元素
    * */
@@ -514,29 +528,46 @@ export default class Editor {
       // isPagingMode
     )
 
+    // 初始化的时候把json数据存起来
+    if (isInit) {
+      let jsonArr: any = []
+      for (let itemTmpl of this.initialData) {
+        jsonArr.push(!!itemTmpl && !!itemTmpl.json && itemTmpl.json.length > 0 ? itemTmpl.json : [])
+      }
+      this.setJson(jsonArr)
+    }
+
     // 处理页眉，正文，页脚的数据
     if (isComputeElment || isComputeRowAndPage) {
+      // 处理数据的时候两种情况:
+      //   1、初始化的时候，页眉，正文，页脚的数据都需要处理计算
+      //   2、页面操作，插入新的元素，只是更新处理计算当前编辑区域的数据
+      //  注意: 只有初始化的时候，才全面测量文本信息， 操作，插入新的元素的时候只是测量新的元素
+      let zone: string = this.getEditorZone()
+
       for (let key in this.elementList) {
-        // 测量文本信息
-        if (isComputeElment) {
-          this.elementList[key]!.elementList = this.getComputeElment().render(this.elementList[key].elementList)
-        }
+        if (isInit || zone === key) {
+          // 测量文本信息
+          if (isComputeElment) {
+            this.elementList[key]!.elementList = this.getComputeElment().render(this.elementList[key].elementList)
+          }
 
-        // 计算行数据; 每次再计算的时候， 先把之前计算的清空掉
-        this.elementList[key].rowList = []
-        if (key == EditorZone.BODY) this.elementList[key]!.pageElmentList = []
+          // 计算行数据; 每次再计算的时候， 先把之前计算的清空掉
+          this.elementList[key].rowList = []
+          if (key == EditorZone.BODY) this.elementList[key]!.pageElmentList = []
 
-        if (isComputeRowAndPage) {
-          console.log('-----------------行与页的计算')
-          // 计算每一行的数据
-          this.getComputedRowList().render({
-            innerWidth,
-            ...this.elementList[key],
-          })
+          if (isComputeRowAndPage) {
+            console.log('-----------------行与页的计算')
+            // 计算每一行的数据
+            this.getComputedRowList().render({
+              innerWidth,
+              ...this.elementList[key],
+            })
 
-          // 计算每一页正文的绘制数据
-          if (key == EditorZone.BODY) {
-            this.computePageElmentList.computedPageData()
+            // 计算每一页正文的绘制数据
+            if (key == EditorZone.BODY) {
+              this.computePageElmentList.computedPageData()
+            }
           }
         }
       }
@@ -550,6 +581,6 @@ export default class Editor {
       this.getCursor().setCursor(this.getCursor().getCursorPosition({ evtType }))
     }
 
-    console.log('绘制的元素', this.elementList)
+    console.log('绘制的元素', this)
   }
 }
