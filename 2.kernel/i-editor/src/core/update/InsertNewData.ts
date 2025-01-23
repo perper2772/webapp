@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-22 17:22:56
+ * @LastEditTime: 2025-01-23 09:48:47
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -25,7 +25,7 @@ export class InsertNewData {
   /**
    *  @param payload 传入进来的数据进行拆分处理成canvas画图结构的数据
    */
-  public insertAfterData(payload: IElement[] | IElement, evtType?: string) {
+  public insertAfterData(payload: IElement[], evtType?: string) {
     let editor: Editor = this.editor,
       editorZone: string = editor.getEditorZone(),
       elementList: IElementList = editor.getElementList(),
@@ -42,10 +42,12 @@ export class InsertNewData {
       if (!!cursorElement[i] && cursorElement[i].id) cursorIndex = i
     }
 
+    // 插入输入新的元素
     if (!!evtType && evtType === EventType.INPUT) {
       if (!!payload && payload.length > 0 && !!findBoundaryAttr && typeof findBoundaryAttr === 'object') {
+        console.log('元素输入：', payload)
         newElement = []
-        for (let item of payload as IElement[]) {
+        for (let item of payload) {
           newElement.push({
             ...item,
             ...findBoundaryAttr,
@@ -54,6 +56,8 @@ export class InsertNewData {
         }
       }
     }
+
+    // 插入新的控件元素
     if (!!evtType && evtType === EventType.INSERT_ELMENT) {
       newElement = []
       // 插入新元素
@@ -126,13 +130,26 @@ export class InsertNewData {
         elementArr = [...newElement]
       }
 
+      // 测量插入新的元素
+      newElement = this.editor.getComputeElment().render(newElement)!
+
+      // 写入新的元素
+      if (!!elementArr && elementArr.length > 0) {
+        // 找到指定对象的索引
+        let index = elementArr.findIndex((obj: IElement) => obj.id === cursorElement[cursorIndex].id)
+        elementArr.splice(index + (cursorIndex == 1 ? 0 : 1), 0, ...newElement)
+      } else {
+        elementArr = [...newElement]
+      }
+
       // 设置光标前后的元素
       editor.setCursorElement([newElement[newElement.length - 1], cursorElement[1]])
 
       // 开始渲染
       editor.render({
         isSetCursor: true,
-        isCompute: true,
+        isComputeElment: false,
+        isComputeRowAndPage: true,
         evtType,
       })
     }

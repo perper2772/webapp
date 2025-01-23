@@ -93,7 +93,7 @@ export class EditData {
     }
     editor.render({
       isSetCursor: true,
-      isCompute: true,
+      isComputeElment: true,
     })
   }
   //时间格式处理
