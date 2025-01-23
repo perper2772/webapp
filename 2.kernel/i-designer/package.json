@@ -25,12 +25,19 @@
     "url": "git+https://github.com/lfange/form-design.git"
   },
   "funding": "https://github.com/sponsors/lfange",
-  "main": "dist/index.umd.js",
-  "module": "src/index.ts",
-  "types": "dist/index.d.ts",
+  "main": "./lib/v-form-designer.es.js",
+  "module": "./src/index.ts",
   "files": [
     "dist"
   ],
+  "exports": {
+    "./lib/style.css": "./lib/style.css",
+    ".": {
+      "default": "./src/index.ts",
+      "import": "./src/index.ts",
+      "require": "./lib/v-form-designer.cjs.js"
+    }
+  },
   "dependencies": {
     "ace-builds": "^1.4.14"
   },

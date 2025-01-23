@@ -13,7 +13,8 @@
 
 <script setup>
   import { reactive, ref, getCurrentInstance, onMounted, computed } from 'vue'
-  import generateForm from '../design/GenerateForm.vue'
+  import generateForm from '../design/generateForm.vue'
+  import { VMain } from '@e-hit/shared--modules'
 
   const generateFormRef = ref()
 
@@ -93,8 +94,9 @@
     })
     state.formConfig = list
 
+    // 自定义获取数据的方法
     if (state.formConfig.config.getDataApi) {
-      // userCustomGetApi()
+      userCustomGetApi()
     }
   }
 
@@ -110,10 +112,13 @@
       .requestJSON('post', url, {})
       .then((res) => {
         if (res.code == 'KZ0000') {
-          valueForm.value = res.data
-
           if (state.formConfig.config.setInitDataFun) {
-            //
+            const code = `${state.formConfig.config.setInitDataFun} ;return list`
+            const dynamicFun = new Function('formValue', 'list', 'data', code)
+            const result = dynamicFun(valueForm.value, state.formConfig.list, res.data)
+            state.formConfig.list = result
+          } else {
+            valueForm.value = res.data
           }
         }
       })
@@ -128,14 +133,19 @@
     let params = { ...valueForm.value }
 
     if (state.formConfig.config.setDataFun) {
-      eval(state.formConfig.config.setDataFun)
+      const code = `${state.formConfig.config.setDataFun} ;return params`
+
+      const dynamicFun = new Function('params', 'list', code)
+      params = dynamicFun(params, state.formConfig.list)
     }
 
     proxy.$http
       .requestJSON('post', url, params)
       .then((res) => {
         if (res.code == 'KZ0000') {
-          // valueForm.value = res.data
+          proxy.$message.success(res.message)
+        } else {
+          proxy.$message.error(res.message)
         }
       })
       .finally(() => {

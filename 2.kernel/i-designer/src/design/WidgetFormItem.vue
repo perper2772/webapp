@@ -18,7 +18,7 @@
   import { defineAsyncComponent, defineComponent, inject, markRaw, PropType, ref } from 'vue'
   import SvgIcon from '../components/SvgIcon.vue'
   import RichTextEditor from '../components/RichTextEditor.vue'
-  import type { WidgetForm } from '../config/element'
+  import type { WidgetForm } from '../config'
 
   export default defineComponent({
     name: 'widgetFormItem',

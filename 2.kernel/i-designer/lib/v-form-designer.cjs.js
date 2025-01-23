@@ -1,10 +1,7 @@
 'use strict'
 Object.defineProperties(exports, { __esModule: { value: !0 }, [Symbol.toStringTag]: { value: 'Module' } })
-var e = require('./index.js')
-require('vue')
-require('element-plus')
-require('lodash')
+const e = require('./index-C08uEYgT.cjs')
 exports.default = e.index
-exports.designForm = e.DesignForm
-exports.displayForm = e._sfc_main
+exports.designForm = e.designForm
+exports.displayForm = e._sfc_main$1
 exports.generateForm = e.generateForm

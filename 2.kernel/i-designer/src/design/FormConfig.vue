@@ -2,7 +2,7 @@
   <div class="form-config-container">
     <el-form label-position="top">
       <el-form-item label="标签对齐方式">
-        <el-radio-group v-model="data.labelPosition">
+        <el-radio-group v-model="config.labelPosition">
           <el-radio-button value="left">左对齐</el-radio-button>
           <el-radio-button value="right">右对齐</el-radio-button>
           <el-radio-button value="top">顶部对齐</el-radio-button>
@@ -10,11 +10,11 @@
       </el-form-item>
 
       <el-form-item label="标签宽度">
-        <el-input-number v-model.number="data.labelWidth" :min="0" />
+        <el-input-number v-model.number="config.labelWidth" :min="0" />
       </el-form-item>
 
       <el-form-item label="组件尺寸">
-        <el-radio-group v-model="data.size">
+        <el-radio-group v-model="config.size">
           <el-radio-button value="large">大</el-radio-button>
           <el-radio-button value="default">默认</el-radio-button>
           <el-radio-button value="small">小</el-radio-button>
@@ -22,7 +22,7 @@
       </el-form-item>
 
       <el-form-item label="隐藏必选标记">
-        <el-switch v-model="data.hideRequiredAsterisk" />
+        <el-switch v-model="config.hideRequiredAsterisk" />
       </el-form-item>
       <el-form-item label="纸张规格选择">
         <el-button-group class="printDesign_setPaper">
@@ -93,7 +93,7 @@
       <div>
         <el-input
           v-if="eveName"
-          v-model="data.event[eveName]"
+          v-model="config.event[eveName]"
           style="width: 100%"
           :rows="4"
           type="textarea"
