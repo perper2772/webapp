@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-27 17:36:58
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-16 17:59:31
+ * @LastEditTime: 2025-01-23 16:52:07
  * @FilePath: \webapp\2.kernel\i-editor\src\components\popUpBox\DropDownBox.vue
  * @Description: 下拉框封装
 -->
@@ -108,6 +108,7 @@
       width: props.width,
       'max-height': '320px',
       position: 'fixed',
+      'z-index': 999,
       display: props.columnNumber == 1 ? 'block' : 'flex',
       'flex-wrap': 'wrap',
       left: `${props.mousePosition.left ? props.mousePosition.left : props.mousePosition.x}px`,
@@ -169,7 +170,6 @@
     border: 1px solid #ccc;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     border-radius: 4px;
-    z-index: 1000;
     padding: 4px;
 
     //动画
