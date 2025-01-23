@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-22 11:36:41
+ * @LastEditTime: 2025-01-22 17:00:42
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -76,9 +76,9 @@ export class EditData {
               elementArr[index].format = payload.format
             } else if (elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_1[1]) {
               elementArr[index].format = payload.format
-              let defaultValue = this.formatDate(payload.defaultValue, payload.format || 'yyyy-MM-dd HH:mm:ss') as string
-              for (let i = 0; i < defaultValue.length; i++) {
-                elementArr.splice(index, 0, { ...payload, value: defaultValue[i] })
+              payload.defaultValue = this.formatDate(payload.defaultValue, payload.format || 'yyyy-MM-dd HH:mm:ss') as string
+              for (let i = 0; i < payload.defaultValue.length; i++) {
+                elementArr.splice(index, 0, { ...payload, value: payload.defaultValue[i] })
                 index = index + 1
               }
             } else {
@@ -97,9 +97,18 @@ export class EditData {
     })
   }
   //时间格式处理
-  public formatDate(value: string | number | undefined, format: string) {
+  public formatDate(value: string | any, format: string) {
     if (value && format) {
-      let date = new Date(value)
+      const datePattern = /(?:(\d{4})年)?(?:(\d{2})月)?(?:(\d{2})日)?(?:\s*(?:(\d{2})时)?(?:(\d{2})分)?(?:(\d{2})秒)?)?/
+      const match = value.match(datePattern)
+      console.log(match)
+      let date = null as Date | null
+      if (match[0]) {
+        const [_, year = '2025', month = '01', day = '01', hour = '01', minute = '01', second = '01'] = match
+        date = new Date(`${year}-${month}-${day}T${hour}:${minute}:${second}`)
+      } else {
+        date = new Date(value)
+      }
       const o = {
         'M+': date.getMonth() + 1, // 月份
         'd+': date.getDate(), // 日

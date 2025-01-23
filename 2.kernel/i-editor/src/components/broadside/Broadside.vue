@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-13 15:40:25
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-21 18:33:44
+ * @LastEditTime: 2025-01-22 18:35:59
  * @FilePath: \webapp\2.kernel\i-editor\src\components\broadside\broadside.vue
  * @Description: 侧边编辑栏
 -->
@@ -12,6 +12,7 @@
       <h3 class="tetleStyle">基础配置</h3>
       <el-form-item label="公共标识" v-if="props.sideConfig.data.code !== undefined">
         <el-tree-select
+          ref="treeSelectCode"
           clearable
           @clear="
             () => {
@@ -25,7 +26,7 @@
         />
       </el-form-item>
       <el-form-item label="关联标识" v-if="props.sideConfig.data.code !== undefined">
-        <el-input :disabled="props.sideConfig.data.code != ''" v-model="props.sideConfig.data.code" clearable />
+        <el-input :disabled="isCodeValid" v-model="props.sideConfig.data.code" clearable />
       </el-form-item>
       <el-form-item label="描述值" v-if="props.sideConfig.data.placeholder !== undefined">
         <el-input v-model="props.sideConfig.data.placeholder" clearable />
@@ -169,7 +170,7 @@
 </template>
 
 <script setup lang="ts">
-  import { nextTick, Ref, ref, watch, defineAsyncComponent, reactive, defineProps, onMounted } from 'vue'
+  import { nextTick, Ref, ref, watch, defineAsyncComponent, reactive, defineProps, computed, onMounted } from 'vue'
   import {
     textInputOptions,
     textFormat,
@@ -189,6 +190,7 @@
       default: {},
     },
   })
+  const treeSelectCode = ref<any>(null)
   const state = reactive({
     dropDown: false,
     currentElement: colorOptions, //颜色数据
@@ -203,14 +205,34 @@
       code: '',
     },
   })
-  watch(
-    () => state.special.code,
-    (newValue, oldValue) => {
-      console.log(newValue, oldValue)
-      props.sideConfig.data.code = newValue // 监听公共标识变化，同步到自定义标识
-    },
-    { deep: true }
-  )
+  // watch(
+  //   () => isCodeValid,
+  //   (newValue, oldValue) => {
+  //     if (newValue) {
+  //       state.special.code = props.sideConfig.data.code;
+  //     }
+  //   },
+  //   {
+  //     deep: true,
+  //   }
+  // );
+  const isCodeValid = computed(() => {
+    const selectedCode = props.sideConfig.data.code
+    if (!selectedCode) return false // 如果没有选中值，则认为是有效的
+
+    // 递归查找 Metadata 中是否存在 selectedCode
+    const findInTree = (data: any[], value: string): boolean => {
+      for (const item of data) {
+        if (item.en === value) return true
+        if (item.childList && item.childList.length > 0) {
+          if (findInTree(item.childList, value)) return true
+        }
+      }
+      return false
+    }
+
+    return findInTree(state.Metadata, selectedCode)
+  })
   // 展示颜色选择器
   const colorShow = (event: any, color: string) => {
     state.currentColor = color
@@ -226,6 +248,7 @@
   const chooseColor = (item: IOptionsType) => {
     props.sideConfig.data[state.currentColor] = item.value
   }
+
   /**
    * 确认侧边栏的操作
    * 此函数用于处理侧边栏的确认操作，例如在用户点击确认按钮后，执行相应的逻辑
