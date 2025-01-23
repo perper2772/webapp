@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-22 10:06:12
+ * @LastEditTime: 2025-01-23 14:49:46
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -127,6 +127,7 @@
             }"
           ></div>
         </div>
+        <!-- 分割线 -->
         <div v-else-if="state.currentElement.elementType == ElementType.SEPARATOR" style="width: 250px" class="separator">
           <el-tooltip :content="item.label" placement="top">
             <div class="separator-vessel">
@@ -141,6 +142,7 @@
             </div>
           </el-tooltip>
         </div>
+        <!-- 分页符 -->
         <div v-else-if="state.currentElement.elementType == ElementType.PAGE_BREAK" style="width: 250px" class="pageBreak">
           <el-tooltip effect="dark" :content="item.label" placement="top-start">
             <div class="pageBreak-vessel">
@@ -231,8 +233,8 @@
   }
   // 鼠标经过tabs的下拉框
   const handleToobarMouseMove = (event: any, child: any) => {
-    state.mousePosition = event.target.getBoundingClientRect()
-    state.currentElement = child
+    state.mousePosition = event.target.getBoundingClientRect() // 设置下拉框位置
+    state.currentElement = child // 设置当前鼠标经过的元素
     state.currentElement.width = child.width ? child.width : 'auto' // 设置下拉框宽度
     if (child.elementType == ElementType.UL || child.elementType == ElementType.OL) {
       state.currentElement.columnNumber = 3
@@ -370,6 +372,8 @@
           borderType: item.value,
           borderWidth: 1,
           borderColor: '#000000',
+          value: item.value,
+          type: state.currentElement.elementType,
         },
         elementType: ElementType.SEPARATOR,
       })

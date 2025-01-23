@@ -469,6 +469,7 @@ export const basicComponents = [
       fields: ['prop1', 'prop2'],
       remoteFunc: null,
       slotHeader: false,
+      width: '350px',
       requestArgs: [
         {
           label: 'label',

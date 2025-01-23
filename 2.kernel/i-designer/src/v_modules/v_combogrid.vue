@@ -1,5 +1,5 @@
 <template>
-  <div class="v_combogrid_header_slot" v-if="module.options.slotHeader">
+  <div class="v_combogrid_header_slot" v-if="module.options.slotHeader && mode === 'design'">
     <nestedDraggable
       class="widget-col-item"
       item-key="key"
@@ -67,6 +67,7 @@
     </nestedDraggable>
   </div>
   <template v-if="module.options.remoteFunc">
+    {{ module.options.remoteFunc }}
     <v-combogrid
       v-model="module.options.defaultValue"
       v-model:inputlabel="module.options.inputlabel"
@@ -74,14 +75,21 @@
       :width="module.options.width"
       :disabled="module.options.disabled"
       :columns="module.options.columns"
-      :url="module.options.remoteFunc"
+      :url="requestApi"
       :requestArgs="aryToObj(module.options.requestArgs)"
       :filterCode="module.options.filterCode"
       :pagination="module.options.pagination"
       @rowDblclick="rowDblclick"
     >
-      <template #search>
-        <div> ffff </div>
+      <template #search v-if="module.options.elements.length > 0">
+        <template v-for="(element, index) in module.options.elements" :key="element.key">
+          <widgetFormItem
+            :selectWidget="widgetFormSelect"
+            :element="element"
+            @click.stop="handleItemClick(element)"
+            @delete="handleDeleteClick(index, module.options.elements)"
+          />
+        </template>
       </template>
     </v-combogrid>
   </template>
@@ -97,8 +105,15 @@
       :pagination="module.options.pagination"
       @rowDblclick="rowDblclick"
     >
-      <template #search>
-        <div> ffff </div>
+      <template #search v-if="module.options.elements.length > 0">
+        <template v-for="(element, index) in module.options.elements" :key="element.key">
+          <widgetFormItem
+            :selectWidget="widgetFormSelect"
+            :element="element"
+            @click.stop="handleItemClick(element)"
+            @delete="handleDeleteClick(index, module.options.elements)"
+          />
+        </template>
       </template>
     </v-combogrid>
   </template>
@@ -130,7 +145,9 @@
       const { proxy } = getCurrentInstance()
       const _this = proxy
 
-      const widgetFormSelect = inject('widgetFormSelect', () => {})
+      const widgetFormSelect = inject('widgetFormSelect', {})
+      const mode = inject('mode', '')
+
       const handleItemClick = (element) => {
         setSelectWidget(element)
       }
@@ -210,6 +227,8 @@
         // context.emit('update:widgetFormSelect', list[newIndex])
       }
 
+      const requestApi = computed(() => window.APP_GLOBAL.CONFIG.BASE_URL + props.module.options.remoteFunc)
+
       return {
         focus,
         change,
@@ -220,6 +239,8 @@
         handleItemClick,
         handleDeleteClick,
         widgetFormSelect,
+        mode,
+        requestApi,
         // ...toRefs(state),
       }
     },

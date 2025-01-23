@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-13 15:40:25
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-23 10:30:46
+ * @LastEditTime: 2025-01-23 16:47:08
  * @FilePath: \webapp\2.kernel\i-editor\src\components\broadside\broadside.vue
  * @Description: 侧边编辑栏
 -->
@@ -55,7 +55,7 @@
             }
           "
         >
-          <el-option v-for="item in state.textFormat" :key="item.value" :value="item.value" :label="item.label"></el-option>
+          <el-option v-for="item in defaultTextFormat" :key="item.value" :value="item.value" :label="item.label"></el-option>
         </el-select>
       </el-form-item>
       <el-form-item
@@ -146,28 +146,28 @@
       <el-button type="primary" @click="sideConfirm">确定</el-button>
       <el-button>取消</el-button>
     </div>
-    <DropDownBox
-      :modelValue="state.dropDown"
-      :data="state.currentElement"
-      label="label"
-      @DropDownBox="DropDownBoxShow"
-      :mousePosition="state.mousePosition"
-    >
-      <template v-slot:footer="{ item }">
-        <!-- 字体颜色 -->
-        <div style="display: flex">
-          <div
-            v-for="(items, i) of item.children"
-            @click="chooseColor(items)"
-            :key="i"
-            style="border: 1px solid #ccc; width: 100%; height: 30px; margin: 2px; width: 16px; height: 16px"
-            :style="{ 'background-color': items.value }"
-            class="selectColor"
-          ></div>
-        </div>
-      </template>
-    </DropDownBox>
   </div>
+  <DropDownBox
+    :modelValue="state.dropDown"
+    :data="state.currentElement"
+    label="label"
+    @DropDownBox="DropDownBoxShow"
+    :mousePosition="state.mousePosition"
+  >
+    <template v-slot:footer="{ item }">
+      <!-- 字体颜色 -->
+      <div style="display: flex">
+        <div
+          v-for="(items, i) of item.children"
+          @click="chooseColor(items)"
+          :key="i"
+          style="border: 1px solid #ccc; width: 100%; height: 30px; margin: 2px; width: 16px; height: 16px"
+          :style="{ 'background-color': items.value }"
+          class="selectColor"
+        ></div>
+      </div>
+    </template>
+  </DropDownBox>
 </template>
 
 <script setup lang="ts">
@@ -197,7 +197,6 @@
     currentElement: colorOptions, //颜色数据
     mousePosition: {}, //坐标数据
     options: textInputOptions,
-    textFormat: props.sideConfig.data.type == ElementType.INPUT ? textFormat : dateLayout,
     borderTypeOptions: borderTypeOptions,
     borderOptions: borderOptions,
     Metadata: Metadata, //公共标识
@@ -219,6 +218,10 @@
       deep: true,
     }
   )
+  // 定义一个计算属性来获取正确的格式选项
+  const defaultTextFormat = computed(() => {
+    return props.sideConfig.data.type === ElementType.INPUT ? textFormat : dateLayout
+  })
   const isCodeValid = () => {
     const selectedCode = props.sideConfig.data.code
     if (!selectedCode) return false // 如果没有选中值，则认为是有效的
@@ -249,9 +252,10 @@
   }
   // 展示颜色选择器
   const colorShow = (event: any, color: string) => {
+    state.dropDown = true
     state.currentColor = color
     state.mousePosition = event.target.getBoundingClientRect()
-    state.dropDown = true
+    console.log(state.mousePosition)
   }
 
   //移除移入
