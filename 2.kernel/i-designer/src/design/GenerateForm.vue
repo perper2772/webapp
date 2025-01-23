@@ -226,6 +226,7 @@
       }
 
       provide('patchValue', patchValue)
+      provide('mode', 'preview')
 
       return {
         ...toRefs(state),

@@ -27,6 +27,8 @@
     fix: { left: '0px', top: '45px', width: props.width + 'px', height: props.height + 'px', zIndex: zIndex.value },
   })
 
+  state.fix.width = typeof props.width === 'string' && props.width.includes('px') ? props.width : props.width + 'px'
+
   watch(
     () => props.target,
     (value, prevValue) => {
