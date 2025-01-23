@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-23 09:48:47
+ * @LastEditTime: 2025-01-23 09:53:34
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -121,15 +121,6 @@ export class InsertNewData {
     }
     //   判断是否有新的元素需要写入
     if (newElement.length > 0) {
-      // 写入新的元素
-      if (!!elementArr && elementArr.length > 0) {
-        // 找到指定对象的索引
-        let index = elementArr.findIndex((obj: IElement) => obj.id === cursorElement[cursorIndex].id)
-        elementArr.splice(index + (cursorIndex == 1 ? 0 : 1), 0, ...newElement)
-      } else {
-        elementArr = [...newElement]
-      }
-
       // 测量插入新的元素
       newElement = this.editor.getComputeElment().render(newElement)!
 
