@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-23 14:21:37
+ * @LastEditTime: 2025-01-23 15:14:41
  * @FilePath: \webapp\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -106,7 +106,7 @@ export class ConvertToCanvasData {
   public toSaveDatajson() {
     let elementList: IElementList = this.editor.getElementList(),
       tempIndex: number = 0,
-      jsonList: { key: string; value: string | number; controlId: string }[][] = []
+      jsonList: any = []
     jsonList.push([]) // 创建新的数组
     for (let key in elementList) {
       if (key !== 'body') {
@@ -119,9 +119,9 @@ export class ConvertToCanvasData {
         } else {
           if (element.code != undefined && element.code != null && element.code != '') {
             // 判断这个组件controlId数据是否存在
-            let exist = jsonList[tempIndex].findIndex((item) => item.controlId === element.controlId)
+            let exist = jsonList[tempIndex].findIndex((item: any) => item.controlId === element.controlId)
             // 判断这个组件controlParentId父级数据是否存在
-            let exists = jsonList[tempIndex].findIndex((item) => item.controlId === element.controlParentId)
+            let exists = jsonList[tempIndex].findIndex((item: any) => item.controlId === element.controlParentId)
             if (
               exist != -1 &&
               element.value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] &&
@@ -145,7 +145,7 @@ export class ConvertToCanvasData {
               })
             } else {
               //判断code是否存在,不存在：增加数据。存在:忽略此条数据
-              let existcode = jsonList[tempIndex].findIndex((item) => item.key === element.code)
+              let existcode = jsonList[tempIndex].findIndex((item: any) => item.key === element.code)
               if (
                 existcode == -1 &&
                 element.value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] &&

@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-21 17:50:05
+ * @LastEditTime: 2025-01-23 16:51:41
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -51,7 +51,14 @@
       >
       </DropDownBox>
     </div>
-    <div class="right-config" v-show="state.sideConfigForm.modelValue" style="width: 350px; height: 100%">
+    <div
+      class="right-config"
+      :class="{
+        'slide-in': state.sideConfigForm.modelValue,
+        'slide-out': !state.sideConfigForm.modelValue,
+      }"
+      style="width: 350px; height: 100%"
+    >
       <Broadside :sideConfig="state.sideConfigForm"></Broadside>
     </div>
   </div>
@@ -194,12 +201,32 @@
     align-items: flex-start;
     width: 100%;
     height: 100%;
+    position: relative;
     //编辑器主体
     .left-editor {
       flex: 1;
       width: 100%;
       height: 100%;
       overflow: auto;
+    }
+    .right-config {
+      z-index: 99;
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      background-color: #fff;
+      box-shadow: -4px 0 8px rgba(0, 0, 0, 0.1); // 添加左侧边框阴影
+      transition:
+        transform 0.3s ease-in-out,
+        opacity 0.3s ease-in-out;
+      &.slide-in {
+        opacity: 1;
+      }
+      &.slide-out {
+        transform: translateX(100%);
+        opacity: 0;
+      }
     }
   }
   .canvas-editor-main {
