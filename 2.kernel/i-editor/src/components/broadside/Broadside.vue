@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-13 15:40:25
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-23 16:47:08
+ * @LastEditTime: 2025-01-24 13:59:18
  * @FilePath: \webapp\2.kernel\i-editor\src\components\broadside\broadside.vue
  * @Description: 侧边编辑栏
 -->
@@ -63,7 +63,11 @@
         v-if="props.sideConfig.data.controlType !== undefined && props.sideConfig.data.type == ElementType.INPUT"
       >
         <el-radio-group v-model="props.sideConfig.data.controlType">
-          <el-radio v-for="item in state.options" :key="item.value" :value="item.value">{{ item.label }}</el-radio>
+          <template v-for="item in state.options" :key="item.value">
+            <el-radio v-if="!props.sideConfig.data.controlParentId || item.value != CONTROL_TYPE.TYPE2" :value="item.value">{{
+              item.label
+            }}</el-radio>
+          </template>
         </el-radio-group>
       </el-form-item>
 
@@ -183,6 +187,7 @@
   } from '../../dataset/constant/ElasticArea' // 引入默认数据
   import { IOptionsType, IsideConfigForm } from '../../interface/IPopupData'
   import { ElementType, editHandleType } from '../../dataset/enum/ElementType'
+  import { CONTROL_TYPE } from '../../dataset/constant/Common'
   import { sideConfirmUp } from '../../core/module/popup'
   const DropDownBox = defineAsyncComponent(() => import('../popUpBox/DropDownBox.vue'))
   const props = defineProps({

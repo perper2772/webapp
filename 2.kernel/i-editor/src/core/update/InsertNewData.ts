@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-23 09:53:34
+ * @LastEditTime: 2025-01-24 11:00:10
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -84,7 +84,7 @@ export class InsertNewData {
             controlParentId: string = cursorElement[cursorIndex].controlId
               ? (cursorElement[cursorIndex].controlId as string)
               : '',
-            controlId: string = 'control_' + generateRandomString(10)
+            controlId: string = 'control_' + generateRandomString()
           if (!!controlType) {
             if (controlType === CONTROL_TYPE.TYPE1) {
               values = CONTROL_SYMBOL.CONTROL_TYPE_1[0] + values + CONTROL_SYMBOL.CONTROL_TYPE_1[1]

@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-10 11:16:16
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-21 11:58:55
+ * @LastEditTime: 2025-01-24 13:47:09
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\ElasticArea.ts
  * @Description: 弹窗内容区默认数据
  */
@@ -171,8 +171,8 @@ const textSignatureInput: IElement = {
 }
 //文本框类型选项数据
 const textInputOptions: IOptionsType[] = [
-  { label: '{ }', value: 1 },
-  { label: '[ ]', value: 2 },
+  { label: '{ }', value: CONTROL_TYPE.TYPE1 },
+  { label: '[ ]', value: CONTROL_TYPE.TYPE2 },
 ]
 
 //时间选择框数据
