@@ -38,7 +38,7 @@ export const excludeAttrFn = (obj: any = {}): boolean => {
  *                        2：返回拆开的字符串数组，包含占位符的名字
  *                        3：只返回占位符的字符串数组
  * */
-export const splitWithPlaceholders = (str: string, type: number = 1): string[] | undefined => {
+const splitWithPlaceholders = (str: string, type: number): string[] | undefined => {
   const regex_12 = /([^${}]+)|(\$\{[^{}]*\})/g,
     regex_3 = /\$\{([^}]+)\}/g
 
@@ -52,6 +52,21 @@ export const splitWithPlaceholders = (str: string, type: number = 1): string[] |
   } else {
     const parts = str.match(type == 2 ? regex_12 : regex_3)
     return parts ? parts.filter((part) => part !== '') : []
+  }
+}
+export const splitWithPlaceholdersArr = (payload: any): any => {
+  const { json, type = 1, key } = payload
+  if (typeof json === 'string') {
+    return splitWithPlaceholders(json, type)
+  } else {
+    for (let obj of json) {
+      if (!!key) {
+        obj[key] = splitWithPlaceholders(obj[key], type)
+      } else if (obj.hasOwnProperty('value')) {
+        obj.value = splitWithPlaceholders(obj.value, type)
+      }
+    }
+    return json
   }
 }
 

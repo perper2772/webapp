@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-23 19:01:52
+ * @LastEditTime: 2025-01-24 10:18:03
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -14,34 +14,51 @@ import { elementList, json } from '../dataset/constant/Element'
 import { editorOption } from '../dataset/constant/Editor'
 import Editor from '../core/Editor'
 import { IElement, IElementList } from '../interface/IElementList'
-import { splitWithPlaceholders, findObjKey } from '../utils/index'
+import { splitWithPlaceholdersArr } from '../utils/index'
 
 // 初始化编辑器实例
 let inst: any = null
 
 // 根据后端返回的json数据回填对应的控件
 const setJsonToElment = (tmplData: any): any => {
-  console.log('文书', tmplData)
+  let data: any = JSON.parse(JSON.stringify(tmplData)),
+    bracketCondeIndex: number = -1, // 记录中括号被分割的段数
+    bracketCode: string = '' // 记录中括号的code
 
   // 循环多文书模板
-  for (let iTmpl of tmplData) {
+  for (let iTmpl of data) {
     if (!!iTmpl.json && iTmpl.json.length > 0) {
       // 获取多模版对应的json数据
-      let json: any = JSON.parse(JSON.stringify(iTmpl.json)),
+      let json: any = splitWithPlaceholdersArr({ json: JSON.parse(JSON.stringify(iTmpl.json)) }),
         elementList: IElementList = iTmpl.elementList
 
       // 循环当前文书中的节点数据（页眉，正文，页脚）
       for (let k in elementList) {
         let elementArr: IElement[] = elementList[k]
-
         // 当前区域的节点是否存在
         if (!!elementArr && elementArr.length > 0) {
-          // 通过json的字段去找对应的节点并进行赋值
-          for (let iJson of json) {
-            iJson.value = splitWithPlaceholders(iJson.value)
-            for (let element of elementArr) {
-              if (!!element.controlId && element.code && element.code === iJson.key) {
-                element.value = '{' + iJson.value[0] + '}'
+          for (let element of elementArr) {
+            // 不是控件，不存在code， 不进行赋值
+            if (!!element.controlId && element.code) {
+              const obj: any = json.find((obj: any) => obj.key === element.code)
+
+              if (!!obj && !!Object.keys(obj).length && !!obj.value) {
+                if (element.controlType == 1) {
+                  element.value = '{' + obj.value[0] + '}'
+                }
+                if (element.controlType == 2) {
+                  bracketCondeIndex++
+                  bracketCode = obj.key
+                  if (bracketCondeIndex == 0) {
+                    element.value = '[' + obj.value[bracketCondeIndex]
+                  } else if (bracketCondeIndex == obj.value.length - 1) {
+                    element.value = obj.value[bracketCondeIndex] + ']'
+                    bracketCondeIndex = -1
+                    bracketCode = ''
+                  } else {
+                    element.value = obj.value[bracketCondeIndex]
+                  }
+                }
               }
             }
           }
@@ -49,7 +66,7 @@ const setJsonToElment = (tmplData: any): any => {
       }
     }
   }
-  return tmplData
+  return data
 }
 
 // 处理文书数据公共方法
@@ -104,8 +121,6 @@ export default function EditorInstance(container?: HTMLElement, tmplData?: any) 
   if (!!container) {
     let isMultTmpl = typeof tmplData === 'object' && Array.isArray(tmplData)
     let data: any = setJsonToElment(isMultTmpl ? tmplData : [tmplData])
-    console.log(5555, data)
-
     if (isMultTmpl) {
       initialData = []
       for (let itemTmplData of data) {
