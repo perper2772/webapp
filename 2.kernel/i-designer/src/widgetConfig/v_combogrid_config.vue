@@ -1,4 +1,7 @@
 <template>
+  <el-form-item label="弹窗框宽度">
+    <el-input v-model="module.options.floatWidth" />
+  </el-form-item>
   <el-form-item label="表格列设置">
     <el-button type="primary" @click="handleInsertColumns">添加列</el-button>
     <Draggable

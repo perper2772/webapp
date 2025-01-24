@@ -140,7 +140,7 @@ export const basicComponents = [
       //需要保存的配置项,初始化时将这部分挂载到module.options
       required: false,
       size: 'default',
-      labelwidth: '0',
+      labelWidth: '',
       style: '',
       eventList: [
         { type: 'focus', function: '' },
@@ -158,6 +158,7 @@ export const basicComponents = [
     options: {
       width: '100%',
       defaultValue: '',
+      labelWidth: '',
       placeholder: '',
       maxlength: null,
       prefix: '',
@@ -178,6 +179,7 @@ export const basicComponents = [
     modulePath: 'v_input.vue',
     options: {
       width: '100%',
+      labelWidth: '',
       defaultValue: '',
       placeholder: '',
       maxlength: null,
@@ -207,7 +209,7 @@ export const basicComponents = [
       readonly: false,
       required: false,
       size: 'default',
-      labelwidth: '0',
+      labelWidth: '',
       style: '',
       options: [],
       rules,
@@ -243,7 +245,7 @@ export const basicComponents = [
       placeholder: '',
       disabled: false,
       size: 'default',
-      labelwidth: '0',
+      labelWidth: '',
       style: '',
       props: {
         value: 'value',
@@ -264,6 +266,7 @@ export const basicComponents = [
       remote: false,
       showLabel: false,
       remoteFunc: '',
+      labelWidth: '',
       options: [
         {
           label: 'label 1',
@@ -288,7 +291,6 @@ export const basicComponents = [
       required: false,
       placeholder: '',
       size: 'default',
-      labelwidth: '0',
       style: '',
       controls: false,
       rules,
@@ -313,7 +315,7 @@ export const basicComponents = [
       dataType: 'string',
       pattern: '',
       size: 'default',
-      labelwidth: '0',
+      labelWidth: '',
       style: '',
       controls: false,
       rules,
@@ -339,7 +341,7 @@ export const basicComponents = [
       dataType: 'string',
       pattern: '',
       size: 'default',
-      labelwidth: '',
+      labelWidth: '',
       style: '',
       rules,
       event: {},
@@ -352,6 +354,7 @@ export const basicComponents = [
     options: {
       defaultValue: '',
       width: '',
+      labelWidth: '',
       type: 'datetime',
       placeholder: '请选择时间',
       format: 'YYYY-MM-DD HH:mm:ss',
@@ -370,6 +373,7 @@ export const basicComponents = [
     modulePath: 'v_rate.vue',
     options: {
       defaultValue: 0,
+      labelWidth: '',
       max: 5,
       allowHalf: false,
       disabled: false,
@@ -384,6 +388,7 @@ export const basicComponents = [
     options: {
       defaultValue: '',
       width: '200px',
+      labelWidth: '',
       multiple: false,
       placeholder: '',
       remote: false,
@@ -409,6 +414,7 @@ export const basicComponents = [
     modulePath: 'v_switch.vue',
     options: {
       defaultValue: false,
+      labelWidth: '',
       disabled: false,
       activeText: '',
       inactiveText: '',
@@ -423,6 +429,7 @@ export const basicComponents = [
     options: {
       defaultValue: 0,
       width: '',
+      labelWidth: '',
       min: 0,
       max: 100,
       step: 1,
@@ -437,6 +444,7 @@ export const basicComponents = [
     type: 'text',
     modulePath: 'v_text.vue',
     options: {
+      labelWidth: '',
       defaultValue: 'This is a text',
     },
   },
@@ -446,6 +454,7 @@ export const basicComponents = [
     modulePath: 'v_combogrid.vue',
     options: {
       defaultValue: '',
+      labelWidth: '',
       showLabel: false,
       inputlabel: '',
       remote: false,
@@ -469,7 +478,8 @@ export const basicComponents = [
       fields: ['prop1', 'prop2'],
       remoteFunc: null,
       slotHeader: false,
-      width: '350px',
+      width: '',
+      floatWidth: '450px',
       requestArgs: [
         {
           label: 'label',
@@ -503,6 +513,7 @@ export const basicComponents = [
       defaultValue: '',
       showLabel: false,
       inputlabel: '',
+      labelWidth: '',
       data: [
         {
           label: 'label',

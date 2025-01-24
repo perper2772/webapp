@@ -1,6 +1,6 @@
 <template>
   <div class="widget-item-container">
-    <el-form-item :label="element.label" :prop="element.model">
+    <el-form-item :label="element.label" :labelWidth="element.options?.labelWidth" :prop="element.model">
       <component :is="component" :module="element" :list="list"></component>
     </el-form-item>
 
