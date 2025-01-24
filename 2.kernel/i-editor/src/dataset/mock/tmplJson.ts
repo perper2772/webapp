@@ -1,12 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
-<<<<<<< HEAD
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-24 14:27:28
-=======
- * @LastEditors: actor
- * @LastEditTime: 2025-01-24 13:45:56
->>>>>>> c59d326b419120df0d5afe7d1a19b4ddb7446974
+ * @LastEditTime: 2025-01-24 14:35:31
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
