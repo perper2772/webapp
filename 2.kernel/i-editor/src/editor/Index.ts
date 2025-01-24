@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-24 10:18:03
+ * @LastEditTime: 2025-01-24 12:34:53
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -25,7 +25,7 @@ const setJsonToElment = (tmplData: any): any => {
     bracketCondeIndex: number = -1, // 记录中括号被分割的段数
     bracketCode: string = '' // 记录中括号的code
 
-  // 循环多文书模板
+  // 循环处理文书模板
   for (let iTmpl of data) {
     if (!!iTmpl.json && iTmpl.json.length > 0) {
       // 获取多模版对应的json数据
@@ -111,6 +111,8 @@ export default function EditorInstance(container?: HTMLElement, tmplData?: any) 
    *                   文书可以是数组形式(多文书一起渲染)，也可以是对象(单个文书)
    *                   多文书的时候，页眉，页脚默认使用第一个的
    *                   新增文书的时候，可以是：{}， 也可以是：""
+   *
+   * 注意：此处指的多文书，并不是真正意义上多个文书一起， 二是将几个文书拼成一份文书的（例如：病历记录【首次病程+日程病程】连续一起预览查看）
    * */
 
   // 处理画图的数据，有数据返回则加载返回的数据， 无则添加初始化默认的数据
@@ -127,7 +129,7 @@ export default function EditorInstance(container?: HTMLElement, tmplData?: any) 
         initialData.push(instTmplDataFn(itemTmplData))
       }
     } else {
-      initialData = { ...instTmplDataFn(data) }
+      initialData = { ...instTmplDataFn(data[0]) }
     }
 
     // 如果是多文书的数据， 需要进行合并处理

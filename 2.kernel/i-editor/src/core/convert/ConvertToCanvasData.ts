@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-24 11:09:46
+ * @LastEditTime: 2025-01-24 14:35:07
  * @FilePath: \webapp\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -13,6 +13,8 @@ import { objectsEqualExcept } from '../../utils/objectsEqualExcept'
 import { generateRandomString } from '../../utils/generateMixed'
 import { excludeAttrFn } from '../../utils/index'
 import { CONTROL_SYMBOL } from '../../dataset/constant/Common'
+import { EditorZone } from '../../dataset/enum/Editor'
+import { elementList } from '../../dataset/constant/Element'
 
 export class ConvertToCanvasData {
   private editor: Editor
@@ -61,6 +63,8 @@ export class ConvertToCanvasData {
   public toSaveData() {
     let elementList: IElementList = this.editor.getElementList(),
       cloneElementList: IElementList = JSON.parse(JSON.stringify(elementList)),
+      initialData: any = this.editor.getInitialData(),
+      isMultTmpl = typeof initialData === 'object' && Array.isArray(initialData),
       newElementList: any = {
         header: [],
         body: [],
@@ -68,6 +72,8 @@ export class ConvertToCanvasData {
       }
 
     for (let key in cloneElementList) {
+      if (!elementList[key].elementList.length) return
+
       // 循环处理过来的字符
       for (let obj of elementList[key].elementList) {
         let newObj = { ...obj } // 将obj对象的属性复制到newObj
@@ -82,7 +88,7 @@ export class ConvertToCanvasData {
         } else {
           let curObj: any = newElementList[key][newElementList[key].length - 1],
             isTrue: boolean = objectsEqualExcept(curObj, newObj, ['value'])
-          if (isTrue) {
+          if (isTrue && !!newObj.value) {
             curObj.value += newObj.value
           } else {
             newElementList[key].push(newObj)
@@ -90,7 +96,29 @@ export class ConvertToCanvasData {
         }
       }
     }
-    return newElementList
+
+    // 判断是单文书和多文书
+    if (isMultTmpl) {
+      let tempIndex: number = 0,
+        bodyElement: any = []
+      initialData[0].elementList.header.elementList = newElementList.header
+      initialData[0].elementList.footer.elementList = newElementList.footer
+      for (let itemObj of newElementList.body) {
+        if (itemObj.hasOwnProperty('tempIndex')) {
+          tempIndex = Number(itemObj.tempIndex)
+          bodyElement.push([])
+        } else {
+          bodyElement[tempIndex].push(itemObj)
+        }
+      }
+      for (let j: number = 0; j < initialData.length; j++) {
+        initialData[j].elementList.body.elementList = bodyElement[j]
+      }
+    } else {
+      initialData.elementList.header.elementList = newElementList.header
+      initialData.elementList.footer.elementList = newElementList.footer
+      initialData.elementList.body.elementList = newElementList.body
+    }
   }
 
   /**
@@ -172,11 +200,15 @@ export class ConvertToCanvasData {
    * 返回保存给后端所有的数据
    */
   public saveData() {
+    console.log('获取保存的数据')
+    this.toSaveData()
+    this.toSaveDatajson()
     return {
-      elementList: this.toSaveData(),
-      editorOption: this.editor.getSize().getScaleEditorOption(),
-      json: this.toSaveDatajson(),
+      // elementList: this.toSaveData(),
+      // editorOption: this.editor.getSize().getScaleEditorOption(),
+      // json: this.toSaveDatajson(),
       baseImagList: this.getCanvasUrl(),
+      tmplData: this.editor.getInitialData(),
     }
   }
 }

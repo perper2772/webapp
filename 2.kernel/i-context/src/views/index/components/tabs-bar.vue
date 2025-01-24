@@ -225,6 +225,10 @@
         .tabs-view-item-icon {
           display: inline-block;
           margin-right: 0.2rem;
+
+          :deep(img) {
+            width: 1.2rem;
+          }
         }
 
         .tabs-view-item-label {

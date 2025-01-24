@@ -5,13 +5,13 @@
         <el-container>
           <el-aside width="250px">
             <div class="v-sider">
-              <ComponentGroup title="基础字段" :fields="basicFields" :list="element.basicComponents" />
-              <ComponentGroup title="高级字段" :fields="advanceFields" :list="element.advanceComponents" />
-              <ComponentGroup title="布局字段" :fields="layoutFields" :list="element.layoutComponents" />
+              <ComponentGroup title="基础字段" :fields="basicFields" :list="basicComponents" />
+              <ComponentGroup title="高级字段" :fields="advanceFields" :list="advanceComponents" />
+              <ComponentGroup title="布局字段" :fields="layoutFields" :list="layoutComponents" />
             </div>
           </el-aside>
           <el-main class="center-container">
-            <ElCustomHeader
+            <customHeaderRef
               v-bind="$props"
               @preview="() => (previewVisible = true)"
               @uploadJson="() => (uploadJsonVisible = true)"
@@ -20,9 +20,9 @@
               @clearable="handleClearable"
             >
               <slot name="header"> </slot>
-            </ElCustomHeader>
+            </customHeaderRef>
             <el-main :class="{ 'widget-empty': widgetForm.list }" :style="widgetForm.config.styleSize">
-              <ElWidgetForm ref="widgetFormRef" v-model:widgetForm="widgetForm" v-model:widgetFormSelect="widgetFormSelect" />
+              <widgetFormRef ref="widgetFormRef" v-model:widgetForm="widgetForm" v-model:widgetFormSelect="widgetFormSelect" />
             </el-main>
           </el-main>
           <el-aside class="widget-config-container" width="300px">
@@ -32,7 +32,7 @@
                 <div class="config-tab" :class="{ active: configTab === 'form' }" @click="configTab = 'form'"> 表单属性 </div>
               </el-header>
               <el-main class="config-content">
-                <ElWidgetConfig v-show="configTab === 'widget'" v-model:select="widgetFormSelect" :list="widgetForm.list" />
+                <widgetConfigRef v-show="configTab === 'widget'" v-model:select="widgetFormSelect" :list="widgetForm.list" />
                 <formConfig v-show="configTab === 'form'" v-model:config="widgetForm.config" />
               </el-main>
             </el-container>
@@ -93,26 +93,26 @@
   import { defaultsDeep } from 'lodash'
   import CodeEditor from '../components/CodeEditor.vue'
   import ComponentGroup from '../components/ComponentGroup.vue'
-  import ElCustomHeader from './CustomHeader.vue'
-  import ElWidgetForm from './widgetForm.vue'
+  import customHeaderRef from './CustomHeader.vue'
+  import widgetFormRef from './widgetForm.vue'
   import generateForm from './generateForm.vue'
-  import ElWidgetConfig from './widgetConfig.vue'
+  import widgetConfigRef from './widgetConfig.vue'
   import formConfig from './formConfig.vue'
-  import * as element from '../config'
+  import { widgetForm } from '../config'
   import { copy } from '../utils'
   import generateCode, { CodeType } from '../utils/generateCode'
-  import { WidgetForm } from '../config'
+  import { basicComponents, WidgetForm, advanceComponents, layoutComponents } from '../config'
   import '../styles/index.scss'
 
   export default defineComponent({
     name: 'designForm',
     components: {
-      ElCustomHeader,
+      customHeaderRef,
       ComponentGroup,
       CodeEditor,
-      ElWidgetForm,
+      widgetFormRef,
       generateForm,
-      ElWidgetConfig,
+      widgetConfigRef,
       formConfig,
     },
     props: {
@@ -171,9 +171,8 @@
       const _this = proxy
 
       const state = reactive({
-        element,
         codeType: CodeType,
-        widgetForm: JSON.parse(JSON.stringify(element.widgetForm)),
+        widgetForm: JSON.parse(JSON.stringify(widgetForm)),
         widgetFormSelect: undefined,
         generateFormRef: null as any,
         configTab: 'widget',
@@ -183,11 +182,11 @@
         dataCodeVisible: false,
         generateJsonVisible: false,
         generateCodeVisible: false,
-        generateJsonTemplate: JSON.stringify(element.widgetForm, null, 2),
+        generateJsonTemplate: JSON.stringify(widgetForm, null, 2),
         dataJsonTemplate: '',
         dataCodeTemplate: '',
         codeLanguage: CodeType.Vue,
-        jsonEg: JSON.stringify(element.widgetForm, null, 2),
+        jsonEg: JSON.stringify(widgetForm, null, 2),
         form: {},
       })
 
@@ -235,7 +234,7 @@
 
       const handleClearable = () => {
         state.widgetForm.list = []
-        defaultsDeep(state.widgetForm, JSON.parse(JSON.stringify(element.widgetForm)))
+        defaultsDeep(state.widgetForm, JSON.parse(JSON.stringify(widgetForm)))
         state.widgetFormSelect = undefined
       }
 
@@ -287,6 +286,9 @@
         setJson,
         getTemplate,
         clear,
+        basicComponents,
+        advanceComponents,
+        layoutComponents,
       }
     },
   })

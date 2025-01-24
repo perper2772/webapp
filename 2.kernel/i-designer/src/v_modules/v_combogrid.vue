@@ -67,12 +67,11 @@
     </nestedDraggable>
   </div>
   <template v-if="module.options.remoteFunc">
-    {{ module.options.remoteFunc }}
     <v-combogrid
       v-model="module.options.defaultValue"
       v-model:inputlabel="module.options.inputlabel"
       :fields="module.options.fields"
-      :width="module.options.width"
+      :width="module.options.floatWidth"
       :disabled="module.options.disabled"
       :columns="module.options.columns"
       :url="requestApi"
@@ -98,7 +97,7 @@
       v-model="module.options.defaultValue"
       v-model:inputlabel="module.options.inputlabel"
       :fields="module.options.fields"
-      :width="module.options.width"
+      :width="module.options.floatWidth"
       :data="module.options.options"
       :disabled="module.options.disabled"
       :columns="module.options.columns"
