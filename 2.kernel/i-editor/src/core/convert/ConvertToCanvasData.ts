@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-24 14:35:07
+ * @LastEditTime: 2025-01-24 14:48:19
  * @FilePath: \webapp\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -135,6 +135,8 @@ export class ConvertToCanvasData {
   public toSaveDatajson() {
     let elementList: IElementList = this.editor.getElementList(),
       tempIndex: number = 0,
+      initialData: any = this.editor.getInitialData(),
+      isMultTmpl = typeof initialData === 'object' && Array.isArray(initialData),
       jsonList: any = []
     jsonList.push([]) // 创建新的数组
     for (let key in elementList) {
@@ -193,8 +195,17 @@ export class ConvertToCanvasData {
         }
       })
     }
-    // this.editor.setJson(jsonList) // 修改editor-json数据
-    return jsonList
+    console.log(jsonList, 111111111111111111)
+
+    // 判断是单文书和多文书
+    if (isMultTmpl) {
+      for (let index = 0; index < jsonList.length; index++) {
+        initialData[index].json = jsonList[index]
+      }
+    } else {
+      initialData.json = jsonList
+    }
+    console.log(initialData, 2222222222)
   }
   /**
    * 返回保存给后端所有的数据
