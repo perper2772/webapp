@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-01-23 19:02:34
+ * @LastEditTime: 2025-01-24 10:14:32
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -814,7 +814,7 @@ export const tmplJson = [
       { key: 'sex', value: '男' },
       {
         key: 'chiefComplaint',
-        value: '经过${chief}治疗,康复情况：${chief2}, 和正常人无差别',
+        value: '经过${chief}治疗,康复情况：${chief2}, 和正常人无差别。',
       },
       {
         key: 'chief',
