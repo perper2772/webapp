@@ -3,13 +3,13 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-16 17:44:46
- * @FilePath: \webapp\2.kernel\i-editor\src\core\range\findBoundaryAttr.ts
+ * @LastEditTime: 2025-01-24 14:43:31
+ * @FilePath: \webapp\2.kernel\i-editor\src\core\range\FindBoundaryAttr.ts
  * @Description: 查找鼠标定位边界元素的属性
  */
 import Editor from '../Editor'
 import { IElement } from '../../interface/IElementList'
-import { EXTENTS_ATTR } from '../../dataset/constant/Attr'
+// import { EXTENTS_ATTR } from '../../dataset/constant/Attr'
 
 export class FindBoundaryAttr {
   private editor: Editor
@@ -23,9 +23,8 @@ export class FindBoundaryAttr {
   public getStyle(payload: IElement): IElement | Boolean {
     let attr: IElement = {}
     for (let key in payload) {
-      if (!!EXTENTS_ATTR.includes(key)) {
-        attr[key] = payload[key]
-      }
+      // if (!!EXTENTS_ATTR.includes(key)) {}
+      attr[key] = payload[key]
     }
     return attr
   }
