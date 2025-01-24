@@ -24,7 +24,7 @@ export class FindBoundaryAttr {
     let attr: IElement = {}
     for (let key in payload) {
       // if (!!EXTENTS_ATTR.includes(key)) {}
-      attr[key] = payload[key]
+      if (key != 'value') attr[key] = payload[key]
     }
     return attr
   }
