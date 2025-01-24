@@ -8,6 +8,10 @@
     <el-input v-model="module.label" />
   </el-form-item>
 
+  <el-form-item label="标题宽度" v-if="hasKey('labelWidth')">
+    <el-input v-model="module.options.labelWidth" />
+  </el-form-item>
+
   <el-form-item label="宽度" v-if="hasKey('width')">
     <el-input v-model="module.options.width" />
   </el-form-item>

@@ -1,5 +1,11 @@
 <template>
-  <el-form-item :label="element.label" :prop="element.model" v-if="!isHidden" :rules="rules">
+  <el-form-item
+    :label="element.label"
+    :prop="element.model"
+    :labelWidth="element.options?.labelWidth"
+    v-if="!isHidden"
+    :rules="rules"
+  >
     <component :is="component" :module="element"></component>
   </el-form-item>
 </template>

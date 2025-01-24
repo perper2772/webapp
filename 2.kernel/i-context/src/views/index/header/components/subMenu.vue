@@ -30,6 +30,11 @@
     width: 20px;
     color: white;
     font-size: var(--font-size);
+
+    :deep(img) {
+      width: 1.4rem;
+      vertical-align: middle;
+    }
   }
   .el-sub-menu__title .v-icon {
     margin-right: 0;
