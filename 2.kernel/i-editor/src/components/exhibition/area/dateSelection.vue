@@ -2,9 +2,9 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-10 14:40:14
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-17 14:15:52
+ * @LastEditTime: 2025-01-24 13:18:19
  * @FilePath: \webapp\2.kernel\i-editor\src\components\exhibition\area\dateSelection.vue
- * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+ * @Description: 下拉框日期封装
 -->
 <template>
   <div>
@@ -15,7 +15,7 @@
         </el-select>
       </el-form-item>
       <el-form-item>
-        <datePanel :format="props.data.format" @update="handleUpdate"></datePanel>
+        <datePanel :data="props.data" :visible="props.visible" @update="handleUpdate"></datePanel>
       </el-form-item>
     </el-form>
   </div>
@@ -25,11 +25,16 @@
   import { defineAsyncComponent, reactive, defineProps } from 'vue'
   import { IElement } from '../../../interface/IElementList' // 引入类型
   import { textdateInput, dateLayout } from '../../../dataset/constant/ElasticArea' // 引入数据
+  // import datePanel from '../../popUpBox/datePanel.vue'
   const datePanel = defineAsyncComponent(() => import('../../popUpBox/datePanel.vue'))
   const props = defineProps({
     data: {
       type: Object as () => IElement,
       default: textdateInput,
+    },
+    visible: {
+      type: Boolean,
+      default: false,
     },
   })
 

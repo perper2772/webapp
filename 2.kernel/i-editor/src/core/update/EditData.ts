@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-22 17:00:42
+ * @LastEditTime: 2025-01-24 14:23:29
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -14,6 +14,7 @@ import { EventType } from '../../dataset/enum/EventType'
 import { generateRandomString } from '../../utils/generateMixed'
 import { excludeAttrFn } from '../../utils/index'
 import { CONTROL_TYPE, CONTROL_SYMBOL } from '../../dataset/constant/Common'
+import { ElMessage } from 'element-plus'
 export class EditData {
   private editor: Editor
   constructor(editor: Editor) {
@@ -29,7 +30,9 @@ export class EditData {
       elementArr: IElement[] = elementList[editorZone].elementList!,
       cursorElement: IElement[] = editor.getCursorElement(),
       controlType: number = payload.controlType!,
-      newElement: IElement[] = []
+      newElement: IElement[] = [],
+      indexsss: number = 0,
+      modifyNot: boolean = true
     // 遍历数组，查找是否有相同数据
     for (let index = 0; index < elementArr.length; index++) {
       if (elementArr[index].controlId === payload.controlId) {
@@ -47,6 +50,21 @@ export class EditData {
               elementArr[index] = { ...payload, value: elementArr[index].value, id: elementArr[index].id }
             }
           } else {
+            if (controlType == CONTROL_TYPE.TYPE1) {
+              console.log(11111111111111)
+
+              if (indexsss + 1 < index) {
+                modifyNot = false
+                ElMessage({
+                  message: '修改失败，不能改变为花括号！',
+                  type: 'warning',
+                })
+                break
+              } else {
+                indexsss = index
+              }
+            }
+
             //改变文本框类型
             if (
               elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_1[0] ||
@@ -91,10 +109,13 @@ export class EditData {
         }
       }
     }
-    editor.render({
-      isSetCursor: true,
-      isComputeElment: true,
-    })
+    // 判断是否重新渲染
+    if (modifyNot) {
+      editor.render({
+        isSetCursor: true,
+        isComputeElment: true,
+      })
+    }
   }
   //时间格式处理
   public formatDate(value: string | any, format: string) {

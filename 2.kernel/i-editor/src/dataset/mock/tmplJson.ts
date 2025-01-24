@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
- * @LastEditors: actor
- * @LastEditTime: 2025-01-24 10:14:32
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-01-24 14:27:28
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -165,7 +165,7 @@ const elementList = {
       borderWidth: 0,
       code: 'chief',
       color: '',
-      controlId: 'control_bPK67WwY888',
+      controlId: 'control_bPK67WwY8d8',
       controlParentId: 'control_bPK67WwY777',
       controlType: 1,
       defaultValue: '',
@@ -207,7 +207,7 @@ const elementList = {
       borderWidth: 0,
       code: 'chief2',
       color: '',
-      controlId: 'control_bPK67WwY333',
+      controlId: 'control_bPK67WwY3t3',
       controlParentId: 'control_bPK67WwY777',
       controlType: 1,
       defaultValue: '',
@@ -297,7 +297,7 @@ const elementList = {
       borderWidth: 0,
       code: 'chiefComplaint',
       color: '',
-      controlId: 'control_bPK67WwY777',
+      controlId: 'control_bPK67WwY7772',
       controlParentId: '',
       controlType: 2,
       defaultValue: '',
@@ -319,7 +319,7 @@ const elementList = {
       code: 'chief',
       color: '',
       controlId: 'control_bPK67WwY888',
-      controlParentId: 'control_bPK67WwY777',
+      controlParentId: 'control_bPK67WwY7772',
       controlType: 1,
       defaultValue: '',
       editHandleType: '',
@@ -339,7 +339,7 @@ const elementList = {
       borderWidth: 0,
       code: 'chiefComplaint',
       color: '',
-      controlId: 'control_bPK67WwY777',
+      controlId: 'control_bPK67WwY7772',
       controlParentId: '',
       controlType: 2,
       defaultValue: '',
@@ -361,7 +361,7 @@ const elementList = {
       code: 'chief2',
       color: '',
       controlId: 'control_bPK67WwY333',
-      controlParentId: 'control_bPK67WwY777',
+      controlParentId: 'control_bPK67WwY7772',
       controlType: 1,
       defaultValue: '',
       editHandleType: '',
@@ -381,7 +381,7 @@ const elementList = {
       borderWidth: 0,
       code: 'chiefComplaint',
       color: '',
-      controlId: 'control_bPK67WwY777',
+      controlId: 'control_bPK67WwY7772',
       controlParentId: '',
       controlType: 2,
       defaultValue: '',

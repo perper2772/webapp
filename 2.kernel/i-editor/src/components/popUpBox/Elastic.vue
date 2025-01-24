@@ -1,5 +1,5 @@
 <template>
-  <div class="Elastic" :style="computedStyle" v-if="state.visible">
+  <div class="Elastic" :style="computedStyle" v-show="state.visible">
     <div class="content">
       <div class="header">
         <slot name="header">
