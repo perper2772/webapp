@@ -314,6 +314,12 @@ export default class Editor {
    * @param 设置当前编辑器所有的属性或者方法
    */
   /**
+   * 设置编辑器未处理的原始数据（修改后重新设置，便于保存）
+   */
+  public setInitialData(val: any) {
+    this.initialData = val
+  }
+  /**
    * 设置鼠标光标前后的元素
    * */
   public setCursorElement(val: IElement[]) {
