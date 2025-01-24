@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-24 14:28:37
+ * @LastEditTime: 2025-01-24 14:34:21
  * @FilePath: \webapp\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -114,7 +114,6 @@ export class ConvertToCanvasData {
       for (let j: number = 0; j < initialData.length; j++) {
         initialData[j].elementList.body.elementList = bodyElement[j]
       }
-      console.log(555555, bodyElement)
     } else {
       initialData.elementList.header.elementList = newElementList.header
       initialData.elementList.footer.elementList = newElementList.footer
@@ -202,6 +201,8 @@ export class ConvertToCanvasData {
    */
   public saveData() {
     console.log('获取保存的数据')
+    this.toSaveData()
+    this.toSaveDatajson()
     return {
       // elementList: this.toSaveData(),
       // editorOption: this.editor.getSize().getScaleEditorOption(),
