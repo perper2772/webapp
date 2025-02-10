@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-10 17:05:10
+ * @LastEditTime: 2025-02-10 17:53:19
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -41,8 +41,6 @@ export class InsertNewData {
     for (let i: number = 0; i < cursorElement.length; i++) {
       if (!!cursorElement[i] && cursorElement[i].id) cursorIndex = i
     }
-    console.log('findBoundaryAttr', findBoundaryAttr)
-
     // 插入输入新的元素
     if (!!evtType && evtType === EventType.INPUT) {
       if (!!payload && payload.length > 0 && !!findBoundaryAttr && typeof findBoundaryAttr === 'object') {
@@ -82,8 +80,8 @@ export class InsertNewData {
           })
         } else {
           let controlType: number = payloads.controlType!,
-            values: string = !!payloads.defaultValue ? payloads.defaultValue! : payloads.placeholder!,
-            // values: any = payloads.value ? payloads.value : '',
+            // values: string = !!payloads.defaultValue ? payloads.defaultValue! : payloads.placeholder!,
+            values: any = payloads.value ? payloads.value : '',
             controlParentId: string =
               Object.keys(cursorElement[1]).length === 0
                 ? ''
