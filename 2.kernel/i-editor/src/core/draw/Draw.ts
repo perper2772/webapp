@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-01-22 18:10:37
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-02-10 15:12:09
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -11,6 +11,7 @@ import Editor from '../Editor'
 import { TableDraw } from './TableDraw'
 import { DrawImage } from './DrawImage'
 import { DrawText } from './DrawText'
+import { DrawTextDropDown } from './DrawTextDropDown'
 import { EditorZone } from '../../dataset/enum/Editor'
 import { ElementType } from '../../dataset/enum/ElementType'
 export class Draw {
@@ -18,11 +19,13 @@ export class Draw {
   private tableDraw: TableDraw
   private drawImage: DrawImage
   private drawText: DrawText
+  private drawTextDropDown: DrawTextDropDown
 
   constructor(editor: Editor) {
     ;(this.editor = editor), (this.tableDraw = new TableDraw(this.editor)) // 绘制表格
     this.drawImage = new DrawImage() // 绘制图片
     this.drawText = new DrawText(this.editor) // 绘制文字信息
+    this.drawTextDropDown = new DrawTextDropDown(this.editor) // 绘制文字信息
   }
 
   /**
@@ -84,6 +87,10 @@ export class Draw {
       } else if (item.type && item.type === ElementType.TABLE) {
         // 绘制表格
         // this.tableDraw.render(ctx, item, renderHeight, renderWidth, this)
+      } else if (item.type && item.type === ElementType.DROP_DOWN_BOX) {
+        // 绘制下拉框
+        console.log('绘制下拉框', item)
+        this.drawTextDropDown.render({ ctx, renderWidth, renderHeight, item, rowList, index })
       } else {
         // 绘制文字信息
         if (!!item.value) lineSkew = this.drawText.render({ ctx, renderWidth, renderHeight, item, rowList, index, lineSkew })

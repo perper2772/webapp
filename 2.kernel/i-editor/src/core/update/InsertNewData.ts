@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-24 11:00:10
+ * @LastEditTime: 2025-02-10 16:06:24
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -72,18 +72,23 @@ export class InsertNewData {
       ) {
         newElement.push({ ...payloads, id: generateRandomString() })
       } else {
-        if (cursorElement[cursorIndex].controlType == CONTROL_TYPE.TYPE1) {
+        if (cursorElement[cursorIndex].controlType == CONTROL_TYPE.TYPE1 && Object.keys(cursorElement[1]).length !== 0) {
           // 花括号不能插入
+
           ElMessage({
             message: '插入失败，此区域中不能插入！',
             type: 'warning',
           })
         } else {
           let controlType: number = payloads.controlType!,
-            values: string = !!payloads.defaultValue ? payloads.defaultValue! : payloads.placeholder!,
-            controlParentId: string = cursorElement[cursorIndex].controlId
-              ? (cursorElement[cursorIndex].controlId as string)
-              : '',
+            // values: string = !!payloads.defaultValue ? payloads.defaultValue! : payloads.placeholder!,
+            values: any = payloads.value ? payloads.value : '',
+            controlParentId: string =
+              Object.keys(cursorElement[1]).length === 0
+                ? ''
+                : cursorElement[cursorIndex].controlId
+                  ? (cursorElement[cursorIndex].controlId as string)
+                  : '',
             controlId: string = 'control_' + generateRandomString()
           if (!!controlType) {
             if (controlType === CONTROL_TYPE.TYPE1) {
@@ -98,12 +103,12 @@ export class InsertNewData {
             for (let index = 0; index < values.length; index++) {
               // 循环插入多个元素
               newElement.push({
-                ...payloads,
-                ...findBoundaryAttr,
-                controlId,
-                controlParentId,
-                value: values[index],
-                id: generateRandomString(),
+                ...findBoundaryAttr, // 插入的元素继承属性
+                ...payloads, // 插入的元素属性
+                controlId, // 控件ID
+                controlParentId, // 控件父级控件ID
+                value: values[index], // 插入的值
+                id: generateRandomString(), // 元素ID
               })
             }
             // 展示侧边框
