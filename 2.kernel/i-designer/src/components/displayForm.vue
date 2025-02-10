@@ -6,6 +6,8 @@
     <template #pageFooter>
       <div style="margin: 12px 0; text-align: center; width: 100%">
         <el-button type="primary" :loading="state.loading" @click="saveData">保存</el-button>
+        <el-button type="primary" @click="print">打印</el-button>
+        <el-button type="primary" @click="print('pdf')">导出PDF</el-button>
       </div>
     </template>
   </v-main>
@@ -17,6 +19,27 @@
   import { VMain } from '@e-hit/shared--modules'
 
   const generateFormRef = ref()
+
+  const print = (type) => {
+    fetch('http://localhost:3001/print', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        type,
+        html: content,
+        config: {
+          fileName: 'test', // 文件名
+        },
+        content: '<h1>Hello, World!</h1>',
+      }),
+    })
+      .then((response) => response.json())
+      .then((data) => console.log('data', JSON.parse(data.data)))
+
+    window.electronAPI.print('<h1>Hello, World!</h1>')
+  }
 
   const { proxy } = getCurrentInstance()
   const props = defineProps({

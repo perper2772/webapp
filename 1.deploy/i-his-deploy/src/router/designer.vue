@@ -1,8 +1,10 @@
 <template>
-  <designForm ref="designFormRef" />
-  <!-- <el-button type="primary" @click="validate">validate</el-button>
+  <!-- <designForm ref="designFormRef" /> -->
+  发发发发发发付付付付
+  <el-button type="primary" @click="validate">validate</el-button>
   <el-button type="primary" @click="form.number_4aa467438aa24dc9bb9d59858b115b7b++">form</el-button>
-  <el-button type="primary" @click="console.log('form', form)">form</el-button> -->
+  <el-button type="primary" @click="console.log('form', form)">form</el-button>
+  <el-button type="primary" @click="print">clickclickclickclick</el-button>
   <displayForm ref="designFormRef" v-model="form" :formConfig="json" />
   <!-- <displayForm ref="designFormRef" v-model="form" formId="88" /> -->
 </template>
@@ -18,6 +20,64 @@
     designFormRef.value.validate().then((res) => {
       console.log('validate', res)
     })
+  }
+
+  const print = () => {
+    // const element = document.querySelector('#app')
+    const element = document.documentElement
+    // const content = `${document.getElementById('app').outerHTML}`
+    const content = element.outerHTML
+    const computedStyle = window.getComputedStyle(element, null)
+
+    let styles = ''
+    for (let i = 0; i < computedStyle.length; i++) {
+      const prop = computedStyle[i]
+      styles += `${prop}: ${computedStyle.getPropertyValue(prop)};\n`
+    }
+    console.log(`content`, content)
+
+    // 将 CSS 内联到元素上
+    const styledHtml = content.replace('>', ` style="${styles.replace(/\n/g, ' ')}">`)
+
+    const fullHtml = `
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Extracted Page</title>
+        <style>
+          * { margin: 0; padding: 0; box-sizing: border-box; }
+        </style>
+      </head>
+      <body>
+        ${styledHtml}
+      </body>
+      </html>
+      `
+    fetch('http://localhost:3001/print', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+      },
+      // body: JSON.stringify({ type: 'print', html: content }),
+      body: JSON.stringify({
+        type,
+        html: content,
+        config: {
+          fileName: 'test', // 文件名
+        },
+      }),
+    })
+
+    fetch('http://localhost:3001/getIpaddress', {
+      method: 'get',
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+      },
+    })
+      .then((response) => response.json())
+      .then((data) => console.log('data', data.data))
   }
 
   const json = {
