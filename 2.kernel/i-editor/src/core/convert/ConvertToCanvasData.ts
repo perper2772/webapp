@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-24 14:48:19
+ * @LastEditors: actor
+ * @LastEditTime: 2025-01-24 15:13:08
  * @FilePath: \webapp\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -72,10 +72,10 @@ export class ConvertToCanvasData {
       }
 
     for (let key in cloneElementList) {
-      if (!elementList[key].elementList.length) return
+      if (!cloneElementList[key].elementList || !cloneElementList[key].elementList.length) return
 
       // 循环处理过来的字符
-      for (let obj of elementList[key].elementList) {
+      for (let obj of cloneElementList[key].elementList) {
         let newObj = { ...obj } // 将obj对象的属性复制到newObj
         // 删除newObj对象中的不需要的属性
         delete newObj.metrics
@@ -143,6 +143,8 @@ export class ConvertToCanvasData {
       if (key !== 'body') {
         tempIndex = 0 // 不是body的时候，重置索引
       }
+      if (!elementList[key].elementList || !elementList[key].elementList.length) return
+
       elementList[key].elementList.forEach((element: IElementList, index: number) => {
         if (element.tempIndex && tempIndex != element.tempIndex) {
           tempIndex = element.tempIndex
