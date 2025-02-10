@@ -1,5 +1,5 @@
 <template>
-  <!-- <designForm ref="designFormRef" /> -->
+  <designForm ref="designFormRef" />
   <!-- <el-button type="primary" @click="validate">validate</el-button>
   <el-button type="primary" @click="form.number_4aa467438aa24dc9bb9d59858b115b7b++">form</el-button>
   <el-button type="primary" @click="console.log('form', form)">form</el-button> -->
