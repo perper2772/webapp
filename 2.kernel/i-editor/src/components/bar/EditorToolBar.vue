@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-24 13:25:50
+ * @LastEditTime: 2025-02-10 14:46:08
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -145,8 +145,8 @@
     state.currentElement = child // 设置当前鼠标经过的元素
     state.currentElement.width = child.width ? child.width : 'auto' // 设置下拉框宽度
     if (child.elementType == ElementType.UL || child.elementType == ElementType.OL) {
-      state.currentElement.columnNumber = 3
-      state.currentElement.width = '192px'
+      state.currentElement.columnNumber = 4
+      state.currentElement.width = '252px'
     } else {
       state.currentElement.columnNumber = child.columnNumber ? child.columnNumber : 1 // 设置下拉框列数
     }
@@ -172,77 +172,101 @@
     state.modelValue = false
   }
 
+  /**
+   * 处理二级点击事件
+   * @param {any} child - 被点击元素的信息
+   */
   const secondLevelClick = (child: any) => {
+    // 设置弹出框的元素类型
     state.PopUp.elementType = child.elementType
+
+    // 如果被点击元素的类型是对话框
     if (child.type == editHandleType.DIALOG) {
+      // 设置弹出框的标题
       state.PopUp.title = child.label
-      //点击日期
+
+      // 点击日期
       if (ElementType.DATE == child.elementType) {
+        // 设置弹出框的宽度、可见性、按钮状态和数据
         state.PopUp.width = '320px'
         state.PopUp.visible = true
         state.PopUp.button = true
-        state.PopUp.data = { ...textdateInput } //初始化日期数据
+        state.PopUp.data = { ...textdateInput } // 初始化日期数据
       }
-      //点击签名
+
+      // 点击签名
       if (ElementType.SIGNATURE == child.elementType) {
+        // 设置弹出框的宽度、可见性、按钮状态和数据
         state.PopUp.width = '520px'
         state.PopUp.visible = true
         state.PopUp.button = false
         state.PopUp.data = { ...textSignatureInput } // 初始化签名数据
       }
+
+      // 更新弹出框的状态
       alterpopUp(state.PopUp)
     } else {
-      dataRecovery() //未点击弹出框，弹出框数据初始化
+      // 未点击弹出框，弹出框数据初始化
+      dataRecovery()
     }
-    //点击图片
+
+    // 点击图片
     if (ElementType.IMAGE == child.elementType) {
-      state.PopUp.data = { ...textImageInput } // 初始化签名数据
+      // 初始化图片数据并触发文件输入框点击事件
+      state.PopUp.data = { ...textImageInput } // 初始化图片数据
       fileInput.value.click()
     }
+
+    // 点击文本框
     if (ElementType.INPUT == child.elementType) {
-      //点击文本框
       initialization({
         modelValue: true,
         data: { ...textInput },
         elementType: child.elementType,
       })
-    } else if (ElementType.DROP_DOWN_BOX == child.elementType) {
-      // 点击下拉框
+    }
+    // 点击下拉框
+    else if (ElementType.DROP_DOWN_BOX == child.elementType) {
       initialization({
         modelValue: true,
         data: { ...textdropDownBox },
         elementType: child.elementType,
       })
-    } else if (ElementType.CHECKBOX == child.elementType) {
-      // 点击复选框
+    }
+    // 点击复选框
+    else if (ElementType.CHECKBOX == child.elementType) {
       initialization({
         modelValue: true,
         data: { ...textcheckInput },
         elementType: child.elementType,
       })
-    } else if (ElementType.RADIO == child.elementType) {
-      // 点击单选框
+    }
+    // 点击单选框
+    else if (ElementType.RADIO == child.elementType) {
       initialization({
         modelValue: true,
         data: { ...textRadioInput },
         elementType: child.elementType,
       })
-    } else if (ElementType.BAR_CODE == child.elementType) {
-      // 点击条形码
+    }
+    // 点击条形码
+    else if (ElementType.BAR_CODE == child.elementType) {
       initialization({
         modelValue: true,
         data: { ...textBarCodeInput },
         elementType: child.elementType,
       })
-    } else if (ElementType.QR_CODE == child.elementType) {
-      // 点击二维码
+    }
+    // 点击二维码
+    else if (ElementType.QR_CODE == child.elementType) {
       initialization({
         modelValue: true,
         data: { ...textQrCodeInput },
         elementType: child.elementType,
       })
-    } else {
-      // 未点击侧边框，侧边框数据初始化
+    }
+    // 未点击侧边框，侧边框数据初始化
+    else {
       initialization({
         modelValue: false,
         data: {},

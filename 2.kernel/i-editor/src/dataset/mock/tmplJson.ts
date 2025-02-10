@@ -901,6 +901,8 @@ export const tmplJson = [
     ],
   },
 ]
+// export const tmplJson = {}
+// export const tmplJson = [{}]
 
 // 功能板块插入到编辑器的数据格式
 // {
