@@ -121,7 +121,7 @@
 <script lang="ts">
   import { computed, defineComponent, getCurrentInstance, inject, onMounted } from 'vue'
   import nestedDraggable from '../components/nestedDraggable.vue'
-  import widgetFormItem from '../design/WidgetFormItem.vue'
+  import widgetFormItem from '../design/widgetFormItem.vue'
   import { guid } from '@e-hit/shared--utils'
   import draggable from 'vuedraggable'
   import SvgIcon from '../components/SvgIcon.vue'
