@@ -141,6 +141,12 @@
     <el-switch v-model="module.options.showLabel" />
   </el-form-item>
 
+  <el-form-item label="自定义样式" v-if="hasKey('style')">
+    <div style="width: 100%; height: 110px">
+      <v-codemirror :codeStyle="{ height: '110px' }" v-model="module.options.style" dark language="json" />
+    </div>
+  </el-form-item>
+
   <el-form-item label="是否隐藏组件" v-if="hasKey('hiding')">
     <el-switch v-model="module.options.hiding" />
   </el-form-item>
@@ -148,6 +154,7 @@
 
 <script lang="ts">
   import { defineComponent, getCurrentInstance, ref, computed, toRefs, reactive } from 'vue'
+  import CodeEditor from '../CodeEditor.vue'
 
   export default defineComponent({
     name: 'basicConfig',
@@ -157,7 +164,7 @@
         default: null,
       },
     },
-    components: {},
+    components: { CodeEditor },
     setup(props, context) {
       const { proxy } = getCurrentInstance()
       const _this = proxy
@@ -165,6 +172,7 @@
       const hasKey = (key: string) => Object.keys(_this.module.options).includes(key)
       const state = reactive({
         eventName: '',
+        stles: '',
       })
       const clickLine = (row) => {
         state.eventName = row.type
@@ -185,6 +193,18 @@
           }
         }
       }
+
+      const customStyle = computed({
+        get() {
+          console.log(`output->_this.module.options.style`, _this.module.options.style)
+          return _this.module.options.style ? JSON.stringify(_this.module.options.style) : ''
+        },
+        set(val) {
+          console.log(`output->style`, val)
+          console.log(`output->style`, _this.module.options)
+          _this.module.options.style = `${val}`
+        },
+      })
 
       const handleSelectModeChange = (val: boolean) => {
         if (_this.module.type === 'img-upload') {
@@ -217,6 +237,7 @@
         handleSelectModeChange,
         handleSliderModeChange,
         ...toRefs(state),
+        customStyle,
       }
     },
   })

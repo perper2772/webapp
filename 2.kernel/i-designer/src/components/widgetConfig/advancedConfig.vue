@@ -1,8 +1,7 @@
 <template>
   <div>
     <h3>高级配置</h3>
-
-    <div>
+    <!-- <div>
       <div style="margin-bottom: 6px">数据联动</div>
       <div>
         <el-button
@@ -17,8 +16,7 @@
           数据条件设置 {{ module.options.$data?.group.length }}</el-button
         >
       </div>
-    </div>
-
+    </div> -->
     <div>
       <div style="margin-bottom: 6px">必填条件</div>
       <div>
