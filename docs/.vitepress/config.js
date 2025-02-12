@@ -34,6 +34,10 @@ export default defineConfig({
         link: '/components/',
       },
       {
+        text: '动态表单',
+        link: '/docs/designform/',
+      },
+      {
         text: '资源下载',
         link: '/docs/resources/',
       },
@@ -113,6 +117,16 @@ export default defineConfig({
         { text: '公共方法', link: '/docs/system/func.md' },
         { text: 'css样式', link: '/docs/system/css.md' },
         { text: '子、主应用交互', link: '/docs/system/communicate.md' },
+      ],
+      '/docs/designform/': [
+        {
+          text: '表单基本设计',
+          link: '/docs/designform/',
+        },
+        {
+          text: 'electron 设计',
+          link: '/docs/designform/electron',
+        },
       ],
     },
   },
