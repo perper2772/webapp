@@ -80,25 +80,26 @@
         <el-input v-model="config.getDataApi" />
       </el-form-item>
       <el-form-item label="获取数据处理">
-        <el-input v-model="config.setInitDataFun" type="textarea" :rows="4" />
+        <div class="code-function-editor">
+          function (formValue, list, data) {
+          <v-codemirror :codeStyle="{ width: '100%', height: '110px' }" v-model="config.setInitDataFun" dark language="json" />
+          }
+        </div>
       </el-form-item>
       <el-form-item label="保存数据接口">
         <el-input v-model="config.saveApi" />
       </el-form-item>
       <el-form-item label="保存数据处理">
-        <el-input v-model="config.setDataFun" type="textarea" :rows="4" />
+        <div class="code-function-editor">
+          function (params, list) {
+          <v-codemirror :codeStyle="{ width: '100%', height: '110px' }" v-model="config.setDataFun" dark language="json" />
+          }
+        </div>
       </el-form-item>
     </el-form>
     <el-dialog v-model="scriptVisible" title="脚本" :width="800">
-      <div>
-        <el-input
-          v-if="eveName"
-          v-model="config.event[eveName]"
-          style="width: 100%"
-          :rows="4"
-          type="textarea"
-          placeholder="请输入脚本"
-        />
+      <div v-if="eveName">
+        <v-codemirror :codeStyle="{ width: '100%', height: '110px' }" v-model="config.event[eveName]" dark language="json" />
       </div>
       <template #footer>
         <el-button type="primary" @click="scriptVisible = false">确定</el-button>

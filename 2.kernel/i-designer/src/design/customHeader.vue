@@ -2,12 +2,12 @@
   <el-header class="btn-bar">
     <slot></slot>
     <div class="btn-bar-dispose">
-      <el-button v-if="$attrs.uploadJson" link @click="$emit('uploadJson')">
+      <!-- <el-button v-if="$attrs.uploadJson" link @click="$emit('uploadJson')">
         <template #icon>
           <SvgIcon iconClass="upload" />
         </template>
         导入JSON
-      </el-button>
+      </el-button> -->
       <el-button v-if="$attrs.clearable" link @click="$emit('clearable')">
         <template #icon>
           <SvgIcon iconClass="Delete" />
