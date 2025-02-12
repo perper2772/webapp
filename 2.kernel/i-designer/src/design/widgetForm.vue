@@ -65,8 +65,7 @@
             :class="{ active: widgetFormSelect?.key === element.key }"
             @click="handleItemClick(element)"
           >
-            <template v-for="(col, colIndex) of element.columns" :key="colIndex"
-              >fffff
+            <template v-for="(col, colIndex) of element.columns" :key="colIndex">
               <nestedDraggable
                 class="widget-col-list"
                 item-key="key"

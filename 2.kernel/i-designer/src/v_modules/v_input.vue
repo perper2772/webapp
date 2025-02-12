@@ -10,12 +10,15 @@
     :clearable="module.options.clearable"
     :readonly="module.options.readonly"
     :rows="module.options.rows"
-    :prepend="module.options.prepend"
     :disabled="module.options.disabled"
+    :show-password="module.options.showPassword"
     @focus="focus"
     @change="change"
     @blur="blur"
-  ></el-input>
+  >
+    <template v-if="module.options.prepend" #prepend>{{ module.options.prepend }}</template>
+    <template v-if="module.options.append" #append>{{ module.options.append }}</template>
+  </el-input>
 </template>
 
 <script>

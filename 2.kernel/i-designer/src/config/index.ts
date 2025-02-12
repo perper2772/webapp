@@ -230,16 +230,12 @@ export const basicComponents = [
       remoteFunc: null,
       options: [
         {
-          value: 'Option',
-          label: 'Option 1',
+          value: 'value 1',
+          label: 'label 1',
         },
         {
-          value: 'Option 2',
-          label: 'Option 2',
-        },
-        {
-          value: 'Option 3',
-          label: 'Option 3',
+          value: 'value 2',
+          label: 'label 2',
         },
       ],
       required: false,

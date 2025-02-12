@@ -70,13 +70,13 @@
     <el-input-number v-model.number="module.options.step" :min="0" />
   </el-form-item>
 
-  <el-form-item label="前缀" v-if="hasKey('prefix')">
+  <!-- <el-form-item label="前缀" v-if="hasKey('prefix')">
     <el-input v-model="module.options.prefix" />
   </el-form-item>
 
   <el-form-item label="后缀" v-if="hasKey('suffix')">
     <el-input v-model="module.options.suffix" />
-  </el-form-item>
+  </el-form-item> -->
 
   <el-form-item label="前置标签" v-if="hasKey('prepend')">
     <el-input v-model="module.options.prepend" />
