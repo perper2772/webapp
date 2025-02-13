@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-02-13 16:05:45
+ * @LastEditTime: 2025-02-13 16:17:12
  * @FilePath: \webapp\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -228,6 +228,7 @@ export class ConvertToCanvasData {
           body: item.elementList.body.elementList,
           footer: item.elementList.footer.elementList,
         }
+        tmplData.push(tmplData)
       }
     } else {
       tmplData = {}
