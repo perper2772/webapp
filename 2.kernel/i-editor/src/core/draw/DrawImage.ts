@@ -8,6 +8,8 @@
  * @Description: 绘制图片
  */
 export class DrawImage {
+  private imageCache: { [key: string]: HTMLImageElement } = {}
+
   constructor() {}
 
   /**
@@ -26,8 +28,19 @@ export class DrawImage {
       w: number = JSON.parse(JSON.stringify(item.width)),
       h: number = JSON.parse(JSON.stringify(item.height))
 
-    const img: HTMLImageElement = new Image()
-    img.src = item.url!
-    img.onload = (): void => ctx.drawImage(img, x, y, w, h)
+    const imgSrc: string = item.url!
+    let img: HTMLImageElement
+
+    if (this.imageCache[imgSrc]) {
+      img = this.imageCache[imgSrc]
+      ctx.drawImage(img, x, y, w, h)
+    } else {
+      img = new Image()
+      img.src = imgSrc
+      img.onload = (): void => {
+        this.imageCache[imgSrc] = img
+        ctx.drawImage(img, x, y, w, h)
+      }
+    }
   }
 }

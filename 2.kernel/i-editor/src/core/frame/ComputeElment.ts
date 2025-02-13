@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-01-23 13:57:19
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-02-12 09:48:49
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeElment.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -120,13 +120,14 @@ export class ComputeElment {
         measureText.width = 0
         measureText.height = !nextElement || nextElement == undefined || element.value !== nextElement?.value ? 0 : h
       }
-
       // 设置每一个元素测量的信息
       element.metrics = {
         width: measureText.width!,
+        placeholderWidth: measureText.width!,
         height: measureText.height!,
         ascent,
       }
+
       element.style = style
     }
 

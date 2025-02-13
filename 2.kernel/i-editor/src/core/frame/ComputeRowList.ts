@@ -2,18 +2,22 @@
  * @Author: actor
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-01-22 18:09:16
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-02-13 17:23:45
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
 import { IComputeRowList } from '../../interface/IDraw'
 import { IElement, IRowList, IMetrics, IElementList } from '../../interface/IElementList'
-import { WRAP } from '../../dataset/constant/Common'
+import { WRAP, CONTROL_SYMBOL } from '../../dataset/constant/Common'
 import { excludeAttrFn } from '../../utils/index'
+import Editor from '../Editor'
 
 export class ComputeRowList {
-  constructor() {}
+  private editor: Editor
+  constructor(editor: Editor) {
+    this.editor = editor
+  }
 
   /**
    * 计算每行的数据
@@ -30,7 +34,12 @@ export class ComputeRowList {
    */
   public render(payload: IComputeRowList) {
     let { innerWidth, elementList, rowList = [] } = payload
-
+    // 创建一个HTML画布元素，用于测量文本宽度
+    const canvas: HTMLCanvasElement = document.createElement('canvas')
+    // 获取画布的2D渲染上下文
+    const ctx: CanvasRenderingContext2D = canvas.getContext('2d')!
+    let currentData: IElement = {}, // 当前需要处理的数据
+      TemplateData: IElement = {} // 模板数据
     // 如果没有处理的数据，则直接返回
     if (!elementList || elementList.length <= 0) return
 
@@ -40,6 +49,7 @@ export class ComputeRowList {
       height: 0, // 行的高度（高度以当前行最大文本信息测量的高度为准）
       ascent: 0, // 上升的值
       elementList: [], // 行对应的文本信息
+      elementLists: [], // 渲染行对应的文本信息
     })
 
     // 循环文本信息进行计算处理
@@ -47,9 +57,17 @@ export class ComputeRowList {
       let element: IElement = elementList[i],
         curRow: IRowList = rowList[rowList.length - 1], // 需要计算设置当前行的文本信息
         nextElement: IElement | null = elementList[i + 1], // 下一个元素
+        frontElement: IElement | null = elementList[i - 1], // 下一个元素
         ascent: number = 0, // 当前元素的行间距里(行高倍数下的高度减去文字本身的高度， 上升和下降的距离的总和)
         nextElementIsSubOrSuper: boolean | undefined = !!nextElement && (nextElement.sub || nextElement.super), // 判断下一个元素是不是上标或者下标
         nextElementMeasureText: IMetrics = {} // 存放下一个元素是上标或者下标测出来的文本信息
+
+      // 处理那些元素是临时占位符的元素， 临时占位符的元素是控制符号，需要计算出占位符的宽度
+      if (element.value === CONTROL_SYMBOL.CONTROL_TYPE_1[1] || element.value === CONTROL_SYMBOL.CONTROL_TYPE_2[1]) {
+        if (element.metrics && element.metrics.width !== undefined) {
+          element.metrics.width = this.getPlaceholderWidth(elementList[i - 1], element, element.metrics.width)
+        }
+      }
 
       // 计算那些元素属于同一行的元素， 判断当前行是否能容纳
       // 1、如果遇到换行(\n)，多文书分界标识（tempIndex）直接占用一行
@@ -64,12 +82,47 @@ export class ComputeRowList {
         curRow.width! + element.metrics!.width! > innerWidth ||
         (!!nextElementIsSubOrSuper && curRow.width! + element.metrics!.width! + nextElementMeasureText.width! > innerWidth)
       ) {
+        // 处理那些元素属于同一行的元素， 判断当前行是否能容纳
+        // if (element.metrics!.width && element.value === CONTROL_SYMBOL.CONTROL_TYPE_1[1] || element.value === CONTROL_SYMBOL.CONTROL_TYPE_2[1]) {
+        //   let surplus: number = innerWidth - curRow.width! // 剩余的宽度
+        //   let defaultValue: string = !!element.defaultValue ? element.defaultValue! : element.placeholder! // 默认值
+        //   let measureTexts: IMetrics = {} // 存放剩余的文本信息
+        //   for (let row of defaultValue) {
+        //     let style: string = this.editor.getFontStr(element) // 返回文本的style
+        //     // 设置文本样式
+        //     ctx.font = style
+        //     measureTexts = ctx.measureText(row as any) // 返回的是scale放大或者缩小下行间距为1测量的文本信息
+        //     if (surplus > measureTexts.width!) {
+        //       surplus -= measureTexts.width!
+        //       element.metrics!.width! = element.metrics!.width! - measureTexts.width!
+        //     } else {
+        //       TemplateData = JSON.parse(JSON.stringify(element))
+        //       TemplateData.value = ""
+        //       TemplateData.id = ""
+        //       TemplateData.metrics = {}
+        //       rowList.push({
+        //         width: !!element.metrics! ? element.metrics!.width : 0,
+        //         height: !!element.metrics! ? element.metrics!.height! : 0,
+        //         ascent,
+        //         elementList: [element],
+        //         elementLists: [JSON.parse(JSON.stringify(element))],
+        //       })
+        //       break
+        //     }
+        //   }
+        // } else {
+        TemplateData = JSON.parse(JSON.stringify(element))
+        TemplateData.value = ''
+        TemplateData.id = ''
+        TemplateData.metrics = {}
         rowList.push({
           width: !!element.metrics! ? element.metrics!.width : 0,
           height: !!element.metrics! ? element.metrics!.height! : 0,
           ascent,
           elementList: [element],
+          elementLists: [JSON.parse(JSON.stringify(element))],
         })
+        // }
       } else {
         curRow.elementList!.push(element)
         curRow.width! += element.metrics!.width!
@@ -78,7 +131,79 @@ export class ComputeRowList {
         if (element.textAlign) {
           curRow.textAlign = element.textAlign
         }
+        currentData = JSON.parse(JSON.stringify(element))
+        currentData.value = ''
+        currentData.id = ''
+        currentData.metrics = {}
+        if (
+          JSON.stringify(TemplateData) == JSON.stringify(currentData) &&
+          element.value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] &&
+          element.value != CONTROL_SYMBOL.CONTROL_TYPE_1[1] &&
+          element.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0] &&
+          element.value != CONTROL_SYMBOL.CONTROL_TYPE_2[1] &&
+          frontElement!.value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] &&
+          frontElement!.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0]
+        ) {
+          curRow.elementLists![curRow.elementLists!.length - 1].value =
+            `${curRow.elementLists![curRow.elementLists!.length - 1].value}${element.value}`
+          curRow.elementLists![curRow.elementLists!.length - 1].metrics!.width =
+            curRow.elementLists![curRow.elementLists!.length - 1].metrics!.width! + element.metrics!.width!
+        } else {
+          curRow.elementLists!.push(JSON.parse(JSON.stringify(element)))
+          TemplateData = JSON.parse(JSON.stringify(element))
+          TemplateData.value = ''
+          TemplateData.id = ''
+          TemplateData.metrics = {}
+        }
       }
+    }
+  }
+  /**
+   * 获取占位符的宽度
+   * 此函数根据前一个元素和当前元素的类型及其属性，计算出合适的占位符宽度
+   * 它主要考虑了控制符号的类型，以及元素的度量信息和默认值
+   *
+   * @param preceding 前一个元素，用于判断当前占位符宽度的上下文信息
+   * @param element 当前元素，需要计算占位符宽度的元素
+   * @returns 返回计算出的占位符宽度，如果没有合适的宽度，则不返回任何值
+   */
+  public getPlaceholderWidth(preceding: IElement | null, element: IElement, width: number) {
+    // 创建一个HTML画布元素，用于测量文本宽度
+    const canvas: HTMLCanvasElement = document.createElement('canvas')
+    // 获取画布的2D渲染上下文
+    const ctx: CanvasRenderingContext2D = canvas.getContext('2d')!
+
+    // 检查前一个元素和当前元素的值，以确定是否需要调整占位符宽度
+    if (preceding && preceding.value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] && preceding.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0]) {
+      // 如果当前元素的度量信息中包含宽度和占位符宽度，且占位符宽度小于实际宽度，则返回占位符宽度
+      if (element.metrics) {
+        return element.metrics.placeholderWidth
+      }
+    } else if (
+      preceding &&
+      (preceding.value === CONTROL_SYMBOL.CONTROL_TYPE_1[0] || preceding.value === CONTROL_SYMBOL.CONTROL_TYPE_2[0])
+    ) {
+      // 如果前一个元素是控制符号，而当前元素是与其相关的控制符号，则根据当前元素的度量信息和默认值来计算宽度
+      if (element.metrics) {
+        // 初始化默认值字符串和渲染宽度，并获取度量信息
+        let defaultValue: string = !!element.defaultValue ? element.defaultValue! : element.placeholder!,
+          renderWidth: any = element.metrics.placeholderWidth,
+          measureTexts: IMetrics = {}
+        // 设置元素的宽度为占位符宽度
+        element.metrics.width = renderWidth
+        // 遍历默认值的每一行，计算总宽度
+        for (let row of defaultValue) {
+          let style: string = this.editor.getFontStr(element) // 返回文本的style
+          // 设置文本样式
+          ctx.font = style
+          measureTexts = ctx.measureText(row as any) // 返回的是scale放大或者缩小下行间距为1测量的文本信息
+          renderWidth += measureTexts.width!
+        }
+        // 返回计算出的总宽度
+        return renderWidth
+      }
+    } else {
+      return width
     }
   }
 }

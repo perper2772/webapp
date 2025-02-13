@@ -20,6 +20,7 @@ export class DrawTextDropDown {
    * @param lineSkew 画线X方向是否居右偏移（主要是下画线或者删除线）
    */
   public render(flag: any) {
+    let elementList = this.editor.getElementList().body?.elementList
     // 初始化数据
     let { defaultFontColor, controlBackGroundColor, controlColor } = this.editor.getSize().getScaleEditorOption(),
       { ctx, renderWidth, renderHeight, item, rowList, index, lineSkew = false } = flag,
@@ -53,13 +54,13 @@ export class DrawTextDropDown {
     ctx.font = item.style + (isControlSymbol ? ' bold' : '')
     ctx.fillStyle = isControlSymbol ? controlColor : item.color || defaultFontColor
     ctx.textBaseline = 'bottom'
-
     // 判断当前的文本信息是上标还是小标
     // 如果是上标或下标，位置以前一个文本信息的高度来控制位置， 如果前一个文本不存在，则以下一个文本信息为准
     if (item.sub || item.super) {
       let j: number = index + (index > 0 ? -1 : 1),
         prevValue: any = rowList.elementList[j]
       // 下标
+
       if (item.sub) {
         ctx.fillText(item.value, renderWidth, renderHeight + prevValue.metrics.height / 2)
       }
@@ -68,7 +69,54 @@ export class DrawTextDropDown {
         ctx.fillText(item.value, renderWidth, renderHeight - prevValue.metrics.height / 2)
       }
     } else {
-      ctx.fillText(item.value, renderWidth, renderHeight)
+      // 判断是否显示描述值
+      // if (item.value === CONTROL_SYMBOL.CONTROL_TYPE_1[0] || item.value === CONTROL_SYMBOL.CONTROL_TYPE_2[0]) {
+      //   let indexsss = elementList?.findIndex((items: any) => items.id === item.id)
+      //   if (
+      //     (elementList && indexsss && elementList[indexsss + 1])
+      //     &&
+      //     (elementList[indexsss + 1].value === CONTROL_SYMBOL.CONTROL_TYPE_1[1] || elementList[indexsss + 1].value === CONTROL_SYMBOL.CONTROL_TYPE_2[1])
+      //   ) {
+      //     ctx.fillText(item.value, renderWidth, renderHeight)
+      //     ctx.measureText(item.value as any) // 返回的是scale放大或者缩小下行间距为1测量的文本信息
+      //     let defaultValue: string = !!item.defaultValue ? item.defaultValue! : item.placeholder!
+      //     let newItem: any = {}
+      //     ctx.fillStyle = "#ccc"
+      //     for (let row of defaultValue) {
+      //       newItem = { ...item, value: row, };
+      //       ctx.fillText(newItem.value, renderWidth + item.metrics.width, renderHeight)
+      //       renderWidth += item.metrics.height
+      //     }
+      //   } else {
+      //     ctx.fillText(item.value, renderWidth, renderHeight)
+      //   }
+
+      // } else
+      if (item.value === CONTROL_SYMBOL.CONTROL_TYPE_1[1] || item.value === CONTROL_SYMBOL.CONTROL_TYPE_2[1]) {
+        let indexsss = elementList?.findIndex((items: any) => items.id === item.id)
+        if (
+          elementList &&
+          indexsss &&
+          elementList[indexsss - 1] &&
+          (elementList[indexsss - 1].value === CONTROL_SYMBOL.CONTROL_TYPE_1[0] ||
+            elementList[indexsss - 1].value === CONTROL_SYMBOL.CONTROL_TYPE_2[0])
+        ) {
+          let defaultValue: string = !!item.defaultValue ? item.defaultValue! : item.placeholder!
+          let newItem: any = {}
+          ctx.fillStyle = '#ccc'
+          for (let row of defaultValue) {
+            newItem = { ...item, value: row }
+            ctx.fillText(newItem.value, renderWidth, renderHeight)
+            renderWidth += item.metrics.height
+          }
+          ctx.fillStyle = isControlSymbol ? controlColor : item.color || defaultFontColor
+          ctx.fillText(item.value, renderWidth, renderHeight)
+        } else {
+          ctx.fillText(item.value, renderWidth, renderHeight)
+        }
+      } else {
+        ctx.fillText(item.value, renderWidth, renderHeight)
+      }
     }
 
     // 渲染下划线 或者 渲染删除线

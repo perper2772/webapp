@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-10 11:16:16
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-24 13:47:09
+ * @LastEditTime: 2025-02-10 18:32:41
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\ElasticArea.ts
  * @Description: 弹窗内容区默认数据
  */

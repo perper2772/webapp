@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-10 15:12:09
+ * @LastEditTime: 2025-02-13 16:28:52
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -14,6 +14,7 @@ import { DrawText } from './DrawText'
 import { DrawTextDropDown } from './DrawTextDropDown'
 import { EditorZone } from '../../dataset/enum/Editor'
 import { ElementType } from '../../dataset/enum/ElementType'
+import { CONTROL_SYMBOL } from '../../dataset/constant/Common'
 export class Draw {
   private editor: Editor
   private tableDraw: TableDraw
@@ -67,9 +68,8 @@ export class Draw {
     // 当前行绘制到的宽度
     let renderWidth = offsetX
     renderHeight += offsetY - offsetRowY
-
     // 绘制文本
-    rowList.elementList.forEach((item: any, index: number) => {
+    rowList.elementLists.forEach((item: any, index: number) => {
       // 跳过换行符
       if (item.value === '\n' || !item.metrics) return
 
@@ -87,9 +87,8 @@ export class Draw {
       } else if (item.type && item.type === ElementType.TABLE) {
         // 绘制表格
         // this.tableDraw.render(ctx, item, renderHeight, renderWidth, this)
-      } else if (item.type && item.type === ElementType.DROP_DOWN_BOX) {
+      } else if (item.type && (item.type === ElementType.DROP_DOWN_BOX || item.type === ElementType.INPUT)) {
         // 绘制下拉框
-        console.log('绘制下拉框', item)
         this.drawTextDropDown.render({ ctx, renderWidth, renderHeight, item, rowList, index })
       } else {
         // 绘制文字信息
@@ -97,11 +96,6 @@ export class Draw {
       }
       // 更新当前行绘制到的宽度
       renderWidth += item.metrics.width
-      // ctx.restore()
     })
-    // // 测试辅助线
-    // ctx.moveTo(0, renderHeight)
-    // ctx.lineTo(2000, renderHeight)
-    // ctx.stroke()
   }
 }

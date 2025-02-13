@@ -3,13 +3,14 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-10 17:54:23
+ * @LastEditTime: 2025-02-11 09:51:02
  * @FilePath: \webapp\2.kernel\i-editor\src\core\range\FindBoundaryAttr.ts
  * @Description: 查找鼠标定位边界元素的属性
  */
 import Editor from '../Editor'
 import { IElement } from '../../interface/IElementList'
 import { CONTROL_SYMBOL } from '../../dataset/constant/Common'
+import { json } from 'stream/consumers'
 // import { EXTENTS_ATTR } from '../../dataset/constant/Attr'
 
 export class FindBoundaryAttr {
@@ -48,8 +49,9 @@ export class FindBoundaryAttr {
         payload[index].value !== CONTROL_SYMBOL.CONTROL_TYPE_1[1] &&
         payload[index].value !== CONTROL_SYMBOL.CONTROL_TYPE_2[1]
       ) {
-        attr = payload[index]
-        delete attr.value
+        //attr = JSON.parse(JSON.stringify(payload[index])) //深拷贝，不影响继承样式的属性
+        attr = { ...payload[index] } // 浅拷贝，继承样式的属性
+        delete attr.value // 删除value属性，避免继承值
         break
       }
     }

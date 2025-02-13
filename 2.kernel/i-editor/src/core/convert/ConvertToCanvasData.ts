@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-02-13 16:40:46
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-02-13 17:11:22
  * @FilePath: \webapp\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -230,7 +230,7 @@ export class ConvertToCanvasData {
           body: item.elementList.body.elementList,
           footer: item.elementList.footer.elementList,
         }
-        tmplData.push(itemData)
+        tmplData.push({ ...itemData })
       }
     } else if (!!InitData && Object.keys(InitData).length > 0) {
       // 单文书
