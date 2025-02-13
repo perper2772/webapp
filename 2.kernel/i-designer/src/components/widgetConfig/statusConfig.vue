@@ -81,7 +81,6 @@
 
   const baseRules = () => ({ type: 'field', field: '', condition: '', value: '' })
   const state = reactive({
-    ruleArr: [baseRules()],
     configOptions: [],
     mode: 'OR',
     loading: false,
@@ -89,7 +88,6 @@
   })
 
   const init = () => {
-    console.log(`props.configType`, props.module.options[props.configType])
     state.configOptions = props.module.options[props.configType]?.group || [baseRules()]
     state.mode = props.module.options[props.configType]?.mode || 'OR'
   }
@@ -134,7 +132,7 @@
     state.loading = false
     props.module.options[props.configType] = {
       mode: state.mode,
-      group: state.ruleArr,
+      group: state.configOptions,
     }
 
     dialogVisible.value = false

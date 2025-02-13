@@ -1,6 +1,4 @@
 <template>
-  <div>{{ module.options.columns }}</div>
-  <div>{{ module.options.data }}</div>
   <v-table :columns="module.options.columns" :data="module.options.data" />
 </template>
 

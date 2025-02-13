@@ -191,6 +191,7 @@ export const basicComponents = [
       readonly: false,
       rules,
       event: {},
+      style: '',
     },
   },
   {
@@ -229,16 +230,12 @@ export const basicComponents = [
       remoteFunc: null,
       options: [
         {
-          value: 'Option',
-          label: 'Option 1',
+          value: 'value 1',
+          label: 'label 1',
         },
         {
-          value: 'Option 2',
-          label: 'Option 2',
-        },
-        {
-          value: 'Option 3',
-          label: 'Option 3',
+          value: 'value 2',
+          label: 'label 2',
         },
       ],
       required: false,
@@ -364,6 +361,7 @@ export const basicComponents = [
       clearable: true,
       disabled: false,
       rules,
+      style: '',
       event: {},
     },
   },
@@ -378,6 +376,7 @@ export const basicComponents = [
       allowHalf: false,
       disabled: false,
       rules,
+      style: '',
       event: {},
     },
   },
@@ -405,6 +404,7 @@ export const basicComponents = [
       remoteOptions: [],
       remoteFunc: null,
       rules,
+      style: '',
       event: {},
     },
   },
@@ -419,6 +419,7 @@ export const basicComponents = [
       activeText: '',
       inactiveText: '',
       rules,
+      style: '',
       event: {},
     },
   },
@@ -436,6 +437,7 @@ export const basicComponents = [
       disabled: false,
       range: false,
       rules,
+      style: '',
       event: {},
     },
   },
@@ -446,6 +448,7 @@ export const basicComponents = [
     options: {
       labelWidth: '',
       defaultValue: 'This is a text',
+      style: '',
     },
   },
   {
