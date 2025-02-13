@@ -233,8 +233,7 @@ export class ConvertToCanvasData {
         }
         tmplData.push(itemData)
       }
-    }
-    if (!!InitData && Object.keys(InitData).length > 0) {
+    } else if (!!InitData && Object.keys(InitData).length > 0) {
       // 单文书
       tmplData = {
         json: InitData.json,
