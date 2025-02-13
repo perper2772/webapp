@@ -58,7 +58,13 @@
           :tree-props="props.treeProps"
           v-bind="$attrs"
         >
-          <el-table-column type="index" label="序号" :width="props.indexWidth" align="center"></el-table-column>
+          <el-table-column
+            v-if="props.isShowIndex"
+            type="index"
+            label="序号"
+            :width="props.indexWidth"
+            align="center"
+          ></el-table-column>
           <!-- 动态生成列-->
           <el-table-column
             v-for="(item, index) in (props.columns.length && props.columns) || props.gridColumn"
