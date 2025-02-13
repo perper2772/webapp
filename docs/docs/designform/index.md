@@ -113,7 +113,7 @@
 
 #### 表单渲染器
 
-表单渲染器的主要功能是将表单设计器生成的表单配置渲染成实际的表单页面。表单渲染器的设计思路是根据表单配置的JSON数据，加载不同的表单项组件，组件是基于Vue3开发的组件，然后将这些组件渲染成Vue的模板，最后通过Vue的渲染函数将模板渲染成实际的表单页面。
+表单渲染器的主要功能是将表单设计器生成的表单配置渲染成实际的表单页面。表单渲染器的设计思路是根据表单配置的 JSON 数据，加载不同的表单项组件，组件是基于 Vue3 开发的组件，然后将这些组件渲染成 Vue 的模板，最后通过 Vue 的渲染函数将模板渲染成实际的表单页面。
 
 ![renderdemo](../assets/renderdemo.png)
 
@@ -147,7 +147,7 @@ CREATE TABLE "basis"."dynamic_forms_metadata" (
 
 2. 表单组件字段详情表
 
-表单组件字段详情表用于存储表单组件的字段信息，如表单组件的编码、名称、类型、状态、扩展、备注、创建人、创建时间、修改人、修改时间、删除标识、机构id等。表单组件字段详情表可以帮助我们管理和查询所有表单组件的字段信息。
+表单组件字段详情表用于存储表单组件的字段信息，如表单组件的编码、名称、类型、状态、扩展、备注、创建人、创建时间、修改人、修改时间、删除标识、机构 id 等。表单组件字段详情表可以帮助我们管理和查询所有表单组件的字段信息。
 
 通过`forms_id` 跟表单模板表关联
 
@@ -182,6 +182,126 @@ CREATE TABLE "basis"."dynamic_components_metadata" (
 
 ### 如何使用
 
-1. 系统配置
+#### 系统配置
 
-数据配置 => 表单配置 => 新增表单配置
+1. 数据配置 => 表单配置 => 新增表单配置
+
+![form1.png](../assets/form1.png)
+
+新增后点击设计表单进入表单设计器。
+
+![form2.png](../assets/form2.png)
+
+2. 新增编辑表单后可以在组件维护中配置组件来源是动态表单。
+
+![formconfig.png](../assets/trade1.png)
+
+然后走正常的菜单新增流程就可以在页面上看到表单了。
+
+#### 使用组件
+
+1. 通过表单配置里的 formId 来获取表单配置，然后通过`designForm`组件来展示表单。
+
+formId 是表单配置表里的 id 字段。
+
+![form3.png](../assets/form3.png)
+
+使用组件手动传入表单id。
+
+```vue
+<template>
+  <displayForm ref="designFormRef" v-model="form" formId="88" />
+</template>
+<script setup>
+  import { designForm, displayForm } from '@e-hit/shared--i-designer'
+
+  const form = ref({ name: 'Tom Kim', age: 23 })
+</script>
+```
+
+2. 通过表单配置的 JSON 数据渲染表单。
+
+```vue
+<template>
+  <displayForm ref="designFormRef" v-model="form" :formConfig="json" />
+</template>
+<script setup>
+  import { designForm, displayForm } from '@e-hit/shared--i-designer'
+
+  const form = ref({ name: 'Tom Kim', age: 23 })
+
+  const json = {
+    config: {
+      size: 'default',
+      hideRequiredAsterisk: false,
+      styleSize: {
+        width: '',
+        height: '',
+        margin: 'auto',
+      },
+      event: {},
+      labelWidth: 100,
+      labelPosition: 'right',
+    },
+    list: [
+      {
+        label: '栅格布局',
+        type: 'grid',
+        columns: [
+          {
+            span: 8,
+            list: [
+              {
+                label: '所属项目',
+                type: 'text',
+                modulePath: 'v_text.vue',
+                options: {
+                  defaultValue: 'This is a text',
+                },
+                key: '636350dfdb214f46948612d6bcb16890',
+                model: 'text_636350dfdb214f46948612d6bcb16890',
+                rules: [],
+              },
+            ],
+          },
+          {
+            span: 8,
+            list: [
+              {
+                label: '所属内容',
+                type: 'text',
+                modulePath: 'v_text.vue',
+                options: {
+                  defaultValue: 'This is a text',
+                },
+                key: '8c055dff3e40437097aeae0523cc5889',
+                model: 'text_8c055dff3e40437097aeae0523cc5889',
+                rules: [],
+              },
+            ],
+          },
+        ],
+        options: {
+          gutter: 0,
+          justify: 'start',
+          align: 'top',
+        },
+        key: '54ac0121827a47b0baa88edd282f545c',
+        model: 'grid_54ac0121827a47b0baa88edd282f545c',
+        rules: [],
+      },
+      {
+        label: '需求描述',
+        type: 'editor',
+        modulePath: 'v_editor.vue',
+        options: {
+          defaultValue: 'This is a editor',
+        },
+        key: 'ba1d9f2e78564eb89f0a5ac8b9eeb9b5',
+        model: 'editor_ba1d9f2e78564eb89f0a5ac8b9eeb9b5',
+        rules: [],
+      },
+    ],
+  }
+</script>
+```

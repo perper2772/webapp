@@ -1,7 +1,9 @@
 <template>
   <v-main>
     <template v-slot="{ tableHeight }">
-      <generateForm ref="generateFormRef" v-model="valueForm" :data="state.formConfig" style="flex: 1" />
+      <div id="displayGenerate">
+        <generateForm ref="generateFormRef" v-model="valueForm" :data="state.formConfig" style="flex: 1" />
+      </div>
     </template>
     <template #pageFooter>
       <div style="margin: 12px 0; text-align: center; width: 100%">
@@ -20,7 +22,17 @@
 
   const generateFormRef = ref()
 
-  const print = (type) => {
+  const print = (type = '') => {
+    const documentElement = document.documentElement
+    const head = documentElement.children[0].outerHTML
+    const printContentElement = document.getElementById('displayGenerate').outerHTML
+    console.log(`output->document.doc`, document.documentElement.children[0].outerHTML)
+    console.log(`output->generateFormRef`, document.getElementById('displayGenerate'))
+
+    const printContentElementHtml = printContentElement.replaceAll('aria-valuenow', `value`)
+    const html = `<!doctype html>
+                  <html lang="en">${head}<body>${printContentElementHtml}</body></html>`
+
     fetch('http://localhost:3001/print', {
       method: 'POST',
       headers: {
@@ -28,7 +40,7 @@
       },
       body: JSON.stringify({
         type,
-        html: content,
+        html: html,
         config: {
           fileName: 'test', // 文件名
         },
