@@ -228,7 +228,7 @@ export class ConvertToCanvasData {
           body: item.elementList.body.elementList,
           footer: item.elementList.footer.elementList,
         }
-        tmplData.push(tmplData)
+        tmplData.push(itemData)
       }
     } else {
       tmplData = {}
