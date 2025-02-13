@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-02-13 16:17:12
+ * @LastEditTime: 2025-02-13 16:28:13
  * @FilePath: \webapp\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -217,8 +217,11 @@ export class ConvertToCanvasData {
     this.toSaveDatajson()
     console.log('获取保存的数据')
     let tmplData: any = [],
-      InitData = this.editor.getInitialData()
-    if (!!InitData && InitData.length > 0) {
+      InitData = this.editor.getInitialData(),
+      isMultTmpl: boolean = typeof tmplData === 'object' && Array.isArray(tmplData)
+    console.log(isMultTmpl)
+    if (isMultTmpl) {
+      // 多文书
       let itemData: any = {}
       for (let item of InitData) {
         itemData.json = item.json
@@ -230,7 +233,20 @@ export class ConvertToCanvasData {
         }
         tmplData.push(itemData)
       }
+    }
+    if (!!InitData && Object.keys(InitData).length > 0) {
+      // 单文书
+      tmplData = {
+        json: InitData.json,
+        editorOption: InitData.editorOption,
+        elementList: {
+          header: InitData.elementList.header.elementList,
+          body: InitData.elementList.body.elementList,
+          footer: InitData.elementList.footer.elementList,
+        },
+      }
     } else {
+      // 空文书
       tmplData = {}
     }
     return {
