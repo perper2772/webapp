@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-15 18:39:50
+ * @LastEditTime: 2025-02-14 10:22:37
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\enum\ElementType.ts
  * @Description: 绘制canvas节点的类型
  */
@@ -66,12 +66,12 @@ export enum BorderType {
   DASHED = 'dashed', // 虚线
   DOTTED = 'dotted', // 点线
   DOUBLE = 'double', // 双线
-  INSIDE_BORDER = 'inside_border', // 内边框（只要针对表格）
-  OUTSIDE_BORDER = 'outside_border', // 外边框（只要针对表格）
   NONE = 'none', // 无边框
 }
 
 export enum BorderPosition {
+  INSIDE_BORDER = 'inside_border', // 内边框（只要针对表格）
+  OUTSIDE_BORDER = 'outside_border', // 外边框（只要针对表格）
   TOP = 'top', // 上边框
   BOTTOM = 'bottom', // 下边框
   LEFT = 'left', // 左边框
