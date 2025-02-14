@@ -197,17 +197,14 @@ export class ConvertToCanvasData {
         }
       })
     }
-    console.log(jsonList, 111111111111111111)
-
     // 判断是单文书和多文书
     if (isMultTmpl) {
       for (let index = 0; index < jsonList.length; index++) {
         initialData[index].json = jsonList[index]
       }
     } else {
-      initialData.json = jsonList
+      initialData.json = jsonList[0]
     }
-    console.log(initialData, 2222222222)
   }
   /**
    * 返回保存给后端所有的数据
