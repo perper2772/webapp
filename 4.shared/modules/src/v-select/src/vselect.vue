@@ -13,7 +13,12 @@
     :loading="state.loading"
     :remote-method="remoteMethod"
   >
-    <el-option v-for="item in state.options" :value="item[code]" :label="item[label]" :key="item[code]"></el-option>
+    <el-option v-for="item in state.options" :value="item[code]" :label="item[label]" :key="item[code]">
+      <span style="float: left">{{ item[label] }}</span>
+      <span style="float: right; color: var(--el-text-color-secondary); font-size: 13px">
+        {{ codeName ? item[codeName] : '' }}
+      </span>
+    </el-option>
   </el-select>
 </template>
 
@@ -111,6 +116,14 @@
     // if (!props.remote && !query) return
     if (props.remote) {
       emits('update:remoteQuery', query)
+      if (props.url) {
+        //用于远程搜索
+        proxy.$http.requestJSON(props.type, props.url, { ...props.params, keyword: query }).then((res: any) => {
+          if (res.data) {
+            state.options = Array.isArray(res.data) ? res.data : res.data.records
+          }
+        })
+      }
     } else {
       // const list = state.options.filter((item) => {
       //   return item[props.label].toLowerCase().includes(query.toLowerCase())
