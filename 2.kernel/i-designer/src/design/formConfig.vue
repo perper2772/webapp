@@ -82,6 +82,26 @@
       <el-form-item label="获取数据处理">
         <div class="code-function-editor">
           function (formValue, list, data) {
+          <el-popover
+            :width="300"
+            popper-style="box-shadow: rgb(14 18 22 / 35%) 0px 10px 38px -10px, rgb(14 18 22 / 20%) 0px 10px 20px -15px; padding: 2px;"
+          >
+            <template #reference>
+              <span style="margin-left: 30px; color: black">说明</span>
+            </template>
+            <template #default>
+              <el-table
+                :data="[
+                  { type: 'formValue', date: '表单初始数据' },
+                  { type: 'list', date: '表单组件配置JSON数据' },
+                  { type: 'data', date: '返回的表单保存数据' },
+                ]"
+              >
+                <el-table-column prop="type" label="参数名" width="80" />
+                <el-table-column prop="date" label="含义" />
+              </el-table>
+            </template>
+          </el-popover>
           <v-codemirror :codeStyle="{ width: '100%', height: '110px' }" v-model="config.setInitDataFun" dark language="json" />
           }
         </div>
@@ -92,6 +112,25 @@
       <el-form-item label="保存数据处理">
         <div class="code-function-editor">
           function (params, list) {
+          <el-popover
+            :width="300"
+            popper-style="box-shadow: rgb(14 18 22 / 35%) 0px 10px 38px -10px, rgb(14 18 22 / 20%) 0px 10px 20px -15px; padding: 2px;"
+          >
+            <template #reference>
+              <span style="margin-left: 30px; color: black">说明</span>
+            </template>
+            <template #default>
+              <el-table
+                :data="[
+                  { type: 'params', date: '像后端传送的数据' },
+                  { type: 'list', date: '表单组件配置JSON数据' },
+                ]"
+              >
+                <el-table-column prop="type" label="参数名" width="80" />
+                <el-table-column prop="date" label="含义" />
+              </el-table>
+            </template>
+          </el-popover>
           <v-codemirror :codeStyle="{ width: '100%', height: '110px' }" v-model="config.setDataFun" dark language="json" />
           }
         </div>

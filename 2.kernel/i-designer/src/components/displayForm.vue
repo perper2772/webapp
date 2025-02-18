@@ -26,8 +26,6 @@
     const documentElement = document.documentElement
     const head = documentElement.children[0].outerHTML
     const printContentElement = document.getElementById('displayGenerate').outerHTML
-    console.log(`output->document.doc`, document.documentElement.children[0].outerHTML)
-    console.log(`output->generateFormRef`, document.getElementById('displayGenerate'))
 
     const printContentElementHtml = printContentElement.replaceAll('aria-valuenow', `value`)
     const html = `<!doctype html>
@@ -44,13 +42,11 @@
         config: {
           fileName: 'test', // 文件名
         },
-        content: '<h1>Hello, World!</h1>',
+        content: html,
       }),
     })
       .then((response) => response.json())
       .then((data) => console.log('data', JSON.parse(data.data)))
-
-    window.electronAPI.print('<h1>Hello, World!</h1>')
   }
 
   const { proxy } = getCurrentInstance()
