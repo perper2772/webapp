@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-17 18:28:52
+ * @LastEditors: actor
+ * @LastEditTime: 2025-02-18 17:25:10
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -48,7 +48,7 @@ export class ComputeRowList {
     rowList.push({
       width: 0, // 行的宽度
       height: 0, // 行的高度（高度以当前行最大文本信息测量的高度为准）
-      ascent: 0, // 上升的值
+      ascent: 0, // 上升的值v
       elementList: [], // 行对应的文本信息
       elementLists: [], // 渲染行对应的文本信息
     })
@@ -64,10 +64,14 @@ export class ComputeRowList {
         nextElementMeasureText: IMetrics = {} // 存放下一个元素是上标或者下标测出来的文本信息
 
       // 处理那些元素是临时占位符的元素， 临时占位符的元素是控制符号，需要计算出占位符的宽度
-      if (element.value === CONTROL_SYMBOL.CONTROL_TYPE_1[1] || element.value === CONTROL_SYMBOL.CONTROL_TYPE_2[1]) {
-        if (element.metrics && element.metrics.width !== undefined) {
-          element.metrics.width = this.getPlaceholderWidth(elementList[i - 1], element, element.metrics.width)
-        }
+      // if (element.value === CONTROL_SYMBOL.CONTROL_TYPE_1[1] || element.value === CONTROL_SYMBOL.CONTROL_TYPE_2[1]) {
+      //   if (element.metrics && element.metrics.width !== undefined) {
+      //     element.metrics.width = this.getPlaceholderWidth(elementList[i - 1], element, element.metrics.width)
+      //   }
+      // }
+
+      if (!!element.type && element.type === ElementType.TABLE) {
+        console.log('表格元素')
       }
 
       // 计算那些元素属于同一行的元素， 判断当前行是否能容纳
@@ -77,73 +81,23 @@ export class ComputeRowList {
         rowElemnt: IElement = rowElementList[rowElementList.length - 1], // 下一个元素
         isFillRow: boolean =
           (!!rowElemnt && (excludeAttrFn(rowElemnt) || rowElemnt.value === WRAP)) ||
-          ((element.value === WRAP || excludeAttrFn(element)) && !!rowElementList.length) ||
-          element.value == PAGE
+          ((element.value === WRAP || excludeAttrFn(element)) && !!rowElementList.length)
       if (
         isFillRow ||
         curRow.width! + element.metrics!.width! > innerWidth ||
         (!!nextElementIsSubOrSuper && curRow.width! + element.metrics!.width! + nextElementMeasureText.width! > innerWidth)
       ) {
-        // 如果元素的宽度存在，并且元素的值等于 CONTROL_TYPE_1 或 CONTROL_TYPE_2 的第二个符号
-        if (
-          (element.metrics!.width && element.value === CONTROL_SYMBOL.CONTROL_TYPE_1[1]) ||
-          element.value === CONTROL_SYMBOL.CONTROL_TYPE_2[1]
-        ) {
-          // 计算剩余的宽度
-          let surplus: number = innerWidth - curRow.width! - frontElement!.metrics!.width! // 剩余的宽度
-          // 确定默认值，如果存在则使用 defaultValue，否则使用 placeholder
-          let defaultValue: string = !!element.defaultValue ? element.defaultValue! : element.placeholder! // 默认值
-          // 用于存放剩余的文本信息
-          let measureTexts: IMetrics = {} // 存放剩余的文本信息
-
-          // 遍历默认值的每个字符
-          for (let row of defaultValue) {
-            // 获取文本的样式
-            let style: string = this.editor.getFontStr(element) // 返回文本的style
-            // 设置文本样式
-            ctx.font = style
-            // 测量文本的宽度
-            measureTexts = ctx.measureText(row as any) // 返回的是scale放大或者缩小下行间距为1测量的文本信息
-            console.log(11111111111, surplus, measureTexts)
-            // 如果剩余的宽度大于当前字符的宽度
-            if (measureTexts.width! < surplus) {
-              console.log(2222222222, measureTexts.width, surplus)
-              // 减去当前字符的宽度
-              surplus -= measureTexts.width!
-              // 更新元素的宽度
-              element.metrics!.width! = element.metrics!.width! - measureTexts.width!
-            } else {
-              // 如果剩余宽度不足以显示下一个字符，重置模板数据
-              TemplateData = JSON.parse(JSON.stringify(element))
-              TemplateData.value = ''
-              TemplateData.id = ''
-              TemplateData.metrics = {}
-              // 将当前元素添加到行列表中
-              rowList.push({
-                width: !!element.metrics! ? element.metrics!.width : 0,
-                height: !!element.metrics! ? element.metrics!.height! : 0,
-                ascent,
-                elementList: [element],
-                elementLists: [JSON.parse(JSON.stringify(element))],
-              })
-              // 结束循环
-              break
-            }
-          }
-        } else {
-          // 如果不满足上述条件，重置模板数据并添加到行列表中
-          TemplateData = JSON.parse(JSON.stringify(element))
-          TemplateData.value = ''
-          TemplateData.id = ''
-          TemplateData.metrics = {}
-          rowList.push({
-            width: !!element.metrics! ? element.metrics!.width : 0,
-            height: !!element.metrics! ? element.metrics!.height! : 0,
-            ascent,
-            elementList: [element],
-            elementLists: [JSON.parse(JSON.stringify(element))],
-          })
-        }
+        // TemplateData = JSON.parse(JSON.stringify(element))
+        // TemplateData.value = ''
+        // TemplateData.id = ''
+        // TemplateData.metrics = {}
+        rowList.push({
+          width: !!element.metrics! ? element.metrics!.width : 0,
+          height: !!element.metrics! ? element.metrics!.height! : 0,
+          ascent,
+          elementList: [element],
+          elementLists: [JSON.parse(JSON.stringify(element))],
+        })
       } else {
         curRow.elementList!.push(element)
         curRow.width! += element.metrics!.width!
@@ -152,33 +106,94 @@ export class ComputeRowList {
         if (element.textAlign) {
           curRow.textAlign = element.textAlign
         }
-        currentData = JSON.parse(JSON.stringify(element))
-        currentData.value = ''
-        currentData.id = ''
-        currentData.metrics = {}
-        if (
-          JSON.stringify(TemplateData) == JSON.stringify(currentData) &&
-          element.value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] &&
-          element.value != CONTROL_SYMBOL.CONTROL_TYPE_1[1] &&
-          element.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0] &&
-          element.value != CONTROL_SYMBOL.CONTROL_TYPE_2[1] &&
-          frontElement!.value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] &&
-          frontElement!.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0]
-        ) {
-          curRow.elementLists![curRow.elementLists!.length - 1].value =
-            `${curRow.elementLists![curRow.elementLists!.length - 1].value}${element.value}`
-          curRow.elementLists![curRow.elementLists!.length - 1].metrics!.width =
-            curRow.elementLists![curRow.elementLists!.length - 1].metrics!.width! + element.metrics!.width!
-        } else {
-          curRow.elementLists!.push(JSON.parse(JSON.stringify(element)))
-          TemplateData = JSON.parse(JSON.stringify(element))
-          TemplateData.value = ''
-          TemplateData.id = ''
-          TemplateData.metrics = {}
-        }
+        // currentData = JSON.parse(JSON.stringify(element))
+        // currentData.value = ''
+        // currentData.id = ''
+        // currentData.metrics = {}
+        // if (
+        //   JSON.stringify(TemplateData) == JSON.stringify(currentData) &&
+        //   element.value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] &&
+        //   element.value != CONTROL_SYMBOL.CONTROL_TYPE_1[1] &&
+        //   element.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0] &&
+        //   element.value != CONTROL_SYMBOL.CONTROL_TYPE_2[1] &&
+        //   frontElement!.value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] &&
+        //   frontElement!.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0]
+        // ) {
+        //   curRow.elementLists![curRow.elementLists!.length - 1].value =
+        //     `${curRow.elementLists![curRow.elementLists!.length - 1].value}${element.value}`
+        //   curRow.elementLists![curRow.elementLists!.length - 1].metrics!.width =
+        //     curRow.elementLists![curRow.elementLists!.length - 1].metrics!.width! + element.metrics!.width!
+        // } else {
+        //   curRow.elementLists!.push(JSON.parse(JSON.stringify(element)))
+        //   TemplateData = JSON.parse(JSON.stringify(element))
+        //   TemplateData.value = ''
+        //   TemplateData.id = ''
+        //   TemplateData.metrics = {}
+        // }
       }
     }
   }
+
+  // 如果元素的宽度存在，并且元素的值等于 CONTROL_TYPE_1 或 CONTROL_TYPE_2 的第二个符号
+  // if (
+  //   (element.metrics!.width && element.value === CONTROL_SYMBOL.CONTROL_TYPE_1[1]) ||
+  //   element.value === CONTROL_SYMBOL.CONTROL_TYPE_2[1]
+  // ) {
+  //   // 计算剩余的宽度
+  //   let surplus: number = innerWidth - curRow.width! - frontElement!.metrics!.width! // 剩余的宽度
+  //   // 确定默认值，如果存在则使用 defaultValue，否则使用 placeholder
+  //   let defaultValue: string = !!element.defaultValue ? element.defaultValue! : element.placeholder! // 默认值
+  //   // 用于存放剩余的文本信息
+  //   let measureTexts: IMetrics = {} // 存放剩余的文本信息
+
+  //   // 遍历默认值的每个字符
+  //   for (let row of defaultValue) {
+  //     // 获取文本的样式
+  //     let style: string = this.editor.getFontStr(element) // 返回文本的style
+  //     // 设置文本样式
+  //     ctx.font = style
+  //     // 测量文本的宽度
+  //     measureTexts = ctx.measureText(row as any) // 返回的是scale放大或者缩小下行间距为1测量的文本信息
+
+  //     // 如果剩余的宽度大于当前字符的宽度
+  //     if (surplus > measureTexts.width!) {
+  //       // 减去当前字符的宽度
+  //       surplus -= measureTexts.width!
+  //       // 更新元素的宽度
+  //       element.metrics!.width! = element.metrics!.width! - measureTexts.width!
+  //     } else {
+  //       // 如果剩余宽度不足以显示下一个字符，重置模板数据
+  //       TemplateData = JSON.parse(JSON.stringify(element))
+  //       TemplateData.value = ''
+  //       TemplateData.id = ''
+  //       TemplateData.metrics = {}
+  //       // 将当前元素添加到行列表中
+  //       rowList.push({
+  //         width: !!element.metrics! ? element.metrics!.width : 0,
+  //         height: !!element.metrics! ? element.metrics!.height! : 0,
+  //         ascent,
+  //         elementList: [element],
+  //         elementLists: [JSON.parse(JSON.stringify(element))],
+  //       })
+  //       // 结束循环
+  //       break
+  //     }
+  //   }
+  // } else {
+  //   // 如果不满足上述条件，重置模板数据并添加到行列表中
+  //   TemplateData = JSON.parse(JSON.stringify(element))
+  //   TemplateData.value = ''
+  //   TemplateData.id = ''
+  //   TemplateData.metrics = {}
+  //   rowList.push({
+  //     width: !!element.metrics! ? element.metrics!.width : 0,
+  //     height: !!element.metrics! ? element.metrics!.height! : 0,
+  //     ascent,
+  //     elementList: [element],
+  //     elementLists: [JSON.parse(JSON.stringify(element))],
+  //   })
+  // }
+
   /**
    * 获取占位符的宽度
    * 此函数根据前一个元素和当前元素的类型及其属性，计算出合适的占位符宽度
