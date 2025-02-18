@@ -3,13 +3,13 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-17 18:28:52
+ * @LastEditTime: 2025-02-18 16:59:54
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
 import { IComputeRowList } from '../../interface/IDraw'
 import { IElement, IRowList, IMetrics, IElementList } from '../../interface/IElementList'
-import { WRAP, CONTROL_SYMBOL, PAGE } from '../../dataset/constant/Common'
+import { WRAP, CONTROL_SYMBOL } from '../../dataset/constant/Common'
 import { excludeAttrFn } from '../../utils/index'
 import Editor from '../Editor'
 import { ElementType } from '../../dataset/enum/ElementType'
@@ -77,8 +77,7 @@ export class ComputeRowList {
         rowElemnt: IElement = rowElementList[rowElementList.length - 1], // 下一个元素
         isFillRow: boolean =
           (!!rowElemnt && (excludeAttrFn(rowElemnt) || rowElemnt.value === WRAP)) ||
-          ((element.value === WRAP || excludeAttrFn(element)) && !!rowElementList.length) ||
-          element.value == PAGE
+          ((element.value === WRAP || excludeAttrFn(element)) && !!rowElementList.length)
       if (
         isFillRow ||
         curRow.width! + element.metrics!.width! > innerWidth ||
@@ -163,7 +162,9 @@ export class ComputeRowList {
           element.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0] &&
           element.value != CONTROL_SYMBOL.CONTROL_TYPE_2[1] &&
           frontElement!.value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] &&
-          frontElement!.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0]
+          frontElement!.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0] &&
+          element.type != ElementType.RADIO &&
+          element.type === ElementType.CHECKBOX
         ) {
           curRow.elementLists![curRow.elementLists!.length - 1].value =
             `${curRow.elementLists![curRow.elementLists!.length - 1].value}${element.value}`

@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-24 14:35:31
+ * @LastEditTime: 2025-02-14 18:25:15
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -428,6 +428,7 @@ const elementList = {
             value: '1',
             borderType: [], // 边框类型 top_border 上边框  right_border 右边框 bottom_border 下边框 left_border 左边框
             tdVal: [
+              { value: '33331', fontSize: 24, fontFamily: 'SimSun' },
               {
                 type: 'table',
                 value: '',
@@ -443,6 +444,7 @@ const elementList = {
                       value: '1',
                       borderType: [], // 边框类型 top_border 上边框  right_border 右边框 bottom_border 下边框 left_border 左边框
                       tdVal: [
+                        { value: '33331', fontSize: 24, fontFamily: 'SimSun' },
                         { value: '嵌', fontSize: 14, color: '#ac1919', fontFamily: 'SimSun' },
                         { value: '套', fontSize: 24, fontFamily: 'SimSun' },
                         { value: '表', fontSize: 24, fontFamily: 'SimSun' },
@@ -544,6 +546,7 @@ const elementList = {
                   ],
                 ],
               },
+              { value: '33331', fontSize: 24, fontFamily: 'SimSun' },
             ],
           },
           {
@@ -552,7 +555,7 @@ const elementList = {
             value: '1',
             borderType: [],
             tdVal: [
-              { value: '1', fontSize: 24, fontFamily: 'SimSun' },
+              { value: '33331', fontSize: 24, fontFamily: 'SimSun' },
               { value: '0', fontSize: 24, color: 'red', fontFamily: 'SimSun' },
               { value: '2', fontSize: 24, color: 'red', fontFamily: 'SimSun' },
             ],

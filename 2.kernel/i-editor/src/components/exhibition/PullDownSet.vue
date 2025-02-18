@@ -64,7 +64,7 @@
           </el-tooltip>
         </div>
         <!-- 分页符 -->
-        <div v-else-if="props.currentElement.elementType == ElementType.PAGE_BREAK" style="width: 250px" class="pageBreak">
+        <!-- <div v-else-if="props.currentElement.elementType == ElementType.PAGE_BREAK" style="width: 250px" class="pageBreak">
           <el-tooltip effect="dark" :content="item.label" placement="top-start">
             <div class="pageBreak-vessel">
               <div
@@ -79,7 +79,7 @@
               </div>
             </div>
           </el-tooltip>
-        </div>
+        </div> -->
         <div
           v-else-if="props.currentElement.elementType == ElementType.UL || props.currentElement.elementType == ElementType.OL"
           style="margin: 6px; border: 1px solid #ccc; width: 50px; height: 50px; text-align: center; line-height: 42px"
@@ -158,7 +158,7 @@
           borderWidth: 1,
           borderColor: '#000000',
           value: item.value,
-          type: props.currentElement.elementType,
+          type: ElementType.SEPARATOR,
         },
         elementType: ElementType.SEPARATOR,
       })

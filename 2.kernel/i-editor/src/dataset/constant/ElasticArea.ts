@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-10 11:16:16
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-10 18:32:41
+ * @LastEditTime: 2025-02-18 16:18:18
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\ElasticArea.ts
  * @Description: 弹窗内容区默认数据
  */
@@ -77,7 +77,7 @@ const textdateInput: IElement = {
 const textcheckInput: IElement = {
   code: '', // 公共标识、自定义标识。//公共标识大约自定义标识
   placeholder: '复选', // 描述值
-  option: '', //选项
+  option: '选项1\n选项2', //选项
   minWidth: 0, //最小宽度
   backgroundColor: '', //背景颜色
   color: '', //字体颜色
@@ -87,7 +87,7 @@ const textcheckInput: IElement = {
   borderColor: '', //边框颜色
   editHandleType: '', // 操作的类型
   controlType: CONTROL_TYPE.TYPE1,
-  type: ElementType.DROP_DOWN_BOX,
+  type: ElementType.CHECKBOX,
   value: '',
   controlId: '',
 }
@@ -95,7 +95,7 @@ const textcheckInput: IElement = {
 const textRadioInput: IElement = {
   code: '', // 公共标识、自定义标识。//公共标识大约自定义标识
   placeholder: '单选', // 描述值
-  option: '', //选项
+  option: '选项1\n选项2', //选项
   minWidth: 0, //最小宽度
   backgroundColor: '', //背景颜色
   color: '', //字体颜色
@@ -105,7 +105,7 @@ const textRadioInput: IElement = {
   borderColor: '', //边框颜色
   editHandleType: '', // 操作的类型
   controlType: CONTROL_TYPE.TYPE1,
-  type: ElementType.DROP_DOWN_BOX,
+  type: ElementType.RADIO,
   value: '',
   controlId: '',
 }
@@ -155,6 +155,7 @@ const textQrCodeInput: IElement = {
   // backgroundColor: '#ddffff', //设置条形码的背景
   // color: '#333333', //设置条和文本的颜色。
 }
+//签名
 const textSignatureInput: IElement = {
   code: '', // 公共标识、自定义标识。//公共标识大约自定义标识
   placeholder: '签名', // 描述值
