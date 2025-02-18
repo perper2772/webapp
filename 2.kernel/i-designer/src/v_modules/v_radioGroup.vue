@@ -39,7 +39,8 @@
         eval(_this.module.options.event['focus'])
       }
       const change = () => {
-        eval(_this.module.options.event['change'])
+        const code = `${_this.module.options.event['change']} `
+        new Function('formValue', 'list', code)(_this.module.options.defaultValue, _this.module.options.options)
       }
       const blur = () => {
         eval(_this.module.options.event['blur'])

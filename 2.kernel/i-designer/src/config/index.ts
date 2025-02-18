@@ -143,9 +143,9 @@ export const basicComponents = [
       labelWidth: '',
       style: '',
       eventList: [
-        { type: 'focus', function: '' },
-        { type: 'change', function: '' },
-        { type: 'blur', function: '' },
+        { type: 'focus', function: '', params: 'event, api' },
+        { type: 'change', function: '', params: '' },
+        { type: 'blur', function: '', params: '' },
       ],
       rules,
       event: {},
@@ -250,6 +250,7 @@ export const basicComponents = [
       },
       rules,
       event: {},
+      eventList: [{ type: 'change', function: '' }],
     },
   },
   {

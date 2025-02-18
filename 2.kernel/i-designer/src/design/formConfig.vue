@@ -113,7 +113,7 @@
   import { defineComponent, PropType, ref, watch, reactive, computed } from 'vue'
 
   export default defineComponent({
-    name: 'ElFormConfig',
+    name: 'formConfig',
     props: {
       config: {
         type: Object as PropType<WidgetForm['config']>,
