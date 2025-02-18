@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-12 14:33:14
+ * @LastEditTime: 2025-02-17 17:48:44
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -26,6 +26,8 @@ export class InsertNewData {
    *  @param payload 传入进来的数据进行拆分处理成canvas画图结构的数据
    */
   public insertAfterData(payload: IElement[], evtType?: string) {
+    console.log(payload, evtType)
+
     let editor: Editor = this.editor,
       editorZone: string = editor.getEditorZone(),
       elementList: IElementList = editor.getElementList(),
@@ -86,6 +88,9 @@ export class InsertNewData {
         payloads.type == ElementType.SIGNATURE
       ) {
         newElement.push({ ...payloads, id: generateRandomString() })
+      } else if (payloads.type == ElementType.PAGE_BREAK) {
+        console.log(payload)
+        newElement.push(payload)
       } else {
         setCursor = true
         if (cursorElement[cursorIndex].controlType == CONTROL_TYPE.TYPE1 && Object.keys(cursorElement[1]).length !== 0) {

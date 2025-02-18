@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-12 09:48:49
+ * @LastEditTime: 2025-02-17 18:33:33
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeElment.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -11,7 +11,7 @@ import Editor from '../Editor'
 import { Size } from './Size'
 import { IElement, IMetrics } from '../../interface/IElementList'
 import { ElementType } from '../../dataset/enum/ElementType'
-import { WRAP, INHERIT_STYLE, CONTROL_SYMBOL } from '../../dataset/constant/Common'
+import { WRAP, PAGE, INHERIT_STYLE, CONTROL_SYMBOL } from '../../dataset/constant/Common'
 import { excludeAttrFn } from '../../utils/index'
 
 export class ComputeElment {
@@ -115,7 +115,7 @@ export class ComputeElment {
       }
 
       // 如果遇到多个换行符（\n），最后一个换行符的上升和下降，高度，宽度都为0，其他使用测量的
-      if (element.value == WRAP) {
+      if (element.value == WRAP || element.value == PAGE) {
         let h: number = Math.floor(fontSize * (element.lineSpace || 1))
         measureText.width = 0
         measureText.height = !nextElement || nextElement == undefined || element.value !== nextElement?.value ? 0 : h

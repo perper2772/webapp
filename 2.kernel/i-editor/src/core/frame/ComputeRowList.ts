@@ -3,15 +3,16 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-14 11:30:22
+ * @LastEditTime: 2025-02-17 18:28:52
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
 import { IComputeRowList } from '../../interface/IDraw'
 import { IElement, IRowList, IMetrics, IElementList } from '../../interface/IElementList'
-import { WRAP, CONTROL_SYMBOL } from '../../dataset/constant/Common'
+import { WRAP, CONTROL_SYMBOL, PAGE } from '../../dataset/constant/Common'
 import { excludeAttrFn } from '../../utils/index'
 import Editor from '../Editor'
+import { ElementType } from '../../dataset/enum/ElementType'
 
 export class ComputeRowList {
   private editor: Editor
@@ -73,10 +74,11 @@ export class ComputeRowList {
       // 1、如果遇到换行(\n)，多文书分界标识（tempIndex）直接占用一行
       // 2、如果遇到上标或者小标的元素， 附着上标和下标的元素，如果正好在上一行的结束位置，而上标和小标的的元素超过了一行的宽度， 需要把附着上标和下标的元素放到下一行去
       let rowElementList: IElementList = rowList[rowList.length - 1].elementList,
-        rowElemnt: IElement = rowElementList[rowElementList.length - 1],
+        rowElemnt: IElement = rowElementList[rowElementList.length - 1], // 下一个元素
         isFillRow: boolean =
           (!!rowElemnt && (excludeAttrFn(rowElemnt) || rowElemnt.value === WRAP)) ||
-          ((element.value === WRAP || excludeAttrFn(element)) && !!rowElementList.length)
+          ((element.value === WRAP || excludeAttrFn(element)) && !!rowElementList.length) ||
+          element.value == PAGE
       if (
         isFillRow ||
         curRow.width! + element.metrics!.width! > innerWidth ||
@@ -102,9 +104,10 @@ export class ComputeRowList {
             ctx.font = style
             // 测量文本的宽度
             measureTexts = ctx.measureText(row as any) // 返回的是scale放大或者缩小下行间距为1测量的文本信息
-
+            console.log(11111111111, surplus, measureTexts)
             // 如果剩余的宽度大于当前字符的宽度
-            if (surplus > measureTexts.width!) {
+            if (measureTexts.width! < surplus) {
+              console.log(2222222222, measureTexts.width, surplus)
               // 减去当前字符的宽度
               surplus -= measureTexts.width!
               // 更新元素的宽度
