@@ -1,5 +1,5 @@
 <template>
-  <!-- <designForm ref="designFormRef" /> -->
+  <designForm ref="designFormRef" />
   发发发发发发付付付付
   <el-button type="primary" @click="validate">validate</el-button>
   <el-button type="primary" @click="form.number_4aa467438aa24dc9bb9d59858b115b7b++">form</el-button>
@@ -22,7 +22,7 @@
     })
   }
 
-  const print = () => {
+  const print = (type) => {
     // const element = document.querySelector('#app')
     const element = document.documentElement
     // const content = `${document.getElementById('app').outerHTML}`
@@ -62,7 +62,7 @@
       },
       // body: JSON.stringify({ type: 'print', html: content }),
       body: JSON.stringify({
-        type,
+        type: 'pdf',
         html: content,
         config: {
           fileName: 'test', // 文件名

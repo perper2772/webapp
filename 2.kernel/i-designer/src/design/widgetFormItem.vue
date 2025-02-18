@@ -1,5 +1,8 @@
 <template>
-  <div class="widget-item-container">
+  <div
+    class="widget-item-container"
+    :style="{ border: selectWidget?.key === element.key ? '1px dashed #409eff' : '1px dashed white' }"
+  >
     <el-form-item :label="element.label" :labelWidth="element.options?.labelWidth" :prop="element.model">
       <component :is="component" :module="element" :list="list"></component>
     </el-form-item>

@@ -271,6 +271,7 @@
 
       provide('setSelectWidget', setSelectWidget)
       provide('widgetFormSelect', widgetSelect)
+      provide('mode', 'design')
 
       return {
         ...toRefs(state),
