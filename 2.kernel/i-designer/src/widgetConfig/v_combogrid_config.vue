@@ -25,8 +25,7 @@
   </el-form-item>
   <el-form-item label="表单选中数据回显值">
     <div style="display: flex">
-      <el-input v-model.number="module.options.fields[0]" />
-      <el-input v-model.number="module.options.fields[1]" />
+      key: <el-input v-model.number="module.options.fields[0]" /> value: <el-input v-model.number="module.options.fields[1]" />
     </div>
   </el-form-item>
 

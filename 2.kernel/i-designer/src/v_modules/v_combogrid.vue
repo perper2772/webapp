@@ -75,12 +75,12 @@
       :disabled="module.options.disabled"
       :columns="module.options.columns"
       :url="requestApi"
-      :requestArgs="aryToObj(module.options.requestArgs)"
+      :requestArgs="requestArgsComputed"
       :filterCode="module.options.filterCode"
       :pagination="module.options.pagination"
       @rowDblclick="rowDblclick"
     >
-      <template #search v-if="module.options.elements.length > 0">
+      <template #search="{ query }" v-if="module.options.elements.length > 0">
         <template v-for="(element, index) in module.options.elements" :key="element.key">
           <widgetFormItem
             :selectWidget="widgetFormSelect"
@@ -88,6 +88,9 @@
             @click.stop="handleItemClick(element)"
             @delete="handleDeleteClick(index, module.options.elements)"
           />
+        </template>
+        <template v-if="module.options.elements.length > 0">
+          <el-button type="primary" @click="query">查询</el-button>
         </template>
       </template>
     </v-combogrid>
@@ -100,11 +103,13 @@
       :width="module.options.floatWidth"
       :data="module.options.options"
       :disabled="module.options.disabled"
+      :requestArgs="requestArgsComputed"
+      :filterCode="module.options.filterCode"
       :columns="module.options.columns"
       :pagination="module.options.pagination"
       @rowDblclick="rowDblclick"
     >
-      <template #search v-if="module.options.elements.length > 0">
+      <template #search="{ query }" v-if="module.options.elements.length > 0">
         <template v-for="(element, index) in module.options.elements" :key="element.key">
           <widgetFormItem
             :selectWidget="widgetFormSelect"
@@ -112,6 +117,9 @@
             @click.stop="handleItemClick(element)"
             @delete="handleDeleteClick(index, module.options.elements)"
           />
+        </template>
+        <template v-if="module.options.elements.length > 0">
+          <el-button type="primary" @click="query">查询</el-button>
         </template>
       </template>
     </v-combogrid>
@@ -176,11 +184,22 @@
       const aryToObj = (ary) => {
         const resultObject = {}
         ary.forEach((item) => {
-          const key = item.label.replace(/\s+/g, '')
-          resultObject[key] = item.value
+          const key = item.value.replace(/\s+/g, '')
+          resultObject[key] = item.label
         })
         return resultObject
       }
+
+      const requestArgsComputed = computed(() => {
+        const result = {
+          ...aryToObj(props.module.options.requestArgs),
+        }
+        props.module.options.elements.forEach((item) => {
+          result[item.model] = item.options.defaultValue
+        })
+
+        return result
+      })
 
       const handleMoveAdd = (event: any) => {
         console.log('流程引擎流程引擎流程引擎', event)
@@ -233,13 +252,13 @@
         change,
         blur,
         rowDblclick,
-        aryToObj,
         handleMoveAdd,
         handleItemClick,
         handleDeleteClick,
         widgetFormSelect,
         mode,
         requestApi,
+        requestArgsComputed,
         // ...toRefs(state),
       }
     },

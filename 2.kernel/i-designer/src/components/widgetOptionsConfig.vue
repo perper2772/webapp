@@ -9,10 +9,10 @@
         <el-input v-model="module.options.remoteFunc">
           <template #prepend> 远端方法 </template>
         </el-input>
+        <el-input v-model="module.options.props.value"> <template #prepend> 选中ID </template></el-input>
         <el-input v-model="module.options.props.label">
-          <template #prepend> 标签 </template>
+          <template #prepend> 选中标签 </template>
         </el-input>
-        <el-input v-model="module.options.props.value"> <template #prepend> 值 </template></el-input>
       </el-space>
       <Draggable
         tag="ul"
@@ -24,8 +24,7 @@
       >
         <template #item="{ element, index }">
           <li style="display: flex; align-items: center; margin-bottom: 5px">
-            <el-input v-model="element.value" />
-            <el-input v-model="element.label" />
+            key:<el-input v-model="element.value" /> value: <el-input v-model="element.label" />
             <SvgIcon style="margin: 0 5px; cursor: move" iconClass="item" className="drag-item1" />
             <el-button type="primary" circle @click="handleInparameterRemove(index)">
               <SvgIcon iconClass="delete" />
