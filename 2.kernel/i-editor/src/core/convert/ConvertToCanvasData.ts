@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-01-24 15:13:08
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-02-13 17:11:22
  * @FilePath: \webapp\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -197,31 +197,59 @@ export class ConvertToCanvasData {
         }
       })
     }
-    console.log(jsonList, 111111111111111111)
-
     // 判断是单文书和多文书
     if (isMultTmpl) {
       for (let index = 0; index < jsonList.length; index++) {
         initialData[index].json = jsonList[index]
       }
     } else {
-      initialData.json = jsonList
+      initialData.json = jsonList[0]
     }
-    console.log(initialData, 2222222222)
   }
   /**
    * 返回保存给后端所有的数据
    */
   public saveData() {
-    console.log('获取保存的数据')
     this.toSaveData()
     this.toSaveDatajson()
+    console.log('获取保存的数据')
+    let tmplData: any = [],
+      InitData: any = this.editor.getInitialData(),
+      isMultTmpl: boolean = typeof InitData === 'object' && Array.isArray(InitData)
+    if (isMultTmpl) {
+      // 多文书
+      let itemData: any = {}
+      for (let item of InitData) {
+        itemData.json = item.json
+        itemData.editorOption = item.editorOption
+        itemData.elementList = {
+          header: item.elementList.header.elementList,
+          body: item.elementList.body.elementList,
+          footer: item.elementList.footer.elementList,
+        }
+        tmplData.push({ ...itemData })
+      }
+    } else if (!!InitData && Object.keys(InitData).length > 0) {
+      // 单文书
+      tmplData = {
+        json: InitData.json,
+        editorOption: InitData.editorOption,
+        elementList: {
+          header: InitData.elementList.header.elementList,
+          body: InitData.elementList.body.elementList,
+          footer: InitData.elementList.footer.elementList,
+        },
+      }
+    } else {
+      // 空文书
+      tmplData = {}
+    }
     return {
       // elementList: this.toSaveData(),
       // editorOption: this.editor.getSize().getScaleEditorOption(),
       // json: this.toSaveDatajson(),
       baseImagList: this.getCanvasUrl(),
-      tmplData: this.editor.getInitialData(),
+      tmplData,
     }
   }
 }

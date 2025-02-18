@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-01-23 14:46:27
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-02-13 11:33:30
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -39,6 +39,7 @@ export default class Editor {
   private pageCanvasList: HTMLCanvasElement[]
   private ctxCanvasList: CanvasRenderingContext2D[]
   private cursorElement: IElement[]
+  private pageElmentListLastTime: IRowList[][]
   private size: Size
   private marginLine: MarginLine
   private pageNumber: PageNumber
@@ -79,13 +80,13 @@ export default class Editor {
     this.ctxCanvasList = [] // canvas画布上下文对象列表
     this.cursorElement = [] // 存放光标位置前后元素
     this.pageNo = 0 // 页码
-
+    this.pageElmentListLastTime = []
     this.size = new Size(this) // 获取设置配置的所有大小对应的数值
     this.position = new Position(this) // 获取相关绘制的位置信息
     this.marginLine = new MarginLine(this) // 设置纸张边界的辅助线
     this.pageNumber = new PageNumber(this) // 设置页码
     this.computeElment = new ComputeElment(this) // 计算测量的元素
-    this.computedRowList = new ComputeRowList() // 计算每一行的数据
+    this.computedRowList = new ComputeRowList(this) // 计算每一行的数据
     this.mask = new Mask(this) // 设置不可编辑区域的遮罩层
     this.computePageElmentList = new ComputePageElmentList(this) // 计算正文中分页情况每一页的绘制数据
     this.findBoundaryAttr = new FindBoundaryAttr(this) // 返回需要继承的属性
@@ -423,61 +424,63 @@ export default class Editor {
 
     // 循环绘制每一页的数据（分页和连页都一样，在绘制之前已处理好了每页的数据）
     pageElmentList.forEach((pageElement: IRowList[], index: number) => {
-      pageNo = index
-      if (!this.pageCanvasList[pageNo!]) {
-        this.createCanvas(pageNo!)
-        renderHeight = 0
-      }
-      ctx = this.ctxCanvasList[pageNo!]
-
-      // 清空画布内容
-      this.clearPage(pageNo)
-
-      // 绘制页面元素
-      let params: any = { ctx, startPosition }
-      // 循环三次是因为每一页分三部分：页眉，正文，页脚
-      for (let n: number = 1; n <= 3; n++) {
-        renderHeight = 0
-        let zone: string = '',
-          elementList: IRowList[] = []
-
-        if (n === 1) {
-          // 页眉
-          zone = EditorZone.HEADER
-          elementList = headerElement
-        } else if (n === 2) {
-          // 正文
-          zone = EditorZone.BODY
-          elementList = pageElement
-        } else if (n === 3) {
-          // 页脚
-          zone = EditorZone.FOOTER
-          elementList = footerElement
+      if (!this.areArraysEqual(this.pageElmentListLastTime[index], pageElement)) {
+        pageNo = index
+        if (!this.pageCanvasList[pageNo!]) {
+          this.createCanvas(pageNo!)
+          renderHeight = 0
         }
+        ctx = this.ctxCanvasList[pageNo!]
 
-        // 开始绘制
-        for (let i: number = 0; i < elementList.length; i++) {
-          let rowList: IRowList = elementList[i]
+        // 清空画布内容
+        this.clearPage(pageNo)
 
-          // 当前行高度为0，代表是不占位置的换行符，则不进行绘制
-          if (rowList.height! > 0) {
-            // 当前行的信息自身占的高度 和 上升距离
-            renderHeight += rowList.height! + rowList.ascent!
-            this.draw.render({ ...params, renderHeight, rowList, zone })
+        // 绘制页面元素
+        let params: any = { ctx, startPosition }
+        // 循环三次是因为每一页分三部分：页眉，正文，页脚
+        for (let n: number = 1; n <= 3; n++) {
+          renderHeight = 0
+          let zone: string = '',
+            elementList: IRowList[] = []
+
+          if (n === 1) {
+            // 页眉
+            zone = EditorZone.HEADER
+            elementList = headerElement
+          } else if (n === 2) {
+            // 正文
+            zone = EditorZone.BODY
+            elementList = pageElement
+          } else if (n === 3) {
+            // 页脚
+            zone = EditorZone.FOOTER
+            elementList = footerElement
+          }
+
+          // 开始绘制
+          for (let i: number = 0; i < elementList.length; i++) {
+            let rowList: IRowList = elementList[i]
+
+            // 当前行高度为0，代表是不占位置的换行符，则不进行绘制
+            if (rowList.height! > 0) {
+              // 当前行的信息自身占的高度 和 上升距离
+              renderHeight += rowList.height! + rowList.ascent!
+              this.draw.render({ ...params, renderHeight, rowList, zone })
+            }
           }
         }
+        // 绘制每一页边界辅助线
+        this.marginLine.setMarginLine(ctx, pageNo)
+
+        // 绘制页码
+        this.pageNumber.setPageNumber(ctx, pageNo, pageElmentList.length)
+
+        // 绘制不可编辑的遮罩层
+        this.mask.setMask(ctx)
+        //本页绘制完成，加载本页内容
       }
-
-      // 绘制每一页边界辅助线
-      this.marginLine.setMarginLine(ctx, pageNo)
-
-      // 绘制页码
-      this.pageNumber.setPageNumber(ctx, pageNo, pageElmentList.length)
-
-      // 绘制不可编辑的遮罩层
-      this.mask.setMask(ctx)
     })
-
+    this.pageElmentListLastTime = pageElmentList
     // 移除多余页面
     let canvasPage: NodeListOf<HTMLCanvasElement> = this.getContainer().querySelectorAll('canvas')
     for (let i: number = canvasPage.length - 1; i >= pageElmentList.length; i--) {
@@ -565,5 +568,9 @@ export default class Editor {
     }
 
     console.log('绘制的元素', this)
+  }
+  // 比较两个数组数据是否一致
+  public areArraysEqual(arr1: IRowList[], arr2: IRowList[]) {
+    return JSON.stringify(arr1) === JSON.stringify(arr2)
   }
 }

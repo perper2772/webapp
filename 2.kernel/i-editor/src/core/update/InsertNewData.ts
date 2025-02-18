@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-10 17:53:19
+ * @LastEditTime: 2025-02-17 17:48:44
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -26,6 +26,8 @@ export class InsertNewData {
    *  @param payload 传入进来的数据进行拆分处理成canvas画图结构的数据
    */
   public insertAfterData(payload: IElement[], evtType?: string) {
+    console.log(payload, evtType)
+
     let editor: Editor = this.editor,
       editorZone: string = editor.getEditorZone(),
       elementList: IElementList = editor.getElementList(),
@@ -33,7 +35,9 @@ export class InsertNewData {
       cursorElement: IElement[] = editor.getCursorElement(),
       cursorIndex: number = 0,
       findBoundaryAttr: IElement | undefined = editor.getFindBoundaryAttr().findRangeStyle(elementArr)!,
-      newElement: IElement[] = []
+      newElement: IElement[] = [],
+      setCursor: boolean = false
+    console.log(111111111111)
 
     // 找到光标之间前后存在id的元素
     // cursorIndex为0，表示在光标前元素的后面写入新的元素
@@ -44,7 +48,6 @@ export class InsertNewData {
     // 插入输入新的元素
     if (!!evtType && evtType === EventType.INPUT) {
       if (!!payload && payload.length > 0 && !!findBoundaryAttr && typeof findBoundaryAttr === 'object') {
-        console.log('元素输入：', payload)
         newElement = []
         for (let item of payload) {
           newElement.push({
@@ -53,9 +56,24 @@ export class InsertNewData {
             id: generateRandomString(),
           })
         }
+      } else {
+        newElement = []
+        for (let item of payload) {
+          newElement.push({
+            ...item,
+            id: generateRandomString(),
+          })
+        }
       }
     }
-
+    if (!!evtType && evtType === EventType.ENTER) {
+      for (let item of payload) {
+        newElement.push({
+          ...item,
+          id: generateRandomString(),
+        })
+      }
+    }
     // 插入新的控件元素
     if (!!evtType && evtType === EventType.INSERT_ELMENT) {
       newElement = []
@@ -70,10 +88,13 @@ export class InsertNewData {
         payloads.type == ElementType.SIGNATURE
       ) {
         newElement.push({ ...payloads, id: generateRandomString() })
+      } else if (payloads.type == ElementType.PAGE_BREAK) {
+        console.log(payload)
+        newElement.push(payload)
       } else {
+        setCursor = true
         if (cursorElement[cursorIndex].controlType == CONTROL_TYPE.TYPE1 && Object.keys(cursorElement[1]).length !== 0) {
           // 花括号不能插入
-
           ElMessage({
             message: '插入失败，此区域中不能插入！',
             type: 'warning',
@@ -127,7 +148,6 @@ export class InsertNewData {
     if (newElement.length > 0) {
       // 测量插入新的元素
       newElement = this.editor.getComputeElment().render(newElement)!
-
       // 写入新的元素
       if (!!elementArr && elementArr.length > 0) {
         // 找到指定对象的索引
@@ -136,10 +156,12 @@ export class InsertNewData {
       } else {
         elementArr = [...newElement]
       }
-
       // 设置光标前后的元素
-      editor.setCursorElement([newElement[newElement.length - 1], cursorElement[1]])
-
+      if (setCursor) {
+        editor.setCursorElement([newElement[newElement.length - 2], cursorElement[-1]])
+      } else {
+        editor.setCursorElement([newElement[newElement.length - 1], cursorElement[1]])
+      }
       // 开始渲染
       editor.render({
         isSetCursor: true,

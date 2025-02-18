@@ -80,6 +80,7 @@ export interface IElement extends IWidthHeight, IAscentAndDescent {
 
 export interface IRowList extends IWidthHeight, IAscentAndDescent {
   elementList?: IElement[] // elment数据
+  elementLists?: IElement[] // elment数据
   textAlign?: string // 当前行对齐方式
   // originHeight?: number // 应用行高的原始高度
   // descent?: number // 以字体的大小计算当前行高文本顶部到行框顶部的距离和文本底部部到行框底部的距离

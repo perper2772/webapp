@@ -1,10 +1,13 @@
 import Editor from '../Editor'
+import { Size } from '../frame/Size'
 import { CONTROL_SYMBOL } from '../../dataset/constant/Common'
 
 export class DrawTextDropDown {
   private editor: Editor
+  private size: Size
   constructor(editor: Editor) {
     this.editor = editor
+    this.size = editor.getSize()
   }
 
   /**
@@ -20,6 +23,8 @@ export class DrawTextDropDown {
    * @param lineSkew 画线X方向是否居右偏移（主要是下画线或者删除线）
    */
   public render(flag: any) {
+    let elementList = this.editor.getElementList().body?.elementList,
+      innerWidth: number = this.size.getInnerWidth() // 可以绘制文本信息的宽度
     // 初始化数据
     let { defaultFontColor, controlBackGroundColor, controlColor } = this.editor.getSize().getScaleEditorOption(),
       { ctx, renderWidth, renderHeight, item, rowList, index, lineSkew = false } = flag,
@@ -53,13 +58,13 @@ export class DrawTextDropDown {
     ctx.font = item.style + (isControlSymbol ? ' bold' : '')
     ctx.fillStyle = isControlSymbol ? controlColor : item.color || defaultFontColor
     ctx.textBaseline = 'bottom'
-
     // 判断当前的文本信息是上标还是小标
     // 如果是上标或下标，位置以前一个文本信息的高度来控制位置， 如果前一个文本不存在，则以下一个文本信息为准
     if (item.sub || item.super) {
       let j: number = index + (index > 0 ? -1 : 1),
         prevValue: any = rowList.elementList[j]
       // 下标
+
       if (item.sub) {
         ctx.fillText(item.value, renderWidth, renderHeight + prevValue.metrics.height / 2)
       }
@@ -68,7 +73,67 @@ export class DrawTextDropDown {
         ctx.fillText(item.value, renderWidth, renderHeight - prevValue.metrics.height / 2)
       }
     } else {
-      ctx.fillText(item.value, renderWidth, renderHeight)
+      // 判断是否显示描述值
+      //{[处理
+      if (item.value === CONTROL_SYMBOL.CONTROL_TYPE_1[0] || item.value === CONTROL_SYMBOL.CONTROL_TYPE_2[0]) {
+        let indexsss = elementList?.findIndex((items: any) => items.id === item.id)
+        if (
+          elementList &&
+          indexsss &&
+          elementList[indexsss + 1] &&
+          (elementList[indexsss + 1].value === CONTROL_SYMBOL.CONTROL_TYPE_1[1] ||
+            elementList[indexsss + 1].value === CONTROL_SYMBOL.CONTROL_TYPE_2[1])
+        ) {
+          ctx.fillText(item.value, renderWidth, renderHeight)
+          let defaultValue: string = !!item.defaultValue ? item.defaultValue! : item.placeholder!
+          let newItem: any = {}
+          ctx.fillStyle = '#ccc'
+          // 绘制占位符
+          for (let row of defaultValue) {
+            // 判断是否超出画布
+            if (innerWidth >= renderWidth) {
+              newItem = { ...item, value: row }
+              ctx.fillText(newItem.value, renderWidth + item.metrics.width, renderHeight)
+              renderWidth += ctx.measureText(row as any).width
+            } else {
+              break
+            }
+          }
+        } else {
+          ctx.fillText(item.value, renderWidth, renderHeight)
+        }
+        //}]处理
+      } else if (item.value === CONTROL_SYMBOL.CONTROL_TYPE_1[1] || item.value === CONTROL_SYMBOL.CONTROL_TYPE_2[1]) {
+        let indexsss = elementList?.findIndex((items: any) => items.id === item.id)
+        if (
+          elementList &&
+          indexsss &&
+          elementList[indexsss - 1] &&
+          (elementList[indexsss - 1].value === CONTROL_SYMBOL.CONTROL_TYPE_1[0] ||
+            elementList[indexsss - 1].value === CONTROL_SYMBOL.CONTROL_TYPE_2[0])
+        ) {
+          let defaultValue: string = !!item.defaultValue ? item.defaultValue! : item.placeholder!
+          let newItem: any = {}
+          renderWidth += item.metrics.width
+          ctx.fillStyle = isControlSymbol ? controlColor : item.color || defaultFontColor
+          ctx.fillText(item.value, (renderWidth -= item.metrics.placeholderWidth), renderHeight)
+          ctx.fillStyle = '#ccc'
+          // 如在下一行倒序绘制占位符，
+          for (let i = defaultValue.length - 1; i >= 0; i--) {
+            // 判断是否超出边界，从后面开始绘制，前面放不下，则不绘制
+            if (renderWidth - ctx.measureText(defaultValue[i] as any).width >= ctx.measureText(defaultValue[i] as any).width) {
+              newItem = { ...item, value: defaultValue[i] }
+              ctx.fillText(newItem.value, (renderWidth -= ctx.measureText(defaultValue[i] as any).width), renderHeight)
+            } else {
+              break
+            }
+          }
+        } else {
+          ctx.fillText(item.value, renderWidth, renderHeight)
+        }
+      } else {
+        ctx.fillText(item.value, renderWidth, renderHeight)
+      }
     }
 
     // 渲染下划线 或者 渲染删除线

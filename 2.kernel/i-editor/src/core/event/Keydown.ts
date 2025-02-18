@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-19 09:59:09
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-21 17:55:40
+ * @LastEditTime: 2025-02-11 15:37:06
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\Keydown.ts
  * @Description: 按键监听
  */
@@ -52,6 +52,7 @@ export class Keydown {
       this.editor.getDeleteData().deleteOldData(EventType.DELETE)
     } else if (evt.key === 'Enter') {
       //回车
+      this.editor.getInsertNewData().insertAfterData([{ value: '\n' }], EventType.ENTER)
       console.log('点击了Enter键', evt)
     } else if (evt.key === 'ArrowLeft') {
       //左方向键
