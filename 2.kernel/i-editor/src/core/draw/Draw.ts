@@ -3,28 +3,34 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-13 16:28:52
+ * @LastEditTime: 2025-02-18 16:52:38
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
 import Editor from '../Editor'
 import { TableDraw } from './TableDraw'
 import { DrawImage } from './DrawImage'
+import { DrawSeparator } from './DrawSeparator'
 import { DrawText } from './DrawText'
 import { DrawTextDropDown } from './DrawTextDropDown'
+import { DrawSingleCheck } from './DrawSingleCheck'
 import { EditorZone } from '../../dataset/enum/Editor'
 import { ElementType } from '../../dataset/enum/ElementType'
-import { CONTROL_SYMBOL } from '../../dataset/constant/Common'
+import { CONTROL_SYMBOL, PAGE } from '../../dataset/constant/Common'
 export class Draw {
   private editor: Editor
   private tableDraw: TableDraw
   private drawImage: DrawImage
+  private drawSeparator: DrawSeparator
   private drawText: DrawText
   private drawTextDropDown: DrawTextDropDown
+  private drawSingleCheck: DrawSingleCheck
 
   constructor(editor: Editor) {
     ;(this.editor = editor), (this.tableDraw = new TableDraw(this.editor)) // 绘制表格
     this.drawImage = new DrawImage() // 绘制图片
+    this.drawSeparator = new DrawSeparator() // 绘制分割线
+    this.drawSingleCheck = new DrawSingleCheck() // 绘制单选复选
     this.drawText = new DrawText(this.editor) // 绘制文字信息
     this.drawTextDropDown = new DrawTextDropDown(this.editor) // 绘制文字信息
   }
@@ -70,7 +76,8 @@ export class Draw {
     renderHeight += offsetY - offsetRowY
     // 绘制文本
     rowList.elementLists.forEach((item: any, index: number) => {
-      // 跳过换行符
+      // 跳过换行符 ElementType.PAGE_BREAK换页符
+      // if (item.value === '\n' || item.value === PAGE || !item.metrics) return
       if (item.value === '\n' || !item.metrics) return
 
       // 绘制内容
@@ -90,6 +97,22 @@ export class Draw {
       } else if (item.type && (item.type === ElementType.DROP_DOWN_BOX || item.type === ElementType.INPUT)) {
         // 绘制下拉框
         this.drawTextDropDown.render({ ctx, renderWidth, renderHeight, item, rowList, index })
+      } else if (item.type && (item.type === ElementType.SEPARATOR || item.type === ElementType.PAGE_BREAK)) {
+        // 分割线
+        this.drawSeparator.render({ ctx, renderWidth, renderHeight, item, rowList, index })
+      } else if (item.type && (item.type === ElementType.RADIO || item.type === ElementType.CHECKBOX)) {
+        console.log(111111, item.value)
+        //单选复选
+        let isControlSymbol: boolean =
+          item.controlId &&
+          (CONTROL_SYMBOL.CONTROL_TYPE_1.includes(item.value) || CONTROL_SYMBOL.CONTROL_TYPE_2.includes(item.value))
+        if (isControlSymbol) {
+          //绘制 [{}]
+          if (!!item.value) lineSkew = this.drawText.render({ ctx, renderWidth, renderHeight, item, rowList, index, lineSkew })
+        } else {
+          this.drawSingleCheck.render({ ctx, renderWidth, renderHeight, item, rowList, index })
+          // if (!!item.value) lineSkew = this.drawText.render({ ctx, renderWidth, renderHeight, item, rowList, index, lineSkew })
+        }
       } else {
         // 绘制文字信息
         if (!!item.value) lineSkew = this.drawText.render({ ctx, renderWidth, renderHeight, item, rowList, index, lineSkew })

@@ -24,16 +24,16 @@ export class DrawTextDropDown {
    */
   public render(flag: any) {
     let elementList = this.editor.getElementList().body?.elementList,
-      innerWidth: number = this.size.getInnerWidth() // 可以绘制文本信息的宽度
+      width = this.size.getWidth(),
+      margins = this.size.getScaleEditorOption().currentPaper?.margin!,
+      innerWidth = width - margins.marginRight!
     // 初始化数据
     let { defaultFontColor, controlBackGroundColor, controlColor } = this.editor.getSize().getScaleEditorOption(),
       { ctx, renderWidth, renderHeight, item, rowList, index, lineSkew = false } = flag,
       isControlSymbol: boolean =
         item.controlId &&
         (CONTROL_SYMBOL.CONTROL_TYPE_1.includes(item.value) || CONTROL_SYMBOL.CONTROL_TYPE_2.includes(item.value))
-
     ctx.save()
-
     // 渲染背景色 和 控件标记背景色
     if (item.controlId) {
       ctx.beginPath()
@@ -64,7 +64,6 @@ export class DrawTextDropDown {
       let j: number = index + (index > 0 ? -1 : 1),
         prevValue: any = rowList.elementList[j]
       // 下标
-
       if (item.sub) {
         ctx.fillText(item.value, renderWidth, renderHeight + prevValue.metrics.height / 2)
       }
@@ -84,19 +83,26 @@ export class DrawTextDropDown {
           (elementList[indexsss + 1].value === CONTROL_SYMBOL.CONTROL_TYPE_1[1] ||
             elementList[indexsss + 1].value === CONTROL_SYMBOL.CONTROL_TYPE_2[1])
         ) {
-          ctx.fillText(item.value, renderWidth, renderHeight)
+          //占位字符
           let defaultValue: string = !!item.defaultValue ? item.defaultValue! : item.placeholder!
+          //获取占位字符的度量信息
           let newItem: any = {}
+          //渲染{[
+          ctx.fillText(item.value, renderWidth, renderHeight)
+          renderWidth += item.metrics.width
           ctx.fillStyle = '#ccc'
-          // 绘制占位符
-          for (let row of defaultValue) {
-            // 判断是否超出画布
-            if (innerWidth >= renderWidth) {
-              newItem = { ...item, value: row }
-              ctx.fillText(newItem.value, renderWidth + item.metrics.width, renderHeight)
-              renderWidth += ctx.measureText(row as any).width
-            } else {
-              break
+          //innerWidth 画布宽度，如果当前绘制的宽度大于画布宽度，则不绘制
+          if (innerWidth < renderWidth + elementList![indexsss + 1].metrics!.width) {
+            // 绘制占位符
+            for (let row of defaultValue) {
+              // 判断是否超出画布
+              if (innerWidth >= renderWidth + ctx.measureText(row as any).width) {
+                newItem = { ...item, value: row }
+                ctx.fillText(newItem.value, renderWidth, renderHeight)
+                renderWidth += ctx.measureText(row as any).width
+              } else {
+                break
+              }
             }
           }
         } else {
@@ -112,18 +118,25 @@ export class DrawTextDropDown {
           (elementList[indexsss - 1].value === CONTROL_SYMBOL.CONTROL_TYPE_1[0] ||
             elementList[indexsss - 1].value === CONTROL_SYMBOL.CONTROL_TYPE_2[0])
         ) {
+          //默认值或者描述值
           let defaultValue: string = !!item.defaultValue ? item.defaultValue! : item.placeholder!
+          //默认值组装
           let newItem: any = {}
-          renderWidth += item.metrics.width
+          let grandTotal: number = 0
+          // renderWidth 绘画起点、从默认开始绘画 增加 本数据的宽度，绘画位置转换为末尾
+          renderWidth = renderWidth + item.metrics.width - item.metrics.placeholderWidth
           ctx.fillStyle = isControlSymbol ? controlColor : item.color || defaultFontColor
-          ctx.fillText(item.value, (renderWidth -= item.metrics.placeholderWidth), renderHeight)
+          ctx.fillText(item.value, renderWidth, renderHeight)
+          grandTotal += item.metrics.placeholderWidth
           ctx.fillStyle = '#ccc'
           // 如在下一行倒序绘制占位符，
           for (let i = defaultValue.length - 1; i >= 0; i--) {
             // 判断是否超出边界，从后面开始绘制，前面放不下，则不绘制
-            if (renderWidth - ctx.measureText(defaultValue[i] as any).width >= ctx.measureText(defaultValue[i] as any).width) {
+            renderWidth -= ctx.measureText(defaultValue[i] as any).width
+            grandTotal += ctx.measureText(defaultValue[i] as any).width
+            if (grandTotal <= item.metrics.width) {
               newItem = { ...item, value: defaultValue[i] }
-              ctx.fillText(newItem.value, (renderWidth -= ctx.measureText(defaultValue[i] as any).width), renderHeight)
+              ctx.fillText(newItem.value, renderWidth, renderHeight)
             } else {
               break
             }

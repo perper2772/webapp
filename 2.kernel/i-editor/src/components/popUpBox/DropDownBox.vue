@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-27 17:36:58
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-24 09:54:38
+ * @LastEditTime: 2025-02-18 09:57:41
  * @FilePath: \webapp\2.kernel\i-editor\src\components\popUpBox\DropDownBox.vue
  * @Description: 下拉框封装
 -->
@@ -162,6 +162,8 @@
     }
   )
   const handleClick = (item: any) => {
+    console.log(333333333, item)
+
     emit('click', item) //鼠标移入
   }
 </script>

@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-10 14:46:08
+ * @LastEditTime: 2025-02-17 18:27:15
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -105,11 +105,12 @@
     textBarCodeInput,
     textQrCodeInput,
   } from '../../dataset/constant/ElasticArea' // 引入数据
+  import { PAGE } from '../../dataset/constant/Common'
   const Tooltip = defineAsyncComponent(() => import('../popUpBox/Tooltip.vue'))
   const PullDownSet = defineAsyncComponent(() => import('../exhibition/PullDownSet.vue'))
   import { popUp } from '../../dataset/constant/PopupData'
   import EditorInstance from '../../editor/Index'
-  import { alterpopUp, popUpConfirmed, initialization, dataRecovery } from '../../core/module/popup'
+  import { alterpopUp, popUpConfirmed, initialization, initializations, dataRecovery } from '../../core/module/popup'
   // 数据初始化
   let toolBarJson: Ref<any> = ref(editorToolBarJson),
     toobarDroDownJson: Ref<any> = ref([]),
@@ -262,6 +263,14 @@
       initialization({
         modelValue: true,
         data: { ...textQrCodeInput },
+        elementType: child.elementType,
+      })
+    }
+    // 点击分页符
+    else if (ElementType.PAGE_BREAK == child.elementType) {
+      initializations({
+        modelValue: false,
+        data: { type: child.elementType, value: PAGE },
         elementType: child.elementType,
       })
     }
