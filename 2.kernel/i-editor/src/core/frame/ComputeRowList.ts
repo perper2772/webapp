@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-02-19 16:21:23
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-02-19 16:54:38
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -25,12 +25,39 @@ export class ComputeRowList {
     for (let tr of data.trArr) {
       for (let i: number = 0; i < tr.length; i++) {
         tr[i].rowList = []
-        tr[i].innerWidth = 100
+        tr[i].innerWidth = tr[i].innerWidth ? tr[i].innerWidth : this.computeCellWidth(tr[i].colIndex.split('-'), data.cols)
         this.editor.getComputedRowList().render(tr[i])
       }
     }
   }
-
+  //计算单元格宽度
+  public computeCellWidth(index: number[], cols: number[]) {
+    let innerWidth = 0 // 初始化单元格宽度
+    let condition: boolean = false
+    //是否合并单元格
+    if (index.length > 1) {
+      for (let i = 0; i < cols.length; i++) {
+        if (i == index[index.length - 1] - 1) {
+          /*  判断是否合并索引末尾，在末尾就添加宽度后，停止循环
+           */
+          innerWidth += cols[i]
+          condition = false
+          break
+        } else if (i == index[0] - 1) {
+          //判断是否合并索引开始，开始计算，累加宽度
+          condition = true
+          innerWidth += cols[i]
+        } else if (condition) {
+          // 累加计算 继续累加
+          innerWidth + cols[i]
+        }
+      }
+    } else {
+      //不是合并单元格，只有一个索引
+      innerWidth = cols[index[0] - 1]
+    }
+    return innerWidth
+  }
   /**
    * 计算每行的数据
    * 注意：
