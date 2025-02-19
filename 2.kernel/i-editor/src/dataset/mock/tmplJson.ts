@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-02-19 15:16:02
+ * @LastEditTime: 2025-02-19 16:12:15
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -418,7 +418,7 @@ const elementList = {
       // value: '',
       // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
       // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
-      cols: [180, 300, 150, 300], // 列宽
+      cols: [180, 300, 300, 200], // 列宽
       rows: [70, 70, 70, 88], // 行高
       borderPosition: '', // 边框类型（区分绘制外边框，内边框）
       // mergedCells:   [[0, 0, 1, 1]], // 合并单元格--对应数据索引
@@ -427,6 +427,7 @@ const elementList = {
           {
             col: 2,
             row: 3,
+            colIndex: '1-2',
             borderType: 'solid',
             borderPosition: '', // 边框位置 top_border 上边框  right_border 右边框 bottom_border 下边框 left_border 左边框
             elementList: [
@@ -440,9 +441,119 @@ const elementList = {
           {
             borderType: 'solid',
             borderPosition: '',
+            colIndex: '3',
             elementList: [{ value: '' }],
           },
           {
+            borderType: 'solid',
+            borderPosition: '',
+            colIndex: '4',
+            elementList: [{ value: '' }],
+          },
+        ],
+        [
+          {
+            colIndex: '3',
+            borderType: 'solid',
+            borderPosition: '',
+            elementList: [
+              {
+                type: 'table',
+                // value: '',
+                // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
+                // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
+                cols: [100, 50, 100, 50], // 列宽
+                rows: [70, 70, 70, 88], // 行高
+                borderPosition: '', // 边框类型（区分绘制外边框，内边框）
+                trArr: [
+                  [
+                    {
+                      col: 2,
+                      row: 3,
+                      colIndex: '1-2',
+                      borderType: 'solid',
+                      borderPosition: '', // 边框位置 top_border 上边框  right_border 右边框 bottom_border 下边框 left_border 左边框
+                      elementList: [
+                        { value: '嵌', fontSize: 14, color: '#ac1919' },
+                        { value: '套', fontSize: 24, fontFamily: '黑体' },
+                        { value: '表', fontSize: 24, fontFamily: '黑体' },
+                        { value: '格', fontSize: 30, color: 'red', fontFamily: '微软雅黑' },
+                        { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+                      ],
+                    },
+                    {
+                      borderType: 'solid',
+                      borderPosition: '',
+                      colIndex: '3',
+                      elementList: [{ value: '' }],
+                    },
+                    {
+                      borderType: 'solid',
+                      borderPosition: '',
+                      colIndex: '4',
+                      elementList: [{ value: '' }],
+                    },
+                  ],
+                  [
+                    {
+                      colIndex: '3',
+                      borderType: 'solid',
+                      borderPosition: '',
+                      elementList: [{ value: '' }],
+                    },
+                    {
+                      colIndex: '4',
+                      borderType: 'solid',
+                      borderPosition: '',
+                      elementList: [{ value: '' }],
+                    },
+                  ],
+                  [
+                    {
+                      borderType: 'solid',
+                      borderPosition: '',
+                      colIndex: '3',
+                      elementList: [{ value: '' }],
+                    },
+                    {
+                      borderType: 'solid',
+                      borderPosition: '',
+                      colIndex: '4',
+                      elementList: [{ value: '' }],
+                    },
+                  ],
+                  [
+                    {
+                      borderType: 'solid',
+                      borderPosition: '',
+                      colIndex: '1',
+                      elementList: [{ value: '' }],
+                    },
+                    {
+                      borderType: 'solid',
+                      borderPosition: '',
+                      colIndex: '2',
+                      elementList: [{ value: 'qwrqwrwv啊沙发沙发沙发上分隔符v但是v吧' }],
+                    },
+                    {
+                      borderType: 'solid',
+                      borderPosition: '',
+                      colIndex: '3',
+                      elementList: [{ value: '' }],
+                    },
+                    {
+                      borderType: 'solid',
+                      borderPosition: '',
+                      colIndex: '4',
+                      elementList: [{ value: '' }],
+                    },
+                  ],
+                ],
+              },
+            ],
+          },
+          {
+            colIndex: '4',
             borderType: 'solid',
             borderPosition: '',
             elementList: [{ value: '' }],
@@ -452,23 +563,13 @@ const elementList = {
           {
             borderType: 'solid',
             borderPosition: '',
+            colIndex: '3',
             elementList: [{ value: '' }],
           },
           {
             borderType: 'solid',
             borderPosition: '',
-            elementList: [{ value: '' }],
-          },
-        ],
-        [
-          {
-            borderType: 'solid',
-            borderPosition: '',
-            elementList: [{ value: '' }],
-          },
-          {
-            borderType: 'solid',
-            borderPosition: '',
+            colIndex: '4',
             elementList: [{ value: '' }],
           },
         ],
@@ -476,21 +577,25 @@ const elementList = {
           {
             borderType: 'solid',
             borderPosition: '',
+            colIndex: '1',
             elementList: [{ value: '' }],
           },
           {
             borderType: 'solid',
             borderPosition: '',
+            colIndex: '2',
             elementList: [{ value: 'qwrqwrwv啊沙发沙发沙发上分隔符v但是v吧' }],
           },
           {
             borderType: 'solid',
             borderPosition: '',
+            colIndex: '3',
             elementList: [{ value: '' }],
           },
           {
             borderType: 'solid',
             borderPosition: '',
+            colIndex: '4',
             elementList: [{ value: '' }],
           },
         ],

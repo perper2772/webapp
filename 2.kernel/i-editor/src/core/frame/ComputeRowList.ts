@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-02-19 15:16:21
+ * @LastEditTime: 2025-02-19 16:21:23
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -84,68 +84,70 @@ export class ComputeRowList {
       if (!!element.type && element.type === ElementType.TABLE) {
         console.log('表格元素')
         this.computeedTable(element)
-      }
-
-      // 计算那些元素属于同一行的元素， 判断当前行是否能容纳
-      // 1、如果遇到换行(\n)，多文书分界标识（tempIndex）直接占用一行
-      // 2、如果遇到上标或者小标的元素， 附着上标和下标的元素，如果正好在上一行的结束位置，而上标和小标的的元素超过了一行的宽度， 需要把附着上标和下标的元素放到下一行去
-      let rowElementList: IElementList = rowList[rowList.length - 1].elementList,
-        rowElemnt: IElement = rowElementList[rowElementList.length - 1], // 下一个元素
-        isFillRow: boolean =
-          (!!rowElemnt && (excludeAttrFn(rowElemnt) || rowElemnt.value === WRAP)) ||
-          ((element.value === WRAP || excludeAttrFn(element)) && !!rowElementList.length)
-
-      if (
-        isFillRow ||
-        curRow.width! + element.metrics!.width! > innerWidth ||
-        (!!nextElementIsSubOrSuper && curRow.width! + element.metrics!.width! + nextElementMeasureText.width! > innerWidth)
-      ) {
-        // TemplateData = JSON.parse(JSON.stringify(element))
-        // TemplateData.value = ''
-        // TemplateData.id = ''
-        // TemplateData.metrics = {}
-        rowList.push({
-          width: !!element.metrics! ? element.metrics!.width : 0,
-          height: !!element.metrics! ? element.metrics!.height! : 0,
-          ascent,
-          elementList: [element],
-          elementLists: [JSON.parse(JSON.stringify(element))],
-        })
       } else {
-        curRow.elementList!.push(element)
-        curRow.width! += element.metrics!.width!
-        curRow.height = Math.max(curRow.height!, element.metrics!.height!)
-        curRow.ascent = Math.max(curRow.ascent!, element.metrics!.ascent!)
-        if (element.textAlign) {
-          curRow.textAlign = element.textAlign
+        // 计算那些元素属于同一行的元素， 判断当前行是否能容纳
+        // 1、如果遇到换行(\n)，多文书分界标识（tempIndex）直接占用一行
+        // 2、如果遇到上标或者小标的元素， 附着上标和下标的元素，如果正好在上一行的结束位置，而上标和小标的的元素超过了一行的宽度， 需要把附着上标和下标的元素放到下一行去
+        let rowElementList: IElementList = rowList[rowList.length - 1].elementList,
+          rowElemnt: IElement = rowElementList[rowElementList.length - 1], // 下一个元素
+          isFillRow: boolean =
+            (!!rowElemnt && (excludeAttrFn(rowElemnt) || rowElemnt.value === WRAP)) ||
+            ((element.value === WRAP || excludeAttrFn(element)) && !!rowElementList.length)
+
+        if (
+          isFillRow ||
+          curRow.width! + element.metrics!.width! > innerWidth ||
+          (!!nextElementIsSubOrSuper && curRow.width! + element.metrics!.width! + nextElementMeasureText.width! > innerWidth)
+        ) {
+          rowList.push({
+            width: !!element.metrics! ? element.metrics!.width : 0,
+            height: !!element.metrics! ? element.metrics!.height! : 0,
+            ascent,
+            elementList: [element],
+            elementLists: [JSON.parse(JSON.stringify(element))],
+          })
+        } else {
+          curRow.elementList!.push(element)
+          curRow.width! += element.metrics!.width!
+          curRow.height = Math.max(curRow.height!, element.metrics!.height!)
+          curRow.ascent = Math.max(curRow.ascent!, element.metrics!.ascent!)
+          if (element.textAlign) {
+            curRow.textAlign = element.textAlign
+          }
         }
-        // currentData = JSON.parse(JSON.stringify(element))
-        // currentData.value = ''
-        // currentData.id = ''
-        // currentData.metrics = {}
-        // if (
-        //   JSON.stringify(TemplateData) == JSON.stringify(currentData) &&
-        //   element.value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] &&
-        //   element.value != CONTROL_SYMBOL.CONTROL_TYPE_1[1] &&
-        //   element.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0] &&
-        //   element.value != CONTROL_SYMBOL.CONTROL_TYPE_2[1] &&
-        //   frontElement!.value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] &&
-        //   frontElement!.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0]
-        // ) {
-        //   curRow.elementLists![curRow.elementLists!.length - 1].value =
-        //     `${curRow.elementLists![curRow.elementLists!.length - 1].value}${element.value}`
-        //   curRow.elementLists![curRow.elementLists!.length - 1].metrics!.width =
-        //     curRow.elementLists![curRow.elementLists!.length - 1].metrics!.width! + element.metrics!.width!
-        // } else {
-        //   curRow.elementLists!.push(JSON.parse(JSON.stringify(element)))
-        //   TemplateData = JSON.parse(JSON.stringify(element))
-        //   TemplateData.value = ''
-        //   TemplateData.id = ''
-        //   TemplateData.metrics = {}
-        // }
       }
     }
   }
+
+  // TemplateData = JSON.parse(JSON.stringify(element))
+  // TemplateData.value = ''
+  // TemplateData.id = ''
+  // TemplateData.metrics = {}
+
+  // currentData = JSON.parse(JSON.stringify(element))
+  // currentData.value = ''
+  // currentData.id = ''
+  // currentData.metrics = {}
+  // if (
+  //   JSON.stringify(TemplateData) == JSON.stringify(currentData) &&
+  //   element.value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] &&
+  //   element.value != CONTROL_SYMBOL.CONTROL_TYPE_1[1] &&
+  //   element.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0] &&
+  //   element.value != CONTROL_SYMBOL.CONTROL_TYPE_2[1] &&
+  //   frontElement!.value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] &&
+  //   frontElement!.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0]
+  // ) {
+  //   curRow.elementLists![curRow.elementLists!.length - 1].value =
+  //     `${curRow.elementLists![curRow.elementLists!.length - 1].value}${element.value}`
+  //   curRow.elementLists![curRow.elementLists!.length - 1].metrics!.width =
+  //     curRow.elementLists![curRow.elementLists!.length - 1].metrics!.width! + element.metrics!.width!
+  // } else {
+  //   curRow.elementLists!.push(JSON.parse(JSON.stringify(element)))
+  //   TemplateData = JSON.parse(JSON.stringify(element))
+  //   TemplateData.value = ''
+  //   TemplateData.id = ''
+  //   TemplateData.metrics = {}
+  // }
 
   // 如果元素的宽度存在，并且元素的值等于 CONTROL_TYPE_1 或 CONTROL_TYPE_2 的第二个符号
   // if (
