@@ -70,6 +70,13 @@ export const baseProps = buildProps({
     default: 'label',
   },
   /**
+   * @description 名称后面显示值
+   * */
+  codeName: {
+    type: String,
+    default: '',
+  },
+  /**
    * @description 请求后端的字段
    */
   params: {

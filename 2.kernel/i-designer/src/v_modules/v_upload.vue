@@ -7,10 +7,10 @@
     :listType="module.options.listType"
     :multiple="module.options.multiple"
     :limit="module.options.limit"
-    :disabled="disabled || module.options.disabled"
+    :disabled="module.options.disabled"
     :on-success="handleUploadSuccess"
   >
-    <el-button> <SvgIcon iconClass="Plus" style="margin-right: 10px" />点击上传 </el-button>
+    <el-button> 点击上传 </el-button>
   </el-upload>
 </template>
 

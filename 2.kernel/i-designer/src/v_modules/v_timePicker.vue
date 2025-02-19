@@ -6,6 +6,7 @@
     :editable="module.options.editable"
     :clearable="module.options.clearable"
     :format="module.options.format"
+    :value-format="module.options.format"
     :disabled="module.options.disabled"
     :style="{ width: module.options.width }"
     @focus="focus"

@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-14 17:04:45
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-01-17 18:20:42
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-02-10 15:45:21
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\Editor.ts
  * @Description: 编辑器默认的配置数据
  */
@@ -21,6 +21,7 @@ export const editorOption: IEditorOption = {
   mode: EditorMode.EDIT, // 模式
   defaultBackGroundColor: '#ffffff', // 背景色
   defaultFontColor: '#000000', // 字体颜色
+  defaultValueFontColor: '#eee', // 默认值字体颜色
   // defaultFontFamily: 'SimSun-ExtB',                      // 宋体、扩展字库B
   defaultFontFamily: '宋体', // 宋体
   defaultFontSize: 16, // 字体大小
@@ -41,4 +42,8 @@ export const editorOption: IEditorOption = {
   // pageMode: PageMode.PAGING, // 纸张模式
   isHeaderDisabled: false, // 页眉是否可以操作编辑
   isFooterDisabled: false, // 页脚是否可以操作编辑
+
+  controlColor: 'blue', // 控件符号颜色
+  controlBackGroundColor: '#f8f8f8', // 控件背景色颜色
+  // controlFamily: '微软雅黑' // 控件符号字体
 }

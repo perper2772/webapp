@@ -1,0 +1,84 @@
+/*
+ * @Author: actor
+ * @Date: 2024-10-28 17:24:53
+ * @email: 395593455@qq.com
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-02-18 13:57:13
+ * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawImage.ts
+ * @Description: 绘制分隔线
+ */
+import { BorderType } from '../../dataset/enum/ElementType'
+import { PAGE } from '../../dataset/constant/Common'
+export class DrawSeparator {
+  /**
+   * 渲染图片
+   *
+   * @param flag 绘制图片的信息
+   * @param ctx 哪一个画布
+   * @param renderWidth X轴的位置
+   * @param renderHeight Y轴的位置
+   * @param item 绘制的元素
+   */
+  public render(flag: any) {
+    let { ctx, renderWidth, renderHeight, item } = flag
+    // 设置线条样式
+    ctx.lineWidth = (item.borderWidth ? item.borderWidth : 1) * 0.5 // 线条宽度
+    ctx.strokeStyle = item.borderColor ? item.borderColor : '#000' // 线条颜色
+    if (item.value == BorderType.SOLID) {
+      // 绘制实线
+      ctx.translate(0.5, 0.5)
+      ctx.setLineDash([]) // 清除虚线设置
+      ctx.beginPath()
+      ctx.moveTo(renderWidth, renderHeight - item.metrics.height / 2)
+      ctx.lineTo(renderWidth + item.metrics.width, renderHeight - item.metrics.height / 2)
+      ctx.stroke()
+      ctx.translate(-0.5, -0.5)
+    } else if (item.value == BorderType.DASHED) {
+      ctx.translate(0.5, 0.5)
+      // 绘制虚线
+      ctx.setLineDash([8, 4]) // [线段长度, 间隔长度]
+      ctx.beginPath()
+      ctx.moveTo(renderWidth, renderHeight - item.metrics.height / 2)
+      ctx.lineTo(renderWidth + item.metrics.width, renderHeight - item.metrics.height / 2)
+      ctx.stroke()
+      ctx.translate(-0.5, -0.5)
+    } else if (item.value == BorderType.DOTTED) {
+      ctx.translate(0.5, 0.5)
+      // 绘制点线
+      ctx.setLineDash([2, 2]) // [点长度, 间隔长度]
+      ctx.beginPath()
+      ctx.moveTo(renderWidth, renderHeight - item.metrics.height / 2)
+      ctx.lineTo(renderWidth + item.metrics.width, renderHeight - item.metrics.height / 2)
+      ctx.stroke()
+      ctx.translate(-0.5, -0.5)
+    } else if (item.value == BorderType.DOUBLE) {
+      ctx.translate(0.5, 0.5)
+      // 绘制双线
+      ctx.setLineDash([]) // 清除虚线设置
+      ctx.beginPath()
+      ctx.moveTo(renderWidth, renderHeight - item.metrics.height / 2)
+      ctx.lineTo(renderWidth + item.metrics.width, renderHeight - item.metrics.height / 2)
+      ctx.stroke()
+
+      ctx.beginPath()
+      ctx.moveTo(renderWidth, renderHeight - item.metrics.height / 2 + item.borderWidth * 3)
+      ctx.lineTo(renderWidth + item.metrics.width, renderHeight - item.metrics.height / 2 + item.borderWidth * 3)
+      ctx.stroke()
+      ctx.translate(-0.5, -0.5)
+    } else if (item.value == PAGE) {
+      // 绘制换页符
+      ctx.translate(0.5, 0.5)
+      ctx.setLineDash([8, 4]) // [线段长度, 间隔长度]
+      ctx.beginPath()
+      ctx.moveTo(renderWidth, renderHeight)
+      ctx.lineTo(renderWidth + item.metrics.width, renderHeight)
+      ctx.stroke()
+      ctx.translate(-0.5, -0.5)
+
+      // 绘制“换页符”文字
+      ctx.font = item.metrics.height + 'px Arial' // 设置字体
+      ctx.fillStyle = '#000' // 设置文字颜色
+      ctx.fillText('换页符', renderWidth + item.metrics.width / 2, renderHeight)
+    }
+  }
+}

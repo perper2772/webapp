@@ -1,7 +1,7 @@
 import { dateformat } from './format.ts'
 import { md5 } from './encrypt.ts'
 
-export function guid(len: any, radix: any): string {
+export function guid(len?: number, radix?: number): string {
   var chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.split('')
   var uuid = [],
     i

@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-03 13:48:44
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-17 15:40:41
+ * @LastEditTime: 2025-02-17 17:44:50
  * @FilePath: \webapp\2.kernel\i-editor\src\core\module\popup.ts
  * @Description: 下拉框、弹出框、侧边栏数据操作
  */
@@ -16,30 +16,45 @@ import EditorInstance from '../../editor/Index'
 export const alterpopUp = (value: IPopUp) => {
   Object.assign(popUp, value)
 }
-export const sideConfigFormUp = (value: IsideConfigForm) => {
-  Object.assign(sideConfigForm, value)
+//插入编辑器
+export const initialization = (value: IsideConfigForm) => {
   if (value.modelValue) {
+    console.log('value', value)
     EditorInstance().getInsertNewData().insertAfterData(value.data, EventType.INSERT_ELMENT)
   }
 }
+export const initializations = (value: IsideConfigForm) => {
+  EditorInstance().getInsertNewData().insertAfterData(value.data, EventType.INSERT_ELMENT)
+}
+//侧边栏编辑
+export const sideConfigFormUp = (value: IsideConfigForm) => {
+  Object.assign(sideConfigForm, value)
+}
+export const sideConfirmUp = () => {
+  EditorInstance().getEditData().editElementArr(sideConfigForm.data)
+  // sideConfigFormUp({
+  //   modelValue: false,
+  //   data: {},
+  // })
+}
+// 弹出框确定
 export const popUpConfirmed = () => {
   if (ElementType.DATE == popUp.elementType) {
     // 选择时间确定
-    sideConfigFormUp({
+    initialization({
       modelValue: true,
       data: { ...popUp.data, defaultValue: popUp.data.value },
       elementType: popUp.elementType,
     })
-  } else if (ElementType.IMAGE == popUp.elementType) {
-    console.log('选择图片', popUp.data)
+  } else if (ElementType.IMAGE == popUp.elementType || ElementType.SIGNATURE == popUp.elementType) {
     // 选择图片
-    sideConfigFormUp({
+    initialization({
       modelValue: true,
       data: { ...popUp.data },
       elementType: popUp.elementType,
     })
   } else {
-    sideConfigFormUp({
+    initialization({
       modelValue: false,
       data: {},
       elementType: popUp.elementType,

@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-17 11:14:37
+ * @LastEditors: actor
+ * @LastEditTime: 2025-02-13 18:10:52
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -13,10 +13,61 @@ import { IEditorOption } from '../interface/IEditor'
 import { elementList, json } from '../dataset/constant/Element'
 import { editorOption } from '../dataset/constant/Editor'
 import Editor from '../core/Editor'
-import { IElement } from '../interface/IElementList'
+import { IElement, IElementList } from '../interface/IElementList'
+import { splitWithPlaceholdersArr } from '../utils/index'
 
 // 初始化编辑器实例
 let inst: any = null
+
+// 根据后端返回的json数据回填对应的控件
+const setJsonToElment = (tmplData: any): any => {
+  let data: any = JSON.parse(JSON.stringify(tmplData)),
+    bracketCondeIndex: number = -1, // 记录中括号被分割的段数
+    bracketCode: string = '' // 记录中括号的code
+
+  // 循环处理文书模板
+  for (let iTmpl of data) {
+    if (!!iTmpl.json && iTmpl.json.length > 0) {
+      // 获取多模版对应的json数据
+      let json: any = splitWithPlaceholdersArr({ json: JSON.parse(JSON.stringify(iTmpl.json)) }),
+        elementList: IElementList = iTmpl.elementList
+
+      // 循环当前文书中的节点数据（页眉，正文，页脚）
+      for (let k in elementList) {
+        let elementArr: IElement[] = elementList[k]
+        // 当前区域的节点是否存在
+        if (!!elementArr && elementArr.length > 0) {
+          for (let element of elementArr) {
+            // 不是控件，不存在code， 不进行赋值
+            if (!!element.controlId && element.code) {
+              const obj: any = json.find((obj: any) => obj.key === element.code)
+
+              if (!!obj && !!Object.keys(obj).length && !!obj.value) {
+                if (element.controlType == 1) {
+                  element.value = '{' + obj.value[0] + '}'
+                }
+                if (element.controlType == 2) {
+                  bracketCondeIndex++
+                  bracketCode = obj.key
+                  if (bracketCondeIndex == 0) {
+                    element.value = '[' + obj.value[bracketCondeIndex]
+                  } else if (bracketCondeIndex == obj.value.length - 1) {
+                    element.value = obj.value[bracketCondeIndex] + ']'
+                    bracketCondeIndex = -1
+                    bracketCode = ''
+                  } else {
+                    element.value = obj.value[bracketCondeIndex]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  return data
+}
 
 // 处理文书数据公共方法
 const instTmplDataFn = (tmplData: any) => {
@@ -54,27 +105,31 @@ const instTmplDataFn = (tmplData: any) => {
 
 export default function EditorInstance(container?: HTMLElement, tmplData?: any) {
   console.log('----------文书数据', tmplData)
-
   /**
    * @param container  编辑器创建的节点
    * @param tmplData   编辑绘制的数据
    *                   文书可以是数组形式(多文书一起渲染)，也可以是对象(单个文书)
    *                   多文书的时候，页眉，页脚默认使用第一个的
    *                   新增文书的时候，可以是：{}， 也可以是：""
+   *
+   * 注意：此处指的多文书，并不是真正意义上多个文书一起， 二是将几个文书拼成一份文书的（例如：病历记录【首次病程+日程病程】连续一起预览查看）
    * */
 
   // 处理画图的数据，有数据返回则加载返回的数据， 无则添加初始化默认的数据
   // 初始化为新的文书（新增文书）
+
   let initialData: any | null = null,
     instData: any | null = null
   if (!!container) {
-    if (typeof tmplData === 'object' && Array.isArray(tmplData)) {
+    let isMultTmpl = typeof tmplData === 'object' && Array.isArray(tmplData)
+    let data: any = setJsonToElment(isMultTmpl ? tmplData : [tmplData])
+    if (isMultTmpl) {
       initialData = []
-      for (let itemTmplData of tmplData) {
+      for (let itemTmplData of data) {
         initialData.push(instTmplDataFn(itemTmplData))
       }
     } else {
-      initialData = { ...instTmplDataFn(tmplData) }
+      initialData = { ...instTmplDataFn(data[0]) }
     }
 
     // 如果是多文书的数据， 需要进行合并处理
@@ -103,6 +158,8 @@ export default function EditorInstance(container?: HTMLElement, tmplData?: any) 
       instData = initialData
     }
 
+    console.log('编辑器绘制的数据：', instData, '原始数据：', initialData)
+    container.innerHTML = ''
     // 初始化编辑器实例
     inst = new Editor(container, instData, initialData)
   }

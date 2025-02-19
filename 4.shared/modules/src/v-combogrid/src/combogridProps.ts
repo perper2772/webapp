@@ -282,6 +282,11 @@ export const combogridProps = buildProps({
     type: Boolean,
     default: false,
   },
+  isShowIndex: {
+    //是否显示序号
+    type: Boolean,
+    default: true,
+  },
 } as const)
 
 export type CombogridProps = ExtractPropTypes<typeof combogridProps>

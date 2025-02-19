@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-13 15:40:25
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-16 14:38:55
+ * @LastEditTime: 2025-02-10 14:34:45
  * @FilePath: \webapp\2.kernel\i-editor\src\components\broadside\broadside.vue
  * @Description: 侧边编辑栏
 -->
@@ -12,6 +12,7 @@
       <h3 class="tetleStyle">基础配置</h3>
       <el-form-item label="公共标识" v-if="props.sideConfig.data.code !== undefined">
         <el-tree-select
+          ref="treeSelectCode"
           clearable
           @clear="
             () => {
@@ -20,28 +21,22 @@
           "
           v-model="state.special.code"
           :data="state.Metadata"
+          @change="codeChange"
           :render-after-expand="false"
           :props="{ label: 'name', value: 'en', children: 'childList' }"
         />
       </el-form-item>
-      <el-form-item label="自定义标识" v-if="props.sideConfig.data.code !== undefined">
-        <el-input
-          clearable
-          :disabled="state.special.code !== '' && state.special.code !== undefined"
-          v-model="props.sideConfig.data.code"
-        />
-      </el-form-item>
-      <el-form-item label="关联标识" v-if="props.sideConfig.data.relevancyCode !== undefined">
-        <el-input v-model="props.sideConfig.data.relevancyCode" clearable />
+      <el-form-item label="关联标识" v-if="props.sideConfig.data.code !== undefined">
+        <el-input @change="inputCodeChange" :disabled="state.special.code != ''" v-model="props.sideConfig.data.code" clearable />
       </el-form-item>
       <el-form-item label="描述值" v-if="props.sideConfig.data.placeholder !== undefined">
         <el-input v-model="props.sideConfig.data.placeholder" clearable />
       </el-form-item>
-      <el-form-item label="默认值" v-if="props.sideConfig.data.defaultValue !== undefined">
+      <!-- <el-form-item label="默认值" v-if="props.sideConfig.data.defaultValue !== undefined">
         <el-input v-model="props.sideConfig.data.defaultValue" clearable />
-      </el-form-item>
+      </el-form-item>-->
       <el-form-item label="选项值" v-if="props.sideConfig.data.option !== undefined">
-        <el-input v-model="props.sideConfig.data.option" clearable />
+        <el-input v-model="props.sideConfig.data.option" clearable type="textarea" :rows="3" />
       </el-form-item>
       <el-form-item
         label="格式"
@@ -60,12 +55,19 @@
             }
           "
         >
-          <el-option v-for="item in state.textFormat" :key="item.value" :value="item.value" :label="item.label"></el-option>
+          <el-option v-for="item in defaultTextFormat" :key="item.value" :value="item.value" :label="item.label"></el-option>
         </el-select>
       </el-form-item>
-      <el-form-item label="文本框类型" v-if="props.sideConfig.data.controlType !== undefined">
+      <el-form-item
+        label="文本框类型"
+        v-if="props.sideConfig.data.controlType !== undefined && props.sideConfig.data.type == ElementType.INPUT"
+      >
         <el-radio-group v-model="props.sideConfig.data.controlType">
-          <el-radio v-for="item in state.options" :key="item.value" :value="item.value">{{ item.label }}</el-radio>
+          <template v-for="item in state.options" :key="item.value">
+            <el-radio v-if="!props.sideConfig.data.controlParentId || item.value != CONTROL_TYPE.TYPE2" :value="item.value">{{
+              item.label
+            }}</el-radio>
+          </template>
         </el-radio-group>
       </el-form-item>
 
@@ -145,35 +147,35 @@
       </el-form-item> -->
     </el-form>
     <div style="display: flex; justify-content: center">
-      <el-button type="primary">确定</el-button>
+      <el-button type="primary" @click="sideConfirm">确定</el-button>
       <el-button>取消</el-button>
     </div>
-    <DropDownBox
-      :modelValue="state.dropDown"
-      :data="state.currentElement"
-      label="label"
-      @DropDownBox="DropDownBoxShow"
-      :mousePosition="state.mousePosition"
-    >
-      <template v-slot:footer="{ item }">
-        <!-- 字体颜色 -->
-        <div style="display: flex">
-          <div
-            v-for="(items, i) of item.children"
-            @click="chooseColor(items)"
-            :key="i"
-            style="border: 1px solid #ccc; width: 100%; height: 30px; margin: 2px; width: 16px; height: 16px"
-            :style="{ 'background-color': items.value }"
-            class="selectColor"
-          ></div>
-        </div>
-      </template>
-    </DropDownBox>
   </div>
+  <DropDownBox
+    :modelValue="state.dropDown"
+    :data="state.currentElement"
+    label="label"
+    @DropDownBox="DropDownBoxShow"
+    :mousePosition="state.mousePosition"
+  >
+    <template v-slot:footer="{ item }">
+      <!-- 字体颜色 -->
+      <div style="display: flex">
+        <div
+          v-for="(items, i) of item.children"
+          @click="chooseColor(items)"
+          :key="i"
+          style="border: 1px solid #ccc; width: 100%; height: 30px; margin: 2px; width: 16px; height: 16px"
+          :style="{ 'background-color': items.value }"
+          class="selectColor"
+        ></div>
+      </div>
+    </template>
+  </DropDownBox>
 </template>
 
 <script setup lang="ts">
-  import { nextTick, Ref, ref, watch, defineAsyncComponent, reactive, defineProps } from 'vue'
+  import { nextTick, Ref, ref, watch, defineAsyncComponent, reactive, defineProps, computed, onMounted } from 'vue'
   import {
     textInputOptions,
     textFormat,
@@ -185,6 +187,8 @@
   } from '../../dataset/constant/ElasticArea' // 引入默认数据
   import { IOptionsType, IsideConfigForm } from '../../interface/IPopupData'
   import { ElementType, editHandleType } from '../../dataset/enum/ElementType'
+  import { CONTROL_TYPE } from '../../dataset/constant/Common'
+  import { sideConfirmUp } from '../../core/module/popup'
   const DropDownBox = defineAsyncComponent(() => import('../popUpBox/DropDownBox.vue'))
   const props = defineProps({
     sideConfig: {
@@ -192,12 +196,12 @@
       default: {},
     },
   })
+  const treeSelectCode = ref<any>(null)
   const state = reactive({
     dropDown: false,
     currentElement: colorOptions, //颜色数据
     mousePosition: {}, //坐标数据
     options: textInputOptions,
-    textFormat: props.sideConfig.data.type == ElementType.INPUT ? textFormat : dateLayout,
     borderTypeOptions: borderTypeOptions,
     borderOptions: borderOptions,
     Metadata: Metadata, //公共标识
@@ -207,18 +211,56 @@
     },
   })
   watch(
-    () => state.special.code,
+    () => props.sideConfig.data.controlId,
     (newValue, oldValue) => {
-      console.log(newValue, oldValue)
-      props.sideConfig.data.code = newValue // 监听公共标识变化，同步到自定义标识
+      if (isCodeValid()) {
+        state.special.code = props.sideConfig.data.code
+      } else {
+        state.special.code = ''
+      }
     },
-    { deep: true }
+    {
+      deep: true,
+    }
   )
+  // 定义一个计算属性来获取正确的格式选项
+  const defaultTextFormat = computed(() => {
+    return props.sideConfig.data.type === ElementType.INPUT ? textFormat : dateLayout
+  })
+  const isCodeValid = () => {
+    const selectedCode = props.sideConfig.data.code
+    if (!selectedCode) return false // 如果没有选中值，则认为是有效的
+    // 递归查找 Metadata 中是否存在 selectedCode
+    const findInTree = (data: any[], value: string): boolean => {
+      for (const item of data) {
+        if (item.en === value) return true
+        if (item.childList && item.childList.length > 0) {
+          if (findInTree(item.childList, value)) return true
+        }
+      }
+      return false
+    }
+
+    return findInTree(state.Metadata, selectedCode)
+  }
+  const inputCodeChange = () => {
+    if (isCodeValid()) {
+      state.special.code = props.sideConfig.data.code
+    }
+  }
+  const codeChange = (value: string) => {
+    if (value) {
+      props.sideConfig.data.code = value
+    } else {
+      props.sideConfig.data.code = ''
+    }
+  }
   // 展示颜色选择器
   const colorShow = (event: any, color: string) => {
+    state.dropDown = true
     state.currentColor = color
     state.mousePosition = event.target.getBoundingClientRect()
-    state.dropDown = true
+    console.log(state.mousePosition)
   }
 
   //移除移入
@@ -228,6 +270,15 @@
   //选择颜色
   const chooseColor = (item: IOptionsType) => {
     props.sideConfig.data[state.currentColor] = item.value
+  }
+
+  /**
+   * 确认侧边栏的操作
+   * 此函数用于处理侧边栏的确认操作，例如在用户点击确认按钮后，执行相应的逻辑
+   * 它可能涉及到数据的提交、重置或其他与侧边栏相关的操作
+   */
+  const sideConfirm = () => {
+    sideConfirmUp()
   }
 </script>
 

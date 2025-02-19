@@ -69,7 +69,7 @@ export class TableDraw {
           if (tableData.borderType == BorderType.SOLID) {
             /* 绘制实线边框线 */
             ctx.strokeRect(cellX, cellY, mergedWidth, mergedHeight)
-          } else if (tableData.borderType == BorderType.INSIDE_BORDER) {
+          } else if (tableData.borderType == BorderPosition.INSIDE_BORDER) {
             /* 绘制内边框 */
             //绘制上边框线
             if (i != 0) {
@@ -87,7 +87,7 @@ export class TableDraw {
               //绘制下边框线
               this.drawSingleLine(ctx, cellX, cellY + mergedHeight, cellX + mergedWidth, cellY + mergedHeight)
             }
-          } else if (tableData.borderType == BorderType.OUTSIDE_BORDER) {
+          } else if (tableData.borderType == BorderPosition.OUTSIDE_BORDER) {
             /* 绘制外边框 */
             //绘制上边框线
             if (i == 0) {
@@ -169,7 +169,7 @@ export class TableDraw {
           if (tableData.borderType == BorderType.SOLID) {
             //绘制边框线
             ctx.strokeRect(cellX, cellY, cellWidth, tableData.columnHeights[i])
-          } else if (tableData.borderType == BorderType.INSIDE_BORDER) {
+          } else if (tableData.borderType == BorderPosition.INSIDE_BORDER) {
             //绘制内边框
             if (i != 0) {
               //绘制上边框线
@@ -193,7 +193,7 @@ export class TableDraw {
                 cellY + tableData.columnHeights[i]
               )
             }
-          } else if (tableData.borderType == BorderType.OUTSIDE_BORDER) {
+          } else if (tableData.borderType == BorderPosition.OUTSIDE_BORDER) {
             //绘制外边框
 
             if (i == 0) {

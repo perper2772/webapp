@@ -1,29 +1,55 @@
 <template>
   <div>
-    <h4>高级配置</h4>
-    <el-button
-      @click="openDialogue('hidden')"
-      :style="{
-        width: '100%',
-        color: module.options.hidden?.group.length ? 'var(--theme-color)' : '',
+    <h3>高级配置</h3>
+    <!-- <div>
+      <div style="margin-bottom: 6px">数据联动</div>
+      <div>
+        <el-button
+          @click="openDialogue('$data')"
+          :style="{
+            width: '100%',
+            color: module.options.$data?.group.length ? 'var(--theme-color)' : '',
+            border: module.options.$data?.group.length ? '1px dashed var(--theme-color)' : '',
+            'margin-Bottom': '16px',
+          }"
+        >
+          数据条件设置 {{ module.options.$data?.group.length }}</el-button
+        >
+      </div>
+    </div> -->
+    <div>
+      <div style="margin-bottom: 6px">必填条件</div>
+      <div>
+        <el-button
+          @click="openDialogue('$required')"
+          :style="{
+            width: '100%',
+            color: module.options.$required?.group.length ? 'var(--theme-color)' : '',
+            border: module.options.$required?.group.length ? '1px dashed var(--theme-color)' : '',
+            'margin-Bottom': '16px',
+          }"
+        >
+          必填条件设置 {{ module.options.$required?.group.length }}</el-button
+        >
+      </div>
+    </div>
 
-        border: module.options.hidden?.group.length ? '1px dashed var(--theme-color)' : '',
-      }"
-    >
-      隐藏条件 {{ module.options.hidden?.group.length }}</el-button
-    >
-
-    <el-button
-      @click="openDialogue('$required')"
-      :style="{
-        width: '100%',
-        color: module.options.$required?.group.length ? 'var(--theme-color)' : '',
-
-        border: module.options.$required?.group.length ? '1px dashed var(--theme-color)' : '',
-      }"
-    >
-      数据联动 {{ module.options.$required?.group.length }}</el-button
-    >
+    <div>
+      <div style="margin-bottom: 6px">隐藏条件</div>
+      <div>
+        <el-button
+          @click="openDialogue('hidden')"
+          :style="{
+            width: '100%',
+            color: module.options.hidden?.group.length ? 'var(--theme-color)' : '',
+            border: module.options.hidden?.group.length ? '1px dashed var(--theme-color)' : '',
+            'margin-Bottom': '16px',
+          }"
+        >
+          隐藏条件设置 {{ module.options.hidden?.group.length }}</el-button
+        >
+      </div>
+    </div>
   </div>
 
   <statusConfig v-if="dialogVisible" v-model="dialogVisible" :module="module" :configType="configType" :list="list" />

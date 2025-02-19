@@ -10,6 +10,8 @@
       :clearable="module.options.clearable"
       :filterable="module.options.filterable"
       :disabled="module.options.disabled"
+      :code="module.options.value"
+      :label="module.options.label"
       :style="{ width: module.options.width }"
       @focus="focus"
       @change="change"
@@ -24,6 +26,8 @@
       :options="module.options.options"
       :placeholder="module.options.placeholder"
       :multiple="module.options.multiple"
+      :code="module.options.value"
+      :label="module.options.label"
       :clearable="module.options.clearable"
       :filterable="module.options.filterable"
       :disabled="module.options.disabled"
@@ -68,8 +72,8 @@
       const aryToObj = (ary) => {
         const resultObject = {}
         ary.forEach((item) => {
-          const key = item.label.replace(/\s+/g, '')
-          resultObject[key] = item.value
+          const key = item.value.replace(/\s+/g, '')
+          resultObject[key] = item.label
         })
         return resultObject
       }

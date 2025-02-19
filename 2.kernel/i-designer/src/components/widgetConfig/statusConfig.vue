@@ -1,7 +1,7 @@
 <template>
   <v-window title="配置" v-model="dialogVisible" width="880px">
     <h4>设置条件</h4>
-    <div style="display: flex; width: 100%">
+    <div style="display: flex; width: 100%; align-items: center">
       <div style="width: 80px">
         <v-select
           v-model="state.mode"
@@ -13,7 +13,7 @@
         />
       </div>
       <div style="flex: 1">
-        <el-row v-for="(item, index) in state.ruleArr" :key="index" style="margin-bottom: 12px">
+        <el-row v-for="(item, index) in state.configOptions" :key="index" style="margin-bottom: 12px">
           <el-col :span="4">
             <v-select v-model="item.type" :options="[{ label: '字段', value: 'field' }]" :clearable="false"
           /></el-col>
@@ -33,7 +33,10 @@
               ]"
             />
           </el-col>
-          <el-col :span="4" v-if="item.condition"><el-input v-model="item.value" /></el-col>
+          <el-col :span="4" v-if="item.condition && configType !== '$data'"><el-input v-model="item.value" /></el-col>
+          <el-col :span="4" v-if="item.condition && configType === '$data'"
+            ><el-input :rows="3" type="textarea" v-model="item.value" placeholder="请输入JSON数组"
+          /></el-col>
         </el-row>
       </div>
     </div>
@@ -78,23 +81,21 @@
 
   const baseRules = () => ({ type: 'field', field: '', condition: '', value: '' })
   const state = reactive({
-    ruleArr: [baseRules()],
+    configOptions: [],
     mode: 'OR',
     loading: false,
     componentsList: [],
   })
 
   const init = () => {
-    if (props.module.options.hidden) {
-      state.ruleArr = props.module.options.hidden.group
-      state.mode = props.module.options.hidden.mode
-    }
+    state.configOptions = props.module.options[props.configType]?.group || [baseRules()]
+    state.mode = props.module.options[props.configType]?.mode || 'OR'
   }
 
   init()
 
   const handleInsert = function () {
-    state.ruleArr.push(baseRules())
+    state.configOptions.push(baseRules())
   }
 
   const listA = (list) => {
@@ -131,7 +132,7 @@
     state.loading = false
     props.module.options[props.configType] = {
       mode: state.mode,
-      group: state.ruleArr,
+      group: state.configOptions,
     }
 
     dialogVisible.value = false
