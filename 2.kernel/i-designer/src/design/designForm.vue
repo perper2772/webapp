@@ -3,12 +3,22 @@
     <el-container class="fc-container">
       <el-main class="fc-main">
         <el-container>
+          <el-aside width="40px">
+            <div class="fc-menu">
+              <div class="fc-menu-item" v-for="it in siderBar" @click="activeBar = it.type">
+                <el-tooltip effect="dark" placement="right" trigger="hover" :content="it.name">
+                  <v-icon :value="it.icon" :color="activeBar === it.type ? '' : 'black'" />
+                </el-tooltip>
+              </div>
+            </div>
+          </el-aside>
           <el-aside width="250px">
-            <div class="v-sider">
+            <div class="v-sider" v-if="activeBar === 'components'">
               <ComponentGroup title="基础字段" :fields="basicFields" :list="basicComponents" />
               <ComponentGroup title="高级字段" :fields="advanceFields" :list="advanceComponents" />
               <ComponentGroup title="布局字段" :fields="layoutFields" :list="layoutComponents" />
             </div>
+            <Sidermodule v-if="activeBar === 'module'" v-model:moduleList="moduleList" :widgetForm="widgetForm" />
           </el-aside>
           <el-main class="center-container">
             <customHeaderRef
@@ -22,7 +32,19 @@
               <slot name="header"> </slot>
             </customHeaderRef>
             <el-main :class="{ 'widget-empty': widgetForm.list }" :style="widgetForm.config.styleSize">
-              <widgetFormRef ref="widgetFormRef" v-model:widgetForm="widgetForm" v-model:widgetFormSelect="widgetFormSelect" />
+              <widgetFormRef
+                v-if="activeBar === 'components'"
+                ref="widgetFormRef"
+                v-model:widgetForm="widgetForm"
+                v-model:widgetFormSelect="widgetFormSelect"
+              />
+
+              <dilagueModule
+                v-if="activeBar === 'module'"
+                ref="dilagueModuleRef"
+                v-model:widgetForm="widgetForm"
+                v-model:widgetFormSelect="widgetFormSelect"
+              />
             </el-main>
           </el-main>
           <el-aside class="widget-config-container" width="300px">
@@ -33,7 +55,7 @@
               </el-header>
               <el-main class="config-content">
                 <widgetConfigRef v-show="configTab === 'widget'" v-model:select="widgetFormSelect" :list="widgetForm.list" />
-                <formConfig v-show="configTab === 'form'" v-model:config="widgetForm.config" />
+                <formConfig v-show="configTab === 'form'"  v-model:config="widgetForm.config" />
               </el-main>
             </el-container>
           </el-aside>
@@ -101,8 +123,11 @@
   import { widgetForm } from '../config'
   import { copy } from '../utils'
   import generateCode, { CodeType } from '../utils/generateCode'
-  import { basicComponents, WidgetForm, advanceComponents, layoutComponents } from '../config'
+  import { basicComponents, WidgetForm, advanceComponents, layoutComponents, siderBar } from '../config'
   import '../styles/index.scss'
+  import SvgIcon from '../components/SvgIcon.vue'
+  import Sidermodule from './components/sidermodule.vue'
+  import dilagueModule from './components/dilagueModule.vue'
 
   export default defineComponent({
     name: 'designForm',
@@ -114,6 +139,9 @@
       generateForm,
       widgetConfigRef,
       formConfig,
+      SvgIcon,
+      Sidermodule,
+      dilagueModule,
     },
     props: {
       preview: {
@@ -188,6 +216,8 @@
         codeLanguage: CodeType.Vue,
         jsonEg: JSON.stringify(widgetForm, null, 2),
         form: {},
+        activeBar: 'components',
+        moduleList: [{ type: 'main', name: '主体', default: true }],
       })
 
       const handleUploadJson = () => {
@@ -290,6 +320,7 @@
         basicComponents,
         advanceComponents,
         layoutComponents,
+        siderBar,
       }
     },
   })

@@ -121,7 +121,6 @@
                 <div class="widget-view-action widget-col-action" v-if="widgetFormSelect?.key === element.key">
                   <SvgIcon iconClass="delete" @click.stop="handleDeleteClick(index, widgetForm.list)" />
                 </div>
-
                 <div class="widget-view-drag widget-col-drag" v-if="widgetFormSelect?.key === element.key">
                   <SvgIcon iconClass="Rank" className="drag-widget" />
                 </div>
