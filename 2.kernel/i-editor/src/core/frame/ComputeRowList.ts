@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-02-18 17:25:10
+ * @LastEditTime: 2025-02-19 15:16:21
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -18,6 +18,17 @@ export class ComputeRowList {
   private editor: Editor
   constructor(editor: Editor) {
     this.editor = editor
+  }
+
+  public computeedTable(data: any) {
+    console.log(data)
+    for (let tr of data.trArr) {
+      for (let i: number = 0; i < tr.length; i++) {
+        tr[i].rowList = []
+        tr[i].innerWidth = 100
+        this.editor.getComputedRowList().render(tr[i])
+      }
+    }
   }
 
   /**
@@ -72,6 +83,7 @@ export class ComputeRowList {
 
       if (!!element.type && element.type === ElementType.TABLE) {
         console.log('表格元素')
+        this.computeedTable(element)
       }
 
       // 计算那些元素属于同一行的元素， 判断当前行是否能容纳
@@ -82,6 +94,7 @@ export class ComputeRowList {
         isFillRow: boolean =
           (!!rowElemnt && (excludeAttrFn(rowElemnt) || rowElemnt.value === WRAP)) ||
           ((element.value === WRAP || excludeAttrFn(element)) && !!rowElementList.length)
+
       if (
         isFillRow ||
         curRow.width! + element.metrics!.width! > innerWidth ||

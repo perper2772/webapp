@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-02-18 14:25:03
+ * @LastEditTime: 2025-02-19 15:05:45
  * @FilePath: \webapp\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -29,9 +29,9 @@ export class ConvertToCanvasData {
       adc: any = []
 
     for (let index = 0; index < newElementList.length; index++) {
-      if (newElementList[index].tdVal) {
+      if (newElementList[index].elementList) {
         // 处理tdVal
-        newElementList[index].tdVal = this.splitTableData(newElementList[index].tdVal)
+        newElementList[index].elementList = this.splitTableData(newElementList[index].elementList)
       } else if (Array.isArray(newElementList[index])) {
         // trArr
         newElementList[index] = this.splitTableData(newElementList[index])

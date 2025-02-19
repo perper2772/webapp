@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-02-18 17:15:02
+ * @LastEditTime: 2025-02-19 15:16:02
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -429,7 +429,7 @@ const elementList = {
             row: 3,
             borderType: 'solid',
             borderPosition: '', // 边框位置 top_border 上边框  right_border 右边框 bottom_border 下边框 left_border 左边框
-            tdVal: [
+            elementList: [
               { value: '嵌', fontSize: 14, color: '#ac1919' },
               { value: '套', fontSize: 24, fontFamily: '黑体' },
               { value: '表', fontSize: 24, fontFamily: '黑体' },
@@ -440,138 +440,58 @@ const elementList = {
           {
             borderType: 'solid',
             borderPosition: '',
-            tdVal: [{ value: '' }],
+            elementList: [{ value: '' }],
           },
           {
             borderType: 'solid',
             borderPosition: '',
-            tdVal: [
-              {
-                type: 'table',
-                cols: [180, 120, 100, 120], // 列宽
-                rows: [60, 60, 76, 60], // 行高
-                borderPosition: '', // 边框类型（区分绘制外边框，内边框）
-                trArr: [
-                  [
-                    {
-                      col: 2,
-                      row: 3,
-                      borderType: 'solid',
-                      borderPosition: '', // 边框位置 top_border 上边框  right_border 右边框 bottom_border 下边框 left_border 左边框
-                      tdVal: [
-                        { value: '第', fontSize: 14, color: '#ac1919' },
-                        { value: '2', fontSize: 24, fontFamily: '黑体' },
-                        { value: '层', fontSize: 24, fontFamily: '黑体' },
-                        { value: '表', fontSize: 40, color: 'red', fontFamily: '微软雅黑' },
-                        { value: '格的内容', fontSize: 12, fontFamily: '黑体' },
-                      ],
-                    },
-                    {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      tdVal: [{ value: '' }],
-                    },
-                    {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      tdVal: [{ value: '' }],
-                    },
-                  ],
-                  [
-                    {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      tdVal: [{ value: '' }],
-                    },
-                    {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      tdVal: [{ value: '' }],
-                    },
-                  ],
-                  [
-                    {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      tdVal: [{ value: '' }],
-                    },
-                    {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      tdVal: [{ value: '第2层表格测试内容' }],
-                    },
-                  ],
-                  [
-                    {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      tdVal: [{ value: '' }],
-                    },
-                    {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      tdVal: [{ value: '' }],
-                    },
-                    {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      tdVal: [{ value: '' }],
-                    },
-                    {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      tdVal: [{ value: '' }],
-                    },
-                  ],
-                ],
-              },
-            ],
+            elementList: [{ value: '' }],
           },
         ],
         [
           {
             borderType: 'solid',
             borderPosition: '',
-            tdVal: [{ value: '' }],
+            elementList: [{ value: '' }],
           },
           {
             borderType: 'solid',
             borderPosition: '',
-            tdVal: [{ value: '' }],
-          },
-        ],
-        [
-          {
-            borderType: 'solid',
-            borderPosition: '',
-            tdVal: [{ value: '' }],
-          },
-          {
-            borderType: 'solid',
-            borderPosition: '',
-            tdVal: [{ value: '' }],
+            elementList: [{ value: '' }],
           },
         ],
         [
           {
             borderType: 'solid',
             borderPosition: '',
-            tdVal: [{ value: '' }],
+            elementList: [{ value: '' }],
           },
           {
             borderType: 'solid',
             borderPosition: '',
-            tdVal: [{ value: 'qwrqwrwv啊沙发沙发沙发上分隔符v但是v吧' }],
+            elementList: [{ value: '' }],
+          },
+        ],
+        [
+          {
+            borderType: 'solid',
+            borderPosition: '',
+            elementList: [{ value: '' }],
           },
           {
             borderType: 'solid',
             borderPosition: '',
-            tdVal: [{ value: '' }],
+            elementList: [{ value: 'qwrqwrwv啊沙发沙发沙发上分隔符v但是v吧' }],
           },
           {
             borderType: 'solid',
             borderPosition: '',
-            tdVal: [{ value: '' }],
+            elementList: [{ value: '' }],
+          },
+          {
+            borderType: 'solid',
+            borderPosition: '',
+            elementList: [{ value: '' }],
           },
         ],
       ],
