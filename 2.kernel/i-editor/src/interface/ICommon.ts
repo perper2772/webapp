@@ -16,6 +16,7 @@ export interface IWidthHeight {
   placeholderWidth?: number // 占位宽度(PX)
   width?: number // 宽度(PX)
   height?: number // 高度(PX)
+  surplusWidth?: number // 剩余宽度(PX)
 }
 
 export interface IConstant extends IWidthHeight {

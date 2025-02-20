@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-20 11:17:42
+ * @LastEditTime: 2025-02-20 16:37:06
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -141,57 +141,50 @@ export class ComputeRowList {
         frontElement: IElement | null = elementList[i - 1], // 上一个元素
         ascent: number = 0, // 当前元素的行间距里(行高倍数下的高度减去文字本身的高度， 上升和下降的距离的总和)
         nextElementIsSubOrSuper: boolean | undefined = !!nextElement && (nextElement.sub || nextElement.super), // 判断下一个元素是不是上标或者下标
-        nextElementMeasureText: IMetrics = {} // 存放下一个元素是上标或者下标测出来的文本信息
-
+        nextElementMeasureText: IMetrics = {}, // 存放下一个元素是上标或者下标测出来的文本信息
+        // rowElementList: IElementList = rowList[rowList.length - 1].elementList, //当前的行元素
+        // rowElemnt: IElement = curRow.elementList![curRow.elementList!.length - 1], // 最后的元素
+        // isFillRow: boolean =(!!rowElemnt && (excludeAttrFn(rowElemnt) || rowElemnt.value === WRAP))
+        isFillRow: boolean = !!element && (excludeAttrFn(element) || element.value === WRAP) // 判断当前元素是否占位符
       // 处理那些元素是临时占位符的元素， 临时占位符的元素是控制符号，需要计算出占位符的宽度
       // if (element.value === CONTROL_SYMBOL.CONTROL_TYPE_1[1] || element.value === CONTROL_SYMBOL.CONTROL_TYPE_2[1]) {
       //   if (element.metrics && element.metrics.width !== undefined) {
       //     element.metrics.width = this.getPlaceholderWidth(elementList[i - 1], element, element.metrics.width)
       //   }
       // }
-
       if (!!element.type && element.type === ElementType.TABLE) {
         this.computeedTable(element)
         curRow.elementList!.push(element) // 添加表格数据
         curRow.elementLists!.push(element) // 添加表格数据
         curRow.height = Math.max(curRow.height!, element.metrics!.height!) // 设置当前行最高高度
         curRow.width! += element.metrics!.width!
+        curRow.surplusWidth! = innerWidth - curRow.width!
       } else {
         // 计算那些元素属于同一行的元素， 判断当前行是否能容纳
         // 1、如果遇到换行(\n)，多文书分界标识（tempIndex）直接占用一行
         // 2、如果遇到上标或者小标的元素， 附着上标和下标的元素，如果正好在上一行的结束位置，而上标和小标的的元素超过了一行的宽度， 需要把附着上标和下标的元素放到下一行去
-        let rowElementList: IElementList = rowList[rowList.length - 1].elementList,
-          rowElemnt: IElement = rowElementList[rowElementList.length - 1], // 下一个元素
-          isFillRow: boolean =
-            (!!rowElemnt && (excludeAttrFn(rowElemnt) || rowElemnt.value === WRAP)) ||
-            ((element.value === WRAP || excludeAttrFn(element)) && !!rowElementList.length)
 
         if (
-          isFillRow ||
           curRow.width! + element.metrics!.width! > innerWidth ||
           (!!nextElementIsSubOrSuper && curRow.width! + element.metrics!.width! + nextElementMeasureText.width! > innerWidth)
         ) {
           //初始化模版数据，模版数据用于判断  是否同时绘画的数据
-          TemplateData = JSON.parse(JSON.stringify(element))
-          TemplateData.value = ''
-          TemplateData.id = ''
-          TemplateData.metrics = {}
+          TemplateData = this.setTemplateData(element)
           // 将当前元素添加到行列表中
           rowList.push({
             width: !!element.metrics! ? element.metrics!.width : 0,
             height: !!element.metrics! ? element.metrics!.height! : 0,
+            surplusWidth: innerWidth - element.metrics!.width!,
             ascent,
             elementList: [element],
             elementLists: [JSON.parse(JSON.stringify(element))],
           })
         } else {
           //当前数据
-          currentData = JSON.parse(JSON.stringify(element))
-          currentData.value = ''
-          currentData.id = ''
-          currentData.metrics = {}
-          // 模版数据==当前数据，切不是[{}],  数据合并，放在一起绘画，否则放在一条数据中渲染
+          currentData = this.setTemplateData(element)
+          //isFillRow不为空格或者占位符时, 模版数据==当前数据，切不是[{}],  数据合并，放在一起绘画，否则放在一条数据中渲染
           if (
+            !isFillRow &&
             JSON.stringify(TemplateData) == JSON.stringify(currentData) &&
             element.value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] &&
             element.value != CONTROL_SYMBOL.CONTROL_TYPE_1[1] &&
@@ -200,32 +193,63 @@ export class ComputeRowList {
             frontElement!.value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] &&
             frontElement!.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0]
           ) {
-            //数据合并
-            curRow.elementLists![curRow.elementLists!.length - 1].value =
-              `${curRow.elementLists![curRow.elementLists!.length - 1].value}${element.value}`
-            //宽度合并 累加
-            curRow.elementLists![curRow.elementLists!.length - 1].metrics!.width =
-              curRow.elementLists![curRow.elementLists!.length - 1].metrics!.width! + element.metrics!.width!
+            // 判断当前行数据是否为空
+            if (curRow.elementLists!.length > 0) {
+              //数据合并
+              curRow.elementLists![curRow.elementLists!.length - 1].value =
+                `${curRow.elementLists![curRow.elementLists!.length - 1].value}${element.value}`
+              //宽度合并 累加
+              curRow.elementLists![curRow.elementLists!.length - 1].metrics!.width =
+                curRow.elementLists![curRow.elementLists!.length - 1].metrics!.width! + element.metrics!.width!
+            } else {
+              // 直接添加
+              curRow.elementLists!.push(JSON.parse(JSON.stringify(element)))
+            }
           } else {
             //放在一条数据中
             curRow.elementLists!.push(JSON.parse(JSON.stringify(element)))
-            TemplateData = JSON.parse(JSON.stringify(element))
-            TemplateData.value = ''
-            TemplateData.id = ''
-            TemplateData.metrics = {}
+            TemplateData = this.setTemplateData(element) // 设置模板数据
           }
           curRow.elementList!.push(element)
           curRow.width! += element.metrics!.width!
+          curRow.surplusWidth! = innerWidth - curRow.width!
           curRow.height = Math.max(curRow.height!, element.metrics!.height!)
           curRow.ascent = Math.max(curRow.ascent!, element.metrics!.ascent!)
+          // 设置文本居中
           if (element.textAlign) {
             curRow.textAlign = element.textAlign
+          }
+          // 当前元素如果遇到换行(\n)，多文书分界标识（tempIndex）直接换行
+          if (isFillRow) {
+            //初始化模版数据，模版数据用于判断  是否同时绘画的数据
+            TemplateData = this.setTemplateData(element) // 设置模板数据
+            // 将当前元素添加到行列表中
+            rowList.push({
+              width: 0,
+              height: 0,
+              ascent: 0,
+              surplusWidth: innerWidth,
+              elementList: [],
+              elementLists: [],
+            })
           }
         }
       }
     }
   }
-
+  //设置数据
+  public setTemplateData(element: IElement) {
+    let TemplateData = {
+      value: '',
+      id: '',
+      metrics: {},
+    }
+    TemplateData = JSON.parse(JSON.stringify(element))
+    TemplateData.value = ''
+    TemplateData.id = ''
+    TemplateData.metrics = {}
+    return TemplateData
+  }
   // 如果元素的宽度存在，并且元素的值等于 CONTROL_TYPE_1 或 CONTROL_TYPE_2 的第二个符号
   // if (
   //   (element.metrics!.width && element.value === CONTROL_SYMBOL.CONTROL_TYPE_1[1]) ||
@@ -300,7 +324,6 @@ export class ComputeRowList {
     const canvas: HTMLCanvasElement = document.createElement('canvas')
     // 获取画布的2D渲染上下文
     const ctx: CanvasRenderingContext2D = canvas.getContext('2d')!
-
     // 检查前一个元素和当前元素的值，以确定是否需要调整占位符宽度
     if (preceding && preceding.value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] && preceding.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0]) {
       // 如果当前元素的度量信息中包含宽度和占位符宽度，且占位符宽度小于实际宽度，则返回占位符宽度
