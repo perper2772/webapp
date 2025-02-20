@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-20 10:09:15
+ * @LastEditTime: 2025-02-20 11:17:42
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -43,12 +43,15 @@ export class ComputeRowList {
         data.rows[a] = data.rows[a] > innerHeight ? data.rows[a] : innerHeight
       }
     }
-    // 初始化表格的度量数据，高度为0
+    // 初始化表格的度量数据，高度为0,宽度为0
     data.metrics = {
       height: 0,
+      width: 0,
     }
     // 计算表格的总高度，即所有行高度之和
     data.metrics!.height = data.rows.reduce((a: number, b: number) => a + b)
+    // 计算表格的总宽度，即所有列宽度之和
+    data.metrics!.width = data.cols.reduce((a: number, b: number) => a + b)
   }
   /**
    * 计算单元格高度
@@ -150,7 +153,9 @@ export class ComputeRowList {
       if (!!element.type && element.type === ElementType.TABLE) {
         this.computeedTable(element)
         curRow.elementList!.push(element) // 添加表格数据
-        curRow.height = Math.max(curRow.height!, element.metrics!.height!) // 嵌套表格高度
+        curRow.elementLists!.push(element) // 添加表格数据
+        curRow.height = Math.max(curRow.height!, element.metrics!.height!) // 设置当前行最高高度
+        curRow.width! += element.metrics!.width!
       } else {
         // 计算那些元素属于同一行的元素， 判断当前行是否能容纳
         // 1、如果遇到换行(\n)，多文书分界标识（tempIndex）直接占用一行
@@ -166,6 +171,12 @@ export class ComputeRowList {
           curRow.width! + element.metrics!.width! > innerWidth ||
           (!!nextElementIsSubOrSuper && curRow.width! + element.metrics!.width! + nextElementMeasureText.width! > innerWidth)
         ) {
+          //初始化模版数据，模版数据用于判断  是否同时绘画的数据
+          TemplateData = JSON.parse(JSON.stringify(element))
+          TemplateData.value = ''
+          TemplateData.id = ''
+          TemplateData.metrics = {}
+          // 将当前元素添加到行列表中
           rowList.push({
             width: !!element.metrics! ? element.metrics!.width : 0,
             height: !!element.metrics! ? element.metrics!.height! : 0,
@@ -174,6 +185,35 @@ export class ComputeRowList {
             elementLists: [JSON.parse(JSON.stringify(element))],
           })
         } else {
+          //当前数据
+          currentData = JSON.parse(JSON.stringify(element))
+          currentData.value = ''
+          currentData.id = ''
+          currentData.metrics = {}
+          // 模版数据==当前数据，切不是[{}],  数据合并，放在一起绘画，否则放在一条数据中渲染
+          if (
+            JSON.stringify(TemplateData) == JSON.stringify(currentData) &&
+            element.value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] &&
+            element.value != CONTROL_SYMBOL.CONTROL_TYPE_1[1] &&
+            element.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0] &&
+            element.value != CONTROL_SYMBOL.CONTROL_TYPE_2[1] &&
+            frontElement!.value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] &&
+            frontElement!.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0]
+          ) {
+            //数据合并
+            curRow.elementLists![curRow.elementLists!.length - 1].value =
+              `${curRow.elementLists![curRow.elementLists!.length - 1].value}${element.value}`
+            //宽度合并 累加
+            curRow.elementLists![curRow.elementLists!.length - 1].metrics!.width =
+              curRow.elementLists![curRow.elementLists!.length - 1].metrics!.width! + element.metrics!.width!
+          } else {
+            //放在一条数据中
+            curRow.elementLists!.push(JSON.parse(JSON.stringify(element)))
+            TemplateData = JSON.parse(JSON.stringify(element))
+            TemplateData.value = ''
+            TemplateData.id = ''
+            TemplateData.metrics = {}
+          }
           curRow.elementList!.push(element)
           curRow.width! += element.metrics!.width!
           curRow.height = Math.max(curRow.height!, element.metrics!.height!)
@@ -185,36 +225,6 @@ export class ComputeRowList {
       }
     }
   }
-
-  // TemplateData = JSON.parse(JSON.stringify(element))
-  // TemplateData.value = ''
-  // TemplateData.id = ''
-  // TemplateData.metrics = {}
-
-  // currentData = JSON.parse(JSON.stringify(element))
-  // currentData.value = ''
-  // currentData.id = ''
-  // currentData.metrics = {}
-  // if (
-  //   JSON.stringify(TemplateData) == JSON.stringify(currentData) &&
-  //   element.value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] &&
-  //   element.value != CONTROL_SYMBOL.CONTROL_TYPE_1[1] &&
-  //   element.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0] &&
-  //   element.value != CONTROL_SYMBOL.CONTROL_TYPE_2[1] &&
-  //   frontElement!.value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] &&
-  //   frontElement!.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0]
-  // ) {
-  //   curRow.elementLists![curRow.elementLists!.length - 1].value =
-  //     `${curRow.elementLists![curRow.elementLists!.length - 1].value}${element.value}`
-  //   curRow.elementLists![curRow.elementLists!.length - 1].metrics!.width =
-  //     curRow.elementLists![curRow.elementLists!.length - 1].metrics!.width! + element.metrics!.width!
-  // } else {
-  //   curRow.elementLists!.push(JSON.parse(JSON.stringify(element)))
-  //   TemplateData = JSON.parse(JSON.stringify(element))
-  //   TemplateData.value = ''
-  //   TemplateData.id = ''
-  //   TemplateData.metrics = {}
-  // }
 
   // 如果元素的宽度存在，并且元素的值等于 CONTROL_TYPE_1 或 CONTROL_TYPE_2 的第二个符号
   // if (
