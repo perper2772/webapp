@@ -1,23 +1,25 @@
 <template>
-  <v-window title="设置事件" v-model="dialogVisible" width="880px">
-    <div style="margin-bottom: 12px">
-      <el-dropdown @command="handleCommand">
-        <span class="el-dropdown-link">
+  <v-window title="设置事件" v-model="dialogVisible" width="1080px">
+    <div class="event-dialogue-menu">
+      <el-dropdown @command="handleCommand" placement="top-end">
+        <div class="el-dropdown-link">
           添加事件
           <el-icon class="el-icon--right">
             <arrow-down />
           </el-icon>
-        </span>
+        </div>
         <template #dropdown>
           <el-dropdown-menu>
             <el-dropdown-item
               v-for="item in module.options.eventList"
               :key="item.type"
               :command="item"
-              divided
               :disabled="state.settconfig.filter((it) => it.type === item.type).length > 0"
             >
-              {{ item.type }}
+              <div class="drop-item-li"> {{ item.type }} </div>
+            </el-dropdown-item>
+            <el-dropdown-item :command="{ customEvent: true, cached: true, type: '', function: '' }" divided>
+              <div class="drop-item-li">自定义事件</div>
             </el-dropdown-item>
           </el-dropdown-menu>
         </template>
@@ -34,11 +36,18 @@
           }"
           @click="changeCurrentEvent(item.type, index)"
         >
-          <div>
+          <div v-if="item.cached">
+            <el-input v-model="item.type" placeholder="自定义事件的名称，如click"></el-input>
+          </div>
+          <div v-else>
             <span style="color: #770088">function</span> <span style="color: black">{{ item.type }}</span>
             <div> {{ item.description }} </div>
           </div>
-          <div><SvgIcon iconClass="delete" @click.stop="clearEvent(item.type)" /></div>
+
+          <div>
+            <SvgIcon v-if="item.cached" iconClass="Select" @click.stop="saveEvent(item)" style="margin-right: 12px" />
+            <SvgIcon iconClass="delete" @click.stop="clearEvent(item.type)" />
+          </div>
         </div>
       </div>
       <div class="code-function-editor" v-show="state.settconfig.length">
@@ -85,8 +94,7 @@
   })
 
   const state = reactive({
-    menuForm: { ...props.form },
-    loading: false,
+    cacheEvent: null,
     eventName: '',
     activeIndex: null,
     dialogVisible: false,
@@ -99,7 +107,9 @@
     const envetObj = {}
 
     state.settconfig.forEach((item) => {
-      envetObj[item.type] = item.function
+      if (item.function) {
+        envetObj[item.type] = item.function
+      }
     })
     // 数据处理后，调用父组件刷新页面
     emits('done', envetObj)
@@ -115,10 +125,14 @@
     },
   })
 
+  const saveEvent = (item) => {
+    if (!item.type) return
+    delete item.cached
+  }
+
   const handleCommand = (command) => {
     state.eventName = command.type
     state.settconfig.push({ function: '', params: '', ...command })
-
     state.activeIndex = state.settconfig.findIndex((item) => item.type == command.type)
   }
 
@@ -155,12 +169,20 @@
 </script>
 
 <style lang="scss" scoped>
+  .event-dialogue-menu {
+    font-size: 1.4rem;
+    .el-dropdown-link {
+      width: 310px;
+      padding: 8px 0 8px 12px;
+    }
+    border-bottom: 1px solid var(--el-border-color);
+  }
   .event-container {
     display: flex;
     height: 360px;
 
     .event-list {
-      width: 210px;
+      width: 310px;
       border-right: 1px solid var(--el-border-color);
       margin-right: 12px;
 
@@ -173,8 +195,13 @@
         border-radius: 4px;
         margin-bottom: 10px;
         cursor: pointer;
+        font-size: 1.4rem;
         &:hover {
           background-color: #f5f7fa;
+        }
+
+        .el-input {
+          border: none;
         }
 
         cursor: pointer;
@@ -183,5 +210,10 @@
         }
       }
     }
+  }
+
+  .drop-item-li {
+    width: 180px;
+    padding: 12px 0;
   }
 </style>

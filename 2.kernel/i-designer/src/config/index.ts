@@ -26,6 +26,18 @@ export interface WidgetForm {
   }
 }
 
+export interface SiderBar {
+  type: string
+  name: string
+  icon: string
+  children?: SiderBar[]
+}
+
+export const siderBar: SiderBar[] = [
+  {type: 'components', name: '组件列表', icon: 'el#Menu' },
+  {type: 'module', name: '模块管理', icon: 'el#CopyDocument' },
+]
+
 const rules: Rules = {
   trigger: 'blur',
   enum: '',
