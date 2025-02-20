@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
- * @LastEditors: actor
- * @LastEditTime: 2025-02-20 16:50:09
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-02-14 18:25:15
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -415,383 +415,278 @@ const elementList = {
     },
     {
       type: 'table',
-      // value: '',
-      // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
-      // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
-      cols: [180, 300, 300, 200], // 列宽
-      rows: [20, 70, 70, 70], // 行高
-      borderPosition: '', // 边框类型（区分绘制外边框，内边框）
-      // mergedCells:   [[0, 0, 1, 1]], // 合并单元格--对应数据索引
+      value: '',
+      borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
+      columnWidths: [180, 120, 150], // 列宽
+      columnHeights: [70, 70, 70, 88], // 行高
+      mergedCells: [[0, 0, 1, 1]], // 合并单元格--对应数据索引
       trArr: [
         [
           {
-            col: 2,
-            row: 3,
-            colIndex: '1-2',
-            borderType: 'solid',
-            borderPosition: '', // 边框位置 top_border 上边框  right_border 右边框 bottom_border 下边框 left_border 左边框
-            elementList: [
-              { value: '嵌1', fontSize: 14, color: '#ac1919' },
-              { value: '套', fontSize: 24, fontFamily: '黑体' },
-              { value: '表', fontSize: 24, fontFamily: '黑体' },
-              { value: '格', fontSize: 40, color: 'red', fontFamily: '微软雅黑' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-            ],
-          },
-          {
-            borderType: 'solid',
-            borderPosition: '',
-            colIndex: '3',
-            elementList: [{ value: '' }],
-          },
-          {
-            borderType: 'solid',
-            borderPosition: '',
-            colIndex: '4',
-            elementList: [{ value: '' }],
-          },
-        ],
-        [
-          {
-            colIndex: '3',
-            borderType: 'solid',
-            borderPosition: '',
-            elementList: [
+            style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
+            serial: '1',
+            value: '1',
+            borderType: [], // 边框类型 top_border 上边框  right_border 右边框 bottom_border 下边框 left_border 左边框
+            tdVal: [
+              { value: '33331', fontSize: 24, fontFamily: 'SimSun' },
               {
                 type: 'table',
-                // value: '',
-                // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
-                // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
-                cols: [100, 50, 100, 50], // 列宽
-                rows: [30, 70, 70, 50], // 行高
-                borderPosition: '', // 边框类型（区分绘制外边框，内边框）
+                value: '',
+                borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
+                columnWidths: [100, 100, 100], // 列宽
+                columnHeights: [70, 40, 30], // 行高
+                mergedCells: [[0, 0, 1, 1]], // 合并单元格--对应数据索引
                 trArr: [
                   [
                     {
-                      col: 2,
-                      row: 3,
-                      colIndex: '1-2',
-                      borderType: 'solid',
-                      borderPosition: '', // 边框位置 top_border 上边框  right_border 右边框 bottom_border 下边框 left_border 左边框
-                      elementList: [
-                        { value: '嵌', fontSize: 14, color: '#ac1919' },
-                        { value: '套', fontSize: 24, fontFamily: '黑体' },
-                        { value: '表', fontSize: 24, fontFamily: '黑体' },
-                        { value: '格', fontSize: 30, color: 'red', fontFamily: '微软雅黑' },
-                        { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+                      style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
+                      serial: '1',
+                      value: '1',
+                      borderType: [], // 边框类型 top_border 上边框  right_border 右边框 bottom_border 下边框 left_border 左边框
+                      tdVal: [
+                        { value: '33331', fontSize: 24, fontFamily: 'SimSun' },
+                        { value: '嵌', fontSize: 14, color: '#ac1919', fontFamily: 'SimSun' },
+                        { value: '套', fontSize: 24, fontFamily: 'SimSun' },
+                        { value: '表', fontSize: 24, fontFamily: 'SimSun' },
+                        { value: '格', fontSize: 40, color: 'red', fontFamily: 'SimSun' },
                       ],
                     },
                     {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      colIndex: '3',
-                      elementList: [{ value: '' }],
+                      style: '',
+                      serial: '1',
+                      value: '1',
+                      borderType: [],
+                      tdVal: [
+                        { value: '嵌', fontSize: 24, fontFamily: 'SimSun' },
+                        { value: '1', fontSize: 24, color: 'red', fontFamily: 'SimSun' },
+                        { value: '2', fontSize: 24, color: 'red', fontFamily: 'SimSun' },
+                      ],
                     },
                     {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      colIndex: '4',
-                      elementList: [{ value: '' }],
-                    },
-                  ],
-                  [
-                    {
-                      colIndex: '3',
-                      borderType: 'solid',
-                      borderPosition: '',
-                      elementList: [{ value: '' }],
-                    },
-                    {
-                      colIndex: '4',
-                      borderType: 'solid',
-                      borderPosition: '',
-                      elementList: [{ value: '' }],
+                      style: '',
+                      serial: '1',
+                      value: '1',
+                      borderType: [],
+                      tdVal: [
+                        { value: '嵌', fontSize: 24, fontFamily: 'SimSun' },
+                        { value: '1', fontSize: 24, fontFamily: 'SimSun' },
+                        { value: '3', fontSize: 24, fontFamily: 'SimSun' },
+                      ],
                     },
                   ],
                   [
                     {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      colIndex: '3',
-                      elementList: [{ value: '' }],
+                      style: '',
+                      serial: '1',
+                      value: '1',
+                      borderType: [],
+                      tdVal: [
+                        { value: '嵌', fontSize: 24, fontFamily: 'SimSun' },
+                        { value: '2', fontSize: 24, fontFamily: 'SimSun' },
+                        { value: '1', fontSize: 24, fontFamily: 'SimSun' },
+                      ],
                     },
                     {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      colIndex: '4',
-                      elementList: [{ value: '' }],
+                      style: '',
+                      serial: '1',
+                      value: '1',
+                      borderType: [],
+                      tdVal: [
+                        { value: '嵌', fontSize: 24, fontFamily: 'SimSun' },
+                        { value: '2', fontSize: 24, fontFamily: 'SimSun' },
+                        { value: '2', fontSize: 24, fontFamily: 'SimSun' },
+                      ],
+                    },
+                    {
+                      style: '',
+                      serial: '1',
+                      value: '1',
+                      borderType: [],
+                      tdVal: [
+                        { value: '嵌', fontSize: 24, color: 'red', fontFamily: 'SimSun' },
+                        { value: '2', fontSize: 24, fontFamily: 'SimSun' },
+                        { value: '3', fontSize: 24, fontFamily: 'SimSun' },
+                      ],
                     },
                   ],
                   [
                     {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      colIndex: '1',
-                      elementList: [{ value: '' }],
+                      style: '',
+                      serial: '1',
+                      value: '1',
+                      borderType: [],
+                      tdVal: [
+                        { value: '嵌', fontSize: 24, fontFamily: 'SimSun' },
+                        { value: '3', fontSize: 24, fontFamily: 'SimSun' },
+                        { value: '1', fontSize: 24, fontFamily: 'SimSun' },
+                      ],
                     },
                     {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      colIndex: '2',
-                      elementList: [{ value: 'qwrqwrwv啊沙发沙发沙发上分隔符v但是v吧' }],
+                      style: '',
+                      serial: '1',
+                      value: '1',
+                      borderType: [],
+                      tdVal: [
+                        { value: '嵌', fontSize: 24, fontFamily: 'SimSun' },
+                        { value: '3', fontSize: 24, fontFamily: 'SimSun' },
+                        { value: '2', fontSize: 24, fontFamily: 'SimSun' },
+                      ],
                     },
                     {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      colIndex: '3',
-                      elementList: [{ value: '' }],
-                    },
-                    {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      colIndex: '4',
-                      elementList: [
-                        {
-                          type: 'table',
-                          // value: '',
-                          // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
-                          // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
-                          cols: [100, 50, 100, 50], // 列宽
-                          rows: [30, 70, 70, 50], // 行高
-                          borderPosition: '', // 边框类型（区分绘制外边框，内边框）
-                          trArr: [
-                            [
-                              {
-                                col: 2,
-                                row: 3,
-                                colIndex: '1-2',
-                                borderType: 'solid',
-                                borderPosition: '', // 边框位置 top_border 上边框  right_border 右边框 bottom_border 下边框 left_border 左边框
-                                elementList: [
-                                  { value: '嵌', fontSize: 14, color: '#ac1919' },
-                                  { value: '套', fontSize: 24, fontFamily: '黑体' },
-                                  { value: '表', fontSize: 24, fontFamily: '黑体' },
-                                  { value: '格', fontSize: 30, color: 'red', fontFamily: '微软雅黑' },
-                                  { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-                                ],
-                              },
-                              {
-                                borderType: 'solid',
-                                borderPosition: '',
-                                colIndex: '3',
-                                elementList: [{ value: '' }],
-                              },
-                              {
-                                borderType: 'solid',
-                                borderPosition: '',
-                                colIndex: '4',
-                                elementList: [{ value: '' }],
-                              },
-                            ],
-                            [
-                              {
-                                colIndex: '3',
-                                borderType: 'solid',
-                                borderPosition: '',
-                                elementList: [{ value: '' }],
-                              },
-                              {
-                                colIndex: '4',
-                                borderType: 'solid',
-                                borderPosition: '',
-                                elementList: [{ value: '' }],
-                              },
-                            ],
-                            [
-                              {
-                                borderType: 'solid',
-                                borderPosition: '',
-                                colIndex: '3',
-                                elementList: [{ value: '' }],
-                              },
-                              {
-                                borderType: 'solid',
-                                borderPosition: '',
-                                colIndex: '4',
-                                elementList: [{ value: '' }],
-                              },
-                            ],
-                            [
-                              {
-                                borderType: 'solid',
-                                borderPosition: '',
-                                colIndex: '1',
-                                elementList: [{ value: '' }],
-                              },
-                              {
-                                borderType: 'solid',
-                                borderPosition: '',
-                                colIndex: '2',
-                                elementList: [{ value: 'qwrqwrwv啊沙发沙发沙发上分隔符v但是v吧' }],
-                              },
-                              {
-                                borderType: 'solid',
-                                borderPosition: '',
-                                colIndex: '3',
-                                elementList: [{ value: '' }],
-                              },
-                              {
-                                borderType: 'solid',
-                                borderPosition: '',
-                                colIndex: '4',
-                                elementList: [{ value: '' }],
-                              },
-                            ],
-                          ],
-                        },
+                      style: '',
+                      serial: '1',
+                      value: '1',
+                      borderType: [],
+                      tdVal: [
+                        { value: '嵌', fontSize: 24, fontFamily: 'SimSun' },
+                        { value: '3', fontSize: 24, fontFamily: 'SimSun' },
+                        { value: '3', fontSize: 24, fontFamily: 'SimSun' },
                       ],
                     },
                   ],
                 ],
               },
+              { value: '33331', fontSize: 24, fontFamily: 'SimSun' },
             ],
           },
           {
-            colIndex: '4',
-            borderType: 'solid',
-            borderPosition: '',
-            elementList: [{ value: '' }],
+            style: '',
+            serial: '1',
+            value: '1',
+            borderType: [],
+            tdVal: [
+              { value: '33331', fontSize: 24, fontFamily: 'SimSun' },
+              { value: '0', fontSize: 24, color: 'red', fontFamily: 'SimSun' },
+              { value: '2', fontSize: 24, color: 'red', fontFamily: 'SimSun' },
+            ],
+          },
+          {
+            style: '',
+            serial: '1',
+            value: '1',
+            borderType: [],
+            tdVal: [
+              { value: '1', fontSize: 24, fontFamily: 'SimSun' },
+              { value: '0', fontSize: 24, fontFamily: 'SimSun' },
+              { value: '3', fontSize: 24, fontFamily: 'SimSun' },
+            ],
           },
         ],
         [
           {
-            borderType: 'solid',
-            borderPosition: '',
-            colIndex: '3',
-            elementList: [{ value: '' }],
+            style: 'outside_border',
+            serial: '1',
+            value: '1',
+            borderType: [],
+            tdVal: [
+              { value: '2', fontSize: 24, fontFamily: 'SimSun' },
+              { value: '0', fontSize: 24, fontFamily: 'SimSun' },
+              { value: '1', fontSize: 24, fontFamily: 'SimSun' },
+            ],
           },
           {
-            borderType: 'solid',
-            borderPosition: '',
-            colIndex: '4',
-            elementList: [{ value: '' }],
+            style: '',
+            serial: '1',
+            value: '1',
+            borderType: [],
+            tdVal: [
+              { value: '2', fontSize: 24, fontFamily: 'SimSun' },
+              { value: '0', fontSize: 24, fontFamily: 'SimSun' },
+              { value: '2', fontSize: 24, fontFamily: 'SimSun' },
+            ],
+          },
+          {
+            style: '',
+            serial: '1',
+            value: '1',
+            borderType: [],
+            tdVal: [
+              { value: '2', fontSize: 24, color: 'red', fontFamily: 'SimSun' },
+              { value: '0', fontSize: 24, fontFamily: 'SimSun' },
+              { value: '3', fontSize: 24, fontFamily: 'SimSun' },
+            ],
           },
         ],
         [
           {
-            borderType: 'solid',
-            borderPosition: '',
-            colIndex: '1',
-            elementList: [{ value: '' }],
+            style: 'horizontal',
+            serial: '1',
+            value: '1',
+            borderType: [],
+            tdVal: [
+              { value: '3', fontSize: 24, fontFamily: 'SimSun' },
+              { value: '0', fontSize: 24, fontFamily: 'SimSun' },
+              { value: '1', fontSize: 24, fontFamily: 'SimSun' },
+            ],
           },
           {
-            borderType: 'solid',
-            borderPosition: '',
-            colIndex: '2',
-            elementList: [{ value: 'qwrqwrwv啊沙发沙发沙发上分隔符v但是v吧' }],
+            style: '',
+            serial: '1',
+            value: '1',
+            borderType: [],
+            tdVal: [
+              { value: '3', fontSize: 24, fontFamily: 'SimSun' },
+              { value: '0', fontSize: 24, fontFamily: 'SimSun' },
+              { value: '2', fontSize: 24, fontFamily: 'SimSun' },
+            ],
           },
           {
-            borderType: 'solid',
-            borderPosition: '',
-            colIndex: '3',
-            elementList: [{ value: '' }],
+            style: '',
+            serial: '1',
+            value: '1',
+            borderType: [],
+            tdVal: [
+              { value: '3', fontSize: 24, fontFamily: 'SimSun' },
+              { value: '0', fontSize: 24, fontFamily: 'SimSun' },
+              { value: '3', fontSize: 24, fontFamily: 'SimSun' },
+            ],
+          },
+        ],
+        [
+          {
+            style: 'bias_reverse',
+            serial: '1',
+            value: '1',
+            borderType: [],
+            tdVal: [
+              { value: '肆', fontSize: 24, fontFamily: 'SimSun' },
+              { value: '零', fontSize: 24, fontFamily: 'SimSun' },
+              { value: '壹', fontSize: 40, color: 'red', fontFamily: 'SimSun' },
+            ],
           },
           {
-            borderType: 'solid',
-            borderPosition: '',
-            colIndex: '4',
-            elementList: [
+            style: '',
+            serial: '1',
+            value: '1',
+            borderType: [],
+            tdVal: [
+              { value: '4', fontSize: 24, fontFamily: 'SimSun' },
+              { value: '0', fontSize: 24, fontFamily: 'SimSun' },
+              { value: '2', fontSize: 24, color: 'red', fontFamily: 'SimSun' },
+            ],
+          },
+          {
+            style: '',
+            serial: '1',
+            value: '1',
+            borderType: [],
+            tdVal: [
+              { value: '4', fontSize: 24, fontFamily: 'SimSun' },
+              { value: '0', fontSize: 24, fontFamily: 'SimSun' },
               {
-                type: 'table',
-                // value: '',
-                // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
-                // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
-                cols: [100, 50, 100, 50], // 列宽
-                rows: [30, 70, 70, 50], // 行高
-                borderPosition: '', // 边框类型（区分绘制外边框，内边框）
-                trArr: [
-                  [
-                    {
-                      col: 2,
-                      row: 3,
-                      colIndex: '1-2',
-                      borderType: 'solid',
-                      borderPosition: '', // 边框位置 top_border 上边框  right_border 右边框 bottom_border 下边框 left_border 左边框
-                      elementList: [
-                        { value: '嵌', fontSize: 14, color: '#ac1919' },
-                        { value: '套', fontSize: 24, fontFamily: '黑体' },
-                        { value: '表', fontSize: 24, fontFamily: '黑体' },
-                        { value: '格', fontSize: 30, color: 'red', fontFamily: '微软雅黑' },
-                        { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-                      ],
-                    },
-                    {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      colIndex: '3',
-                      elementList: [{ value: '' }],
-                    },
-                    {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      colIndex: '4',
-                      elementList: [{ value: '' }],
-                    },
-                  ],
-                  [
-                    {
-                      colIndex: '3',
-                      borderType: 'solid',
-                      borderPosition: '',
-                      elementList: [{ value: '' }],
-                    },
-                    {
-                      colIndex: '4',
-                      borderType: 'solid',
-                      borderPosition: '',
-                      elementList: [{ value: '' }],
-                    },
-                  ],
-                  [
-                    {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      colIndex: '3',
-                      elementList: [{ value: '' }],
-                    },
-                    {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      colIndex: '4',
-                      elementList: [{ value: '' }],
-                    },
-                  ],
-                  [
-                    {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      colIndex: '1',
-                      elementList: [{ value: '' }],
-                    },
-                    {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      colIndex: '2',
-                      elementList: [{ value: 'qwrqwrwv啊沙发沙发沙发上分隔符v但是v吧' }],
-                    },
-                    {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      colIndex: '3',
-                      elementList: [{ value: '' }],
-                    },
-                    {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      colIndex: '4',
-                      elementList: [{ value: '' }],
-                    },
-                  ],
-                ],
+                value: '\n', // 换行
               },
+              { value: '3', fontSize: 40, color: 'red', fontFamily: 'SimSun' },
+              { value: '3', fontSize: 40, color: 'red', fontFamily: 'SimSun' },
             ],
           },
         ],
       ],
     },
     {
-      value: '\n',
+      value: '测试测试r424124\n',
     },
+
     { value: '病历特点', bold: true },
     {
       value:
@@ -940,80 +835,6 @@ export const tmplJson = [
       body: [
         {
           value: '第二份电子病历文书名称\n',
-          fontSize: 22,
-          bold: true,
-        },
-        { value: '姓名：' },
-        {
-          backgroundColor: '',
-          border: '',
-          borderColor: '',
-          borderType: '',
-          borderWidth: 0,
-          code: 'name',
-          color: '',
-          controlId: 'control_byweOWwYXAa',
-          controlParentId: '',
-          controlType: 1,
-          defaultValue: '',
-          editHandleType: '',
-          format: '',
-          isEdit: true,
-          minWidth: 0,
-          placeholder: '姓名',
-          required: false,
-          type: 'input',
-          value: '{姓名2}',
-        },
-        { value: '  年龄：' },
-        {
-          backgroundColor: '',
-          border: '',
-          borderColor: '',
-          borderType: '',
-          borderWidth: 0,
-          code: 'age',
-          color: '',
-          controlId: 'control_bRWDWwY745',
-          controlParentId: '',
-          controlType: 1,
-          defaultValue: '',
-          editHandleType: '',
-          format: '',
-          isEdit: true,
-          minWidth: 0,
-          placeholder: '年龄',
-          required: false,
-          type: 'input',
-          value: '{年龄2}',
-        },
-        { value: '\n' },
-        { value: '主诉：', bold: true },
-        { value: '脑壳痛，咳嗽厉害！\n' },
-        { value: '既往史：', bold: true },
-        { value: '五年前得过脑震荡，经过3个月的治疗，     当时已完全康复 经过半年的观察期也无复发²\n\n\n\n' },
-        {
-          value: '测试：加粗，字体颜色，背景色',
-          bold: true,
-          color: 'red',
-          italic: true,
-          backgroundColor: '#f1f7ff',
-          underLine: true,
-        },
-      ],
-      footer: elementList.footer,
-    },
-    json: [
-      { key: 'name', value: '李四' },
-      { key: 'age', value: '27' },
-    ],
-  },
-  {
-    elementList: {
-      header: elementList.header,
-      body: [
-        {
-          value: '第三份电子病历文书名称\n',
           fontSize: 22,
           bold: true,
         },

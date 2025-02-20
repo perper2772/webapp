@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-02-20 15:56:23
+ * @LastEditTime: 2025-01-17 15:11:42
  * @FilePath: \webapp\2.kernel\i-editor\src\core\position\Position.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -47,16 +47,20 @@ export class Position {
       }
 
     if (elementList && Object.keys(elementList).length > 0) {
-      // 计算页眉, 页脚占用的高度(指对应所有的容所占的高度)
+      // 计算页眉，正文，页脚占用的高度(指对应所有的容所占的高度)
       for (let key in elementList) {
         let rowList: IRowList[] = elementList[key]?.rowList
         if (!!rowList && rowList.length > 0) {
           for (let i: number = 0; i < rowList.length; i++) {
+            // 注意: 当前行高度为0，代表不占位置的换行符(\n)，不计算到页面高度之中
             let row: IRowList = rowList[i],
               rowHeight: number = row.height! > 0 ? row.height! + row.ascent! : 0
             switch (key) {
               case EditorZone.HEADER:
                 position.headerHeight += rowHeight!
+                break
+              case EditorZone.BODY:
+                position.bodyHeight += rowHeight!
                 break
               case EditorZone.FOOTER:
                 position.footerHeight += rowHeight!
@@ -75,7 +79,19 @@ export class Position {
         position.footerHeight = margin.marginBottom! - minTopBottomMargin!
       }
       position.bodyOffsetY = position.headerHeight + minTopBottomMargin!
+
+      // 分页情况
       position.bodyHeight = height - minTopBottomMargin! * 2 - position.headerHeight - position.footerHeight
+      // // 分页和连页的情况， 正文的高度也是不一样
+      // if (this.editor.getIsPagingMode()) {
+      //   // 分页情况
+      //   position.bodyHeight = height - minTopBottomMargin! * 2 - position.headerHeight - position.footerHeight
+      // } else {
+      //   // 连页情况
+      //   position.bodyHeight = position.bodyHeight < height ? height : position.bodyHeight
+      // }
+
+      // 分页和连页，页脚绘制的起始点Y轴逻辑原则都是一样
       position.footerOffsetY = height - margin.marginBottom!
     }
     return position

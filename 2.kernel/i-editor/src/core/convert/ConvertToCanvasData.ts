@@ -2,65 +2,24 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-02-20 15:59:12
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-02-13 17:11:22
  * @FilePath: \webapp\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
 import Editor from '../Editor'
-import { IElement, IElementList } from '../../interface/IElementList'
+import { IElementList } from '../../interface/IElementList'
 import { objectsEqualExcept } from '../../utils/objectsEqualExcept'
 import { generateRandomString } from '../../utils/generateMixed'
 import { excludeAttrFn } from '../../utils/index'
 import { CONTROL_SYMBOL } from '../../dataset/constant/Common'
-import { ElementType } from '../../dataset/enum/ElementType'
+import { EditorZone } from '../../dataset/enum/Editor'
+import { elementList } from '../../dataset/constant/Element'
 
 export class ConvertToCanvasData {
   private editor: Editor
   constructor(editor: Editor) {
     this.editor = editor
-  }
-
-  /**
-   * 拆分计算数据
-   */
-  public splitTableData(payload: IElementList) {
-    let newElementList: IElementList = JSON.parse(JSON.stringify(payload)),
-      adc: any = []
-
-    for (let index = 0; index < newElementList.length; index++) {
-      if (newElementList[index].elementList) {
-        // 处理tdVal
-        newElementList[index].elementList = this.splitTableData(newElementList[index].elementList)
-      } else if (Array.isArray(newElementList[index])) {
-        // trArr
-        newElementList[index] = this.splitTableData(newElementList[index])
-      } else if (newElementList[index].trArr) {
-        // 嵌套表格
-        newElementList[index].trArr = this.splitTableData(newElementList[index].trArr)
-      } else {
-        if (newElementList[index].value.length > 1) {
-          adc.length = 0
-          for (let i = 0; i < newElementList[index].value.length; i++) {
-            let element: IElement = this.editor.getComputeElment().render({
-              ...newElementList[index],
-              id: generateRandomString(),
-              value: newElementList[index].value[i],
-            })
-            adc.push(element)
-          }
-          //删除当前数组索引
-          newElementList.splice(index, 1, ...adc)
-          index = index + adc.length - 1
-        } else {
-          newElementList[index] = this.editor.getComputeElment().render({
-            ...newElementList[index],
-            id: generateRandomString(),
-          })
-        }
-      }
-    }
-    return newElementList
   }
 
   /**
@@ -77,36 +36,24 @@ export class ConvertToCanvasData {
         if (!!obj.value && obj.value.length > 1) {
           for (let i: number = 0; i < obj.value.length; i++) {
             let char: string = obj.value.charAt(i)
-            newElementList[key].elementList.push(
-              this.editor.getComputeElment().render({
-                ...obj,
-                id: generateRandomString(),
-                value: char,
-              })
-            )
-          }
-        } else if (!!obj.type) {
-          if (obj.type === ElementType.TABLE) {
-            if (obj.trArr && obj.trArr.length > 0) {
-              obj.trArr = this.splitTableData(obj.trArr)
-              newElementList[key].elementList.push(obj)
-            }
+            newElementList[key].elementList.push({
+              ...obj,
+              id: generateRandomString(),
+              value: char,
+            })
           }
         } else {
           if (!excludeAttrFn(obj)) {
-            newElementList[key].elementList.push(
-              this.editor.getComputeElment().render({
-                ...obj,
-                id: generateRandomString(),
-              })
-            )
+            newElementList[key].elementList.push({
+              ...obj,
+              id: generateRandomString(),
+            })
           } else {
-            newElementList[key].elementList.push(this.editor.getComputeElment().render(obj))
+            newElementList[key].elementList.push(obj)
           }
         }
       }
     }
-    console.log(23232323, newElementList)
     return newElementList
   }
 
@@ -178,9 +125,8 @@ export class ConvertToCanvasData {
    * 获取canvas的Url
    */
   public getCanvasUrl() {
-    let pageCanvasList = this.editor.getPageCanvasList() as HTMLCanvasElement,
-      dataUrlList: string = pageCanvasList.toDataURL()
-    // dataUrlList: string[] = pageCanvasList.map((c: HTMLCanvasElement) => c.toDataURL())
+    let pageCanvasList: HTMLCanvasElement[] = this.editor.getPageCanvasList(),
+      dataUrlList: string[] = pageCanvasList.map((c: HTMLCanvasElement) => c.toDataURL())
     // let img = document.createElement("img");
     // img.src =  c.toDataURL()
     // console.log(document.body.appendChild(img))
@@ -199,7 +145,7 @@ export class ConvertToCanvasData {
       }
       if (!elementList[key].elementList || !elementList[key].elementList.length) return
 
-      elementList[key].elementList.forEach((element: IElementList) => {
+      elementList[key].elementList.forEach((element: IElementList, index: number) => {
         if (element.tempIndex && tempIndex != element.tempIndex) {
           tempIndex = element.tempIndex
           jsonList.push([]) // 创建新的数组
