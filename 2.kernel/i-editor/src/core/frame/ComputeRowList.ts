@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-20 10:04:42
+ * @LastEditTime: 2025-02-20 10:09:15
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -20,29 +20,53 @@ export class ComputeRowList {
     this.editor = editor
   }
 
+  /**
+   * 计算表格相关数据
+   * @param data 表格数据对象，包含表格的行数据和列数据等信息
+   */
   public computeedTable(data: any) {
+    // 遍历行数组
     for (let a = 0; a < data.trArr.length; a++) {
+      // 遍历当前行的单元格数组
       for (let i: number = 0; i < data.trArr[a].length; i++) {
+        // 初始化当前单元格的行列表为空数组
         data.trArr[a][i].rowList = []
+        // 设置当前单元格的内部宽度，如果不存在则计算得出
         data.trArr[a][i].innerWidth = data.trArr[a][i].innerWidth
           ? data.trArr[a][i].innerWidth
           : this.computeCellWidth(data.trArr[a][i].colIndex.split('-'), data.cols)
+        // 渲染当前单元格的行列表
         this.editor.getComputedRowList().render(data.trArr[a][i])
-        let innerHeight = this.computeCellHeight(data.trArr[a][i]) // 计算表格行高
+        // 计算当前单元格的内部高度
+        let innerHeight = this.computeCellHeight(data.trArr[a][i])
+        // 更新当前行的高度，如果当前单元格的高度大于当前行的高度，则更新
         data.rows[a] = data.rows[a] > innerHeight ? data.rows[a] : innerHeight
       }
     }
+    // 初始化表格的度量数据，高度为0
     data.metrics = {
       height: 0,
     }
-    // 计算表格总高度
+    // 计算表格的总高度，即所有行高度之和
     data.metrics!.height = data.rows.reduce((a: number, b: number) => a + b)
   }
+  /**
+   * 计算单元格高度
+   *
+   * 该方法用于计算给定行列表中所有行高度的总和，以确定单元格的高度
+   * 主要用途是在表格布局或类似展示中，动态计算行高，以适应内容的变化
+   *
+   * @param tdList 包含行信息的列表，用于计算高度
+   * @returns 返回所有行高度的总和
+   */
   public computeCellHeight(tdList: IComputeRowList) {
+    // 初始化单元格高度为0，用于累加各行的高度
     let innerHeight = 0
+    // 遍历行列表，累加每行的高度
     for (const element of tdList.rowList) {
       innerHeight += element.height!
     }
+    // 返回累加后的单元格高度
     return innerHeight
   }
   //计算单元格宽度
