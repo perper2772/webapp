@@ -1,12 +1,12 @@
 <template>
-  <DesignForm ref="designForm" />
+  <designForm ref="designFormRef" />
 </template>
 
 <script setup>
-  import { DesignForm } from '@e-hit/shared--i-designer'
+  import { designForm, displayForm } from '@e-hit/shared--i-designer'
   import { ref } from 'vue'
 
-  const designForm = ref('')
+  const designFormRef = ref('')
 </script>
 
 <style lang="scss" scoped></style>
