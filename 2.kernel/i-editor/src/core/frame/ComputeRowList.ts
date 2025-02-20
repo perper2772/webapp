@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-19 16:54:38
+ * @LastEditTime: 2025-02-20 10:04:42
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -21,14 +21,29 @@ export class ComputeRowList {
   }
 
   public computeedTable(data: any) {
-    console.log(data)
-    for (let tr of data.trArr) {
-      for (let i: number = 0; i < tr.length; i++) {
-        tr[i].rowList = []
-        tr[i].innerWidth = tr[i].innerWidth ? tr[i].innerWidth : this.computeCellWidth(tr[i].colIndex.split('-'), data.cols)
-        this.editor.getComputedRowList().render(tr[i])
+    for (let a = 0; a < data.trArr.length; a++) {
+      for (let i: number = 0; i < data.trArr[a].length; i++) {
+        data.trArr[a][i].rowList = []
+        data.trArr[a][i].innerWidth = data.trArr[a][i].innerWidth
+          ? data.trArr[a][i].innerWidth
+          : this.computeCellWidth(data.trArr[a][i].colIndex.split('-'), data.cols)
+        this.editor.getComputedRowList().render(data.trArr[a][i])
+        let innerHeight = this.computeCellHeight(data.trArr[a][i]) // 计算表格行高
+        data.rows[a] = data.rows[a] > innerHeight ? data.rows[a] : innerHeight
       }
     }
+    data.metrics = {
+      height: 0,
+    }
+    // 计算表格总高度
+    data.metrics!.height = data.rows.reduce((a: number, b: number) => a + b)
+  }
+  public computeCellHeight(tdList: IComputeRowList) {
+    let innerHeight = 0
+    for (const element of tdList.rowList) {
+      innerHeight += element.height!
+    }
+    return innerHeight
   }
   //计算单元格宽度
   public computeCellWidth(index: number[], cols: number[]) {
@@ -109,8 +124,9 @@ export class ComputeRowList {
       // }
 
       if (!!element.type && element.type === ElementType.TABLE) {
-        console.log('表格元素')
         this.computeedTable(element)
+        curRow.elementList!.push(element) // 添加表格数据
+        curRow.height = Math.max(curRow.height!, element.metrics!.height!) // 嵌套表格高度
       } else {
         // 计算那些元素属于同一行的元素， 判断当前行是否能容纳
         // 1、如果遇到换行(\n)，多文书分界标识（tempIndex）直接占用一行

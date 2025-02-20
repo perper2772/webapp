@@ -23,5 +23,6 @@ export interface IDrawOption {
 
 export interface IComputeRowList extends IElementList {
   innerWidth: number //  文本可以绘制的宽度
+  innerHeight: number
   isPagingMode?: boolean // 是否分页
 }
