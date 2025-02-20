@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-02-19 15:05:45
+ * @LastEditTime: 2025-02-20 15:59:12
  * @FilePath: \webapp\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -178,8 +178,9 @@ export class ConvertToCanvasData {
    * 获取canvas的Url
    */
   public getCanvasUrl() {
-    let pageCanvasList: HTMLCanvasElement[] = this.editor.getPageCanvasList(),
-      dataUrlList: string[] = pageCanvasList.map((c: HTMLCanvasElement) => c.toDataURL())
+    let pageCanvasList = this.editor.getPageCanvasList() as HTMLCanvasElement,
+      dataUrlList: string = pageCanvasList.toDataURL()
+    // dataUrlList: string[] = pageCanvasList.map((c: HTMLCanvasElement) => c.toDataURL())
     // let img = document.createElement("img");
     // img.src =  c.toDataURL()
     // console.log(document.body.appendChild(img))

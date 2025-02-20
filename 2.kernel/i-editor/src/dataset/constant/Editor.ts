@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-14 17:04:45
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-10 15:45:21
+ * @LastEditors: actor
+ * @LastEditTime: 2025-02-20 15:43:14
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\Editor.ts
  * @Description: 编辑器默认的配置数据
  */

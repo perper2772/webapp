@@ -42,8 +42,8 @@ export interface IEditorOption {
 export interface IEditorConfig extends IEditorOption {
   container?: HTMLDivElement // 加载画图的目标元素
   editorOption?: IEditorOption // 编辑器的配置项
-  pageCanvasList?: HTMLCanvasElement[] // canvas画布Element列表
-  ctxCanvasList?: CanvasRenderingContext2D[] // canvas画布Context列表
+  pageCanvasList?: HTMLCanvasElement | null // canvas画布Element列表
+  ctxCanvasList?: CanvasRenderingContext2D | null // canvas画布Context列表
   elementList?: IElementList // 编辑画图的数据(canvas的页面内容)
   json?: any // 模板文书对应的json数据
 }
