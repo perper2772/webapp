@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-21 17:38:49
+ * @LastEditTime: 2025-02-21 18:02:31
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -196,7 +196,7 @@ export default class Editor {
       height: number = size.getHeight(),
       pageGap: number = size.getScaleEditorOption().pageGap!,
       pageNumber: number = this.getPageNumber(),
-      canvasHeight: number = height * pageNumber + pageGap * (pageNumber - 1),
+      canvasHeight: number = (height + pageGap) * pageNumber,
       canvas: HTMLCanvasElement = !!this.getPageCanvas()
         ? (this.getPageCanvas() as HTMLCanvasElement)
         : document.createElement('canvas')
