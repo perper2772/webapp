@@ -25,7 +25,6 @@
     props: {
       config: {
         type: Object as PropType<WidgetForm['config']>,
-        required: true,
       },
       element: {
         type: Object,
@@ -63,15 +62,15 @@
       }
 
       // 设置数据绑定
-      watch(
-        () => props.element.options.defaultValue,
-        (val) => {
-          props.model[props.element.model] = props.element.options.defaultValue
-        },
-        {
-          immediate: true,
-        }
-      )
+      // watch(
+      //   () => props.element.options.defaultValue,
+      //   (val) => {
+      //     props.model[props.element.model] = props.element.options.defaultValue
+      //   },
+      //   {
+      //     immediate: true,
+      //   }
+      // )
 
       // 根据条件控制隐藏
       const generateRule = (element: any) => {
@@ -99,17 +98,17 @@
       }
 
       const isHidden = computed(() => {
-        if (props.element.options.hidden) {
+        if (props.element.options?.hidden) {
           return generateRule(props.element)
         }
-        return props.element.options.hiding
+        return props.element.options?.hiding
       })
 
       // 根据条件控制必填
       const rules = computed(() => {
         const ruleArr = []
         let flag = true
-        if (props.element.options.$required) {
+        if (props.element.options?.$required) {
           const requireds = props.element.options.$required.group
           const mode = props.element.options.$required.mode
 

@@ -39,10 +39,12 @@
       const focus = () => {
         const event = '11111111111'
         const api = '2222222222222'
-        const item = _this.module.options.eventList.find((it) => it.type === 'focus')
+        const item = _this.module.options.eventList?.find((it) => it.type === 'focus')
 
-        const code = `${_this.module.options.event['focus']} `
-        new Function(item.params, code)(_this.module.options.defaultValue, _this.module.options.options)
+        if (item) {
+          const code = `${_this.module.options.event['focus']} `
+          new Function(item.params, code)(_this.module.options.defaultValue, _this.module.options.options)
+        }
       }
       const change = () => {
         eval(_this.module.options.event['change'])
