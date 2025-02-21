@@ -559,6 +559,40 @@ export const basicComponents = [
       ],
     },
   },
+  {
+    label: '标签页',
+    type: 'v_tabs',
+    modulePath: 'v_tabs.vue',
+    options: {
+      width: '100%',
+      height: '420px',
+      type: 'card',
+      editable: false,
+      tabPosition: 'top',
+      activeName: '',
+      columns: [
+        {
+          name: 'name',
+          title: '新标签页',
+          list: [],
+        },
+      ],
+    },
+  },
+  {
+    label: '按钮',
+    type: 'v_button',
+    modulePath: 'v_button.vue',
+    options: {
+      defaultValue: '按钮文字',
+      type: 'primary',
+      size: 'default',
+      disabled: false,
+      dialogConfig: {
+        enable: false,
+      },
+    },
+  },
 ]
 
 export const advanceComponents = [
