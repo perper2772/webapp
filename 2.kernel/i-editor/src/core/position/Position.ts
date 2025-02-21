@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-02-20 15:56:23
+ * @LastEditTime: 2025-02-21 14:38:55
  * @FilePath: \webapp\2.kernel\i-editor\src\core\position\Position.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -33,51 +33,46 @@ export class Position {
       { minTopBottomMargin, currentPaper } = editorOption,
       margin: IPaperOption = currentPaper?.margin!,
       height: number = this.size.getHeight(),
-      offsetX: number = margin.marginLeft!,
       position: IPosition = {
-        headerOffsetX: offsetX,
-        headerOffsetY: minTopBottomMargin!,
+        offsetX: margin.marginLeft!,
+        minTopBottomMargin: minTopBottomMargin!,
         headerHeight: 0,
-        bodyOffsetX: offsetX,
-        bodyOffsetY: 0,
         bodyHeight: 0,
-        footerOffsetX: offsetX,
-        footerOffsetY: 0,
         footerHeight: 0,
       }
 
     if (elementList && Object.keys(elementList).length > 0) {
-      // 计算页眉, 页脚占用的高度(指对应所有的容所占的高度)
       for (let key in elementList) {
-        let rowList: IRowList[] = elementList[key]?.rowList
-        if (!!rowList && rowList.length > 0) {
-          for (let i: number = 0; i < rowList.length; i++) {
-            let row: IRowList = rowList[i],
-              rowHeight: number = row.height! > 0 ? row.height! + row.ascent! : 0
-            switch (key) {
-              case EditorZone.HEADER:
-                position.headerHeight += rowHeight!
-                break
-              case EditorZone.FOOTER:
-                position.footerHeight += rowHeight!
-                break
+        // 计算页眉, 页脚占用的高度(指对应所有的容所占的高度)
+        if (key === EditorZone.HEADER || key === EditorZone.FOOTER) {
+          let rowList: IRowList[] = elementList[key]?.rowList!
+          if (!!rowList && rowList.length > 0) {
+            for (let i: number = 0; i < rowList.length; i++) {
+              let row: IRowList = rowList[i],
+                rowHeight: number = row.height! > 0 ? row.height! + row.ascent! : 0
+              switch (key) {
+                case EditorZone.HEADER:
+                  position.headerHeight += rowHeight!
+                  break
+                case EditorZone.FOOTER:
+                  position.footerHeight += rowHeight!
+                  break
+              }
             }
           }
         }
       }
 
-      // 不管分页还是连页，页眉和页脚占用的高度原则都是一样的, 有没有超过上下设置的边界值， 没有超过则使用上下对应的边界值, 超过则使用本身的高度
-      // 不管分页还是连页，页眉和正文绘制的起始点Y轴都一样的
+      // 页眉和页脚占用的高度原则都是一样的, 有没有超过上下设置的边界值， 没有超过则使用上下对应的边界值, 超过则使用本身的高度
       if (margin.marginTop! - minTopBottomMargin! > position.headerHeight) {
         position.headerHeight = margin.marginTop! - minTopBottomMargin!
       }
       if (margin.marginBottom! - minTopBottomMargin! > position.footerHeight) {
         position.footerHeight = margin.marginBottom! - minTopBottomMargin!
       }
-      position.bodyOffsetY = position.headerHeight + minTopBottomMargin!
       position.bodyHeight = height - minTopBottomMargin! * 2 - position.headerHeight - position.footerHeight
-      position.footerOffsetY = height - margin.marginBottom!
     }
+
     return position
   }
 

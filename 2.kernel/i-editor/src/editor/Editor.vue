@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-18 17:40:14
+ * @LastEditors: actor
+ * @LastEditTime: 2025-02-21 15:28:49
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -14,7 +14,7 @@
       <EditorToolBar />
 
       <!-- 编辑器主体 -->
-      <div class="editor-main w-pct-100 fx-col-c fx-1 pt-15">
+      <div class="editor-main w-pct-100 fx-col-c fx-1">
         <div class="editor-container">
           <!-- 编辑器加载创建的元素节点 -->
           <div ref="refCanvasContainer" class="canvas-container"></div>
@@ -238,11 +238,11 @@
     background-color: var(--lightGray);
     margin: 0 auto;
     overflow: auto;
-    .canvas-container {
-      canvas {
-        box-shadow: 0 0 0 1px var(--mediumgray);
-      }
-    }
+    // .canvas-container {
+    //   canvas {
+    //     box-shadow: 0 0 0 1px var(--mediumgray);
+    //   }
+    // }
   }
   .fullScreen {
     position: fixed;

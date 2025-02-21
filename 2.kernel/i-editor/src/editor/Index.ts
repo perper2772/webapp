@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-02-13 18:10:52
+ * @LastEditTime: 2025-02-20 19:05:25
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -146,8 +146,6 @@ export default function EditorInstance(container?: HTMLElement, tmplData?: any) 
           header: initialData[0].elementList.header,
           body: {
             elementList: bodyElementList,
-            rowList: [],
-            pageElmentList: [],
           },
           footer: initialData[0].elementList.footer,
         },
@@ -158,12 +156,14 @@ export default function EditorInstance(container?: HTMLElement, tmplData?: any) 
       instData = initialData
     }
 
-    console.log('编辑器绘制的数据：', instData, '原始数据：', initialData)
+    // 清空容器
     container.innerHTML = ''
+
     // 初始化编辑器实例
+    console.log('编辑器绘制的数据：', instData, '原始数据：', initialData)
     inst = new Editor(container, instData, initialData)
+    console.log('编辑器实例:', inst)
   }
 
-  console.log('编辑器实例:', inst)
   return inst
 }

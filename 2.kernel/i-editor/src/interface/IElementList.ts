@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-20 10:04:52
+ * @LastEditTime: 2025-02-20 18:20:23
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IElementList.ts
  * @Description: 编辑画图的数据(canvas的页面内容)
  */
@@ -82,25 +82,16 @@ export interface IRowList extends IWidthHeight, IAscentAndDescent {
   elementList?: IElement[] // elment数据
   elementLists?: IElement[] // elment数据
   textAlign?: string // 当前行对齐方式
-  // originHeight?: number // 应用行高的原始高度
-  // descent?: number // 以字体的大小计算当前行高文本顶部到行框顶部的距离和文本底部部到行框底部的距离
-  // startOffsetX?: number // X轴开始绘制的位置(以绘制元素的基线为标准)
-  // startOffsetY?: number // Y轴开始绘制的位置(以绘制元素的基线为标准)
 }
 
-export interface IHeaderFooterOption extends IRowList {
+export interface IHeaderBodyFooterOption extends IRowList {
   rowList?: IRowList[] // 每一行的数据
-}
-
-export interface IBodyOption extends IRowList {
-  rowList?: IRowList[] // 每一行的数据
-  pageElmentList?: IRowList[][] // 每一页的element数据
 }
 
 export interface IElementList {
-  header?: IHeaderFooterOption // 页眉数据
-  body?: IBodyOption // 正文数据
-  footer?: IHeaderFooterOption // 页脚数据
+  header?: IHeaderBodyFooterOption // 页眉数据
+  body?: IHeaderBodyFooterOption // 正文数据
+  footer?: IHeaderBodyFooterOption // 页脚数据
   [key: string]: any
 }
 

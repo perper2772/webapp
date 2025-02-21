@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 16:45:31
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-09 16:21:15
+ * @LastEditTime: 2025-02-21 10:31:54
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\ICommon.ts
  * @Description: 公共常量的配置约束
  */
@@ -13,7 +13,7 @@ export interface ILabelValue {
 }
 
 export interface IWidthHeight {
-  placeholderWidth?: number // 占位宽度(PX)
+  defaultWidth?: number // 默认宽度(PX)
   width?: number // 宽度(PX)
   height?: number // 高度(PX)
   surplusWidth?: number // 剩余宽度(PX)
