@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-02-21 17:05:30
+ * @LastEditTime: 2025-02-21 17:32:17
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawHeadFooter.ts
  * @Description: 绘制页眉和页脚
  */
@@ -17,6 +17,8 @@ import { DrawSingleCheck } from './DrawSingleCheck'
 import { EditorZone } from '../../dataset/enum/Editor'
 import { ElementType } from '../../dataset/enum/ElementType'
 import { CONTROL_SYMBOL, PAGE } from '../../dataset/constant/Common'
+import { IElementList, IHeaderBodyFooterOption, IRowList } from '../../interface/IElementList'
+import { IEditorOption } from '../../interface/IEditor'
 
 export class DrawHeadFooter {
   private editor: Editor
@@ -28,12 +30,8 @@ export class DrawHeadFooter {
   private drawSingleCheck: DrawSingleCheck
 
   constructor(editor: Editor) {
-    ;(this.editor = editor), (this.tableDraw = new TableDraw(this.editor)) // 绘制表格
-    this.drawImage = new DrawImage() // 绘制图片
-    this.drawSeparator = new DrawSeparator() // 绘制分割线
-    this.drawSingleCheck = new DrawSingleCheck() // 绘制单选复选
-    this.drawText = new DrawText(this.editor) // 绘制文字信息
-    this.drawTextDropDown = new DrawTextDropDown(this.editor) // 绘制文字信息
+    ;(this.editor = editor), // 编辑器
+      (this.drawText = new DrawText(this.editor)) // 绘制文字信息
   }
 
   /**
@@ -44,5 +42,15 @@ export class DrawHeadFooter {
    * @param startPosition 初始化对应页眉，正文，页脚相关的位置信息
    * @param zone 那个区域
    */
-  public render() {}
+  public render() {
+    let elementList: IElementList = this.editor.getElementList(),
+      pageNumber: number = this.editor.getPageNumber(),
+      innerWidth: number = this.editor.getSize().getInnerWidth(),
+      position: any = this.editor.getPosition().startPosition(),
+      option: IEditorOption = this.editor.getSize().getScaleEditorOption(),
+      headElementList: IRowList[] | undefined = elementList.header?.rowList,
+      footerElementList: IRowList[] | undefined = elementList.footer?.rowList
+
+    console.log('绘制的元素', pageNumber, innerWidth, position, option, headElementList, footerElementList)
+  }
 }
