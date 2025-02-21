@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-02-21 15:30:44
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-02-21 16:24:21
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -94,6 +94,11 @@ export default class Editor {
   // 编辑器canvas节点的父级dom节点
   public getContainerParentNode(): HTMLElement {
     return this.container?.parentNode as HTMLElement
+  }
+  // 编辑器父级节点
+  public getContainerParentNodeRolling() {
+    console.log('编辑器父级节点', this.container?.parentNode?.parentNode)
+    return this.container?.parentNode?.parentNode as HTMLElement
   }
   // 编辑器的配置
   public getEditorOption(): IEditorOption {

@@ -1,8 +1,8 @@
 /*
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 10:01:51
- * @LastEditors: actor
- * @LastEditTime: 2025-01-15 16:09:34
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-02-21 16:54:42
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\CanvasEvent.ts
  * @Description: Canvas画布事件监听器
  */
@@ -75,7 +75,7 @@ export class CanvasEvent {
    * @param evt MouseEvent - 鼠标事件对象
    */
   public mousemove(evt: MouseEvent) {
-    mousemove(evt, this)
+    // mousemove(evt, this)
   }
   /**
    * 处理鼠标点击事件的方法
