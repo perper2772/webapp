@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-19 09:59:09
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-21 17:07:08
+ * @LastEditTime: 2025-02-21 17:36:46
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\Keydown.ts
  * @Description: 按键监听
  */
@@ -31,6 +31,7 @@ export class Keydown {
     this.pageContainer.addEventListener('mouseout', this.removeEvent.bind(this)) // 鼠标移开
     this.getContainerParentNodeRolling.addEventListener('mouseenter', this.addEventRolling.bind(this)) // 鼠标移开
     this.getContainerParentNodeRolling.addEventListener('mouseout', this.removeEventRolling.bind(this)) // 鼠标移开
+    this.getContainerParentNodeRolling.addEventListener('scroll', this.setscroll.bind(this)) // 鼠标移开
   }
   /**
    * 判断事件是否为修饰键事件
@@ -119,6 +120,22 @@ export class Keydown {
     //销毁滚轮
     document.removeEventListener('wheel', this.setPageScale)
   }
+  //滚动条监听
+  public setscroll = (evt: Event) => {
+    //获取滚动条当前的位置
+    // 确保 evt.target 是 HTMLElement 类型
+    const target = evt.target as HTMLElement
+    if (!target) return
+    let scrollTop = target.scrollTop,
+      clientHeight = target.scrollTop + target.clientHeight //滚动条总高度
+    //怎么知道滚动条在最底部
+    if (clientHeight >= target.scrollHeight) {
+      // 滚动条在最底部
+    } else {
+      this.editor.getDrawCoordX(scrollTop)
+      console.log('可视化位置', clientHeight)
+    }
+  }
   // Ctrl+鼠标滚轮滑动
   public setPageScale = (evt: WheelEvent) => {
     if (evt.ctrlKey) {
@@ -126,18 +143,6 @@ export class Keydown {
       console.log('ctrl+滚轮事件')
       evt.preventDefault() // 阻止滚轮默认行为
     } else {
-      //获取this.getContainerParentNodeRolling.scrollTop标签  属性
-      // 处理滚轮事件的逻辑
-      //获取滚动条当前的位置
-      let scrollTop = this.getContainerParentNodeRolling.scrollTop,
-        clientHeight = this.getContainerParentNodeRolling.scrollTop + this.getContainerParentNodeRolling.clientHeight //滚动条总高度
-      //怎么知道滚动条在最底部
-      if (clientHeight >= this.getContainerParentNodeRolling.scrollHeight) {
-        // 滚动条在最底部
-      } else {
-        console.log('滚动条位置', scrollTop)
-        console.log('可视化位置', clientHeight)
-      }
     }
   }
 }

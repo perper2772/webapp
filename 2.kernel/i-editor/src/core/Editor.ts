@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-21 17:09:21
+ * @LastEditTime: 2025-02-21 17:38:49
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -43,6 +43,7 @@ export default class Editor {
 
   private keydown: Keydown
   private canvasEvent: CanvasEvent
+  private drawCoordX: number
 
   /**
    * 构造创建编辑器
@@ -80,7 +81,7 @@ export default class Editor {
     this.keydown = new Keydown(this) // 初始化keydown按键监听事件
     this.canvasEvent.register() // 注册canvas画布事件
     this.keydown.register() // 注册键盘事件
-
+    this.drawCoordX = 0
     // 开始渲染
     this.render({
       isInit: true,
@@ -148,6 +149,11 @@ export default class Editor {
   // 总页数
   public getPageNumber(): number {
     return this.pageNumber
+  }
+  //绘制坐标更新
+  public getDrawCoordX(drawCoordX: number) {
+    console.log('绘制坐标X', drawCoordX)
+    this.drawCoordX = drawCoordX
   }
   // 对应节点的样式字符串
   public getFontStr(el: IElement): string {
@@ -225,7 +231,7 @@ export default class Editor {
    */
   public drawPage() {
     this.drawHeadFooter.render()
-    this.drawBody.render({})
+    this.drawBody.render({ drawCoordX: this.drawCoordX })
   }
 
   /**
