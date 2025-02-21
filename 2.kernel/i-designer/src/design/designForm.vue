@@ -184,6 +184,8 @@
           'text',
           'v_combogrid',
           'v_table',
+          'v_tabs',
+          'v_button',
         ],
       },
       advanceFields: {
