@@ -404,6 +404,14 @@
     }
   }
 
+
+  .dialgoue-module {
+    width: calc(100% - 16px);
+    height: calc(100% - 28px);
+    margin: 12px 8px;
+    background-color: white;
+  }
+
   .v_combogrid_header_slot {
     width: 100%;
     min-height: 60px;

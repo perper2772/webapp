@@ -44,16 +44,23 @@
             <div> {{ item.description }} </div>
           </div>
 
-          <div>
-            <SvgIcon v-if="item.cached" iconClass="Select" @click.stop="saveEvent(item)" style="margin-right: 12px" />
-            <SvgIcon iconClass="delete" @click.stop="clearEvent(item.type)" />
+          <div style="display: flex">
+            <v-icon v-if="item.cached" @click.stop="saveEvent(item)" style="margin-right: 8px" value="el#Select"></v-icon>
+
+            <el-tooltip content="添加动作" placement="top">
+              <v-icon v-if="!item.cached" value="el#Plus" style="margin-right: 8px"></v-icon>
+            </el-tooltip>
+            <v-icon value="el#delete" @click.stop="clearEvent(item.type)"></v-icon>
           </div>
         </div>
       </div>
       <div class="code-function-editor" v-show="state.settconfig.length">
+        <!-- <template v-if=""> -->
         function ({{ state.activeIndex !== null ? state.settconfig[state.activeIndex].params : '' }}) {
         <v-codemirror :codeStyle="{ width: '100%', height: '310px' }" v-model="editEventFunction" dark language="json" />
         }
+        <!-- </template> -->
+        <template> </template>
       </div>
     </div>
     <template #footer>

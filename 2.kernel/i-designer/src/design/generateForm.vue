@@ -10,51 +10,12 @@
       :label-width="`${widgetForm.config.labelWidth}px`"
       :hide-required-asterisk="widgetForm.config.hideRequiredAsterisk"
     >
-      <template v-for="(element, index) of widgetForm.list" :key="element.model">
-        <template v-if="element.type === 'grid'">
-          <el-row
-            type="flex"
-            v-if="element.key"
-            :key="element.key"
-            :gutter="element.options.gutter ?? 0"
-            :justify="element.options.justify"
-            :align="element.options.align"
-          >
-            <el-col v-for="(col, colIndex) of element.columns" :key="colIndex" :span="col.span ?? 0">
-              <generateFormItem
-                :model="formModel"
-                :element="colItem"
-                :config="widgetForm.config"
-                v-for="colItem of col.list"
-                :key="colItem.key"
-                :disabled="disabled"
-              />
-            </el-col>
-          </el-row>
-        </template>
-        <template v-if="element.type === 'position'">
-          <div class="locationAttribute" :style="locationAttribute(element.options)">
-            <template v-for="(col, colIndex) of element.columns" :key="colIndex">
-              <generateFormItem
-                :model="formModel"
-                :element="colItem"
-                :config="widgetForm.config"
-                v-for="colItem of col.list"
-                :key="colItem.key"
-                :disabled="disabled"
-              />
-            </template>
-          </div>
-        </template>
-        <generateFormItem
-          v-if="element.type !== 'grid' && element.type !== 'position' && !element.hidden"
-          :element="element"
-          :model="formModel"
-          :config="widgetForm.config"
-          :disabled="disabled"
-        />
-      </template>
+      <renderForm :widgetForm="widgetForm" :model="formModel" />
     </el-form>
+
+    <v-window v-model="dialogueConfig.visible" :title="dialogueConfig.name" :width="800" height="80vh">
+      <renderForm :widgetForm="dialogueConfig" :model="formModel" :disabled="disabled" />
+    </v-window>
   </div>
 </template>
 
@@ -65,11 +26,14 @@
   import widgetFormItem from './generateFormItem.vue'
   import * as element from '../config'
   import '../styles/index.scss'
+
+  import renderForm from './renderForm.vue'
   export default defineComponent({
     name: 'generateForm',
     components: {
       generateFormItem,
       widgetFormItem,
+      renderForm,
     },
     props: {
       data: {
@@ -94,6 +58,7 @@
         model: {} as any,
         rules: {} as any,
         widgetForm: (props.data && props.data) ?? element.widgetForm,
+        dialogueConfig: { visible: false, list: [], options: { title: '' } } as any,
       })
 
       const formModel = computed({
@@ -113,8 +78,8 @@
           } else {
             //   // 将默认值赋给formModel
             //   // 将默认值赋给配置对象
-            list[index].options.defaultValue = formModel.value[model] || list[index].options.defaultValue
-            // formModel.value[model] = list[index].options.defaultValue
+            // list[index].options.defaultValue = formModel.value[model] || list[index].options.defaultValue
+            formModel.value[model] = list[index].options.defaultValue
 
             if (list[index].options.rules) {
               state.rules[model] = [] as any
@@ -138,7 +103,7 @@
           if (item.type === 'grid') {
             item.columns.forEach((col: any) => generateOptions(col.list))
           } else {
-            if (item.options.remote && item.options.remoteFunc) {
+            if (item.options?.remote && item.options?.remoteFunc) {
               fetch(item.options.remoteFunc)
                 .then((resp) => resp.json())
                 .then((json) => {
@@ -212,9 +177,24 @@
         })
       }
 
+      const openDialogue = (model: any) => {
+        const item = state.widgetForm?.list.find((item: any) => item.model === model)
+        console.log(`output->dialogueConfig`, item)
+        if (item) {
+          state.dialogueConfig = item
+          state.dialogueConfig.visible = true
+        }
+      }
+
       // 组件
       const Modules = import.meta.glob('../v_modules/**/**.vue')
+      const $api = computed(() => ({
+        openDialogue,
+      }))
+
       provide('Modules', Modules)
+      provide('model', formModel)
+      provide('$api', $api.value)
 
       const patchValue = (model: any, value: any) => {
         formModel.value[model] = value

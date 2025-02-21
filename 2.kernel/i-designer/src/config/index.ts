@@ -34,8 +34,8 @@ export interface SiderBar {
 }
 
 export const siderBar: SiderBar[] = [
-  {type: 'components', name: '组件列表', icon: 'el#Menu' },
-  {type: 'module', name: '模块管理', icon: 'el#CopyDocument' },
+  { type: 'components', name: '组件列表', icon: 'el#Menu' },
+  { type: 'module', name: '模块管理', icon: 'el#CopyDocument' },
 ]
 
 const rules: Rules = {
@@ -462,6 +462,8 @@ export const basicComponents = [
       labelWidth: '',
       defaultValue: 'This is a text',
       style: '',
+      event: {},
+      eventList: [{ type: 'effect', function: '', params: 'model' }],
     },
   },
   {

@@ -4,20 +4,28 @@
     <div>设计表单中的子弹窗，通过事件触发弹窗显示，便于在表单中动态展示信息或进行交互操作。</div>
   </div>
   <div class="module-list">
+    <div :class="['module-item', state.eventName === 'main' ? 'active-tab' : '']" @click="handleClick({ type: 'main' })">
+      <div>
+        <div> 主体 </div>
+      </div>
+    </div>
     <div
       v-for="item in moduleList"
       :key="item.type"
-      :class="['module-item', item.default ? 'active-tab' : '']"
+      :class="['module-item', item.model === state.eventName ? 'active-tab' : '']"
       @click="handleClick(item)"
     >
       <div>
-        {{ item.name }}
+        <div>
+          {{ item.label }}
+        </div>
+        <div v-if="item.type !== 'main'" style="margin-top: 8px">ID: {{ item.model }}</div>
       </div>
       <div> <v-icon v-if="item.type !== 'main'" value="el#delete" @click.stop="clearEvent(item.type)" /></div>
     </div>
   </div>
   <div>
-    <el-dropdown @command="handleCommand" placement="bottom">
+    <el-dropdown @command="handleCommand" placement="bottom-start">
       <div class="el-dropdown-link">
         添加模块
         <el-icon class="el-icon--right">
@@ -27,7 +35,7 @@
       <template #dropdown>
         <el-dropdown-menu>
           <el-dropdown-item v-for="item in state.settconfig" :key="item.type" :command="item">
-            <div class="drop-item-li"> {{ item.name }} </div>
+            <div class="drop-item-li"> {{ item.label }} </div>
           </el-dropdown-item>
         </el-dropdown-menu>
       </template>
@@ -36,7 +44,9 @@
 </template>
 
 <script setup>
-  import { reactive } from 'vue'
+  import { computed, reactive } from 'vue'
+  import { guid } from '@e-hit/shared--utils'
+  import { widgetForm } from '../../config'
 
   // 接收父组件传来的方法
   const props = defineProps({
@@ -51,48 +61,31 @@
     widgetForm: {
       type: Object,
     },
-    moduleList: {
-      type: Array,
-      default: () => [],
-    },
   })
 
   const state = reactive({
     activeIndex: 0,
-    eventName: '',
-    settconfig: [{ type: 'v_dialogue', name: '弹出框' }],
+    eventName: 'main',
+    settconfig: [{ type: 'v_dialogue', label: '弹出框', options: {} }],
   })
 
-  const emit = defineEmits(['update:modelValue', 'update:moduleList'])
+  const moduleList = computed(() => props.widgetForm.list.filter((item) => item.type === 'v_dialogue'))
+
+  const emit = defineEmits(['update:modelValue', 'changeModule'])
 
   const handleCommand = (command) => {
-    state.eventName = command.type
-
-    const modules = [...props.moduleList]
-    modules.map((it) => {
-      it.default = false
-    })
-
-    console.log(`output->moduleList`, modules)
-    modules.push({ ...command, default: true })
-
-    emit('update:moduleList', modules)
+    props.widgetForm.list.push({ ...command, list: [], model: guid(18) })
+    console.log(`output->`, props.widgetForm.list)
   }
 
   const handleClick = (item) => {
-    const modules = [...props.moduleList]
-    modules.map((it) => {
-      it.default = false
-    })
-    item.default = true
-    emit('update:moduleList', modules)
+    state.eventName = item.type === 'main' ? 'main' : item.model
+    emit('changeModule', item)
   }
 
   const clearEvent = (type) => {
-    const modules = [...props.moduleList]
     const index = modules.findIndex((it) => it.type === type)
     modules.splice(index, 1)
-    emit('update:moduleList', modules)
   }
 </script>
 
@@ -121,5 +114,10 @@
       border: 1px solid var(--theme-color);
       color: var(--theme-color);
     }
+  }
+
+  .drop-item-li {
+    width: 130px;
+    padding: 6px 0;
   }
 </style>

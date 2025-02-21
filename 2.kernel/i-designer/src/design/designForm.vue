@@ -18,7 +18,8 @@
               <ComponentGroup title="高级字段" :fields="advanceFields" :list="advanceComponents" />
               <ComponentGroup title="布局字段" :fields="layoutFields" :list="layoutComponents" />
             </div>
-            <Sidermodule v-if="activeBar === 'module'" v-model:moduleList="moduleList" :widgetForm="widgetForm" />
+
+            <Sidermodule v-if="activeBar === 'module'" :widgetForm="widgetForm" @changeModule="changeModule" />
           </el-aside>
           <el-main class="center-container">
             <customHeaderRef
@@ -33,16 +34,15 @@
             </customHeaderRef>
             <el-main :class="{ 'widget-empty': widgetForm.list }" :style="widgetForm.config.styleSize">
               <widgetFormRef
-                v-if="activeBar === 'components'"
+                v-if="activeModule.type === 'main'"
                 ref="widgetFormRef"
                 v-model:widgetForm="widgetForm"
                 v-model:widgetFormSelect="widgetFormSelect"
               />
-
               <dilagueModule
-                v-if="activeBar === 'module'"
+                v-if="activeModule.type === 'v_dialogue'"
                 ref="dilagueModuleRef"
-                v-model:widgetForm="widgetForm"
+                v-model:list="widgetForm.list[activeDialogueIndex].list"
                 v-model:widgetFormSelect="widgetFormSelect"
               />
             </el-main>
@@ -55,7 +55,7 @@
               </el-header>
               <el-main class="config-content">
                 <widgetConfigRef v-show="configTab === 'widget'" v-model:select="widgetFormSelect" :list="widgetForm.list" />
-                <formConfig v-show="configTab === 'form'"  v-model:config="widgetForm.config" />
+                <formConfig v-show="configTab === 'form'" v-model:config="widgetForm.config" />
               </el-main>
             </el-container>
           </el-aside>
@@ -128,6 +128,7 @@
   import SvgIcon from '../components/SvgIcon.vue'
   import Sidermodule from './components/sidermodule.vue'
   import dilagueModule from './components/dilagueModule.vue'
+  import { it } from 'node:test'
 
   export default defineComponent({
     name: 'designForm',
@@ -217,7 +218,8 @@
         jsonEg: JSON.stringify(widgetForm, null, 2),
         form: {},
         activeBar: 'components',
-        moduleList: [{ type: 'main', name: '主体', default: true }],
+        activeModule: { type: 'main', model: '' },
+        activeDialogueIndex: 0,
       })
 
       const handleUploadJson = () => {
@@ -285,6 +287,13 @@
 
       const clear = () => handleClearable()
 
+      const changeModule = (item) => {
+        state.activeModule = item
+
+        state.activeDialogueIndex = state.widgetForm.list.findIndex((it: any) => it.model === item.model)
+        console.log(`output->state.activeDialogueIndex`, state.activeDialogueIndex)
+      }
+
       // 组件
       const Modules = import.meta.glob('../v_modules/**/**.vue')
       provide('Modules', Modules)
@@ -302,6 +311,7 @@
       provide('setSelectWidget', setSelectWidget)
       provide('widgetFormSelect', widgetSelect)
       provide('mode', 'design')
+      provide('model', state.form)
 
       return {
         ...toRefs(state),
@@ -317,6 +327,7 @@
         setJson,
         getTemplate,
         clear,
+        changeModule,
         basicComponents,
         advanceComponents,
         layoutComponents,
