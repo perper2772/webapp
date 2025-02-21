@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-02-21 15:30:44
+ * @LastEditTime: 2025-02-21 17:05:22
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -16,6 +16,9 @@ import { ComputeElment } from './frame/ComputeElment'
 import { ComputeRowList } from './frame/ComputeRowList'
 import { Position } from './position/Position'
 import { ComputePage } from './frame/ComputePage'
+
+import { DrawBody } from './draw/DrawBody'
+import { DrawHeadFooter } from './draw/DrawHeadFooter'
 
 import { ConvertToCanvasData } from './convert/ConvertToCanvasData'
 import { CanvasEvent } from './event/CanvasEvent'
@@ -34,6 +37,9 @@ export default class Editor {
   private computedRowList: ComputeRowList
   private position: Position
   private computePage: ComputePage
+
+  private drawBody: DrawBody
+  private drawHeadFooter: DrawHeadFooter
 
   private keydown: Keydown
   private canvasEvent: CanvasEvent
@@ -66,6 +72,9 @@ export default class Editor {
 
     this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
     this.createCanvas() // 创建画布
+
+    this.drawBody = new DrawBody(this) // 绘制正文
+    this.drawHeadFooter = new DrawHeadFooter(this) // 绘制页眉页脚
 
     this.canvasEvent = new CanvasEvent(this) // 初始化canvas画布事件
     this.keydown = new Keydown(this) // 初始化keydown按键监听事件
@@ -207,6 +216,14 @@ export default class Editor {
   }
 
   /**
+   * 页面绘制
+   */
+  public drawPage() {
+    this.drawHeadFooter.render()
+    this.drawBody.render({})
+  }
+
+  /**
    * 创建cnavas画布
    */
   public render(payload?: IDrawOption) {
@@ -267,6 +284,7 @@ export default class Editor {
       this.createCanvas()
     }
 
-    console.log('绘制的元素', this.getElementList(), payload)
+    // 绘制页面
+    this.drawPage()
   }
 }

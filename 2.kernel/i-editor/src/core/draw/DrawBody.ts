@@ -17,7 +17,7 @@ import { DrawSingleCheck } from './DrawSingleCheck'
 import { EditorZone } from '../../dataset/enum/Editor'
 import { ElementType } from '../../dataset/enum/ElementType'
 import { CONTROL_SYMBOL, PAGE } from '../../dataset/constant/Common'
-export class Draw {
+export class DrawBody {
   private editor: Editor
   private tableDraw: TableDraw
   private drawImage: DrawImage
