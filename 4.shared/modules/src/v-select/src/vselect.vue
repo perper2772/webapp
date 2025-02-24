@@ -149,6 +149,17 @@
     props.label && emits('update:inputlabel', item[props.label])
     emits('change', oldvalue, item)
   }
+  watch(
+    () => props.modelValue,
+    (newVal) => {
+      if (!newVal) return
+      const item = state.options.find((it) => it[props.code] === newVal)
+      if (item) {
+        emits('update:inputlabel', item[props.label])
+      }
+    },
+    { immediate: true }
+  )
 </script>
 
 <style lang="scss" scoped></style>
