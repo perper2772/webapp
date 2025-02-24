@@ -262,7 +262,10 @@ export const basicComponents = [
       },
       rules,
       event: {},
-      eventList: [{ type: 'change', function: '' }],
+      eventList: [
+        { type: 'change', function: '', params: 'model' },
+        { type: 'effect', function: '', params: 'model' },
+      ],
     },
   },
   {
@@ -599,12 +602,15 @@ export const basicComponents = [
     modulePath: 'v_button.vue',
     options: {
       defaultValue: '按钮文字',
-      type: 'primary',
-      size: 'default',
+      type: 'default',
+      size: 'small',
       disabled: false,
       dialogConfig: {
         enable: false,
       },
+      event: {},
+
+      eventList: [{ type: 'click', params: '' }],
     },
   },
 ]

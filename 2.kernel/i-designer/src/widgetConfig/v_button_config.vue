@@ -6,7 +6,7 @@
 
     <el-form-item label="按钮类型">
       <el-select v-model="module.options.type">
-        <el-option label="默认" value="" />
+        <el-option label="默认" value="default" />
         <el-option label="灰色" value="info" />
         <el-option label="蓝色" value="primary" />
         <el-option label="绿色" value="success" />
@@ -23,7 +23,7 @@
       </el-select>
     </el-form-item>
 
-    <el-form-item label="弹窗配置">
+    <!-- <el-form-item label="弹窗配置">
       <el-switch v-model="module.options.dialogConfig.enable" />
 
       <template v-if="module.options.dialogConfig.enable">
@@ -47,7 +47,7 @@
           <el-input v-model="module.options.dialogConfig.cancelText" />
         </el-form-item>
       </template>
-    </el-form-item>
+    </el-form-item> -->
   </el-form>
 </template>
 
