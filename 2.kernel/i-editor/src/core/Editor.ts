@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-24 16:19:56
+ * @LastEditTime: 2025-02-24 16:25:42
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -233,7 +233,7 @@ export default class Editor {
    * 页面绘制
    */
   public drawPage() {
-    // this.drawHeadFooter.render()
+    this.drawHeadFooter.render()
     this.drawBody.render({ ctx: this.ctxCanvas, rowList: this.elementList.body!.rowList })
   }
 

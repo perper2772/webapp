@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-24 15:46:40
+ * @LastEditTime: 2025-02-24 16:23:38
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -49,6 +49,7 @@ export class Draw {
     // 判断是否有渲染的面板
     if (!ctx) return
     // 绘制文本
+    renderHeight = renderHeight - rowList.ascent / 2
     rowList.elementLists.forEach((item: any, index: number) => {
       // 跳过换行符 ElementType.PAGE_BREAK换页符
       // if (item.value === '\n' || item.value === PAGE || !item.metrics) return
