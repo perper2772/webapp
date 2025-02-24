@@ -6,7 +6,7 @@ let baseRouter: any = createRouter({
   history: createWebHashHistory(),
   routes: [],
 })
-export function createBaseRouter(constRouter: []) {
+export function createBaseRouter(constRouter?: []) {
   return baseRouter
 }
 
