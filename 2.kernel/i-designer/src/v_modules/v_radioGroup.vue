@@ -21,7 +21,7 @@
 </template>
 
 <script>
-  import { defineComponent, getCurrentInstance } from 'vue'
+  import { defineComponent, getCurrentInstance, inject, watchEffect } from 'vue'
   export default defineComponent({
     name: 'v_radioGroup',
     props: {
@@ -34,18 +34,27 @@
     setup(props, context) {
       const { proxy } = getCurrentInstance()
       const _this = proxy
+      const model = inject('model', {})
 
       const focus = () => {
         eval(_this.module.options.event['focus'])
       }
+      // const change = () => {
+      //   const code = `${_this.module.options.event['change']} `
+      //   new Function('formValue', 'list','model', code)(_this.module.options.defaultValue, _this.module.options.options,model.value)
+      // }
       const change = () => {
         const code = `${_this.module.options.event['change']} `
-        new Function('formValue', 'list', code)(_this.module.options.defaultValue, _this.module.options.options)
+        new Function('model', code)(model.value)
       }
       const blur = () => {
         eval(_this.module.options.event['blur'])
       }
-
+      watchEffect(() => {
+        if (props.module.options.event?.effect) {
+          new Function('model', props.module.options.event.effect)(model.value)
+        }
+      })
       return {
         focus,
         change,

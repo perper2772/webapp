@@ -1,14 +1,9 @@
 <template>
-  <el-button
-    :type="module.options.type"
-    :size="module.options.size"
-    :disabled="module.options.disabled"
-    @click="handleButtonClick"
-  >
+  <el-button :type="module.options.type" :size="module.options.size" :disabled="module.options.disabled" @click="clickEvt">
     {{ module.options.defaultValue }}
   </el-button>
 
-  <v-window
+  <!-- <v-window
     v-if="module.options.dialogConfig?.enable"
     v-model="dialogVisible"
     :title="module.options.dialogConfig.title"
@@ -23,33 +18,32 @@
         {{ module.options.dialogConfig.confirmText }}
       </el-button>
     </template>
-  </v-window>
+  </v-window> -->
 </template>
 
 <script setup>
-  import { ref, getCurrentInstance } from 'vue'
+  import { ref, getCurrentInstance, watchEffect, inject, computed } from 'vue'
 
   const dialogVisible = ref(false)
   const { proxy } = getCurrentInstance()
   const _this = proxy
-  const emit = defineEmits(['click', 'confirm'])
   const props = defineProps({
     module: {
       type: Object,
       default: null,
     },
   })
-
-  const handleButtonClick = () => {
-    if (_this.module.options.dialogConfig?.enable) {
-      dialogVisible.value = true
-    } else {
-      emit('click')
+  const model = inject('model', {})
+  const $api = inject('$api', {})
+  // $api.openDialogue('窗口ID')
+  const clickEvt = () => {
+    if (props.module.options.event.click) {
+      new Function('$api', props.module.options.event.click)($api)
     }
   }
-
-  const handleConfirm = () => {
-    dialogVisible.value = false
-    emit('confirm')
-  }
+  watchEffect(() => {
+    if (props.module.options.event?.effect) {
+      new Function('model', props.module.options.event.effect)(model.value)
+    }
+  })
 </script>
