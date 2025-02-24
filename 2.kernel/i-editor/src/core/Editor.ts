@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-21 18:02:31
+ * @LastEditTime: 2025-02-24 15:31:18
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -19,6 +19,7 @@ import { ComputePage } from './frame/ComputePage'
 
 import { DrawBody } from './draw/DrawBody'
 import { DrawHeadFooter } from './draw/DrawHeadFooter'
+import { Draw } from './draw/Draw'
 
 import { ConvertToCanvasData } from './convert/ConvertToCanvasData'
 import { CanvasEvent } from './event/CanvasEvent'
@@ -40,6 +41,7 @@ export default class Editor {
 
   private drawBody: DrawBody
   private drawHeadFooter: DrawHeadFooter
+  private draw: Draw
 
   private keydown: Keydown
   private canvasEvent: CanvasEvent
@@ -76,6 +78,7 @@ export default class Editor {
 
     this.drawBody = new DrawBody(this) // 绘制正文
     this.drawHeadFooter = new DrawHeadFooter(this) // 绘制页眉页脚
+    this.draw = new Draw(this) // 绘制内容
 
     this.canvasEvent = new CanvasEvent(this) // 初始化canvas画布事件
     this.keydown = new Keydown(this) // 初始化keydown按键监听事件
@@ -230,8 +233,8 @@ export default class Editor {
    * 页面绘制
    */
   public drawPage() {
-    this.drawHeadFooter.render()
-    this.drawBody.render({ drawCoordX: this.drawCoordX })
+    // this.drawHeadFooter.render()
+    this.drawBody.render({ ctx: this.ctxCanvas, rowList: this.elementList.body!.rowList })
   }
 
   /**

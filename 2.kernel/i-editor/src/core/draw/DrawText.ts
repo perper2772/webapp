@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-13 10:15:46
+ * @LastEditTime: 2025-02-24 15:47:32
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawText.ts
  * @Description: 绘制文字信息
  */

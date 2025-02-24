@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-18 16:52:38
+ * @LastEditTime: 2025-02-24 15:46:40
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -17,7 +17,7 @@ import { DrawSingleCheck } from './DrawSingleCheck'
 import { EditorZone } from '../../dataset/enum/Editor'
 import { ElementType } from '../../dataset/enum/ElementType'
 import { CONTROL_SYMBOL, PAGE } from '../../dataset/constant/Common'
-export class DrawBody {
+export class Draw {
   private editor: Editor
   private tableDraw: TableDraw
   private drawImage: DrawImage
@@ -36,50 +36,23 @@ export class DrawBody {
   }
 
   /**
-   * @param payload 绘制的数据
+   *
    * @param ctx 那个画布
    * @param renderHeight 绘制Y轴元素的位置
    * @param rowList 绘制每一行的数据
-   * @param startPosition 初始化对应页眉，正文，页脚相关的位置信息
-   * @param zone 那个区域
+   * @param startPosition x轴的位置
+   *
    */
   public render(payload: any) {
-    let { ctx, renderHeight, rowList, startPosition, zone } = payload
-
+    let { ctx, renderHeight, rowList, renderWidth } = payload,
+      lineSkew: boolean = false // 画线X方向是否居右偏移
     // 判断是否有渲染的面板
     if (!ctx) return
-
-    // 初始化设置数据
-    let offsetX: number = startPosition.bodyOffsetX, // X轴的位置
-      offsetY: number = 0, // Y轴的位置
-      offsetRowY: number = rowList.ascent! / 2, // 绘制每一行向Y轴上方移动的偏移值
-      lineSkew: boolean = false // 画线X方向是否居右偏移
-
-    // 判断是绘制的页眉，正文， 还是页脚， 对应的起点Y轴位置是不一样的
-    switch (zone) {
-      case EditorZone.HEADER:
-        // renderHeight = headerRenderHeight
-        offsetY = startPosition.headerOffsetY
-        break
-      case EditorZone.BODY:
-        // renderHeight = bodyRenderHeight
-        offsetY = startPosition.bodyOffsetY
-        break
-      case EditorZone.FOOTER:
-        // renderHeight = footerRenderHeight
-        offsetY = startPosition.footerOffsetY
-        break
-    }
-
-    // 当前行绘制到的宽度
-    let renderWidth = offsetX
-    renderHeight += offsetY - offsetRowY
     // 绘制文本
     rowList.elementLists.forEach((item: any, index: number) => {
       // 跳过换行符 ElementType.PAGE_BREAK换页符
       // if (item.value === '\n' || item.value === PAGE || !item.metrics) return
-      if (item.value === '\n' || !item.metrics) return
-
+      if (!item.metrics) return
       // 绘制内容
       if (
         item.type &&
@@ -101,7 +74,6 @@ export class DrawBody {
         // 分割线
         this.drawSeparator.render({ ctx, renderWidth, renderHeight, item, rowList, index })
       } else if (item.type && (item.type === ElementType.RADIO || item.type === ElementType.CHECKBOX)) {
-        console.log(111111, item.value)
         //单选复选
         let isControlSymbol: boolean =
           item.controlId &&

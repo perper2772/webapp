@@ -3,36 +3,21 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-18 16:52:38
+ * @LastEditTime: 2025-02-24 16:04:00
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
 import Editor from '../Editor'
 import { TableDraw } from './TableDraw'
-import { DrawImage } from './DrawImage'
-import { DrawSeparator } from './DrawSeparator'
-import { DrawText } from './DrawText'
-import { DrawTextDropDown } from './DrawTextDropDown'
-import { DrawSingleCheck } from './DrawSingleCheck'
-import { EditorZone } from '../../dataset/enum/Editor'
-import { ElementType } from '../../dataset/enum/ElementType'
-import { CONTROL_SYMBOL, PAGE } from '../../dataset/constant/Common'
+import { Draw } from './Draw'
+import { IEditorOption } from '../../interface/IEditor'
+
 export class DrawBody {
   private editor: Editor
-  private tableDraw: TableDraw
-  private drawImage: DrawImage
-  private drawSeparator: DrawSeparator
-  private drawText: DrawText
-  private drawTextDropDown: DrawTextDropDown
-  private drawSingleCheck: DrawSingleCheck
-
+  private draw: Draw
   constructor(editor: Editor) {
-    ;(this.editor = editor), (this.tableDraw = new TableDraw(this.editor)) // 绘制表格
-    this.drawImage = new DrawImage() // 绘制图片
-    this.drawSeparator = new DrawSeparator() // 绘制分割线
-    this.drawSingleCheck = new DrawSingleCheck() // 绘制单选复选
-    this.drawText = new DrawText(this.editor) // 绘制文字信息
-    this.drawTextDropDown = new DrawTextDropDown(this.editor) // 绘制文字信息
+    this.editor = editor
+    this.draw = new Draw(this.editor) // 绘制文字信息
   }
 
   /**
@@ -44,81 +29,29 @@ export class DrawBody {
    * @param zone 那个区域
    */
   public render(payload: any) {
-    let { ctx, renderHeight, rowList, startPosition, zone } = payload
+    // innerWidth 可绘制区宽度
+    //position //眉，正文，页脚 开始绘制的起点位置
+    let { ctx, rowList } = payload,
+      position: any = this.editor.getPosition().startPosition(), //
+      option: IEditorOption = this.editor.getSize().getScaleEditorOption(), // 获取缩放比例
+      marginTop: number | undefined = option.currentPaper!.margin!.marginTop,
+      marginBottom: number | undefined = option.currentPaper!.margin!.marginBottom,
+      renderHeight: number = marginTop + position.headerHeight, // 当前高度,初始化 绘制的Y轴位置 上边框+页眉高度
+      //换页数据
+      distanceHeight: number = position.footerHeight + marginBottom + option.pageGap + marginTop + position.headerHeight, //换页后，正文距离正文高度， 页尾+下边距+间隔+上边距+页眉高度
+      pageFeedHeight: number = marginTop + position.headerHeight + position.bodyHeight, //换页高度 每次换页后累加 下一页高度， 上边距+页眉高度+正文高度
+      PageHeight: number =
+        position.footerHeight + marginBottom + option.pageGap + marginTop + position.headerHeight + position.bodyHeight, // 一页高度 ---页尾高度 + 下边框 +间隔高度+上边框+页眉高度 + 正文高度
+      offsetX: number = position.offsetX //
 
-    // 判断是否有渲染的面板
-    if (!ctx) return
-
-    // 初始化设置数据
-    let offsetX: number = startPosition.bodyOffsetX, // X轴的位置
-      offsetY: number = 0, // Y轴的位置
-      offsetRowY: number = rowList.ascent! / 2, // 绘制每一行向Y轴上方移动的偏移值
-      lineSkew: boolean = false // 画线X方向是否居右偏移
-
-    // 判断是绘制的页眉，正文， 还是页脚， 对应的起点Y轴位置是不一样的
-    switch (zone) {
-      case EditorZone.HEADER:
-        // renderHeight = headerRenderHeight
-        offsetY = startPosition.headerOffsetY
-        break
-      case EditorZone.BODY:
-        // renderHeight = bodyRenderHeight
-        offsetY = startPosition.bodyOffsetY
-        break
-      case EditorZone.FOOTER:
-        // renderHeight = footerRenderHeight
-        offsetY = startPosition.footerOffsetY
-        break
-    }
-
-    // 当前行绘制到的宽度
-    let renderWidth = offsetX
-    renderHeight += offsetY - offsetRowY
-    // 绘制文本
-    rowList.elementLists.forEach((item: any, index: number) => {
-      // 跳过换行符 ElementType.PAGE_BREAK换页符
-      // if (item.value === '\n' || item.value === PAGE || !item.metrics) return
-      if (item.value === '\n' || !item.metrics) return
-
-      // 绘制内容
-      if (
-        item.type &&
-        (item.type === ElementType.IMAGE ||
-          item.type === ElementType.BAR_CODE ||
-          item.type === ElementType.QR_CODE ||
-          item.type === ElementType.SIGNATURE)
-      ) {
-        // 绘制图片
-        this.drawImage.render({ ctx, renderWidth, renderHeight, item })
-        window.requestAnimationFrame(this.render)
-      } else if (item.type && item.type === ElementType.TABLE) {
-        // 绘制表格
-        // this.tableDraw.render(ctx, item, renderHeight, renderWidth, this)
-      } else if (item.type && (item.type === ElementType.DROP_DOWN_BOX || item.type === ElementType.INPUT)) {
-        // 绘制下拉框
-        this.drawTextDropDown.render({ ctx, renderWidth, renderHeight, item, rowList, index })
-      } else if (item.type && (item.type === ElementType.SEPARATOR || item.type === ElementType.PAGE_BREAK)) {
-        // 分割线
-        this.drawSeparator.render({ ctx, renderWidth, renderHeight, item, rowList, index })
-      } else if (item.type && (item.type === ElementType.RADIO || item.type === ElementType.CHECKBOX)) {
-        console.log(111111, item.value)
-        //单选复选
-        let isControlSymbol: boolean =
-          item.controlId &&
-          (CONTROL_SYMBOL.CONTROL_TYPE_1.includes(item.value) || CONTROL_SYMBOL.CONTROL_TYPE_2.includes(item.value))
-        if (isControlSymbol) {
-          //绘制 [{}]
-          if (!!item.value) lineSkew = this.drawText.render({ ctx, renderWidth, renderHeight, item, rowList, index, lineSkew })
-        } else {
-          this.drawSingleCheck.render({ ctx, renderWidth, renderHeight, item, rowList, index })
-          // if (!!item.value) lineSkew = this.drawText.render({ ctx, renderWidth, renderHeight, item, rowList, index, lineSkew })
-        }
+    for (let index = 0; index < rowList.length; index++) {
+      if (pageFeedHeight > renderHeight + rowList[index].height + rowList[index].ascent) {
+        renderHeight += rowList[index].height + rowList[index].ascent // 绘制高度
       } else {
-        // 绘制文字信息
-        if (!!item.value) lineSkew = this.drawText.render({ ctx, renderWidth, renderHeight, item, rowList, index, lineSkew })
+        pageFeedHeight += PageHeight
+        renderHeight += distanceHeight + rowList[index].height + rowList[index].ascent
       }
-      // 更新当前行绘制到的宽度
-      renderWidth += item.metrics.width
-    })
+      this.draw.render({ ctx, renderHeight, rowList: rowList[index], renderWidth: offsetX })
+    }
   }
 }

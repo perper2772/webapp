@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-02-21 15:28:49
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-02-24 15:37:55
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -130,9 +130,9 @@
         EditorInstance(container, tmplData.value)
 
         // 获取编辑器的数据
-        setTimeout(() => {
-          console.log('保存的数据:', EditorInstance().getCanvasData())
-        }, 3000)
+        // setTimeout(() => {
+        //   console.log('保存的数据:', EditorInstance().getCanvasData())
+        // }, 3000)
       })
     },
     {
