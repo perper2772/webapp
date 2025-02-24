@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-02-21 15:37:01
+ * @LastEditTime: 2025-02-24 13:35:30
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -24,7 +24,7 @@ const elementList = {
     {
       value: '\n',
     },
-    { value: '姓名：' },
+    { value: '姓名：', fontSize: 14 },
     {
       backgroundColor: '',
       border: '',
@@ -45,8 +45,9 @@ const elementList = {
       required: false,
       type: 'input',
       value: '{页眉姓名}',
+      fontSize: 14,
     },
-    { value: '  年龄：' },
+    { value: '  年龄：', fontSize: 14 },
     {
       backgroundColor: '',
       border: '',
@@ -67,6 +68,7 @@ const elementList = {
       required: false,
       type: 'input',
       value: '{页眉年龄}',
+      fontSize: 14,
     },
     {
       value: '   年龄：23   科室：儿一科   就诊号:421424214124124',
