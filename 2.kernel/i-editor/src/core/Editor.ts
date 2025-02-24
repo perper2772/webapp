@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-24 15:31:18
+ * @LastEditTime: 2025-02-24 16:19:56
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -171,18 +171,18 @@ export default class Editor {
    * */
   //主体容器宽度需跟随纸张宽度
   public setEdtiorParentNodeStyle() {
-    let width: number = this.size.getWidth(),
+    let width: number = this.getSize().getWidth(),
       mainEdtiorContainer = this.container?.parentNode as HTMLDivElement
     mainEdtiorContainer!.style.position = 'relative'
     mainEdtiorContainer!.style.width = `${width}px`
-    mainEdtiorContainer!.style.margin = '15px auto'
+    mainEdtiorContainer!.style.margin = '15px auto 0'
   }
   /**
    * 初始化上下文配置
    * @param ctx 哪一个画布
    */
   public setInitPageContext(ctx: CanvasRenderingContext2D) {
-    const dpr = this.size.getPagePixelRatio()
+    const dpr = this.getSize().getPagePixelRatio()
     ctx.scale(dpr, dpr)
     // 重置以下属性是因部分浏览器(chrome)会应用css样式
     ctx.letterSpacing = '0px'
@@ -194,7 +194,7 @@ export default class Editor {
    * 创建cnavas画布
    */
   public createCanvas() {
-    const size: Size = this.size,
+    const size: Size = this.getSize(),
       width: number = size.getWidth(),
       height: number = size.getHeight(),
       pageGap: number = size.getScaleEditorOption().pageGap!,
