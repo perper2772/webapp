@@ -17,7 +17,7 @@
       const { proxy } = getCurrentInstance()
       const _this = proxy
 
-      const model = inject('model', {})
+      const formModel = inject('formModel', {})
       const $api = inject('$api', {})
       // $api.openDialogue('3MSDLAHJKBe4i4O3ME')
       const clickEvt = () => {
@@ -28,7 +28,7 @@
 
       watchEffect(() => {
         if (props.module.options.event?.effect) {
-          new Function('model', props.module.options.event.effect)(model.value)
+          new Function('model', props.module.options.event.effect)(formModel.value)
         }
       })
 

@@ -32,8 +32,11 @@
       type: Object,
       default: null,
     },
+    model: {
+      type: Object,
+    },
   })
-  const model = inject('model', {})
+  const formModel = inject('formModel', {})
   const $api = inject('$api', {})
   // $api.openDialogue('窗口ID')
   const clickEvt = () => {
@@ -43,7 +46,7 @@
   }
   watchEffect(() => {
     if (props.module.options.event?.effect) {
-      new Function('model', props.module.options.event.effect)(model.value)
+      new Function('model', props.module.options.event.effect)(formModel.value)
     }
   })
 </script>

@@ -1,12 +1,12 @@
 <template>
   <el-form-item
     :label="element.label"
-    :prop="element.model"
+    :prop="model[element.model]"
     :labelWidth="element.options?.labelWidth"
     v-if="!isHidden"
     :rules="rules"
   >
-    <component :is="component" :module="element"></component>
+    <component :is="component" :module="element" :model="model"></component>
   </el-form-item>
 </template>
 

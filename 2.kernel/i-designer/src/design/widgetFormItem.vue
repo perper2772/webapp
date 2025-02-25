@@ -4,9 +4,10 @@
     :style="{ border: selectWidget?.key === element.key ? '1px dashed #409eff' : '1px dashed white' }"
   >
     <el-form-item :label="element.label" :labelWidth="element.options?.labelWidth" :prop="element.model">
-      <component :is="component" :module="element" :list="list"></component>
+      <component :is="component" :module="element" :model="model" :list="list"></component>
     </el-form-item>
 
+    <div class="widget-view-mask"></div>
     <div class="widget-view-action" v-if="selectWidget?.key === element.key">
       <SvgIcon iconClass="DocumentCopy" @click.stop="$emit('copy')" />
       <SvgIcon iconClass="delete" @click.stop="$emit('delete')" />
@@ -38,6 +39,9 @@
         required: true,
       },
       selectWidget: {
+        type: Object,
+      },
+      model: {
         type: Object,
       },
       list: Array,
