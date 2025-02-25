@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-02-24 16:02:19
+ * @LastEditTime: 2025-02-25 11:47:53
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawHeadFooter.ts
  * @Description: 绘制页眉和页脚
  */
@@ -42,7 +42,7 @@ export class DrawHeadFooter {
    * @param startPosition 初始化对应页眉，正文，页脚相关的位置信息
    * @param zone 那个区域
    */
-  public render() {
+  public render(ctx: any) {
     let elementList: IElementList = this.editor.getElementList(),
       pageNumber: number = this.editor.getPageNumber(),
       position: any = this.editor.getPosition().startPosition(),
@@ -55,7 +55,6 @@ export class DrawHeadFooter {
       tHeight: number = headDrawHeight + footerDrawHeight,
       headElementList: IRowList[] | undefined = elementList.header?.rowList,
       footerElementList: IRowList[] | undefined = elementList.footer?.rowList,
-      ctx = this.editor.getCtxCanvas() as CanvasRenderingContext2D,
       offsetY: number = position.minTopBottomMargin
 
     if (!!ctx) {
