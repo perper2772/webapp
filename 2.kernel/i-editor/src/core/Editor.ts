@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-25 14:31:58
+ * @LastEditTime: 2025-02-25 15:24:47
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -49,6 +49,7 @@ export default class Editor {
   private keydown: Keydown
   private canvasEvent: CanvasEvent
   private drawCoordX: number
+  private presentX: number
 
   /**
    * 构造创建编辑器
@@ -90,6 +91,7 @@ export default class Editor {
     this.canvasEvent.register() // 注册canvas画布事件
     this.keydown.register() // 注册键盘事件
     this.drawCoordX = 0
+    this.presentX = 0
     // 开始渲染
     this.render({
       isInit: true,
@@ -159,9 +161,10 @@ export default class Editor {
     return this.pageNumber
   }
   //绘制坐标更新
-  public getDrawCoordX(drawCoordX: number, clientHeight: number) {
+  public getDrawCoordX(drawCoordX: number) {
     const size: Size = this.getSize(),
       height: number = size.getHeight()
+    this.presentX = drawCoordX
     if (this.drawCoordX + height * initializePage.initializePages < drawCoordX) {
       this.drawCoordX = drawCoordX
       this.drawPage()
@@ -236,7 +239,9 @@ export default class Editor {
     this.pageCanvasList!.push(canvas)
     this.ctxCanvasList!.push(ctx)
   }
-
+  public scrollBar(): { drawCoordX: number; presentX: number } {
+    return { drawCoordX: this.drawCoordX, presentX: this.presentX }
+  }
   /**
    * 页面绘制
    */
