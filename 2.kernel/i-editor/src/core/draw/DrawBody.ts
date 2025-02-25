@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-25 15:24:22
+ * @LastEditTime: 2025-02-25 16:03:28
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawBody.ts
  * @Description: 绘制信息
  */
@@ -14,6 +14,7 @@ import { DrawHeadFooter } from './DrawHeadFooter'
 import { IEditorOption } from '../../interface/IEditor'
 import { nextTick } from 'process'
 import { initializePage } from '../../dataset/enum/Editor'
+import { ElementType } from '../../dataset/enum/ElementType'
 
 export class DrawBody {
   private editor: Editor
@@ -62,7 +63,9 @@ export class DrawBody {
     //循环每行数据
     for (let index = 0; index < rowList.length; index++) {
       // 计算数据是否换页
-      if (pageFeedHeight > renderHeight + rowList[index].height + rowList[index].ascent) {
+      let whetherTable = rowList[index].elementList.find((item: any) => item.type == ElementType.TABLE)
+      if (whetherTable) {
+      } else if (pageFeedHeight > renderHeight + rowList[index].height + rowList[index].ascent) {
         renderHeights += rowList[index].height > 0 ? rowList[index].height + rowList[index].ascent : 0 // 累计总高度
         renderHeight += rowList[index].height > 0 ? rowList[index].height + rowList[index].ascent : 0 // 累计当前高度
       } else {
