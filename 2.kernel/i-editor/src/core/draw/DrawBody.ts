@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-02-25 15:44:41
+ * @LastEditTime: 2025-02-25 15:50:38
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawBody.ts
  * @Description: 绘制信息
  */
@@ -61,7 +61,7 @@ export class DrawBody {
       preloadHeight: number = drawCoordX + PageHeight * initializePage.initializePages // 预加载高度
 
     // 第一次进来开始绘制第一页的页眉和页脚
-    if (drawCoordX == 0) this.drawHeadFooter.render(ctx)
+    if (drawCoordX == 0) this.drawHeadFooter.render(ctx, currentPage)
 
     //循环每行数据
     for (let index = 0; index < rowList.length; index++) {
@@ -85,7 +85,7 @@ export class DrawBody {
           }
           ctx = ctxCanvasList[currentPage]
           if (drawCoordX < renderHeights) {
-            this.drawHeadFooter.render(ctx)
+            this.drawHeadFooter.render(ctx, currentPage)
           }
         } else {
           break

@@ -3,24 +3,27 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-02-25 15:29:24
+ * @LastEditTime: 2025-02-25 15:51:26
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawHeadFooter.ts
  * @Description: 绘制页眉和页脚
  */
 import Editor from '../Editor'
 import { Draw } from './Draw'
 import { MarginLine } from '../frame/MarginLine'
+import { PageNumber } from '../frame/PageNumber'
 import { IElementList, IRowList } from '../../interface/IElementList'
 
 export class DrawHeadFooter {
   private editor: Editor
   private draw: Draw
   private marginLine: MarginLine
+  private pageNumber: PageNumber
 
   constructor(editor: Editor) {
     ;(this.editor = editor), // 编辑器
       (this.draw = new Draw(this.editor)), // 绘制元素
-      (this.marginLine = new MarginLine(this.editor)) // 绘制文字信息
+      (this.marginLine = new MarginLine(this.editor)), // 绘制文字信息
+      (this.pageNumber = new PageNumber(this.editor)) // 绘制文字信息
   }
 
   /**
@@ -31,7 +34,7 @@ export class DrawHeadFooter {
    * @param startPosition 初始化对应页眉，正文，页脚相关的位置信息
    * @param zone 那个区域
    */
-  public render(ctx: any) {
+  public render(ctx: CanvasRenderingContext2D, page: number) {
     let elementList: IElementList = this.editor.getElementList(),
       { offsetX, minTopBottomMargin, headerHeight, bodyHeight } = this.editor.getPosition().startPosition(),
       headElementList: IRowList[] | undefined = elementList.header?.rowList,
@@ -57,5 +60,8 @@ export class DrawHeadFooter {
 
     // 绘制边界辅助线
     this.marginLine.setMarginLine(ctx)
+
+    // 绘制页码
+    this.pageNumber.setPageNumber(ctx, page)
   }
 }

@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 17:04:45
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-02-20 15:43:14
+ * @LastEditTime: 2025-02-25 16:00:19
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\Editor.ts
  * @Description: 编辑器默认的配置数据
  */
@@ -23,7 +23,7 @@ export const editorOption: IEditorOption = {
   defaultFontColor: '#000000', // 字体颜色
   defaultValueFontColor: '#eee', // 默认值字体颜色
   // defaultFontFamily: 'SimSun-ExtB',                      // 宋体、扩展字库B
-  defaultFontFamily: '宋体', // 宋体
+  defaultFontFamily: 'SimSun', // 宋体
   defaultFontSize: 16, // 字体大小
   defaultFontlineHeight: 16, // 默认行高，行与行之间的距离(此时的行高距是：1)
   defaultFontlineSpace: 1.5, // 默认行高倍数
