@@ -49,6 +49,9 @@
       <el-form-item label="表单名称" prop="name" :rules="[{ required: true, message: '请输入表单名称', trigger: 'blur' }]">
         <el-input v-model="state.WForm.name"></el-input>
       </el-form-item>
+      <el-form-item label="表单ID" prop="id">
+        <el-input v-model="state.WForm.id" :disabled="true"></el-input>
+      </el-form-item>
       <el-form-item label="备注" prop="remark">
         <el-input v-model="state.WForm.remark" :autosize="{ minRows: 3, maxRows: 5 }" type="textarea"></el-input>
       </el-form-item>
