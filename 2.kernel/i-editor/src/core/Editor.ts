@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-25 12:03:13
+ * @LastEditTime: 2025-02-25 14:31:58
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -162,12 +162,9 @@ export default class Editor {
   public getDrawCoordX(drawCoordX: number, clientHeight: number) {
     const size: Size = this.getSize(),
       height: number = size.getHeight()
-    if (this.drawCoordX + height * (initializePage.initializePages - 1) < drawCoordX + clientHeight) {
+    if (this.drawCoordX + height * initializePage.initializePages < drawCoordX) {
       this.drawCoordX = drawCoordX
       this.drawPage()
-      console.log('绘制坐标更新', this.drawCoordX)
-    } else if (drawCoordX < this.drawCoordX) {
-      this.drawCoordX = drawCoordX
     }
   }
   // 对应节点的样式字符串

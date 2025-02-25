@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-02-25 11:47:53
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-02-25 14:04:39
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawHeadFooter.ts
  * @Description: 绘制页眉和页脚
  */
@@ -115,7 +115,5 @@ export class DrawHeadFooter {
         ctx.drawImage(textCache, x, oFy, w, oFh, x, cFy, w, oFh)
       }
     }
-
-    console.log('绘制的元素', pageNumber, width, position, headElementList, footerElementList)
   }
 }
