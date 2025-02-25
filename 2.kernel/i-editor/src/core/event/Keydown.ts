@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-19 09:59:09
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-25 14:54:32
+ * @LastEditTime: 2025-02-25 16:32:44
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\Keydown.ts
  * @Description: 按键监听
  */
@@ -128,7 +128,7 @@ export class Keydown {
     if (!target) return
     let scrollTop = target.scrollTop,
       clientHeight = target.clientHeight //滚动条总高度
-    this.editor.getDrawCoordX(scrollTop)
+    this.editor.getDrawCoordX(scrollTop, clientHeight)
     //怎么知道滚动条在最底部
     // if (clientHeight >= target.scrollHeight) {
     //   // 滚动条在最底部
