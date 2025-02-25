@@ -128,7 +128,6 @@
   import SvgIcon from '../components/SvgIcon.vue'
   import Sidermodule from './components/sidermodule.vue'
   import dilagueModule from './components/dilagueModule.vue'
-  import { it } from 'node:test'
 
   export default defineComponent({
     name: 'designForm',
