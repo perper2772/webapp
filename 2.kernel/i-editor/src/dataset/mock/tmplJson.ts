@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-24 16:34:47
+ * @LastEditors: actor
+ * @LastEditTime: 2025-02-25 10:31:45
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -18832,7 +18832,7 @@ export const tmplJson = [
           fontSize: 22,
           bold: true,
         },
-        { value: '\n\n\n\n' },
+        { value: '\n' },
         { value: '姓名：' },
         {
           backgroundColor: '',
@@ -18909,7 +18909,7 @@ export const tmplJson = [
           fontSize: 22,
           bold: true,
         },
-        { value: '\n\n\n' },
+        { value: '\n' },
         { value: '姓名：' },
         {
           backgroundColor: '',
