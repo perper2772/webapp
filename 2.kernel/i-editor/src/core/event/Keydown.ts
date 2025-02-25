@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-19 09:59:09
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-21 17:36:46
+ * @LastEditTime: 2025-02-25 11:24:58
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\Keydown.ts
  * @Description: 按键监听
  */
@@ -127,14 +127,15 @@ export class Keydown {
     const target = evt.target as HTMLElement
     if (!target) return
     let scrollTop = target.scrollTop,
-      clientHeight = target.scrollTop + target.clientHeight //滚动条总高度
+      clientHeight = target.clientHeight //滚动条总高度
+    this.editor.getDrawCoordX(scrollTop, clientHeight)
     //怎么知道滚动条在最底部
-    if (clientHeight >= target.scrollHeight) {
-      // 滚动条在最底部
-    } else {
-      this.editor.getDrawCoordX(scrollTop)
-      console.log('可视化位置', clientHeight)
-    }
+    // if (clientHeight >= target.scrollHeight) {
+    //   // 滚动条在最底部
+    // } else {
+
+    //   console.log('可视化位置', clientHeight)
+    // }
   }
   // Ctrl+鼠标滚轮滑动
   public setPageScale = (evt: WheelEvent) => {

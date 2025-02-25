@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-25 10:29:06
+ * @LastEditTime: 2025-02-25 11:41:27
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -24,6 +24,7 @@ import { Draw } from './draw/Draw'
 import { ConvertToCanvasData } from './convert/ConvertToCanvasData'
 import { CanvasEvent } from './event/CanvasEvent'
 import { Keydown } from './event/Keydown'
+import { initializePage } from '../dataset/enum/Editor'
 
 export default class Editor {
   private initialData: any
@@ -158,9 +159,16 @@ export default class Editor {
     return this.pageNumber
   }
   //绘制坐标更新
-  public getDrawCoordX(drawCoordX: number) {
-    console.log('绘制坐标X', drawCoordX)
-    this.drawCoordX = drawCoordX
+  public getDrawCoordX(drawCoordX: number, clientHeight: number) {
+    const size: Size = this.getSize(),
+      height: number = size.getHeight()
+    if (this.drawCoordX + height * (initializePage.initializePages - 1) < drawCoordX + clientHeight) {
+      this.drawCoordX = drawCoordX
+      this.drawPage()
+      console.log('绘制坐标更新', this.drawCoordX)
+    } else if (drawCoordX < this.drawCoordX) {
+      this.drawCoordX = drawCoordX
+    }
   }
   // 对应节点的样式字符串
   public getFontStr(el: IElement): string {
