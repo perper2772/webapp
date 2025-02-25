@@ -135,7 +135,6 @@ export class ComputeRowList {
     let { innerWidth, elementList, rowList = [] } = payload,
       currentData: IElement = {}, // 当前需要处理的数据
       TemplateData: IElement = {} // 模板数据
-
     // 如果没有处理的数据，则直接返回
     if (!elementList || elementList.length <= 0) return
 
