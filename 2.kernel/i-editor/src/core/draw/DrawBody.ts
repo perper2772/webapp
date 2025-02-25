@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-25 10:14:43
+ * @LastEditTime: 2025-02-25 10:35:25
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -38,11 +38,8 @@ export class DrawBody {
       currentPage: number = 0,
       ctxCanvasList: any = this.editor.getCtxCanvas(), //
       option: IEditorOption = this.editor.getSize().getScaleEditorOption(), // 获取缩放比例
-      getHeight: number = this.editor.getSize().getHeight(), // 获取缩放比例
-      // marginTop: number | undefined = option.currentPaper!.margin!.marginTop,
-      // marginBottom: number | undefined = option.currentPaper!.margin!.marginBottom,
-      renderHeight: number = position.minTopBottomMargin + position.headerHeight, // 当前高度,初始化 绘制的Y轴位置 上边框+页眉高度
-      renderHeights: number = position.minTopBottomMargin + position.headerHeight, // 当前高度,初始化 绘制的Y轴位置 上边框+页眉高度
+      renderHeight: number = position.minTopBottomMargin + position.headerHeight, //绘画总高度,初始化 绘制的Y轴位置 上边框+页眉高度
+      renderHeights: number = position.minTopBottomMargin + position.headerHeight, // 初始化每页高度
       //换页数据
       distanceHeight: number =
         position.footerHeight +
@@ -54,24 +51,30 @@ export class DrawBody {
       PageHeight: number = this.editor.getSize().getHeight() + option.pageGap!, // 一页高度 ---页尾高度 + 下边框 +间隔高度+上边框+页眉高度 + 正文高度
       offsetX: number = position.offsetX, //
       ctx: CanvasRenderingContext2D = ctxCanvasList[currentPage]
+    //循环每行数据
     for (let index = 0; index < rowList.length; index++) {
+      // 计算数据是否换页
       if (pageFeedHeight > renderHeights + rowList[index].height + rowList[index].ascent) {
-        renderHeights += rowList[index].height > 0 ? rowList[index].height + rowList[index].ascent : 0 // 绘制高度
-        renderHeight += rowList[index].height > 0 ? rowList[index].height + rowList[index].ascent : 0 // 绘制高度
+        renderHeights += rowList[index].height > 0 ? rowList[index].height + rowList[index].ascent : 0 // 累计总高度
+        renderHeight += rowList[index].height > 0 ? rowList[index].height + rowList[index].ascent : 0 // 累计当前高度
       } else {
+        //累加总高度
         renderHeights +=
           distanceHeight +
           (pageFeedHeight - renderHeights) +
           (rowList[index].height > 0 ? rowList[index].height + rowList[index].ascent : 0)
+        //累加换页高度
         pageFeedHeight += PageHeight
+        //换页
         currentPage++
+        //每页绘画节点初始
         renderHeight = position.minTopBottomMargin + position.headerHeight
         if (!ctxCanvasList[currentPage]) {
           this.editor.createCanvas()
         }
         ctx = ctxCanvasList[currentPage]
       }
-      if (drawCoordX <= renderHeights && renderHeights < drawCoordX + getHeight * initializePage.initializePages) {
+      if (drawCoordX <= renderHeights && renderHeights < drawCoordX + PageHeight * initializePage.initializePages) {
         this.draw.render({ ctx, renderHeight, rowList: rowList[index], renderWidth: offsetX })
       } else {
         break

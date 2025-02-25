@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-25 10:16:25
+ * @LastEditTime: 2025-02-25 10:29:06
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -78,7 +78,7 @@ export default class Editor {
     this.computePage = new ComputePage(this) // 计算有多少页
 
     this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
-    this.createCanvas() // 创建画布
+    // this.createCanvas() // 创建画布
 
     this.drawBody = new DrawBody(this) // 绘制正文
     this.drawHeadFooter = new DrawHeadFooter(this) // 绘制页眉页脚
@@ -241,7 +241,7 @@ export default class Editor {
    * 页面绘制
    */
   public drawPage() {
-    this.drawHeadFooter.render()
+    // this.drawHeadFooter.render()
     this.drawBody.render({ rowList: this.elementList.body!.rowList, drawCoordX: this.drawCoordX })
   }
 
