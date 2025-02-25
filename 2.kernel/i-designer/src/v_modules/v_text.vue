@@ -27,7 +27,7 @@
       }
 
       watchEffect(() => {
-        if (props.module.options.event.effect) {
+        if (props.module.options.event?.effect) {
           new Function('model', props.module.options.event.effect)(model.value)
         }
       })
