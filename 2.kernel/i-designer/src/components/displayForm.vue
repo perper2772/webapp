@@ -7,9 +7,9 @@
     </template>
     <template #pageFooter>
       <div style="margin: 12px 0; text-align: center; width: 100%">
-        <el-button type="primary" :loading="state.loading" @click="saveData">保存</el-button>
-        <el-button type="primary" @click="print">打印</el-button>
-        <el-button type="primary" @click="print('pdf')">导出PDF</el-button>
+        <el-button v-if="saveBtn" type="primary" :loading="state.loading" @click="saveData">保存</el-button>
+        <el-button v-if="printBtn" type="primary" @click="print">打印</el-button>
+        <el-button v-if="printPdfBtn" type="primary" @click="print('pdf')">导出PDF</el-button>
       </div>
     </template>
   </v-main>
@@ -62,6 +62,18 @@
     modelValue: {
       type: Object,
       default: () => ({}),
+    },
+    saveBtn: {
+      type: Boolean,
+      default: () => true,
+    },
+    printBtn: {
+      type: Boolean,
+      default: () => true,
+    },
+    printPdfBtn: {
+      type: Boolean,
+      default: () => true,
     },
   })
 
