@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-25 16:03:28
+ * @LastEditTime: 2025-02-25 16:06:34
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawBody.ts
  * @Description: 绘制信息
  */
@@ -12,7 +12,6 @@ import { TableDraw } from './TableDraw'
 import { Draw } from './Draw'
 import { DrawHeadFooter } from './DrawHeadFooter'
 import { IEditorOption } from '../../interface/IEditor'
-import { nextTick } from 'process'
 import { initializePage } from '../../dataset/enum/Editor'
 import { ElementType } from '../../dataset/enum/ElementType'
 
@@ -60,6 +59,10 @@ export class DrawBody {
       offsetX: number = this.position.offsetX, // 画布偏移量
       ctx: CanvasRenderingContext2D = ctxCanvasList[currentPage], // 当前画布
       preloadHeight: number = drawCoordX + PageHeight * initializePage.initializePages // 预加载高度
+
+    // 第一次进来开始绘制第一页的页眉和页脚
+    if (drawCoordX == 0) this.drawHeadFooter.render(ctx, currentPage)
+
     //循环每行数据
     for (let index = 0; index < rowList.length; index++) {
       // 计算数据是否换页
@@ -83,12 +86,14 @@ export class DrawBody {
             this.editor.createCanvas(currentPage)
           }
           ctx = ctxCanvasList[currentPage]
+          if (drawCoordX < renderHeights) {
+            this.drawHeadFooter.render(ctx, currentPage)
+          }
         } else {
           break
         }
       }
       if (drawCoordX < renderHeights && renderHeights < preloadHeight) {
-        this.drawHeadFooter.render(ctx)
         this.draw.render({ ctx, renderHeight, rowList: rowList[index], renderWidth: offsetX })
       }
     }
