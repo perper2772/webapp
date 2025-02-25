@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-24 17:32:11
+ * @LastEditors: actor
+ * @LastEditTime: 2025-02-25 10:35:37
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -238,11 +238,11 @@
     background-color: var(--lightGray);
     margin: 0 auto;
     overflow: auto;
-    // .canvas-container {
-    //   canvas {
-    //     box-shadow: 0 0 0 1px var(--mediumgray);
-    //   }
-    // }
+    .canvas-container {
+      canvas {
+        box-shadow: 0 0 0 1px var(--mediumgray);
+      }
+    }
   }
   .fullScreen {
     position: fixed;

@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-25 11:00:12
+ * @LastEditTime: 2025-02-25 12:03:25
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\enum\Editor.ts
  * @Description: 枚举editor相关常量
  */
@@ -35,9 +35,11 @@ export enum PaperDirection {
 export enum PaperMinMarin {
   MARGIN = 3, // 最小边界值8mm
 }
+
 export enum initializePage {
-  initializePages = 4, // 滚动加载
+  initializePages = 5, // 初始加载页数
 }
+
 // 纸张模式
 // export enum PageMode {
 //   PAGING = 'paging', // 分页模式

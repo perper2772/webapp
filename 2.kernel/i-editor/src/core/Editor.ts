@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-25 11:41:27
+ * @LastEditTime: 2025-02-25 12:03:13
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -79,7 +79,7 @@ export default class Editor {
     this.computePage = new ComputePage(this) // 计算有多少页
 
     this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
-    // this.createCanvas() // 创建画布
+    this.createCanvas(0) // 创建第一个画布
 
     this.drawBody = new DrawBody(this) // 绘制正文
     this.drawHeadFooter = new DrawHeadFooter(this) // 绘制页眉页脚
@@ -205,7 +205,7 @@ export default class Editor {
   /**
    * 创建cnavas画布
    */
-  public createCanvas() {
+  public createCanvas(pageNo: number) {
     const size: Size = this.getSize(),
       width: number = size.getWidth(),
       height: number = size.getHeight(),
@@ -221,12 +221,8 @@ export default class Editor {
     canvas.style.backgroundColor = '#fff'
     canvas.style.cursor = 'text'
     canvas.style.display = 'block'
-    // canvas.setAttribute('page', String())
+    canvas.setAttribute('page', String(pageNo + 1))
     this.container!.appendChild(canvas)
-
-    if (this.getPageCanvas() == null) {
-      this.container!.appendChild(canvas)
-    }
 
     // 设置调整分辨率下canvas的宽度
     const dpr = size.getPagePixelRatio()
@@ -240,7 +236,6 @@ export default class Editor {
     // 缓存上下文
     // this.pageCanvas = canvas
     // this.ctxCanvas = ctx
-    // 缓存上下文
     this.pageCanvasList!.push(canvas)
     this.ctxCanvasList!.push(ctx)
   }
@@ -311,7 +306,7 @@ export default class Editor {
       if (isComputeRowAndPage) {
         this.pageNumber = this.getComputePage().computedPageNumber()
       }
-      this.createCanvas()
+      // this.createCanvas()
     }
 
     // 绘制页面

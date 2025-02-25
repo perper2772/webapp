@@ -3,13 +3,14 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-25 11:44:05
- * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
+ * @LastEditTime: 2025-02-25 12:02:48
+ * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawBody.ts
  * @Description: 绘制信息
  */
 import Editor from '../Editor'
 import { TableDraw } from './TableDraw'
 import { Draw } from './Draw'
+import { DrawHeadFooter } from './DrawHeadFooter'
 import { IEditorOption } from '../../interface/IEditor'
 import { nextTick } from 'process'
 import { initializePage } from '../../dataset/enum/Editor'
@@ -17,9 +18,11 @@ import { initializePage } from '../../dataset/enum/Editor'
 export class DrawBody {
   private editor: Editor
   private draw: Draw
+  private drawHeadFooter: DrawHeadFooter
   constructor(editor: Editor) {
     this.editor = editor
-    this.draw = new Draw(this.editor) // 绘制文字信息
+    this.draw = new Draw(this.editor) // 绘制元素
+    this.drawHeadFooter = new DrawHeadFooter(this.editor) // 绘制页眉页脚
   }
 
   /**
@@ -72,7 +75,7 @@ export class DrawBody {
           //每页绘画节点初始
           renderHeight = position.minTopBottomMargin + position.headerHeight
           if (!ctxCanvasList[currentPage]) {
-            this.editor.createCanvas()
+            this.editor.createCanvas(currentPage)
           }
           ctx = ctxCanvasList[currentPage]
         }
@@ -82,6 +85,7 @@ export class DrawBody {
       console.log('总绘画:', preloadHeight)
 
       if (drawCoordX < renderHeights && renderHeights < preloadHeight) {
+        this.drawHeadFooter.render(ctx)
         this.draw.render({ ctx, renderHeight, rowList: rowList[index], renderWidth: offsetX })
       } else {
         break
