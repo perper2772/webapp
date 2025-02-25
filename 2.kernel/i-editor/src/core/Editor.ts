@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-24 16:25:42
+ * @LastEditTime: 2025-02-25 10:16:25
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -29,8 +29,10 @@ export default class Editor {
   private initialData: any
   private container: HTMLElement
   private editorOption: IEditorOption
-  private pageCanvas: HTMLCanvasElement | null
-  private ctxCanvas: CanvasRenderingContext2D | null
+  // private pageCanvas: HTMLCanvasElement | null
+  // private ctxCanvas: CanvasRenderingContext2D | null
+  private pageCanvasList: HTMLCanvasElement[]
+  private ctxCanvasList: CanvasRenderingContext2D[]
   private pageNumber: number
   private size: Size
   private elementList: IElementList
@@ -63,8 +65,10 @@ export default class Editor {
     this.initialData = initialData // 初始数据
     this.container = container // 加载canvas画布的容器
     this.editorOption = data.editorOption! // canvas编辑器的配置项
-    this.pageCanvas = null // canvas画布
-    this.ctxCanvas = null // canvas画布上下文对象
+    // this.pageCanvas = null // canvas画布
+    // this.ctxCanvas = null // canvas画布上下文对象
+    this.pageCanvasList = [] // 所有canvas画布元素列表
+    this.ctxCanvasList = [] // canvas画布上下文对象列表
     this.pageNumber = 0 // 页数
     this.size = new Size(this) // 获取设置配置的所有大小对应的数值
     this.computeElment = new ComputeElment(this) // 计算测量的元素
@@ -122,12 +126,12 @@ export default class Editor {
     return this.size
   }
   // canvas页面
-  public getPageCanvas(): HTMLCanvasElement | null {
-    return this.pageCanvas
+  public getPageCanvas(): HTMLCanvasElement[] {
+    return this.pageCanvasList
   }
   // canvas的getContext('2d')
-  public getCtxCanvas(): CanvasRenderingContext2D | null {
-    return this.ctxCanvas
+  public getCtxCanvas(): CanvasRenderingContext2D[] {
+    return this.ctxCanvasList
   }
   // 计算测量元素
   public getComputeElment(): ComputeElment {
@@ -198,18 +202,19 @@ export default class Editor {
       width: number = size.getWidth(),
       height: number = size.getHeight(),
       pageGap: number = size.getScaleEditorOption().pageGap!,
-      pageNumber: number = this.getPageNumber(),
-      canvasHeight: number = (height + pageGap) * pageNumber,
-      canvas: HTMLCanvasElement = !!this.getPageCanvas()
-        ? (this.getPageCanvas() as HTMLCanvasElement)
-        : document.createElement('canvas')
+      // pageNumber: number = this.getPageNumber(),
+      // canvasHeight: number = (height + pageGap),
+      canvas: HTMLCanvasElement = document.createElement('canvas')
 
     // 设置canvas相关属性
     canvas.style.width = `${width}px`
-    canvas.style.height = '100%'
+    canvas.style.height = `${height}px`
+    canvas.style.marginBottom = `${pageGap}px`
     canvas.style.backgroundColor = '#fff'
     canvas.style.cursor = 'text'
     canvas.style.display = 'block'
+    // canvas.setAttribute('page', String())
+    this.container!.appendChild(canvas)
 
     if (this.getPageCanvas() == null) {
       this.container!.appendChild(canvas)
@@ -218,15 +223,18 @@ export default class Editor {
     // 设置调整分辨率下canvas的宽度
     const dpr = size.getPagePixelRatio()
     canvas.width = width * dpr
-    canvas.height = canvasHeight * dpr
+    canvas.height = height * dpr
 
     // 初始化上下文配置
     const ctx: CanvasRenderingContext2D = canvas.getContext('2d')!
     this.setInitPageContext(ctx)
 
     // 缓存上下文
-    this.pageCanvas = canvas
-    this.ctxCanvas = ctx
+    // this.pageCanvas = canvas
+    // this.ctxCanvas = ctx
+    // 缓存上下文
+    this.pageCanvasList!.push(canvas)
+    this.ctxCanvasList!.push(ctx)
   }
 
   /**
@@ -234,7 +242,7 @@ export default class Editor {
    */
   public drawPage() {
     this.drawHeadFooter.render()
-    this.drawBody.render({ ctx: this.ctxCanvas, rowList: this.elementList.body!.rowList })
+    this.drawBody.render({ rowList: this.elementList.body!.rowList, drawCoordX: this.drawCoordX })
   }
 
   /**

@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-24 16:30:49
+ * @LastEditTime: 2025-02-25 10:14:43
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -11,6 +11,8 @@ import Editor from '../Editor'
 import { TableDraw } from './TableDraw'
 import { Draw } from './Draw'
 import { IEditorOption } from '../../interface/IEditor'
+import { nextTick } from 'process'
+import { initializePage } from '../../dataset/enum/Editor'
 
 export class DrawBody {
   private editor: Editor
@@ -31,12 +33,16 @@ export class DrawBody {
   public render(payload: any) {
     // innerWidth 可绘制区宽度
     //position //眉，正文，页脚 开始绘制的起点位置
-    let { ctx, rowList } = payload,
+    let { rowList, drawCoordX } = payload,
       position: any = this.editor.getPosition().startPosition(), //
+      currentPage: number = 0,
+      ctxCanvasList: any = this.editor.getCtxCanvas(), //
       option: IEditorOption = this.editor.getSize().getScaleEditorOption(), // 获取缩放比例
+      getHeight: number = this.editor.getSize().getHeight(), // 获取缩放比例
       // marginTop: number | undefined = option.currentPaper!.margin!.marginTop,
       // marginBottom: number | undefined = option.currentPaper!.margin!.marginBottom,
       renderHeight: number = position.minTopBottomMargin + position.headerHeight, // 当前高度,初始化 绘制的Y轴位置 上边框+页眉高度
+      renderHeights: number = position.minTopBottomMargin + position.headerHeight, // 当前高度,初始化 绘制的Y轴位置 上边框+页眉高度
       //换页数据
       distanceHeight: number =
         position.footerHeight +
@@ -45,23 +51,31 @@ export class DrawBody {
         position.minTopBottomMargin +
         position.headerHeight, //换页后，正文距离正文高度， 页尾+下边距+间隔+上边距+页眉高度
       pageFeedHeight: number = position.minTopBottomMargin + position.headerHeight + position.bodyHeight, //换页高度 每次换页后累加 下一页高度， 上边距+页眉高度+正文高度
-      PageHeight: number =
-        position.footerHeight +
-        position.minTopBottomMargin +
-        option.pageGap +
-        position.minTopBottomMargin +
-        position.headerHeight +
-        position.bodyHeight, // 一页高度 ---页尾高度 + 下边框 +间隔高度+上边框+页眉高度 + 正文高度
-      offsetX: number = position.offsetX //
-
+      PageHeight: number = this.editor.getSize().getHeight() + option.pageGap!, // 一页高度 ---页尾高度 + 下边框 +间隔高度+上边框+页眉高度 + 正文高度
+      offsetX: number = position.offsetX, //
+      ctx: CanvasRenderingContext2D = ctxCanvasList[currentPage]
     for (let index = 0; index < rowList.length; index++) {
-      if (pageFeedHeight > renderHeight + rowList[index].height + rowList[index].ascent) {
+      if (pageFeedHeight > renderHeights + rowList[index].height + rowList[index].ascent) {
+        renderHeights += rowList[index].height > 0 ? rowList[index].height + rowList[index].ascent : 0 // 绘制高度
         renderHeight += rowList[index].height > 0 ? rowList[index].height + rowList[index].ascent : 0 // 绘制高度
       } else {
+        renderHeights +=
+          distanceHeight +
+          (pageFeedHeight - renderHeights) +
+          (rowList[index].height > 0 ? rowList[index].height + rowList[index].ascent : 0)
         pageFeedHeight += PageHeight
-        renderHeight += distanceHeight + (rowList[index].height > 0 ? rowList[index].height + rowList[index].ascent : 0)
+        currentPage++
+        renderHeight = position.minTopBottomMargin + position.headerHeight
+        if (!ctxCanvasList[currentPage]) {
+          this.editor.createCanvas()
+        }
+        ctx = ctxCanvasList[currentPage]
       }
-      this.draw.render({ ctx, renderHeight, rowList: rowList[index], renderWidth: offsetX })
+      if (drawCoordX <= renderHeights && renderHeights < drawCoordX + getHeight * initializePage.initializePages) {
+        this.draw.render({ ctx, renderHeight, rowList: rowList[index], renderWidth: offsetX })
+      } else {
+        break
+      }
     }
   }
 }

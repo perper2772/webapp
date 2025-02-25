@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-01-13 17:06:14
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-02-25 10:15:50
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\enum\Editor.ts
  * @Description: 枚举editor相关常量
  */
@@ -35,7 +35,9 @@ export enum PaperDirection {
 export enum PaperMinMarin {
   MARGIN = 8, // 最小边界值8mm
 }
-
+export enum initializePage {
+  initializePages = 5, // 最小边界值8mm
+}
 // 纸张模式
 // export enum PageMode {
 //   PAGING = 'paging', // 分页模式
