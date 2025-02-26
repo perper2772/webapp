@@ -247,8 +247,11 @@
         () => props.select,
         (val) => {
           data.value = val
-          if (props.select && typeof props.select.modulePath === 'string') {
-            const fileName = props.select.modulePath?.split('.') || []
+          if (
+            (props.select && typeof props.select.modulePath === 'string') ||
+            (props.select && props.select.type === 'v_dialogue')
+          ) {
+            const fileName = props.select.type === 'v_dialogue' ? ['v_dialogue'] : props.select.modulePath?.split('.') || []
             const path = `../widgetConfig/${fileName[0]}_config.vue`
             // 开发环境直接本地动态引入
             if (import.meta.env.DEV) {

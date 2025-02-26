@@ -14,12 +14,12 @@
   >
     <el-radio
       v-for="item of module.options.remote ? module.options.remoteOptions : module.options.options"
-      :key="item[module.options.props.label]"
-      :value="item[module.options.props.value]"
+      :key="item.value"
+      :value="item.value"
       :style="{
         display: module.options.inline ? 'inline-block' : 'block',
       }"
-      >{{ module.options.showLabel ? item[module.options.props.label] : item[module.options.props.value] }}</el-radio
+      >{{ item.label }}</el-radio
     >
   </el-radio-group>
 </template>

@@ -48,7 +48,7 @@
             <template #item="{ element, index }">
               <div style="display: flex; align-items: center; margin-bottom: 5px">
                 <el-radio :value="element.value" style="margin-right: 0px; margin-bottom: 0">
-                  <el-input style="width: 50%; margin-right: 5px" v-model="element.value" />
+                  key: <el-input style="width: 50%; margin-right: 5px" v-model="element.value" /> label:
                   <el-input style="width: 50%" v-model="element.label" />
                 </el-radio>
                 <SvgIcon style="margin: 0 5px; cursor: move" iconClass="item" className="drag-item" />
@@ -74,13 +74,14 @@
             <template #item="{ element, index }">
               <li style="display: flex; align-items: center; margin-bottom: 5px">
                 <el-checkbox :label="element.value" style="margin-right: 0px; margin-bottom: 0">
+                  key:
                   <el-input
                     :style="{
                       width: module.options.showLabel ? '90px' : '180px',
                     }"
                     v-model="element.value"
                   />
-                  <el-input v-if="module.options.showLabel" v-model="element.label" :style="{ width: '90px' }" />
+                  label: <el-input v-if="module.options.showLabel" v-model="element.label" :style="{ width: '90px' }" />
                 </el-checkbox>
                 <SvgIcon style="margin: 0 5px; cursor: move" iconClass="item" className="drag-item" />
                 <el-button type="primary" circle @click="handleOptionsRemove(index)">
