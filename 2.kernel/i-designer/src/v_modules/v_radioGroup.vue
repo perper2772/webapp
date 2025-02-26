@@ -41,7 +41,7 @@
     setup(props, context) {
       const { proxy } = getCurrentInstance()
       const _this = proxy
-      const model = inject('formModel', {})
+      const formModel = inject('formModel', {})
 
       const focus = () => {
         eval(_this.module.options.event['focus'])
@@ -52,14 +52,14 @@
       // }
       const change = () => {
         const code = `${_this.module.options.event['change']} `
-        new Function('model', code)(model.value)
+        new Function('model', code)(props.model)
       }
       const blur = () => {
         eval(_this.module.options.event['blur'])
       }
       watchEffect(() => {
         if (props.module.options.event?.effect) {
-          new Function('model', props.module.options.event.effect)(model.value)
+          new Function('model', props.module.options.event.effect)(props.model)
         }
       })
       return {

@@ -1,5 +1,5 @@
 <template>
-  <div class="widget-form-container">
+  <div class="widget-form-container" @click.stop="handleDialogueClick">
     <h2>弹出框</h2>
     <Draggable
       class="widget-form-list"
@@ -31,7 +31,7 @@
           :align="element.options.align"
           class="widget-col widget-view"
           :class="{ active: widgetFormSelect?.key === element.key }"
-          @click="handleItemClick(element)"
+          @click.stop="handleItemClick(element)"
         >
           <template v-for="(col, colIndex) of element.columns" :key="colIndex">
             <Draggable
@@ -51,6 +51,7 @@
                     v-if="element.key"
                     :key="element.key"
                     :element="element"
+                    :model="model"
                     :list="list"
                     :selectWidget="widgetFormSelect"
                     @click.stop="handleItemClick(element)"
@@ -79,7 +80,7 @@
               :gutter="element.options.gutter ?? 0"
               :justify="element.options.justify"
               :align="element.options.align"
-              @click="handleItemClick(element)"
+              @click.stop="handleItemClick(element)"
             >
               <el-col v-for="(col, colIndex) of element.columns" :key="colIndex" :span="col.span ?? 0">
                 <Draggable
@@ -98,6 +99,7 @@
                       <widgetFormItem
                         v-if="element.key"
                         :key="element.key"
+                        :model="model"
                         :element="element"
                         :list="list"
                         :selectWidget="widgetFormSelect"
@@ -122,9 +124,10 @@
               v-if="element.key"
               :key="element.key"
               :list="list"
+              :model="model"
               :element="element"
               :selectWidget="widgetFormSelect"
-              @click="handleItemClick(element)"
+              @click.stop="handleItemClick(element)"
               @copy="handleCopyClick(index, list)"
               @delete="handleDeleteClick(index, list)"
             />
@@ -179,7 +182,7 @@
   }
 
   export default defineComponent({
-    name: 'widgetForm',
+    name: 'dilagueModule',
     components: {
       SvgIcon,
       Draggable,
@@ -196,8 +199,11 @@
       list: {
         type: Array as PropType<any[]>,
       },
+      model: {
+        type: Object as PropType<any>,
+      },
     },
-    emits: ['update:list', 'update:widgetFormSelect'],
+    emits: ['update:list', 'update:widgetFormSelect', 'selectModule'],
     setup(props, context) {
       const handleItemClick = (row: any) => {
         context.emit('update:widgetFormSelect', row)
@@ -334,6 +340,10 @@
         context.emit('update:widgetFormSelect', row.columns[index].list[newIndex])
       }
 
+      const handleDialogueClick = () => {
+        context.emit('selectModule')
+      }
+
       return {
         handleItemClick,
         handleCopyClick,
@@ -343,6 +353,7 @@
         positionMoveAdd,
         positionMoveStart,
         positionMoveEnd,
+        handleDialogueClick,
       }
     },
   })

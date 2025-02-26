@@ -66,7 +66,7 @@
   const state = reactive({
     activeIndex: 0,
     eventName: 'main',
-    settconfig: [{ type: 'v_dialogue', label: '弹出框', options: {} }],
+    settconfig: [{ type: 'v_dialogue', form: {}, label: '弹出框', options: {} }],
   })
 
   const moduleList = computed(() => props.widgetForm.list.filter((item) => item.type === 'v_dialogue'))

@@ -42,8 +42,11 @@
               <dilagueModule
                 v-if="activeModule.type === 'v_dialogue'"
                 ref="dilagueModuleRef"
-                v-model:list="widgetForm.list[activeDialogueIndex].list"
+                :model="activeModule.form"
+                v-model:list="activeModule.list"
                 v-model:widgetFormSelect="widgetFormSelect"
+                @selectModule="selectModule"
+                :class="{ 'widget-module-active': widgetFormSelect?.model === activeModule.model }"
               />
             </el-main>
           </el-main>
@@ -219,7 +222,7 @@
         jsonEg: JSON.stringify(widgetForm, null, 2),
         form: {},
         activeBar: 'components',
-        activeModule: { type: 'main', model: '' },
+        activeModule: { form: {}, list: [], type: 'main', model: '' },
         activeDialogueIndex: 0,
       })
 
@@ -288,11 +291,15 @@
 
       const clear = () => handleClearable()
 
-      const changeModule = (item) => {
-        state.activeModule = item
+      // 设置弹框模块为选中状态
+      const selectModule = () => {
+        const index = state.widgetForm.list.findIndex((it: any) => it.model === state.activeModule.model)
+        state.widgetFormSelect = state.widgetForm.list[index]
+      }
 
+      const changeModule = (item) => {
+        state.activeModule = { form: {}, ...item }
         state.activeDialogueIndex = state.widgetForm.list.findIndex((it: any) => it.model === item.model)
-        console.log(`output->state.activeDialogueIndex`, state.activeDialogueIndex)
       }
 
       // 组件
@@ -316,7 +323,6 @@
 
       return {
         ...toRefs(state),
-
         handleUploadJson,
         handleCopyClick,
         handleGetData,
@@ -333,6 +339,7 @@
         advanceComponents,
         layoutComponents,
         siderBar,
+        selectModule,
       }
     },
   })

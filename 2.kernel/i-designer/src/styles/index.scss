@@ -405,6 +405,10 @@
   }
 
 
+  .widget-module-active {
+    border: 2px solid var(--theme-color);
+  }
+
   .dialgoue-module {
     width: calc(100% - 16px);
     height: calc(100% - 28px);
