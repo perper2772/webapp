@@ -236,7 +236,8 @@ export const basicComponents = [
     options: {
       defaultValue: '',
       width: '',
-      inline: true,
+      layoutDirection: 'horizontal',
+      // inline: true,
       remote: false,
       showLabel: false,
       remoteFunc: null,

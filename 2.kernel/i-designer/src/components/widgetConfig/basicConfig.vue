@@ -129,6 +129,13 @@
     </el-radio-group>
   </el-form-item>
 
+  <el-form-item label="单选框选项排列方向" v-if="hasKey('layoutDirection')">
+    <el-radio-group v-model="module.options.layoutDirection">
+      <el-radio label="horizontal">横向排列</el-radio>
+      <el-radio label="vertical">纵向排列</el-radio>
+    </el-radio-group>
+  </el-form-item>
+
   <el-form-item label="是否多选" v-if="hasKey('multiple')">
     <el-switch v-model="module.options.multiple" @change="handleSelectModeChange" />
   </el-form-item>
