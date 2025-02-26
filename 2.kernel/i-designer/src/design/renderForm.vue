@@ -8,6 +8,7 @@
         :gutter="element.options.gutter ?? 0"
         :justify="element.options.justify"
         :align="element.options.align"
+        :style="computedStyles(element)"
       >
         <el-col v-for="(col, colIndex) of element.columns" :key="colIndex" :span="col.span ?? 0">
           <generateFormItem
@@ -44,7 +45,7 @@
 </template>
 
 <script setup lang="ts">
-  import { ref } from 'vue'
+  import { ref, computed } from 'vue'
   import generateFormItem from './generateFormItem.vue'
   defineOptions({ name: 'renderForm' })
 
@@ -115,5 +116,18 @@
       top: options.top,
       left: options.left,
     }
+  }
+
+  const computedStyles = (element) => {
+    const customStyle =
+      element.options.style &&
+      element.options.style.split(';').reduce((acc, style) => {
+        const [key, value] = style.split(':').map((s) => s.trim())
+        if (key && value) {
+          acc[key] = value
+        }
+        return acc
+      }, {})
+    return customStyle
   }
 </script>

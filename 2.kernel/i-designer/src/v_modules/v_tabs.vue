@@ -29,6 +29,7 @@
               <widgetFormItem
                 :key="element.key"
                 :element="element"
+                :model="model"
                 :selectWidget="widgetFormSelect"
                 @click.stop="handleItemClick(element)"
                 @delete="handleDeleteClick(index, column.list)"
@@ -51,6 +52,9 @@
     module: {
       type: Object,
       default: null,
+    },
+    model: {
+      type: Object,
     },
   })
 

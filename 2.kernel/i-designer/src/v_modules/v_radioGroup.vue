@@ -1,6 +1,6 @@
 <template>
   <el-radio-group
-    v-model="module.options.defaultValue"
+    v-model="model[module.model]"
     :placeholder="module.options.placeholder"
     :style="{
       display: 'flex',
@@ -33,12 +33,15 @@
         type: Object,
         default: null,
       },
+      model: {
+        type: Object,
+      },
     },
     components: {},
     setup(props, context) {
       const { proxy } = getCurrentInstance()
       const _this = proxy
-      const model = inject('model', {})
+      const model = inject('formModel', {})
 
       const focus = () => {
         eval(_this.module.options.event['focus'])

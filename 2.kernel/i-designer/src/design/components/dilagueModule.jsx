@@ -1,7 +1,7 @@
 export default {
   render() {
     ;<>
-      <div>h</div>
+      <div>h</div>fff
     </>
   },
 }

@@ -1,6 +1,6 @@
 <template>
   <el-input
-    v-model="module.options.defaultValue"
+    v-model="model[module.model]"
     :type="module.type"
     :placeholder="module.options.placeholder"
     :style="{ width: module.options.width, ...styles }"
@@ -22,7 +22,7 @@
 </template>
 
 <script>
-  import { computed, defineComponent, getCurrentInstance } from 'vue'
+  import { computed, defineComponent, getCurrentInstance, inject } from 'vue'
   export default defineComponent({
     name: 'v_input',
     props: {
@@ -30,11 +30,15 @@
         type: Object,
         default: null,
       },
+      model: {
+        type: Object,
+      },
     },
     components: {},
     setup(props, context) {
       const { proxy } = getCurrentInstance()
       const _this = proxy
+      const formModel = inject('formModel', {})
 
       const focus = () => {
         const event = '11111111111'
@@ -71,6 +75,7 @@
         change,
         blur,
         styles,
+        formModel,
         // ...toRefs(state),
       }
     },

@@ -1,6 +1,6 @@
 <template>
   <el-checkbox-group
-    v-model="module.options.defaultValue"
+    v-model="model[module.model]"
     :style="{ width: module.options.width }"
     :disabled="module.options.disabled"
     @focus="focus"
@@ -21,7 +21,7 @@
 </template>
 
 <script>
-  import { defineComponent, getCurrentInstance } from 'vue'
+  import { defineComponent, getCurrentInstance, inject } from 'vue'
   import merge from 'deepmerge'
   export default defineComponent({
     name: 'v_checkboxGroup',
@@ -29,6 +29,9 @@
       module: {
         type: Object,
         default: null,
+      },
+      model: {
+        type: Object,
       },
     },
     components: {},

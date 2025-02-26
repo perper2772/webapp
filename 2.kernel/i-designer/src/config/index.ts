@@ -595,6 +595,7 @@ export const basicComponents = [
           list: [],
         },
       ],
+      eventList: {},
     },
   },
   {
@@ -610,7 +611,6 @@ export const basicComponents = [
         enable: false,
       },
       event: {},
-
       eventList: [{ type: 'click', params: '' }],
     },
   },
@@ -701,6 +701,7 @@ export const layoutComponents = [
       gutter: 0,
       justify: 'start',
       align: 'top',
+      style: '',
     },
   },
   {

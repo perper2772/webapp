@@ -14,7 +14,7 @@
     </el-form>
 
     <v-window v-model="dialogueConfig.visible" :title="dialogueConfig.name" :width="800" height="80vh">
-      <renderForm :widgetForm="dialogueConfig" :model="formModel" :disabled="disabled" />
+      <renderForm :widgetForm="dialogueConfig" :model="dialogueConfig.form" :disabled="disabled" />
     </v-window>
   </div>
 </template>
@@ -68,6 +68,25 @@
         },
       })
 
+      const formatModel = (list: any[]) => {
+        const baseModel = {} as any
+
+        for (let index = 0; index < list.length; index++) {
+          const model = list[index].model
+          if (!model) return
+
+          if (list[index].type === 'grid') {
+            baseModel[model] = formatModel(list[index].columns)
+          } else if (list[index].type === 'v_dialogue') {
+            baseModel[model] = formatModel(list[index].list)
+          } else {
+            baseModel[model] = list[index].options?.defaultValue || ''
+          }
+        }
+
+        return baseModel
+      }
+
       const generateModel = (list: any[]) => {
         for (let index = 0; index < list.length; index++) {
           const model = list[index].model
@@ -75,6 +94,8 @@
 
           if (list[index].type === 'grid') {
             list[index].columns.forEach((col: any) => generateModel(col.list))
+          } else if (list[index].type === 'v_dialogue') {
+            list[index].form = formatModel(list[index].list)
           } else {
             //   // 将默认值赋给formModel
             //   // 将默认值赋给配置对象
@@ -102,6 +123,7 @@
         list.forEach((item) => {
           if (item.type === 'grid') {
             item.columns.forEach((col: any) => generateOptions(col.list))
+          } else if (item.type === 'tabs') {
           } else {
             if (item.options?.remote && item.options?.remoteFunc) {
               fetch(item.options.remoteFunc)
@@ -193,7 +215,7 @@
       }))
 
       provide('Modules', Modules)
-      provide('model', formModel)
+      provide('formModel', formModel)
       provide('$api', $api.value)
 
       const patchValue = (model: any, value: any) => {
