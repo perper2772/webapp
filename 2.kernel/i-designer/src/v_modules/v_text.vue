@@ -1,5 +1,5 @@
 <template>
-  <span @click="clickEvt" :style="{ width: module.options.width, ...styles }">{{ module.options.defaultValue }}</span>
+  <span @click="clickEvt" :style="{ width: module.options.width, ...styles }">{{ model[module.model] }}</span>
 </template>
 
 <script>
@@ -10,6 +10,9 @@
       module: {
         type: Object,
         default: null,
+      },
+      model: {
+        type: Object,
       },
     },
     components: {},
@@ -28,7 +31,7 @@
 
       watchEffect(() => {
         if (props.module.options.event?.effect) {
-          new Function('model', props.module.options.event.effect)(formModel.value)
+          new Function('model', props.module.options.event.effect)(props.model)
         }
       })
 
