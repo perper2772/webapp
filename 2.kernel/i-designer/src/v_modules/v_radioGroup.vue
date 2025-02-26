@@ -2,7 +2,11 @@
   <el-radio-group
     v-model="model[module.model]"
     :placeholder="module.options.placeholder"
-    :style="{ width: module.options.width }"
+    :style="{
+      display: 'flex',
+      flexDirection: module.options.layoutDirection === 'vertical' ? 'column' : 'row',
+      alignItems: 'flex-start',
+    }"
     :disabled="module.options.disabled"
     @focus="focus"
     @change="change"
