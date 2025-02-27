@@ -46,7 +46,7 @@
 <script setup>
   import { computed, reactive } from 'vue'
   import { guid } from '@e-hit/shared--utils'
-  import { widgetForm } from '../../config'
+  import { basicDialogue } from '../../config'
 
   // 接收父组件传来的方法
   const props = defineProps({
@@ -61,21 +61,26 @@
     widgetForm: {
       type: Object,
     },
+    activeModule: {
+      type: Object,
+    },
   })
 
   const state = reactive({
     activeIndex: 0,
     eventName: 'main',
-    settconfig: [{ type: 'v_dialogue', form: {}, label: '弹出框', options: {} }],
+    settconfig: [basicDialogue()],
   })
 
   const moduleList = computed(() => props.widgetForm.list.filter((item) => item.type === 'v_dialogue'))
 
+  // 设置默认选中模块
+  state.eventName = props.activeModule.model || 'main'
+
   const emit = defineEmits(['update:modelValue', 'changeModule'])
 
-  const handleCommand = (command) => {
-    props.widgetForm.list.push({ ...command, list: [], model: guid(18) })
-    console.log(`output->`, props.widgetForm.list)
+  const handleCommand = () => {
+    props.widgetForm.list.push({ ...basicDialogue(), model: guid(18) })
   }
 
   const handleClick = (item) => {

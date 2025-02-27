@@ -131,6 +131,23 @@ export const widgetForm: WidgetForm = {
   },
 }
 
+// 基础弹框数据
+export const basicDialogue = () => {
+  return {
+    type: 'v_dialogue',
+    form: {},
+    label: '弹出框',
+    list: [],
+    options: {
+      width: '50%',
+      eventList: [
+        { type: 'beforeClose', function: '', params: 'formModel, model', description: '关闭弹框前触发' },
+        { type: 'beforeOpen', function: '', params: 'formModel, model', description: '打开弹框前触发' },
+      ],
+    },
+  }
+}
+
 export const basicComponents = [
   {
     label: '单行文本',

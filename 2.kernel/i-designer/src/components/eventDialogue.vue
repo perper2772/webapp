@@ -162,9 +162,10 @@
   }
 
   const eventInt = () => {
-    Object.keys(props.module.options.event).forEach((item) => {
-      state.settconfig.push({ function: props.module.options.event[item], type: item })
-    })
+    props.module.options.event &&
+      Object.keys(props.module.options.event).forEach((item) => {
+        state.settconfig.push({ function: props.module.options.event[item], type: item })
+      })
 
     if (state.settconfig.length > 0) {
       state.activeIndex = 0
