@@ -102,7 +102,6 @@
 
 <script lang="ts">
   import { defineComponent, getCurrentInstance, ref, computed, toRefs, reactive } from 'vue'
-  import merge from 'deepmerge'
   import Draggable from 'vuedraggable'
   import SvgIcon from '../components/SvgIcon.vue'
 

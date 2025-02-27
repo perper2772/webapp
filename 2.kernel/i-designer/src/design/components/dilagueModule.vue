@@ -2,7 +2,7 @@
   <div class="widget-form-container" @click.stop="handleDialogueClick">
     <h2>弹出框</h2>
     <Draggable
-      class="widget-form-list"
+      class="widget-form-list dilagueModule-list"
       item-key="key"
       ghostClass="ghost"
       handle=".drag-widget"

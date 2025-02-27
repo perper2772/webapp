@@ -166,10 +166,14 @@
     right: 0;
     bottom: 0;
 
+    .widget-formref {
+      height: 96%;
+    }
+
     .widget-form-list {
       background: #fff;
       border: 1px dashed #999;
-      min-height: calc(100vh - 65px);
+      min-height: 100%;
       margin: 10px;
 
       .widget-item-container {
@@ -368,6 +372,10 @@
         overflow: hidden;
         padding: 0;
       }
+    }
+
+    .dilagueModule-list {
+      min-height: calc(100% - 60px);
     }
 
     .ghost {

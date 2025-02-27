@@ -1,6 +1,6 @@
 <template>
   <el-date-picker
-    v-model="module.options.defaultValue"
+    v-model="model[module.model]"
     :placeholder="module.options.placeholder"
     :type="module.type"
     :readonly="module.options.readonly"
@@ -17,7 +17,7 @@
 </template>
 
 <script>
-  import { defineComponent, getCurrentInstance } from 'vue'
+  import { defineComponent, getCurrentInstance, inject } from 'vue'
   import merge from 'deepmerge'
   export default defineComponent({
     name: 'v_datePicker',
@@ -25,6 +25,9 @@
       module: {
         type: Object,
         default: null,
+      },
+      model: {
+        type: Object,
       },
     },
     components: {},

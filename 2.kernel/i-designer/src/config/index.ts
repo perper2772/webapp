@@ -139,7 +139,7 @@ export const basicDialogue = () => {
     label: '弹出框',
     list: [],
     options: {
-      width: '50%',
+      floatWidth: '50%',
       eventList: [
         { type: 'beforeClose', function: '', params: 'formModel, model', description: '关闭弹框前触发' },
         { type: 'beforeOpen', function: '', params: 'formModel, model', description: '打开弹框前触发' },

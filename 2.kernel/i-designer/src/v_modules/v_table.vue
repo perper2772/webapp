@@ -1,15 +1,18 @@
 <template>
-  <v-table :columns="module.options.columns" :data="module.options.data" />
+  <v-table :columns="module.options.columns" :data="model[module.model]" />
 </template>
 
 <script>
-  import { defineComponent, getCurrentInstance } from 'vue'
+  import { defineComponent, getCurrentInstance, inject } from 'vue'
   export default defineComponent({
     name: 'v_table',
     props: {
       module: {
         type: Object,
         default: null,
+      },
+      model: {
+        type: Object,
       },
     },
     components: {},

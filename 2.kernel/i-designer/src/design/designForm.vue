@@ -305,6 +305,8 @@
       const changeModule = (item) => {
         state.activeModule = item
         state.activeDialogueIndex = state.widgetForm.list.findIndex((it: any) => it.model === item.model)
+
+        state.widgetFormSelect = item
       }
 
       // 组件
