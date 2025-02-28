@@ -409,6 +409,7 @@ export const basicComponents = [
       max: 5,
       allowHalf: false,
       disabled: false,
+      clearable: true,
       rules,
       style: '',
       eventList: [{ type: 'change', function: '', params: 'model' }],

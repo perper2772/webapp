@@ -4,6 +4,7 @@
     :max="module.options.max"
     :allow-half="module.options.allowHalf"
     :disabled="module.options.disabled"
+    :clearable="module.options.clearable"
     @focus="focus"
     @change="change"
     @blur="blur"
