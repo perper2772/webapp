@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-25 16:06:34
+ * @LastEditTime: 2025-02-28 14:48:43
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawBody.ts
  * @Description: 绘制信息
  */
@@ -14,6 +14,7 @@ import { DrawHeadFooter } from './DrawHeadFooter'
 import { IEditorOption } from '../../interface/IEditor'
 import { initializePage } from '../../dataset/enum/Editor'
 import { ElementType } from '../../dataset/enum/ElementType'
+import { log } from 'console'
 
 export class DrawBody {
   private editor: Editor
@@ -21,10 +22,12 @@ export class DrawBody {
   private drawHeadFooter: DrawHeadFooter
   private option: IEditorOption
   private position: any
+  private tableDraw: TableDraw
   constructor(editor: Editor) {
     this.editor = editor
     this.draw = new Draw(this.editor) // 绘制元素
     this.drawHeadFooter = new DrawHeadFooter(this.editor) // 绘制页眉页脚
+    this.tableDraw = new TableDraw(this.editor) // 绘制页眉页脚
     this.option = this.editor.getSize().getScaleEditorOption() // 获取缩放比例
     this.position = this.editor.getPosition().startPosition() // 获取缩放比例
   }
@@ -65,21 +68,31 @@ export class DrawBody {
 
     //循环每行数据
     for (let index = 0; index < rowList.length; index++) {
+      let rowHeight = rowList[index].height > 0 ? rowList[index].height + rowList[index].ascent : 0
       // 计算数据是否换页
       let whetherTable = rowList[index].elementList.find((item: any) => item.type == ElementType.TABLE)
       if (whetherTable) {
-      } else if (pageFeedHeight > renderHeight + rowList[index].height + rowList[index].ascent) {
-        renderHeights += rowList[index].height > 0 ? rowList[index].height + rowList[index].ascent : 0 // 累计总高度
-        renderHeight += rowList[index].height > 0 ? rowList[index].height + rowList[index].ascent : 0 // 累计当前高度
+        let postPlotData = this.tableHandling({
+          ctxCanvasList,
+          currentPage,
+          renderHeight,
+          rowList: whetherTable,
+          renderWidth: offsetX,
+          pageFeedHeight,
+        })
+        currentPage = postPlotData.currentPage
+        renderHeight = postPlotData.renderHeight
+        ctx = ctxCanvasList[currentPage]
+        // rowList[index].elementLists
+      } else if (pageFeedHeight > renderHeight + rowHeight) {
+        renderHeights += rowHeight // 累计总高度
+        renderHeight += rowHeight // 累计当前高度
       } else {
         if (renderHeights < preloadHeight) {
           renderHeights += pageFeedHeight - renderHeight // 累计总高度 差值
-          renderHeights += distanceHeight + (rowList[index].height > 0 ? rowList[index].height + rowList[index].ascent : 0)
+          renderHeights += distanceHeight + rowHeight
           // 每页绘画节点初始化
-          renderHeight =
-            this.position.minTopBottomMargin +
-            this.position.headerHeight +
-            (rowList[index].height > 0 ? rowList[index].height + rowList[index].ascent : 0)
+          renderHeight = this.position.minTopBottomMargin + this.position.headerHeight + rowHeight
           currentPage++ // 页数自增
           // 创建新的画布
           if (!ctxCanvasList[currentPage]) {
@@ -93,9 +106,107 @@ export class DrawBody {
           break
         }
       }
-      if (drawCoordX < renderHeights && renderHeights < preloadHeight) {
+      if (drawCoordX < renderHeights) {
         this.draw.render({ ctx, renderHeight, rowList: rowList[index], renderWidth: offsetX })
       }
     }
+  }
+
+  /**
+   * 处理表格渲染的函数
+   *
+   * 该函数主要用于处理表格的渲染逻辑它接收一个payload作为参数，其中包含了渲染表格所需的各种数据
+   * 包括canvas上下文列表、当前页码、渲染高度、行列表和渲染宽度这些数据被用于计算和渲染表格
+   *
+   * @param payload 包含表格渲染所需数据的对象
+   * - ctxCanvasList: Canvas上下文列表，用于在表格中绘制图形或文本
+   * - currentPage: 当前页码，用于确定渲染哪一页的表格
+   * - renderHeight: 渲染高度，用于计算表格的布局起始高度
+   * - rowList: 行列表，包含了表格每一行的数据
+   * - renderWidth: 渲染宽度，用于计算表格的布局起始宽度
+   */
+  public tableHandling(payload: any) {
+    // 从payload中解构出所需的数据
+    let { ctxCanvasList, currentPage, renderHeight, rowList, renderWidth, pageFeedHeight } = payload,
+      tableData: any = rowList.trArr, // 获取表格数据
+      currentPages: number = currentPage, //最高的页数
+      page: number = currentPage, //当前页数初始值 0
+      height: number = renderHeight, //当前绘画高度初始值0
+      iMeasurementData: any = {
+        initialHeight: renderHeight,
+        initialWidth: renderWidth,
+        currentPage: currentPage,
+        sumWidth: rowList.metrics.width,
+      }
+    rowList.DrawHeight = []
+    rowList.rows.forEach((col: number) => {
+      rowList.DrawHeight.push({ currentPage: currentPage, renderHeight: renderHeight })
+    })
+    // 打印Canvas上下文列表，用于调试目的
+    for (let a = 0; a < tableData.length; a++) {
+      page = a == 0 ? page : rowList.DrawHeight[a - 1].currentPage //上一行结束的页数   第一页时 为初始化的页码
+      height = a == 0 ? height : rowList.DrawHeight[a - 1].renderHeight //上一行结束的高度  第一页时 为初始化的高度
+      for (let b = 0; b < tableData[a].length; b++) {
+        let colIndex = tableData[a][b].colIndex.split('-')
+        let renderWidths = renderWidth // 获取当前单元格开始绘画宽度
+        //大约1不是第一个单元格
+        if (colIndex[0] > 1) {
+          //计算之前占用宽度
+          for (let index = 0; index < rowList.cols.length; index++) {
+            if (index < colIndex[0] - 1) {
+              renderWidths += rowList.cols[index] //
+            } else {
+              break
+            }
+          }
+        }
+        //传入单元格数据，进行渲染
+        let postPlotData = this.tableDraw.render({
+          ctxCanvasList,
+          currentPage: page,
+          tableData: tableData[a][b],
+          renderHeight: height,
+          renderWidth: renderWidths,
+          pageFeedHeight,
+          Draw: this.draw,
+          DrawBody: this,
+          rowHeight: rowList.rows[a],
+          iMeasurementData,
+        })
+        // 渲染完成，更新表格的度量数据
+        //单元格是否跨行
+        if (tableData[a][b].row) {
+          //是否大于当前页数
+          if (rowList.DrawHeight[a + tableData[a][b].row - 1].currentPage < postPlotData.currentPage) {
+            rowList.DrawHeight[a + tableData[a][b].row - 1].currentPage = postPlotData.currentPage
+            rowList.DrawHeight[a + tableData[a][b].row - 1].renderHeight = postPlotData.renderHeight
+          } else if (rowList.DrawHeight[a + tableData[a][b].row - 1].renderHeight < postPlotData.renderHeight) {
+            //
+            rowList.DrawHeight[a + tableData[a][b].row - 1].renderHeight = postPlotData.renderHeight
+          }
+        } else {
+          if (rowList.DrawHeight[a].currentPage < postPlotData.currentPage) {
+            rowList.DrawHeight[a].currentPage = postPlotData.currentPage
+            rowList.DrawHeight[a].renderHeight = postPlotData.renderHeight
+          } else if (
+            rowList.DrawHeight[a].currentPage == postPlotData.currentPage &&
+            rowList.DrawHeight[a].renderHeight < postPlotData.renderHeight
+          ) {
+            rowList.DrawHeight[a].renderHeight = postPlotData.renderHeight
+          }
+        }
+        //如果当前页码大于 保存页码，则绘画页眉及页脚
+        if (currentPages < postPlotData.currentPage) {
+          this.drawHeadFooter.render(ctxCanvasList[postPlotData.currentPage], postPlotData.currentPage)
+          currentPages = postPlotData.currentPage
+        }
+      }
+    }
+
+    this.tableDraw.tabularLine({ ctxCanvasList, iMeasurementData, rowList, pageFeedHeight })
+    currentPage = rowList.DrawHeight[rowList.DrawHeight.length - 1].currentPage
+    renderHeight = rowList.DrawHeight[rowList.DrawHeight.length - 1].renderHeight
+
+    return { currentPage, renderHeight }
   }
 }
