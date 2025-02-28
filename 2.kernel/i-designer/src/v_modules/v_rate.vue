@@ -1,6 +1,6 @@
 <template>
   <el-rate
-    v-model="module.options.defaultValue"
+    v-model="model[module.model]"
     :max="module.options.max"
     :allow-half="module.options.allowHalf"
     :disabled="module.options.disabled"
@@ -11,7 +11,7 @@
 </template>
 
 <script>
-  import { defineComponent, getCurrentInstance } from 'vue'
+  import { defineComponent, getCurrentInstance, inject } from 'vue'
   import merge from 'deepmerge'
   export default defineComponent({
     name: 'v_rate',
@@ -19,6 +19,9 @@
       module: {
         type: Object,
         default: null,
+      },
+      model: {
+        type: Object,
       },
     },
     components: {},

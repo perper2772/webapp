@@ -19,7 +19,12 @@
               <ComponentGroup title="布局字段" :fields="layoutFields" :list="layoutComponents" />
             </div>
 
-            <Sidermodule v-if="activeBar === 'module'" :widgetForm="widgetForm" @changeModule="changeModule" />
+            <Sidermodule
+              v-if="activeBar === 'module'"
+              :activeModule="activeModule"
+              :widgetForm="widgetForm"
+              @changeModule="changeModule"
+            />
           </el-aside>
           <el-main class="center-container">
             <customHeaderRef
@@ -298,8 +303,10 @@
       }
 
       const changeModule = (item) => {
-        state.activeModule = { form: {}, ...item }
+        state.activeModule = item
         state.activeDialogueIndex = state.widgetForm.list.findIndex((it: any) => it.model === item.model)
+
+        state.widgetFormSelect = item
       }
 
       // 组件

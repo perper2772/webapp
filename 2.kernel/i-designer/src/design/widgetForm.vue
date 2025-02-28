@@ -8,6 +8,7 @@
       :label-position="widgetForm.config.labelPosition"
       :label-width="`${widgetForm.config.labelWidth}px`"
       :hide-required-asterisk="widgetForm.config.hideRequiredAsterisk"
+      class="widget-formref"
     >
       <Draggable
         class="widget-form-list"

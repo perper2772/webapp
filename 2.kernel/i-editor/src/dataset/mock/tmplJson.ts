@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-14 18:25:15
+ * @LastEditors: actor
+ * @LastEditTime: 2025-02-28 11:09:01
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -767,23 +767,31 @@ const elementList = {
 //       },
 //     },
 //   },
-//   json: [
-//     { key: 'name', value: '张三' },
-//     { key: 'age', value: '18' },
-//     { key: 'sex', value: '男' },
-//     {
-//       key: 'chiefComplaint',
-//       value: '经过${chief}治疗, 康复情况：${chief2}, 和正常人无差别',
-//     },
-//     {
-//       key: 'chief',
-//       value: '3个月',
-//     },
-//     {
-//       key: 'chief2',
-//       value: '完全康复',
-//     },
-//   ],
+//   json:{
+//     name:"张三",
+//     age: 18,
+//     sex: '男',
+//     chiefComplaint: '经过${chief}治疗, 康复情况：${chief2}, 和正常人无差别',
+//     chief: '3个月',
+//     chief2: '完全康复'
+//   },
+//   // json: [
+//   //   { key: 'name', value: '张三' },
+//   //   { key: 'age', value: '18' },
+//   //   { key: 'sex', value: '男' },
+//   //   {
+//   //     key: 'chiefComplaint',
+//   //     value: '经过${chief}治疗, 康复情况：${chief2}, 和正常人无差别',
+//   //   },
+//   //   {
+//   //     key: 'chief',
+//   //     value: '3个月',
+//   //   },
+//   //   {
+//   //     key: 'chief2',
+//   //     value: '完全康复',
+//   //   },
+//   // ],
 // }
 // 多文书
 export const tmplJson = [
@@ -811,23 +819,31 @@ export const tmplJson = [
         },
       },
     },
-    json: [
-      { key: 'name', value: '张三' },
-      { key: 'age', value: '18' },
-      { key: 'sex', value: '男' },
-      {
-        key: 'chiefComplaint',
-        value: '经过${chief}治疗,康复情况：${chief2}, 和正常人无差别。',
-      },
-      {
-        key: 'chief',
-        value: '3个月',
-      },
-      {
-        key: 'chief2',
-        value: '完全康复',
-      },
-    ],
+    json: {
+      name: '张三',
+      age: 18,
+      sex: '男',
+      chiefComplaint: '经过${chief}治疗, 康复情况：${chief2}, 和正常人无差别',
+      chief: '3个月',
+      chief2: '完全康复',
+    },
+    // json: [
+    //   { key: 'name', value: '张三' },
+    //   { key: 'age', value: '18' },
+    //   { key: 'sex', value: '男' },
+    //   {
+    //     key: 'chiefComplaint',
+    //     value: '经过${chief}治疗,康复情况：${chief2}, 和正常人无差别。',
+    //   },
+    //   {
+    //     key: 'chief',
+    //     value: '3个月',
+    //   },
+    //   {
+    //     key: 'chief2',
+    //     value: '完全康复',
+    //   },
+    // ],
   },
   {
     elementList: {
@@ -898,10 +914,14 @@ export const tmplJson = [
       ],
       footer: elementList.footer,
     },
-    json: [
-      { key: 'name', value: '李四' },
-      { key: 'age', value: '27' },
-    ],
+    json: {
+      name: '李四',
+      age: 27,
+    },
+    // json: [
+    //   { key: 'name', value: '李四' },
+    //   { key: 'age', value: '27' },
+    // ],
   },
 ]
 // export const tmplJson = {}

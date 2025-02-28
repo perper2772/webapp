@@ -13,8 +13,14 @@
       <renderForm :widgetForm="widgetForm" :model="formModel" />
     </el-form>
 
-    <v-window v-model="dialogueConfig.visible" :title="dialogueConfig.name" :width="800" height="80vh">
-      <renderForm :widgetForm="dialogueConfig" :model="dialogueConfig.form" :disabled="disabled" />
+    <v-window
+      v-model="dialogueConfig.visible"
+      :title="dialogueConfig.label"
+      @open="beforeOpen"
+      @close="beforeClose"
+      :width="dialogueConfig.options.floatWidth || 800"
+    >
+      <renderForm :widgetForm="dialogueConfig" :model="dialogueConfig.form" />
     </v-window>
   </div>
 </template>
@@ -208,6 +214,22 @@
         }
       }
 
+      // 打开弹框前回调
+      const beforeOpen = () => {
+        if (state.dialogueConfig.options.event?.beforeOpen) {
+          const code = state.dialogueConfig.options.event?.beforeOpen
+          new Function('formModel', 'model', code)(formModel.value, state.dialogueConfig.form)
+        }
+      }
+
+      // 关闭弹框前
+      const beforeClose = () => {
+        if (state.dialogueConfig.options.event?.beforeClose) {
+          const code = state.dialogueConfig.options.event?.beforeClose
+          new Function('formModel', 'model', code)(formModel.value, state.dialogueConfig.form)
+        }
+      }
+
       // 组件
       const Modules = import.meta.glob('../v_modules/**/**.vue')
       const $api = computed(() => ({
@@ -236,6 +258,8 @@
         getData,
         reset,
         locationAttribute,
+        beforeOpen,
+        beforeClose,
       }
     },
   })

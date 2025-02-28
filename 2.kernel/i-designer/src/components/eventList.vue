@@ -9,7 +9,7 @@
       'margin-Bottom': '16px',
     }"
   >
-    事件 {{ hasEvent ? Object.keys(module.options.event).length : '' }}
+    事件 {{ hasEvent ? Object.keys(module.options.event)?.length : '' }}
   </el-button>
 
   <eventDialogue v-if="dialogVisible" v-model="dialogVisible" :module="module" @done="onSaveM" />
@@ -49,7 +49,7 @@
         _this.module.options.event = config
       }
 
-      const hasEvent = computed(() => Object.keys(_this.module.options.event).length > 0)
+      const hasEvent = computed(() => _this.module.options.event && Object.keys(_this.module.options.event)?.length > 0) || false
 
       return {
         ...toRefs(state),

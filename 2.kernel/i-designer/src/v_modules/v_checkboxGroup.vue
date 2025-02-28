@@ -9,20 +9,19 @@
   >
     <el-checkbox
       v-for="item of module.options.remote ? module.options.remoteOptions : module.options.options"
-      :key="item[module.options.props.value]"
-      :value="item[module.options.props.value]"
+      :key="item.value"
+      :value="item.value"
       :style="{
         display: module.options.inline ? 'inline-block' : 'block',
       }"
     >
-      {{ module.options.showLabel ? item[module.options.props.label] : item[module.options.props.value] }}
+      {{ item.label }}
     </el-checkbox>
   </el-checkbox-group>
 </template>
 
 <script>
   import { defineComponent, getCurrentInstance, inject } from 'vue'
-  import merge from 'deepmerge'
   export default defineComponent({
     name: 'v_checkboxGroup',
     props: {

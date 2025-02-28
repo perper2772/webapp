@@ -6,8 +6,6 @@
       </el-collapse-item>
     </el-collapse>
 
-    <eventList v-if="hasKey('eventList')" :module="select" />
-
     <template v-if="data.type === 'time'">
       <el-form-item label="默认值">
         <el-time-picker
@@ -137,12 +135,14 @@
       </el-form-item>
     </template>
 
+    <!--  自定义配置项  -->
+    <component :is="component" :module="select" v-if="data.type !== 'grid' && data.type !== 'position'"></component>
+
     <advancedConfig :module="select" :list="list" />
 
     <widgetOptionsConfig v-if="hasKey('options') && data.type !== 'v_combogrid'" :module="select" />
 
-    <!--  自定义配置项  -->
-    <component :is="component" :module="select" v-if="data.type !== 'grid' && data.type !== 'position'"></component>
+    <eventList v-if="hasKey('eventList')" :module="select" />
 
     <template v-if="data.type !== 'grid' && data.type !== 'position'">
       <el-form-item label="操作属性" v-if="hasKey('rules') || hasKey('readonly') || hasKey('disabled') || hasKey('allowClear')">

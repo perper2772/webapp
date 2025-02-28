@@ -1,7 +1,7 @@
 <template>
   <template v-if="module.options.remoteFunc">
     <v-select
-      v-model="module.options.defaultValue"
+      v-model="model[module.model]"
       :remoteOptions="module.options.remoteOptions"
       :url="module.options.remoteFunc"
       :params="aryToObj(module.options.params)"
@@ -22,7 +22,7 @@
   </template>
   <template v-else>
     <v-select
-      v-model="module.options.defaultValue"
+      v-model="model[module.model]"
       :options="module.options.options"
       :placeholder="module.options.placeholder"
       :multiple="module.options.multiple"
@@ -42,14 +42,16 @@
 </template>
 
 <script>
-  import { defineComponent, getCurrentInstance } from 'vue'
-  import merge from 'deepmerge'
+  import { defineComponent, getCurrentInstance, inject } from 'vue'
   export default defineComponent({
     name: 'v_select',
     props: {
       module: {
         type: Object,
         default: null,
+      },
+      model: {
+        type: Object,
       },
     },
     components: {},
