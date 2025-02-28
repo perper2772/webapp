@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-13 17:11:22
+ * @LastEditors: actor
+ * @LastEditTime: 2025-02-28 10:45:23
  * @FilePath: \webapp\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -220,19 +220,28 @@ export class ConvertToCanvasData {
       // 多文书
       let itemData: any = {}
       for (let item of InitData) {
-        itemData.json = item.json
+        // itemData.json = item.json
         itemData.editorOption = item.editorOption
         itemData.elementList = {
           header: item.elementList.header.elementList,
           body: item.elementList.body.elementList,
           footer: item.elementList.footer.elementList,
         }
+        let json: any = {}
+        for (let obj of item.json) {
+          json[obj.key] = obj.value
+        }
+        itemData.json = json
         tmplData.push({ ...itemData })
       }
     } else if (!!InitData && Object.keys(InitData).length > 0) {
       // 单文书
+      let json: any = {}
+      for (let obj of InitData.json) {
+        json[obj.key] = obj.value
+      }
       tmplData = {
-        json: InitData.json,
+        json,
         editorOption: InitData.editorOption,
         elementList: {
           header: InitData.elementList.header.elementList,
@@ -244,6 +253,7 @@ export class ConvertToCanvasData {
       // 空文书
       tmplData = {}
     }
+
     return {
       // elementList: this.toSaveData(),
       // editorOption: this.editor.getSize().getScaleEditorOption(),
