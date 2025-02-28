@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-02-21 14:14:08
+ * @LastEditTime: 2025-02-26 09:53:33
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -133,8 +133,10 @@ export class ComputeRowList {
    */
   public render(payload: IComputeRowList) {
     let { innerWidth, elementList, rowList = [] } = payload,
+      { scale } = this.editor.getSize().getScaleEditorOption(),
       currentData: IElement = {}, // 当前需要处理的数据
       TemplateData: IElement = {} // 模板数据
+
     // 如果没有处理的数据，则直接返回
     if (!elementList || elementList.length <= 0) return
 
@@ -183,19 +185,26 @@ export class ComputeRowList {
         // 1、多文书分界标识（tempIndex）直接占用一行, 表格直接占用一行, 当前行只有一个换行符的占一行
         // 2、计算的当前行末尾元素是换行符的时候，新的元素换行下一行
         // 2、如果遇到上标或者小标的元素， 附着上标和下标的元素，如果正好在上一行的结束位置，而上标和小标的的元素超过了一行的宽度， 需要把附着上标和下标的元素放到下一行去
+        let curElementWidth: number = element.metrics!.width!,
+          curElementHeight: number = element.metrics!.height!
+        // 图片，选择框等等的宽度要随着scale的缩放大小而改变
+        if (!!element.type && element.type === ElementType.IMAGE) {
+          curElementWidth = curElementWidth * scale!
+          curElementHeight = curElementHeight * scale!
+        }
         if (
           (isTmpldivideline && curRowLastElement) ||
           isSplitMark ||
-          curRow.width! + element.metrics!.width! > innerWidth ||
-          (!!nextElementIsSubOrSuper && curRow.width! + element.metrics!.width! + nextElementMeasureText.width! > innerWidth)
+          curRow.width! + curElementWidth > innerWidth ||
+          (!!nextElementIsSubOrSuper && curRow.width! + curElementWidth + nextElementMeasureText.width! > innerWidth)
         ) {
           // 初始化模版数据，模版数据用于判断  是否同时绘画的数据
           TemplateData = this.setTemplateData(element)
           // 将当前元素添加到行列表中
           rowList.push({
-            width: !!element.metrics! ? element.metrics!.width : 0,
-            height: !!element.metrics! ? element.metrics!.height! : 0,
-            surplusWidth: innerWidth - element.metrics!.width!,
+            width: !!element.metrics! ? curElementWidth : 0,
+            height: !!element.metrics! ? curElementHeight : 0,
+            surplusWidth: innerWidth - curElementWidth,
             ascent,
             elementList: [element],
             elementLists: [JSON.parse(JSON.stringify(element))],
@@ -221,7 +230,7 @@ export class ComputeRowList {
                 `${curRow.elementLists![curRow.elementLists!.length - 1].value}${element.value}`
               //宽度合并 累加
               curRow.elementLists![curRow.elementLists!.length - 1].metrics!.width =
-                curRow.elementLists![curRow.elementLists!.length - 1].metrics!.width! + element.metrics!.width!
+                curRow.elementLists![curRow.elementLists!.length - 1].metrics!.width! + curElementWidth
             } else {
               // 直接添加
               curRow.elementLists!.push(JSON.parse(JSON.stringify(element)))
@@ -233,9 +242,9 @@ export class ComputeRowList {
           }
 
           curRow.elementList!.push(element)
-          curRow.width! += element.metrics!.width!
+          curRow.width! += curElementWidth
           curRow.surplusWidth! = innerWidth - curRow.width!
-          curRow.height = Math.max(curRow.height!, element.metrics!.height!)
+          curRow.height = Math.max(curRow.height!, curElementHeight)
           curRow.ascent = Math.max(curRow.ascent!, element.metrics!.ascent!)
 
           // // 设置文本居中

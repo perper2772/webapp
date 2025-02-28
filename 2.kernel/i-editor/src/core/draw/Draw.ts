@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-24 16:23:38
+ * @LastEditors: actor
+ * @LastEditTime: 2025-02-26 10:04:44
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -28,7 +28,7 @@ export class Draw {
 
   constructor(editor: Editor) {
     ;(this.editor = editor), (this.tableDraw = new TableDraw(this.editor)) // 绘制表格
-    this.drawImage = new DrawImage() // 绘制图片
+    this.drawImage = new DrawImage(this.editor) // 绘制图片
     this.drawSeparator = new DrawSeparator() // 绘制分割线
     this.drawSingleCheck = new DrawSingleCheck() // 绘制单选复选
     this.drawText = new DrawText(this.editor) // 绘制文字信息
@@ -45,9 +45,12 @@ export class Draw {
    */
   public render(payload: any) {
     let { ctx, renderHeight, rowList, renderWidth } = payload,
+      { scale } = this.editor.getSize().getScaleEditorOption(),
       lineSkew: boolean = false // 画线X方向是否居右偏移
+
     // 判断是否有渲染的面板
     if (!ctx) return
+
     // 绘制文本
     renderHeight = renderHeight - rowList.ascent / 2
     rowList.elementLists.forEach((item: any, index: number) => {
@@ -90,8 +93,15 @@ export class Draw {
         // 绘制文字信息
         if (!!item.value) lineSkew = this.drawText.render({ ctx, renderWidth, renderHeight, item, rowList, index, lineSkew })
       }
+
+      // 图片，选择框等等的宽度要随着scale的缩放大小而改变
+      let curElementWidth: number = item.metrics.width
+      if (!!item.type && item.type === ElementType.IMAGE) {
+        curElementWidth = curElementWidth * scale!
+      }
+
       // 更新当前行绘制到的宽度
-      renderWidth += item.metrics.width
+      renderWidth += curElementWidth
     })
   }
 }
