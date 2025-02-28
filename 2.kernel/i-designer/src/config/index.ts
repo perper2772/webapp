@@ -394,6 +394,7 @@ export const basicComponents = [
       disabled: false,
       rules,
       style: '',
+      eventList: [{ type: 'change', function: '', params: 'model' }],
       event: {},
     },
   },
