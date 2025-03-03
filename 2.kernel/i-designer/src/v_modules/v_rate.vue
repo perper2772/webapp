@@ -4,6 +4,7 @@
     :max="module.options.max"
     :allow-half="module.options.allowHalf"
     :disabled="module.options.disabled"
+    :clearable="module.options.clearable"
     @focus="focus"
     @change="change"
     @blur="blur"
@@ -32,7 +33,8 @@
         eval(_this.module.options.event['focus'])
       }
       const change = () => {
-        eval(_this.module.options.event['change'])
+        const code = `${_this.module.options.event['change']} `
+        new Function('model', code)(props.model)
       }
       const blur = () => {
         eval(_this.module.options.event['blur'])
