@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-28 14:48:43
+ * @LastEditTime: 2025-03-03 11:22:30
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawBody.ts
  * @Description: 绘制信息
  */
@@ -14,7 +14,6 @@ import { DrawHeadFooter } from './DrawHeadFooter'
 import { IEditorOption } from '../../interface/IEditor'
 import { initializePage } from '../../dataset/enum/Editor'
 import { ElementType } from '../../dataset/enum/ElementType'
-import { log } from 'console'
 
 export class DrawBody {
   private editor: Editor
@@ -72,6 +71,16 @@ export class DrawBody {
       // 计算数据是否换页
       let whetherTable = rowList[index].elementList.find((item: any) => item.type == ElementType.TABLE)
       if (whetherTable) {
+        // 判断是否换页
+        if (pageFeedHeight < renderHeight + whetherTable.minHeight) {
+          currentPage++ // 页数自增
+          // 创建新的画布
+          if (!ctxCanvasList[currentPage]) {
+            this.editor.createCanvas(currentPage)
+          }
+          // 每页绘画节点初始化
+          renderHeight = this.position.minTopBottomMargin + this.position.headerHeight
+        }
         let postPlotData = this.tableHandling({
           ctxCanvasList,
           currentPage,
@@ -137,6 +146,8 @@ export class DrawBody {
         initialWidth: renderWidth,
         currentPage: currentPage,
         sumWidth: rowList.metrics.width,
+        minWidth: rowList.minWidth,
+        minHeight: rowList.minHeight,
       }
     rowList.DrawHeight = []
     rowList.rows.forEach((col: number) => {

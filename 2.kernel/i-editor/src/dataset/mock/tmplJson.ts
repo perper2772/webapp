@@ -1,7 +1,9 @@
+import { min } from 'lodash'
+
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-28 18:28:35
+ * @LastEditTime: 2025-03-03 11:27:06
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -82,6 +84,8 @@ const elementList = {
     { value: '姓名：' },
     {
       type: 'table',
+      minWidth: 10,
+      minHeight: 20,
       // value: '表格的测试文字',
       // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
       // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -419,6 +423,8 @@ const elementList = {
     { value: '姓名：' },
     {
       type: 'table',
+      minWidth: 10,
+      minHeight: 20,
       // value: '表格的测试文字',
       // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
       // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -501,6 +507,8 @@ const elementList = {
             elementList: [
               {
                 type: 'table',
+                minWidth: 10,
+                minHeight: 20,
                 // value: '表格的测试文字',
                 // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
                 // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -865,6 +873,456 @@ const elementList = {
     { value: '姓名：' },
     {
       type: 'table',
+      minWidth: 10,
+      minHeight: 20,
+      // value: '表格的测试文字',
+      // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
+      // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
+      cols: [100, 180, 200, 150], // 列宽
+      rows: [20, 70, 70, 30], // 行高
+      borderPosition: '', // 边框类型（区分绘制外边框，内边框）
+      // mergedCells:   [[0, 0, 1, 1]], // 合并单元格--对应数据索引
+      trArr: [
+        [
+          {
+            col: 2,
+            row: 3,
+            colIndex: '1-2',
+            borderType: 'solid',
+            borderPosition: '', // 边框位置 top_border 上边框  right_border 右边框 bottom_border 下边框 left_border 左边框
+            elementList: [
+              { value: '嵌1', fontSize: 14, color: '#ac1919' },
+              { value: '套表', fontSize: 24, fontFamily: '黑体' },
+              { value: '格3', fontSize: 40, color: 'red', fontFamily: '微软雅黑' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+            ],
+          },
+          {
+            borderType: 'solid',
+            borderPosition: '',
+            colIndex: '3',
+            elementList: [{ value: '表格的测试文字' }],
+          },
+          {
+            borderType: 'solid',
+            borderPosition: '',
+            colIndex: '4',
+            elementList: [{ value: '表格的测试文字' }],
+          },
+        ],
+        [
+          {
+            colIndex: '3',
+            borderType: 'solid',
+            borderPosition: '',
+            elementList: [
+              {
+                type: 'table',
+                minWidth: 10,
+                minHeight: 20,
+                // value: '表格的测试文字',
+                // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
+                // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
+                cols: [30, 50, 50, 70], // 列宽
+                rows: [30, 70, 70, 50], // 行高
+                borderPosition: '', // 边框类型（区分绘制外边框，内边框）
+                trArr: [
+                  [
+                    {
+                      col: 2,
+                      row: 3,
+                      colIndex: '1-2',
+                      borderType: 'solid',
+                      borderPosition: '', // 边框位置 top_border 上边框  right_border 右边框 bottom_border 下边框 left_border 左边框
+                      elementList: [
+                        { value: '嵌2', fontSize: 14, color: '#ac1919' },
+                        { value: '套表', fontSize: 24, fontFamily: '黑体' },
+                        { value: '格', fontSize: 30, color: 'red', fontFamily: '微软雅黑' },
+                        { value: '3333333333', fontSize: 12, fontFamily: '黑体' },
+                      ],
+                    },
+                    {
+                      borderType: 'solid',
+                      borderPosition: '',
+                      colIndex: '3',
+                      elementList: [{ value: '11111' }],
+                    },
+                    {
+                      borderType: 'solid',
+                      borderPosition: '',
+                      colIndex: '4',
+                      elementList: [{ value: '22222' }],
+                    },
+                  ],
+                  [
+                    {
+                      colIndex: '3',
+                      borderType: 'solid',
+                      borderPosition: '',
+                      elementList: [{ value: '33333' }],
+                    },
+                    {
+                      colIndex: '4',
+                      borderType: 'solid',
+                      borderPosition: '',
+                      elementList: [{ value: '44444' }],
+                    },
+                  ],
+                  [
+                    {
+                      borderType: 'solid',
+                      borderPosition: '',
+                      colIndex: '3',
+                      elementList: [{ value: '555555' }],
+                    },
+                    {
+                      borderType: 'solid',
+                      borderPosition: '',
+                      colIndex: '4',
+                      elementList: [{ value: '66666' }],
+                    },
+                  ],
+                  [
+                    {
+                      borderType: 'solid',
+                      borderPosition: '',
+                      colIndex: '1',
+                      elementList: [{ value: '777777' }],
+                    },
+                    {
+                      borderType: 'solid',
+                      borderPosition: '',
+                      colIndex: '2',
+                      elementList: [{ value: '888888' }],
+                    },
+                    {
+                      borderType: 'solid',
+                      borderPosition: '',
+                      colIndex: '3',
+                      elementList: [{ value: '9999999' }],
+                    },
+                    {
+                      borderType: 'solid',
+                      borderPosition: '',
+                      colIndex: '4',
+                      elementList: [{ value: '1000000' }],
+                    },
+                  ],
+                ],
+              },
+            ],
+          },
+          {
+            colIndex: '4',
+            borderType: 'solid',
+            borderPosition: '',
+            elementList: [{ value: '表格的测试文字2' }],
+          },
+        ],
+        [
+          {
+            borderType: 'solid',
+            borderPosition: '',
+            colIndex: '3',
+            elementList: [{ value: '表格的测试文字3' }],
+          },
+          {
+            borderType: 'solid',
+            borderPosition: '',
+            colIndex: '4',
+            elementList: [{ value: '表格的测试文字3' }],
+          },
+        ],
+        [
+          {
+            borderType: 'solid',
+            borderPosition: '',
+            colIndex: '1',
+            elementList: [{ value: '表格的测试文字4' }],
+          },
+          {
+            borderType: 'solid',
+            borderPosition: '',
+            colIndex: '2',
+            elementList: [{ value: 'qwrqwrwv啊沙发沙发沙发上分隔符v但是v吧333' }],
+          },
+          {
+            borderType: 'solid',
+            borderPosition: '',
+            colIndex: '3',
+            elementList: [{ value: '表格的测试文字4' }],
+          },
+          {
+            borderType: 'solid',
+            borderPosition: '',
+            colIndex: '4',
+            elementList: [{ value: '表格的测试文字4' }],
+          },
+        ],
+      ],
+    },
+    {
+      backgroundColor: '',
+      border: '',
+      borderColor: '',
+      borderType: '',
+      borderWidth: 0,
+      code: 'name',
+      color: '',
+      controlId: 'control_bPKOWwYXAa',
+      controlParentId: '',
+      controlType: 1,
+      defaultValue: '',
+      editHandleType: '',
+      format: '',
+      isEdit: true,
+      minWidth: 0,
+      placeholder: '姓名',
+      required: false,
+      type: 'input',
+      value: '{姓名}',
+    },
+    { value: '  年龄：' },
+    {
+      backgroundColor: '',
+      border: '',
+      borderColor: '',
+      borderType: '',
+      borderWidth: 0,
+      code: 'age',
+      color: '',
+      controlId: 'control_bPKOWwY745',
+      controlParentId: '',
+      controlType: 1,
+      defaultValue: '',
+      editHandleType: '',
+      format: '',
+      isEdit: true,
+      minWidth: 0,
+      placeholder: '年龄',
+      required: false,
+      type: 'input',
+      value: '{年龄}',
+    },
+    { value: '  性别：' },
+    {
+      backgroundColor: '',
+      border: '',
+      borderColor: '',
+      borderType: '',
+      borderWidth: 0,
+      code: 'sex',
+      color: '',
+      controlId: 'control_bPKOWwY442',
+      controlParentId: '',
+      controlType: 1,
+      defaultValue: '',
+      editHandleType: '',
+      format: '',
+      isEdit: true,
+      minWidth: 0,
+      placeholder: '性别',
+      required: false,
+      type: 'input',
+      value: '{性别}',
+    },
+    { value: '\n' },
+    { value: '主诉：' },
+    {
+      backgroundColor: '',
+      border: '',
+      borderColor: '',
+      borderType: '',
+      borderWidth: 0,
+      code: 'chiefComplaint',
+      color: '',
+      controlId: 'control_bPK67WwY777',
+      controlParentId: '',
+      controlType: 2,
+      defaultValue: '',
+      editHandleType: '',
+      format: '',
+      isEdit: true,
+      minWidth: 0,
+      placeholder: '主诉',
+      required: false,
+      type: 'input',
+      value: '[主',
+    },
+    {
+      backgroundColor: '',
+      border: '',
+      borderColor: '',
+      borderType: '',
+      borderWidth: 0,
+      code: 'chief',
+      color: '',
+      controlId: 'control_bPK67WwY8d8',
+      controlParentId: 'control_bPK67WwY777',
+      controlType: 1,
+      defaultValue: '',
+      editHandleType: '',
+      format: '',
+      isEdit: true,
+      minWidth: 0,
+      placeholder: '主诉',
+      required: false,
+      type: 'input',
+      value: '{r}',
+    },
+    {
+      backgroundColor: '',
+      border: '',
+      borderColor: '',
+      borderType: '',
+      borderWidth: 0,
+      code: 'chiefComplaint',
+      color: '',
+      controlId: 'control_bPK67WwY777',
+      controlParentId: '',
+      controlType: 2,
+      defaultValue: '',
+      editHandleType: '',
+      format: '',
+      isEdit: true,
+      minWidth: 0,
+      placeholder: '主诉',
+      required: false,
+      type: 'input',
+      value: '00',
+    },
+    {
+      backgroundColor: '',
+      border: '',
+      borderColor: '',
+      borderType: '',
+      borderWidth: 0,
+      code: 'chief2',
+      color: '',
+      controlId: 'control_bPK67WwY3t3',
+      controlParentId: 'control_bPK67WwY777',
+      controlType: 1,
+      defaultValue: '',
+      editHandleType: '',
+      format: '',
+      isEdit: true,
+      minWidth: 0,
+      placeholder: '主诉',
+      required: false,
+      type: 'input',
+      value: '{77}',
+    },
+    {
+      backgroundColor: '',
+      border: '',
+      borderColor: '',
+      borderType: '',
+      borderWidth: 0,
+      code: 'chiefComplaint',
+      color: '',
+      controlId: 'control_bPK67WwY777',
+      controlParentId: '',
+      controlType: 2,
+      defaultValue: '',
+      editHandleType: '',
+      format: '',
+      isEdit: true,
+      minWidth: 0,
+      placeholder: '主诉',
+      required: false,
+      type: 'input',
+      value: '56]',
+    },
+    { value: '\n' },
+    { value: '主诉：', bold: true },
+    { value: '脑壳痛，咳嗽厉害！' },
+    { value: '\n' },
+    { value: '既往史：', bold: true },
+    {
+      value: '五年前得过脑震荡，经过3个月的治疗，     当时已完全康复 经过半年的观察期也无复发',
+      bold: true,
+      color: 'red',
+    },
+    { value: '\n\n\n\n' },
+    {
+      value: '测试：加粗，字体颜色，背景色',
+      bold: true,
+      color: 'red',
+      italic: true,
+      backgroundColor: '#f1f7ff',
+      underLine: true,
+    },
+    {
+      value: '测',
+      actualSize: 14,
+      super: true,
+      bold: true,
+      color: 'red',
+      italic: true,
+      backgroundColor: '#f1f7ff',
+      underLine: true,
+    },
+    {
+      value: ',背景色，斜体，下划线，5',
+      bold: true,
+      color: 'red',
+      italic: true,
+      backgroundColor: '#f1f7ff',
+      underLine: true,
+      // fontFamily:"微软雅黑"
+    },
+    {
+      value: '2',
+      actualSize: 14,
+      sub: true,
+      bold: true,
+      color: 'red',
+      italic: true,
+      backgroundColor: '#f1f7ff',
+      underLine: true,
+    },
+    { value: '姓名：' },
+    {
+      type: 'table',
+      minWidth: 10,
+      minHeight: 20,
       // value: '表格的测试文字',
       // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
       // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -945,6 +1403,8 @@ const elementList = {
             elementList: [
               {
                 type: 'table',
+                minWidth: 10,
+                minHeight: 20,
                 // value: '表格的测试文字',
                 // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
                 // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -1309,6 +1769,8 @@ const elementList = {
     { value: '姓名：' },
     {
       type: 'table',
+      minWidth: 10,
+      minHeight: 20,
       // value: '表格的测试文字',
       // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
       // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -1389,6 +1851,8 @@ const elementList = {
             elementList: [
               {
                 type: 'table',
+                minWidth: 10,
+                minHeight: 20,
                 // value: '表格的测试文字',
                 // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
                 // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -1753,6 +2217,8 @@ const elementList = {
     { value: '姓名：' },
     {
       type: 'table',
+      minWidth: 10,
+      minHeight: 20,
       // value: '表格的测试文字',
       // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
       // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -1833,6 +2299,8 @@ const elementList = {
             elementList: [
               {
                 type: 'table',
+                minWidth: 10,
+                minHeight: 20,
                 // value: '表格的测试文字',
                 // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
                 // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -2197,6 +2665,8 @@ const elementList = {
     { value: '姓名：' },
     {
       type: 'table',
+      minWidth: 10,
+      minHeight: 20,
       // value: '表格的测试文字',
       // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
       // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -2277,6 +2747,8 @@ const elementList = {
             elementList: [
               {
                 type: 'table',
+                minWidth: 10,
+                minHeight: 20,
                 // value: '表格的测试文字',
                 // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
                 // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -2641,6 +3113,8 @@ const elementList = {
     { value: '姓名：' },
     {
       type: 'table',
+      minWidth: 10,
+      minHeight: 20,
       // value: '表格的测试文字',
       // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
       // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -2721,6 +3195,8 @@ const elementList = {
             elementList: [
               {
                 type: 'table',
+                minWidth: 10,
+                minHeight: 20,
                 // value: '表格的测试文字',
                 // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
                 // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -3085,6 +3561,8 @@ const elementList = {
     { value: '姓名：' },
     {
       type: 'table',
+      minWidth: 10,
+      minHeight: 20,
       // value: '表格的测试文字',
       // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
       // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -3165,6 +3643,8 @@ const elementList = {
             elementList: [
               {
                 type: 'table',
+                minWidth: 10,
+                minHeight: 20,
                 // value: '表格的测试文字',
                 // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
                 // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -3529,6 +4009,8 @@ const elementList = {
     { value: '姓名：' },
     {
       type: 'table',
+      minWidth: 10,
+      minHeight: 20,
       // value: '表格的测试文字',
       // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
       // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -3609,6 +4091,8 @@ const elementList = {
             elementList: [
               {
                 type: 'table',
+                minWidth: 10,
+                minHeight: 20,
                 // value: '表格的测试文字',
                 // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
                 // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -3973,6 +4457,8 @@ const elementList = {
     { value: '姓名：' },
     {
       type: 'table',
+      minWidth: 10,
+      minHeight: 20,
       // value: '表格的测试文字',
       // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
       // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -4053,6 +4539,8 @@ const elementList = {
             elementList: [
               {
                 type: 'table',
+                minWidth: 10,
+                minHeight: 20,
                 // value: '表格的测试文字',
                 // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
                 // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -4417,6 +4905,8 @@ const elementList = {
     { value: '姓名：' },
     {
       type: 'table',
+      minWidth: 10,
+      minHeight: 20,
       // value: '表格的测试文字',
       // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
       // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -4497,6 +4987,8 @@ const elementList = {
             elementList: [
               {
                 type: 'table',
+                minWidth: 10,
+                minHeight: 20,
                 // value: '表格的测试文字',
                 // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
                 // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -4861,6 +5353,8 @@ const elementList = {
     { value: '姓名：' },
     {
       type: 'table',
+      minWidth: 10,
+      minHeight: 20,
       // value: '表格的测试文字',
       // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
       // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -4941,6 +5435,8 @@ const elementList = {
             elementList: [
               {
                 type: 'table',
+                minWidth: 10,
+                minHeight: 20,
                 // value: '表格的测试文字',
                 // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
                 // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -5305,6 +5801,8 @@ const elementList = {
     { value: '姓名：' },
     {
       type: 'table',
+      minWidth: 10,
+      minHeight: 20,
       // value: '表格的测试文字',
       // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
       // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -5385,6 +5883,8 @@ const elementList = {
             elementList: [
               {
                 type: 'table',
+                minWidth: 10,
+                minHeight: 20,
                 // value: '表格的测试文字',
                 // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
                 // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -5749,6 +6249,8 @@ const elementList = {
     { value: '姓名：' },
     {
       type: 'table',
+      minWidth: 10,
+      minHeight: 20,
       // value: '表格的测试文字',
       // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
       // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -5829,6 +6331,8 @@ const elementList = {
             elementList: [
               {
                 type: 'table',
+                minWidth: 10,
+                minHeight: 20,
                 // value: '表格的测试文字',
                 // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
                 // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -6193,6 +6697,8 @@ const elementList = {
     { value: '姓名：' },
     {
       type: 'table',
+      minWidth: 10,
+      minHeight: 20,
       // value: '表格的测试文字',
       // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
       // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -6273,6 +6779,8 @@ const elementList = {
             elementList: [
               {
                 type: 'table',
+                minWidth: 10,
+                minHeight: 20,
                 // value: '表格的测试文字',
                 // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
                 // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -6637,6 +7145,8 @@ const elementList = {
     { value: '姓名：' },
     {
       type: 'table',
+      minWidth: 10,
+      minHeight: 20,
       // value: '表格的测试文字',
       // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
       // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -6717,6 +7227,8 @@ const elementList = {
             elementList: [
               {
                 type: 'table',
+                minWidth: 10,
+                minHeight: 20,
                 // value: '表格的测试文字',
                 // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
                 // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -7081,6 +7593,8 @@ const elementList = {
     { value: '姓名：' },
     {
       type: 'table',
+      minWidth: 10,
+      minHeight: 20,
       // value: '表格的测试文字',
       // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
       // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -7161,6 +7675,8 @@ const elementList = {
             elementList: [
               {
                 type: 'table',
+                minWidth: 10,
+                minHeight: 20,
                 // value: '表格的测试文字',
                 // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
                 // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -7525,6 +8041,8 @@ const elementList = {
     { value: '姓名：' },
     {
       type: 'table',
+      minWidth: 10,
+      minHeight: 20,
       // value: '表格的测试文字',
       // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
       // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -7605,6 +8123,8 @@ const elementList = {
             elementList: [
               {
                 type: 'table',
+                minWidth: 10,
+                minHeight: 20,
                 // value: '表格的测试文字',
                 // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
                 // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -7969,450 +8489,8 @@ const elementList = {
     { value: '姓名：' },
     {
       type: 'table',
-      // value: '表格的测试文字',
-      // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
-      // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
-      cols: [100, 180, 200, 150], // 列宽
-      rows: [20, 70, 70, 70], // 行高
-      borderPosition: '', // 边框类型（区分绘制外边框，内边框）
-      // mergedCells:   [[0, 0, 1, 1]], // 合并单元格--对应数据索引
-      trArr: [
-        [
-          {
-            col: 2,
-            row: 3,
-            colIndex: '1-2',
-            borderType: 'solid',
-            borderPosition: '', // 边框位置 top_border 上边框  right_border 右边框 bottom_border 下边框 left_border 左边框
-            elementList: [
-              { value: '嵌1', fontSize: 14, color: '#ac1919' },
-              { value: '套表', fontSize: 24, fontFamily: '黑体' },
-              { value: '格3', fontSize: 40, color: 'red', fontFamily: '微软雅黑' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-              { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
-            ],
-          },
-          {
-            borderType: 'solid',
-            borderPosition: '',
-            colIndex: '3',
-            elementList: [{ value: '表格的测试文字' }],
-          },
-          {
-            borderType: 'solid',
-            borderPosition: '',
-            colIndex: '4',
-            elementList: [{ value: '表格的测试文字' }],
-          },
-        ],
-        [
-          {
-            colIndex: '3',
-            borderType: 'solid',
-            borderPosition: '',
-            elementList: [
-              {
-                type: 'table',
-                // value: '表格的测试文字',
-                // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
-                // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
-                cols: [30, 50, 50, 70], // 列宽
-                rows: [30, 70, 70, 50], // 行高
-                borderPosition: '', // 边框类型（区分绘制外边框，内边框）
-                trArr: [
-                  [
-                    {
-                      col: 2,
-                      row: 3,
-                      colIndex: '1-2',
-                      borderType: 'solid',
-                      borderPosition: '', // 边框位置 top_border 上边框  right_border 右边框 bottom_border 下边框 left_border 左边框
-                      elementList: [
-                        { value: '嵌2', fontSize: 14, color: '#ac1919' },
-                        { value: '套表', fontSize: 24, fontFamily: '黑体' },
-                        { value: '格', fontSize: 30, color: 'red', fontFamily: '微软雅黑' },
-                        { value: '3333333333', fontSize: 12, fontFamily: '黑体' },
-                      ],
-                    },
-                    {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      colIndex: '3',
-                      elementList: [{ value: '11111' }],
-                    },
-                    {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      colIndex: '4',
-                      elementList: [{ value: '22222' }],
-                    },
-                  ],
-                  [
-                    {
-                      colIndex: '3',
-                      borderType: 'solid',
-                      borderPosition: '',
-                      elementList: [{ value: '33333' }],
-                    },
-                    {
-                      colIndex: '4',
-                      borderType: 'solid',
-                      borderPosition: '',
-                      elementList: [{ value: '44444' }],
-                    },
-                  ],
-                  [
-                    {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      colIndex: '3',
-                      elementList: [{ value: '555555' }],
-                    },
-                    {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      colIndex: '4',
-                      elementList: [{ value: '66666' }],
-                    },
-                  ],
-                  [
-                    {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      colIndex: '1',
-                      elementList: [{ value: '777777' }],
-                    },
-                    {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      colIndex: '2',
-                      elementList: [{ value: '888888' }],
-                    },
-                    {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      colIndex: '3',
-                      elementList: [{ value: '9999999' }],
-                    },
-                    {
-                      borderType: 'solid',
-                      borderPosition: '',
-                      colIndex: '4',
-                      elementList: [{ value: '1000000' }],
-                    },
-                  ],
-                ],
-              },
-            ],
-          },
-          {
-            colIndex: '4',
-            borderType: 'solid',
-            borderPosition: '',
-            elementList: [{ value: '表格的测试文字2' }],
-          },
-        ],
-        [
-          {
-            borderType: 'solid',
-            borderPosition: '',
-            colIndex: '3',
-            elementList: [{ value: '表格的测试文字3' }],
-          },
-          {
-            borderType: 'solid',
-            borderPosition: '',
-            colIndex: '4',
-            elementList: [{ value: '表格的测试文字3' }],
-          },
-        ],
-        [
-          {
-            borderType: 'solid',
-            borderPosition: '',
-            colIndex: '1',
-            elementList: [{ value: '表格的测试文字4' }],
-          },
-          {
-            borderType: 'solid',
-            borderPosition: '',
-            colIndex: '2',
-            elementList: [{ value: 'qwrqwrwv啊沙发沙发沙发上分隔符v但是v吧333' }],
-          },
-          {
-            borderType: 'solid',
-            borderPosition: '',
-            colIndex: '3',
-            elementList: [{ value: '表格的测试文字4' }],
-          },
-          {
-            borderType: 'solid',
-            borderPosition: '',
-            colIndex: '4',
-            elementList: [{ value: '表格的测试文字4' }],
-          },
-        ],
-      ],
-    },
-    {
-      backgroundColor: '',
-      border: '',
-      borderColor: '',
-      borderType: '',
-      borderWidth: 0,
-      code: 'name',
-      color: '',
-      controlId: 'control_bPKOWwYXAa',
-      controlParentId: '',
-      controlType: 1,
-      defaultValue: '',
-      editHandleType: '',
-      format: '',
-      isEdit: true,
-      minWidth: 0,
-      placeholder: '姓名',
-      required: false,
-      type: 'input',
-      value: '{姓名}',
-    },
-    { value: '  年龄：' },
-    {
-      backgroundColor: '',
-      border: '',
-      borderColor: '',
-      borderType: '',
-      borderWidth: 0,
-      code: 'age',
-      color: '',
-      controlId: 'control_bPKOWwY745',
-      controlParentId: '',
-      controlType: 1,
-      defaultValue: '',
-      editHandleType: '',
-      format: '',
-      isEdit: true,
-      minWidth: 0,
-      placeholder: '年龄',
-      required: false,
-      type: 'input',
-      value: '{年龄}',
-    },
-    { value: '  性别：' },
-    {
-      backgroundColor: '',
-      border: '',
-      borderColor: '',
-      borderType: '',
-      borderWidth: 0,
-      code: 'sex',
-      color: '',
-      controlId: 'control_bPKOWwY442',
-      controlParentId: '',
-      controlType: 1,
-      defaultValue: '',
-      editHandleType: '',
-      format: '',
-      isEdit: true,
-      minWidth: 0,
-      placeholder: '性别',
-      required: false,
-      type: 'input',
-      value: '{性别}',
-    },
-    { value: '\n' },
-    { value: '主诉：' },
-    {
-      backgroundColor: '',
-      border: '',
-      borderColor: '',
-      borderType: '',
-      borderWidth: 0,
-      code: 'chiefComplaint',
-      color: '',
-      controlId: 'control_bPK67WwY777',
-      controlParentId: '',
-      controlType: 2,
-      defaultValue: '',
-      editHandleType: '',
-      format: '',
-      isEdit: true,
-      minWidth: 0,
-      placeholder: '主诉',
-      required: false,
-      type: 'input',
-      value: '[主',
-    },
-    {
-      backgroundColor: '',
-      border: '',
-      borderColor: '',
-      borderType: '',
-      borderWidth: 0,
-      code: 'chief',
-      color: '',
-      controlId: 'control_bPK67WwY8d8',
-      controlParentId: 'control_bPK67WwY777',
-      controlType: 1,
-      defaultValue: '',
-      editHandleType: '',
-      format: '',
-      isEdit: true,
-      minWidth: 0,
-      placeholder: '主诉',
-      required: false,
-      type: 'input',
-      value: '{r}',
-    },
-    {
-      backgroundColor: '',
-      border: '',
-      borderColor: '',
-      borderType: '',
-      borderWidth: 0,
-      code: 'chiefComplaint',
-      color: '',
-      controlId: 'control_bPK67WwY777',
-      controlParentId: '',
-      controlType: 2,
-      defaultValue: '',
-      editHandleType: '',
-      format: '',
-      isEdit: true,
-      minWidth: 0,
-      placeholder: '主诉',
-      required: false,
-      type: 'input',
-      value: '00',
-    },
-    {
-      backgroundColor: '',
-      border: '',
-      borderColor: '',
-      borderType: '',
-      borderWidth: 0,
-      code: 'chief2',
-      color: '',
-      controlId: 'control_bPK67WwY3t3',
-      controlParentId: 'control_bPK67WwY777',
-      controlType: 1,
-      defaultValue: '',
-      editHandleType: '',
-      format: '',
-      isEdit: true,
-      minWidth: 0,
-      placeholder: '主诉',
-      required: false,
-      type: 'input',
-      value: '{77}',
-    },
-    {
-      backgroundColor: '',
-      border: '',
-      borderColor: '',
-      borderType: '',
-      borderWidth: 0,
-      code: 'chiefComplaint',
-      color: '',
-      controlId: 'control_bPK67WwY777',
-      controlParentId: '',
-      controlType: 2,
-      defaultValue: '',
-      editHandleType: '',
-      format: '',
-      isEdit: true,
-      minWidth: 0,
-      placeholder: '主诉',
-      required: false,
-      type: 'input',
-      value: '56]',
-    },
-    { value: '\n' },
-    { value: '主诉：', bold: true },
-    { value: '脑壳痛，咳嗽厉害！' },
-    { value: '\n' },
-    { value: '既往史：', bold: true },
-    {
-      value: '五年前得过脑震荡，经过3个月的治疗，     当时已完全康复 经过半年的观察期也无复发',
-      bold: true,
-      color: 'red',
-    },
-    { value: '\n\n\n\n' },
-    {
-      value: '测试：加粗，字体颜色，背景色',
-      bold: true,
-      color: 'red',
-      italic: true,
-      backgroundColor: '#f1f7ff',
-      underLine: true,
-    },
-    {
-      value: '测',
-      actualSize: 14,
-      super: true,
-      bold: true,
-      color: 'red',
-      italic: true,
-      backgroundColor: '#f1f7ff',
-      underLine: true,
-    },
-    {
-      value: ',背景色，斜体，下划线，5',
-      bold: true,
-      color: 'red',
-      italic: true,
-      backgroundColor: '#f1f7ff',
-      underLine: true,
-      // fontFamily:"微软雅黑"
-    },
-    {
-      value: '2',
-      actualSize: 14,
-      sub: true,
-      bold: true,
-      color: 'red',
-      italic: true,
-      backgroundColor: '#f1f7ff',
-      underLine: true,
-    },
-    { value: '姓名：' },
-    {
-      type: 'table',
+      minWidth: 10,
+      minHeight: 20,
       // value: '表格的测试文字',
       // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
       // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无
@@ -8494,6 +8572,8 @@ const elementList = {
             elementList: [
               {
                 type: 'table',
+                minWidth: 10,
+                minHeight: 20,
                 // value: '表格的测试文字',
                 // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
                 // style: '', // bias 正斜线 bias_reverse 反斜线 vertical 竖线 horizontal 横线 none 无

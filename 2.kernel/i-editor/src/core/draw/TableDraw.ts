@@ -6,7 +6,6 @@ import { DrawBody } from './DrawBody'
 import { EditorZone } from '../../dataset/enum/Editor'
 import { BorderType, BorderPosition } from '../../dataset/enum/ElementType'
 import { ElementType } from '../../dataset/enum/ElementType'
-import { json } from 'stream/consumers'
 
 export class TableDraw {
   private editor: Editor
@@ -85,13 +84,20 @@ export class TableDraw {
     if (rowHeight > 0) {
       renderHeight += rowHeight
       if (renderHeight > pageFeedHeight) {
-        renderHeight = renderHeight - pageFeedHeight + this.position.minTopBottomMargin + this.position.headerHeight
+        // 超出高度小于最小高度，则等于20
+        renderHeight =
+          renderHeight - pageFeedHeight > iMeasurementData.minHeight ? renderHeight - pageFeedHeight : iMeasurementData.minHeight
+        renderHeight = renderHeight + this.position.minTopBottomMargin + this.position.headerHeight
         currentPage++
         // 创建新的画布
         if (!ctxCanvasList[currentPage]) {
           this.editor.createCanvas(currentPage)
         }
       }
+    }
+    //如当前高度 与页面总高度 差值小于 最小高度，则高度为页面总高度
+    if (pageFeedHeight < renderHeight + iMeasurementData.minHeight) {
+      renderHeight = pageFeedHeight
     }
 
     return { currentPage, renderHeight }
