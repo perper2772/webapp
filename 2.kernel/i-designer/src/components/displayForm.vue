@@ -16,7 +16,7 @@
 </template>
 
 <script setup>
-  import { reactive, ref, getCurrentInstance, onMounted, computed } from 'vue'
+  import { reactive, ref, getCurrentInstance, computed } from 'vue'
   import generateForm from '../design/generateForm.vue'
   import { VMain } from '@e-hit/shared--modules'
 
@@ -75,9 +75,12 @@
       type: Boolean,
       default: () => true,
     },
+    getDataApiParams: {
+      type: Object,
+    },
   })
 
-  const emits = defineEmits(['back'])
+  const emits = defineEmits(['back', 'update:modelValue'])
 
   const state = reactive({
     formConfig: {
@@ -151,8 +154,21 @@
   // userGet Data
   const userCustomGetApi = () => {
     const url = APP_GLOBAL.CONFIG.BASE_URL + state.formConfig.config.getDataApi
+
+    // 请求自定义参数，
+    const params = {
+      ...props.getDataApiParams, // 通过组件的形式传入参数
+    }
+
+    // 设置配置的自定义参数，
+    if (state.formConfig.config.getDataApiParams) {
+      state.formConfig.config.getDataApiParams.forEach((item) => {
+        params[item.label] = item.value
+      })
+    }
+
     proxy.$http
-      .requestJSON('post', url, {})
+      .requestJSON('post', url, params)
       .then((res) => {
         if (res.code == 'KZ0000') {
           if (state.formConfig.config.setInitDataFun) {

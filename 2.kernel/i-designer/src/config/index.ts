@@ -23,6 +23,8 @@ export interface WidgetForm {
     setDataFun: string
     getDataApi: string
     setInitDataFun: string
+    isShowSubmitBtn: boolean
+    getDataApiParams: any
   }
 }
 
@@ -128,6 +130,7 @@ export const widgetForm: WidgetForm = {
     getDataApi: '',
     setDataFun: '',
     setInitDataFun: '',
+    getDataApiParams: {},
   },
 }
 
@@ -140,6 +143,7 @@ export const basicDialogue = () => {
     list: [],
     options: {
       floatWidth: '50%',
+      isShowSubmitBtn: true,
       eventList: [
         { type: 'beforeClose', function: '', params: 'formModel, model', description: '关闭弹框前触发' },
         { type: 'beforeOpen', function: '', params: 'formModel, model', description: '打开弹框前触发' },

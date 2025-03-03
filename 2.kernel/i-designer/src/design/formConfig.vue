@@ -79,7 +79,10 @@
       <el-form-item label="获取数据接口">
         <el-input v-model="config.getDataApi" />
       </el-form-item>
-      <el-form-item label="获取数据处理">
+      <el-form-item label="获取数据参数">
+        <optionsCustom v-model="config.getDataApiParams" />
+      </el-form-item>
+      <el-form-item label="获取数据后处理">
         <div class="code-function-editor">
           function (formValue, data) {
           <el-popover
@@ -149,6 +152,7 @@
 <script lang="ts">
   import { WidgetForm } from '../config'
   import { defineComponent, PropType, ref, watch, reactive, computed } from 'vue'
+  import optionsCustom from '../components/optionsCustom.vue'
 
   export default defineComponent({
     name: 'formConfig',
@@ -157,6 +161,9 @@
         type: Object as PropType<WidgetForm['config']>,
         required: true,
       },
+    },
+    components: {
+      optionsCustom,
     },
     emits: ['update:config'],
     setup(props, context) {
