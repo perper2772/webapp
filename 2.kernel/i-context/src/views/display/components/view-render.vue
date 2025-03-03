@@ -9,7 +9,11 @@
         <span>{{ state.data.label }}</span>
       </div>
       <div class="cover-all">
-        <displayForm v-if="state.data.modType === 'vform' || !/\.vue$/.test(state.path)" :formId="state.path" />
+        <displayForm
+          v-if="state.data.modType === 'vform' || !/\.vue$/.test(state.path)"
+          v-model="state.form"
+          :formId="state.path"
+        />
         <template v-else-if="state.data.appCode && state.data.appCode.indexOf('kernel--') !== -1">
           <component v-if="state.component" :is="state.component"></component>
           <iframe v-else style="border: none" width="100%" height="100%" v-bind:src="state.path"></iframe>
@@ -94,6 +98,7 @@
   // 定义初始组件
   let state = reactive({
     data: props.modelValue,
+    form: {},
     path: null,
     appUrl: null,
     component: null,
@@ -137,6 +142,7 @@
 
   function renderComponent() {
     state.path = state.data.modPath
+    state.form = {}
     //基础应用
     if (!state.data.appCode || state.data.appCode.indexOf('kernel--') != '-1') {
       //判断是否已导入的vue组件

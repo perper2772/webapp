@@ -81,7 +81,7 @@
       </el-form-item>
       <el-form-item label="获取数据处理">
         <div class="code-function-editor">
-          function (formValue, list, data) {
+          function (formValue, data) {
           <el-popover
             :width="300"
             popper-style="box-shadow: rgb(14 18 22 / 35%) 0px 10px 38px -10px, rgb(14 18 22 / 20%) 0px 10px 20px -15px; padding: 2px;"
@@ -93,7 +93,6 @@
               <el-table
                 :data="[
                   { type: 'formValue', date: '表单初始数据' },
-                  { type: 'list', date: '表单组件配置JSON数据' },
                   { type: 'data', date: '返回的表单保存数据' },
                 ]"
               >

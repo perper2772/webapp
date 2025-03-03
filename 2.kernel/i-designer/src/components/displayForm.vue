@@ -156,10 +156,9 @@
       .then((res) => {
         if (res.code == 'KZ0000') {
           if (state.formConfig.config.setInitDataFun) {
-            const code = `${state.formConfig.config.setInitDataFun} ;return list`
-            const dynamicFun = new Function('formValue', 'list', 'data', code)
-            const result = dynamicFun(valueForm.value, state.formConfig.list, res.data)
-            state.formConfig.list = result
+            const code = `${state.formConfig.config.setInitDataFun}`
+            const dynamicFun = new Function('formValue', 'data', code)
+            valueForm.value = dynamicFun(valueForm.value, res.data) || valueForm.value
           } else {
             valueForm.value = res.data
           }
@@ -171,17 +170,15 @@
   }
 
   const saveData = () => {
-    state.loading = true
+    // state.loading = true
     const url = APP_GLOBAL.CONFIG.BASE_URL + state.formConfig.config.saveApi
     let params = { ...valueForm.value }
 
     if (state.formConfig.config.setDataFun) {
-      const code = `${state.formConfig.config.setDataFun} ;return params`
-
+      const code = `${state.formConfig.config.setDataFun}`
       const dynamicFun = new Function('params', 'list', code)
-      params = dynamicFun(params, state.formConfig.list)
+      params = dynamicFun(params, state.formConfig.list) || params
     }
-
     proxy.$http
       .requestJSON('post', url, params)
       .then((res) => {
