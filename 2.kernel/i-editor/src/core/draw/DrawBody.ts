@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-03 11:22:30
+ * @LastEditTime: 2025-03-03 15:18:23
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawBody.ts
  * @Description: 绘制信息
  */
@@ -53,15 +53,15 @@ export class DrawBody {
     let { rowList, drawCoordX } = payload,
       currentPage: number = 0, //当前页面，初始页码为0
       ctxCanvasList: any = this.editor.getCtxCanvas(), // ctx列表
-      distanceHeight: number = this.distanceHeight(), // 正文距离正文高度
       renderHeight: number = this.position.minTopBottomMargin + this.position.headerHeight, //每页绘画高度
-      renderHeights: number = this.position.minTopBottomMargin + this.position.headerHeight, //绘画总高度
       pageFeedHeight: number = this.position.minTopBottomMargin + this.position.headerHeight + this.position.bodyHeight, //一页可绘画高度
       PageHeight: number = this.editor.getSize().getHeight() + this.option.pageGap!, // 一页总高度
       offsetX: number = this.position.offsetX, // 画布偏移量
       ctx: CanvasRenderingContext2D = ctxCanvasList[currentPage], // 当前画布
-      preloadHeight: number = drawCoordX + PageHeight * initializePage.initializePages // 预加载高度
+      coordPage: number = Math.ceil(drawCoordX / PageHeight) ? Math.ceil(drawCoordX / PageHeight) : 0,
+      preloadPage: number = coordPage + initializePage.initializePages // 预加载总页数
 
+    console.log(coordPage, preloadPage, 11111111111)
     // 第一次进来开始绘制第一页的页眉和页脚
     if (drawCoordX == 0) this.drawHeadFooter.render(ctx, currentPage)
 
@@ -71,52 +71,55 @@ export class DrawBody {
       // 计算数据是否换页
       let whetherTable = rowList[index].elementList.find((item: any) => item.type == ElementType.TABLE)
       if (whetherTable) {
-        // 判断是否换页
-        if (pageFeedHeight < renderHeight + whetherTable.minHeight) {
-          currentPage++ // 页数自增
-          // 创建新的画布
-          if (!ctxCanvasList[currentPage]) {
-            this.editor.createCanvas(currentPage)
+        if (currentPage < preloadPage) {
+          // 判断是否换页
+          if (pageFeedHeight < renderHeight + whetherTable.minHeight) {
+            currentPage++ // 页数自增
+            // 创建新的画布
+            if (!ctxCanvasList[currentPage]) {
+              this.editor.createCanvas(currentPage)
+            }
+            // 每页绘画节点初始化
+            renderHeight = this.position.minTopBottomMargin + this.position.headerHeight
           }
-          // 每页绘画节点初始化
-          renderHeight = this.position.minTopBottomMargin + this.position.headerHeight
-        }
-        let postPlotData = this.tableHandling({
-          ctxCanvasList,
-          currentPage,
-          renderHeight,
-          rowList: whetherTable,
-          renderWidth: offsetX,
-          pageFeedHeight,
-        })
-        currentPage = postPlotData.currentPage
-        renderHeight = postPlotData.renderHeight
-        ctx = ctxCanvasList[currentPage]
-        // rowList[index].elementLists
-      } else if (pageFeedHeight > renderHeight + rowHeight) {
-        renderHeights += rowHeight // 累计总高度
-        renderHeight += rowHeight // 累计当前高度
-      } else {
-        if (renderHeights < preloadHeight) {
-          renderHeights += pageFeedHeight - renderHeight // 累计总高度 差值
-          renderHeights += distanceHeight + rowHeight
-          // 每页绘画节点初始化
-          renderHeight = this.position.minTopBottomMargin + this.position.headerHeight + rowHeight
-          currentPage++ // 页数自增
-          // 创建新的画布
-          if (!ctxCanvasList[currentPage]) {
-            this.editor.createCanvas(currentPage)
-          }
+
+          let postPlotData = this.tableHandling({
+            ctxCanvasList,
+            currentPage,
+            renderHeight,
+            rowList: whetherTable,
+            renderWidth: offsetX,
+            pageFeedHeight,
+          })
+          currentPage = postPlotData.currentPage
+          renderHeight = postPlotData.renderHeight
           ctx = ctxCanvasList[currentPage]
-          if (drawCoordX < renderHeights) {
-            this.drawHeadFooter.render(ctx, currentPage)
-          }
         } else {
           break
         }
-      }
-      if (drawCoordX < renderHeights) {
-        this.draw.render({ ctx, renderHeight, rowList: rowList[index], renderWidth: offsetX })
+      } else {
+        if (pageFeedHeight > renderHeight + rowHeight) {
+          renderHeight += rowHeight // 累计当前页高度
+        } else {
+          if (currentPage < preloadPage) {
+            // 每页绘画节点初始化
+            renderHeight = this.position.minTopBottomMargin + this.position.headerHeight + rowHeight
+            currentPage++ // 页数自增
+            // 创建新的画布
+            if (!ctxCanvasList[currentPage]) {
+              this.editor.createCanvas(currentPage)
+            }
+            ctx = ctxCanvasList[currentPage]
+            if (coordPage < currentPage) {
+              this.drawHeadFooter.render(ctx, currentPage)
+            }
+          } else {
+            break
+          }
+        }
+        if (coordPage < currentPage || coordPage == 0) {
+          this.draw.render({ ctx, renderHeight, rowList: rowList[index], renderWidth: offsetX })
+        }
       }
     }
   }

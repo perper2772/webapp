@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-26 10:52:30
+ * @LastEditTime: 2025-03-03 14:42:03
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -167,7 +167,7 @@ export default class Editor {
     this.presentX = drawCoordX
     //判断是否在画布底部
     if (this.drawCoordX + height * initializePage.initializePages <= drawCoordX + clientHeight) {
-      this.drawCoordX = drawCoordX
+      this.drawCoordX = drawCoordX + clientHeight
       this.drawPage()
     }
   }
