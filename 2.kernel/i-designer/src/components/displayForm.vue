@@ -174,9 +174,10 @@
           if (state.formConfig.config.setInitDataFun) {
             const code = `${state.formConfig.config.setInitDataFun}`
             const dynamicFun = new Function('formValue', 'data', code)
-            valueForm.value = dynamicFun(valueForm.value, res.data || {}) || valueForm.value
+            const dataV = dynamicFun(valueForm.value, res.data || {})
+            valueForm.value = Object.assign(valueForm.value, dataV)
           } else {
-            valueForm.value = res.data || {}
+            Object.assign(valueForm.value, res.data)
           }
         }
       })
