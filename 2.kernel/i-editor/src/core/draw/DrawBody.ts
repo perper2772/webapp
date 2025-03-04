@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-04 17:01:09
+ * @LastEditTime: 2025-03-04 17:57:03
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawBody.ts
  * @Description: 绘制信息
  */
@@ -11,7 +11,6 @@ import Editor from '../Editor'
 import { TableDraw } from './TableDraw'
 import { Draw } from './Draw'
 import { DrawHeadFooter } from './DrawHeadFooter'
-import { IEditorOption } from '../../interface/IEditor'
 import { initializePage } from '../../dataset/enum/Editor'
 import { ElementType } from '../../dataset/enum/ElementType'
 
@@ -19,27 +18,12 @@ export class DrawBody {
   private editor: Editor
   private draw: Draw
   private drawHeadFooter: DrawHeadFooter
-  private option: IEditorOption
-  private position: any
   private tableDraw: TableDraw
   constructor(editor: Editor) {
     this.editor = editor
     this.draw = new Draw(this.editor) // 绘制元素
     this.drawHeadFooter = new DrawHeadFooter(this.editor) // 绘制页眉页脚
     this.tableDraw = new TableDraw(this.editor) // 绘制页眉页脚
-    this.option = this.editor.getSize().getScaleEditorOption() // 获取缩放比例
-    this.position = this.editor.getPosition().startPosition() // 获取缩放比例
-  }
-
-  public distanceHeight(): number {
-    //换页数据
-    let distanceHeight: number =
-      this.position.footerHeight +
-      this.position.minTopBottomMargin +
-      this.option.pageGap +
-      this.position.minTopBottomMargin +
-      this.position.headerHeight //换页后，正文距离正文高度， 页尾+下边距+间隔+上边距+页眉高度
-    return distanceHeight
   }
   /**
    * 渲染方法
@@ -51,10 +35,11 @@ export class DrawBody {
     let { rowList, drawCoordX } = payload,
       currentPage: number = 0, // 当前页面索引，从0开始
       ctxCanvasList: any = this.editor.getCtxCanvas(), // 获取所有画布的上下文列表
-      renderHeight: number = this.position.minTopBottomMargin + this.position.headerHeight, // 每页绘制的高度，包括最小的上下边距和页眉高度
-      pageFeedHeight: number = this.position.minTopBottomMargin + this.position.headerHeight + this.position.bodyHeight, // 一页的可用绘制高度，包括边距、页眉和正文高度
-      PageHeight: number = this.editor.getSize().getHeight() + this.option.pageGap!, // 一页的总高度，包括页面间隔
-      offsetX: number = this.position.offsetX, // 画布的偏移量
+      { offsetX, minTopBottomMargin, headerHeight, bodyHeight } = this.editor.getPosition().startPosition(),
+      { pageGap } = this.editor.getSize().getScaleEditorOption(),
+      renderHeight: number = minTopBottomMargin + headerHeight, // 每页绘制的高度，包括最小的上下边距和页眉高度
+      pageFeedHeight: number = minTopBottomMargin + headerHeight + bodyHeight, // 一页的可用绘制高度，包括边距、页眉和正文高度
+      PageHeight: number = this.editor.getSize().getHeight() + pageGap!, // 一页的总高度，包括页面间隔
       ctx: CanvasRenderingContext2D = ctxCanvasList[currentPage], // 当前页面的画布上下文
       coordPage: number = Math.ceil(drawCoordX / PageHeight) ? Math.ceil(drawCoordX / PageHeight) : 0, // 根据绘制坐标计算应该从第几页开始绘制
       preloadPage: number = coordPage + initializePage.initializePages // 预加载的总页数
@@ -73,7 +58,7 @@ export class DrawBody {
         if (pageFeedHeight < renderHeight + whetherTable.minHeight) {
           currentPage++ // 页数自增
           this.editor.createCanvass(currentPage) // 创建新的画布
-          renderHeight = this.position.minTopBottomMargin + this.position.headerHeight // 重新初始化绘制高度
+          renderHeight = minTopBottomMargin + headerHeight // 重新初始化绘制高度
         }
 
         // 记录当前行的绘制页面和Y坐标
@@ -116,7 +101,7 @@ export class DrawBody {
           renderHeight += rowHeight // 累加当前行高度到绘制高度
         } else {
           if (currentPage < preloadPage) {
-            renderHeight = this.position.minTopBottomMargin + this.position.headerHeight + rowHeight // 重新初始化绘制高度并加上当前行高度
+            renderHeight = minTopBottomMargin + headerHeight + rowHeight // 重新初始化绘制高度并加上当前行高度
             currentPage++ // 页数自增
             this.editor.createCanvass(currentPage) // 创建新的画布
             ctx = ctxCanvasList[currentPage] // 更新当前画布上下文

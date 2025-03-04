@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-04 16:34:47
+ * @LastEditTime: 2025-03-04 17:59:40
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -19,20 +19,17 @@ import { EditorZone } from '../../dataset/enum/Editor'
 import { debounceFn, excludeAttrFn } from '../../utils/index'
 import { EventType } from '../../dataset/enum/EventType'
 import { ElementType } from '../../dataset/enum/ElementType'
-import { el } from 'element-plus/es/locale'
 
 export class Cursor {
   private editor: Editor
   private canvasEvent: CanvasEvent
   private elementList: IElementList
   private size: Size
-  private position: Position
 
   constructor(editor: Editor, canvasEvent: CanvasEvent) {
     ;(this.editor = editor),
       (this.elementList = this.editor.getElementList()),
       (this.size = editor.getSize()),
-      (this.position = editor.getPosition()),
       (this.canvasEvent = canvasEvent)
   }
 

@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-03 15:22:46
+ * @LastEditors: actor
+ * @LastEditTime: 2025-03-04 17:58:46
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -14,7 +14,6 @@ import { DrawSeparator } from './DrawSeparator'
 import { DrawText } from './DrawText'
 import { DrawTextDropDown } from './DrawTextDropDown'
 import { DrawSingleCheck } from './DrawSingleCheck'
-import { EditorZone } from '../../dataset/enum/Editor'
 import { ElementType } from '../../dataset/enum/ElementType'
 import { CONTROL_SYMBOL, PAGE } from '../../dataset/constant/Common'
 export class Draw {

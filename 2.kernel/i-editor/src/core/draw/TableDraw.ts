@@ -3,10 +3,8 @@ import { ElementType } from '../../dataset/enum/ElementType'
 
 export class TableDraw {
   private editor: Editor
-  private position: any
   constructor(editor: Editor) {
     this.editor = editor
-    this.position = this.editor.getPosition().startPosition() // 获取缩放比例
   }
 
   /**
@@ -16,6 +14,7 @@ export class TableDraw {
    */
   public render(payload: any) {
     // 从payload中解构出所需的变量和数据
+    let { minTopBottomMargin, headerHeight } = this.editor.getPosition().startPosition()
     let {
       ctxCanvasList,
       currentPage,
@@ -65,7 +64,7 @@ export class TableDraw {
         } else {
           if (currentPage < preloadPage) {
             // 每页绘画节点初始化
-            renderHeight = this.position.minTopBottomMargin + this.position.headerHeight + rowHeightS
+            renderHeight = minTopBottomMargin + headerHeight + rowHeightS
             currentPage++ // 页数自增
             this.editor.createCanvass(currentPage)
           } else {
@@ -97,7 +96,7 @@ export class TableDraw {
             renderHeight - pageFeedHeight > iMeasurementData.minHeight
               ? renderHeight - pageFeedHeight
               : iMeasurementData.minHeight
-          renderHeight = renderHeight + this.position.minTopBottomMargin + this.position.headerHeight
+          renderHeight = renderHeight + minTopBottomMargin + headerHeight
           currentPage++
           this.editor.createCanvass(currentPage)
         }
@@ -128,9 +127,10 @@ export class TableDraw {
    */
   public tabularLine(payload: any) {
     let { ctxCanvasList, iMeasurementData, rowList, pageFeedHeight, coordPage } = payload,
+      { offsetX, minTopBottomMargin, headerHeight } = this.editor.getPosition().startPosition(),
       tableData: any = rowList.trArr, // 获取表格数据
       cols: any = rowList.cols, // 获取表格数据
-      eachPage = this.position.minTopBottomMargin + this.position.headerHeight,
+      eachPage = minTopBottomMargin + headerHeight,
       DrawHeight: any = rowList.DrawHeight, //每行表格绘制坐标
       startCtx: CanvasRenderingContext2D = ctxCanvasList[1], // 当前画布
       endCtx: CanvasRenderingContext2D = ctxCanvasList[1], // 当前画布
@@ -193,13 +193,7 @@ export class TableDraw {
                     tableData[a][b].specialLine
                   )
                   //本页结束横线
-                  this.drawSingleLine(
-                    startCtx,
-                    this.position.offsetX,
-                    pageFeedHeight,
-                    this.position.offsetX + rowList.metrics.width,
-                    pageFeedHeight
-                  )
+                  this.drawSingleLine(startCtx, offsetX, pageFeedHeight, offsetX + rowList.metrics.width, pageFeedHeight)
                 } else if (pageIndex == drawingData.endPage) {
                   // 此单元格最后一页
                   this.drawTableLines(
@@ -211,13 +205,7 @@ export class TableDraw {
                     tableData[a][b].specialLine
                   )
                   // 本页头部横线
-                  this.drawSingleLine(
-                    endCtx,
-                    this.position.offsetX,
-                    eachPage,
-                    this.position.offsetX + rowList.metrics.width,
-                    eachPage
-                  )
+                  this.drawSingleLine(endCtx, offsetX, eachPage, offsetX + rowList.metrics.width, eachPage)
                 } else {
                   //此单元格中间页
                   this.drawTableLines(
@@ -229,19 +217,13 @@ export class TableDraw {
                     tableData[a][b].specialLine
                   )
                   // 本页头部横线
-                  this.drawSingleLine(
-                    ctxCanvasList[pageIndex],
-                    this.position.offsetX,
-                    eachPage,
-                    this.position.offsetX + rowList.metrics.width,
-                    eachPage
-                  )
+                  this.drawSingleLine(ctxCanvasList[pageIndex], offsetX, eachPage, offsetX + rowList.metrics.width, eachPage)
                   // 本页结束横线
                   this.drawSingleLine(
                     ctxCanvasList[pageIndex],
-                    this.position.offsetX,
+                    offsetX,
                     pageFeedHeight,
-                    this.position.offsetX + rowList.metrics.width,
+                    offsetX + rowList.metrics.width,
                     pageFeedHeight
                   )
                 }
@@ -259,13 +241,7 @@ export class TableDraw {
                 tableData[a][b].specialLine
               )
               //尾部横线
-              this.drawSingleLine(
-                startCtx,
-                this.position.offsetX,
-                pageFeedHeight,
-                this.position.offsetX + rowList.metrics.width,
-                pageFeedHeight
-              )
+              this.drawSingleLine(startCtx, offsetX, pageFeedHeight, offsetX + rowList.metrics.width, pageFeedHeight)
             }
             if (coordPage < drawingData.endPage || coordPage == 0) {
               // 此单元格最后一页
@@ -278,13 +254,7 @@ export class TableDraw {
                 tableData[a][b].specialLine
               )
               // 头部横线
-              this.drawSingleLine(
-                endCtx,
-                this.position.offsetX,
-                eachPage,
-                this.position.offsetX + rowList.metrics.width,
-                eachPage
-              )
+              this.drawSingleLine(endCtx, offsetX, eachPage, offsetX + rowList.metrics.width, eachPage)
             }
           }
         } else if (coordPage < drawingData.startPage || coordPage == 0) {

@@ -7,7 +7,6 @@
  * @Description: 双击事件
  */
 import { CanvasEvent } from '../CanvasEvent'
-import { alterpopUp } from '../../../core/module/popup'
 /**
  * 处理双击事件
  *

@@ -8,7 +8,6 @@
  */
 import { CanvasEvent } from '../CanvasEvent'
 import { EventType } from '../../../dataset/enum/EventType'
-import { sideConfigFormUp } from '../../../core/module/popup'
 /**
  * 处理鼠标按下事件
  *
