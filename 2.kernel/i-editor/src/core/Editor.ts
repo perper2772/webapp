@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-03 14:42:03
+ * @LastEditTime: 2025-03-04 14:38:55
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -160,6 +160,7 @@ export default class Editor {
   public getPageNumber(): number {
     return this.pageNumber
   }
+
   //绘制坐标更新
   public getDrawCoordX(drawCoordX: number, clientHeight: number) {
     const size: Size = this.getSize(),
@@ -202,7 +203,21 @@ export default class Editor {
     ctx.wordSpacing = '0px'
     ctx.direction = 'ltr'
   }
-
+  /**
+   * 创建指定页面的画布
+   * 如果当前页面的画布尚未存在，则创建一个新的画布并渲染页眉和页脚
+   *
+   * @param currentPage 当前页面的编号，用于确定画布列表中的索引
+   */
+  public createCanvass(currentPage: number) {
+    // 创建新的画布
+    if (!this.ctxCanvasList[currentPage]) {
+      // 调用创建画布的方法，为指定页面生成画布
+      this.createCanvas(currentPage)
+      //createCanvas 执行完成在执行 渲染页眉和页脚到新创建的画布上
+      this.drawHeadFooter.render(this.ctxCanvasList[currentPage], currentPage)
+    }
+  }
   /**
    * 创建cnavas画布
    */
@@ -239,6 +254,7 @@ export default class Editor {
     // this.ctxCanvas = ctx
     this.pageCanvasList!.push(canvas)
     this.ctxCanvasList!.push(ctx)
+    return true
   }
   public scrollBar(): { drawCoordX: number; presentX: number } {
     return { drawCoordX: this.drawCoordX, presentX: this.presentX }

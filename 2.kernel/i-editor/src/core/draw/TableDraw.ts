@@ -1,32 +1,21 @@
-import { forEach } from 'lodash'
 import Editor from '../Editor'
-import { Size } from '../frame/Size'
-import { Draw } from './Draw'
-import { DrawBody } from './DrawBody'
-import { EditorZone } from '../../dataset/enum/Editor'
-import { BorderType, BorderPosition } from '../../dataset/enum/ElementType'
 import { ElementType } from '../../dataset/enum/ElementType'
 
 export class TableDraw {
   private editor: Editor
-  private size: Size
   private position: any
   constructor(editor: Editor) {
     this.editor = editor
-    this.size = editor.getSize()
     this.position = this.editor.getPosition().startPosition() // 获取缩放比例
   }
+
   /**
-   * 渲染表格数据到画布上。
-   *
-   * @param ctxCanvasList CanvasRenderingContext2D - 画布列表。
-   * @param currentPage number - 画布当前页。
-   * @param tableData any - 表格数据对象，包含行数组、列宽、列高等信息。
-   * @param y number - 表格在画布上的起始Y坐标。
-   * @param x number - 表格在画布上的起始X坐标。
-   * @param drawText DrawText - 绘制文本的方法。
+   * 渲染方法，根据给定的数据更新当前页面的渲染状态
+   * @param payload 包含渲染所需的各种数据和配置
+   * @returns 返回更新后的当前页面号和渲染高度
    */
   public render(payload: any) {
+    // 从payload中解构出所需的变量和数据
     let {
       ctxCanvasList,
       currentPage,
@@ -38,14 +27,25 @@ export class TableDraw {
       DrawBody,
       rowHeight,
       iMeasurementData,
+      preloadPage,
+      coordPage,
     } = payload
     let rowList = tableData.rowList
+
+    // 遍历行列表，处理每一行的数据
     for (let index = 0; index < rowList.length; index++) {
+      // 计算当前行的高度
       let rowHeightS = rowList[index].height > 0 ? rowList[index].height + rowList[index].ascent : 0
       rowHeight -= rowHeightS
-      // 计算数据是否换页
+
+      // 检查数据是否需要换页
       let whetherTable = rowList[index].elementLists.find((item: any) => item.type == ElementType.TABLE)
       if (whetherTable) {
+        // 如果当前页大于预加载页，则停止渲染
+        if (currentPage > preloadPage) {
+          break
+        }
+        // 处理表格数据的渲染
         let postPlotData = DrawBody.tableHandling({
           ctxCanvasList,
           currentPage,
@@ -53,58 +53,60 @@ export class TableDraw {
           rowList: whetherTable,
           renderWidth: renderWidth,
           pageFeedHeight,
+          coordPage,
+          preloadPage,
         })
-        // rowList[index].elementLists
         currentPage = postPlotData.currentPage
         renderHeight = postPlotData.renderHeight
       } else {
+        // 如果当前行的高度加上渲染高度超过了页面剩余高度，则进行换页处理
         if (pageFeedHeight > renderHeight + rowHeightS) {
           renderHeight += rowHeightS // 累计当前高度
         } else {
-          //绘画换换页前下边框
-          // if (index != 0) {
-          //   this.drawSingleLine(ctxCanvasList[currentPage], renderHeight, iMeasurementData.initialWidth, renderHeight, iMeasurementData.initialWidth + iMeasurementData.sumWidth)
-          // }
-          renderHeight = this.position.minTopBottomMargin + this.position.headerHeight + rowHeightS
-          currentPage++
-          // 创建新的画布
-          if (!ctxCanvasList[currentPage]) {
-            this.editor.createCanvas(currentPage)
+          if (currentPage < preloadPage) {
+            // 每页绘画节点初始化
+            renderHeight = this.position.minTopBottomMargin + this.position.headerHeight + rowHeightS
+            currentPage++ // 页数自增
+            this.editor.createCanvass(currentPage)
+          } else {
+            break
           }
-          //绘画换页后上边框
-          // this.drawSingleLine(ctxCanvasList[currentPage], renderHeight - rowHeightS, iMeasurementData.initialWidth, renderHeight - rowHeightS, iMeasurementData.initialWidth + iMeasurementData.sumWidth)
         }
-        //绘画每个单元格上边框
-        // if (index == 0) {
-        //   this.drawSingleLine(ctxCanvasList[currentPage], renderHeight - rowHeightS, renderWidth, renderHeight - rowHeightS, renderWidth + tableData.innerWidth)
-        // }
+        // 根据当前页和坐标页的关系，决定是否进行渲染
+        if (coordPage < currentPage || coordPage == 0) {
+          Draw.render({ ctx: ctxCanvasList[currentPage], renderHeight, rowList: rowList[index], renderWidth: renderWidth })
+        }
       }
-      Draw.render({ ctx: ctxCanvasList[currentPage], renderHeight, rowList: rowList[index], renderWidth: renderWidth })
     }
+
+    // 处理剩余高度，确保渲染高度不超过页面总高度
     if (rowHeight > 0) {
       renderHeight += rowHeight
       if (renderHeight > pageFeedHeight) {
-        // 超出高度小于最小高度，则等于20
-        renderHeight =
-          renderHeight - pageFeedHeight > iMeasurementData.minHeight ? renderHeight - pageFeedHeight : iMeasurementData.minHeight
-        renderHeight = renderHeight + this.position.minTopBottomMargin + this.position.headerHeight
-        currentPage++
-        // 创建新的画布
-        if (!ctxCanvasList[currentPage]) {
-          this.editor.createCanvas(currentPage)
+        if (currentPage < preloadPage) {
+          // 超出高度小于最小高度，则等于20
+          renderHeight =
+            renderHeight - pageFeedHeight > iMeasurementData.minHeight
+              ? renderHeight - pageFeedHeight
+              : iMeasurementData.minHeight
+          renderHeight = renderHeight + this.position.minTopBottomMargin + this.position.headerHeight
+          currentPage++
+          this.editor.createCanvass(currentPage)
         }
       }
     }
-    //如当前高度 与页面总高度 差值小于 最小高度，则高度为页面总高度
+
+    // 确保最终的渲染高度不小于页面总高度减去最小高度
     if (pageFeedHeight < renderHeight + iMeasurementData.minHeight) {
       renderHeight = pageFeedHeight
     }
 
+    // 返回更新后的当前页面号和渲染高度
     return { currentPage, renderHeight }
   }
 
   /**
-   * 绘制表格线方法
+   * 绘制表格线数据坐标计算方法
    *
    * 该方法用于根据提供的参数在画布上下文中绘制表格线它接受一个包含多个属性的对象作为参数，
    * 包括画布上下文列表、当前页码、测量数据、行列表和绘制高度这些属性用于在特定的画布上下文中
@@ -117,7 +119,7 @@ export class TableDraw {
    * @param payload.rowList 表格数据
    */
   public tabularLine(payload: any) {
-    let { ctxCanvasList, iMeasurementData, rowList, pageFeedHeight } = payload,
+    let { ctxCanvasList, iMeasurementData, rowList, pageFeedHeight, coordPage } = payload,
       tableData: any = rowList.trArr, // 获取表格数据
       cols: any = rowList.cols, // 获取表格数据
       eachPage = this.position.minTopBottomMargin + this.position.headerHeight,
@@ -142,6 +144,7 @@ export class TableDraw {
         drawingData.startY = DrawHeight[a - 1].renderHeight
         drawingData.startPage = DrawHeight[a - 1].currentPage
       }
+
       for (let b = 0; b < tableData[a].length; b++) {
         let colIndex = tableData[a][b].colIndex.split('-')
         drawingData.startX = cols.reduce(
@@ -161,99 +164,176 @@ export class TableDraw {
         }
         startCtx = ctxCanvasList[drawingData.startPage] // 当前画布
         endCtx = ctxCanvasList[drawingData.endPage] //终点画布 如换页
-
+        // 绘制横线
         this.drawSingleLine(startCtx, drawingData.startX, drawingData.startY, drawingData.endX, drawingData.startY)
+        // 绘制竖线
         this.drawSingleLine(endCtx, drawingData.startX, drawingData.endY, drawingData.endX, drawingData.endY)
         if (drawingData.endPage > drawingData.startPage) {
-          //上一页 结束横线
-          this.drawSingleLine(
+          let Page = drawingData.endPage - drawingData.startPage
+          //当前单元格 跨页大约1页
+          if (Page > 1) {
+            for (let pageIndex = drawingData.startPage; pageIndex <= drawingData.endPage; pageIndex++) {
+              if (coordPage < pageIndex || coordPage == 0) {
+                if (pageIndex == drawingData.startPage) {
+                  //此单元格 第一页
+                  this.drawTableLines(
+                    startCtx,
+                    drawingData.startX,
+                    drawingData.startY,
+                    drawingData.endX,
+                    pageFeedHeight,
+                    tableData[a][b].specialLine
+                  )
+                  //本页结束横线
+                  this.drawSingleLine(
+                    startCtx,
+                    this.position.offsetX,
+                    pageFeedHeight,
+                    this.position.offsetX + rowList.metrics.width,
+                    pageFeedHeight
+                  )
+                } else if (pageIndex == drawingData.endPage) {
+                  // 此单元格最后一页
+                  this.drawTableLines(
+                    endCtx,
+                    drawingData.startX,
+                    eachPage,
+                    drawingData.endX,
+                    drawingData.endY,
+                    tableData[a][b].specialLine
+                  )
+                  // 本页头部横线
+                  this.drawSingleLine(
+                    endCtx,
+                    this.position.offsetX,
+                    eachPage,
+                    this.position.offsetX + rowList.metrics.width,
+                    eachPage
+                  )
+                } else {
+                  //此单元格中间页
+                  this.drawTableLines(
+                    ctxCanvasList[pageIndex],
+                    drawingData.startX,
+                    eachPage,
+                    drawingData.endX,
+                    pageFeedHeight,
+                    tableData[a][b].specialLine
+                  )
+                  // 本页头部横线
+                  this.drawSingleLine(
+                    ctxCanvasList[pageIndex],
+                    this.position.offsetX,
+                    eachPage,
+                    this.position.offsetX + rowList.metrics.width,
+                    eachPage
+                  )
+                  // 本页结束横线
+                  this.drawSingleLine(
+                    ctxCanvasList[pageIndex],
+                    this.position.offsetX,
+                    pageFeedHeight,
+                    this.position.offsetX + rowList.metrics.width,
+                    pageFeedHeight
+                  )
+                }
+              }
+            }
+          } else {
+            if (coordPage < drawingData.startPage || coordPage == 0) {
+              //此单元格 第一页
+              this.drawTableLines(
+                startCtx,
+                drawingData.startX,
+                drawingData.startY,
+                drawingData.endX,
+                pageFeedHeight,
+                tableData[a][b].specialLine
+              )
+              //尾部横线
+              this.drawSingleLine(
+                startCtx,
+                this.position.offsetX,
+                pageFeedHeight,
+                this.position.offsetX + rowList.metrics.width,
+                pageFeedHeight
+              )
+            }
+            if (coordPage < drawingData.endPage || coordPage == 0) {
+              // 此单元格最后一页
+              this.drawTableLines(
+                endCtx,
+                drawingData.startX,
+                eachPage,
+                drawingData.endX,
+                drawingData.endY,
+                tableData[a][b].specialLine
+              )
+              // 头部横线
+              this.drawSingleLine(
+                endCtx,
+                this.position.offsetX,
+                eachPage,
+                this.position.offsetX + rowList.metrics.width,
+                eachPage
+              )
+            }
+          }
+        } else if (coordPage < drawingData.startPage || coordPage == 0) {
+          //单元格在一页情况
+          this.drawTableLines(
             startCtx,
-            this.position.offsetX,
-            pageFeedHeight,
-            this.position.offsetX + rowList.metrics.width,
-            pageFeedHeight
+            drawingData.startX,
+            drawingData.startY,
+            drawingData.endX,
+            drawingData.endY,
+            tableData[a][b].specialLine
           )
-          // 下一页 开始横线
-          this.drawSingleLine(endCtx, this.position.offsetX, eachPage, this.position.offsetX + rowList.metrics.width, eachPage)
-          //上一页 绘制竖线 左线
-          this.drawSingleLine(startCtx, drawingData.startX, drawingData.startY, drawingData.startX, pageFeedHeight)
-          //下一页绘制竖线 左线
-          this.drawSingleLine(endCtx, drawingData.startX, eachPage, drawingData.startX, drawingData.endY)
-          // 上一页绘制竖线 右线
-          this.drawSingleLine(startCtx, drawingData.endX, drawingData.startY, drawingData.endX, pageFeedHeight)
-          // 下一页绘制竖线 右线
-          this.drawSingleLine(endCtx, drawingData.endX, eachPage, drawingData.endX, drawingData.endY)
-          // 绘制特殊线
-          if (tableData[a][b].specialLine === 'bias') {
-            // 绘制斜线
-            //上一页
-            this.drawSingleLine(startCtx, drawingData.startX, drawingData.startY, drawingData.endX, pageFeedHeight)
-            // 下一页
-            this.drawSingleLine(endCtx, drawingData.startX, eachPage, drawingData.endX, drawingData.endY)
-          } else if (tableData[a][b].specialLine === 'bias_reverse') {
-            // 绘制反斜线
-            //上一页
-            this.drawSingleLine(startCtx, drawingData.endX, drawingData.startY, drawingData.startX, pageFeedHeight)
-            // 下一页
-            this.drawSingleLine(endCtx, drawingData.startX, drawingData.endY, drawingData.endX, eachPage)
-          } else if (tableData[a][b].specialLine === 'vertical') {
-            // 绘制竖线
-            let middleX: number = (drawingData.endX - drawingData.startX) / 2 //单元格X轴中间点
-            let middleXS: number = (drawingData.endX - drawingData.startX) / 2 //单元格X轴中间点
-            this.drawSingleLine(
-              startCtx,
-              drawingData.startX + middleX,
-              drawingData.startY,
-              drawingData.startX + middleX,
-              drawingData.endY
-            )
-          } else if (tableData[a][b].specialLine === 'horizontal') {
-            // 绘制横线
-            let middleY: number = (drawingData.endY - drawingData.startY) / 2 //单元格Y轴中间点
-            let middleYS: number = (drawingData.endY - drawingData.startY) / 2 //单元格Y轴中间点
-            this.drawSingleLine(
-              startCtx,
-              drawingData.startX,
-              drawingData.startY + middleY,
-              drawingData.endX,
-              drawingData.startY + middleY
-            )
-          }
-        } else {
-          // 绘制竖线 左线
-          this.drawSingleLine(startCtx, drawingData.startX, drawingData.startY, drawingData.startX, drawingData.endY)
-          // 绘制竖线 右线
-          this.drawSingleLine(startCtx, drawingData.endX, drawingData.startY, drawingData.endX, drawingData.endY)
-          // 绘制特殊线
-          if (tableData[a][b].specialLine === 'bias') {
-            // 绘制斜线
-            this.drawSingleLine(startCtx, drawingData.startX, drawingData.startY, drawingData.endX, drawingData.endY)
-          } else if (tableData[a][b].specialLine === 'bias_reverse') {
-            // 绘制反斜线
-            this.drawSingleLine(startCtx, drawingData.startX, drawingData.endY, drawingData.endX, drawingData.startY)
-          } else if (tableData[a][b].specialLine === 'vertical') {
-            // 绘制竖线
-            let middleX: number = (drawingData.endX - drawingData.startX) / 2 //单元格X轴中间点
-            this.drawSingleLine(
-              startCtx,
-              drawingData.startX + middleX,
-              drawingData.startY,
-              drawingData.startX + middleX,
-              drawingData.endY
-            )
-          } else if (tableData[a][b].specialLine === 'horizontal') {
-            // 绘制横线
-            let middleY: number = (drawingData.endY - drawingData.startY) / 2 //单元格Y轴中间点
-            this.drawSingleLine(
-              startCtx,
-              drawingData.startX,
-              drawingData.startY + middleY,
-              drawingData.endX,
-              drawingData.startY + middleY
-            )
-          }
         }
       }
+    }
+  }
+
+  /**
+   * 绘制表格线条
+   *
+   * 该方法主要用于在canvas上下文中绘制表格的线条，包括普通的竖线以及特殊的线条（斜线、反斜线、竖线和横线）
+   * 它通过调用`drawSingleLine`方法来绘制具体的线条
+   *
+   * @param ctx Canvas绘图上下文
+   * @param startX 起始点的X坐标
+   * @param startY 起始点的Y坐标
+   * @param endX 结束点的X坐标
+   * @param endY 结束点的Y坐标
+   * @param specialLine 特殊线条的类型，包括'bias'（斜线）、'bias_reverse'（反斜线）、'vertical'（竖线）和'horizontal'（横线）
+   */
+  public drawTableLines(
+    ctx: CanvasRenderingContext2D,
+    startX: number,
+    startY: number,
+    endX: number,
+    endY: number,
+    specialLine: string
+  ) {
+    // 绘制竖线 左线
+    this.drawSingleLine(ctx, startX, startY, startX, endY)
+    // 绘制竖线 右线
+    this.drawSingleLine(ctx, endX, startY, endX, endY)
+    // 绘制特殊线
+    if (specialLine === 'bias') {
+      // 绘制斜线
+      this.drawSingleLine(ctx, startX, startY, endX, endY)
+    } else if (specialLine === 'bias_reverse') {
+      // 绘制反斜线
+      this.drawSingleLine(ctx, startX, endY, endX, startY)
+    } else if (specialLine === 'vertical') {
+      // 绘制竖线
+      let middleX: number = (endX - startX) / 3 //单元格X轴中间点
+      this.drawSingleLine(ctx, startX + middleX, startY, endX - middleX, endY)
+    } else if (specialLine === 'horizontal') {
+      // 绘制横线
+      let middleY: number = (endY - startY) / 3 //单元格Y轴中间点
+      this.drawSingleLine(ctx, startX, startY + middleY, endX, endY - middleY)
     }
   }
   /**
