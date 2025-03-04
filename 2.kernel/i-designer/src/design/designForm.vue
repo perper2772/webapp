@@ -48,10 +48,11 @@
                 v-if="activeModule.type === 'v_dialogue'"
                 ref="dilagueModuleRef"
                 :model="activeModule.form"
+                :widgetForm="widgetForm.list[activeDialogueIndex]"
                 v-model:list="widgetForm.list[activeDialogueIndex].list"
                 v-model:widgetFormSelect="widgetFormSelect"
                 @selectModule="selectModule"
-                :class="{ 'widget-module-active': widgetFormSelect?.model === activeModule.model }"
+                :isActive="widgetFormSelect?.model === activeModule.model"
               />
             </el-main>
           </el-main>

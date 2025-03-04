@@ -1,5 +1,5 @@
 <template>
-  <div calss="previewCase">
+  <div>
     <el-form
       ref="generateFormRef"
       label-suffix=":"
@@ -20,7 +20,22 @@
       @close="beforeClose"
       :width="dialogueConfig.options.floatWidth || 800"
     >
-      <renderForm :widgetForm="dialogueConfig" :model="dialogueConfig.form" />
+      <el-form
+        ref="generateFormRef"
+        label-suffix=":"
+        :model="formModel"
+        :rules="rules"
+        :size="widgetForm.config.size"
+        :label-position="widgetForm.config.labelPosition"
+        :label-width="`${widgetForm.config.labelWidth || 100}`"
+        :hide-required-asterisk="widgetForm.config.hideRequiredAsterisk"
+      >
+        <renderForm :widgetForm="dialogueConfig" :model="dialogueConfig.form" />
+      </el-form>
+      <template #footer v-if="dialogueConfig.options?.isShowSubmitBtn">
+        <el-button type="primary" @click="onsubmit">确定</el-button>
+        <el-button @click="dialogueConfig.visible = false">取消</el-button>
+      </template>
     </v-window>
   </div>
 </template>
@@ -32,8 +47,9 @@
   import widgetFormItem from './generateFormItem.vue'
   import * as element from '../config'
   import '../styles/index.scss'
-
   import renderForm from './renderForm.vue'
+  import { generateDialogue } from './components/generateDialogue'
+
   export default defineComponent({
     name: 'generateForm',
     components: {
@@ -205,28 +221,15 @@
         })
       }
 
+      // 弹框配置
+      const { beforeOpen, beforeClose, onsubmit } = generateDialogue(state, formModel)
+
       const openDialogue = (model: any) => {
         const item = state.widgetForm?.list.find((item: any) => item.model === model)
         console.log(`output->dialogueConfig`, item)
         if (item) {
           state.dialogueConfig = item
           state.dialogueConfig.visible = true
-        }
-      }
-
-      // 打开弹框前回调
-      const beforeOpen = () => {
-        if (state.dialogueConfig.options.event?.beforeOpen) {
-          const code = state.dialogueConfig.options.event?.beforeOpen
-          new Function('formModel', 'model', code)(formModel.value, state.dialogueConfig.form)
-        }
-      }
-
-      // 关闭弹框前
-      const beforeClose = () => {
-        if (state.dialogueConfig.options.event?.beforeClose) {
-          const code = state.dialogueConfig.options.event?.beforeClose
-          new Function('formModel', 'model', code)(formModel.value, state.dialogueConfig.form)
         }
       }
 
@@ -260,6 +263,7 @@
         locationAttribute,
         beforeOpen,
         beforeClose,
+        onsubmit,
       }
     },
   })

@@ -130,9 +130,16 @@ export const widgetForm: WidgetForm = {
     getDataApi: '',
     setDataFun: '',
     setInitDataFun: '',
+    isShowSubmitBtn: true,
     getDataApiParams: {},
   },
 }
+
+export const basicDialogueEvent = [
+  { type: 'beforeClose', function: '', params: 'formModel, model', description: '关闭弹框前触发' },
+  { type: 'beforeOpen', function: '', params: 'formModel, model', description: '打开弹框前触发' },
+  { type: 'onsubmit', function: '', params: 'formModel, model', description: '点击确定按钮触发' },
+]
 
 // 基础弹框数据
 export const basicDialogue = () => {
@@ -144,10 +151,7 @@ export const basicDialogue = () => {
     options: {
       floatWidth: '50%',
       isShowSubmitBtn: true,
-      eventList: [
-        { type: 'beforeClose', function: '', params: 'formModel, model', description: '关闭弹框前触发' },
-        { type: 'beforeOpen', function: '', params: 'formModel, model', description: '打开弹框前触发' },
-      ],
+      eventList: [],
     },
   }
 }

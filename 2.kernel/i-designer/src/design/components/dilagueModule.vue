@@ -1,88 +1,41 @@
 <template>
   <div class="widget-form-container" @click.stop="handleDialogueClick">
-    <h2>弹出框</h2>
-    <Draggable
-      class="widget-form-list dilagueModule-list"
-      item-key="key"
-      ghostClass="ghost"
-      handle=".drag-widget"
-      :animation="200"
-      :group="{ name: 'form-design' }"
-      :list="list"
-      @add="handleMoveAdd"
-      @end="positionMoveEnd"
-      @start="positionMoveStart"
-    >
-      <template #item="{ element, index }">
-        <transition-group
-          name="fade"
-          tag="div"
-          v-if="element.type === 'position'"
-          style="display: inline-block; position: absolute"
-          :style="{
-            width: element.options.width,
-            'min-height': element.options.height,
-            top: element.options.top,
-            left: element.options.left,
-            zIndex: 111,
-          }"
-          :gutter="element.options.gutter ?? 0"
-          :justify="element.options.justify"
-          :align="element.options.align"
-          class="widget-col widget-view"
-          :class="{ active: widgetFormSelect?.key === element.key }"
-          @click.stop="handleItemClick(element)"
+    <div class="widget-dialogue" :class="{ 'widget-module-active': isActive }">
+      <h2>{{ widgetForm.label }}</h2>
+      <el-form label-suffix=":" :model="model" class="widget-formref">
+        <Draggable
+          class="widget-form-list"
+          item-key="key"
+          ghostClass="ghost"
+          handle=".drag-widget"
+          :animation="200"
+          :group="{ name: 'form-design' }"
+          :list="list"
+          @add="handleMoveAdd"
+          @end="positionMoveEnd"
+          @start="positionMoveStart"
         >
-          <template v-for="(col, colIndex) of element.columns" :key="colIndex">
-            <Draggable
-              class="widget-col-list"
-              item-key="key"
-              ghostClass="ghost"
-              handle=".drag-widget"
-              :animation="200"
-              :group="{ name: 'form-design' }"
-              :no-transition-on-drag="true"
-              :list="col.list"
-              @add="positionMoveAdd($event, element, colIndex)"
-            >
-              <template #item="{ element, index }">
-                <transition-group name="fade" tag="div">
-                  <widgetFormItem
-                    v-if="element.key"
-                    :key="element.key"
-                    :element="element"
-                    :model="model"
-                    :list="list"
-                    :selectWidget="widgetFormSelect"
-                    @click.stop="handleItemClick(element)"
-                    @copy="handleCopyClick(index, col.list)"
-                    @delete="handleDeleteClick(index, col.list)"
-                  />
-                </transition-group>
-              </template>
-            </Draggable>
-          </template>
-          <div class="widget-view-action widget-col-action" v-if="widgetFormSelect?.key === element.key">
-            <SvgIcon iconClass="delete" @click.stop="handleDeleteClick(index, list)" />
-          </div>
-          <div class="widget-view-drag widget-col-drag" v-if="widgetFormSelect?.key === element.key">
-            <SvgIcon iconClass="Rank" className="drag-widget" />
-          </div>
-        </transition-group>
-        <transition-group name="fade" tag="div" v-else>
-          <template v-if="element.type === 'grid'">
-            <el-row
-              class="widget-col widget-view"
-              type="flex"
-              v-if="element.key"
-              :key="element.key"
-              :class="{ active: widgetFormSelect?.key === element.key }"
+          <template #item="{ element, index }">
+            <transition-group
+              name="fade"
+              tag="div"
+              v-if="element.type === 'position'"
+              style="display: inline-block; position: absolute"
+              :style="{
+                width: element.options.width,
+                'min-height': element.options.height,
+                top: element.options.top,
+                left: element.options.left,
+                zIndex: 111,
+              }"
               :gutter="element.options.gutter ?? 0"
               :justify="element.options.justify"
               :align="element.options.align"
+              class="widget-col widget-view"
+              :class="{ active: widgetFormSelect?.key === element.key }"
               @click.stop="handleItemClick(element)"
             >
-              <el-col v-for="(col, colIndex) of element.columns" :key="colIndex" :span="col.span ?? 0">
+              <template v-for="(col, colIndex) of element.columns" :key="colIndex">
                 <Draggable
                   class="widget-col-list"
                   item-key="key"
@@ -92,15 +45,15 @@
                   :group="{ name: 'form-design' }"
                   :no-transition-on-drag="true"
                   :list="col.list"
-                  @add="handleColMoveAdd($event, element, colIndex)"
+                  @add="positionMoveAdd($event, element, colIndex)"
                 >
                   <template #item="{ element, index }">
                     <transition-group name="fade" tag="div">
                       <widgetFormItem
                         v-if="element.key"
                         :key="element.key"
-                        :model="model"
                         :element="element"
+                        :model="model"
                         :list="list"
                         :selectWidget="widgetFormSelect"
                         @click.stop="handleItemClick(element)"
@@ -110,31 +63,88 @@
                     </transition-group>
                   </template>
                 </Draggable>
-              </el-col>
+              </template>
               <div class="widget-view-action widget-col-action" v-if="widgetFormSelect?.key === element.key">
                 <SvgIcon iconClass="delete" @click.stop="handleDeleteClick(index, list)" />
               </div>
               <div class="widget-view-drag widget-col-drag" v-if="widgetFormSelect?.key === element.key">
                 <SvgIcon iconClass="Rank" className="drag-widget" />
               </div>
-            </el-row>
+            </transition-group>
+            <transition-group name="fade" tag="div" v-else>
+              <template v-if="element.type === 'grid'">
+                <el-row
+                  class="widget-col widget-view"
+                  type="flex"
+                  v-if="element.key"
+                  :key="element.key"
+                  :class="{ active: widgetFormSelect?.key === element.key }"
+                  :gutter="element.options.gutter ?? 0"
+                  :justify="element.options.justify"
+                  :align="element.options.align"
+                  @click.stop="handleItemClick(element)"
+                >
+                  <el-col v-for="(col, colIndex) of element.columns" :key="colIndex" :span="col.span ?? 0">
+                    <Draggable
+                      class="widget-col-list"
+                      item-key="key"
+                      ghostClass="ghost"
+                      handle=".drag-widget"
+                      :animation="200"
+                      :group="{ name: 'form-design' }"
+                      :no-transition-on-drag="true"
+                      :list="col.list"
+                      @add="handleColMoveAdd($event, element, colIndex)"
+                    >
+                      <template #item="{ element, index }">
+                        <transition-group name="fade" tag="div">
+                          <widgetFormItem
+                            v-if="element.key"
+                            :key="element.key"
+                            :model="model"
+                            :element="element"
+                            :list="list"
+                            :selectWidget="widgetFormSelect"
+                            @click.stop="handleItemClick(element)"
+                            @copy="handleCopyClick(index, col.list)"
+                            @delete="handleDeleteClick(index, col.list)"
+                          />
+                        </transition-group>
+                      </template>
+                    </Draggable>
+                  </el-col>
+                  <div class="widget-view-action widget-col-action" v-if="widgetFormSelect?.key === element.key">
+                    <SvgIcon iconClass="delete" @click.stop="handleDeleteClick(index, list)" />
+                  </div>
+                  <div class="widget-view-drag widget-col-drag" v-if="widgetFormSelect?.key === element.key">
+                    <SvgIcon iconClass="Rank" className="drag-widget" />
+                  </div>
+                </el-row>
+              </template>
+              <template v-else>
+                <widgetFormItem
+                  v-if="element.key"
+                  :key="element.key"
+                  :list="list"
+                  :model="model"
+                  :element="element"
+                  :selectWidget="widgetFormSelect"
+                  @click.stop="handleItemClick(element)"
+                  @copy="handleCopyClick(index, list)"
+                  @delete="handleDeleteClick(index, list)"
+                />
+              </template>
+            </transition-group>
           </template>
-          <template v-else>
-            <widgetFormItem
-              v-if="element.key"
-              :key="element.key"
-              :list="list"
-              :model="model"
-              :element="element"
-              :selectWidget="widgetFormSelect"
-              @click.stop="handleItemClick(element)"
-              @copy="handleCopyClick(index, list)"
-              @delete="handleDeleteClick(index, list)"
-            />
-          </template>
-        </transition-group>
-      </template>
-    </Draggable>
+        </Draggable>
+        <el-form-item v-if="widgetForm.options.isShowSubmitBtn">
+          <div class="module-action">
+            <el-button type="primary">提交</el-button>
+            <el-button>取消</el-button>
+          </div>
+        </el-form-item>
+      </el-form>
+    </div>
   </div>
 </template>
 
@@ -144,7 +154,7 @@
   import { v4 } from 'uuid'
   import widgetFormItem from '../widgetFormItem.vue'
   import SvgIcon from '../../components/SvgIcon.vue'
-  import { WidgetForm } from '../../config'
+  import { widgetForm, WidgetForm } from '../../config'
 
   const handleListInsert = (key: string, list: any[], obj: any) => {
     const newList: any[] = []
@@ -201,6 +211,9 @@
       },
       model: {
         type: Object as PropType<any>,
+      },
+      isActive: {
+        type: Boolean,
       },
     },
     emits: ['update:list', 'update:widgetFormSelect', 'selectModule'],

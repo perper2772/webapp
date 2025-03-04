@@ -12,7 +12,6 @@
 
 <script>
   import { defineComponent, getCurrentInstance, inject } from 'vue'
-  import merge from 'deepmerge'
   export default defineComponent({
     name: 'v_switch',
     props: {

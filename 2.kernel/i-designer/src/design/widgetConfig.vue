@@ -142,7 +142,7 @@
 
     <widgetOptionsConfig v-if="hasKey('options') && data.type !== 'v_combogrid'" :module="select" />
 
-    <eventList v-if="hasKey('eventList')" :module="select" />
+    <eventList v-if="hasKey('eventList') && data.type !== 'v_dialogue'" :module="select" />
 
     <template v-if="data.type !== 'grid' && data.type !== 'position'">
       <el-form-item label="操作属性" v-if="hasKey('rules') || hasKey('readonly') || hasKey('disabled') || hasKey('allowClear')">

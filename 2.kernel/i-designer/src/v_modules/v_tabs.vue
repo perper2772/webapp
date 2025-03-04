@@ -6,7 +6,6 @@
       :style="{
         width: module.options.width,
         height: module.options.height,
-        ...styles,
       }"
       :editable="module.options.editable"
       :tabPosition="module.options.tabPosition"

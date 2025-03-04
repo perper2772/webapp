@@ -15,7 +15,7 @@
     color: #770088;
     background: #ccc;
   }
-  
+
   .center-container {
     border-left: 1px solid #e0e0e0;
     border-right: 1px solid #e0e0e0;
@@ -167,7 +167,7 @@
     bottom: 0;
 
     .widget-formref {
-      height: 96%;
+      height: calc(100% - 16px);
     }
 
     .widget-form-list {
@@ -374,8 +374,30 @@
       }
     }
 
-    .dilagueModule-list {
-      min-height: calc(100% - 60px);
+    // 弹框模块
+    .widget-dialogue {
+      height: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      h2 {
+        padding: 0 12px;
+      }
+
+      .widget-formref {
+        height: calc(100% - 55px);
+        overflow: auto;
+        display: flex;
+        flex-direction: column;
+        .widget-form-list {
+          min-height: auto;
+          flex: 1;
+          overflow-y: auto;
+        }
+        .module-action {
+          margin: 0 auto;
+        }
+      }
     }
 
     .ghost {
@@ -411,7 +433,6 @@
       }
     }
   }
-
 
   .widget-module-active {
     border: 2px solid var(--theme-color);
@@ -622,9 +643,6 @@
   }
 }
 
-.previewCase {
-  height: 800px !important;
-}
 
 //定位属性
 .locationAttribute {
