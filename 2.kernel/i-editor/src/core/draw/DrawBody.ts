@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-04 16:28:18
+ * @LastEditors: actor
+ * @LastEditTime: 2025-03-04 17:01:09
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawBody.ts
  * @Description: 绘制信息
  */
@@ -103,6 +103,13 @@ export class DrawBody {
         currentPage = postPlotData.currentPage
         renderHeight = postPlotData.renderHeight
         ctx = ctxCanvasList[currentPage] // 更新当前画布上下文
+
+        // 记录时开始绘制结束的坐标
+        rowList[index].renderCoordinate = {
+          ...rowList[index].renderCoordinate,
+          endPage: String(currentPage + 1),
+          endY: renderHeight,
+        }
       } else {
         // 如果当前行不是表格，检查是否需要换页
         if (pageFeedHeight > renderHeight + rowHeight) {
@@ -118,6 +125,12 @@ export class DrawBody {
           }
         }
 
+        rowList[index].renderCoordinate = {
+          startPage: String(currentPage + 1),
+          startY: renderHeight - rowHeight,
+          endPage: String(currentPage + 1),
+          endY: renderHeight,
+        }
         // 绘制当前行，如果当前页大于预加载页数，则不绘制
         if (coordPage < currentPage || coordPage == 0) {
           this.draw.render({ ctx, renderHeight, rowList: rowList[index], renderWidth: offsetX })

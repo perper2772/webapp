@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-04 14:38:55
+ * @LastEditors: actor
+ * @LastEditTime: 2025-03-04 16:51:51
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -21,20 +21,25 @@ import { DrawBody } from './draw/DrawBody'
 import { DrawHeadFooter } from './draw/DrawHeadFooter'
 import { Draw } from './draw/Draw'
 
+import { Cursor } from './cursor/Cursor'
+
 import { ConvertToCanvasData } from './convert/ConvertToCanvasData'
 import { CanvasEvent } from './event/CanvasEvent'
 import { Keydown } from './event/Keydown'
 import { initializePage } from '../dataset/enum/Editor'
+import { EditorZone } from '../dataset/enum/Editor'
 
 export default class Editor {
   private initialData: any
   private container: HTMLElement
+  private editorZone: string
   private editorOption: IEditorOption
   // private pageCanvas: HTMLCanvasElement | null
   // private ctxCanvas: CanvasRenderingContext2D | null
   private pageCanvasList: HTMLCanvasElement[]
   private ctxCanvasList: CanvasRenderingContext2D[]
-  private pageNumber: number
+  private totalPageNumber: number
+  private pageNo: number
   private size: Size
   private elementList: IElementList
   private computeElment: ComputeElment
@@ -45,6 +50,8 @@ export default class Editor {
   private drawBody: DrawBody
   private drawHeadFooter: DrawHeadFooter
   private draw: Draw
+
+  private cursor: Cursor
 
   private keydown: Keydown
   private canvasEvent: CanvasEvent
@@ -66,12 +73,14 @@ export default class Editor {
      * */
     this.initialData = initialData // 初始数据
     this.container = container // 加载canvas画布的容器
+    this.editorZone = EditorZone.BODY // 当前可操作编辑的区域
     this.editorOption = data.editorOption! // canvas编辑器的配置项
     // this.pageCanvas = null // canvas画布
     // this.ctxCanvas = null // canvas画布上下文对象
     this.pageCanvasList = [] // 所有canvas画布元素列表
     this.ctxCanvasList = [] // canvas画布上下文对象列表
-    this.pageNumber = 0 // 页数
+    this.totalPageNumber = 0 // 总页数
+    this.pageNo = 0 // 页码
     this.size = new Size(this) // 获取设置配置的所有大小对应的数值
     this.computeElment = new ComputeElment(this) // 计算测量的元素
     this.elementList = new ConvertToCanvasData(this).toCanvasData(data.elementList!) // 把传入的数据处理成绘图的数据格式
@@ -88,6 +97,7 @@ export default class Editor {
 
     this.canvasEvent = new CanvasEvent(this) // 初始化canvas画布事件
     this.keydown = new Keydown(this) // 初始化keydown按键监听事件
+    this.cursor = new Cursor(this, this.canvasEvent) // 光标位置以及事件
     this.canvasEvent.register() // 注册canvas画布事件
     this.keydown.register() // 注册键盘事件
     this.drawCoordX = 0
@@ -157,8 +167,12 @@ export default class Editor {
     return this.computePage
   }
   // 总页数
-  public getPageNumber(): number {
-    return this.pageNumber
+  public getTotalPageNumber(): number {
+    return this.totalPageNumber
+  }
+  // 返回页码
+  public getPageNo(): number {
+    return this.pageNo
   }
 
   //绘制坐标更新
@@ -178,6 +192,18 @@ export default class Editor {
       font: string = el.fontFamily || defaultFontFamily!,
       size: number = el.actualSize! * scale! || el.fontSize! * scale! || defaultFontSize!
     return `${el.italic ? 'italic ' : ''}${el.bold ? 'bold ' : ''}${size}px ${font}`
+  }
+  // 标的位置
+  public getCursor(): Cursor {
+    return this.cursor
+  }
+  // 当前可操作编辑的区域
+  public getEditorZone(): string {
+    return this.editorZone
+  }
+  // 设置页码
+  public setPageNo(val: number) {
+    this.pageNo = val
   }
 
   /**
@@ -226,7 +252,7 @@ export default class Editor {
       width: number = size.getWidth(),
       height: number = size.getHeight(),
       pageGap: number = size.getScaleEditorOption().pageGap!,
-      // pageNumber: number = this.getPageNumber(),
+      // totalPageNumber: number = this.getTotalPageNumber(),
       // canvasHeight: number = (height + pageGap),
       canvas: HTMLCanvasElement = document.createElement('canvas')
 
@@ -323,7 +349,7 @@ export default class Editor {
 
       // 计算每一页正文的绘制数据
       if (isComputeRowAndPage) {
-        this.pageNumber = this.getComputePage().computedPageNumber()
+        this.totalPageNumber = this.getComputePage().computedPageNumber()
       }
       // this.createCanvas()
     }

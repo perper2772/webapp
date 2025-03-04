@@ -72,6 +72,14 @@ export class TableDraw {
             break
           }
         }
+
+        rowList[index].renderCoordinate = {
+          startPage: String(currentPage + 1),
+          startY: renderHeight - rowHeightS,
+          endPage: String(currentPage + 1),
+          endY: renderHeight,
+        }
+
         // 根据当前页和坐标页的关系，决定是否进行渲染
         if (coordPage < currentPage || coordPage == 0) {
           Draw.render({ ctx: ctxCanvasList[currentPage], renderHeight, rowList: rowList[index], renderWidth: renderWidth })

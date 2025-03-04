@@ -82,6 +82,7 @@ export interface IRowList extends IWidthHeight, IAscentAndDescent {
   elementList?: IElement[] // elment数据
   elementLists?: IElement[] // elment数据
   textAlign?: string // 当前行对齐方式
+  renderCoordinate?: any // 保存当前行数据的页数和y轴位置
 }
 
 export interface IHeaderBodyFooterOption extends IRowList {

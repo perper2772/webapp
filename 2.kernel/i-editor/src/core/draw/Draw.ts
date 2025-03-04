@@ -52,10 +52,10 @@ export class Draw {
     if (!ctx) return
     // 绘制文本
     renderHeight = renderHeight - rowList.ascent / 2
-    rowList.renderCoordinate = {
-      drawPage: ctx.canvas.getAttribute('page'),
-      drawY: renderHeight,
-    }
+    // rowList.renderCoordinate = {
+    //   drawPage: ctx.canvas.getAttribute('page'),
+    //   drawY: renderHeight,
+    // }
     rowList.elementLists.forEach((item: any, index: number) => {
       // 跳过换行符 ElementType.PAGE_BREAK换页符
       // if (item.value === '\n' || item.value === PAGE || !item.metrics) return
