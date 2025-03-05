@@ -73,9 +73,9 @@ export class TableDraw {
         }
 
         rowList[index].renderCoordinate = {
-          startPage: String(currentPage + 1),
+          startPage: currentPage + 1,
           startY: renderHeight - rowHeightS,
-          endPage: String(currentPage + 1),
+          endPage: currentPage + 1,
           endY: renderHeight,
         }
 
@@ -154,13 +154,17 @@ export class TableDraw {
       }
 
       for (let b = 0; b < tableData[a].length; b++) {
-        let colIndex = tableData[a][b].colIndex.split('-')
+        //已被合并的数据不绘制
+        if (tableData[a][b].merged) {
+          continue
+        }
+        let col = tableData[a][b].col ? tableData[a][b].col - 1 : 0
         drawingData.startX = cols.reduce(
-          (acc: any, currVal: any, idx: number) => (idx < colIndex[0] - 1 ? acc + currVal : acc),
+          (acc: any, currVal: any, idx: number) => (idx < b ? acc + currVal : acc),
           iMeasurementData.initialWidth
         )
         drawingData.endX = cols.reduce(
-          (acc: any, currVal: any, idx: number) => (idx <= colIndex[colIndex.length - 1] - 1 ? acc + currVal : acc),
+          (acc: any, currVal: any, idx: number) => (idx <= b + col ? acc + currVal : acc),
           iMeasurementData.initialWidth
         )
         if (tableData[a][b].row) {

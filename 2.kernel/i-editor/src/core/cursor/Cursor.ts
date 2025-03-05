@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-03-04 17:59:40
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-03-05 16:56:17
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -19,6 +19,7 @@ import { EditorZone } from '../../dataset/enum/Editor'
 import { debounceFn, excludeAttrFn } from '../../utils/index'
 import { EventType } from '../../dataset/enum/EventType'
 import { ElementType } from '../../dataset/enum/ElementType'
+import { h } from 'vue'
 
 export class Cursor {
   private editor: Editor
@@ -54,9 +55,15 @@ export class Cursor {
       cursorPosStartX: number = offsetX, // 光标开始计算的X轴起点位置， 默认为最左侧
       cursorPosStartY: number = headerHeight + minTopBottomMargin, // 光标开始计算的Y轴起点位置， 默认为正文的起点
       topMargin: number = cursorPosStartY, // 保存距离顶部的距离
-      curRow: IRowList = {} // 精准到那一行
+      pageData: IElement[] = [], //点击的本页数据
+      dataSetCurrent: IElement = {}, //点击的本行数据
+      curLoc: any = {
+        y: 0,
+        x: 0,
+        h: 0,
+      }
 
-    console.log('计算鼠标光标的位置', pageNo, x, y, rowList)
+    console.log('计算鼠标光标的位置', pageNo, x, y)
     console.log('正文的告诉', headerHeight + bodyHeight)
     // 判断是再页眉还是页脚
     if (zone == EditorZone.HEADER) {
@@ -65,88 +72,183 @@ export class Cursor {
     if (zone == EditorZone.FOOTER) {
       cursorPosStartY = topMargin = headerHeight + minTopBottomMargin + bodyHeight
     }
-
-    // 鼠标光标需要精准到每个具体元素
     if (!!evtType) {
-      // 根据鼠标按下Y轴的位置确定在哪一行
-      for (let i: number = 0; i < rowList.length; i++) {
-        let itemRow: IRowList = rowList[i],
-          renderCoordinate: any = itemRow.renderCoordinate,
-          itemRowHeight: number = 0
+      //获取点击的本页数据
+      for (const element of rowList) {
+        if (
+          element.renderCoordinate.startPage == pageNo ||
+          (element.renderCoordinate.endPage >= pageNo && element.renderCoordinate.startPage < pageNo)
+        ) {
+          pageData.push(element)
+        } else if (element.renderCoordinate.startPage > pageNo) {
+          break
+        }
+      }
 
-        // 确定行元素的范围
-        // 注意项：如果是表格存在跨页
-        if (String(pageNo) == renderCoordinate.startPage || String(pageNo) == renderCoordinate.endPage) {
-          console.log(itemRow)
-          let isTable: boolean = itemRow.elementList!.length == 1 && itemRow.elementList![0].type == ElementType.TABLE
-          if (isTable) {
-            // 如果当前行是表格，表格的位置不在Y轴范围内， 直接跳过当前行
+      //获取点击的行数据
+      if (pageData.length == 1) {
+        dataSetCurrent = pageData[0]
+      } else {
+        for (const element of pageData) {
+          if (
+            (element.renderCoordinate.startPage == pageNo && element.renderCoordinate.endY >= y) ||
+            (element.renderCoordinate.endPage == pageNo && element.renderCoordinate.endY >= y) ||
+            element.renderCoordinate.endPage > pageNo
+          ) {
+            dataSetCurrent = element
+            break
+          }
+        }
+      }
+      // 判断是否在表格内
+      if (dataSetCurrent.elementLists[0].type == ElementType.TABLE) {
+        // 筛选表格内容
+        let tableElement = dataSetCurrent.elementLists[0]
+        //第几行
+        let indexY = tableElement.DrawHeight.findIndex(
+          (item: any) => (item.currentPage + 1 == pageNo && item.renderHeight >= y) || item.currentPage + 1 > pageNo
+        )
+        //第几列
+        let indexX = cursorPosStartX
+        for (const key in tableElement.cols) {
+          indexX += tableElement.cols[key]
+          if (indexX > x) {
+            indexX = Number(key)
+            break
+          }
+        }
+        //筛选合并单元格 merged 点击位置已被合并，merged为合并单元格显示数据行列索引
+        if (tableElement.trArr[indexY][indexX].merged) {
+          let adc = tableElement.trArr[indexY][indexX].merged.split(',')
+          indexY = adc[0]
+          indexX = adc[1]
+        }
+        let length = tableElement.trArr[indexY][indexX].rowList.length
+        //判断是否点击了单元格空白区域
+        console.log(tableElement.trArr[indexY][indexX].rowList)
+        if (
+          tableElement.trArr[indexY][indexX].rowList[length - 1].renderCoordinate.startPage < pageNo ||
+          (tableElement.trArr[indexY][indexX].rowList[length - 1].renderCoordinate.startPage == pageNo &&
+            tableElement.trArr[indexY][indexX].rowList[length - 1].renderCoordinate.endY < y)
+        ) {
+          dataSetCurrent = tableElement.trArr[indexY][indexX].rowList[length - 1]
+        } else {
+          for (const element of tableElement.trArr[indexY][indexX].rowList) {
             if (
-              (itemRow.renderCoordinate.startPage === itemRow.renderCoordinate.endPage && y >= renderCoordinate.endY) ||
-              !(String(pageNo) == renderCoordinate.startPage && y >= renderCoordinate.startY) ||
-              !(String(pageNo) == renderCoordinate.endPage && y >= renderCoordinate.endY)
+              (element.renderCoordinate.startPage == pageNo && element.renderCoordinate.endY >= y) ||
+              (element.renderCoordinate.endPage == pageNo && element.renderCoordinate.endY >= y) ||
+              element.renderCoordinate.endPage > pageNo
             ) {
-              continue
-            }
-
-            let tableData: any = itemRow.elementList![0],
-              DrawHeightArr: any = tableData.DrawHeight,
-              curTr: any = []
-
-            // 根据鼠标触发的页数，找出再当前页表格的tr元素
-            for (let trIndex: number = 0; trIndex < DrawHeightArr.length; DrawHeightArr++) {
-              let itemTr: any = DrawHeightArr[trIndex]
-              if (String(pageNo) == String(itemTr.currentPage + 1)) {
-                let trRenderHeight: number = itemTr.renderHeight,
-                  prevRenderHeight: number = trIndex > 0 ? DrawHeightArr[trIndex - 1].renderHeight : 0
-
-                cursorPosStartY = trRenderHeight
-                itemRowHeight = trIndex == 0 || trRenderHeight < prevRenderHeight ? topMargin : trRenderHeight - prevRenderHeight
-              }
-              // 判断触发在表格的那一行
-              if (y <= cursorPosStartY && y >= cursorPosStartY - itemRowHeight) {
-                curTr = tableData.trArr[trIndex]
-                break
-              }
-            }
-
-            // 在确定的tr行中找出当前行td中的那一行
-            let tdData: any = []
-            if (curTr.length > 0) {
-              let tdOffsetX: number = cursorPosStartX
-              for (let td of curTr) {
-                if (x >= tdOffsetX && x < tdOffsetX + td.innerWidth) {
-                  tdData = td.rowList
-                } else {
-                  tdOffsetX += td.innerWidth
-                }
-              }
-            }
-
-            console.log(9999, tdData)
-          } else {
-            itemRowHeight = itemRow.height! > 0 ? itemRow.height! + itemRow.ascent! : 0
-            cursorPosStartY += itemRowHeight
-            // 判断触发在那一行
-            if (y <= cursorPosStartY && y >= cursorPosStartY - itemRowHeight) {
-              curRow = itemRow
+              dataSetCurrent = element
               break
             }
           }
         }
-
-        // let itemRowHeight: number = itemRow.height! > 0 ? itemRow.height! + itemRow.ascent! : 0
-        // cursorPosStartY += itemRowHeight
-
-        // // 判断触发在那一行
-        // if (y <= cursorPosStartY && y >= cursorPosStartY - itemRowHeight) {
-        //   curRow = itemRow
-        //   break
-        // }
+        console.log('单元格位置:', dataSetCurrent)
+      } else {
+        console.log('本行数据:', dataSetCurrent)
       }
-
-      // console.log(8888, curRow)
+      let dataLocation = cursorPosStartX
+      curLoc.y = dataSetCurrent.renderCoordinate.endY
+      for (let index = 0; index < dataSetCurrent.elementList.length; index++) {
+        //
+        if (dataSetCurrent.elementList[index].value == '\n') {
+          curLoc.x = dataLocation
+          break
+        } else if (y > dataLocation + dataSetCurrent.elementList[index].metrics.width) {
+          dataLocation += dataSetCurrent.elementList[index].metrics.width
+        } else {
+          if (y > dataLocation + dataSetCurrent.elementList[index].metrics.width / 2) {
+            dataLocation += dataSetCurrent.elementList[index].metrics.width
+            curLoc.h = dataSetCurrent.elementList[index].metrics.height
+          } else if (index == 0) {
+          }
+          curLoc.x = dataLocation
+          break
+        }
+      }
     }
+    // 鼠标光标需要精准到每个具体元素
+    // if (!!evtType) {
+    //   // 根据鼠标按下Y轴的位置确定在哪一行
+    //   for (let i: number = 0; i < rowList.length; i++) {
+    //     let itemRow: IRowList = rowList[i],
+    //       renderCoordinate: any = itemRow.renderCoordinate,
+    //       itemRowHeight: number = 0
+
+    //     // 确定行元素的范围
+    //     // 注意项：如果是表格存在跨页
+    //     if (String(pageNo) == renderCoordinate.startPage || String(pageNo) == renderCoordinate.endPage) {
+    //       console.log(itemRow)
+    //       let isTable: boolean = itemRow.elementList!.length == 1 && itemRow.elementList![0].type == ElementType.TABLE
+    //       if (isTable) {
+    //         // 如果当前行是表格，表格的位置不在Y轴范围内， 直接跳过当前行
+    //         if (
+    //           (itemRow.renderCoordinate.startPage === itemRow.renderCoordinate.endPage && y >= renderCoordinate.endY) ||
+    //           !(String(pageNo) == renderCoordinate.startPage && y >= renderCoordinate.startY) ||
+    //           !(String(pageNo) == renderCoordinate.endPage && y >= renderCoordinate.endY)
+    //         ) {
+    //           continue
+    //         }
+
+    //         let tableData: any = itemRow.elementList![0],
+    //           DrawHeightArr: any = tableData.DrawHeight,
+    //           curTr: any = []
+
+    //         // 根据鼠标触发的页数，找出再当前页表格的tr元素
+    //         for (let trIndex: number = 0; trIndex < DrawHeightArr.length; DrawHeightArr++) {
+    //           let itemTr: any = DrawHeightArr[trIndex]
+    //           if (String(pageNo) == String(itemTr.currentPage + 1)) {
+    //             let trRenderHeight: number = itemTr.renderHeight,
+    //               prevRenderHeight: number = trIndex > 0 ? DrawHeightArr[trIndex - 1].renderHeight : 0
+
+    //             cursorPosStartY = trRenderHeight
+    //             itemRowHeight = trIndex == 0 || trRenderHeight < prevRenderHeight ? topMargin : trRenderHeight - prevRenderHeight
+    //           }
+    //           // 判断触发在表格的那一行
+    //           if (y <= cursorPosStartY && y >= cursorPosStartY - itemRowHeight) {
+    //             curTr = tableData.trArr[trIndex]
+    //             break
+    //           }
+    //         }
+
+    //         // 在确定的tr行中找出当前行td中的那一行
+    //         let tdData: any = []
+    //         if (curTr.length > 0) {
+    //           let tdOffsetX: number = cursorPosStartX
+    //           for (let td of curTr) {
+    //             if (x >= tdOffsetX && x < tdOffsetX + td.innerWidth) {
+    //               tdData = td.rowList
+    //             } else {
+    //               tdOffsetX += td.innerWidth
+    //             }
+    //           }
+    //         }
+
+    //         console.log(9999, tdData)
+    //       } else {
+    //         itemRowHeight = itemRow.height! > 0 ? itemRow.height! + itemRow.ascent! : 0
+    //         cursorPosStartY += itemRowHeight
+    //         // 判断触发在那一行
+    //         if (y <= cursorPosStartY && y >= cursorPosStartY - itemRowHeight) {
+    //           curRow = itemRow
+    //           break
+    //         }
+    //       }
+    //     }
+
+    //     // let itemRowHeight: number = itemRow.height! > 0 ? itemRow.height! + itemRow.ascent! : 0
+    //     // cursorPosStartY += itemRowHeight
+
+    //     // // 判断触发在那一行
+    //     // if (y <= cursorPosStartY && y >= cursorPosStartY - itemRowHeight) {
+    //     //   curRow = itemRow
+    //     //   break
+    //     // }
+    //   }
+
+    //   // console.log(8888, curRow)
+    // }
 
     // let { x = 0, y = 0, evtType } = payload,
     //   zone: string = this.editor.getEditorZone(),

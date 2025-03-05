@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-03-04 17:57:03
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-03-05 14:41:05
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawBody.ts
  * @Description: 绘制信息
  */
@@ -52,7 +52,7 @@ export class DrawBody {
       let rowHeight = rowList[index].height > 0 ? rowList[index].height + rowList[index].ascent : 0 // 计算当前行的高度
 
       // 检查当前行是否包含表格元素，以确定是否需要换页
-      let whetherTable = rowList[index].elementList.find((item: any) => item.type == ElementType.TABLE)
+      let whetherTable = rowList[index].elementLists.find((item: any) => item.type == ElementType.TABLE)
       if (whetherTable) {
         // 如果当前页剩余空间不足以绘制表格的最小高度，则换页
         if (pageFeedHeight < renderHeight + whetherTable.minHeight) {
@@ -63,8 +63,8 @@ export class DrawBody {
 
         // 记录当前行的绘制页面和Y坐标
         rowList[index].renderCoordinate = {
-          drawPage: `${currentPage + 1}`,
-          drawY: renderHeight,
+          startPage: currentPage + 1,
+          startY: renderHeight,
         }
 
         // 如果当前页数超过了预加载页数，停止绘制
@@ -92,7 +92,7 @@ export class DrawBody {
         // 记录时开始绘制结束的坐标
         rowList[index].renderCoordinate = {
           ...rowList[index].renderCoordinate,
-          endPage: String(currentPage + 1),
+          endPage: currentPage + 1,
           endY: renderHeight,
         }
       } else {
@@ -111,9 +111,9 @@ export class DrawBody {
         }
 
         rowList[index].renderCoordinate = {
-          startPage: String(currentPage + 1),
+          startPage: currentPage + 1,
           startY: renderHeight - rowHeight,
-          endPage: String(currentPage + 1),
+          endPage: currentPage + 1,
           endY: renderHeight,
         }
         // 绘制当前行，如果当前页大于预加载页数，则不绘制
@@ -156,13 +156,17 @@ export class DrawBody {
       page = a == 0 ? page : rowList.DrawHeight[a - 1].currentPage //上一行结束的页数   第一页时 为初始化的页码
       height = a == 0 ? height : rowList.DrawHeight[a - 1].renderHeight //上一行结束的高度  第一页时 为初始化的高度
       for (let b = 0; b < tableData[a].length; b++) {
-        let colIndex = tableData[a][b].colIndex.split('-')
+        //已被合并的数据不绘制
+        if (tableData[a][b].merged) {
+          continue
+        }
         let renderWidths = renderWidth // 获取当前单元格开始绘画宽度
         //大约1不是第一个单元格
-        if (colIndex[0] > 1) {
+        if (b > 0) {
+          let col = tableData[a][b].col ? tableData[a][b].col - 1 : 0
           //计算之前占用宽度
           for (let index = 0; index < rowList.cols.length; index++) {
-            if (index < colIndex[0] - 1) {
+            if (index < b + col) {
               renderWidths += rowList.cols[index] //
             } else {
               break
