@@ -289,7 +289,8 @@
         // defaultsDeep(state.widgetForm, json)
         state.widgetForm = JSON.parse(JSON.stringify(json))
         if (json.list.length) {
-          state.widgetFormSelect = json.list[0]
+          // 默认选中不是弹框的组件
+          state.widgetFormSelect = json.list.filter((it) => it.type !== 'v_dialogue')[0]
         }
       }
 

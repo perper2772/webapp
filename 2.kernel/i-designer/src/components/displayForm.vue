@@ -5,11 +5,21 @@
         <generateForm ref="generateFormRef" v-model="valueForm" :data="state.formConfig" style="flex: 1" />
       </div>
     </template>
-    <template #pageFooter>
+    <template #pageFooter v-if="saveBtn || printBtn || printPdfBtn || state.formConfig.config.bts?.length > 0">
       <div style="margin: 12px 0; text-align: center; width: 100%">
-        <el-button v-if="saveBtn" type="primary" :loading="state.loading" @click="saveData">保存</el-button>
-        <el-button v-if="printBtn" type="primary" @click="print">打印</el-button>
-        <el-button v-if="printPdfBtn" type="primary" @click="print('pdf')">导出PDF</el-button>
+        <el-button
+          v-if="saveBtn || state.formConfig.config.bts.includes('saveBtn')"
+          type="primary"
+          :loading="state.loading"
+          @click="saveData"
+          >保存</el-button
+        >
+        <el-button v-if="printBtn || state.formConfig.config.bts.includes('printBtn')" type="primary" @click="print"
+          >打印</el-button
+        >
+        <el-button v-if="printPdfBtn || state.formConfig.config.bts.includes('printPdfBtn')" type="primary" @click="print('pdf')"
+          >导出PDF</el-button
+        >
       </div>
     </template>
   </v-main>
@@ -65,15 +75,15 @@
     },
     saveBtn: {
       type: Boolean,
-      default: () => true,
+      default: () => false,
     },
     printBtn: {
       type: Boolean,
-      default: () => true,
+      default: () => false,
     },
     printPdfBtn: {
       type: Boolean,
-      default: () => true,
+      default: () => false,
     },
     getDataApiParams: {
       type: Object,
@@ -139,6 +149,8 @@
       }
     })
     state.formConfig = list
+
+    state.formConfig.config.bts = state.formConfig.config.bts || []
 
     // 自定义获取数据的方法
     if (state.formConfig.config.getDataApi) {

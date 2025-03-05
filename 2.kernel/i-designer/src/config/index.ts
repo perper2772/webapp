@@ -11,20 +11,23 @@ export interface Rules {
 }
 
 export interface WidgetForm {
+  label?: string
+  type?: string
   list: any[]
   config: {
     size: string
     hideRequiredAsterisk: boolean
     styleSize: any
     event: any
-    labelWidth: number
+    labelWidth?: number
     labelPosition: string
     saveApi: string
     setDataFun: string
     getDataApi: string
     setInitDataFun: string
     isShowSubmitBtn: boolean
-    getDataApiParams: any
+    getDataApiParams: Array<{ label: string; value: string }>
+    bts?: Array<{ label: string; value: string }>
   }
 }
 
@@ -113,25 +116,35 @@ export type Control = Array<
     }
 >
 
+export const basicFormConfig = {
+  size: 'default',
+  hideRequiredAsterisk: false,
+  styleSize: {
+    width: '',
+    height: '',
+    margin: 'auto',
+  },
+  labelWidth: 130,
+  labelPosition: 'right',
+  isShowSubmitBtn: true,
+}
+
 export const widgetForm: WidgetForm = {
   list: [],
   config: {
-    size: 'default',
-    hideRequiredAsterisk: false,
+    ...basicFormConfig,
     styleSize: {
       width: '',
       height: '',
       margin: 'auto',
     },
     event: {},
-    labelWidth: 100,
-    labelPosition: 'right',
     saveApi: '',
     getDataApi: '',
     setDataFun: '',
     setInitDataFun: '',
-    isShowSubmitBtn: true,
-    getDataApiParams: {},
+    getDataApiParams: [],
+    bts: [],
   },
 }
 
