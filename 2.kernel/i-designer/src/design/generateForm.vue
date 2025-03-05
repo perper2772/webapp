@@ -14,6 +14,7 @@
     </el-form>
 
     <v-window
+      v-if="dialogueConfig.visible"
       v-model="dialogueConfig.visible"
       :title="dialogueConfig.label"
       @open="beforeOpen"
