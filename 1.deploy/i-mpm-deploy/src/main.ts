@@ -6,7 +6,9 @@ import '@/styles/index.scss'
 import install from './install'
 
 // 公共css样式
-import '@e-hit/kernel--i-context/styles/index.scss'
+// import '@e-hit/kernel--i-context/styles/index.scss'
+
+import './styles/index.scss'
 
 const app = createApp(App)
 install(app)
