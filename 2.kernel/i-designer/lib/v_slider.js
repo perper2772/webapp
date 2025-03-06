@@ -4,17 +4,15 @@ var require$$0 = require('vue'),
   index = require('./index.js')
 require('element-plus')
 require('lodash')
+require('axios')
+require('@element-plus/icons-vue')
 const _sfc_main = require$$0.defineComponent({
-  name: 'v_switch',
+  name: 'v_slider',
   props: { module: { type: Object, default: null } },
   components: {},
   setup(props, context) {
     const { proxy } = require$$0.getCurrentInstance(),
       _this = proxy,
-      initConfig = { defaultValue: 0, width: '', min: 0, max: 100, step: 1, disabled: !1, range: !1 },
-      Initializer = function () {
-        _this.module.options && (_this.module.options = index.cjs(initConfig, _this.module.options))
-      },
       focus = () => {
         eval(_this.module.options.event.focus)
       },
@@ -24,10 +22,10 @@ const _sfc_main = require$$0.defineComponent({
       blur = () => {
         eval(_this.module.options.event.blur)
       }
-    return Initializer(), { focus, change, blur }
+    return { focus, change, blur }
   },
 })
-function _sfc_render(e, o, s, t, l, r) {
+function _sfc_render(e, o, s, l, u, t) {
   const n = require$$0.resolveComponent('el-slider')
   return (
     require$$0.openBlock(),
@@ -35,7 +33,7 @@ function _sfc_render(e, o, s, t, l, r) {
       n,
       {
         modelValue: e.module.options.defaultValue,
-        'onUpdate:modelValue': o[0] || (o[0] = (i) => (e.module.options.defaultValue = i)),
+        'onUpdate:modelValue': o[0] || (o[0] = (r) => (e.module.options.defaultValue = r)),
         min: e.module.options.min,
         max: e.module.options.max,
         step: e.module.options.step,

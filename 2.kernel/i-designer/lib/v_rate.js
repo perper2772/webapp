@@ -4,29 +4,15 @@ var require$$0 = require('vue'),
   index = require('./index.js')
 require('element-plus')
 require('lodash')
+require('axios')
+require('@element-plus/icons-vue')
 const _sfc_main = require$$0.defineComponent({
-  name: 'v_inputNumber',
+  name: 'v_rate',
   props: { module: { type: Object, default: null } },
   components: {},
   setup(props, context) {
     const { proxy } = require$$0.getCurrentInstance(),
       _this = proxy,
-      initConfig = {
-        defaultValue: 0,
-        required: !1,
-        dataType: 'string',
-        pattern: '',
-        placeholder: '',
-        disabled: !1,
-        size: 'default',
-        rules: {},
-        labelwidth: '0',
-        style: '',
-        controls: !1,
-      },
-      Initializer = function () {
-        _this.module.options && (_this.module.options = index.cjs(initConfig, _this.module.options))
-      },
       focus = () => {
         eval(_this.module.options.event.focus)
       },
@@ -36,10 +22,10 @@ const _sfc_main = require$$0.defineComponent({
       blur = () => {
         eval(_this.module.options.event.blur)
       }
-    return Initializer(), { focus, change, blur }
+    return { focus, change, blur }
   },
 })
-function _sfc_render(e, o, t, r, s, u) {
+function _sfc_render(e, o, l, u, t, s) {
   const n = require$$0.resolveComponent('el-rate')
   return (
     require$$0.openBlock(),
@@ -47,7 +33,7 @@ function _sfc_render(e, o, t, r, s, u) {
       n,
       {
         modelValue: e.module.options.defaultValue,
-        'onUpdate:modelValue': o[0] || (o[0] = (l) => (e.module.options.defaultValue = l)),
+        'onUpdate:modelValue': o[0] || (o[0] = (r) => (e.module.options.defaultValue = r)),
         max: e.module.options.max,
         'allow-half': e.module.options.allowHalf,
         disabled: e.module.options.disabled,

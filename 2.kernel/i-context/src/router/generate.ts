@@ -139,10 +139,14 @@ export const refreshDirection = (router) => {
   const ViewStore = useViewStore()
   const menuKV = ViewStore.GET_KV()
 
-  const path = window.location.hash.substring(2)
+  // 截取 ？之前的路径
+  const path = window.location.hash.substring(2)?.replace(/\?.*/, '')
+
+  // 重新加载query参数
+  const query = generateQuery(window.location.href) || {}
 
   const route = menuKV[path]
-  const flag = generateRoute(path, {}, route?.menuKeepAlive || false, router)
+  const flag = generateRoute(path, query, route?.menuKeepAlive || false, router)
 
   // 没有找到时，返回到首页
   if (flag === false) return router.push({ name: 'index' })

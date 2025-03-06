@@ -35,6 +35,10 @@ export const baseProps = buildProps({
     type: Boolean,
     default: false,
   },
+  remoteName: {
+    type: String,
+    default: 'keyword',
+  }, // 远程搜索字段
   /**
    *  手段传入数据，数据源值
    * */
@@ -68,6 +72,13 @@ export const baseProps = buildProps({
   label: {
     type: String,
     default: 'label',
+  },
+  /**
+   * @description 名称后面显示值
+   * */
+  codeName: {
+    type: String,
+    default: '',
   },
   /**
    * @description 请求后端的字段

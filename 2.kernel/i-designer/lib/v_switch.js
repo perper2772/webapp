@@ -4,6 +4,8 @@ var require$$0 = require('vue'),
   index = require('./index.js')
 require('element-plus')
 require('lodash')
+require('axios')
+require('@element-plus/icons-vue')
 const _sfc_main = require$$0.defineComponent({
   name: 'v_switch',
   props: { module: { type: Object, default: null } },
@@ -11,10 +13,7 @@ const _sfc_main = require$$0.defineComponent({
   setup(props, context) {
     const { proxy } = require$$0.getCurrentInstance(),
       _this = proxy,
-      initConfig = { defaultValue: '', disabled: !1, activeText: '', inactiveText: '' },
-      Initializer = function () {
-        _this.module.options && (_this.module.options = index.cjs(initConfig, _this.module.options))
-      },
+      model = require$$0.inject('model', {}),
       focus = () => {
         eval(_this.module.options.event.focus)
       },
@@ -24,18 +23,18 @@ const _sfc_main = require$$0.defineComponent({
       blur = () => {
         eval(_this.module.options.event.blur)
       }
-    return Initializer(), { focus, change, blur }
+    return { model, focus, change, blur }
   },
 })
-function _sfc_render(e, o, i, s, u, l) {
-  const t = require$$0.resolveComponent('el-switch')
+function _sfc_render(e, o, r, s, i, u) {
+  const n = require$$0.resolveComponent('el-switch')
   return (
     require$$0.openBlock(),
     require$$0.createBlock(
-      t,
+      n,
       {
-        modelValue: e.module.options.defaultValue,
-        'onUpdate:modelValue': o[0] || (o[0] = (n) => (e.module.options.defaultValue = n)),
+        modelValue: e.model[e.module.model],
+        'onUpdate:modelValue': o[0] || (o[0] = (t) => (e.model[e.module.model] = t)),
         'active-text': e.module.options.activeText,
         'inactive-text': e.module.options.inactiveText,
         disabled: e.module.options.disabled,

@@ -3,7 +3,7 @@
  * @Date: 2024-10-31 16:08:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2024-12-19 15:42:02
+ * @LastEditTime: 2025-02-10 11:10:59
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\Element.ts
  * @Description: 默认canvans画图的数据
  */
@@ -11,13 +11,13 @@ import { IElementList, IHeaderFooterOption, IBodyOption } from '../../interface/
 
 // 页眉，页脚默认数据
 export const headerOrFooter: IHeaderFooterOption = {
-  elementList: [], // canvas绘制的信息
+  elementList: [{ value: '' }], // canvas绘制的信息
   rowList: [], // 每一行绘制的信息
 }
 
 // 正文默认数据
 export const body: IBodyOption = {
-  elementList: [], // canvas绘制的信息
+  elementList: [{ value: '' }], // canvas绘制的信息
   rowList: [], // 每一行绘制的信息
   pageElmentList: [], // 每一页正文绘制的信息
 }

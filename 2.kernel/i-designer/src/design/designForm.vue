@@ -3,15 +3,31 @@
     <el-container class="fc-container">
       <el-main class="fc-main">
         <el-container>
-          <el-aside width="250px">
-            <div class="v-sider">
-              <ComponentGroup title="基础字段" :fields="basicFields" :list="element.basicComponents" />
-              <ComponentGroup title="高级字段" :fields="advanceFields" :list="element.advanceComponents" />
-              <ComponentGroup title="布局字段" :fields="layoutFields" :list="element.layoutComponents" />
+          <el-aside width="40px">
+            <div class="fc-menu">
+              <div class="fc-menu-item" v-for="it in siderBar" @click="activeBar = it.type">
+                <el-tooltip effect="dark" placement="right" trigger="hover" :content="it.name">
+                  <v-icon :value="it.icon" :color="activeBar === it.type ? '' : 'black'" />
+                </el-tooltip>
+              </div>
             </div>
           </el-aside>
+          <el-aside width="250px">
+            <div class="v-sider" v-if="activeBar === 'components'">
+              <ComponentGroup title="基础字段" :fields="basicFields" :list="basicComponents" />
+              <ComponentGroup title="高级字段" :fields="advanceFields" :list="advanceComponents" />
+              <ComponentGroup title="布局字段" :fields="layoutFields" :list="layoutComponents" />
+            </div>
+
+            <Sidermodule
+              v-if="activeBar === 'module'"
+              :activeModule="activeModule"
+              :widgetForm="widgetForm"
+              @changeModule="changeModule"
+            />
+          </el-aside>
           <el-main class="center-container">
-            <ElCustomHeader
+            <customHeaderRef
               v-bind="$props"
               @preview="() => (previewVisible = true)"
               @uploadJson="() => (uploadJsonVisible = true)"
@@ -20,9 +36,24 @@
               @clearable="handleClearable"
             >
               <slot name="header"> </slot>
-            </ElCustomHeader>
+            </customHeaderRef>
             <el-main :class="{ 'widget-empty': widgetForm.list }" :style="widgetForm.config.styleSize">
-              <ElWidgetForm ref="widgetFormRef" v-model:widgetForm="widgetForm" v-model:widgetFormSelect="widgetFormSelect" />
+              <widgetFormRef
+                v-if="activeModule.type === 'main'"
+                ref="widgetFormRef"
+                v-model:widgetForm="widgetForm"
+                v-model:widgetFormSelect="widgetFormSelect"
+              />
+              <dilagueModule
+                v-if="activeModule.type === 'v_dialogue'"
+                ref="dilagueModuleRef"
+                :model="activeModule.form"
+                :widgetForm="widgetForm.list[activeDialogueIndex]"
+                v-model:list="widgetForm.list[activeDialogueIndex].list"
+                v-model:widgetFormSelect="widgetFormSelect"
+                @selectModule="selectModule"
+                :isActive="widgetFormSelect?.model === activeModule.model"
+              />
             </el-main>
           </el-main>
           <el-aside class="widget-config-container" width="300px">
@@ -32,8 +63,8 @@
                 <div class="config-tab" :class="{ active: configTab === 'form' }" @click="configTab = 'form'"> 表单属性 </div>
               </el-header>
               <el-main class="config-content">
-                <ElWidgetConfig v-show="configTab === 'widget'" v-model:select="widgetFormSelect" :list="widgetForm.list" />
-                <ElFormConfig v-show="configTab === 'form'" v-model:config="widgetForm.config" />
+                <widgetConfigRef v-show="configTab === 'widget'" v-model:select="widgetFormSelect" :list="widgetForm.list" />
+                <formConfig v-show="configTab === 'form'" v-model:config="widgetForm.config" />
               </el-main>
             </el-container>
           </el-aside>
@@ -42,7 +73,7 @@
 
       <v-window v-model="uploadJsonVisible" title="导入JSON" :width="800">
         <el-alert type="info" title="JSON格式如下，直接复制生成的json覆盖此处代码点击确定即可" style="margin-bottom: 10px" />
-        <CodeEditor v-model:value="jsonEg" language="json" />
+        <CodeEditor :modelValue="jsonEg" language="json" />
         <template #footer>
           <el-button @click="() => (uploadJsonVisible = false)">取消</el-button>
           <el-button type="primary" @click="handleUploadJson">导入</el-button>
@@ -88,32 +119,38 @@
 </template>
 
 <script lang="ts">
-  import { defineComponent, reactive, PropType, toRefs, watchEffect, provide, onMounted, getCurrentInstance } from 'vue'
+  import { defineComponent, reactive, PropType, toRefs, computed, watchEffect, provide, onMounted, getCurrentInstance } from 'vue'
   import { ElMessage } from 'element-plus'
   import { defaultsDeep } from 'lodash'
   import CodeEditor from '../components/CodeEditor.vue'
   import ComponentGroup from '../components/ComponentGroup.vue'
-  import ElCustomHeader from './CustomHeader.vue'
-  import ElWidgetForm from './WidgetForm.vue'
-  import generateForm from './GenerateForm.vue'
-  import ElWidgetConfig from './WidgetConfig.vue'
-  import ElFormConfig from './FormConfig.vue'
-  import * as element from '../config'
+  import customHeaderRef from './customHeader.vue'
+  import widgetFormRef from './widgetForm.vue'
+  import generateForm from './generateForm.vue'
+  import widgetConfigRef from './widgetConfig.vue'
+  import formConfig from './formConfig.vue'
+  import { widgetForm } from '../config'
   import { copy } from '../utils'
   import generateCode, { CodeType } from '../utils/generateCode'
-  import { WidgetForm } from '../config'
+  import { basicComponents, WidgetForm, advanceComponents, layoutComponents, siderBar } from '../config'
   import '../styles/index.scss'
+  import SvgIcon from '../components/SvgIcon.vue'
+  import Sidermodule from './components/sidermodule.vue'
+  import dilagueModule from './components/dilagueModule.vue'
 
   export default defineComponent({
     name: 'designForm',
     components: {
-      ElCustomHeader,
+      customHeaderRef,
       ComponentGroup,
       CodeEditor,
-      ElWidgetForm,
+      widgetFormRef,
       generateForm,
-      ElWidgetConfig,
-      ElFormConfig,
+      widgetConfigRef,
+      formConfig,
+      SvgIcon,
+      Sidermodule,
+      dilagueModule,
     },
     props: {
       preview: {
@@ -154,6 +191,9 @@
           'slider',
           'text',
           'v_combogrid',
+          'v_table',
+          'v_tabs',
+          'v_button',
         ],
       },
       advanceFields: {
@@ -168,13 +208,10 @@
     setup() {
       const { proxy } = getCurrentInstance() as any
       const _this = proxy
-      onMounted(() => {
-        console.log(_this.$http)
-      })
+
       const state = reactive({
-        element,
         codeType: CodeType,
-        widgetForm: JSON.parse(JSON.stringify(element.widgetForm)),
+        widgetForm: JSON.parse(JSON.stringify(widgetForm)),
         widgetFormSelect: undefined,
         generateFormRef: null as any,
         configTab: 'widget',
@@ -184,12 +221,15 @@
         dataCodeVisible: false,
         generateJsonVisible: false,
         generateCodeVisible: false,
-        generateJsonTemplate: JSON.stringify(element.widgetForm, null, 2),
+        generateJsonTemplate: JSON.stringify(widgetForm, null, 2),
         dataJsonTemplate: '',
         dataCodeTemplate: '',
         codeLanguage: CodeType.Vue,
-        jsonEg: JSON.stringify(element.widgetForm, null, 2),
+        jsonEg: JSON.stringify(widgetForm, null, 2),
         form: {},
+        activeBar: 'components',
+        activeModule: { form: {}, list: [], type: 'main', model: '' },
+        activeDialogueIndex: 0,
       })
 
       const handleUploadJson = () => {
@@ -215,8 +255,7 @@
 
       const handleGetData = () => {
         state.generateFormRef.getData().then((res: any) => {
-          console.log(res, 222222)
-          state.dataJsonTemplate = JSON.stringify(res, null, 2)
+          state.dataJsonTemplate = JSON.stringify(state.form, null, 2)
           state.dataJsonVisible = true
         })
       }
@@ -237,7 +276,7 @@
 
       const handleClearable = () => {
         state.widgetForm.list = []
-        defaultsDeep(state.widgetForm, JSON.parse(JSON.stringify(element.widgetForm)))
+        defaultsDeep(state.widgetForm, JSON.parse(JSON.stringify(widgetForm)))
         state.widgetFormSelect = undefined
       }
 
@@ -247,9 +286,11 @@
 
       const setJson = (json: WidgetForm) => {
         state.widgetForm.list = []
-        defaultsDeep(state.widgetForm, json)
+        // defaultsDeep(state.widgetForm, json)
+        state.widgetForm = JSON.parse(JSON.stringify(json))
         if (json.list.length) {
-          state.widgetFormSelect = json.list[0]
+          // 默认选中不是弹框的组件
+          state.widgetFormSelect = json.list.filter((it) => it.type !== 'v_dialogue')[0]
         }
       }
 
@@ -257,15 +298,40 @@
 
       const clear = () => handleClearable()
 
+      // 设置弹框模块为选中状态
+      const selectModule = () => {
+        const index = state.widgetForm.list.findIndex((it: any) => it.model === state.activeModule.model)
+        state.widgetFormSelect = state.widgetForm.list[index]
+      }
+
+      const changeModule = (item) => {
+        state.activeModule = item
+        state.activeDialogueIndex = state.widgetForm.list.findIndex((it: any) => it.model === item.model)
+
+        state.widgetFormSelect = item
+      }
+
       // 组件
       const Modules = import.meta.glob('../v_modules/**/**.vue')
       provide('Modules', Modules)
       // 配置
       const ModulesConfig = import.meta.glob('../widgetConfig/**/**.vue')
       provide('ModulesConfig', ModulesConfig)
+
+      // 设置选中元素
+      const setSelectWidget = (val: any) => {
+        state.widgetFormSelect = val
+      }
+
+      const widgetSelect = computed(() => state.widgetFormSelect)
+
+      provide('setSelectWidget', setSelectWidget)
+      provide('widgetFormSelect', widgetSelect)
+      provide('mode', 'design')
+      provide('model', state.form)
+
       return {
         ...toRefs(state),
-
         handleUploadJson,
         handleCopyClick,
         handleGetData,
@@ -277,6 +343,12 @@
         setJson,
         getTemplate,
         clear,
+        changeModule,
+        basicComponents,
+        advanceComponents,
+        layoutComponents,
+        siderBar,
+        selectModule,
       }
     },
   })

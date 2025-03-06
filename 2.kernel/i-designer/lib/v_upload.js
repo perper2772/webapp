@@ -1,53 +1,41 @@
 'use strict'
 Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' })
-var e = require('vue'),
-  l = require('./index.js')
+var o = require('vue'),
+  t = require('./index.js')
 require('element-plus')
 require('lodash')
-const d = e.defineComponent({
+require('axios')
+require('@element-plus/icons-vue')
+const d = o.defineComponent({
   name: 'v_upload',
-  components: { SvgIcon: l.SvgIcon },
+  components: { SvgIcon: t.SvgIcon },
   props: { module: { type: Object, default: null } },
   components: {},
-  setup(o, c) {
-    const { proxy: i } = e.getCurrentInstance(),
-      t = i,
-      s = { defaultValue: [], name: '', action: '', method: '', listType: '', accept: '', limit: 1, multiple: !1, disabled: !1 },
-      p = function () {
-        t.module.options && (t.module.options = l.cjs(s, t.module.options))
-      },
-      n = (u, a, f) => {}
-    return p(), { handleUploadSuccess: n }
+  setup(e, l) {
+    return o.getCurrentInstance(), { handleUploadSuccess: (s, i, u) => {} }
   },
 })
-function r(o, c, i, t, s, p) {
-  const n = e.resolveComponent('SvgIcon'),
-    u = e.resolveComponent('el-button'),
-    a = e.resolveComponent('el-upload')
+function r(e, l, n, s, i, u) {
+  const p = o.resolveComponent('el-button'),
+    a = o.resolveComponent('el-upload')
   return (
-    e.openBlock(),
-    e.createBlock(
+    o.openBlock(),
+    o.createBlock(
       a,
       {
-        name: o.module.options.file,
-        action: o.module.options.action,
-        accept: o.module.options.accept,
-        'file-list': o.module.options.defaultValue,
-        listType: o.module.options.listType,
-        multiple: o.module.options.multiple,
-        limit: o.module.options.limit,
-        disabled: o.disabled || o.module.options.disabled,
-        'on-success': o.handleUploadSuccess,
+        name: e.module.options.file,
+        action: e.module.options.action,
+        accept: e.module.options.accept,
+        'file-list': e.module.options.defaultValue,
+        listType: e.module.options.listType,
+        multiple: e.module.options.multiple,
+        limit: e.module.options.limit,
+        disabled: e.module.options.disabled,
+        'on-success': e.handleUploadSuccess,
       },
       {
-        default: e.withCtx(() => [
-          e.createVNode(u, null, {
-            default: e.withCtx(() => [
-              e.createVNode(n, { iconClass: 'Plus', style: { 'margin-right': '10px' } }),
-              e.createTextVNode('\u70B9\u51FB\u4E0A\u4F20 '),
-            ]),
-            _: 1,
-          }),
+        default: o.withCtx(() => [
+          o.createVNode(p, null, { default: o.withCtx(() => [o.createTextVNode(' \u70B9\u51FB\u4E0A\u4F20 ')]), _: 1 }),
         ]),
         _: 1,
       },
@@ -56,5 +44,5 @@ function r(o, c, i, t, s, p) {
     )
   )
 }
-var m = l._export_sfc(d, [['render', r]])
-exports.default = m
+var c = t._export_sfc(d, [['render', r]])
+exports.default = c

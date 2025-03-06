@@ -44,22 +44,23 @@
   <designerwork v-else @back="state.designerVisible = false" :form="state.WForm" />
 
   <!-- 表单窗口 -->
-  <VWindow v-if="state.FormVisible" v-model="state.FormVisible" title="人员信息" width="580px">
-    <div class="flex-column" style="width: 100%; height: 100%">
-      <el-form :model="state.WForm" ref="Data_FormRef" :rules="state.rules" label-position="right" label-width="90px">
-        <el-form-item label="表单名称" prop="name">
-          <el-input v-model="state.WForm.name"></el-input>
-        </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="state.WForm.remark" :autosize="{ minRows: 3, maxRows: 5 }" type="textarea"></el-input>
-        </el-form-item>
-      </el-form>
-      <div class="flex-row" style="justify-content: center; align-items: center; height: 40px; padding: 5px">
-        <el-button @click="state.FormVisible = false" style="width: 80px">取消</el-button>
-        <el-button type="primary" style="width: 80px" @click="onSave(Data_FormRef)">保存 </el-button>
-      </div>
+  <v-window v-if="state.FormVisible" v-model="state.FormVisible" title="动态表单" width="580px">
+    <el-form :model="state.WForm" ref="Data_FormRef" label-position="right" label-width="90px">
+      <el-form-item label="表单名称" prop="name" :rules="[{ required: true, message: '请输入表单名称', trigger: 'blur' }]">
+        <el-input v-model="state.WForm.name"></el-input>
+      </el-form-item>
+      <el-form-item label="表单ID" prop="id">
+        <el-input v-model="state.WForm.id" :disabled="true"></el-input>
+      </el-form-item>
+      <el-form-item label="备注" prop="remark">
+        <el-input v-model="state.WForm.remark" :autosize="{ minRows: 3, maxRows: 5 }" type="textarea"></el-input>
+      </el-form-item>
+    </el-form>
+    <div class="flex-row" style="justify-content: center; align-items: center; height: 40px; padding: 5px">
+      <el-button @click="state.FormVisible = false" style="width: 80px">取消</el-button>
+      <el-button type="primary" style="width: 80px" @click="onSave(Data_FormRef)">保存 </el-button>
     </div>
-  </VWindow>
+  </v-window>
 </template>
 <script setup>
   import { ref, reactive, getCurrentInstance } from 'vue'

@@ -4,30 +4,17 @@ var require$$0 = require('vue'),
   index = require('./index.js')
 require('element-plus')
 require('lodash')
+require('axios')
+require('@element-plus/icons-vue')
 const _sfc_main = require$$0.defineComponent({
   name: 'v_inputNumber',
   props: { module: { type: Object, default: null } },
   components: {},
   setup(props, context) {
     const { proxy } = require$$0.getCurrentInstance(),
-      _this = proxy,
-      initConfig = {
-        defaultValue: 0,
-        required: !1,
-        dataType: 'string',
-        pattern: '',
-        placeholder: '',
-        disabled: !1,
-        size: 'default',
-        rules: {},
-        labelwidth: '0',
-        style: '',
-        controls: !0,
-      },
-      Initializer = function () {
-        _this.module.options && (_this.module.options = index.cjs(initConfig, _this.module.options))
-      },
-      focus = () => {
+      _this = proxy
+    require$$0.inject('model', {})
+    const focus = () => {
         eval(_this.module.options.event.focus)
       },
       change = () => {
@@ -36,10 +23,10 @@ const _sfc_main = require$$0.defineComponent({
       blur = () => {
         eval(_this.module.options.event.blur)
       }
-    return Initializer(), { focus, change, blur }
+    return { focus, change, blur }
   },
 })
-function _sfc_render(e, o, t, r, i, u) {
+function _sfc_render(e, o, u, l, t, s) {
   const n = require$$0.resolveComponent('el-input-number')
   return (
     require$$0.openBlock(),
@@ -47,7 +34,7 @@ function _sfc_render(e, o, t, r, i, u) {
       n,
       {
         modelValue: e.module.options.defaultValue,
-        'onUpdate:modelValue': o[0] || (o[0] = (l) => (e.module.options.defaultValue = l)),
+        'onUpdate:modelValue': o[0] || (o[0] = (r) => (e.module.options.defaultValue = r)),
         placeholder: e.module.options.placeholder,
         readonly: e.module.options.readonly,
         style: require$$0.normalizeStyle({ width: e.module.options.width }),

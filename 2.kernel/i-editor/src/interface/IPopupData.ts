@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-03 13:51:06
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-14 10:13:43
+ * @LastEditTime: 2025-01-15 10:33:52
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IPopupData.TS
  * @Description: 操作数据配置
  */
@@ -32,19 +32,9 @@ export interface IDropDownBox {
   style?: any //样式
 }
 
-// 文本框数据配置
-export interface ITextInput {
-  code: string // 标识
-  value: string // 对应的值
-  defaultValue: string // 默认值
-  placeholder: string // 描述值
-  controlId: string // 控件ID(需要特顶设，传给编辑器会随机动态生成)
-  controlType: number // 文本框类型， 1花括号， 2中括号
-  editHandleType: string // 操作的类型
-}
 //时间选择数据配置
 export interface IdateInput {
-  layout?: string
+  format?: string
   value?: string
 }
 //签名配置
@@ -57,5 +47,23 @@ export interface ISignature {
 // 选择数据通用配置
 export interface IOptionsType {
   label?: string
-  value?: string
+  value?: string | number
+  children?: IOptionsType[]
+}
+
+// 选择数据通用配置
+export interface IsideConfigForm {
+  modelValue: boolean
+  data?: any
+  elementType?: string
+}
+
+export interface IMetadata {
+  id: number
+  parentId: number
+  parentName: string
+  en: string
+  code: string
+  name: string
+  childList: IMetadata[]
 }

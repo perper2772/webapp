@@ -2,7 +2,7 @@
   <div class="form-config-container">
     <el-form label-position="top">
       <el-form-item label="标签对齐方式">
-        <el-radio-group v-model="data.labelPosition">
+        <el-radio-group v-model="config.labelPosition">
           <el-radio-button value="left">左对齐</el-radio-button>
           <el-radio-button value="right">右对齐</el-radio-button>
           <el-radio-button value="top">顶部对齐</el-radio-button>
@@ -10,11 +10,11 @@
       </el-form-item>
 
       <el-form-item label="标签宽度">
-        <el-input-number v-model.number="data.labelWidth" :min="0" />
+        <el-input-number v-model.number="config.labelWidth" :min="0" />
       </el-form-item>
 
       <el-form-item label="组件尺寸">
-        <el-radio-group v-model="data.size">
+        <el-radio-group v-model="config.size">
           <el-radio-button value="large">大</el-radio-button>
           <el-radio-button value="default">默认</el-radio-button>
           <el-radio-button value="small">小</el-radio-button>
@@ -22,7 +22,7 @@
       </el-form-item>
 
       <el-form-item label="隐藏必选标记">
-        <el-switch v-model="data.hideRequiredAsterisk" />
+        <el-switch v-model="config.hideRequiredAsterisk" />
       </el-form-item>
       <el-form-item label="纸张规格选择">
         <el-button-group class="printDesign_setPaper">
@@ -66,6 +66,13 @@
           >
         </el-button-group>
       </el-form-item>
+      <el-form-item label="按钮显示">
+        <el-checkbox-group v-model="config.bts">
+          <el-checkbox label="保存" value="saveBtn">保存</el-checkbox>
+          <el-checkbox label="打印" value="printBtn">打印</el-checkbox>
+          <el-checkbox label="导出PDF" value="printPdfBtn"></el-checkbox>
+        </el-checkbox-group>
+      </el-form-item>
       <el-form-item label="事件">
         <el-select v-model="eveName" @change="scriptVisible = true">
           <el-option v-for="item in eventList" :value="item.type">{{ item.type }}</el-option>
@@ -75,17 +82,72 @@
           <el-table-column prop="function" label="脚本" min-width="120" show-overflow-tooltip />
         </el-table>
       </el-form-item>
+      <h4>设置表单数据交互</h4>
+      <el-form-item label="获取数据接口">
+        <el-input v-model="config.getDataApi" />
+      </el-form-item>
+      <el-form-item label="获取数据参数">
+        <optionsCustom v-model="config.getDataApiParams" />
+      </el-form-item>
+      <el-form-item label="获取数据后处理">
+        <div class="code-function-editor">
+          function (formValue, data) {
+          <el-popover
+            :width="300"
+            popper-style="box-shadow: rgb(14 18 22 / 35%) 0px 10px 38px -10px, rgb(14 18 22 / 20%) 0px 10px 20px -15px; padding: 2px;"
+          >
+            <template #reference>
+              <span style="margin-left: 30px; color: black">说明</span>
+            </template>
+            <template #default>
+              <el-table
+                :data="[
+                  { type: 'formValue', date: '表单初始数据' },
+                  { type: 'data', date: '返回的表单保存数据' },
+                ]"
+              >
+                <el-table-column prop="type" label="参数名" width="80" />
+                <el-table-column prop="date" label="含义" />
+              </el-table>
+            </template>
+          </el-popover>
+          <v-codemirror :codeStyle="{ width: '100%', height: '110px' }" v-model="config.setInitDataFun" dark language="json" />
+          }
+        </div>
+      </el-form-item>
+      <el-form-item label="保存数据接口">
+        <el-input v-model="config.saveApi" />
+      </el-form-item>
+      <el-form-item label="保存数据处理">
+        <div class="code-function-editor">
+          function (params, list) {
+          <el-popover
+            :width="300"
+            popper-style="box-shadow: rgb(14 18 22 / 35%) 0px 10px 38px -10px, rgb(14 18 22 / 20%) 0px 10px 20px -15px; padding: 2px;"
+          >
+            <template #reference>
+              <span style="margin-left: 30px; color: black">说明</span>
+            </template>
+            <template #default>
+              <el-table
+                :data="[
+                  { type: 'params', date: '像后端传送的数据' },
+                  { type: 'list', date: '表单组件配置JSON数据' },
+                ]"
+              >
+                <el-table-column prop="type" label="参数名" width="80" />
+                <el-table-column prop="date" label="含义" />
+              </el-table>
+            </template>
+          </el-popover>
+          <v-codemirror :codeStyle="{ width: '100%', height: '110px' }" v-model="config.setDataFun" dark language="json" />
+          }
+        </div>
+      </el-form-item>
     </el-form>
     <el-dialog v-model="scriptVisible" title="脚本" :width="800">
-      <div>
-        <el-input
-          v-if="eveName"
-          v-model="data.event[eveName]"
-          style="width: 100%"
-          :rows="4"
-          type="textarea"
-          placeholder="请输入脚本"
-        />
+      <div v-if="eveName">
+        <v-codemirror :codeStyle="{ width: '100%', height: '110px' }" v-model="config.event[eveName]" dark language="json" />
       </div>
       <template #footer>
         <el-button type="primary" @click="scriptVisible = false">确定</el-button>
@@ -97,14 +159,18 @@
 <script lang="ts">
   import { WidgetForm } from '../config'
   import { defineComponent, PropType, ref, watch, reactive, computed } from 'vue'
+  import optionsCustom from '../components/optionsCustom.vue'
 
   export default defineComponent({
-    name: 'ElFormConfig',
+    name: 'formConfig',
     props: {
       config: {
         type: Object as PropType<WidgetForm['config']>,
         required: true,
       },
+    },
+    components: {
+      optionsCustom,
     },
     emits: ['update:config'],
     setup(props, context) {
@@ -192,7 +258,7 @@
             data.value.styleSize.height = 297 + 'mm'
         }
       }
-      watch(data, () => context.emit('update:config', data))
+      // watch(data, () => context.emit('update:config', data))
 
       return {
         data,

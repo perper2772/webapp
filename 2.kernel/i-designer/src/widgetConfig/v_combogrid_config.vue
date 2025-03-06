@@ -1,4 +1,7 @@
 <template>
+  <el-form-item label="弹窗框宽度">
+    <el-input v-model="module.options.floatWidth" />
+  </el-form-item>
   <el-form-item label="表格列设置">
     <el-button type="primary" @click="handleInsertColumns">添加列</el-button>
     <Draggable
@@ -22,8 +25,7 @@
   </el-form-item>
   <el-form-item label="表单选中数据回显值">
     <div style="display: flex">
-      <el-input v-model.number="module.options.fields[0]" />
-      <el-input v-model.number="module.options.fields[1]" />
+      key: <el-input v-model.number="module.options.fields[0]" /> value: <el-input v-model.number="module.options.fields[1]" />
     </div>
   </el-form-item>
 
@@ -70,7 +72,8 @@
       </el-form-item>
     </template>
     <template v-else>
-      <Draggable
+      <el-input type="textarea" v-model="staticData" placeholder=""></el-input>
+      <!-- <Draggable
         tag="ul"
         item-key="index"
         ghostClass="ghost"
@@ -91,11 +94,17 @@
         </template>
       </Draggable>
 
-      <el-button type="primary" @click="handleInsertOption">添加选项</el-button>
+      <el-button type="primary" @click="handleInsertOption">添加选项</el-button> -->
     </template>
   </el-form-item>
   <el-form-item label="是否分页">
     <el-radio-group v-model="module.options.pagination">
+      <el-radio-button :value="false">否</el-radio-button>
+      <el-radio-button :value="true">是</el-radio-button>
+    </el-radio-group>
+  </el-form-item>
+  <el-form-item label="自定义查询区域">
+    <el-radio-group v-model="module.options.slotHeader">
       <el-radio-button :value="false">否</el-radio-button>
       <el-radio-button :value="true">是</el-radio-button>
     </el-radio-group>
@@ -105,7 +114,6 @@
 <script lang="ts">
   import { defineComponent, getCurrentInstance, ref, computed } from 'vue'
   import Draggable from 'vuedraggable'
-  import merge from 'deepmerge'
   import SvgIcon from '../components/SvgIcon.vue'
 
   export default defineComponent({
@@ -121,37 +129,8 @@
       SvgIcon,
     },
     setup(props, context) {
-      const scriptVisible = ref(false)
       const { proxy } = getCurrentInstance()
       const _this = proxy
-      const initConfig = {
-        //需要保存的配置项,初始化时将这部分挂载到module.options
-        eveName: '',
-      }
-      const clickLine = (row) => {
-        _this.module.options.eveName = row.type
-        scriptVisible.value = true
-      }
-      const haveBeenUsed = computed(() => {
-        let adc = []
-        if (_this.module.options.eventList) {
-          _this.module.options.eventList.forEach((item) => {
-            if (_this.module.options.event[item.type]) {
-              adc.push({
-                type: item.type,
-                function: _this.module.options.event[item.type],
-              })
-            }
-          })
-        }
-        return adc
-      })
-      const Initializer = function () {
-        if (_this.module.options) {
-          _this.module.options = merge(_this.module.options, initConfig) //Object.assign(_this.options,_this.module.options)
-        }
-      }
-      Initializer()
 
       const handleColumnsRemove = (index: number) => {
         if (_this.module.type === 'grid') {
@@ -163,7 +142,6 @@
 
       const handleInsertColumns = () => {
         const index = _this.module.options.columns.length + 1
-        console.log(`output->_this`, _this)
         _this.module.options.columns.push({
           label: `label ${index}`,
           prop: `prop ${index}`,
@@ -196,17 +174,23 @@
         _this.module.options.requestArgs.splice(index, 1)
       }
 
+      const staticData = computed({
+        get() {
+          return JSON.stringify(_this.module.options.options)
+        },
+        set(newVal) {
+          _this.module.options.options = JSON.parse(newVal)
+        },
+      })
+
       return {
-        scriptVisible,
-        haveBeenUsed,
-        clickLine,
         handleColumnsRemove,
         handleInsertColumns,
         handleOptionsRemove,
         handleInsertOption,
         handleInparameterRemove,
         handleInparameterOption,
-        // ...toRefs(state),
+        staticData,
       }
     },
   })

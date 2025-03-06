@@ -4,7 +4,7 @@
 
 <script lang="ts">
   import { computed, defineComponent, onBeforeUnmount, onMounted, ref, watchEffect } from 'vue'
-  // import WangEditor from 'wangeditor'
+  import WangEditor from 'wangeditor'
 
   export default defineComponent({
     name: 'RichTextEditor',

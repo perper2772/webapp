@@ -1,7 +1,10 @@
 <template>
-  <div class="widget-item-container">
-    <el-form-item :label="element.label" :prop="element.model">
-      <component :is="component" :module="element" :list="list"></component>
+  <div
+    class="widget-item-container"
+    :style="{ border: selectWidget?.key === element.key ? '1px dashed #409eff' : '1px dashed white' }"
+  >
+    <el-form-item :label="element.label" :labelWidth="element.options?.labelWidth" :prop="element.model">
+      <component :is="component" :module="element" :model="model" :list="list"></component>
     </el-form-item>
 
     <div class="widget-view-mask"></div>
@@ -19,7 +22,7 @@
   import { defineAsyncComponent, defineComponent, inject, markRaw, PropType, ref } from 'vue'
   import SvgIcon from '../components/SvgIcon.vue'
   import RichTextEditor from '../components/RichTextEditor.vue'
-  import type { WidgetForm } from '../config/element'
+  import type { WidgetForm } from '../config'
 
   export default defineComponent({
     name: 'widgetFormItem',
@@ -30,13 +33,15 @@
     props: {
       config: {
         type: Object as PropType<WidgetForm['config']>,
-        required: true,
       },
       element: {
         type: Object,
         required: true,
       },
       selectWidget: {
+        type: Object,
+      },
+      model: {
         type: Object,
       },
       list: Array,

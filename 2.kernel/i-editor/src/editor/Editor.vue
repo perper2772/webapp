@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-14 09:57:05
+ * @LastEditors: actor
+ * @LastEditTime: 2025-02-28 17:21:54
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -51,8 +51,15 @@
       >
       </DropDownBox>
     </div>
-    <div class="right-config" style="width: 400px; height: 100%">
-      <Broadside></Broadside>
+    <div
+      class="right-config"
+      :class="{
+        'slide-in': state.sideConfigForm.modelValue,
+        'slide-out': !state.sideConfigForm.modelValue,
+      }"
+      style="width: 350px; height: 100%"
+    >
+      <Broadside :sideConfig="state.sideConfigForm"></Broadside>
     </div>
   </div>
 </template>
@@ -60,16 +67,17 @@
 <script setup lang="ts">
   import { nextTick, Ref, ref, watch, defineAsyncComponent, reactive } from 'vue'
   import '../assets/font/iconfont'
+  import '../assets/font/iconfont.scss'
   import EditorToolBar from '../components/bar/EditorToolBar.vue'
   import EditorBottomBar from '../components/bar/EditorBottomBar.vue'
   import { editorOption } from '../dataset/constant/Editor'
-  import { popUp, dropDownBoxs } from '../dataset/constant/PopupData'
+  import { popUp, dropDownBoxs, sideConfigForm } from '../dataset/constant/PopupData'
   // import { IEditorConfig } from '../interface/IEditor'
   import { IconClass } from '../dataset/enum/IconClass'
   import EditorInstance from './Index'
 
   //模拟后端返回来传到当前组件的文书数据(即为调用该组件父组件穿过的props值)
-  import { tmplJson } from '../dataset/mock/tmplJson'
+  // import { tmplJson } from '../dataset/mock/tmplJson'
 
   const DropDownBox = defineAsyncComponent(() => import('../components/popUpBox/DropDownBox.vue'))
   const ElasticArea = defineAsyncComponent(() => import('../components/exhibition/ElasticArea.vue'))
@@ -96,10 +104,11 @@
     refEditMain: Ref<HTMLElement | null> = ref(null),
     tmplData: Ref<any> = ref({})
 
-  //下拉框 弹出框数据
+  //下拉框 弹出框、侧边配置项数据
   const state = reactive({
     dropDownBoxData: dropDownBoxs,
     PopUp: popUp,
+    sideConfigForm: sideConfigForm,
   })
 
   /**
@@ -113,12 +122,17 @@
       // 1、数组 ———— 多个文书
       // 2、对象 ———— 单个文书
       // 3、空对象或者字符串 ———— 新增的文书
-      // tmplData.value = JSON.parse(props.tmplData)
+      tmplData.value = JSON.parse(props.tmplData)
       // 模拟数据
-      tmplData.value = tmplJson
+      // tmplData.value = tmplJson
       nextTick(() => {
         let container: HTMLElement = refCanvasContainer.value!
-        EditorInstance(container, tmplData.value, true)
+        EditorInstance(container, tmplData.value)
+
+        // 获取编辑器的数据
+        setTimeout(() => {
+          console.log('保存的数据:', EditorInstance().getCanvasData())
+        }, 3000)
       })
     },
     {
@@ -157,8 +171,7 @@
   // }
 
   const getEditor = () => {
-    let container: HTMLElement = refCanvasContainer.value!
-    let saveData = EditorInstance(container, tmplData.value, false).getCanvasData()
+    let saveData = EditorInstance().getCanvasData()
     return saveData
   }
 
@@ -188,12 +201,32 @@
     align-items: flex-start;
     width: 100%;
     height: 100%;
+    position: relative;
     //编辑器主体
     .left-editor {
       flex: 1;
       width: 100%;
       height: 100%;
       overflow: auto;
+    }
+    .right-config {
+      z-index: 99;
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      background-color: #fff;
+      box-shadow: -4px 0 8px rgba(0, 0, 0, 0.1); // 添加左侧边框阴影
+      transition:
+        transform 0.3s ease-in-out,
+        opacity 0.3s ease-in-out;
+      &.slide-in {
+        opacity: 1;
+      }
+      &.slide-out {
+        transform: translateX(100%);
+        opacity: 0;
+      }
     }
   }
   .canvas-editor-main {
@@ -225,7 +258,7 @@
     animation: zoomOut 0.2s ease-out;
   }
   .editor-cursor {
-    width: 2px;
+    width: 1px;
     display: none;
     height: 20px;
     position: absolute;

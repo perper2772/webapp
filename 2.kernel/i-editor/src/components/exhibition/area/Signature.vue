@@ -3,7 +3,7 @@
  * @Date: 2023-11-13 15:42:40
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-13 17:46:41
+ * @LastEditTime: 2025-01-17 16:35:19
  * @FilePath: \i-hos-app\project\i-emr\src\components\insert\Signature.vue
  * @Description: 签名插入组件
 -->
@@ -19,7 +19,7 @@
     <div ref="refInsertComponent" style="display: none">
       <img
         class="signature-img"
-        :src="props.data.value"
+        :src="imgUrl"
         :contenteditable="false"
         :config="JSON.stringify(state)"
         :type="state.type"
@@ -34,13 +34,13 @@
    * 文件和库导入
    * */
   import { ref, Ref, nextTick, reactive } from 'vue'
-  import { dataRecovery, popUpConfirmed } from '../../../dataset/constant/PopupData'
-  import { ISignature } from '../../../interface/IPopupData' // 引入类型
-  import { Signature } from '../../../dataset/constant/ElasticArea' // 引入数据
+  import { dataRecovery, popUpConfirmed } from '../../../core/module/popup'
+  import { IElement } from '../../../interface/IElementList' // 引入类型
+  import { textImageInput } from '../../../dataset/constant/ElasticArea' // 引入数据
   const props = defineProps({
     data: {
-      type: Object as () => ISignature,
-      default: Signature,
+      type: Object as () => IElement,
+      default: textImageInput,
     },
   })
   /**
@@ -49,6 +49,7 @@
   const refInsertComponent: Ref<HTMLElement | null> = ref(null), // 初始化组件插入节点
     canvas: Ref<HTMLCanvasElement | null> = ref(null), // 初始化签名板节点
     isCanvas: Ref<boolean> = ref(false), // 初始化签名版子是否有内容
+    imgUrl: Ref<string> = ref(''),
     state = reactive({
       type: '电子签名',
       enType: 'signature',
@@ -110,7 +111,8 @@
         const blank = document.createElement('canvas') as HTMLCanvasElement
         blank.width = (canvas.value as HTMLCanvasElement).width
         blank.height = (canvas.value as HTMLCanvasElement).height
-        props.data.value = (canvas.value as HTMLCanvasElement).toDataURL()
+        imgUrl.value = (canvas.value as HTMLCanvasElement).toDataURL()
+        props.data.url = imgUrl.value
         props.data.height = blank.height
         props.data.width = blank.width
         popUpConfirmed() // 确认签名

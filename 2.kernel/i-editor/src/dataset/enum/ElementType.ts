@@ -3,15 +3,18 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-13 16:26:11
+ * @LastEditTime: 2025-02-14 10:22:37
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\enum\ElementType.ts
  * @Description: 绘制canvas节点的类型
  */
 export enum ElementType {
   INPUT = 'input', // 文本框
+  DROP_DOWN_BOX = 'dropDownBox', // 下拉框
   DATE = 'date', // 日期
   TEXT = 'text', // 文本文字
   IMAGE = 'image', // 图片
+  BAR_CODE = 'barCode', //条形码
+  QR_CODE = 'qrCode', //二维码
   TABLE = 'table', // 表格
   HYPER_LINK = 'hyperLink', // 超链接
   SUPER = 'super', // 上标
@@ -23,7 +26,6 @@ export enum ElementType {
   RADIO = 'radio', // 单选框
   BLOCK = 'block', // 块级元素
   LINE_BLOCK = 'lineBlock', // 行类块级元素
-  DROP_DOWN = 'dropDown',
   DIALOG = 'dialog', // 弹框
   FILE = 'file', // 文件
   EDIT = 'edit', // 编辑
@@ -34,6 +36,8 @@ export enum ElementType {
   SIGNATURE = 'signature', // 签名
   PH_SYMBOL = 'phSymbol', // 占位符号， 例如：控件的{ }等
 
+  FONT_COLOR = 'fontColor', //字体颜色
+  BACK_COLOR = 'backColor', //背景颜色
   LIST = 'list', // 列表
   UL = 'ul', // 有序列表
   OL = 'ol', // 无序列表
@@ -62,12 +66,12 @@ export enum BorderType {
   DASHED = 'dashed', // 虚线
   DOTTED = 'dotted', // 点线
   DOUBLE = 'double', // 双线
-  INSIDE_BORDER = 'inside_border', // 内边框（只要针对表格）
-  OUTSIDE_BORDER = 'outside_border', // 外边框（只要针对表格）
   NONE = 'none', // 无边框
 }
 
 export enum BorderPosition {
+  INSIDE_BORDER = 'inside_border', // 内边框（只要针对表格）
+  OUTSIDE_BORDER = 'outside_border', // 外边框（只要针对表格）
   TOP = 'top', // 上边框
   BOTTOM = 'bottom', // 下边框
   LEFT = 'left', // 左边框

@@ -4,6 +4,8 @@ var require$$0 = require('vue'),
   index = require('./index.js')
 require('element-plus')
 require('lodash')
+require('axios')
+require('@element-plus/icons-vue')
 const _sfc_main = require$$0.defineComponent({
   name: 'v_cascader',
   props: { module: { type: Object, default: null } },
@@ -11,21 +13,6 @@ const _sfc_main = require$$0.defineComponent({
   setup(props, context) {
     const { proxy } = require$$0.getCurrentInstance(),
       _this = proxy,
-      initConfig = {
-        defaultValue: [],
-        width: '',
-        placeholder: '',
-        disabled: !1,
-        clearable: !1,
-        filterable: !1,
-        remote: !0,
-        remoteOptions: [],
-        props: {},
-        remoteFunc: '',
-      },
-      Initializer = function () {
-        _this.module.options && (_this.module.options = index.cjs(initConfig, _this.module.options))
-      },
       focus = () => {
         eval(_this.module.options.event.focus)
       },
@@ -35,18 +22,18 @@ const _sfc_main = require$$0.defineComponent({
       blur = () => {
         eval(_this.module.options.event.blur)
       }
-    return Initializer(), { focus, change, blur }
+    return { focus, change, blur }
   },
 })
-function _sfc_render(e, o, r, t, s, i) {
-  const l = require$$0.resolveComponent('el-cascader')
+function _sfc_render(e, o, n, s, t, u) {
+  const r = require$$0.resolveComponent('el-cascader')
   return (
     require$$0.openBlock(),
     require$$0.createBlock(
-      l,
+      r,
       {
         modelValue: e.module.options.defaultValue,
-        'onUpdate:modelValue': o[0] || (o[0] = (n) => (e.module.options.defaultValue = n)),
+        'onUpdate:modelValue': o[0] || (o[0] = (l) => (e.module.options.defaultValue = l)),
         options: e.module.options.remoteOptions,
         placeholder: e.module.options.placeholder,
         filterable: e.module.options.filterable,

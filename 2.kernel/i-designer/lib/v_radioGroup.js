@@ -4,48 +4,44 @@ var require$$0 = require('vue'),
   index = require('./index.js')
 require('element-plus')
 require('lodash')
+require('axios')
+require('@element-plus/icons-vue')
 const _sfc_main = require$$0.defineComponent({
-  name: 'v_inputNumber',
+  name: 'v_radioGroup',
   props: { module: { type: Object, default: null } },
   components: {},
   setup(props, context) {
     const { proxy } = require$$0.getCurrentInstance(),
       _this = proxy,
-      initConfig = {
-        defaultValue: 0,
-        required: !1,
-        dataType: 'string',
-        pattern: '',
-        placeholder: '',
-        disabled: !1,
-        size: 'default',
-        rules: {},
-        labelwidth: '0',
-        style: '',
-        options: [],
-      },
-      Initializer = function () {
-        _this.module.options && (_this.module.options = index.cjs(initConfig, _this.module.options))
-      },
+      model = require$$0.inject('model', {}),
       focus = () => {
         eval(_this.module.options.event.focus)
       },
       change = () => {
-        eval(_this.module.options.event.change)
+        const e = `${_this.module.options.event.change} `
+        new Function('model', e)(model.value)
       },
       blur = () => {
         eval(_this.module.options.event.blur)
       }
-    return Initializer(), { focus, change, blur }
+    return (
+      require$$0.watchEffect(() => {
+        var e
+        ;(e = props.module.options.event) != null &&
+          e.effect &&
+          new Function('model', props.module.options.event.effect)(model.value)
+      }),
+      { focus, change, blur }
+    )
   },
 })
-function _sfc_render(e, r, i, t, u, s) {
-  const l = require$$0.resolveComponent('el-radio'),
-    n = require$$0.resolveComponent('el-radio-group')
+function _sfc_render(e, r, u, t, i, s) {
+  const n = require$$0.resolveComponent('el-radio'),
+    l = require$$0.resolveComponent('el-radio-group')
   return (
     require$$0.openBlock(),
     require$$0.createBlock(
-      n,
+      l,
       {
         modelValue: e.module.options.defaultValue,
         'onUpdate:modelValue': r[0] || (r[0] = (o) => (e.module.options.defaultValue = o)),
@@ -67,7 +63,7 @@ function _sfc_render(e, r, i, t, u, s) {
               (o) => (
                 require$$0.openBlock(),
                 require$$0.createBlock(
-                  l,
+                  n,
                   {
                     key: o[e.module.options.props.label],
                     value: o[e.module.options.props.value],

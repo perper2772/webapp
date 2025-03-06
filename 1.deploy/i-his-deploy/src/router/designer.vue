@@ -1,23 +1,87 @@
 <template>
-  <!-- <DesignForm ref="designForm" /> -->
+  <!-- <designForm ref="designFormRef" /> -->
+  {{ form }}
   <el-button type="primary" @click="validate">validate</el-button>
   <el-button type="primary" @click="form.number_4aa467438aa24dc9bb9d59858b115b7b++">form</el-button>
   <el-button type="primary" @click="console.log('form', form)">form</el-button>
+  <el-button type="primary" @click="print">clickclickclickclick</el-button>
   <displayForm ref="designFormRef" v-model="form" :formConfig="json" />
   <!-- <displayForm ref="designFormRef" v-model="form" formId="88" /> -->
 </template>
 
 <script setup>
-  import { DesignForm, displayForm } from '@e-hit/shared--i-designer'
+  import { designForm, displayForm } from '@e-hit/shared--i-designer'
   import { ref } from 'vue'
 
   const designFormRef = ref('')
-  const form = ref({ number_4aa467438aa24dc9bb9d59858b115b7b: 66, input_07b18639914d4e82a523529ef66ee10e: '39914d4e82a' })
+  const form = ref({
+    number_4aa467438aa24dc9bb9d59858b115b7b: 66,
+    '3MSDLAHJKBe4i4O3ME': true,
+    input_07b18639914d4e82a523529ef66ee10e: '39914d4e82a',
+  })
 
   const validate = () => {
     designFormRef.value.validate().then((res) => {
       console.log('validate', res)
     })
+  }
+
+  const print = (type) => {
+    // const element = document.querySelector('#app')
+    const element = document.documentElement
+    // const content = `${document.getElementById('app').outerHTML}`
+    const content = element.outerHTML
+    const computedStyle = window.getComputedStyle(element, null)
+
+    let styles = ''
+    for (let i = 0; i < computedStyle.length; i++) {
+      const prop = computedStyle[i]
+      styles += `${prop}: ${computedStyle.getPropertyValue(prop)};\n`
+    }
+    console.log(`content`, content)
+
+    // 将 CSS 内联到元素上
+    const styledHtml = content.replace('>', ` style="${styles.replace(/\n/g, ' ')}">`)
+
+    const fullHtml = `
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Extracted Page</title>
+        <style>
+          * { margin: 0; padding: 0; box-sizing: border-box; }
+        </style>
+      </head>
+      <body>
+        ${styledHtml}
+      </body>
+      </html>
+      `
+    fetch('http://localhost:3001/print', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+      },
+      // body: JSON.stringify({ type: 'print', html: content }),
+      body: JSON.stringify({
+        type: 'pdf',
+        html: content,
+        config: {
+          fileName: 'test', // 文件名
+        },
+      }),
+    })
+
+    fetch('http://localhost:3001/getIpaddress', {
+      method: 'get',
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+      },
+    })
+      .then((response) => response.json())
+      .then((data) => console.log('data', data.data))
   }
 
   const json = {
@@ -27,14 +91,39 @@
         type: 'input',
         modulePath: 'v_input.vue',
         options: {
+          width: '100%',
           defaultValue: '',
-          required: false,
-          dataType: 'string',
-          pattern: '',
           placeholder: '',
+          maxlength: null,
+          prefix: '',
+          suffix: '',
+          prepend: '',
+          append: '',
           disabled: false,
+          clearable: false,
+          hiding: false,
+          readonly: false,
+          required: false,
           size: 'default',
-          type: 'input',
+          labelWidth: '',
+          style: '',
+          eventList: [
+            {
+              type: 'focus',
+              function: '',
+              params: 'event, api',
+            },
+            {
+              type: 'change',
+              function: '',
+              params: '',
+            },
+            {
+              type: 'blur',
+              function: '',
+              params: '',
+            },
+          ],
           rules: {
             trigger: 'blur',
             enum: '',
@@ -43,35 +132,11 @@
             required: false,
             type: 'any',
           },
-          labelwidth: '0',
-          style: '',
           event: {},
-          eventList: [
-            {
-              type: 'focus',
-              function: '',
-            },
-            {
-              type: 'change',
-              function: '',
-            },
-            {
-              type: 'blur',
-              function: '',
-            },
-          ],
-          width: '100%',
-          maxlength: null,
-          prefix: '',
-          suffix: '',
-          prepend: '',
-          append: '',
-          clearable: false,
-          readonly: false,
           eveName: '',
         },
-        key: '07b18639914d4e82a523529ef66ee10e',
-        model: 'input_07b18639914d4e82a523529ef66ee10e',
+        key: '94337f222caa4615b243ff9fdf301f38',
+        model: 'input_94337f222caa4615b243ff9fdf301f38',
         rules: [],
       },
       {
@@ -79,64 +144,17 @@
         type: 'textarea',
         modulePath: 'v_input.vue',
         options: {
-          defaultValue: '',
-          required: false,
-          dataType: 'string',
-          pattern: '',
-          placeholder: '',
-          disabled: false,
-          size: 'default',
-          type: 'input',
-          rules: {
-            trigger: 'blur',
-            enum: '',
-            message: '',
-            pattern: '',
-            required: false,
-            type: 'any',
-          },
-          labelwidth: '0',
-          style: '',
-          event: {},
-          eventList: [
-            {
-              type: 'focus',
-              function: '',
-            },
-            {
-              type: 'change',
-              function: '',
-            },
-            {
-              type: 'blur',
-              function: '',
-            },
-          ],
           width: '100%',
+          labelWidth: '',
+          defaultValue: '',
+          placeholder: '',
           maxlength: null,
           rows: 3,
           autosize: false,
           showWordLimit: false,
+          disabled: false,
           clearable: false,
           readonly: false,
-          eveName: '',
-        },
-        key: 'fcd34b9a00ae445fb92892e1898166cd',
-        model: 'textarea_fcd34b9a00ae445fb92892e1898166cd',
-        rules: [],
-      },
-      {
-        label: '单选框组',
-        type: 'radio',
-        modulePath: 'v_radioGroup.vue',
-        options: {
-          defaultValue: '',
-          required: false,
-          dataType: 'string',
-          pattern: '',
-          placeholder: '',
-          disabled: false,
-          size: 'default',
           rules: {
             trigger: 'blur',
             enum: '',
@@ -144,194 +162,137 @@
             pattern: '',
             required: false,
             type: 'any',
-          },
-          labelwidth: '0',
-          style: '',
-          options: [
-            {
-              value: 'Option',
-              label: 'Option 1',
-            },
-            {
-              value: 'Option 2',
-              label: 'Option 2',
-            },
-            {
-              value: 'Option 3',
-              label: 'Option 3',
-            },
-          ],
-          width: '',
-          inline: true,
-          remote: false,
-          showLabel: false,
-          remoteFunc: 'https://raw.githubusercontent.com/fuchengwei/vue-form-create/master/mock/mock.json',
-          remoteOptions: [],
-          props: {
-            value: 'value',
-            label: 'label',
           },
           event: {},
-          hidden: {
-            mode: 'and',
-            group: [
-              {
-                type: 'field',
-                field: 'input_07b18639914d4e82a523529ef66ee10e',
-                condition: '==',
-                value: '666',
-              },
-              {
-                type: 'field',
-                field: 'input_07b18639914d4e82a523529ef66ee10e',
-                condition: '==',
-                value: '888',
-              },
-            ],
-          },
+          style: '',
+          eveName: '',
         },
-        key: 'a0adf80ab86e4544bdab2b0e89c4d593',
-        model: 'radio_a0adf80ab86e4544bdab2b0e89c4d593',
+        key: '48e875ec0ed34b509521cb6ad09249c4',
+        model: 'textarea_48e875ec0ed34b509521cb6ad09249c4',
         rules: [],
       },
       {
-        label: '输入表格',
-        type: 'v_combogrid',
-        modulePath: 'v_combogrid.vue',
+        label: '文字',
+        type: 'text',
+        modulePath: 'v_text.vue',
         options: {
-          defaultValue: '',
-          showLabel: false,
-          inputlabel: '',
-          remote: false,
-          options: [
-            {
-              label: 'label',
-              value: 'value1',
-            },
-            {
-              label: 'label 2',
-              value: 'value 2',
-            },
-            {
-              label: 'label 3',
-              value: 'value 3',
-            },
-          ],
-          props: {
-            value: 'value',
-            label: 'label',
-          },
-          disabled: false,
-          pagination: false,
-          rules: {
-            trigger: 'blur',
-            enum: '',
-            message: '',
-            pattern: '',
-            required: false,
-            type: 'any',
+          labelWidth: '',
+          defaultValue: 'This is a text',
+          style: '',
+          $behavior: {
+            opendilogue: '3MSDLAHJKBe4i4O3ME',
           },
           event: {
-            rowDblclick: `console.log(_this, row);
-              patchValue('input_27b', row.value);
-              patchValue('input_07b18639914d4e82a523529ef66ee10e', row.label);
-            `,
+            click: `$api.openDialogue('3MSDLAHJKBe4i4O3ME')`,
           },
-          required: false,
-          pattern: '',
-          placeholder: '',
-          width: 420,
-          style: '',
-          fields: ['value', 'label'],
-          remoteFunc: null,
-          requestArgs: [
-            {
-              label: 'label',
-              value: 'value',
-            },
-          ],
-          columns: [
-            {
-              label: 'label',
-              prop: 'prop',
-            },
-            {
-              label: 'label 2',
-              prop: 'prop 2',
-            },
-          ],
           eventList: [
             {
-              type: 'focus',
+              type: 'effect',
               function: '',
-            },
-            {
-              type: 'change',
-              function: '',
-            },
-            {
-              type: 'blur',
-              function: '',
-            },
-            {
-              type: 'rowDblclick',
-              function: 'console.log(row)',
+              params: 'model',
             },
           ],
-          eveName: '',
         },
-        key: '1f73debdbe704baaa15ed6c285f01df6',
-        model: 'v_combogrid_1f73debdbe704baaa15ed6c285f01df6',
+        key: '379a1f8d247b4b48b4db6e886beaf34e',
+        model: 'text_379a1f8d247b4b48b4db6e886beaf34e',
         rules: [],
       },
       {
-        label: '单行文本fffffff',
-        type: 'input',
-        modulePath: 'v_input.vue',
-        options: {
-          width: '100%',
-          defaultValue: '',
-          placeholder: '',
-          maxlength: null,
-          prefix: '',
-          suffix: '',
-          prepend: '',
-          append: '',
-          disabled: false,
-          clearable: false,
-          readonly: false,
-          required: false,
-          size: 'default',
-          labelwidth: '0',
-          style: '',
-          eventList: [
-            {
-              type: 'focus',
-              function: '',
+        type: 'v_dialogue',
+        name: '弹出框',
+        list: [
+          {
+            label: '单行文本',
+            type: 'input',
+            modulePath: 'v_input.vue',
+            options: {
+              width: '100%',
+              defaultValue: '',
+              placeholder: '',
+              maxlength: null,
+              prefix: '',
+              suffix: '',
+              prepend: '',
+              append: '',
+              disabled: false,
+              clearable: false,
+              hiding: false,
+              readonly: false,
+              required: false,
+              size: 'default',
+              labelWidth: '',
+              style: '',
+              eventList: [
+                { type: 'focus', function: '', params: 'event, api' },
+                { type: 'change', function: '', params: '' },
+                { type: 'blur', function: '', params: '' },
+              ],
+              rules: { trigger: 'blur', enum: '', message: '', pattern: '', required: false, type: 'any' },
+              event: {},
+              eveName: '',
             },
-            {
-              type: 'change',
-              function: '',
-            },
-            {
-              type: 'blur',
-              function: '',
-            },
-          ],
-          rules: {
-            trigger: 'blur',
-            enum: '',
-            message: '',
-            pattern: '',
-            required: false,
-            type: 'any',
+            key: 'ba38c8c6e3134be4b329282b38f1382d',
+            model: 'input_ba38c8c6e3134be4b329282b38f1382d',
+            rules: [],
           },
-          event: {},
-          eveName: '',
+          {
+            label: '密码框',
+            type: 'password',
+            modulePath: 'v_input.vue',
+            options: {
+              width: '100%',
+              defaultValue: '',
+              labelWidth: '',
+              placeholder: '',
+              maxlength: null,
+              prefix: '',
+              suffix: '',
+              prepend: '',
+              append: '',
+              showPassword: true,
+              disabled: false,
+              clearable: false,
+              readonly: false,
+              rules: { trigger: 'blur', enum: '', message: '', pattern: '', required: false, type: 'any' },
+              event: {},
+              eveName: '',
+            },
+            key: 'c03f7366405e4f9ebbb5d49187da68e5',
+            model: 'password_c03f7366405e4f9ebbb5d49187da68e5',
+            rules: [],
+          },
+          {
+            label: '多行文本',
+            type: 'textarea',
+            modulePath: 'v_input.vue',
+            options: {
+              width: '100%',
+              labelWidth: '',
+              defaultValue: '',
+              placeholder: '',
+              maxlength: null,
+              rows: 3,
+              autosize: false,
+              showWordLimit: false,
+              disabled: false,
+              clearable: false,
+              readonly: false,
+              rules: { trigger: 'blur', enum: '', message: '', pattern: '', required: false, type: 'any' },
+              event: {},
+              style: '',
+              eveName: '',
+            },
+            key: 'aa7baf0dfc46466cb45dfe0ce8cddbc1',
+            model: 'textarea_aa7baf0dfc46466cb45dfe0ce8cddbc1',
+            rules: [],
+          },
+        ],
+        options: {
+          defaultValue: true,
         },
-        key: '27bea2f4bcaf4ba6a6ba95a42a61b90a',
-        model: 'input_27b',
-        rules: [],
+        config: {},
+        model: '3MSDLAHJKBe4i4O3ME',
+        default: true,
       },
     ],
     config: {
@@ -345,6 +306,10 @@
       event: {},
       labelWidth: 100,
       labelPosition: 'right',
+      saveApi: '',
+      getDataApi: '',
+      setDataFun: '',
+      setInitDataFun: '',
     },
   }
 </script>

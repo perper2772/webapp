@@ -21,13 +21,14 @@
 <script lang="ts" setup>
   import Draggable from 'vuedraggable'
   import { cloneDeep } from 'lodash-es'
+  import { guid } from '@e-hit/shared--utils'
 
   defineProps<{ fields: any[]; title: string; list: any[] }>()
 </script>
 
 <script lang="ts">
   export function cloneWidget(params: any) {
-    const key = Math.random().toString(36).substring(2, 9)
+    const key = guid()
     params = cloneDeep({
       ...params,
       key,

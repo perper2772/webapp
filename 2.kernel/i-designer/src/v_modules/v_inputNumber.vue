@@ -1,6 +1,6 @@
 <template>
   <el-input-number
-    v-model="module.options.defaultValue"
+    v-model="model[module.model]"
     :placeholder="module.options.placeholder"
     :readonly="module.options.readonly"
     :style="{ width: module.options.width }"
@@ -15,8 +15,7 @@
 </template>
 
 <script>
-  import { defineComponent, getCurrentInstance } from 'vue'
-  import merge from 'deepmerge'
+  import { defineComponent, getCurrentInstance, inject } from 'vue'
   export default defineComponent({
     name: 'v_inputNumber',
     props: {
@@ -24,11 +23,15 @@
         type: Object,
         default: null,
       },
+      model: {
+        type: Object,
+      },
     },
     components: {},
     setup(props, context) {
       const { proxy } = getCurrentInstance()
       const _this = proxy
+      const formModel = inject('formModel', {})
 
       const focus = () => {
         eval(_this.module.options.event['focus'])

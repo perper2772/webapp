@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-18 10:50:50
  * @LastEditors: actor
- * @LastEditTime: 2025-01-14 14:52:40
+ * @LastEditTime: 2025-01-16 14:11:17
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\mousemove.ts
  * @Description: 处理鼠标移动事件
  */
@@ -18,10 +18,14 @@ export function mousemove(evt: MouseEvent, host: CanvasEvent) {
     container: HTMLElement = editor.getContainerParentNode(),
     loc: any = editor.getPosition().toCanvas(evt, evt.target as HTMLCanvasElement),
     page: number = Number((evt.target as HTMLCanvasElement).getAttribute('page') as string),
-    curLoc: any = editor.getCursor().getCursorPosition(loc.x, loc.y, page),
     editorZone: string = editor.getEditorZone(),
     spanInfo: HTMLSpanElement | null = container.querySelector('.editor-handle-info'),
-    spanInfoStyle: CSSStyleDeclaration = (spanInfo as HTMLSpanElement).style
+    spanInfoStyle: CSSStyleDeclaration = (spanInfo as HTMLSpanElement).style,
+    curLoc: any
+
+  // 设置页码以及获取鼠标位置
+  editor.setPageNo(page)
+  curLoc = editor.getCursor().getCursorPosition({ x: loc.x, y: loc.y })
 
   // 送鼠标移动在编辑画布的时候， 提示那个区域不可编辑
   if (curLoc.zone != editorZone) {

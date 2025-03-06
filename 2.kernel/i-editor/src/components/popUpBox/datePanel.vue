@@ -29,12 +29,19 @@
 </template>
 
 <script setup lang="ts">
-  import { ref, computed, watch, defineProps, defineEmits } from 'vue'
+  import { ref, computed, watch, defineProps, defineEmits, onMounted, nextTick } from 'vue'
   import type { CalendarDateType, CalendarInstance } from 'element-plus'
+  import { textdateInput } from '../../dataset/constant/ElasticArea' // 引入数据
   const props = defineProps({
-    format: {
-      type: String,
-      default: 'yyyy-MM-dd HH:mm:ss',
+    data: {
+      type: Object,
+      default: {
+        ...textdateInput,
+      },
+    },
+    visible: {
+      type: Boolean,
+      default: false,
     },
   })
 
@@ -53,12 +60,34 @@
   })
 
   const formattedDateTime = computed(() => {
-    return formatDate(fullDateTime.value, props.format)
+    return formatDate(fullDateTime.value, props.data.format)
   })
 
-  watch(formattedDateTime, (newValue) => {
-    emit('update', newValue)
-  })
+  watch(
+    () => props.visible,
+    (newValue) => {
+      console.log('visible变化了', newValue)
+      if (newValue) {
+        selectedDate.value = new Date()
+        selectedTime.value = new Date()
+        // 在这里处理 visible 变化后的逻辑
+      }
+    },
+    {
+      deep: true,
+      immediate: true,
+    }
+  )
+  watch(
+    formattedDateTime,
+    (newValue) => {
+      emit('update', newValue)
+    },
+    {
+      deep: true,
+      immediate: true,
+    }
+  )
 
   const formattedDate = computed(() => {
     return formatDates(fullDateTime.value)
@@ -72,7 +101,8 @@
     return formatDate(date, 'yyyy-MM-dd')
   }
 
-  function formatDate(date: Date, format: string): string {
+  function formatDate(date: Date, formats: string): string {
+    let format = formats ? formats : 'yyyy-MM-dd HH:mm:ss'
     const o = {
       'M+': date.getMonth() + 1, // 月份
       'd+': date.getDate(), // 日
@@ -87,7 +117,6 @@
     if (yearMatch) {
       format = format.replace(yearMatch[0], (date.getFullYear() + '').substr(4 - yearMatch[0].length))
     }
-
     Object.entries(o).forEach(([key, value]) => {
       const match = format.match(new RegExp(`(${key})`))
       if (match) {

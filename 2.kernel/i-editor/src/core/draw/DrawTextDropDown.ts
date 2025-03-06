@@ -1,0 +1,180 @@
+import Editor from '../Editor'
+import { Size } from '../frame/Size'
+import { CONTROL_SYMBOL } from '../../dataset/constant/Common'
+
+export class DrawTextDropDown {
+  private editor: Editor
+  private size: Size
+  constructor(editor: Editor) {
+    this.editor = editor
+    this.size = editor.getSize()
+  }
+
+  /**
+   * 渲染文字信息
+   *
+   * @param flag 绘制文字的信息
+   * @param ctx 哪一个画布
+   * @param renderWidth X轴的位置
+   * @param renderHeight Y轴的位置
+   * @param item 绘制的元素
+   * @param rowList 行的数据
+   * @param index 绘制元素的索引
+   * @param lineSkew 画线X方向是否居右偏移（主要是下画线或者删除线）
+   */
+  public render(flag: any) {
+    let elementList = this.editor.getElementList().body?.elementList,
+      width = this.size.getWidth(),
+      margins = this.size.getScaleEditorOption().currentPaper?.margin!,
+      innerWidth = width - margins.marginRight!
+    // 初始化数据
+    let { defaultFontColor, controlBackGroundColor, controlColor } = this.editor.getSize().getScaleEditorOption(),
+      { ctx, renderWidth, renderHeight, item, rowList, index, lineSkew = false } = flag,
+      isControlSymbol: boolean =
+        item.controlId &&
+        (CONTROL_SYMBOL.CONTROL_TYPE_1.includes(item.value) || CONTROL_SYMBOL.CONTROL_TYPE_2.includes(item.value))
+    ctx.save()
+    // 渲染背景色 和 控件标记背景色
+    if (item.controlId) {
+      ctx.beginPath()
+      ctx.fillStyle = controlBackGroundColor
+      ctx.fillRect(renderWidth, renderHeight - rowList.height, item.metrics.width, rowList.height)
+    }
+    if (item.backgroundColor) {
+      // ctx.save()
+      ctx.beginPath()
+      ctx.fillStyle = item.backgroundColor
+      ctx.fillRect(
+        renderWidth,
+        renderHeight - rowList.height - rowList.ascent / 2,
+        item.metrics.width,
+        rowList.height + rowList.ascent
+      )
+      // ctx.restore()
+    }
+
+    // 渲染文字
+    if (isControlSymbol) item.style += ' bold'
+    ctx.font = item.style + (isControlSymbol ? ' bold' : '')
+    ctx.fillStyle = isControlSymbol ? controlColor : item.color || defaultFontColor
+    ctx.textBaseline = 'bottom'
+    // 判断当前的文本信息是上标还是小标
+    // 如果是上标或下标，位置以前一个文本信息的高度来控制位置， 如果前一个文本不存在，则以下一个文本信息为准
+    if (item.sub || item.super) {
+      let j: number = index + (index > 0 ? -1 : 1),
+        prevValue: any = rowList.elementList[j]
+      // 下标
+      if (item.sub) {
+        ctx.fillText(item.value, renderWidth, renderHeight + prevValue.metrics.height / 2)
+      }
+      // 上标
+      if (item.super) {
+        ctx.fillText(item.value, renderWidth, renderHeight - prevValue.metrics.height / 2)
+      }
+    } else {
+      // 判断是否显示描述值
+      //{[处理
+      if (item.value === CONTROL_SYMBOL.CONTROL_TYPE_1[0] || item.value === CONTROL_SYMBOL.CONTROL_TYPE_2[0]) {
+        let indexsss = elementList?.findIndex((items: any) => items.id === item.id)
+        if (
+          elementList &&
+          indexsss &&
+          elementList[indexsss + 1] &&
+          (elementList[indexsss + 1].value === CONTROL_SYMBOL.CONTROL_TYPE_1[1] ||
+            elementList[indexsss + 1].value === CONTROL_SYMBOL.CONTROL_TYPE_2[1])
+        ) {
+          //占位字符
+          let defaultValue: string = !!item.defaultValue ? item.defaultValue! : item.placeholder!
+          //获取占位字符的度量信息
+          let newItem: any = {}
+          //渲染{[
+          ctx.fillText(item.value, renderWidth, renderHeight)
+          renderWidth += item.metrics.width
+          ctx.fillStyle = '#ccc'
+          //innerWidth 画布宽度，如果当前绘制的宽度大于画布宽度，则不绘制
+          if (innerWidth < renderWidth + elementList![indexsss + 1].metrics!.width) {
+            // 绘制占位符
+            for (let row of defaultValue) {
+              // 判断是否超出画布
+              if (innerWidth >= renderWidth + ctx.measureText(row as any).width) {
+                newItem = { ...item, value: row }
+                ctx.fillText(newItem.value, renderWidth, renderHeight)
+                renderWidth += ctx.measureText(row as any).width
+              } else {
+                break
+              }
+            }
+          }
+        } else {
+          ctx.fillText(item.value, renderWidth, renderHeight)
+        }
+        //}]处理
+      } else if (item.value === CONTROL_SYMBOL.CONTROL_TYPE_1[1] || item.value === CONTROL_SYMBOL.CONTROL_TYPE_2[1]) {
+        let indexsss = elementList?.findIndex((items: any) => items.id === item.id)
+        if (
+          elementList &&
+          indexsss &&
+          elementList[indexsss - 1] &&
+          (elementList[indexsss - 1].value === CONTROL_SYMBOL.CONTROL_TYPE_1[0] ||
+            elementList[indexsss - 1].value === CONTROL_SYMBOL.CONTROL_TYPE_2[0])
+        ) {
+          //默认值或者描述值
+          let defaultValue: string = !!item.defaultValue ? item.defaultValue! : item.placeholder!
+          //默认值组装
+          let newItem: any = {}
+          let grandTotal: number = 0
+          // renderWidth 绘画起点、从默认开始绘画 增加 本数据的宽度，绘画位置转换为末尾
+          renderWidth = renderWidth + item.metrics.width - item.metrics.placeholderWidth
+          ctx.fillStyle = isControlSymbol ? controlColor : item.color || defaultFontColor
+          ctx.fillText(item.value, renderWidth, renderHeight)
+          grandTotal += item.metrics.placeholderWidth
+          ctx.fillStyle = '#ccc'
+          // 如在下一行倒序绘制占位符，
+          for (let i = defaultValue.length - 1; i >= 0; i--) {
+            // 判断是否超出边界，从后面开始绘制，前面放不下，则不绘制
+            renderWidth -= ctx.measureText(defaultValue[i] as any).width
+            grandTotal += ctx.measureText(defaultValue[i] as any).width
+            if (grandTotal <= item.metrics.width) {
+              newItem = { ...item, value: defaultValue[i] }
+              ctx.fillText(newItem.value, renderWidth, renderHeight)
+            } else {
+              break
+            }
+          }
+        } else {
+          ctx.fillText(item.value, renderWidth, renderHeight)
+        }
+      } else {
+        ctx.fillText(item.value, renderWidth, renderHeight)
+      }
+    }
+
+    // 渲染下划线 或者 渲染删除线
+    if (item.underLine || item.lineThrough) {
+      // ctx.save()
+      ctx.beginPath()
+      ctx.imageSmoothingEnabled = false
+      ctx.translate(0.5, 0.5)
+      ctx.lineWidth = 1
+      ctx.strokeStyle = item.color
+
+      // 不管是下划线还是删除线， lineSkew为true， 起点在X轴的位置都向负方向偏移5个像素（防止绘制每一个信息的线连接处又空隙的问题）
+      // 渲染下划线
+      if (item.underLine) {
+        ctx.moveTo(Math.floor(renderWidth - (!lineSkew ? 0 : 5)), Math.floor(renderHeight))
+        ctx.lineTo(Math.floor(renderWidth + item.metrics.width), Math.floor(renderHeight))
+      }
+      // 渲染删除线
+      if (item.lineThrough) {
+        ctx.moveTo(Math.floor(renderWidth - (!lineSkew ? 0 : 5)), Math.floor(renderHeight - rowList.height / 2))
+        ctx.lineTo(Math.floor(renderWidth + item.metrics.width), Math.floor(renderHeight - rowList.height / 2))
+      }
+
+      lineSkew = true
+      ctx.stroke()
+      // ctx.restore()
+    }
+    ctx.restore()
+    return lineSkew
+  }
+}

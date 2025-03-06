@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-14 18:54:24
+ * @LastEditTime: 2025-01-21 14:40:56
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -16,6 +16,8 @@ import { IEditorOption } from '../../interface/IEditor'
 import { ICurrentPaper } from '../../interface/IPaperConfig'
 import { IPosition } from '../../interface/IPosition'
 import { EditorZone } from '../../dataset/enum/Editor'
+import { debounceFn, excludeAttrFn } from '../../utils/index'
+import { EventType } from '../../dataset/enum/EventType'
 
 export class Cursor {
   private editor: Editor
@@ -37,20 +39,19 @@ export class Cursor {
    *
    * @param x 鼠标触发X轴的位置
    * @param y 鼠标触发Y轴的位置
-   * @param page 鼠标触发的那个页面
-   * @param isPrecise 通过鼠标的位置，是否定精准定位到某个元素，
-   *                  1：通过点击事件获取光标的位置来计算具体那个元素(鼠标点击事件)，
-   *                  2：已经存在光标具体元素，实时定位在某个元素(输入，删除文本信息事件)
+   * @param evtType 通过什么事件类型来定位光标位置的， 不传就默认鼠标移动事件，不会精准定位到某个元素
    */
-  public getCursorPosition(x: number, y: number, page: number, isPrecise?: number) {
+  public getCursorPosition(payload: any) {
     // 初始化数据
-    let zone: string = EditorZone.BODY,
+    let { x = 0, y = 0, evtType } = payload,
+      zone: string = this.editor.getEditorZone(),
       pos: IPosition = this.position.startPosition(),
       innerWidth: number = this.size.getInnerWidth(),
       editorOption: IEditorOption = this.size.getScaleEditorOption(),
       currentPaper: ICurrentPaper = editorOption.currentPaper!,
-      elementList: IElementList = this.elementList,
-      rowList: IRowList[] = elementList.body?.pageElmentList![page]!,
+      page: number = this.editor.getPageNo(),
+      rowList: IRowList[] =
+        zone === EditorZone.BODY ? this.elementList[zone]!.pageElmentList![page]! : this.elementList[zone]!.rowList!,
       diffNum: number = editorOption.defaultFontlineHeight! / 2, // 光标触发位置在两行之间，通过差值判断在哪一行，和那行差值越小，决定在哪一行
       headerZoneSize: number = pos.bodyOffsetY, // 判断光标在不在页眉的区间
       footerZoneSize: number = pos.footerOffsetY, // 判断光标在不在页脚的区间
@@ -61,127 +62,201 @@ export class Cursor {
       curElmentArr: IElement[] = [], // 精准到哪一个元素
       getCursorElement: IElement[] = this.editor.getCursorElement() // 鼠标介于那两个元素
 
-    // 判断光标触发的区域是在页眉，正文，还是页脚，默认状态下赋予正文
-    // 1、如果y值小于页眉加上边距的和，触发区域一定在页眉; 如果大于页眉加上边距的和，但是差小于默认行高值的一半，认为是触发的页眉
-    // 2、如果y值大于页眉加上边距加正文的和，触发区域一定在页脚; 如果大于页眉加上边距加正文的和，但是差大于默认行高值的一半，认为是触发的页脚
-    // 3、除以上2种情况，则认为触发的正文
-    if (y <= headerZoneSize || y - headerZoneSize < diffNum) {
-      zone = EditorZone.HEADER
-      rowList = elementList.header?.rowList!
-      cursorPosStartY = pos.headerOffsetY
-    }
-    if (y > footerZoneSize && y - footerZoneSize > diffNum && y <= currentPaper.height!) {
-      zone = EditorZone.FOOTER
-      rowList = elementList.footer?.rowList!
-      cursorPosStartY = pos.footerOffsetY
-    }
+    // 鼠标光标精准到某一个元素
+    if (!!evtType) {
+      if (!rowList || rowList.length == 0) return
 
-    // 鼠标按下查找鼠标光标精准到某一个元素
-    if (!!isPrecise && isPrecise == 1 && !!rowList && rowList.length > 0) {
-      console.log(123321, getCursorElement)
+      // 当前行索引
       let curIndex: number = 0
 
-      // 鼠标按下, 根据鼠标按下Y轴的位置确定在哪一行
-      for (let i: number = 0; i < rowList.length; i++) {
-        let itemRow: IRowList = rowList[i],
-          itemRowHeight: number = itemRow.height! > 0 ? itemRow.height! + itemRow.ascent! : 0
-        cursorPosStartY += itemRowHeight
-
-        // 判断触发在那一行
-        if (y <= cursorPosStartY && y >= cursorPosStartY - itemRowHeight) {
-          curRow = itemRow
-          curIndex = i
-          break
+      // 鼠标按下, 点击，双击
+      if (evtType == EventType.MOUSE_DOWN || evtType == EventType.CLICK || evtType == EventType.DB_CLICK) {
+        // 鼠标按下, 点击，双击，此时鼠标触发的位置是否有超过指定的编辑器区域, 如果超过直接返回
+        if (
+          (zone === EditorZone.HEADER && y > pos.bodyOffsetY) ||
+          (zone === EditorZone.BODY && (y < pos.bodyOffsetY || y > pos.footerOffsetY)) ||
+          (zone === EditorZone.FOOTER && y < pos.footerOffsetY)
+        ) {
+          return
         }
-        // 如果查找到最后一行，没有查到，直接默认最后一行为当前行
-        // 如果最后一行是一个高度为0的换行符， 默认最后一行为当前行的上一行
-        if (i === rowList.length - 1 && cursorPosStartY <= y) {
-          let isHeightZero: boolean = rowList[rowList.length - 1].height == 0
-          curIndex = rowList.length - (isHeightZero ? 2 : 1)
-          curRow = rowList[curIndex]
-        }
-      }
 
-      // 从确定的行中，找某一个具体的元素， 具体元素根据鼠标按下X轴的位置来定位到某一个具体的元素
-      // 鼠标按下的位置分为三种情况：
-      //       1、鼠标按下X轴的位置小于左侧的边界
-      //       2、鼠标按下X轴的位置大于绘制数据宽度，即:左侧边界值+绘制数据的宽度（右侧边界）
-      //       3、鼠标按下X轴的位置介于绘制数据宽度的范围内
-      if (x < cursorPosStartX) {
-        // 情况1
-        // 注意: 上一行存不存在；如果存在，定位的元素是不是需要排除的元素（标识性的元素，如：多文书分界标识(tempIndex)元素，）
-        let prevRow: IElement = rowList[curIndex - 1]
-        if (!!prevRow) {
-          let prevRowElementList: IElement[] = prevRow.elementList!
-          if (!!prevRowElementList) {
-            let isMarkElment: boolean = prevRowElementList[prevRowElementList.length - 1].hasOwnProperty('tempIndex')
-            curElmentArr[0] = isMarkElment ? {} : prevRowElementList[prevRowElementList.length - 1]
-          } else {
-            curElmentArr[0] = {}
+        // 根据鼠标按下Y轴的位置确定在哪一行
+        for (let i: number = 0; i < rowList.length; i++) {
+          let itemRow: IRowList = rowList[i],
+            itemRowHeight: number = itemRow.height! > 0 ? itemRow.height! + itemRow.ascent! : 0
+          cursorPosStartY += itemRowHeight
+
+          // 判断触发在那一行
+          if (y <= cursorPosStartY && y >= cursorPosStartY - itemRowHeight) {
+            curRow = itemRow
+            curIndex = i
+            break
           }
-        } else {
-          curElmentArr[0] = {}
-        }
-        curElmentArr[1] = curRow.elementList![0]
-      } else if (x > cursorPosStartX + innerWidth) {
-        // 情况2
-        // 注意: 下一行存不存在；
-        let nextRow: IRowList = rowList[curIndex + 1]
-        if (!!nextRow) {
-          let nextRowElementList: IElement[] = rowList[curIndex + 1].elementList!
-          curElmentArr[1] = !!nextRowElementList ? nextRowElementList[0] : {}
-        } else {
-          curElmentArr[1] = {}
-        }
-        curElmentArr[0] = curRow.elementList![curRow.elementList!.length - 1]
-        if (!!curRow.elementList && curRow.elementList.length > 0) {
-          for (let j: number = 0; j < curRow.elementList.length; j++) {
-            cursorPosStartX += curRow.elementList[j].metrics?.width!
+          // 如果查找到最后一行，没有查到，直接默认最后一行为当前行
+          // 如果最后一行是一个高度为0的换行符， 默认最后一行为当前行的上一行
+          if (i === rowList.length - 1 && cursorPosStartY <= y) {
+            let isHeightZero: boolean = rowList[rowList.length - 1].height == 0
+            curIndex = rowList.length - (isHeightZero ? 2 : 1)
+            curRow = rowList[curIndex]
           }
         }
-      } else {
-        // 情况3
-        // 注意：循环查找元素的时候，叠加每个元素的宽度之后与鼠标按下X轴的位置相比较
-        if (!!curRow.elementList && curRow.elementList.length > 0) {
-          for (let j: number = 0; j < curRow.elementList.length; j++) {
-            let itemElWidth: number = curRow.elementList[j].metrics?.width!
-            cursorPosStartX += itemElWidth
-            if (x <= cursorPosStartX) {
-              if (cursorPosStartX - x < itemElWidth / 2) {
-                curElmentArr[0] = curRow.elementList[j]
-                curElmentArr[1] = curRow.elementList[j + 1]
-              } else {
-                // curRow.elementList[j]是不是当前行的第一个元素， 如果是，那么光标前的元素就是上一行最后一个元素
-                // curRow.elementList[j]不是当前行的第一个元素，光标前的元素就是当前元素的前一个元素
-                if (curRow.elementList[j].id === curRow.elementList[0].id && curIndex > 0) {
-                  let prevRowElementList: IElement[] = rowList[curIndex - 1].elementList!
-                  if (!!prevRowElementList) {
-                    curElmentArr[0] = prevRowElementList[prevRowElementList.length - 1]
-                    curElmentArr[1] = curRow.elementList[j]
-                  }
-                } else {
-                  curElmentArr[0] = curRow.elementList[j - 1]
-                  curElmentArr[1] = curRow.elementList[j]
-                }
-                cursorPosStartX = cursorPosStartX - itemElWidth
-              }
-              break
+
+        // 鼠标按下的位置的情况：
+        //    X轴分为三种情况：
+        //       1、鼠标按下X轴的位置小于左侧的边界
+        //       2、鼠标按下X轴的位置大于绘制数据宽度，即:左侧边界值+绘制数据的宽度（右侧边界）
+        //       3、鼠标按下X轴的位置介于绘制数据宽度的范围内
+        //    Y轴分为三种情况
+        //       1、当前页的第一行
+        //       2、当前页的最后一行
+        //       3、处于当前页的中间某一行
+        // 注意：
+        //    需要根据鼠标按下的位置情况，在根据以上X，Y轴不同的情况，定位找鼠标光标前后的元素
+
+        if (x < cursorPosStartX) {
+          // 情况1
+          // 注意: 上一行存不存在；如果存在，定位的元素是不是需要排除的元素（标识性的元素，如：多文书分界标识(tempIndex)元素，）
+          //       如果不存在，判断是页眉，页脚还是正文，正文则需要判断是不是第一页，不是第一页则需要取上一页查找
+          let prevRow: IElement = rowList[curIndex - 1]
+          if (!!prevRow && Object.keys(prevRow).length > 0) {
+            let prevRowElementList: IElement[] = prevRow.elementList!
+            if (!!prevRowElementList) {
+              let isMarkElment: boolean = excludeAttrFn(prevRowElementList[prevRowElementList.length - 1])
+              curElmentArr[0] = isMarkElment ? {} : prevRowElementList[prevRowElementList.length - 1]
             } else {
-              if (j + 1 === curRow.elementList.length) {
-                let nextRow: IRowList = rowList[curIndex + 1]
-                if (!!nextRow) {
-                  let nextRowElementList: IElement[] = rowList[curIndex + 1].elementList!
-                  curElmentArr[1] = !!nextRowElementList ? nextRowElementList[0] : {}
+              curElmentArr[0] = {}
+            }
+          } else {
+            if (zone === EditorZone.BODY && page > 0) {
+              let prevPageElmentList: IRowList[] = this.elementList[zone]!.pageElmentList![page - 1]!,
+                prevRowList: IRowList = prevPageElmentList[prevPageElmentList.length - 1],
+                elementList: IElement[] = prevRowList.elementList!,
+                isMarkElment: boolean = excludeAttrFn(elementList[elementList.length - 1])
+              curElmentArr[0] = isMarkElment ? {} : elementList[elementList.length - 1]
+            } else {
+              curElmentArr[0] = {}
+            }
+          }
+          curElmentArr[1] = curRow.elementList![0]
+        } else if (x > cursorPosStartX + innerWidth) {
+          // 情况2
+          // 注意: 下一行存不存在；如果存在，定位的元素是不是需要排除的元素（标识性的元素，如：多文书分界标识(tempIndex)元素，）
+          //       如果不存在，判断是页眉，页脚还是正文，正文则需要判断是不是最后一页，不是最后一页则需要取下一页查找
+          let nextRow: IRowList = rowList[curIndex + 1]
+          if (!!nextRow) {
+            let nextRowElementList: IElement[] = rowList[curIndex + 1].elementList!
+            curElmentArr[1] = !!nextRowElementList ? nextRowElementList[0] : {}
+          } else {
+            let totalPage: number = this.elementList[EditorZone.BODY]?.pageElmentList?.length! - 1
+            if (zone === EditorZone.BODY && page < totalPage) {
+              let nextPageElmentList: IRowList[] = this.elementList[zone]!.pageElmentList![page + 1]!,
+                nextRowList: IRowList = nextPageElmentList[0],
+                elementList: IElement[] = nextRowList.elementList!,
+                isMarkElment: boolean = excludeAttrFn(elementList[0])
+              curElmentArr[1] = isMarkElment ? {} : elementList[0]
+            } else {
+              curElmentArr[1] = {}
+            }
+          }
+          curElmentArr[0] = curRow.elementList![curRow.elementList!.length - 1]
+
+          if (!!curRow.elementList && curRow.elementList.length > 0) {
+            for (let j: number = 0; j < curRow.elementList.length; j++) {
+              cursorPosStartX += curRow.elementList[j].metrics?.width!
+            }
+          }
+        } else {
+          // 情况3
+          // 注意：循环查找元素的时候，叠加每个元素的宽度之后与鼠标按下X轴的位置相比较
+          if (!!curRow.elementList && curRow.elementList.length > 0) {
+            for (let j: number = 0; j < curRow.elementList.length; j++) {
+              let itemElWidth: number = curRow.elementList[j].metrics?.width!
+              cursorPosStartX += itemElWidth
+              if (x <= cursorPosStartX) {
+                if (cursorPosStartX - x < itemElWidth / 2) {
+                  curElmentArr[0] = excludeAttrFn(curRow.elementList[j]) ? {} : curRow.elementList[j]
+                  curElmentArr[1] = excludeAttrFn(curRow.elementList[j + 1]) ? {} : curRow.elementList[j + 1]
                 } else {
-                  curElmentArr[1] = {}
+                  // curRow.elementList[j]是不是当前行的第一个元素， 如果是，那么光标前的元素就是上一行最后一个元素
+                  // curRow.elementList[j]不是当前行的第一个元素，光标前的元素就是当前元素的前一个元素
+                  if (curRow.elementList[j].id === curRow.elementList[0].id && curIndex > 0) {
+                    let prevRowElementList: IElement[] = rowList[curIndex - 1].elementList!
+                    if (!!prevRowElementList) {
+                      curElmentArr[0] = excludeAttrFn(prevRowElementList[prevRowElementList.length - 1])
+                        ? {}
+                        : prevRowElementList[prevRowElementList.length - 1]
+                      curElmentArr[1] = excludeAttrFn(curRow.elementList[j]) ? {} : curRow.elementList[j]
+                    }
+                  } else {
+                    curElmentArr[0] = excludeAttrFn(curRow.elementList[j - 1]) ? {} : curRow.elementList[j - 1]
+                    curElmentArr[1] = excludeAttrFn(curRow.elementList[j]) ? {} : curRow.elementList[j]
+                  }
+                  cursorPosStartX = cursorPosStartX - itemElWidth
                 }
-                curElmentArr[0] = curRow.elementList[j]
+                break
+              } else {
+                if (j + 1 === curRow.elementList.length) {
+                  let nextRow: IRowList = rowList[curIndex + 1]
+                  if (!!nextRow) {
+                    let nextRowElementList: IElement[] = rowList[curIndex + 1].elementList!
+                    curElmentArr[1] = !!nextRowElementList && !excludeAttrFn(nextRowElementList[0]) ? nextRowElementList[0] : {}
+                  } else {
+                    curElmentArr[1] = {}
+                  }
+                  curElmentArr[0] = excludeAttrFn(curRow.elementList[j]) ? {} : curRow.elementList[j]
+                }
               }
             }
           }
         }
       }
 
+      // 输入，删除， 插入, 根据具体元素定位光标
+      if (
+        evtType == EventType.INPUT ||
+        evtType == EventType.INSERT_ELMENT ||
+        evtType == EventType.DELETE ||
+        evtType == EventType.BACK_SPACE
+      ) {
+        let isSureRow: boolean = false // 确定是否找到当前元素所在的行
+
+        for (let i: number = 0; i < rowList.length; i++) {
+          if (isSureRow) break
+          let itemRow: IRowList = rowList[i],
+            itemRowHeight: number = itemRow.height! > 0 ? itemRow.height! + itemRow.ascent! : 0
+
+          cursorPosStartY += itemRowHeight
+          curRow = itemRow
+          cursorPosStartX = pos.bodyOffsetX
+
+          // 通过行找到介于鼠标之间的两个元素
+          if (itemRow.height! > 0 && !!itemRow.elementList && itemRow.elementList.length > 0) {
+            for (let j: number = 0; j < itemRow.elementList.length; j++) {
+              let item: IElement = itemRow.elementList[j],
+                itemElWidth: number = item.metrics?.width!
+
+              cursorPosStartX += itemElWidth
+
+              if (!!item.id && item.id == getCursorElement[0].id) {
+                curElmentArr[0] = item
+                curElmentArr[1] = getCursorElement[1]
+                isSureRow = true
+                break
+              }
+
+              // 如果找到当前页最后一行的最后一个元素都没有，再下一页继续查找
+              if (j === itemRow.elementList.length - 1 && i === rowList.length - 1) {
+                curElmentArr = getCursorElement
+                this.editor.setPageNo(page + 1)
+                this.editor.setCursorElement(getCursorElement)
+                this.editor.getCursor().getCursorPosition(evtType)
+              }
+            }
+          }
+        }
+      }
+
+      // 计算光标的大小及位置
       for (let itemEL of curElmentArr) {
         if (!!itemEL && Object.keys(itemEL).length > 0 && itemEL.metrics?.height! > 0) {
           cursorHeight = itemEL.metrics?.height! + 8
@@ -192,13 +267,22 @@ export class Cursor {
       }
       cursorPosStartY =
         currentPaper.height! * page + editorOption.pageGap! * page + cursorPosStartY - cursorHeight - curRow.ascent! / 2 + 4
+
+      // 保存鼠标定位前后的元素
+      console.log('鼠标定位前后的元素', curElmentArr)
+      this.editor.setCursorElement(curElmentArr)
     } else {
+      if (y <= headerZoneSize || y - headerZoneSize < diffNum) {
+        zone = EditorZone.HEADER
+        cursorPosStartY = pos.headerOffsetY
+      }
+      if (y > footerZoneSize && y - footerZoneSize > diffNum && y <= currentPaper.height!) {
+        zone = EditorZone.FOOTER
+        cursorPosStartY = pos.footerOffsetY
+      }
       cursorPosStartX = x
       cursorPosStartY = currentPaper.height! * page + editorOption.pageGap! * page + y
     }
-
-    // 保存鼠标定位前后的元素
-    if (!!isPrecise) this.editor.setCursorElement(curElmentArr)
 
     // 返回鼠标的位置
     return {
@@ -216,18 +300,18 @@ export class Cursor {
    * @param x 鼠标触发X轴的位置
    * @param y 鼠标触发Y轴的位置
    */
-  public getTextareaFocus(x: number, y: number) {
+  public getTextareaFocus(x: number, y: number, h: number) {
     let container: HTMLElement = this.editor.getContainerParentNode(),
       textareaEl: HTMLTextAreaElement | null = container.querySelector('.editor-textarea')
     if (!!textareaEl) {
-      textareaEl.style.top = y - 30 + 'px'
+      textareaEl.style.top = y + h / 2 + 'px'
       textareaEl.style.left = x + 'px'
-      textareaEl.innerText = ''
+      textareaEl.value = ''
       textareaEl.focus()
 
       // 事件
       // 监听textarea的输入事件
-      textareaEl.addEventListener('input', this.input.bind(this))
+      textareaEl.oninput = debounceFn(this.input.bind(this), 0)
       // 输入拼音阶段会触发compositionstart
       textareaEl.addEventListener('compositionstart', () => {
         this.canvasEvent.setIsCompositing(true)
@@ -240,15 +324,40 @@ export class Cursor {
   }
 
   /**
+   * 设置鼠标的位置
+   */
+  public setCursor(payload?: any) {
+    let editor: any = this.editor,
+      container: HTMLDivElement = editor.getContainerParentNode(),
+      editorCursor: any = container.querySelector('.editor-cursor'),
+      textareaEl: HTMLTextAreaElement | null = container.querySelector('.editor-textarea')
+    console.log('设置鼠标的位置:   ', payload)
+    if (!!editorCursor) {
+      if (!!payload && Object.keys(payload).length > 0) {
+        editorCursor.style.display = 'block'
+        editorCursor.style.top = payload.y + 'px'
+        editorCursor.style.left = payload.x + 'px'
+        editorCursor.style.height = payload.h + 'px'
+        if (!!textareaEl) {
+          textareaEl.style.top = payload.y + payload.h / 2 + 'px'
+          textareaEl.style.left = payload.x + 'px'
+          textareaEl.value = ''
+          textareaEl.focus()
+        }
+      } else {
+        editorCursor.style.display = 'none'
+      }
+    }
+  }
+
+  /**
    * 输入事件
    *
    * @param evt 输入事件
    */
   public input(evt: Event) {
-    setTimeout(() => {
-      const data = (<InputEvent>evt).data
-      if (!data || this.canvasEvent.getIsCompositing()) return
-      this.canvasEvent.input(data)
-    }, 0)
+    const data = (<InputEvent>evt).data
+    if (!data || this.canvasEvent.getIsCompositing()) return
+    this.canvasEvent.input(data)
   }
 }

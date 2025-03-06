@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-14 10:13:00
+ * @LastEditTime: 2025-02-17 18:27:15
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -79,58 +79,13 @@
       :mousePosition="state.mousePosition"
       :modelValue="state.modelValue"
     ></Tooltip>
-    <DropDownBox
-      v-if="state.dropDown"
-      :data="state.currentElement.children"
-      label="label"
-      :width="state.currentElement.width"
-      :columnNumber="state.currentElement.columnNumber"
-      @DropDownBox="DropDownBoxShow"
+    <!-- 自定义下拉框数据 -->
+    <PullDownSet
+      :dropDown="state.dropDown"
+      :currentElement="state.currentElement"
       :mousePosition="state.mousePosition"
       :modelValue="state.modelValue"
-    >
-      <template v-slot:footer="{ item, index }">
-        <!-- 字体颜色 -->
-        <div v-if="state.currentElement.value == 'fontColor'" style="display: flex">
-          <div
-            v-for="(items, i) of item.children"
-            :key="i"
-            style="border: 1px solid #ccc; width: 100%; height: 30px; margin: 2px; width: 20px; height: 20px"
-            :style="{ 'background-color': items.value }"
-            class="selectColor"
-          ></div>
-        </div>
-        <!-- 背景颜色 -->
-        <div v-else-if="state.currentElement.value == 'backColor'" style="display: flex">
-          <div
-            v-for="(items, i) of item.children"
-            :key="i"
-            style="border: 1px solid #eee; width: 100%; height: 30px; margin: 2px; width: 20px; height: 20px"
-            :style="{ 'background-color': items.value }"
-            class="selectColor"
-          ></div>
-        </div>
-        <!-- 插入表格 -->
-        <div v-else-if="state.currentElement.value == 'insertTable'" style="display: flex">
-          <div
-            class="fx-row-str"
-            v-for="(items, i) of item.children"
-            @click="insertTable(items, index, i)"
-            @mouseleave="insertTableMouseleave()"
-            @mouseenter="insertTableMouseMove(index, i)"
-            :key="i"
-            style="padding: 2px; margin: 2px; width: 20px; height: 20px; border: 1px solid #eee"
-            :class="{
-              insertTableActive: state.insertTables[0] >= index && state.insertTables[1] >= i,
-              insertTableMouseMove: state.insertTables[2] >= index && state.insertTables[3] >= i,
-            }"
-          ></div>
-        </div>
-      </template>
-      <template v-slot:bottom v-if="state.currentElement.value == 'insertTable'">
-        <el-button>确定</el-button>
-      </template>
-    </DropDownBox>
+    ></PullDownSet>
     <input type="file" v-show="false" ref="fileInput" @change="handleFileChange" accept="image/*" />
   </div>
 </template>
@@ -138,11 +93,24 @@
 <script setup lang="ts">
   import { Ref, ref, defineAsyncComponent, reactive } from 'vue'
   import { editorToolBarJson } from '../../dataset/mock/editorToolBarJson'
-  import { ElementType, editHandleType } from '../../dataset/enum/ElementType'
-  import { dateInput, Signature } from '../../dataset/constant/ElasticArea' // 引入数据
-  const DropDownBox = defineAsyncComponent(() => import('../popUpBox/DropDownBox.vue'))
+  import { ElementType, editHandleType, BorderType } from '../../dataset/enum/ElementType'
+  import {
+    textdateInput,
+    textImageInput,
+    textSignatureInput,
+    textInput,
+    textdropDownBox,
+    textcheckInput,
+    textRadioInput,
+    textBarCodeInput,
+    textQrCodeInput,
+  } from '../../dataset/constant/ElasticArea' // 引入数据
+  import { PAGE } from '../../dataset/constant/Common'
   const Tooltip = defineAsyncComponent(() => import('../popUpBox/Tooltip.vue'))
-  import { popUp, alterpopUp, popUpConfirmed } from '../../dataset/constant/PopupData'
+  const PullDownSet = defineAsyncComponent(() => import('../exhibition/PullDownSet.vue'))
+  import { popUp } from '../../dataset/constant/PopupData'
+  import EditorInstance from '../../editor/Index'
+  import { alterpopUp, popUpConfirmed, initialization, initializations, dataRecovery } from '../../core/module/popup'
   // 数据初始化
   let toolBarJson: Ref<any> = ref(editorToolBarJson),
     toobarDroDownJson: Ref<any> = ref([]),
@@ -171,19 +139,18 @@
     isTooltip.value = flag.type === ElementType.EDIT || flag.type === ElementType.TABLE
   }
 
-  // 下拉框移入移除事件 payload为false为移除下拉框，true为移入下拉框
-  const DropDownBoxShow = (payload: any) => {
-    // 插入表格数据初始化
-    if (!payload) {
-      state.insertTables.length = 0
-    }
-  }
   // 鼠标经过tabs的下拉框
   const handleToobarMouseMove = (event: any, child: any) => {
-    state.mousePosition = event.target.getBoundingClientRect()
-    state.currentElement = child
+    console.log(child)
+    state.mousePosition = event.target.getBoundingClientRect() // 设置下拉框位置
+    state.currentElement = child // 设置当前鼠标经过的元素
     state.currentElement.width = child.width ? child.width : 'auto' // 设置下拉框宽度
-    state.currentElement.columnNumber = child.columnNumber ? child.columnNumber : 1 // 设置下拉框列数
+    if (child.elementType == ElementType.UL || child.elementType == ElementType.OL) {
+      state.currentElement.columnNumber = 4
+      state.currentElement.width = '252px'
+    } else {
+      state.currentElement.columnNumber = child.columnNumber ? child.columnNumber : 1 // 设置下拉框列数
+    }
     state.modelValue = true // 设置当前鼠标经过的元素
     // 判断是否是提示框
     if (isTooltip) {
@@ -196,20 +163,6 @@
       state.dropDown = false
     }
   }
-  // 插入表格选择事件
-  const insertTable = (item: any, index: number, i: number) => {
-    state.insertTables[0] = index
-    state.insertTables[1] = i
-  }
-  // 鼠标离开tabs的下拉框
-  const insertTableMouseleave = () => {
-    state.insertTables.length = 2 //移除移入时数据
-  }
-  // 鼠标移入事件
-  const insertTableMouseMove = (index: number, i: number) => {
-    state.insertTables[2] = index
-    state.insertTables[3] = i
-  }
 
   /**
    * 处理工具栏鼠标移出事件。
@@ -220,59 +173,138 @@
     state.modelValue = false
   }
 
+  /**
+   * 处理二级点击事件
+   * @param {any} child - 被点击元素的信息
+   */
   const secondLevelClick = (child: any) => {
+    // 设置弹出框的元素类型
+    state.PopUp.elementType = child.elementType
+
+    // 如果被点击元素的类型是对话框
     if (child.type == editHandleType.DIALOG) {
-      // if (ElementType.INPUT == child.elementType) {
-      //   PopUp.visible = true;
-      //   PopUp.elementType = child.elementType;
-      //   //点击文本框
-      // }
+      // 设置弹出框的标题
       state.PopUp.title = child.label
-      //点击日期
+
+      // 点击日期
       if (ElementType.DATE == child.elementType) {
+        // 设置弹出框的宽度、可见性、按钮状态和数据
         state.PopUp.width = '320px'
         state.PopUp.visible = true
         state.PopUp.button = true
-        state.PopUp.data = dateInput //初始化日期数据
-        state.PopUp.elementType = child.elementType
+        state.PopUp.data = { ...textdateInput } // 初始化日期数据
       }
-      //点击签名
+
+      // 点击签名
       if (ElementType.SIGNATURE == child.elementType) {
+        // 设置弹出框的宽度、可见性、按钮状态和数据
         state.PopUp.width = '520px'
         state.PopUp.visible = true
         state.PopUp.button = false
-        state.PopUp.data = Signature // 初始化签名数据
-        state.PopUp.elementType = child.elementType
+        state.PopUp.data = { ...textSignatureInput } // 初始化签名数据
       }
+
+      // 更新弹出框的状态
       alterpopUp(state.PopUp)
+    } else {
+      // 未点击弹出框，弹出框数据初始化
+      dataRecovery()
     }
-    //点击日期
+
+    // 点击图片
     if (ElementType.IMAGE == child.elementType) {
-      state.PopUp.elementType = child.elementType
-      state.PopUp.data = Signature // 初始化签名数据
+      // 初始化图片数据并触发文件输入框点击事件
+      state.PopUp.data = { ...textImageInput } // 初始化图片数据
       fileInput.value.click()
     }
+
+    // 点击文本框
+    if (ElementType.INPUT == child.elementType) {
+      initialization({
+        modelValue: true,
+        data: { ...textInput },
+        elementType: child.elementType,
+      })
+    }
+    // 点击下拉框
+    else if (ElementType.DROP_DOWN_BOX == child.elementType) {
+      initialization({
+        modelValue: true,
+        data: { ...textdropDownBox },
+        elementType: child.elementType,
+      })
+    }
+    // 点击复选框
+    else if (ElementType.CHECKBOX == child.elementType) {
+      initialization({
+        modelValue: true,
+        data: { ...textcheckInput },
+        elementType: child.elementType,
+      })
+    }
+    // 点击单选框
+    else if (ElementType.RADIO == child.elementType) {
+      initialization({
+        modelValue: true,
+        data: { ...textRadioInput },
+        elementType: child.elementType,
+      })
+    }
+    // 点击条形码
+    else if (ElementType.BAR_CODE == child.elementType) {
+      initialization({
+        modelValue: true,
+        data: { ...textBarCodeInput },
+        elementType: child.elementType,
+      })
+    }
+    // 点击二维码
+    else if (ElementType.QR_CODE == child.elementType) {
+      initialization({
+        modelValue: true,
+        data: { ...textQrCodeInput },
+        elementType: child.elementType,
+      })
+    }
+    // 点击分页符
+    else if (ElementType.PAGE_BREAK == child.elementType) {
+      initializations({
+        modelValue: false,
+        data: { type: child.elementType, value: PAGE },
+        elementType: child.elementType,
+      })
+    }
+    // 未点击侧边框，侧边框数据初始化
+    else {
+      initialization({
+        modelValue: false,
+        data: {},
+        elementType: child.elementType,
+      })
+    }
   }
+
   // 图片转换base64
   const handleFileChange = (event: any) => {
+    const innerWidth: number = EditorInstance().getSize().getInnerWidth()
     //图片流转Base64
     const file = event.target.files[0]
-    console.log('file:', file)
     const reader = new FileReader()
     reader.onload = (e: any) => {
       const base64Data = e.target.result
       // 创建 Image 对象
       const img = new Image()
       img.onload = () => {
-        const width = img.width
-        const height = img.height
+        const width = img.width > innerWidth ? innerWidth : img.width
+        const height = img.height * (width / img.width)
         // 在这里可以对 base64Data 和尺寸进行进一步处理
-        state.PopUp.data.value = base64Data
         state.PopUp.data.width = width
         state.PopUp.data.height = height
+        state.PopUp.data.url = base64Data
+        popUpConfirmed() // 调用数据确定
       }
       img.src = base64Data
-      popUpConfirmed() // 调用数据确定
+
       // 在这里可以对base64Data进行进一步处理，例如上传到服务器
     }
     reader.readAsDataURL(file)
@@ -283,47 +315,39 @@
   .editor-toolbar {
     background-color: var(--whiteGray);
     box-shadow: 0 0 5px var(--darkgray);
+
     .toolbar-tabs-item {
       border-bottom: 2px solid transparent;
+
       &.active {
         border-color: var(--lightBlue);
       }
+
       &:hover {
         border-color: var(--lightBlue);
       }
     }
+
     .toobar-droDown {
       width: calc(100% - 20px);
       box-shadow: 0px 2px 5px var(--mediumgray);
       background-color: var(--white);
+
       .toobar-droDown-item {
         > div {
           &:hover {
             background-color: var(--whiteGray);
           }
         }
+
         &.arrow {
           color: var(--jetBlack);
         }
+
         .right-colLine {
           background-color: var(--darkgray);
         }
       }
-    }
-  }
-  //插入表格，选择样式
-  .insertTableActive {
-    background-color: var(--lightBlue);
-  }
-  //插入表格，鼠标移动样式
-  .insertTableMouseMove {
-    background-color: var(--lightBlue, 0.5);
-  }
-  .selectColor {
-    &:hover {
-      width: 20px !important;
-      height: 20px !important;
-      border: 2px solid #eee !important;
     }
   }
 </style>

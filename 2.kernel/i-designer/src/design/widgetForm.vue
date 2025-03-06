@@ -4,9 +4,11 @@
     <el-form
       label-suffix=":"
       :size="widgetForm.config.size"
+      :model="formModel"
       :label-position="widgetForm.config.labelPosition"
       :label-width="`${widgetForm.config.labelWidth}px`"
       :hide-required-asterisk="widgetForm.config.hideRequiredAsterisk"
+      class="widget-formref"
     >
       <Draggable
         class="widget-form-list"
@@ -31,6 +33,7 @@
               'min-height': element.options.height,
               top: element.options.top,
               left: element.options.left,
+              zIndex: 111,
             }"
             :gutter="element.options.gutter ?? 0"
             :justify="element.options.justify"
@@ -53,10 +56,11 @@
               >
                 <template #item="{ element, index }">
                   <transition-group name="fade" tag="div">
-                    <ElWidgetFormItem
+                    <widgetFormItem
                       v-if="element.key"
                       :key="element.key"
                       :element="element"
+                      :model="formModel"
                       :list="widgetForm.list"
                       :config="widgetForm.config"
                       :selectWidget="widgetFormSelect"
@@ -102,9 +106,10 @@
                   >
                     <template #item="{ element, index }">
                       <transition-group name="fade" tag="div">
-                        <ElWidgetFormItem
+                        <widgetFormItem
                           v-if="element.key"
                           :key="element.key"
+                          :model="formModel"
                           :element="element"
                           :list="widgetForm.list"
                           :config="widgetForm.config"
@@ -120,16 +125,16 @@
                 <div class="widget-view-action widget-col-action" v-if="widgetFormSelect?.key === element.key">
                   <SvgIcon iconClass="delete" @click.stop="handleDeleteClick(index, widgetForm.list)" />
                 </div>
-
                 <div class="widget-view-drag widget-col-drag" v-if="widgetFormSelect?.key === element.key">
                   <SvgIcon iconClass="Rank" className="drag-widget" />
                 </div>
               </el-row>
             </template>
             <template v-else>
-              <ElWidgetFormItem
+              <widgetFormItem
                 v-if="element.key"
                 :key="element.key"
+                :model="formModel"
                 :list="widgetForm.list"
                 :element="element"
                 :config="widgetForm.config"
@@ -147,10 +152,10 @@
 </template>
 
 <script lang="ts">
-  import { defineComponent, nextTick, PropType } from 'vue'
+  import { defineComponent, nextTick, PropType, ref } from 'vue'
   import Draggable from 'vuedraggable'
   import { v4 } from 'uuid'
-  import ElWidgetFormItem from './WidgetFormItem.vue'
+  import widgetFormItem from './widgetFormItem.vue'
   import SvgIcon from '../components/SvgIcon.vue'
   import { WidgetForm } from '../config'
 
@@ -194,7 +199,8 @@
     components: {
       SvgIcon,
       Draggable,
-      ElWidgetFormItem,
+      widgetFormItem,
+      // nestedDraggable,
     },
     props: {
       widgetForm: {
@@ -210,6 +216,8 @@
       const handleItemClick = (row: any) => {
         context.emit('update:widgetFormSelect', row)
       }
+
+      const formModel = ref({})
 
       const handleCopyClick = (index: number, list: any[]) => {
         const key = v4().replaceAll('-', '')
@@ -357,6 +365,7 @@
         positionMoveAdd,
         positionMoveStart,
         positionMoveEnd,
+        formModel,
       }
     },
   })

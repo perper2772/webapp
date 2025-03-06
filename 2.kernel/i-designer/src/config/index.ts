@@ -11,16 +11,37 @@ export interface Rules {
 }
 
 export interface WidgetForm {
+  label?: string
+  type?: string
   list: any[]
   config: {
     size: string
     hideRequiredAsterisk: boolean
     styleSize: any
     event: any
-    labelWidth: number
+    labelWidth?: number
     labelPosition: string
+    saveApi: string
+    setDataFun: string
+    getDataApi: string
+    setInitDataFun: string
+    isShowSubmitBtn: boolean
+    getDataApiParams: Array<{ label: string; value: string }>
+    bts?: Array<{ label: string; value: string }>
   }
 }
+
+export interface SiderBar {
+  type: string
+  name: string
+  icon: string
+  children?: SiderBar[]
+}
+
+export const siderBar: SiderBar[] = [
+  { type: 'components', name: '组件列表', icon: 'el#Menu' },
+  { type: 'module', name: '模块管理', icon: 'el#CopyDocument' },
+]
 
 const rules: Rules = {
   trigger: 'blur',
@@ -95,20 +116,57 @@ export type Control = Array<
     }
 >
 
+export const basicFormConfig = {
+  size: 'default',
+  hideRequiredAsterisk: false,
+  styleSize: {
+    width: '',
+    height: '',
+    margin: 'auto',
+  },
+  labelWidth: 130,
+  labelPosition: 'right',
+  isShowSubmitBtn: true,
+}
+
 export const widgetForm: WidgetForm = {
   list: [],
   config: {
-    size: 'default',
-    hideRequiredAsterisk: false,
+    ...basicFormConfig,
     styleSize: {
       width: '',
       height: '',
       margin: 'auto',
     },
     event: {},
-    labelWidth: 100,
-    labelPosition: 'right',
+    saveApi: '',
+    getDataApi: '',
+    setDataFun: '',
+    setInitDataFun: '',
+    getDataApiParams: [],
+    bts: [],
   },
+}
+
+export const basicDialogueEvent = [
+  { type: 'beforeClose', function: '', params: 'formModel, model', description: '关闭弹框前触发' },
+  { type: 'beforeOpen', function: '', params: 'formModel, model', description: '打开弹框前触发' },
+  { type: 'onsubmit', function: '', params: 'formModel, model', description: '点击确定按钮触发' },
+]
+
+// 基础弹框数据
+export const basicDialogue = () => {
+  return {
+    type: 'v_dialogue',
+    form: {},
+    label: '弹出框',
+    list: [],
+    options: {
+      floatWidth: '50%',
+      isShowSubmitBtn: true,
+      eventList: [],
+    },
+  }
 }
 
 export const basicComponents = [
@@ -132,12 +190,12 @@ export const basicComponents = [
       //需要保存的配置项,初始化时将这部分挂载到module.options
       required: false,
       size: 'default',
-      labelwidth: '0',
+      labelWidth: '',
       style: '',
       eventList: [
-        { type: 'focus', function: '' },
-        { type: 'change', function: '' },
-        { type: 'blur', function: '' },
+        { type: 'focus', function: '', params: 'event, api' },
+        { type: 'change', function: '', params: '' },
+        { type: 'blur', function: '', params: '' },
       ],
       rules,
       event: {},
@@ -150,6 +208,7 @@ export const basicComponents = [
     options: {
       width: '100%',
       defaultValue: '',
+      labelWidth: '',
       placeholder: '',
       maxlength: null,
       prefix: '',
@@ -170,6 +229,7 @@ export const basicComponents = [
     modulePath: 'v_input.vue',
     options: {
       width: '100%',
+      labelWidth: '',
       defaultValue: '',
       placeholder: '',
       maxlength: null,
@@ -181,6 +241,7 @@ export const basicComponents = [
       readonly: false,
       rules,
       event: {},
+      style: '',
     },
   },
   {
@@ -199,7 +260,7 @@ export const basicComponents = [
       readonly: false,
       required: false,
       size: 'default',
-      labelwidth: '0',
+      labelWidth: '',
       style: '',
       options: [],
       rules,
@@ -213,29 +274,26 @@ export const basicComponents = [
     options: {
       defaultValue: '',
       width: '',
-      inline: true,
+      layoutDirection: 'horizontal',
+      // inline: true,
       remote: false,
       showLabel: false,
       remoteFunc: null,
       options: [
         {
-          value: 'Option',
-          label: 'Option 1',
+          value: 'value 1',
+          label: 'label 1',
         },
         {
-          value: 'Option 2',
-          label: 'Option 2',
-        },
-        {
-          value: 'Option 3',
-          label: 'Option 3',
+          value: 'value 2',
+          label: 'label 2',
         },
       ],
       required: false,
       placeholder: '',
       disabled: false,
       size: 'default',
-      labelwidth: '0',
+      labelWidth: '',
       style: '',
       props: {
         value: 'value',
@@ -243,6 +301,10 @@ export const basicComponents = [
       },
       rules,
       event: {},
+      eventList: [
+        { type: 'change', function: '', params: 'model' },
+        { type: 'effect', function: '', params: 'model' },
+      ],
     },
   },
   {
@@ -256,6 +318,7 @@ export const basicComponents = [
       remote: false,
       showLabel: false,
       remoteFunc: '',
+      labelWidth: '',
       options: [
         {
           label: 'label 1',
@@ -280,7 +343,6 @@ export const basicComponents = [
       required: false,
       placeholder: '',
       size: 'default',
-      labelwidth: '0',
       style: '',
       controls: false,
       rules,
@@ -305,7 +367,7 @@ export const basicComponents = [
       dataType: 'string',
       pattern: '',
       size: 'default',
-      labelwidth: '0',
+      labelWidth: '',
       style: '',
       controls: false,
       rules,
@@ -331,7 +393,7 @@ export const basicComponents = [
       dataType: 'string',
       pattern: '',
       size: 'default',
-      labelwidth: '',
+      labelWidth: '',
       style: '',
       rules,
       event: {},
@@ -344,6 +406,7 @@ export const basicComponents = [
     options: {
       defaultValue: '',
       width: '',
+      labelWidth: '',
       type: 'datetime',
       placeholder: '请选择时间',
       format: 'YYYY-MM-DD HH:mm:ss',
@@ -353,6 +416,7 @@ export const basicComponents = [
       clearable: true,
       disabled: false,
       rules,
+      style: '',
       event: {},
     },
   },
@@ -362,10 +426,14 @@ export const basicComponents = [
     modulePath: 'v_rate.vue',
     options: {
       defaultValue: 0,
+      labelWidth: '',
       max: 5,
       allowHalf: false,
       disabled: false,
+      clearable: true,
       rules,
+      style: '',
+      eventList: [{ type: 'change', function: '', params: 'model' }],
       event: {},
     },
   },
@@ -376,6 +444,7 @@ export const basicComponents = [
     options: {
       defaultValue: '',
       width: '200px',
+      labelWidth: '',
       multiple: false,
       placeholder: '',
       remote: false,
@@ -392,6 +461,7 @@ export const basicComponents = [
       remoteOptions: [],
       remoteFunc: null,
       rules,
+      style: '',
       event: {},
     },
   },
@@ -401,10 +471,12 @@ export const basicComponents = [
     modulePath: 'v_switch.vue',
     options: {
       defaultValue: false,
+      labelWidth: '',
       disabled: false,
       activeText: '',
       inactiveText: '',
       rules,
+      style: '',
       event: {},
     },
   },
@@ -415,12 +487,14 @@ export const basicComponents = [
     options: {
       defaultValue: 0,
       width: '',
+      labelWidth: '',
       min: 0,
       max: 100,
       step: 1,
       disabled: false,
       range: false,
       rules,
+      style: '',
       event: {},
     },
   },
@@ -429,7 +503,11 @@ export const basicComponents = [
     type: 'text',
     modulePath: 'v_text.vue',
     options: {
+      labelWidth: '',
       defaultValue: 'This is a text',
+      style: '',
+      event: {},
+      eventList: [{ type: 'effect', function: '', params: 'model' }],
     },
   },
   {
@@ -438,10 +516,67 @@ export const basicComponents = [
     modulePath: 'v_combogrid.vue',
     options: {
       defaultValue: '',
+      labelWidth: '',
       showLabel: false,
       inputlabel: '',
       remote: false,
       options: [
+        {
+          prop1: 'prop1',
+          prop2: 'prop2',
+        },
+      ],
+      props: {
+        value: 'value',
+        label: 'label',
+      },
+      disabled: false,
+      pagination: false,
+      rules,
+      event: {},
+      required: false,
+      placeholder: '',
+      style: '',
+      fields: ['prop1', 'prop2'],
+      remoteFunc: null,
+      slotHeader: false,
+      width: '',
+      floatWidth: '450px',
+      requestArgs: [
+        {
+          label: 'label',
+          value: 'value',
+        },
+      ],
+      columns: [
+        {
+          label: '列名1',
+          prop: 'prop1',
+        },
+        {
+          label: '列名2',
+          prop: 'prop2',
+        },
+      ],
+      eventList: [
+        { type: 'focus', function: '' },
+        { type: 'change', function: '' },
+        { type: 'blur', function: '' },
+        { type: 'rowDblclick', function: '' },
+      ],
+      elements: [],
+    },
+  },
+  {
+    label: '表格',
+    type: 'v_table',
+    modulePath: 'v_table.vue',
+    options: {
+      defaultValue: '',
+      showLabel: false,
+      inputlabel: '',
+      labelWidth: '',
+      data: [
         {
           label: 'label',
           value: 'value',
@@ -452,7 +587,6 @@ export const basicComponents = [
         label: 'label',
       },
       disabled: false,
-      pagination: false,
       pagination: false,
       rules,
       event: {},
@@ -481,6 +615,43 @@ export const basicComponents = [
         { type: 'blur', function: '' },
         { type: 'rowDblclick', function: '' },
       ],
+    },
+  },
+  {
+    label: '标签页',
+    type: 'v_tabs',
+    modulePath: 'v_tabs.vue',
+    options: {
+      width: '100%',
+      height: '420px',
+      type: 'card',
+      editable: false,
+      tabPosition: 'top',
+      activeName: '',
+      columns: [
+        {
+          name: 'name',
+          title: '新标签页',
+          list: [],
+        },
+      ],
+      eventList: {},
+    },
+  },
+  {
+    label: '按钮',
+    type: 'v_button',
+    modulePath: 'v_button.vue',
+    options: {
+      defaultValue: '按钮文字',
+      type: 'default',
+      size: 'small',
+      disabled: false,
+      dialogConfig: {
+        enable: false,
+      },
+      event: {},
+      eventList: [{ type: 'click', params: '' }],
     },
   },
 ]
@@ -570,6 +741,7 @@ export const layoutComponents = [
       gutter: 0,
       justify: 'start',
       align: 'top',
+      style: '',
     },
   },
   {

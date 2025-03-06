@@ -1,27 +1,50 @@
 'use strict'
 Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' })
-var e = require('vue'),
-  i = require('./index.js')
+var t = require('vue'),
+  f = require('./index.js')
 require('element-plus')
 require('lodash')
-const l = e.defineComponent({
-  name: 'v_switch',
+require('axios')
+require('@element-plus/icons-vue')
+const v = t.defineComponent({
+  name: 'v_text',
   props: { module: { type: Object, default: null } },
   components: {},
-  setup(n, s) {
-    const { proxy: o } = e.getCurrentInstance(),
-      t = o,
-      r = { defaultValue: 'This is a text' }
-    return (
-      (function () {
-        t.module.options && (t.module.options = i.cjs(r, t.module.options))
-      })(),
-      {}
+  setup(e, o) {
+    const { proxy: l } = t.getCurrentInstance(),
+      n = l,
+      s = t.inject('model', {}),
+      u = t.inject('$api', {}),
+      i = () => {
+        e.module.options.event.click && new Function('$api', e.module.options.event.click)(u)
+      }
+    t.watchEffect(() => {
+      e.module.options.event.effect && new Function('model', e.module.options.event.effect)(s.value)
+    })
+    const p = t.computed(
+      () =>
+        n.module.options.style &&
+        n.module.options.style.split(';').reduce((r, m) => {
+          const [c, d] = m.split(':').map((a) => a.trim())
+          return c && d && (r[c] = d), r
+        }, {})
     )
+    return { clickEvt: i, styles: p }
   },
 })
-function a(n, s, o, t, r, u) {
-  return e.openBlock(), e.createElementBlock('span', null, e.toDisplayString(n.module.options.defaultValue), 1)
+function y(e, o, l, n, s, u) {
+  return (
+    t.openBlock(),
+    t.createElementBlock(
+      'span',
+      {
+        onClick: o[0] || (o[0] = (...i) => e.clickEvt && e.clickEvt(...i)),
+        style: t.normalizeStyle({ width: e.module.options.width, ...e.styles }),
+      },
+      t.toDisplayString(e.module.options.defaultValue),
+      5
+    )
+  )
 }
-var c = i._export_sfc(l, [['render', a]])
-exports.default = c
+var k = f._export_sfc(v, [['render', y]])
+exports.default = k

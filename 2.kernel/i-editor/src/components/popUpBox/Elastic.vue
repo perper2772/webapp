@@ -1,20 +1,19 @@
 <template>
-  <div class="Elastic" :style="computedStyle" v-if="state.visible">
+  <div class="Elastic" :style="computedStyle" v-show="state.visible">
     <div class="content">
       <div class="header">
         <slot name="header">
           <span>提示</span>
         </slot>
-        <!-- <i class="icon iconfont-editor icon-edit-table"></i> -->
-        <!-- <span class="iconfont-edit">&#xe774;</span> -->
-        <svg
+        <span class="iconfont-edit close" @click="close()">&#xe774;</span>
+        <!-- <svg
           class="icon svg-icon icon-edit-close pos-abs r-pos-px-5 t-pos-px-5 cur-ptr close"
           aria-hidden="true"
           style="width: 10px; height: 10px"
           @click="close()"
         >
           <use xlink:href="#icon-edit-close"></use>
-        </svg>
+        </svg> -->
       </div>
       <div class="body" ref="bodyRef">
         <slot></slot>
@@ -30,7 +29,7 @@
 
 <script setup lang="ts">
   import { defineProps, ref, computed, reactive, watch, onMounted, defineEmits, nextTick, onUnmounted } from 'vue'
-  import { dataRecovery } from '../../dataset/constant/PopupData'
+  import { dataRecovery } from '../../core/module/popup'
   const emit = defineEmits<{
     (e: 'confirm'): void
   }>()
@@ -126,7 +125,8 @@
       padding-left: 12px;
       .close {
         color: var(--v-primary-text-color);
-        font-size: 10px;
+        font-size: 12px;
+        margin-right: 6px;
         font-weight: 500;
         cursor: pointer;
       }

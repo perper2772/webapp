@@ -1,7 +1,7 @@
 <template>
   <template v-if="module.options.remoteFunc">
     <v-select
-      v-model="module.options.defaultValue"
+      v-model="model[module.model]"
       :remoteOptions="module.options.remoteOptions"
       :url="module.options.remoteFunc"
       :params="aryToObj(module.options.params)"
@@ -10,6 +10,8 @@
       :clearable="module.options.clearable"
       :filterable="module.options.filterable"
       :disabled="module.options.disabled"
+      :code="module.options.value"
+      :label="module.options.label"
       :style="{ width: module.options.width }"
       @focus="focus"
       @change="change"
@@ -20,10 +22,12 @@
   </template>
   <template v-else>
     <v-select
-      v-model="module.options.defaultValue"
+      v-model="model[module.model]"
       :options="module.options.options"
       :placeholder="module.options.placeholder"
       :multiple="module.options.multiple"
+      :code="module.options.value"
+      :label="module.options.label"
       :clearable="module.options.clearable"
       :filterable="module.options.filterable"
       :disabled="module.options.disabled"
@@ -38,14 +42,16 @@
 </template>
 
 <script>
-  import { defineComponent, getCurrentInstance } from 'vue'
-  import merge from 'deepmerge'
+  import { defineComponent, getCurrentInstance, inject } from 'vue'
   export default defineComponent({
     name: 'v_select',
     props: {
       module: {
         type: Object,
         default: null,
+      },
+      model: {
+        type: Object,
       },
     },
     components: {},
@@ -68,8 +74,8 @@
       const aryToObj = (ary) => {
         const resultObject = {}
         ary.forEach((item) => {
-          const key = item.label.replace(/\s+/g, '')
-          resultObject[key] = item.value
+          const key = item.value.replace(/\s+/g, '')
+          resultObject[key] = item.label
         })
         return resultObject
       }

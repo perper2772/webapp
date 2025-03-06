@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-14 13:37:24
+ * @LastEditTime: 2025-01-20 10:04:52
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IElementList.ts
  * @Description: 编辑画图的数据(canvas的页面内容)
  */
@@ -28,9 +28,11 @@ export interface IMetrics extends IWidthHeight, IAscentAndDescent {
 }
 
 export interface IElement extends IWidthHeight, IAscentAndDescent {
-  id?: number | string // 节点element的Id
+  id?: string // 节点element的Id
   code?: string // 标识
-  controlId?: number // 控件ID
+  relevancyCode?: string // 关联的标识
+  controlId?: string // 控件ID
+  controlParentId?: string // 控件父级控件的ID
   placeholder?: string // 描述值
   value?: string | number // el的value
   defaultValue?: string // 默认值
@@ -54,7 +56,7 @@ export interface IElement extends IWidthHeight, IAscentAndDescent {
   borderType?: string //  边框类型
   borderRadius?: string // 圆角
   style?: string // font属性(文本样式canvas通过font属性进行设置)
-  format?: string // 日期格式
+  format?: string // 格式
   required?: boolean // 是不是必填项
   isEdit?: boolean // 是否可编辑
   isSelection?: boolean // 是否多选
@@ -72,11 +74,13 @@ export interface IElement extends IWidthHeight, IAscentAndDescent {
   mergedCells?: any
 
   tempIndex?: number // 文书索引号（主要来区分多个文书的数据合并到body，来区分那一块的数据是哪一个文书的）
+  option?: any // 选项值
   [key: string]: any
 }
 
 export interface IRowList extends IWidthHeight, IAscentAndDescent {
   elementList?: IElement[] // elment数据
+  elementLists?: IElement[] // elment数据
   textAlign?: string // 当前行对齐方式
   // originHeight?: number // 应用行高的原始高度
   // descent?: number // 以字体的大小计算当前行高文本顶部到行框顶部的距离和文本底部部到行框底部的距离
