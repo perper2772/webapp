@@ -1,14 +1,14 @@
 <template>
   <!-- <CodeEditor :modelValue="module.options.event[item]" language="json"  style='height: 150px'/> -->
-  <el-form-item label="字段标识" v-if="module.type !== 'grid' && module.type !== 'position'">
+  <el-form-item label="字段标识" v-if="exclude('grid,position')">
     <el-input v-model="module.model" />
   </el-form-item>
 
-  <el-form-item label="标题" v-if="module.type !== 'grid' && module.type !== 'position'">
+  <el-form-item label="标题" v-if="exclude('grid,position')">
     <el-input v-model="module.label" />
   </el-form-item>
 
-  <el-form-item label="标题宽度" v-if="hasKey('labelWidth')">
+  <el-form-item label="标题宽度" v-if="exclude('grid,position')">
     <el-input v-model="module.options.labelWidth" />
   </el-form-item>
 
@@ -20,24 +20,11 @@
     <el-input v-model="module.options.placeholder" />
   </el-form-item>
 
-  <el-form-item
-    label="默认内容"
-    v-if="
-      hasKey('defaultValue') &&
-      (module.type === 'input' ||
-        module.type === 'password' ||
-        module.type === 'textarea' ||
-        module.type === 'text' ||
-        module.type === 'rate' ||
-        module.type === 'switch' ||
-        module.type === 'slider')
-    "
-  >
-    <el-input
-      v-if="module.type === 'input' || module.type === 'password' || module.type === 'text'"
-      v-model="module.options.defaultValue"
-    />
-    <el-input type="textarea" v-if="module.type === 'textarea'" v-model="module.options.defaultValue" />
+  <el-form-item label="默认内容" v-if="include('input,textarea,text,password,radio,checkbox,select,rate,switch,slider')">
+    <el-input v-if="include('input,text,password')" v-model="module.options.defaultValue" />
+
+    <el-input type="textarea" v-if="include('textarea')" v-model="module.options.defaultValue" />
+
     <el-rate
       v-if="module.type === 'rate'"
       v-model="module.options.defaultValue"
@@ -54,22 +41,22 @@
     </template>
   </el-form-item>
 
-  <el-form-item label="最大长度" v-if="hasKey('maxlength')">
+  <el-form-item label="最大长度" v-if="include('input,textarea,password')">
     <el-input v-model.number="module.options.maxlength" />
   </el-form-item>
 
-  <el-form-item label="最大值" v-if="hasKey('max')">
+  <el-form-item label="最大值" v-if="include('number,slider,rate')">
     <el-input-number v-model.number="module.options.max" />
   </el-form-item>
 
-  <el-form-item label="最小值" v-if="hasKey('min')">
+  <el-form-item label="最小值" v-if="include('number,slider')">
     <el-input-number v-model.number="module.options.min" />
   </el-form-item>
 
-  <el-form-item label="步长" v-if="hasKey('step')">
+  <el-form-item label="步长" v-if="include('number,slider')">
     <el-input-number v-model.number="module.options.step" :min="0" />
   </el-form-item>
-  <el-form-item label="精度" v-if="hasKey('precision')">
+  <el-form-item label="精度" v-if="include('number')">
     <el-input-number v-model.number="module.options.precision" :min="0" />
   </el-form-item>
 
@@ -81,11 +68,11 @@
     <el-input v-model="module.options.suffix" />
   </el-form-item> -->
 
-  <el-form-item label="前置标签" v-if="hasKey('prepend')">
+  <el-form-item label="前置标签" v-if="include('password,input')">
     <el-input v-model="module.options.prepend" />
   </el-form-item>
 
-  <el-form-item label="后置标签" v-if="hasKey('append')">
+  <el-form-item label="后置标签" v-if="include('password,input')">
     <el-input v-model="module.options.append" />
   </el-form-item>
 
@@ -139,25 +126,25 @@
     </el-radio-group>
   </el-form-item>
 
-  <el-form-item label="是否多选" v-if="hasKey('multiple')">
+  <el-form-item label="是否多选" v-if="include('select,img-upload')">
     <el-switch v-model="module.options.multiple" @change="handleSelectModeChange" />
   </el-form-item>
 
-  <el-form-item label="是否可搜索" v-if="hasKey('filterable')">
+  <el-form-item label="是否可搜索" v-if="include('select, cascader')">
     <el-switch v-model="module.options.filterable" />
   </el-form-item>
 
-  <el-form-item label="是否显示标签" v-if="hasKey('showLabel')">
+  <el-form-item label="是否显示标签" v-if="include('radio, checkbox, select')">
     <el-switch v-model="module.options.showLabel" />
   </el-form-item>
 
-  <el-form-item label="自定义样式" v-if="hasKey('style')">
+  <el-form-item label="自定义样式" v-if="exclude('')">
     <div style="width: 100%; height: 110px">
       <v-codemirror :codeStyle="{ height: '110px' }" v-model="module.options.style" dark language="json" />
     </div>
   </el-form-item>
 
-  <el-form-item label="是否隐藏组件" v-if="hasKey('hiding')">
+  <el-form-item label="是否隐藏组件" v-if="exclude('grid,v_dialogue')">
     <el-switch v-model="module.options.hiding" />
   </el-form-item>
 </template>
@@ -239,6 +226,16 @@
         checked ? (_this.module.options.defaultValue = [10, 90]) : (_this.module.options.defaultValue = 0)
       }
 
+      const include = (str: string) => {
+        const arr = str && str.split(',')
+        return arr.includes(_this.module.type)
+      }
+
+      function exclude(str: string): Boolean {
+        const arr = str && str.split(',')
+        return !arr.includes(_this.module.type)
+      }
+
       return {
         haveBeenUsed,
         clickLine,
@@ -248,6 +245,8 @@
         handleSliderModeChange,
         ...toRefs(state),
         customStyle,
+        include,
+        exclude,
       }
     },
   })
