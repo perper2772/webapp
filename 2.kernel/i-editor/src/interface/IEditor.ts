@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-09 14:07:56
+ * @LastEditTime: 2025-03-06 14:38:25
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IEditor.ts
  * @Description: editor 相关的配置约束
  */
@@ -46,4 +46,12 @@ export interface IEditorConfig extends IEditorOption {
   ctxCanvasList?: CanvasRenderingContext2D | null // canvas画布Context列表
   elementList?: IElementList // 编辑画图的数据(canvas的页面内容)
   json?: any // 模板文书对应的json数据
+}
+
+export interface ICursorRecordData {
+  prevElId?: string // 光标前元素的id
+  nxetElId?: string // 光标后元素的id
+  tableId?: string // 光标触发的那一个表格
+  colIndex?: string | number // 光标触发的表格的列数索引(tr中td的索引)
+  rowIndex?: string | number // 光标触发的表格的行数索引(tr的索引)
 }

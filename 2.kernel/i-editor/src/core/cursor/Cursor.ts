@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-05 16:56:17
+ * @LastEditors: actor
+ * @LastEditTime: 2025-03-06 15:32:09
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -12,7 +12,7 @@ import { CanvasEvent } from '../event/CanvasEvent'
 import { Size } from '../frame/Size'
 import { Position } from '../position/Position'
 import { IElement, IElementList, IRowList } from '../../interface/IElementList'
-import { IEditorOption } from '../../interface/IEditor'
+import { ICursorRecordData, IEditorOption } from '../../interface/IEditor'
 import { ICurrentPaper } from '../../interface/IPaperConfig'
 import { IPosition } from '../../interface/IPosition'
 import { EditorZone } from '../../dataset/enum/Editor'
@@ -51,35 +51,39 @@ export class Cursor {
       rowList: IRowList[] = this.elementList[zone]!.rowList!,
       pageNo: number = this.editor.getPageNo(),
       diffNum: number = defaultFontlineHeight! / 2, // 光标触发位置在两行之间，通过差值判断在哪一行，和那行差值越小，决定在哪一行
-      cursorHeight: number = 20, // 光标的高度
       cursorPosStartX: number = offsetX, // 光标开始计算的X轴起点位置， 默认为最左侧
       cursorPosStartY: number = headerHeight + minTopBottomMargin, // 光标开始计算的Y轴起点位置， 默认为正文的起点
-      topMargin: number = cursorPosStartY, // 保存距离顶部的距离
+      cursorData: ICursorRecordData = {}, // 存放光标前后的信息
       pageData: IElement[] = [], //点击的本页数据
-      dataSetCurrent: IElement = {}, //点击的本行数据
-      curLoc: any = {
-        y: 0,
-        x: 0,
-        h: 0,
-      }
+      dataSetCurrent: IElement = {} //点击的本行数据
 
-    console.log('计算鼠标光标的位置', pageNo, x, y)
-    console.log('正文的告诉', headerHeight + bodyHeight)
     // 判断是再页眉还是页脚
     if (zone == EditorZone.HEADER) {
-      cursorPosStartY = topMargin = minTopBottomMargin
+      cursorPosStartY = minTopBottomMargin
     }
     if (zone == EditorZone.FOOTER) {
-      cursorPosStartY = topMargin = headerHeight + minTopBottomMargin + bodyHeight
+      cursorPosStartY = headerHeight + minTopBottomMargin + bodyHeight
     }
+
+    // 存放光标的位置
+    let curLoc: any = {
+      y: cursorPosStartY, // 光标Y轴的位置
+      x: cursorPosStartX, // 光标X轴的位置
+      h: 20, // 光标的高度
+    }
+
     if (!!evtType) {
       //获取点击的本页数据
-      for (const element of rowList) {
+      for (let rowI: number = 0; rowI < rowList.length; rowI++) {
+        let element: IRowList = rowList[rowI]
         if (
           element.renderCoordinate.startPage == pageNo ||
           (element.renderCoordinate.endPage >= pageNo && element.renderCoordinate.startPage < pageNo)
         ) {
-          pageData.push(element)
+          pageData.push({
+            ...element,
+            rowI,
+          })
         } else if (element.renderCoordinate.startPage > pageNo) {
           break
         }
@@ -88,6 +92,7 @@ export class Cursor {
       //获取点击的行数据
       if (pageData.length == 1) {
         dataSetCurrent = pageData[0]
+        cursorData = {}
       } else {
         for (const element of pageData) {
           if (
@@ -96,10 +101,13 @@ export class Cursor {
             element.renderCoordinate.endPage > pageNo
           ) {
             dataSetCurrent = element
+            cursorData = {}
             break
           }
         }
       }
+
+      console.log(11111111111111111111111111111)
       // 判断是否在表格内
       if (dataSetCurrent.elementLists[0].type == ElementType.TABLE) {
         // 筛选表格内容
@@ -131,42 +139,80 @@ export class Cursor {
           (tableElement.trArr[indexY][indexX].rowList[length - 1].renderCoordinate.startPage == pageNo &&
             tableElement.trArr[indexY][indexX].rowList[length - 1].renderCoordinate.endY < y)
         ) {
-          dataSetCurrent = tableElement.trArr[indexY][indexX].rowList[length - 1]
+          dataSetCurrent = {
+            ...tableElement.trArr[indexY][indexX].rowList[length - 1],
+            rowI: length - 1,
+          }
         } else {
-          for (const element of tableElement.trArr[indexY][indexX].rowList) {
+          console.log(222222222222222222222222222)
+          for (let tdRowI: number = 0; tdRowI < tableElement.trArr[indexY][indexX].rowList; tdRowI++) {
+            let tdElement: IRowList = tableElement.trArr[indexY][indexX].rowList[tdRowI]
             if (
-              (element.renderCoordinate.startPage == pageNo && element.renderCoordinate.endY >= y) ||
-              (element.renderCoordinate.endPage == pageNo && element.renderCoordinate.endY >= y) ||
-              element.renderCoordinate.endPage > pageNo
+              (tdElement.renderCoordinate.startPage == pageNo && tdElement.renderCoordinate.endY >= y) ||
+              (tdElement.renderCoordinate.endPage == pageNo && tdElement.renderCoordinate.endY >= y) ||
+              tdElement.renderCoordinate.endPage > pageNo
             ) {
-              dataSetCurrent = element
+              dataSetCurrent = {
+                ...tdElement,
+                rowI: tdRowI,
+              }
               break
             }
           }
         }
-        console.log('单元格位置:', dataSetCurrent)
-      } else {
-        console.log('本行数据:', dataSetCurrent)
-      }
-      let dataLocation = cursorPosStartX
-      curLoc.y = dataSetCurrent.renderCoordinate.endY
-      for (let index = 0; index < dataSetCurrent.elementList.length; index++) {
-        //
-        if (dataSetCurrent.elementList[index].value == '\n') {
-          curLoc.x = dataLocation
-          break
-        } else if (y > dataLocation + dataSetCurrent.elementList[index].metrics.width) {
-          dataLocation += dataSetCurrent.elementList[index].metrics.width
-        } else {
-          if (y > dataLocation + dataSetCurrent.elementList[index].metrics.width / 2) {
-            dataLocation += dataSetCurrent.elementList[index].metrics.width
-            curLoc.h = dataSetCurrent.elementList[index].metrics.height
-          } else if (index == 0) {
-          }
-          curLoc.x = dataLocation
-          break
+        console.log('表格元素的:', tableElement, '行：', indexY, '列', indexX, '单元格位置:', dataSetCurrent)
+
+        // 存放当前光标触发的相关信息
+        cursorData = {
+          tableId: tableElement.id,
+          colIndex: indexX,
+          rowIndex: indexY,
+        }
+
+        // 计算X轴的光标起点的位置
+        for (let c: number = 0; c < indexX; c++) {
+          cursorPosStartX += tableElement.cols[c]
         }
       }
+
+      // 鼠标按下的位置的情况：
+      //    X轴分为四种情况：
+      //       1、鼠标按下X轴的位置小于左侧的边界
+      //       2、鼠标按下X轴的位置大于绘制数据宽度，即:左侧边界值+绘制数据的宽度（右侧边界）
+      //       3、鼠标按下X轴的位置介于绘制数据宽度的范围内
+      //       4、鼠标按下X轴的位置大于了当地绘制数据的总宽度(数据未占满一行)，但小于整个纸张绘制的宽度
+      //    Y轴分为三种情况
+      //       1、当前页的第一行
+      //       2、当前页的最后一行
+      //       3、处于当前页的中间某一行
+      // 注意：
+      //    需要根据鼠标按下的位置情况，在根据以上X，Y轴不同的情况，定位找鼠标光标前后的元素
+
+      console.log(x, y, '计算的X的位置', cursorPosStartX, '存放鼠标的数据', cursorData, '行的数据', dataSetCurrent)
+      curLoc.y = dataSetCurrent.renderCoordinate.endY - curLoc.h
+      curLoc.x = cursorPosStartX
+
+      // let dataLocation = cursorPosStartX
+      // curLoc.y = dataSetCurrent.renderCoordinate.endY
+      // for (let index = 0; index < dataSetCurrent.elementList.length; index++) {
+      //   //
+      //   if (dataSetCurrent.elementList[index].value == '\n') {
+      //     curLoc.x = dataLocation
+      //     break
+      //   } else if (y > dataLocation + dataSetCurrent.elementList[index].metrics.width) {
+      //     dataLocation += dataSetCurrent.elementList[index].metrics.width
+      //   } else {
+      //     if (y > dataLocation + dataSetCurrent.elementList[index].metrics.width / 2) {
+      //       dataLocation += dataSetCurrent.elementList[index].metrics.width
+      //       curLoc.h = dataSetCurrent.elementList[index].metrics.height
+      //     } else if (index == 0) {
+      //     }
+      //     curLoc.x = dataLocation
+      //     break
+      //   }
+      // }
+
+      return curLoc
     }
     // 鼠标光标需要精准到每个具体元素
     // if (!!evtType) {

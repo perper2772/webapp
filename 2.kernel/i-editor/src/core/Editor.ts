@@ -3,11 +3,11 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-04 16:51:51
+ * @LastEditTime: 2025-03-06 10:53:12
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
-import { IEditorConfig, IEditorOption } from '../interface/IEditor'
+import { IEditorConfig, IEditorOption, ICursorRecordData } from '../interface/IEditor'
 import { IElement, IElementList, IRowList } from '../interface/IElementList'
 import { IDrawOption } from '../interface/IDraw'
 
@@ -46,6 +46,7 @@ export default class Editor {
   private computedRowList: ComputeRowList
   private position: Position
   private computePage: ComputePage
+  private cursorRecordData: ICursorRecordData
 
   private drawBody: DrawBody
   private drawHeadFooter: DrawHeadFooter
@@ -87,6 +88,7 @@ export default class Editor {
     this.computedRowList = new ComputeRowList(this) // 计算每一行的数据
     this.position = new Position(this) // 获取相关绘制的位置信息
     this.computePage = new ComputePage(this) // 计算有多少页
+    this.cursorRecordData = {}
 
     this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
     this.createCanvas(0) // 创建第一个画布
@@ -102,6 +104,7 @@ export default class Editor {
     this.keydown.register() // 注册键盘事件
     this.drawCoordX = 0
     this.presentX = 0
+
     // 开始渲染
     this.render({
       isInit: true,
@@ -197,6 +200,10 @@ export default class Editor {
   public getCursor(): Cursor {
     return this.cursor
   }
+  // 触发光标位置的信息
+  public getcursorRecordData(): ICursorRecordData {
+    return this.cursorRecordData
+  }
   // 当前可操作编辑的区域
   public getEditorZone(): string {
     return this.editorZone
@@ -209,6 +216,9 @@ export default class Editor {
   /**
    * 设置画布的数据和配置
    * */
+  public setcursorRecordData(val: ICursorRecordData) {
+    this.cursorRecordData = val
+  }
   //主体容器宽度需跟随纸张宽度
   public setEdtiorParentNodeStyle() {
     let width: number = this.getSize().getWidth(),
