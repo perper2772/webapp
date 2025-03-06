@@ -69,6 +69,9 @@
   <el-form-item label="步长" v-if="hasKey('step')">
     <el-input-number v-model.number="module.options.step" :min="0" />
   </el-form-item>
+  <el-form-item label="精度" v-if="hasKey('precision')">
+    <el-input-number v-model.number="module.options.precision" :min="0" />
+  </el-form-item>
 
   <!-- <el-form-item label="前缀" v-if="hasKey('prefix')">
     <el-input v-model="module.options.prefix" />

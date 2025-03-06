@@ -87,6 +87,7 @@
         <slot name="operate" v-bind="scope"></slot>
       </template>
     </el-table-column>
+    <slot></slot>
   </el-table>
 </template>
 

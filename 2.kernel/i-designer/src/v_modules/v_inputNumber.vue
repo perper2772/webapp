@@ -8,6 +8,7 @@
     :min="module.options.min"
     :controls="module.options.controls"
     :disabled="module.options.disabled"
+    :precision="module.options.precision"
     @focus="focus"
     @change="change"
     @blur="blur"
