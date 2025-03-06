@@ -255,6 +255,7 @@ export const basicComponents = [
       min: 0,
       max: 100,
       step: 1,
+      precision: 0,
       controls: true,
       disabled: false,
       readonly: false,
