@@ -121,9 +121,11 @@
             list[index].form = formatModel(list[index].list)
           } else {
             //   // 将默认值赋给formModel
-            //   // 将默认值赋给配置对象
-            // list[index].options.defaultValue = formModel.value[model] || list[index].options.defaultValue
-            formModel.value[model] = list[index].options.defaultValue
+            //   // 将默认值赋给配置对象      优先使用表单传入的数据，如果没有则使用配置对象中的默认值
+
+            if (!formModel.value.hasOwnProperty(model)) {
+              formModel.value[model] = list[index].options.defaultValue
+            }
 
             if (list[index].options.rules) {
               state.rules[model] = [] as any

@@ -1,8 +1,8 @@
 <template>
   <v-main>
     <template v-slot="{ tableHeight }">
-      <div id="displayGenerate">
-        <generateForm ref="generateFormRef" v-model="valueForm" :data="state.formConfig" style="flex: 1" />
+      <div id="displayGenerate" :style="{ flex: 1, height: tableHeight + 'px', overflow: 'auto' }">
+        <generateForm ref="generateFormRef" v-model="valueForm" :data="state.formConfig" />
       </div>
     </template>
     <template #pageFooter v-if="saveBtn || printBtn || printPdfBtn || state.formConfig.config.bts?.length > 0">
@@ -26,7 +26,7 @@
 </template>
 
 <script setup>
-  import { reactive, ref, getCurrentInstance, computed } from 'vue'
+  import { reactive, ref, getCurrentInstance, computed, watch } from 'vue'
   import generateForm from '../design/generateForm.vue'
   import { VMain } from '@e-hit/shared--modules'
 
@@ -108,7 +108,7 @@
     },
   })
 
-  const queryById = () => {
+  const fecthFormConfig = () => {
     if (!props.formId) {
       state.formConfig = props.formConfig
       return
@@ -133,8 +133,13 @@
         state.viewRemoveLoading = false
       })
   }
-
-  queryById()
+  watch(
+    () => props.formId,
+    (val) => {
+      fecthFormConfig()
+    }
+  )
+  fecthFormConfig()
 
   const generateFormConfig = (data) => {
     const list = {
@@ -223,6 +228,7 @@
   }
 
   defineExpose({
+    fecthFormConfig,
     validate,
   })
 </script>
