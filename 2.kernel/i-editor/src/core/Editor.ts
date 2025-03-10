@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-03-10 11:07:54
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-03-10 15:35:20
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -23,6 +23,7 @@ import { Draw } from './draw/Draw'
 
 import { Cursor } from './cursor/Cursor'
 import { DeleteData } from './update/DeleteData'
+import { InsertNewData } from './update/InsertNewData'
 
 import { ConvertToCanvasData } from './convert/ConvertToCanvasData'
 import { CanvasEvent } from './event/CanvasEvent'
@@ -55,6 +56,7 @@ export default class Editor {
 
   private cursor: Cursor
   private deleteData: DeleteData
+  private insertNewData: InsertNewData
 
   private keydown: Keydown
   private canvasEvent: CanvasEvent
@@ -103,6 +105,8 @@ export default class Editor {
     this.keydown = new Keydown(this) // 初始化keydown按键监听事件
     this.cursor = new Cursor(this, this.canvasEvent) // 光标位置以及事件
     this.deleteData = new DeleteData(this) // 删除的元素
+    this.insertNewData = new InsertNewData(this) // 插入新的元素
+
     this.canvasEvent.register() // 注册canvas画布事件
     this.keydown.register() // 注册键盘事件
     this.drawCoordX = 0
@@ -167,6 +171,12 @@ export default class Editor {
   // 计算的一些位置信息
   public getPosition(): Position {
     return this.position
+  }
+  /**
+   * 返回插入新元素方法
+   */
+  public getInsertNewData(): InsertNewData {
+    return this.insertNewData
   }
   // 计算页
   public getComputePage(): ComputePage {
