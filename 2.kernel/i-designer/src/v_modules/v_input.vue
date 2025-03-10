@@ -1,7 +1,7 @@
 <template>
   <el-input
     v-model="model[module.model]"
-    :type="module.type"
+    :type="module.options.type"
     :placeholder="module.options.placeholder"
     :style="{ width: module.options.width, ...styles }"
     :maxlength="parseInt(module.options.maxlength)"

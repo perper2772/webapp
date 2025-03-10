@@ -11,7 +11,7 @@
         <template #dropdown>
           <el-dropdown-menu>
             <el-dropdown-item
-              v-for="item in module.options.eventList"
+              v-for="item in eventlists"
               :key="item.type"
               :command="item"
               :disabled="state.settconfig.filter((it) => it.type === item.type).length > 0"
@@ -73,6 +73,7 @@
 <script setup>
   import { reactive, computed, getCurrentInstance } from 'vue'
   import SvgIcon from './SvgIcon.vue'
+  import { eventList } from '../config'
 
   const { proxy } = getCurrentInstance()
   const _this = proxy
@@ -108,6 +109,9 @@
     loading: false,
     settconfig: [],
   })
+
+  // 配置的组件对应事件
+  const eventlists = eventList[props.module.type] || []
 
   // 业务操作
   const onSaveM = function (data) {

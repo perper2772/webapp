@@ -1,5 +1,4 @@
 <template>
-  <!-- <CodeEditor :modelValue="module.options.event[item]" language="json"  style='height: 150px'/> -->
   <el-form-item label="字段标识" v-if="exclude('grid,position')">
     <el-input v-model="module.model" />
   </el-form-item>
@@ -9,30 +8,31 @@
   </el-form-item>
 
   <el-form-item label="标题宽度" v-if="exclude('grid,position')">
-    <el-input v-model="module.options.labelWidth" />
+    <el-input-number v-model="module.options.labelWidth" :min="0" :precision="0" />
   </el-form-item>
 
-  <el-form-item label="宽度" v-if="hasKey('width')">
+  <el-form-item label="宽度" v-if="exclude('grid,position')">
     <el-input v-model="module.options.width" />
   </el-form-item>
 
-  <el-form-item label="占位内容" v-if="hasKey('placeholder')">
+  <el-form-item label="占位内容" v-if="include('v_input,v_text,v_radioGroup,v_checkboxGroup,v_select,v_rate,v_switch,v_slider')">
     <el-input v-model="module.options.placeholder" />
   </el-form-item>
 
-  <el-form-item label="默认内容" v-if="include('input,textarea,text,password,radio,checkbox,select,rate,switch,slider')">
-    <el-input v-if="include('input,text,password')" v-model="module.options.defaultValue" />
-
-    <el-input type="textarea" v-if="include('textarea')" v-model="module.options.defaultValue" />
+  <el-form-item
+    label="默认内容"
+    v-if="include('v_input,textarea,v_text,v_radioGroup,v_checkboxGroup,v_select,v_rate,v_switch,v_slider')"
+  >
+    <el-input type="textarea" v-if="include('v_input,v_text')" v-model="module.options.defaultValue" />
 
     <el-rate
-      v-if="module.type === 'rate'"
+      v-if="module.type === 'v_rate'"
       v-model="module.options.defaultValue"
       :max="module.options.max"
       :allowHalf="module.options.allowHalf"
     />
-    <el-switch v-if="module.type === 'switch'" v-model="module.options.defaultValue" />
-    <template v-if="module.type === 'slider'">
+    <el-switch v-if="module.type === 'v_switch'" v-model="module.options.defaultValue" />
+    <template v-if="module.type === 'v_slider'">
       <el-input-number v-if="!module.options.range" v-model.number="module.options.defaultValue" />
       <template v-if="module.options.range">
         <el-input-number v-model.number="module.options.defaultValue[0]" :max="module.options.max" />
@@ -41,22 +41,22 @@
     </template>
   </el-form-item>
 
-  <el-form-item label="最大长度" v-if="include('input,textarea,password')">
+  <el-form-item label="最大长度" v-if="include('v_input,textarea,password')">
     <el-input v-model.number="module.options.maxlength" />
   </el-form-item>
 
-  <el-form-item label="最大值" v-if="include('number,slider,rate')">
+  <el-form-item label="最大值" v-if="include('v_inputNumber,v_slider,v_rate')">
     <el-input-number v-model.number="module.options.max" />
   </el-form-item>
 
-  <el-form-item label="最小值" v-if="include('number,slider')">
+  <el-form-item label="最小值" v-if="include('v_inputNumber,v_slider')">
     <el-input-number v-model.number="module.options.min" />
   </el-form-item>
 
-  <el-form-item label="步长" v-if="include('number,slider')">
+  <el-form-item label="步长" v-if="include('v_inputNumber,v_slider')">
     <el-input-number v-model.number="module.options.step" :min="0" />
   </el-form-item>
-  <el-form-item label="精度" v-if="include('number')">
+  <el-form-item label="精度" v-if="include('v_inputNumber')">
     <el-input-number v-model.number="module.options.precision" :min="0" />
   </el-form-item>
 
@@ -68,19 +68,19 @@
     <el-input v-model="module.options.suffix" />
   </el-form-item> -->
 
-  <el-form-item label="前置标签" v-if="include('password,input')">
+  <el-form-item label="前置标签" v-if="include('password,v_input')">
     <el-input v-model="module.options.prepend" />
   </el-form-item>
 
-  <el-form-item label="后置标签" v-if="include('password,input')">
+  <el-form-item label="后置标签" v-if="include('password,v_input')">
     <el-input v-model="module.options.append" />
   </el-form-item>
 
-  <el-form-item label="选中时的内容" v-if="hasKey('activeText')">
+  <el-form-item label="选中时的内容" v-if="include('v_switch')">
     <el-input v-model="module.options.activeText" />
   </el-form-item>
 
-  <el-form-item label="非选中时的内容" v-if="hasKey('inactiveText')">
+  <el-form-item label="非选中时的内容" v-if="include('v_switch')">
     <el-input v-model="module.options.inactiveText" />
   </el-form-item>
 
@@ -88,12 +88,8 @@
     <el-switch v-model="module.options.editable" />
   </el-form-item>
 
-  <el-form-item label="范围选择" v-if="hasKey('range')">
+  <el-form-item label="范围选择" v-if="include('v_slider')">
     <el-switch v-model="module.options.range" @change="handleSliderModeChange" />
-  </el-form-item>
-
-  <el-form-item label="是否显示切换按钮" v-if="hasKey('showPassword')">
-    <el-switch v-model="module.options.showPassword" />
   </el-form-item>
 
   <el-form-item label="是否显示字数" v-if="hasKey('showWordLimit')">
@@ -112,29 +108,29 @@
     <el-switch v-model="module.options.allowHalf" />
   </el-form-item>
 
-  <el-form-item label="布局方式" v-if="hasKey('inline')">
+  <el-form-item label="布局方式" v-if="include('v_checkboxGroup')">
     <el-radio-group v-model="module.options.inline">
       <el-radio-button :value="true">行内</el-radio-button>
       <el-radio-button :value="false">块级</el-radio-button>
     </el-radio-group>
   </el-form-item>
 
-  <el-form-item label="单选框选项排列方向" v-if="hasKey('layoutDirection')">
+  <el-form-item label="单选框选项排列方向" v-if="include('v_radioGroup')">
     <el-radio-group v-model="module.options.layoutDirection">
       <el-radio label="horizontal">横向排列</el-radio>
       <el-radio label="vertical">纵向排列</el-radio>
     </el-radio-group>
   </el-form-item>
 
-  <el-form-item label="是否多选" v-if="include('select,img-upload')">
+  <el-form-item label="是否多选" v-if="include('v_select,v_upload')">
     <el-switch v-model="module.options.multiple" @change="handleSelectModeChange" />
   </el-form-item>
 
-  <el-form-item label="是否可搜索" v-if="include('select, cascader')">
+  <el-form-item label="是否可搜索" v-if="include('v_select,v_cascader')">
     <el-switch v-model="module.options.filterable" />
   </el-form-item>
 
-  <el-form-item label="是否显示标签" v-if="include('radio, checkbox, select')">
+  <el-form-item label="是否显示标签" v-if="include('v_radioGroup, v_checkboxGroup, v_select')">
     <el-switch v-model="module.options.showLabel" />
   </el-form-item>
 
@@ -173,22 +169,6 @@
       })
       const clickLine = (row) => {
         state.eventName = row.type
-      }
-      const haveBeenUsed = computed(() => {
-        let adc: Record<string, any>[] = []
-        if (_this.module.options.eventList) {
-          Object.keys(_this.module.options.event).forEach((item) => {
-            adc.push({ type: item, function: _this.module.options.event[item] })
-          })
-        }
-        return adc
-      })
-      const addEvent = (name) => {
-        if (_this.module.options.eventList) {
-          if (!_this.module.options.event[name]) {
-            _this.module.options.event[name] = ''
-          }
-        }
       }
 
       const customStyle = computed({
@@ -237,9 +217,7 @@
       }
 
       return {
-        haveBeenUsed,
         clickLine,
-        addEvent,
         hasKey,
         handleSelectModeChange,
         handleSliderModeChange,

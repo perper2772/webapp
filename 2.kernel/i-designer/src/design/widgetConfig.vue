@@ -2,7 +2,17 @@
   <el-form label-position="top" v-if="data" :key="data.key">
     <el-collapse v-model="baseolapse">
       <el-collapse-item title="基础配置" name="base">
+        <template #title>
+          <h3> 基础配置</h3>
+        </template>
         <basicConfig :module="select" />
+      </el-collapse-item>
+      <el-collapse-item title="组件配置" name="customConfig">
+        <template #title>
+          <h3> 组件配置</h3>
+        </template>
+        <!--  自定义配置项  -->
+        <component :is="component" :module="select" v-if="exclude('grid,position')"></component>
       </el-collapse-item>
     </el-collapse>
 
@@ -100,19 +110,24 @@
       </el-form-item>
     </template>
 
-    <!--  自定义配置项  -->
-    <component :is="component" :module="select" v-if="data.type !== 'grid' && data.type !== 'position'"></component>
-
     <advancedConfig :module="select" :list="list" />
 
     <widgetOptionsConfig v-if="hasKey('options') && data.type !== 'v_combogrid'" :module="select" />
 
-    <eventList v-if="hasKey('eventList') && data.type !== 'v_dialogue'" :module="select" />
+    <eventList v-if="exclude('grid,position')" :module="select" />
 
-    <template v-if="data.type !== 'grid' && data.type !== 'position'">
-      <el-form-item label="操作属性" v-if="hasKey('rules') || hasKey('readonly') || hasKey('disabled') || hasKey('allowClear')">
-        <el-checkbox v-if="hasKey('rules')" v-model="data.options.rules.required">必填</el-checkbox>
-        <el-checkbox v-if="hasKey('readonly')" v-model="data.options.readonly">只读</el-checkbox>
+    <template v-if="exclude('grid,position')">
+      <el-form-item label="操作属性" v-if="include('v_input')">
+        <el-checkbox
+          v-if="include('input,number,radio,checkbox,v_switch,v_select,textarea,v_timePicker,v_datePicker,v_combogrid')"
+          v-model="data.options.rules.required"
+          >必填</el-checkbox
+        >
+        <el-checkbox
+          v-if="include('input,number,radio,checkbox,v_switch,v_select,textarea,v_timePicker,v_datePicker,v_combogrid,v_button')"
+          v-model="data.options.rules.disabled"
+          >禁用</el-checkbox
+        >
         <el-checkbox v-if="hasKey('disabled')" v-model="data.options.disabled">禁用</el-checkbox>
         <el-checkbox v-if="hasKey('clearable')" v-model="data.options.clearable">清除</el-checkbox>
       </el-form-item>
@@ -202,7 +217,7 @@
       const data = ref<any>(props.select)
 
       const baseCrap = reactive({
-        baseolapse: 'base',
+        baseolapse: ['base', 'customConfig'],
       })
       // 配置文件
       const ModulesConfig: any = inject('ModulesConfig')

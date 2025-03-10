@@ -35,7 +35,7 @@
       <el-button type="primary" @click="handleInparameterOption">添加入参</el-button>
     </template>
     <template v-else>
-      <template v-if="module.type === 'radio' || (module.type === 'select' && !module.options.multiple)">
+      <template v-if="module.type === 'v_radioGroup' || (module.type === 'v_select' && !module.options.multiple)">
         <el-radio-group v-model="module.options.defaultValue" style="margin-top: 8px">
           <Draggable
             tag="ul"
@@ -61,7 +61,7 @@
         </el-radio-group>
       </template>
 
-      <template v-if="module.type === 'checkbox' || (module.type === 'select' && module.options.multiple)">
+      <template v-if="module.type === 'v_checkboxGroup' || (module.type === 'v_select' && module.options.multiple)">
         <el-checkbox-group v-model="module.options.defaultValue" style="margin-top: 8px">
           <Draggable
             tag="ul"
