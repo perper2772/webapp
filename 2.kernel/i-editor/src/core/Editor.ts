@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-10 15:35:20
+ * @LastEditTime: 2025-03-10 16:06:39
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -236,7 +236,6 @@ export default class Editor {
   }
   //设置光标定位的元素相关信息
   public setcursorRecordData(val: ICursorRecordData) {
-    console.log(22222, val)
     this.cursorRecordData = val
   }
   //主体容器宽度需跟随纸张宽度
@@ -275,7 +274,38 @@ export default class Editor {
     }
   }
   /**
+   * 清空画布内容
+   * @param pageNo 页码
+   * */
+  public clearPage(pageNo?: number) {
+    let canvasPage: NodeListOf<HTMLCanvasElement> = this.getContainer().querySelectorAll('canvas'),
+      pageNum: number = !!pageNo ? pageNo : this.getPageNo(),
+      nextPageNo: number = pageNum + 1,
+      clearPageNum: number = 2
+
+    // 判断下一个存不存在, 默认是存在的， 不存在设置为-1
+    if (!(!!canvasPage && !!canvasPage.length && canvasPage.length >= nextPageNo)) {
+      nextPageNo = -1
+      clearPageNum = 1
+    }
+
+    // 清除需要清除的画布
+    for (let n: number = 0; n < clearPageNum; n++) {
+      let ctx: CanvasRenderingContext2D = this.ctxCanvasList[pageNum + n],
+        pageDom: HTMLCanvasElement = this.pageCanvasList[pageNum + n]
+      if (ctx) ctx.clearRect(0, 0, Math.max(pageDom.width, this.size.getWidth()), Math.max(pageDom.height, this.size.getHeight()))
+    }
+
+    // 移除多余页面
+    if (canvasPage.length > nextPageNo) {
+      for (let p: number = nextPageNo + 1; p < canvasPage.length; p++) {
+        canvasPage[p].remove()
+      }
+    }
+  }
+  /**
    * 创建cnavas画布
+   * @param pageNo 页码
    */
   public createCanvas(pageNo: number) {
     const size: Size = this.getSize(),
@@ -383,6 +413,9 @@ export default class Editor {
       }
       // this.createCanvas()
     }
+
+    // 清除或者删除多余的画布
+    if (!isInit) this.clearPage()
 
     // 绘制页面
     this.drawPage()

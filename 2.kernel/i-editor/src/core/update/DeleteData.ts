@@ -44,14 +44,15 @@ export class DeleteData {
             ...cursorElement,
             prevElId: elementArr[i - 1].id,
           })
+          elementArr.splice(i, 1) // 删除元素
         }
         if (evtType === EventType.DELETE) {
           editor.setcursorRecordData({
             ...cursorElement,
             nxetElId: elementArr[i + 1].id,
           })
+          elementArr.splice(i + 1, 1) // 删除元素
         }
-        elementArr.splice(i, 1) // 删除元素
         break
       }
     }
