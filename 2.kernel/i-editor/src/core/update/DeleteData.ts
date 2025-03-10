@@ -2,15 +2,16 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-17 16:43:48
- * @FilePath: \webapp\2.kernel\i-editor\src\core\update\deleteData.ts
+ * @LastEditors: actor
+ * @LastEditTime: 2025-03-10 11:42:59
+ * @FilePath: \webapp\2.kernel\i-editor\src\core\update\DeleteData.ts
  * @Description: 删除旧的元素
  */
 import Editor from '../Editor'
 import { IElement, IElementList } from '../../interface/IElementList'
 import { EventType } from '../../dataset/enum/EventType'
 import { CONTROL_SYMBOL } from '../../dataset/constant/Common'
+import { ICursorRecordData } from '../../interface/IEditor'
 // import { generateRandomString } from '../../utils/generateMixed'
 // import { excludeAttrFn } from '../../utils/index'
 // import { fi } from 'element-plus/es/locale'
@@ -24,20 +25,26 @@ export class DeleteData {
   /**
    * 删除查找要删除的元素
    */
-  public deleteElementArr(deleteElement: IElement, evtType: string) {
+  public deleteElementArr(deleteElId: string, evtType: string) {
     let editor: Editor = this.editor,
       editorZone: string = editor.getEditorZone(),
       elementList: IElementList = editor.getElementList(),
       elementArr: IElement[] = elementList[editorZone].elementList!,
-      cursorElement: IElement[] = editor.getCursorElement()
+      cursorElement: ICursorRecordData = editor.getcursorRecordData()
 
     for (let i = elementArr.length - 1; i >= 0; i--) {
-      if (elementArr[i].id === deleteElement.id) {
+      if (elementArr[i].id === deleteElId) {
         if (evtType == EventType.BACK_SPACE) {
-          editor.setCursorElement([elementArr[i - 1], cursorElement[1]])
+          editor.setcursorRecordData({
+            ...cursorElement,
+            prevElId: elementArr[i - 1].id,
+          })
         }
         if (evtType === EventType.DELETE) {
-          editor.setCursorElement([cursorElement[0], elementArr[i + 1]])
+          editor.setcursorRecordData({
+            ...cursorElement,
+            nxetElId: elementArr[i + 1].id,
+          })
         }
         elementArr.splice(i, 1) // 删除元素
         break
@@ -71,27 +78,33 @@ export class DeleteData {
    */
   public deleteOldData(evtType: string) {
     let editor: Editor = this.editor,
-      cursorElement: IElement[] = editor.getCursorElement()
+      cursorElement: ICursorRecordData = editor.getcursorRecordData()
+
+    console.log(8888, cursorElement)
 
     // 向前删除数据 或 向后删除数据
     if (evtType == EventType.BACK_SPACE || evtType === EventType.DELETE) {
-      let index: number = evtType == EventType.BACK_SPACE ? 0 : 1
-      if (!!cursorElement[index] && typeof cursorElement[index] == 'object' && Object.keys(cursorElement[index]).length > 0) {
-        this.deleteElementArr(cursorElement[index], evtType)
-        if (
-          cursorElement[index].value === CONTROL_SYMBOL.CONTROL_TYPE_1[1] ||
-          cursorElement[index].value === CONTROL_SYMBOL.CONTROL_TYPE_2[1]
-        ) {
-          //删除时 遇到 }] 时，需要删除对应的 {[
-        } else if (
-          cursorElement[index].value === CONTROL_SYMBOL.CONTROL_TYPE_1[0] ||
-          cursorElement[index].value === CONTROL_SYMBOL.CONTROL_TYPE_2[0]
-        ) {
-          //删除时 遇到 {[ 时，需要删除对应的 ]}
-        }
-      } else {
-        return
+      if (!!cursorElement && typeof cursorElement == 'object' && Object.keys(cursorElement).length > 0) {
+        let rermovwElId: string | undefined = EventType.BACK_SPACE ? cursorElement.prevElId : cursorElement.nxetElId
+        this.deleteElementArr(rermovwElId, evtType)
       }
+      // let index: number = evtType == EventType.BACK_SPACE ? 0 : 1
+      // if (!!cursorElement[index] && typeof cursorElement[index] == 'object' && Object.keys(cursorElement[index]).length > 0) {
+      //   this.deleteElementArr(cursorElement[index], evtType)
+      //   if (
+      //     cursorElement[index].value === CONTROL_SYMBOL.CONTROL_TYPE_1[1] ||
+      //     cursorElement[index].value === CONTROL_SYMBOL.CONTROL_TYPE_2[1]
+      //   ) {
+      //     //删除时 遇到 }] 时，需要删除对应的 {[
+      //   } else if (
+      //     cursorElement[index].value === CONTROL_SYMBOL.CONTROL_TYPE_1[0] ||
+      //     cursorElement[index].value === CONTROL_SYMBOL.CONTROL_TYPE_2[0]
+      //   ) {
+      //     //删除时 遇到 {[ 时，需要删除对应的 ]}
+      //   }
+      // } else {
+      //   return
+      // }
     }
   }
 }

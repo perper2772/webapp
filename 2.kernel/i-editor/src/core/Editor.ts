@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-06 10:53:12
+ * @LastEditTime: 2025-03-10 11:07:54
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -22,6 +22,7 @@ import { DrawHeadFooter } from './draw/DrawHeadFooter'
 import { Draw } from './draw/Draw'
 
 import { Cursor } from './cursor/Cursor'
+import { DeleteData } from './update/DeleteData'
 
 import { ConvertToCanvasData } from './convert/ConvertToCanvasData'
 import { CanvasEvent } from './event/CanvasEvent'
@@ -53,6 +54,7 @@ export default class Editor {
   private draw: Draw
 
   private cursor: Cursor
+  private deleteData: DeleteData
 
   private keydown: Keydown
   private canvasEvent: CanvasEvent
@@ -100,6 +102,7 @@ export default class Editor {
     this.canvasEvent = new CanvasEvent(this) // 初始化canvas画布事件
     this.keydown = new Keydown(this) // 初始化keydown按键监听事件
     this.cursor = new Cursor(this, this.canvasEvent) // 光标位置以及事件
+    this.deleteData = new DeleteData(this) // 删除的元素
     this.canvasEvent.register() // 注册canvas画布事件
     this.keydown.register() // 注册键盘事件
     this.drawCoordX = 0
@@ -208,15 +211,22 @@ export default class Editor {
   public getEditorZone(): string {
     return this.editorZone
   }
-  // 设置页码
-  public setPageNo(val: number) {
-    this.pageNo = val
+
+  // 删除元素方法
+  public getDeleteData(): DeleteData {
+    return this.deleteData
   }
 
   /**
    * 设置画布的数据和配置
    * */
+  // 设置页码
+  public setPageNo(val: number) {
+    this.pageNo = val
+  }
+  //设置光标定位的元素相关信息
   public setcursorRecordData(val: ICursorRecordData) {
+    console.log(22222, val)
     this.cursorRecordData = val
   }
   //主体容器宽度需跟随纸张宽度
