@@ -86,6 +86,12 @@
     <el-input v-model="module.options.append" />
   </el-form-item>
 
+  <el-form-item label="后置标签取消边框" v-if="hasKey('appendStyle')">
+    <el-switch v-model="module.options.appendStyle.noBackground" />
+  </el-form-item>
+  <el-form-item label="横线样式" v-if="module.type === 'input'">
+    <el-switch v-model="module.options.lineStyle.showLine" />
+  </el-form-item>
   <el-form-item label="选中时的内容" v-if="hasKey('activeText')">
     <el-input v-model="module.options.activeText" />
   </el-form-item>

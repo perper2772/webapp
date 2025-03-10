@@ -1,5 +1,7 @@
 <template>
-  <span @click="clickEvt" :style="{ width: module.options.width, ...styles }">{{ model[module.model] }}</span>
+  <span @click="clickEvt" :style="{ width: module.options.width, ...styles }"
+    >{{ model[module.model] }}{{ module.options.showColon ? ':' : '' }}</span
+  >
 </template>
 
 <script>

@@ -179,6 +179,12 @@ export const basicComponents = [
       size: 'default',
       labelWidth: '',
       style: '',
+      lineStyle: {
+        showLine: false, // 新增横线样式开关
+      },
+      appendStyle: {
+        noBackground: false, // 新增无背景配置
+      },
       eventList: [
         { type: 'focus', function: '', params: 'event, api' },
         { type: 'change', function: '', params: '' },
@@ -639,6 +645,34 @@ export const basicComponents = [
       },
       event: {},
       eventList: [{ type: 'click', params: '' }],
+    },
+  },
+  {
+    label: '树形组件',
+    type: 'v_tree',
+    // icon: 'el#FolderOpened',
+    modulePath: 'v_tree.vue',
+    options: {
+      data: [
+        //   {labelName:'新标签页',children:[],id:1}
+      ],
+      defaultProps: {
+        children: 'children',
+        label: 'labelName',
+      },
+      nodeKey: 'id',
+      exkeys: [],
+      ckkeys: [],
+      height: '400px',
+      width: '200px',
+      // style: {
+      //   height: '400px',
+      //   width: '200px',
+      // },
+      // treeStyle:{
+      //   height: '100px',
+      //   width: '50px',
+      // }
     },
   },
 ]
