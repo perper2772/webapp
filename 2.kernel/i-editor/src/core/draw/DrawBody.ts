@@ -167,7 +167,7 @@ export class DrawBody {
           //计算之前占用宽度
           for (let index = 0; index < rowList.cols.length; index++) {
             if (index < b + col) {
-              renderWidths += rowList.cols[index] //
+              renderWidths += rowList.cols[index]
             } else {
               break
             }

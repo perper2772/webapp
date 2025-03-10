@@ -312,6 +312,9 @@ export class Cursor {
 
         // 存放鼠标的数据
         this.editor.setcursorRecordData(cursorData)
+
+        // 存放当前触发的页数
+        this.editor.setPageNo(pageNumber)
       }
 
       console.log('存放鼠标的数据', cursorData)
