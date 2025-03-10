@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-03-07 17:51:03
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-03-10 09:37:50
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -79,8 +79,8 @@ export class Cursor {
       for (let rowI: number = 0; rowI < rowList.length; rowI++) {
         let element: IRowList = rowList[rowI]
         if (
-          element.renderCoordinate.startPage == pageNo ||
-          (element.renderCoordinate.endPage >= pageNo && element.renderCoordinate.startPage < pageNo)
+          (element.renderCoordinate.startPage == pageNo && element.height !== 0) ||
+          (element.renderCoordinate.endPage >= pageNo && element.renderCoordinate.startPage < pageNo && element.height !== 0)
         ) {
           pageData.push({
             ...element,
@@ -95,6 +95,12 @@ export class Cursor {
       if (pageData.length == 1) {
         dataSetCurrent = pageData[0]
         cursorData = {}
+      } else if (
+        pageData[pageData.length - 1].renderCoordinate.endPage == pageNo &&
+        pageData[pageData.length - 1].renderCoordinate.endY < y
+      ) {
+        // 判断点击的是不是最后一行或者  空白区域
+        dataSetCurrent = pageData[pageData.length - 1]
       } else {
         for (const element of pageData) {
           if (
@@ -313,6 +319,43 @@ export class Cursor {
       console.log('当前行的数据', dataSetCurrent)
 
       return curLoc
+      //李开浪计算鼠标坐标
+      // curLoc.x = cursorPosStartX
+      // if (dataSetCurrent.renderCoordinate.endPage < curLoc.page || dataSetCurrent.renderCoordinate.endY < y) {
+      //   //点击空白区域
+      //   //放置在数据最后面，如果遇到换行符，放置在换行符前面，不计算换行符
+      //   curLoc.x = dataSetCurrent.elementList.reduce(
+      //     (acc: any, currVal: any) => (currVal.value == '\n' ? acc : acc + currVal.metrics.width),
+      //     curLoc.x
+      //   )
+      //   curLoc.h = dataSetCurrent.elementList[dataSetCurrent.elementList.length - 1].metrics.height + (dataSetCurrent.ascent!)
+      // } else {
+      //   for (let index = 0; index < dataSetCurrent.elementList.length; index++) {
+      //     if (dataSetCurrent.elementList[index].value == '\n') {
+      //       curLoc.h = dataSetCurrent.elementList[index].metrics.height + (dataSetCurrent.ascent! )
+      //       //遇换行符，放换行符最前面
+      //       break
+      //     } else if (x > curLoc.x + dataSetCurrent.elementList[index].metrics.width) {
+      //       //累加宽度
+      //       curLoc.x += dataSetCurrent.elementList[index].metrics.width
+      //     } else {
+      //       if (x > curLoc.x + dataSetCurrent.elementList[index].metrics.width / 2) {
+      //         //累加宽度，需要判断该文字是否超过一半，超过一半，换到文字后面
+      //         curLoc.x += dataSetCurrent.elementList[index].metrics.width
+      //         curLoc.h = dataSetCurrent.elementList[index].metrics.height + (dataSetCurrent.ascent!)
+      //       } else {
+      //         if (index == 0) {
+      //           curLoc.h = dataSetCurrent.elementList[index].metrics.height + (dataSetCurrent.ascent!)
+      //         } else {
+      //           curLoc.h = dataSetCurrent.elementList[index - 1].metrics.height + (dataSetCurrent.ascent!)
+      //         }
+      //       }
+      //       break
+      //     }
+      //   }
+      // }
+      // curLoc.y = dataSetCurrent.renderCoordinate.endY - curLoc.h
+      // return curLoc
     }
     // 鼠标光标需要精准到每个具体元素
     // if (!!evtType) {
