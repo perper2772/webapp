@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-10 11:25:47
+ * @LastEditTime: 2025-03-10 11:32:12
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -311,7 +311,7 @@ export class Cursor {
         curLoc.x = cursorPosStartX
 
         // 存放鼠标的数据
-        this.editor.setcursorRecordData(curlocElData)
+        this.editor.setcursorRecordData(cursorData)
       }
 
       console.log('存放鼠标的数据', cursorData)
