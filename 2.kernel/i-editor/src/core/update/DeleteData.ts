@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-10 11:42:59
+ * @LastEditTime: 2025-03-10 12:39:49
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\DeleteData.ts
  * @Description: 删除旧的元素
  */
@@ -25,15 +25,20 @@ export class DeleteData {
   /**
    * 删除查找要删除的元素
    */
-  public deleteElementArr(deleteElId: string, evtType: string) {
+  public deleteElementArr(deleteElId: string | undefined, evtType: string, elementListData?: IElement[]) {
     let editor: Editor = this.editor,
       editorZone: string = editor.getEditorZone(),
       elementList: IElementList = editor.getElementList(),
-      elementArr: IElement[] = elementList[editorZone].elementList!,
+      elementArr: IElement[] =
+        !!elementListData && elementListData.length > 0 ? elementListData : elementList[editorZone].elementList!,
       cursorElement: ICursorRecordData = editor.getcursorRecordData()
 
     for (let i = elementArr.length - 1; i >= 0; i--) {
-      if (elementArr[i].id === deleteElId) {
+      // 判断是不是操作表格内的元素
+      if (!!cursorElement.tableId && cursorElement.tableId === elementArr[i].id) {
+        elementArr = elementArr[i].trArr[Number(cursorElement.rowIndex)][Number(cursorElement.colIndex)].elementList!
+        this.deleteElementArr(deleteElId, evtType, elementArr)
+      } else if (elementArr[i].id === deleteElId) {
         if (evtType == EventType.BACK_SPACE) {
           editor.setcursorRecordData({
             ...cursorElement,
@@ -79,8 +84,6 @@ export class DeleteData {
   public deleteOldData(evtType: string) {
     let editor: Editor = this.editor,
       cursorElement: ICursorRecordData = editor.getcursorRecordData()
-
-    console.log(8888, cursorElement)
 
     // 向前删除数据 或 向后删除数据
     if (evtType == EventType.BACK_SPACE || evtType === EventType.DELETE) {
