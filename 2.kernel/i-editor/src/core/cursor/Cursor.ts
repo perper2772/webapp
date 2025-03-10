@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-10 09:37:50
+ * @LastEditors: actor
+ * @LastEditTime: 2025-03-10 11:25:47
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -287,34 +287,34 @@ export class Cursor {
         dataSetCurrent.renderCoordinate.startPage > 0
           ? dataSetCurrent.renderCoordinate.startPage - 1
           : dataSetCurrent.renderCoordinate.startPage
-      for (let ItemKey in curlocElData) {
-        let itemEL: IElement = curlocElData[ItemKey],
-          elID: string | undefined = !!itemEL && Object.keys(itemEL).length > 0 ? itemEL.id : ''
-
+      if (!!curlocElData && Object.keys(curlocElData).length > 0) {
         // 保存鼠标元素前后的id
-        if (ItemKey == 'prevEl') cursorData.prevElId = elID
-        if (ItemKey == 'nxetEl') cursorData.nxetElId = elID
+        cursorData.prevElId = !!curlocElData.prevEl && Object.keys(curlocElData.prevEl).length > 0 ? curlocElData.prevEl.id : ''
+        cursorData.nxetElId = !!curlocElData.nxetEl && Object.keys(curlocElData.nxetEl).length > 0 ? curlocElData.nxetEl.id : ''
 
-        // 计算鼠标光标的高度
-        if (
-          !!itemEL &&
-          Object.keys(itemEL).length > 0 &&
-          itemEL.metrics?.height! > 0 &&
-          (!itemEL.type || itemEL.type != ElementType.TABLE)
-        ) {
-          curLoc.h = itemEL.metrics?.height! + 8
-          break
-        } else {
-          curLoc.h = defaultFontlineHeight! + 8
+        for (let ItemKey in curlocElData) {
+          let itemEL: IElement = curlocElData[ItemKey]
+          // 计算鼠标光标的高度
+          if (
+            !!itemEL &&
+            Object.keys(itemEL).length > 0 &&
+            itemEL.metrics?.height! > 0 &&
+            (!itemEL.type || itemEL.type != ElementType.TABLE)
+          ) {
+            curLoc.h = itemEL.metrics?.height! + 8
+            break
+          } else {
+            curLoc.h = defaultFontlineHeight! + 8
+          }
         }
+        curLoc.y = currentPaper!.height! * pageNumber + pageGap! * pageNumber + dataSetCurrent.renderCoordinate.endY - curLoc.h
+        curLoc.x = cursorPosStartX
+
+        // 存放鼠标的数据
+        this.editor.setcursorRecordData(curlocElData)
       }
-      curLoc.y = currentPaper!.height! * pageNumber + pageGap! * pageNumber + dataSetCurrent.renderCoordinate.endY - curLoc.h
-      curLoc.x = cursorPosStartX
 
-      // 存放鼠标的数据
-      this.editor.setcursorRecordData(cursorData)
-
-      console.log('存放鼠标的数据', cursorData, curlocElData)
+      console.log('存放鼠标的数据', cursorData)
       console.log('鼠标的位置', curLoc)
       console.log('当前行的数据', dataSetCurrent)
 
