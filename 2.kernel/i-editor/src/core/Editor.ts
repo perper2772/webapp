@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-10 15:21:22
+ * @LastEditTime: 2025-03-10 16:29:04
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -405,9 +405,16 @@ export default class Editor {
     }
 
     // 清除或者删除多余的画布
-    if (!isInit) this.clearPage()
+    if (!isInit) {
+      this.clearPage()
+    }
 
     // 绘制页面
     this.drawPage()
+
+    // 定位光标
+    if (isSetCursor) {
+      this.getCursor().getCursorPosition({ evtType })
+    }
   }
 }

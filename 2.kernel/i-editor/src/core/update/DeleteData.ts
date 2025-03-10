@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-10 12:39:49
+ * @LastEditTime: 2025-03-10 17:42:44
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\DeleteData.ts
  * @Description: 删除旧的元素
  */
@@ -33,6 +33,14 @@ export class DeleteData {
         !!elementListData && elementListData.length > 0 ? elementListData : elementList[editorZone].elementList!,
       cursorElement: ICursorRecordData = editor.getcursorRecordData()
 
+    // 判断向前或者向后删除的元素存不存在
+    if (
+      (evtType == EventType.BACK_SPACE && cursorElement.prevElId == '') ||
+      (evtType == EventType.DELETE && cursorElement.nxetElId == '')
+    )
+      return
+
+    // 查找要删除的元素
     for (let i = elementArr.length - 1; i >= 0; i--) {
       // 判断是不是操作表格内的元素
       if (!!cursorElement.tableId && cursorElement.tableId === elementArr[i].id) {
@@ -42,14 +50,14 @@ export class DeleteData {
         if (evtType == EventType.BACK_SPACE) {
           editor.setcursorRecordData({
             ...cursorElement,
-            prevElId: elementArr[i - 1].id,
+            prevElId: !!elementArr[i - 1] && !!elementArr[i - 1].id ? elementArr[i - 1].id : '',
           })
           elementArr.splice(i, 1) // 删除元素
         }
         if (evtType === EventType.DELETE) {
           editor.setcursorRecordData({
             ...cursorElement,
-            nxetElId: elementArr[i + 1].id,
+            nxetElId: !!elementArr[i + 1] && !!elementArr[i + 1].id ? elementArr[i + 1].id : '',
           })
           elementArr.splice(i + 1, 1) // 删除元素
         }
