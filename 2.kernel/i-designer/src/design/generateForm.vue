@@ -14,27 +14,28 @@
     </el-form>
 
     <v-window
+      v-if="dialogueConfig.visible"
       v-model="dialogueConfig.visible"
       :title="dialogueConfig.label"
       @open="beforeOpen"
       @close="beforeClose"
-      :width="dialogueConfig.options.floatWidth || 800"
+      :width="dialogueConfig.config?.floatWidth || 800"
     >
       <el-form
         ref="generateFormRef"
         label-suffix=":"
         :model="formModel"
         :rules="rules"
-        :size="widgetForm.config.size"
-        :label-position="widgetForm.config.labelPosition"
-        :label-width="`${widgetForm.config.labelWidth || 100}`"
-        :hide-required-asterisk="widgetForm.config.hideRequiredAsterisk"
+        :size="dialogueConfig.config?.size"
+        :label-position="dialogueConfig.config?.labelPosition || 'right'"
+        :label-width="`${dialogueConfig.config?.labelWidth}px`"
+        :hide-required-asterisk="dialogueConfig.config?.hideRequiredAsterisk"
       >
         <renderForm :widgetForm="dialogueConfig" :model="dialogueConfig.form" />
       </el-form>
-      <template #footer v-if="dialogueConfig.options?.isShowSubmitBtn">
-        <el-button type="primary" @click="onsubmit">确定</el-button>
-        <el-button @click="dialogueConfig.visible = false">取消</el-button>
+      <template #footer v-if="dialogueConfig.config?.isShowSubmitBtn">
+        <el-button type="primary" :size="dialogueConfig.config.size" @click="onsubmit">确定</el-button>
+        <el-button :size="dialogueConfig.config.size" @click="dialogueConfig.visible = false">取消</el-button>
       </template>
     </v-window>
   </div>

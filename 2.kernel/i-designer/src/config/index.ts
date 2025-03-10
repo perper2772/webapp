@@ -11,20 +11,23 @@ export interface Rules {
 }
 
 export interface WidgetForm {
+  label?: string
+  type?: string
   list: any[]
   config: {
     size: string
     hideRequiredAsterisk: boolean
     styleSize: any
     event: any
-    labelWidth: number
+    labelWidth?: number
     labelPosition: string
     saveApi: string
     setDataFun: string
     getDataApi: string
     setInitDataFun: string
     isShowSubmitBtn: boolean
-    getDataApiParams: any
+    getDataApiParams: Array<{ label: string; value: string }>
+    bts?: Array<{ label: string; value: string }>
   }
 }
 
@@ -113,25 +116,35 @@ export type Control = Array<
     }
 >
 
+export const basicFormConfig = {
+  size: 'default',
+  hideRequiredAsterisk: false,
+  styleSize: {
+    width: '',
+    height: '',
+    margin: 'auto',
+  },
+  labelWidth: 130,
+  labelPosition: 'right',
+  isShowSubmitBtn: true,
+}
+
 export const widgetForm: WidgetForm = {
   list: [],
   config: {
-    size: 'default',
-    hideRequiredAsterisk: false,
+    ...basicFormConfig,
     styleSize: {
       width: '',
       height: '',
       margin: 'auto',
     },
     event: {},
-    labelWidth: 100,
-    labelPosition: 'right',
     saveApi: '',
     getDataApi: '',
     setDataFun: '',
     setInitDataFun: '',
-    isShowSubmitBtn: true,
-    getDataApiParams: {},
+    getDataApiParams: [],
+    bts: [],
   },
 }
 
@@ -165,14 +178,10 @@ export const basicComponents = [
       width: '100%',
       defaultValue: '',
       placeholder: '',
-      maxlength: null,
       prefix: '',
       suffix: '',
-      prepend: '',
-      append: '',
       disabled: false,
       clearable: false,
-      hiding: false,
       readonly: false,
       //需要保存的配置项,初始化时将这部分挂载到module.options
       required: false,
@@ -203,11 +212,8 @@ export const basicComponents = [
       defaultValue: '',
       labelWidth: '',
       placeholder: '',
-      maxlength: null,
       prefix: '',
       suffix: '',
-      prepend: '',
-      append: '',
       showPassword: true,
       disabled: false,
       clearable: false,
@@ -225,7 +231,6 @@ export const basicComponents = [
       labelWidth: '',
       defaultValue: '',
       placeholder: '',
-      maxlength: null,
       rows: 3,
       autosize: false,
       showWordLimit: false,
@@ -245,9 +250,6 @@ export const basicComponents = [
       width: '100%',
       defaultValue: 0,
       placeholder: '',
-      min: 0,
-      max: 100,
-      step: 1,
       controls: true,
       disabled: false,
       readonly: false,
@@ -270,7 +272,6 @@ export const basicComponents = [
       layoutDirection: 'horizontal',
       // inline: true,
       remote: false,
-      showLabel: false,
       remoteFunc: null,
       options: [
         {
@@ -309,7 +310,6 @@ export const basicComponents = [
       width: '',
       inline: true,
       remote: false,
-      showLabel: false,
       remoteFunc: '',
       labelWidth: '',
       options: [
@@ -420,7 +420,6 @@ export const basicComponents = [
     options: {
       defaultValue: 0,
       labelWidth: '',
-      max: 5,
       allowHalf: false,
       disabled: false,
       clearable: true,
@@ -438,11 +437,8 @@ export const basicComponents = [
       defaultValue: '',
       width: '200px',
       labelWidth: '',
-      multiple: false,
       placeholder: '',
       remote: false,
-      showLabel: false,
-      filterable: false,
       clearable: false,
       disabled: false,
       props: {
@@ -481,9 +477,6 @@ export const basicComponents = [
       defaultValue: 0,
       width: '',
       labelWidth: '',
-      min: 0,
-      max: 100,
-      step: 1,
       disabled: false,
       range: false,
       rules,
@@ -510,7 +503,6 @@ export const basicComponents = [
     options: {
       defaultValue: '',
       labelWidth: '',
-      showLabel: false,
       inputlabel: '',
       remote: false,
       options: [
@@ -566,7 +558,6 @@ export const basicComponents = [
     modulePath: 'v_table.vue',
     options: {
       defaultValue: '',
-      showLabel: false,
       inputlabel: '',
       labelWidth: '',
       data: [
@@ -682,18 +673,7 @@ export const advanceComponents = [
     label: '上传',
     type: 'img-upload',
     modulePath: 'v_upload.vue',
-    options: {
-      defaultValue: [],
-      name: 'file',
-      action: 'http://example.com/upload',
-      method: 'post',
-      listType: 'text',
-      accept: 'image/*',
-      limit: 3,
-      multiple: false,
-      disabled: false,
-      rules,
-    },
+    options: {},
   },
   {
     label: '文字',
@@ -722,7 +702,6 @@ export const advanceComponents = [
       placeholder: '',
       disabled: false,
       clearable: false,
-      filterable: false,
       remote: false,
       remoteOptions: [],
       props: {

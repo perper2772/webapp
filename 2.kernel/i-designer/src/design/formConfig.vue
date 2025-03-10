@@ -66,6 +66,13 @@
           >
         </el-button-group>
       </el-form-item>
+      <el-form-item label="按钮显示">
+        <el-checkbox-group v-model="config.bts">
+          <el-checkbox label="保存" value="saveBtn">保存</el-checkbox>
+          <el-checkbox label="打印" value="printBtn">打印</el-checkbox>
+          <el-checkbox label="导出PDF" value="printPdfBtn"></el-checkbox>
+        </el-checkbox-group>
+      </el-form-item>
       <el-form-item label="事件">
         <el-select v-model="eveName" @change="scriptVisible = true">
           <el-option v-for="item in eventList" :value="item.type">{{ item.type }}</el-option>

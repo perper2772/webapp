@@ -20,79 +20,27 @@
       </template>
     </Draggable>
   </el-form-item>
+  <el-form-item label="操作列是否展示">
+    <el-checkbox-group v-model="module.options.operate">
+      <el-checkbox label="保存" value="S" />
+      <el-checkbox label="编辑" value="E" />
+      <el-checkbox label="删除" value="D" />
+    </el-checkbox-group>
+  </el-form-item>
   <el-form-item label="表单选中数据回显值">
     <div style="display: flex">
       <el-input v-model.number="module.options.fields[0]" />
       <el-input v-model.number="module.options.fields[1]" />
     </div>
   </el-form-item>
-
-  <el-form-item label="选项">
-    <el-radio-group v-model="module.options.remote">
-      <el-radio-button :value="false">静态数据</el-radio-button>
-      <el-radio-button :value="true">远端数据</el-radio-button>
-    </el-radio-group>
-    <template v-if="module.options.remote">
-      <el-space alignment="start" direction="vertical" style="margin-top: 6px; margin-bottom: 6px">
-        <el-input v-model="module.options.remoteFunc">
-          <template #prepend> 远端方法 </template>
-        </el-input>
-        <el-input v-model="module.options.props.label">
-          <template #prepend> 标签 </template>
-        </el-input>
-        <el-input v-model="module.options.props.value">
-          <template #prepend> 值 </template>
-        </el-input>
-      </el-space>
-      <Draggable
-        tag="ul"
-        item-key="index"
-        ghostClass="ghost"
-        handle=".drag-item1"
-        :group="{ name: 'params' }"
-        :list="module.options.requestArgs"
-      >
-        <template #item="{ element, index }">
-          <li style="display: flex; align-items: center; margin-bottom: 5px">
-            <el-input v-model="element.value" />
-            <el-input v-model="element.label" />
-            <SvgIcon style="margin: 0 5px; cursor: move" iconClass="item" className="drag-item1" />
-            <el-button type="primary" circle @click="handleInparameterRemove(index)">
-              <SvgIcon iconClass="delete" />
-            </el-button>
-          </li>
-        </template>
-      </Draggable>
-
-      <el-button type="primary" @click="handleInparameterOption">添加入参</el-button>
-      <el-form-item label="搜索关键字" style="width: 100%; margin-top: 6px">
-        <el-input v-model="module.options.filterCode"> </el-input>
-      </el-form-item>
-    </template>
-    <template v-else>
-      <Draggable
-        tag="ul"
-        item-key="index"
-        ghostClass="ghost"
-        handle=".drag-item1"
-        :group="{ name: 'options' }"
-        :list="module.options.options"
-      >
-        <template #item="{ element, index }">
-          <li style="display: flex; align-items: center; margin-bottom: 5px">
-            <SvgIcon style="margin: 0 5px; cursor: move" iconClass="RemoveFilled" className="drag-item1" />
-            <el-input v-model="element.value" />
-            <el-input v-model="element.label" />
-            <SvgIcon style="margin: 0 5px; cursor: move" iconClass="item" className="drag-item1" />
-            <el-button type="primary" circle @click="handleOptionsRemove(index)">
-              <SvgIcon iconClass="delete" />
-            </el-button>
-          </li>
-        </template>
-      </Draggable>
-
-      <el-button type="primary" @click="handleInsertOption">添加选项</el-button>
-    </template>
+  <el-form-item label="数据源">
+    <div>JSON数据格式： <span style="color: cadetblue"> [{"prop": "数据1","prop": "数据二"}]</span></div>
+    <v-codemirror
+      :codeStyle="{ width: '100%', height: '110px', marginTop: '6px' }"
+      v-model="module.options.defaultValue"
+      dark
+      language="json"
+    />
   </el-form-item>
   <el-form-item label="是否分页">
     <el-radio-group v-model="module.options.pagination">
@@ -103,7 +51,7 @@
 </template>
 
 <script lang="ts">
-  import { defineComponent, getCurrentInstance, ref, computed } from 'vue'
+  import { defineComponent, getCurrentInstance, ref } from 'vue'
   import Draggable from 'vuedraggable'
   import SvgIcon from '../components/SvgIcon.vue'
 
@@ -136,23 +84,23 @@
         const index = _this.module.options.columns.length + 1
         console.log(`output->_this`, _this)
         _this.module.options.columns.push({
-          label: `label ${index}`,
-          prop: `prop ${index}`,
+          prop: `prop${index}`,
+          label: `label${index}`,
         })
       }
 
       const handleInsertOption = () => {
         const index = _this.module.options.data.length + 1
         _this.module.options.data.push({
-          label: `label ${index}`,
-          value: `value ${index}`,
+          label: `label${index}`,
+          value: `value${index}`,
         })
       }
       const handleInparameterOption = () => {
         const index = _this.module.options.requestArgs.length + 1
         _this.module.options.requestArgs.push({
-          label: `label ${index}`,
-          value: `value ${index}`,
+          label: `label${index}`,
+          value: `value${index}`,
         })
       }
 

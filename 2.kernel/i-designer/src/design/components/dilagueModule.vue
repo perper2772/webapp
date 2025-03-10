@@ -2,7 +2,14 @@
   <div class="widget-form-container" @click.stop="handleDialogueClick">
     <div class="widget-dialogue" :class="{ 'widget-module-active': isActive }">
       <h2>{{ widgetForm.label }}</h2>
-      <el-form label-suffix=":" :model="model" class="widget-formref">
+      <el-form
+        label-suffix=":"
+        :model="model"
+        :size="widgetForm?.config?.size"
+        :label-position="widgetForm?.config?.labelPosition || 'right'"
+        :label-width="widgetForm?.config?.labelWidth"
+        class="widget-formref"
+      >
         <Draggable
           class="widget-form-list"
           item-key="key"
@@ -137,7 +144,7 @@
             </transition-group>
           </template>
         </Draggable>
-        <el-form-item v-if="widgetForm.options.isShowSubmitBtn">
+        <el-form-item v-if="widgetForm.config.isShowSubmitBtn">
           <div class="module-action">
             <el-button type="primary">提交</el-button>
             <el-button>取消</el-button>
@@ -154,7 +161,7 @@
   import { v4 } from 'uuid'
   import widgetFormItem from '../widgetFormItem.vue'
   import SvgIcon from '../../components/SvgIcon.vue'
-  import { widgetForm, WidgetForm } from '../../config'
+  import { WidgetForm } from '../../config'
 
   const handleListInsert = (key: string, list: any[], obj: any) => {
     const newList: any[] = []
