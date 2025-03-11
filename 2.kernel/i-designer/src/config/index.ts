@@ -202,7 +202,14 @@ export const basicComponents = [
     label: '单行文本',
     type: 'v_input',
     modulePath: 'v_input.vue',
-    options: {},
+    options: {
+      lineStyle: {
+        showLine: false, // 新增横线样式开关
+      },
+      appendStyle: {
+        noBackground: false, // 新增无背景配置
+      },
+    },
   },
   {
     label: '密码框',
@@ -476,6 +483,36 @@ export const basicComponents = [
       dialogConfig: {
         enable: false,
       },
+      event: {},
+      eventList: [{ type: 'click', params: '' }],
+    },
+  },
+  {
+    label: '树形组件',
+    type: 'v_tree',
+    // icon: 'el#FolderOpened',
+    modulePath: 'v_tree.vue',
+    options: {
+      data: [
+        //   {labelName:'新标签页',children:[],id:1}
+      ],
+      defaultProps: {
+        children: 'children',
+        label: 'labelName',
+      },
+      nodeKey: 'id',
+      exkeys: [],
+      ckkeys: [],
+      height: '400px',
+      width: '200px',
+      // style: {
+      //   height: '400px',
+      //   width: '200px',
+      // },
+      // treeStyle:{
+      //   height: '100px',
+      //   width: '50px',
+      // }
     },
   },
 ]

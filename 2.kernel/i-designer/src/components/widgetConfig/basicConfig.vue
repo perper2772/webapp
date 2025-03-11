@@ -68,14 +68,19 @@
     <el-input v-model="module.options.suffix" />
   </el-form-item> -->
 
-  <el-form-item label="前置标签" v-if="include('password,v_input')">
+  <el-form-item label="前置标签" v-if="include('v_input')">
     <el-input v-model="module.options.prepend" />
   </el-form-item>
 
-  <el-form-item label="后置标签" v-if="include('password,v_input')">
+  <el-form-item label="后置标签" v-if="include('v_input')">
     <el-input v-model="module.options.append" />
   </el-form-item>
-
+  <el-form-item label="后置标签取消边框" v-if="include('v_input')">
+    <el-switch v-model="module.options.appendStyle.noBackground" />
+  </el-form-item>
+  <el-form-item label="横线样式" v-if="include('v_input')">
+    <el-switch v-model="module.options.lineStyle.showLine" />
+  </el-form-item>
   <el-form-item label="选中时的内容" v-if="include('v_switch')">
     <el-input v-model="module.options.activeText" />
   </el-form-item>

@@ -194,6 +194,7 @@
           'v_table',
           'v_tabs',
           'v_button',
+          'v_tree',
         ],
       },
       advanceFields: {
