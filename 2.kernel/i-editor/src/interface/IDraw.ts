@@ -19,6 +19,7 @@ export interface IDrawOption {
   isSourceHistory?: boolean // 是否来源于历史记录
   isFirstRender?: boolean // 是否首次就渲染
   evtType?: string // 通过什么操作事件来定位鼠标光标位置的
+  loadPage: number //懒加载页数
 }
 
 export interface IComputeRowList extends IElementList {

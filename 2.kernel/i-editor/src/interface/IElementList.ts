@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-02-20 18:20:23
+ * @LastEditTime: 2025-03-10 16:09:50
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IElementList.ts
  * @Description: 编辑画图的数据(canvas的页面内容)
  */
@@ -83,6 +83,7 @@ export interface IRowList extends IWidthHeight, IAscentAndDescent {
   elementLists?: IElement[] // elment数据
   textAlign?: string // 当前行对齐方式
   renderCoordinate?: any // 保存当前行数据的页数和y轴位置
+  rowI?: number // 行的索引
 }
 
 export interface IHeaderBodyFooterOption extends IRowList {

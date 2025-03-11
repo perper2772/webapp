@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-10 11:32:12
+ * @LastEditTime: 2025-03-10 18:45:03
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -56,7 +56,7 @@ export class Cursor {
       cursorPosStartY: number = headerHeight + minTopBottomMargin, // 光标开始计算的Y轴起点位置， 默认为正文的起点
       cursorData: ICursorRecordData = {}, // 存放光标前后的信息
       pageData: IElement[] = [], //点击的本页数据
-      dataSetCurrent: IElement = {}, //点击的本行数据
+      dataSetCurrent: IRowList = {}, //点击的本行数据
       curRowList: IRowList[] = rowList // 当前触发同级别所有的行（如果是表格，则是整个td中的行数据）
 
     // 判断是再页眉还是页脚
@@ -75,210 +75,246 @@ export class Cursor {
     }
 
     if (!!evtType) {
-      //获取点击的本页数据
-      for (let rowI: number = 0; rowI < rowList.length; rowI++) {
-        let element: IRowList = rowList[rowI]
-        if (
-          (element.renderCoordinate.startPage == pageNo && element.height !== 0) ||
-          (element.renderCoordinate.endPage >= pageNo && element.renderCoordinate.startPage < pageNo && element.height !== 0)
-        ) {
-          pageData.push({
-            ...element,
-            rowI,
-          })
-        } else if (element.renderCoordinate.startPage > pageNo) {
-          break
-        }
-      }
+      // 初始化临时存放鼠标前后的元素
+      let curlocElData: any = {}
 
-      //获取点击的行数据
-      if (pageData.length == 1) {
-        dataSetCurrent = pageData[0]
-        cursorData = {}
-      } else if (
-        pageData[pageData.length - 1].renderCoordinate.endPage == pageNo &&
-        pageData[pageData.length - 1].renderCoordinate.endY < y
-      ) {
-        // 判断点击的是不是最后一行或者  空白区域
-        dataSetCurrent = pageData[pageData.length - 1]
-      } else {
-        for (const element of pageData) {
+      /**
+       *  鼠标按下, 点击，双击等根据具体元素定位光标
+       */
+      if (evtType == EventType.MOUSE_DOWN || evtType == EventType.CLICK || evtType == EventType.DB_CLICK) {
+        //获取点击的本页数据
+        for (let rowI: number = 0; rowI < rowList.length; rowI++) {
+          let element: IRowList = rowList[rowI]
           if (
-            (element.renderCoordinate.startPage == pageNo && element.renderCoordinate.endY >= y) ||
-            (element.renderCoordinate.endPage == pageNo && element.renderCoordinate.endY >= y) ||
-            element.renderCoordinate.endPage > pageNo
+            (element.renderCoordinate.startPage == pageNo && element.height !== 0) ||
+            (element.renderCoordinate.endPage >= pageNo && element.renderCoordinate.startPage < pageNo && element.height !== 0)
           ) {
-            dataSetCurrent = element
-            cursorData = {}
-            break
-          }
-        }
-      }
-
-      // 判断是否在表格内
-      if (dataSetCurrent.elementLists[0].type == ElementType.TABLE) {
-        // 筛选表格内容
-        let tableElement = dataSetCurrent.elementLists[0]
-
-        //第几行
-        let indexY = tableElement.DrawHeight.findIndex(
-          (item: any) => (item.currentPage + 1 == pageNo && item.renderHeight >= y) || item.currentPage + 1 > pageNo
-        )
-
-        //第几列
-        let indexX = cursorPosStartX
-        for (const key in tableElement.cols) {
-          indexX += tableElement.cols[key]
-          if (indexX > x) {
-            indexX = Number(key)
+            pageData.push({
+              ...element,
+              rowI,
+            })
+          } else if (element.renderCoordinate.startPage > pageNo) {
             break
           }
         }
 
-        // 如果不存在，直接返回
-        if (!tableElement.trArr[indexY][indexX]) return
-
-        //筛选合并单元格 merged 点击位置已被合并，merged为合并单元格显示数据行列索引
-        if (tableElement.trArr[indexY][indexX].merged) {
-          let adc = tableElement.trArr[indexY][indexX].merged.split(',')
-          indexY = adc[0]
-          indexX = adc[1]
-        }
-
-        let length = tableElement.trArr[indexY][indexX].rowList.length
-
-        curRowList = tableElement.trArr[indexY][indexX].rowList
-        //判断是否点击了单元格空白区域
-        console.log(tableElement.trArr[indexY][indexX].rowList)
-        if (
-          tableElement.trArr[indexY][indexX].rowList[length - 1].renderCoordinate.startPage < pageNo ||
-          (tableElement.trArr[indexY][indexX].rowList[length - 1].renderCoordinate.startPage == pageNo &&
-            tableElement.trArr[indexY][indexX].rowList[length - 1].renderCoordinate.endY < y)
+        //获取点击的行数据
+        if (pageData.length == 1) {
+          dataSetCurrent = pageData[0]
+          cursorData = {}
+        } else if (
+          pageData[pageData.length - 1].renderCoordinate.endPage == pageNo &&
+          pageData[pageData.length - 1].renderCoordinate.endY < y
         ) {
-          dataSetCurrent = {
-            ...tableElement.trArr[indexY][indexX].rowList[length - 1],
-            rowI: length - 1,
-          }
+          // 判断点击的是不是最后一行或者  空白区域
+          dataSetCurrent = pageData[pageData.length - 1]
         } else {
-          for (let tdRowI: number = 0; tdRowI < tableElement.trArr[indexY][indexX].rowList.length; tdRowI++) {
-            let tdElement: IRowList = tableElement.trArr[indexY][indexX].rowList[tdRowI]
+          for (const element of pageData) {
             if (
-              (tdElement.renderCoordinate.startPage == pageNo && tdElement.renderCoordinate.endY >= y) ||
-              (tdElement.renderCoordinate.endPage == pageNo && tdElement.renderCoordinate.endY >= y) ||
-              tdElement.renderCoordinate.endPage > pageNo
+              (element.renderCoordinate.startPage == pageNo && element.renderCoordinate.endY >= y) ||
+              (element.renderCoordinate.endPage == pageNo && element.renderCoordinate.endY >= y) ||
+              element.renderCoordinate.endPage > pageNo
             ) {
-              dataSetCurrent = {
-                ...tdElement,
-                rowI: tdRowI,
-              }
+              dataSetCurrent = element
+              cursorData = {}
               break
             }
           }
         }
 
-        // 存放当前光标触发的相关信息
-        cursorData = {
-          tableId: tableElement.id,
-          colIndex: indexX,
-          rowIndex: indexY,
+        // 判断是否在表格内
+        if (dataSetCurrent.elementLists![0].type == ElementType.TABLE) {
+          // 筛选表格内容
+          let tableElement = dataSetCurrent.elementLists![0]
+
+          //第几行
+          let indexY = tableElement.DrawHeight.findIndex(
+            (item: any) => (item.currentPage + 1 == pageNo && item.renderHeight >= y) || item.currentPage + 1 > pageNo
+          )
+
+          //第几列
+          let indexX = cursorPosStartX
+          for (const key in tableElement.cols) {
+            indexX += tableElement.cols[key]
+            if (indexX > x) {
+              indexX = Number(key)
+              break
+            }
+          }
+
+          // 如果不存在，直接返回
+          if (!tableElement.trArr[indexY][indexX]) return
+
+          //筛选合并单元格 merged 点击位置已被合并，merged为合并单元格显示数据行列索引
+          if (tableElement.trArr[indexY][indexX].merged) {
+            let adc = tableElement.trArr[indexY][indexX].merged.split(',')
+            indexY = adc[0]
+            indexX = adc[1]
+          }
+
+          let length = tableElement.trArr[indexY][indexX].rowList.length
+
+          curRowList = tableElement.trArr[indexY][indexX].rowList
+          //判断是否点击了单元格空白区域
+          console.log(tableElement.trArr[indexY][indexX].rowList)
+          if (
+            tableElement.trArr[indexY][indexX].rowList[length - 1].renderCoordinate.startPage < pageNo ||
+            (tableElement.trArr[indexY][indexX].rowList[length - 1].renderCoordinate.startPage == pageNo &&
+              tableElement.trArr[indexY][indexX].rowList[length - 1].renderCoordinate.endY < y)
+          ) {
+            dataSetCurrent = {
+              ...tableElement.trArr[indexY][indexX].rowList[length - 1],
+              rowI: length - 1,
+            }
+          } else {
+            for (let tdRowI: number = 0; tdRowI < tableElement.trArr[indexY][indexX].rowList.length; tdRowI++) {
+              let tdElement: IRowList = tableElement.trArr[indexY][indexX].rowList[tdRowI]
+              if (
+                (tdElement.renderCoordinate.startPage == pageNo && tdElement.renderCoordinate.endY >= y) ||
+                (tdElement.renderCoordinate.endPage == pageNo && tdElement.renderCoordinate.endY >= y) ||
+                tdElement.renderCoordinate.endPage > pageNo
+              ) {
+                dataSetCurrent = {
+                  ...tdElement,
+                  rowI: tdRowI,
+                }
+                break
+              }
+            }
+          }
+
+          // 存放当前光标触发的相关信息
+          cursorData = {
+            tableId: tableElement.id,
+            colIndex: indexX,
+            rowIndex: indexY,
+          }
+
+          // 计算触发在表格内X轴的光标起点的位置（那一个td）
+          for (let c: number = 0; c < indexX; c++) {
+            cursorPosStartX += tableElement.cols[c]
+          }
         }
 
-        // 计算触发在表格内X轴的光标起点的位置（那一个td）
-        for (let c: number = 0; c < indexX; c++) {
-          cursorPosStartX += tableElement.cols[c]
+        // 鼠标按下的位置的情况：
+        //    X轴分为四种情况：
+        //       1、鼠标按下X轴的位置小于左侧的边界(默认的时候即为最左侧)
+        //       2、鼠标按下X轴的位置介于绘制数据宽度的范围内
+        //       3、鼠标按下X轴的位置大于绘制数据宽度，即:左侧边界值+绘制数据的宽度（右侧边界）
+        //       4、鼠标按下X轴的位置大于了当地绘制数据的总宽度(数据未占满一行)，但小于整个纸张绘制的宽度
+        //    Y轴分为三种情况
+        //       1、当前页的第一行
+        //       2、当前页的最后一行
+        //       3、处于当前页的中间某一行
+        // 注意：
+        //    需要根据鼠标按下的位置情况，在根据以上X，Y轴不同的情况，定位找鼠标光标前后的元素
+        if (x > cursorPosStartX + innerWidth || x >= cursorPosStartX + dataSetCurrent.width!) {
+          // x轴情况3 和 X轴情况4
+          cursorPosStartX += dataSetCurrent.width!
+          let len: number = dataSetCurrent.elementList!.length,
+            curPrevEl: IElement = dataSetCurrent.elementList![len - 1],
+            curNextEl: IElement = {}
+          // 判断当前行结束是不是换行符号,如果是换行符，位置向前移一个位置（以换行符换行的，而不是内容达到宽度换行的）
+          if (!!curPrevEl && len > 1 && curPrevEl.value === WRAP) {
+            curPrevEl = dataSetCurrent.elementList![len - 2]
+            curNextEl = dataSetCurrent.elementList![len - 1]
+          } else {
+            // 判断存在下一行不
+            if (curRowList.length - 1 > dataSetCurrent.rowI!) {
+              curNextEl = curRowList[dataSetCurrent.rowI! + 1].elementList![0]
+            }
+          }
+          // 临时保存鼠标前后的元素
+          curlocElData = {
+            prevEl: !!curPrevEl && Object.keys(curPrevEl).length > 0 && !!curPrevEl.id ? curPrevEl : {},
+            nxetEl: !!curNextEl && Object.keys(curNextEl).length > 0 && !!curNextEl.id ? curNextEl : {},
+          }
+        } else if (x > cursorPosStartX && x <= cursorPosStartX + innerWidth) {
+          // x轴情况2
+          for (let j: number = 0; j < dataSetCurrent.elementList!.length; j++) {
+            let itemEl: IElement = dataSetCurrent.elementList![j],
+              itemElWidth: number = itemEl!.metrics?.width!
+            // 计算光标的位置
+            cursorPosStartX += itemElWidth
+            if (x <= cursorPosStartX) {
+              if (cursorPosStartX - x > itemElWidth / 2) {
+                cursorPosStartX -= itemElWidth
+                let itemPrevEl: IElement = dataSetCurrent.elementList![j - 1]
+                // 判断上一个元素存不存在
+                if (!itemPrevEl || Object.keys(itemPrevEl).length == 0) {
+                  // 判断存在上一行不
+                  if (dataSetCurrent.rowI! > 0) {
+                    itemPrevEl = curRowList[dataSetCurrent.rowI! - 1].elementList![0]
+                  }
+                }
+                // 临时保存鼠标前后的元素
+                curlocElData = {
+                  prevEl: !!itemPrevEl && Object.keys(itemPrevEl).length > 0 && !!itemPrevEl.id ? itemPrevEl : {},
+                  nxetEl: !!itemEl && Object.keys(itemEl).length > 0 && !!itemEl.id ? itemEl : {},
+                }
+              } else {
+                let itemNextEl: IElement = dataSetCurrent.elementList![j + 1]
+                // 判断下一个元素存不存在
+                if (!itemNextEl || Object.keys(itemNextEl).length == 0) {
+                  // 判断存在下一行不
+                  if (curRowList.length - 1 > dataSetCurrent.rowI!) {
+                    itemNextEl = curRowList[dataSetCurrent.rowI! + 1].elementList![0]
+                  }
+                }
+                // 临时保存鼠标前后的元素
+                curlocElData = {
+                  prevEl: !!itemEl && Object.keys(itemEl).length > 0 && !!itemEl.id ? itemNextEl : {},
+                  nxetEl: !!itemNextEl && Object.keys(itemNextEl).length > 0 && !!itemNextEl.id ? itemNextEl : {},
+                }
+              }
+              break
+            }
+          }
+        } else {
+          // x轴情况1
+          let curPrevEl: IElement = {},
+            curNextEl: IElement = dataSetCurrent.elementList![0]
+          // 判断存在上一行不
+          if (dataSetCurrent.rowI! > 0) {
+            let len: number = curRowList[dataSetCurrent.rowI! - 1].elementList!.length
+            curPrevEl = curRowList[dataSetCurrent.rowI! - 1].elementList![len - 1]
+          }
+          // 临时保存鼠标前后的元素
+          curlocElData = {
+            prevEl: !!curPrevEl && Object.keys(curPrevEl).length > 0 && curPrevEl.id ? curPrevEl : {},
+            nxetEl: !!curNextEl && Object.keys(curNextEl).length > 0 && curNextEl.id ? curNextEl : {},
+          }
         }
       }
 
-      // 鼠标按下的位置的情况：
-      //    X轴分为四种情况：
-      //       1、鼠标按下X轴的位置小于左侧的边界(默认的时候即为最左侧)
-      //       2、鼠标按下X轴的位置介于绘制数据宽度的范围内
-      //       3、鼠标按下X轴的位置大于绘制数据宽度，即:左侧边界值+绘制数据的宽度（右侧边界）
-      //       4、鼠标按下X轴的位置大于了当地绘制数据的总宽度(数据未占满一行)，但小于整个纸张绘制的宽度
-      //    Y轴分为三种情况
-      //       1、当前页的第一行
-      //       2、当前页的最后一行
-      //       3、处于当前页的中间某一行
-      // 注意：
-      //    需要根据鼠标按下的位置情况，在根据以上X，Y轴不同的情况，定位找鼠标光标前后的元素
+      /**
+       * 输入，删除， 插入, 根据具体元素定位光标
+       */
+      if (
+        evtType == EventType.INPUT ||
+        evtType == EventType.INSERT_ELMENT ||
+        evtType == EventType.DELETE ||
+        evtType == EventType.BACK_SPACE
+      ) {
+        let cursorElement: ICursorRecordData = this.editor.getcursorRecordData(),
+          curRowListData: any = this.findRowList({ rowList, cursorElement })
+        dataSetCurrent = curRowListData.curRow
+        curlocElData = curRowListData.curlocElData
 
-      // 初始化临时存放鼠标前后的元素
-      let curlocElData: any = {}
-      if (x > cursorPosStartX + innerWidth || x >= cursorPosStartX + dataSetCurrent.width!) {
-        // x轴情况3 和 X轴情况4
-        cursorPosStartX += dataSetCurrent.width!
-        let len: number = dataSetCurrent.elementList.length,
-          curPrevEl: IElement = dataSetCurrent.elementList[len - 1],
-          curNextEl: IElement = {}
-        // 判断当前行结束是不是换行符号,如果是换行符，位置向前移一个位置（以换行符换行的，而不是内容达到宽度换行的）
-        if (!!curPrevEl && len > 1 && curPrevEl.value === WRAP) {
-          curPrevEl = dataSetCurrent.elementList[len - 2]
-          curNextEl = dataSetCurrent.elementList[len - 1]
-        } else {
-          // 判断存在下一行不
-          if (curRowList.length - 1 > dataSetCurrent.rowI) {
-            curNextEl = curRowList[dataSetCurrent.rowI + 1].elementList![0]
-          }
-        }
-        // 临时保存鼠标前后的元素
-        curlocElData = {
-          prevEl: curPrevEl,
-          nxetEl: !!curNextEl && Object.keys(curNextEl).length > 0 ? curNextEl : {},
-        }
-      } else if (x > cursorPosStartX && x <= cursorPosStartX + innerWidth) {
-        // x轴情况2
-        for (let j: number = 0; j < dataSetCurrent.elementList.length; j++) {
-          let itemEl: IElement = dataSetCurrent.elementList[j],
-            itemElWidth: number = itemEl!.metrics?.width!
-          // 计算光标的位置
-          cursorPosStartX += itemElWidth
-          if (x <= cursorPosStartX) {
-            if (cursorPosStartX - x > itemElWidth / 2) {
-              cursorPosStartX -= itemElWidth
-              let itemPrevEl: IElement = dataSetCurrent.elementList[j - 1]
-              // 判断上一个元素存不存在
-              if (!itemPrevEl || Object.keys(itemPrevEl).length == 0) {
-                // 判断存在上一行不
-                if (dataSetCurrent.rowI > 0) {
-                  itemPrevEl = curRowList[dataSetCurrent.rowI - 1].elementList![0]
-                }
-              }
-              // 临时保存鼠标前后的元素
-              curlocElData = {
-                prevEl: itemPrevEl,
-                nxetEl: !!itemEl && Object.keys(itemEl).length > 0 ? itemEl : {},
-              }
-            } else {
-              let itemNextEl: IElement = dataSetCurrent.elementList[j + 1]
-              // 判断下一个元素存不存在
-              if (!itemNextEl || Object.keys(itemNextEl).length == 0) {
-                // 判断存在下一行不
-                if (curRowList.length - 1 > dataSetCurrent.rowI) {
-                  itemNextEl = curRowList[dataSetCurrent.rowI + 1].elementList![0]
-                }
-              }
-              // 临时保存鼠标前后的元素
-              curlocElData = {
-                prevEl: itemEl,
-                nxetEl: !!itemNextEl && Object.keys(itemNextEl).length > 0 ? itemNextEl : {},
-              }
+        if (!!curRowListData.curRow && !!curRowListData.curRow.elementList && curRowListData.curRow.elementList.length > 0) {
+          for (let element of curRowListData.curRow.elementList) {
+            if (!!curlocElData.prevEl && Object.keys(curlocElData.prevEl).length == 0) {
+              break
             }
-            break
+            cursorPosStartX += element.metrics.width
+            if (element.id === curlocElData.prevEl.id) {
+              break
+            }
+            if (element.id === curlocElData.nxetEl.id) {
+              cursorPosStartX -= element.metrics.width
+              break
+            }
           }
-        }
-      } else {
-        // x轴情况1
-        let curPrevEl: IElement = {},
-          curNextEl: IElement = dataSetCurrent.elementList[0]
-        // 判断存在上一行不
-        if (dataSetCurrent.rowI > 0) {
-          let len: number = curRowList[dataSetCurrent.rowI - 1].elementList!.length
-          curPrevEl = curRowList[dataSetCurrent.rowI - 1].elementList![len - 1]
-        }
-        // 临时保存鼠标前后的元素
-        curlocElData = {
-          prevEl: !!curPrevEl && Object.keys(curPrevEl).length > 0 ? curPrevEl : {},
-          nxetEl: curNextEl,
         }
       }
 
@@ -321,7 +357,9 @@ export class Cursor {
       console.log('鼠标的位置', curLoc)
       console.log('当前行的数据', dataSetCurrent)
 
-      return curLoc
+      this.setCursor(curLoc)
+
+      // return curLoc
       //李开浪计算鼠标坐标
       // curLoc.x = cursorPosStartX
       // if (dataSetCurrent.renderCoordinate.endPage < curLoc.page || dataSetCurrent.renderCoordinate.endY < y) {
@@ -694,6 +732,47 @@ export class Cursor {
   }
 
   /**
+   * 通过指定的光标的元素找到当前所在的行
+   */
+  public findRowList(payload: any): any {
+    let { rowList, cursorElement } = payload,
+      curRow: IRowList = {},
+      curlocElData: any = {}
+    for (let r: number = 0; r < rowList.length; r++) {
+      let rowData: IElement[] = rowList[r].elementList
+      if (!!rowData.length) {
+        for (let i: number = 0; i < rowData.length; i++) {
+          // 判断是不是在表格内触发的
+          if (!!cursorElement.tableId && !!rowData[i].id && cursorElement.tableId === rowData[i].id) {
+            this.findRowList({
+              rowList: rowData[i].trArr[Number(cursorElement.rowIndex)][Number(cursorElement.colIndex)].elementList!,
+              cursorElement,
+            })
+          } else if (!!cursorElement.prevElId && rowData[i].id === cursorElement.prevElId) {
+            // 判断鼠标前一个元素是不是在当前行的句末，如果在句末，鼠标下一个元素则是下一行的第一个元素
+            let nxetEl: IElement = {}
+            if (rowData[rowData.length - 1].id == rowData[i].id && rowList.length - 1 > r) {
+              nxetEl = rowList[r + 1].elementList[0]
+            } else {
+              nxetEl = !!rowData[i + 1] && Object.keys(rowData[i + 1]).length > 0 && rowData[i + 1].id ? rowData[i + 1] : {}
+            }
+            curlocElData = {
+              prevEl: rowData[i],
+              nxetEl,
+            }
+            // 以鼠标定位前后的前一个元素来判断在哪一行， 如果是一个换行符就取下一行(主要是判断鼠标上一个元素在不在当前行的居首)
+            curRow = rowList[rowData[i].value === WRAP ? r + 1 : r]
+          }
+        }
+      }
+    }
+    return {
+      curRow,
+      curlocElData,
+    }
+  }
+
+  /**
    * 通过textarea聚焦绑定输入事件
    *
    * @param x 鼠标触发X轴的位置
@@ -726,11 +805,11 @@ export class Cursor {
    * 设置鼠标的位置
    */
   public setCursor(payload?: any) {
+    console.log('设置鼠标的位置:   ', payload)
     let editor: any = this.editor,
       container: HTMLDivElement = editor.getContainerParentNode(),
       editorCursor: any = container.querySelector('.editor-cursor'),
       textareaEl: HTMLTextAreaElement | null = container.querySelector('.editor-textarea')
-    console.log('设置鼠标的位置:   ', payload)
     if (!!editorCursor) {
       if (!!payload && Object.keys(payload).length > 0) {
         editorCursor.style.display = 'block'
