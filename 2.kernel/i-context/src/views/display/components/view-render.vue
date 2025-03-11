@@ -110,6 +110,7 @@
       router: '',
       menuKV: [],
       dict: [],
+      BASEURL: window.APP_GLOBAL.CONFIG.BASE_URL,
     },
   })
 
@@ -138,6 +139,7 @@
     state.microData.menuKV = useViewStore().GET_KV()
     state.microData.routeJump = routeJump
     state.microData.dict = useDictStore().GET_DICTS() // 字典
+    state.microData.BASEURL = window.APP_GLOBAL.CONFIG.BASE_URL
   }
 
   function renderComponent() {

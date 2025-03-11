@@ -120,7 +120,12 @@
       pageSize: 10000,
       pageNum: 1,
     }
-    const url = APP_GLOBAL.API['FORM_URL']['dynamicMetadataGetDynamicComponentsMetadataPage']
+
+    // 在子应用使用主应用的接口地址
+    let url = APP_GLOBAL.API['FORM_URL']['dynamicMetadataGetDynamicComponentsMetadataPage']
+    if (window.rawWindow) {
+      url = window.rawWindow.APP_GLOBAL.API['FORM_URL']['dynamicMetadataGetDynamicComponentsMetadataPage']
+    }
     proxy.$http
       .requestJSON('post', url, dynamicFormsMetaDataParam)
       .then((res) => {
