@@ -644,6 +644,7 @@ export const basicComponents = [
     // icon: 'el#FolderOpened',
     modulePath: 'v_tree.vue',
     options: {
+      labelWidth: '0',
       data: [
         //   {labelName:'新标签页',children:[],id:1}
       ],
@@ -651,11 +652,15 @@ export const basicComponents = [
         children: 'children',
         label: 'labelName',
       },
+      defaultExpandAll: false,
+      checkStrictly: false,
       nodeKey: 'id',
       exkeys: [],
       ckkeys: [],
       height: '400px',
       width: '200px',
+      hideExpandIcon: false,
+      // horizontalLayout: false, // 新增横向布局
       // style: {
       //   height: '400px',
       //   width: '200px',

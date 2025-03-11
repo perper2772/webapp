@@ -13,8 +13,12 @@
       show-checkbox
       :expand-on-click-node="false"
       :node-key="module.options.nodeKey"
+      :check-strictly="module.options.checkStrictly"
+      :default-expand-all="module.options.defaultExpandAll"
       :default-expanded-keys="module.options.exkeys"
       :default-checked-keys="module.options.ckkeys"
+      class="tree-line"
+      :class="{ 'hide-expand': module.options.hideExpandIcon }"
     >
       <template v-slot="node">
         <div class="tree-node">
@@ -51,53 +55,109 @@
 </script>
 
 <style lang="scss" scoped>
-  .tree_container {
-    :deep(.el-tree) {
-      height: var(--tree-height, 100%);
-      width: var(--tree-width, 100%);
+  // 树样式
 
-      // 增强滚动条样式
-      &::-webkit-scrollbar {
-        width: 6px;
-        height: 6px;
-        background-color: #f5f5f5;
-      }
+  .tree-line {
+    height: 100%;
+    width: 100%;
+    :deep(.el-tree-node) {
+      position: relative;
+    }
 
-      &::-webkit-scrollbar-thumb {
-        border-radius: 4px;
-        background: rgba(0, 0, 0, 0.2);
+    :deep(.el-tree-node__children) {
+      padding-left: 16px; // 缩进量
+    }
+
+    // 显示折叠按钮时的竖线
+    :deep(.el-tree-node::before) {
+      content: '';
+      height: 100%;
+      width: 1px;
+      position: absolute;
+      left: 18px; //left: -16px;
+      top: -26px;
+      border-width: 1px;
+      border-left: 1px solid #ccc;
+    }
+    // 当前层最后⼀个节点的竖线⾼度固定
+    :deep(.el-tree-node:last-child::before) {
+      height: 38px;
+    }
+
+    // 显示折叠按钮时的横线
+    :deep(.el-tree-node::after) {
+      content: '';
+      width: 14px;
+      height: 20px;
+      position: absolute;
+      left: 18px;
+      top: 12px;
+      border-width: 1px;
+      border-top: 1px solid #ccc;
+    }
+
+    // 去掉最顶层的虚线
+    & > :deep(.el-tree-node::after) {
+      border-top: none;
+    }
+    & > :deep(.el-tree-node::before) {
+      border-left: none;
+    }
+
+    // 展开关闭的icon
+    :deep(.el-tree-node__expand-icon) {
+      font-size: 16px;
+      :deep(&.is-leaf) {
+        color: transparent;
       }
     }
 
-    .tree-node {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex: 1;
+    // 当节点没有展开按钮时，将展开按钮的宽度设置为0
+    :deep(.el-tree-node__expand-icon.is-leaf) {
+      width: 0px;
+      margin-right: 0;
+    }
 
-      .tree-node-name {
-        display: inline-flex;
-        flex-direction: row;
-        justify-content: flex-start;
-        align-items: center;
+    // 如果需要进一步调整没有子节点的节点内容宽度
+    :deep(.el-tree-node.is-leaf > .el-tree-node__content) {
+      .el-tree-node__expand-icon {
+        width: 0;
+        margin-right: 0;
+      }
+    }
 
-        .v-icon {
-          width: var(--theme-font-size);
-        }
-
-        .tree-node-label {
-          font-size: var(--theme-font-size);
-        }
+    //展开后的指示线位置改变
+    &.hide-expand {
+      :deep(.el-tree-node__expand-icon) {
+        display: none !important;
       }
 
-      .tree-node-right {
-        display: flex;
-        display: inline-flex;
-        display: -webkit-flex;
-        flex-direction: row;
-        justify-content: flex-start;
-        align-items: center;
-        padding-right: 10px;
+      :deep(.el-tree-node__content) {
+        padding-left: 8px;
+        margin-left: -10px;
+      }
+      :deep(.el-tree-node) {
+        padding-left: 0;
+
+        &::before {
+          height: 100%;
+          width: 1px;
+          left: -16px;
+          top: -26px;
+          border-width: 1px;
+        }
+
+        &::after {
+          left: -16px;
+          width: 30px;
+        }
+
+        .el-tree-node__content {
+          padding-left: 8px;
+        }
+      }
+      :deep(.el-tree-node:last-child::before) {
+        height: 38px !important;
       }
     }
   }
