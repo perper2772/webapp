@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-10 18:23:20
+ * @LastEditors: actor
+ * @LastEditTime: 2025-03-11 18:39:21
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawBody.ts
  * @Description: 绘制信息
  */
@@ -53,7 +53,7 @@ export class DrawBody {
       let rowHeight = rowList[index].height > 0 ? rowList[index].height + rowList[index].ascent : 0 // 计算当前行的高度
 
       // 检查当前行是否包含表格元素，以确定是否需要换页
-      let whetherTable = rowList[index].elementLists.find((item: any) => item.type == ElementType.TABLE)
+      let whetherTable = rowList[index].elementList.find((item: any) => item.type == ElementType.TABLE)
       if (whetherTable) {
         // 如果当前页剩余空间不足以绘制表格的最小高度，则换页
         if (pageFeedHeight < renderHeight + whetherTable.minHeight) {

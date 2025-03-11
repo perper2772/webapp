@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-11 10:11:09
+ * @LastEditors: actor
+ * @LastEditTime: 2025-03-11 19:54:16
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -20,7 +20,6 @@ import { debounceFn, excludeAttrFn } from '../../utils/index'
 import { EventType } from '../../dataset/enum/EventType'
 import { ElementType } from '../../dataset/enum/ElementType'
 import { WRAP } from '../../dataset/constant/Common'
-import { el } from 'element-plus/es/locale'
 
 export class Cursor {
   private editor: Editor
@@ -123,9 +122,9 @@ export class Cursor {
         }
 
         // 判断是否在表格内
-        if (dataSetCurrent.elementLists![0].type == ElementType.TABLE) {
+        if (dataSetCurrent.elementList![0].type == ElementType.TABLE) {
           // 筛选表格内容
-          let tableElement = dataSetCurrent.elementLists![0]
+          let tableElement = dataSetCurrent.elementList![0]
 
           //第几行
           let indexY = tableElement.DrawHeight.findIndex(
@@ -263,7 +262,7 @@ export class Cursor {
                 }
                 // 临时保存鼠标前后的元素
                 curlocElData = {
-                  prevEl: !!itemEl && Object.keys(itemEl).length > 0 && !!itemEl.id ? itemNextEl : {},
+                  prevEl: !!itemEl && Object.keys(itemEl).length > 0 && !!itemEl.id ? itemEl : {},
                   nxetEl: !!itemNextEl && Object.keys(itemNextEl).length > 0 && !!itemNextEl.id ? itemNextEl : {},
                 }
               }
@@ -298,20 +297,24 @@ export class Cursor {
       ) {
         let cursorElement: ICursorRecordData = this.editor.getcursorRecordData(),
           curRowListData: any = this.findRowList({ rowList, cursorElement })
+
         dataSetCurrent = curRowListData.curRow
         curlocElData = curRowListData.curlocElData
+        cursorData = cursorElement
+        cursorPosStartX += curRowListData.offsetX
+        console.log(333333, curRowListData)
 
-        if (!!curRowListData.curRow && !!curRowListData.curRow.elementList && curRowListData.curRow.elementList.length > 0) {
-          for (let element of curRowListData.curRow.elementList) {
+        if (!!dataSetCurrent && !!dataSetCurrent.elementList && dataSetCurrent.elementList.length > 0) {
+          for (let element of dataSetCurrent.elementList) {
             if (!!curlocElData.prevEl && Object.keys(curlocElData.prevEl).length == 0) {
               break
             }
-            cursorPosStartX += element.metrics.width
+            cursorPosStartX += element.metrics!.width!
             if (element.id === curlocElData.prevEl.id) {
               break
             }
             if (element.id === curlocElData.nxetEl.id) {
-              cursorPosStartX -= element.metrics.width
+              cursorPosStartX -= element.metrics!.width!
               break
             }
           }
@@ -323,6 +326,7 @@ export class Cursor {
         dataSetCurrent.renderCoordinate.startPage > 0
           ? dataSetCurrent.renderCoordinate.startPage - 1
           : dataSetCurrent.renderCoordinate.startPage
+
       if (!!curlocElData && Object.keys(curlocElData).length > 0) {
         // 保存鼠标元素前后的id
         cursorData.prevElId = !!curlocElData.prevEl && Object.keys(curlocElData.prevEl).length > 0 ? curlocElData.prevEl.id : ''
@@ -353,7 +357,8 @@ export class Cursor {
         this.editor.setPageNo(pageNumber)
       }
 
-      console.log('存放鼠标的数据', cursorData)
+      console.log('存放鼠标的前后节点数据的id', cursorData)
+      console.log('存放鼠标的前后节点数据', curlocElData)
       console.log('鼠标的位置', curLoc)
       console.log('当前行的数据', dataSetCurrent)
 
@@ -737,38 +742,70 @@ export class Cursor {
   public findRowList(payload: any): any {
     let { rowList, cursorElement } = payload,
       curRow: IRowList = {},
-      curlocElData: any = {}
+      curlocElData: any = {},
+      offsetX: number = 0
+
     for (let r: number = 0; r < rowList.length; r++) {
+      if (!!Object.keys(curRow).length || !!Object.keys(curlocElData).length) {
+        break
+      }
+
       let rowData: IElement[] = rowList[r].elementList
-      if (!!rowData.length) {
+      if (!!rowData && !!rowData.length) {
         for (let i: number = 0; i < rowData.length; i++) {
+          if (!rowData[i].id) {
+            continue
+          }
+
           // 判断是不是在表格内触发的
           if (!!cursorElement.tableId && !!rowData[i].id && cursorElement.tableId === rowData[i].id) {
-            this.findRowList({
-              rowList: rowData[i].trArr[Number(cursorElement.rowIndex)][Number(cursorElement.colIndex)].elementList!,
+            for (let colI: number = 0; colI < cursorElement.colIndex; colI++) {
+              offsetX += rowData[i].cols[colI]
+            }
+            let curRowListData: any = this.findRowList({
+              rowList: rowData[i].trArr[Number(cursorElement.rowIndex)][Number(cursorElement.colIndex)].rowList,
               cursorElement,
             })
-          } else if (!!cursorElement.prevElId && rowData[i].id === cursorElement.prevElId) {
-            // 判断鼠标前一个元素是不是在当前行的句末，如果在句末，鼠标下一个元素则是下一行的第一个元素
-            let nxetEl: IElement = {}
-            if (rowData[rowData.length - 1].id == rowData[i].id && rowList.length - 1 > r) {
-              nxetEl = rowList[r + 1].elementList[0]
-            } else {
-              nxetEl = !!rowData[i + 1] && Object.keys(rowData[i + 1]).length > 0 && rowData[i + 1].id ? rowData[i + 1] : {}
+            curRow = curRowListData.curRow
+            curlocElData = curRowListData.curlocElData
+          } else {
+            if (!!cursorElement.prevElId && cursorElement.prevElId == rowData[i].id) {
+              // 鼠标前元素id存在的情况
+              curlocElData.prevEl = rowData[i]
+              if (rowData[i].value === WRAP || rowData.length - 1 == i) {
+                curRow = !!rowList[r + 1] ? rowList[r + 1] : rowList[r]
+                if (
+                  !!curRow &&
+                  !!curRow.elementList &&
+                  curRow.elementList.length > 0 &&
+                  !!rowList[r + 1] &&
+                  !curRow.elementList[0].hasOwnProperty('tempIndex')
+                ) {
+                  curlocElData.nxetEl = curRow.elementList![0]
+                } else {
+                  curlocElData.nxetEl = {}
+                }
+              } else {
+                curRow = rowList[r]
+                curlocElData.nxetEl = rowData[i + 1]
+              }
+              break
+            } else if (!!cursorElement.nxetElId && cursorElement.nxetElId == rowData[i].id) {
+              // 鼠标后元素id存在的情况
+              curRow = rowList[r]
+              curlocElData.prevEl = {}
+              curlocElData.nxetEl = rowData[i]
+              break
             }
-            curlocElData = {
-              prevEl: rowData[i],
-              nxetEl,
-            }
-            // 以鼠标定位前后的前一个元素来判断在哪一行， 如果是一个换行符就取下一行(主要是判断鼠标上一个元素在不在当前行的居首)
-            curRow = rowList[rowData[i].value === WRAP ? r + 1 : r]
           }
         }
       }
     }
+
     return {
       curRow,
       curlocElData,
+      offsetX,
     }
   }
 

@@ -38,7 +38,7 @@ export class TableDraw {
       rowHeight -= rowHeightS
 
       // 检查数据是否需要换页
-      let whetherTable = rowList[index].elementLists.find((item: any) => item.type == ElementType.TABLE)
+      let whetherTable = rowList[index].elementList.find((item: any) => item.type == ElementType.TABLE)
       if (whetherTable) {
         // 如果当前页大于预加载页，则停止渲染
         if (currentPage > preloadPage) {
