@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-10 16:08:51
+ * @LastEditTime: 2025-03-11 10:26:05
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -43,8 +43,9 @@ export class InsertNewData {
     }
     if (!!evtType && evtType === EventType.INPUT) {
       for (let item of payload) {
+        item = { ...point.inheritedStyle, ...item }
+        item = this.editor.getComputeElment().render(item)
         newElement.push({
-          ...point.inheritedStyle,
           ...item,
           id: generateRandomString(),
         })
@@ -61,6 +62,8 @@ export class InsertNewData {
       } else {
         elementArr = [...newElement]
       }
+      cursorElement.prevElId = newElement[newElement.length - 1].id
+      editor.setcursorRecordData(cursorElement)
       // 开始渲染
       editor.render({
         isSetCursor: true,

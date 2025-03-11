@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-03-10 18:45:03
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-03-11 10:11:09
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -359,7 +359,7 @@ export class Cursor {
 
       this.setCursor(curLoc)
 
-      // return curLoc
+      return curLoc
       //李开浪计算鼠标坐标
       // curLoc.x = cursorPosStartX
       // if (dataSetCurrent.renderCoordinate.endPage < curLoc.page || dataSetCurrent.renderCoordinate.endY < y) {
