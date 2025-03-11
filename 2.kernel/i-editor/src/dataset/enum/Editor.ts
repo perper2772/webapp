@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-03-04 17:23:57
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-03-11 09:49:01
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\enum\Editor.ts
  * @Description: 枚举editor相关常量
  */
@@ -38,6 +38,7 @@ export enum PaperMinMarin {
 
 export enum initializePage {
   initializePages = 5, // 初始加载页数
+  editPages = 2, // 修改删除懒加载页数
 }
 
 // 纸张模式
