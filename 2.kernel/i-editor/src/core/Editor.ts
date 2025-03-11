@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-10 16:06:39
+ * @LastEditTime: 2025-03-11 09:43:30
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -61,7 +61,7 @@ export default class Editor {
   private keydown: Keydown
   private canvasEvent: CanvasEvent
   private drawCoordX: number
-  private presentX: number
+  private pageUpdate: number
 
   /**
    * 构造创建编辑器
@@ -109,14 +109,15 @@ export default class Editor {
 
     this.canvasEvent.register() // 注册canvas画布事件
     this.keydown.register() // 注册键盘事件
-    this.drawCoordX = 0
-    this.presentX = 0
+    this.drawCoordX = 0 // 绘制坐标
+    this.pageUpdate = 0
 
     // 开始渲染
     this.render({
       isInit: true,
       isSetCursor: false,
       isComputeElment: true,
+      loadPage: 5,
     })
   }
 
@@ -195,11 +196,14 @@ export default class Editor {
   public getDrawCoordX(drawCoordX: number, clientHeight: number) {
     const size: Size = this.getSize(),
       height: number = size.getHeight()
-    this.presentX = drawCoordX
     //判断是否在画布底部
-    if (this.drawCoordX + height * initializePage.initializePages <= drawCoordX + clientHeight) {
+    if (this.drawCoordX + height * this.pageUpdate <= drawCoordX + clientHeight) {
       this.drawCoordX = drawCoordX + clientHeight
-      this.drawPage()
+      this.drawBody.render({
+        rowList: this.elementList.body!.rowList,
+        drawCoordX: this.drawCoordX,
+        loadPage: initializePage.initializePages,
+      })
     }
   }
   // 对应节点的样式字符串
@@ -284,24 +288,29 @@ export default class Editor {
       clearPageNum: number = 2
 
     // 判断下一个存不存在, 默认是存在的， 不存在设置为-1
-    if (!(!!canvasPage && !!canvasPage.length && canvasPage.length >= nextPageNo)) {
+    if (!(!!canvasPage && !!canvasPage.length && canvasPage.length > nextPageNo)) {
       nextPageNo = -1
       clearPageNum = 1
     }
-
+    // 设置清除画布的坐标,此位置重新渲染画布
+    this.drawCoordX = (this.getSize().getHeight() + this.getSize().getScaleEditorOption().pageGap!) * (pageNum! - 1)
     // 清除需要清除的画布
+    console.log(clearPageNum)
     for (let n: number = 0; n < clearPageNum; n++) {
       let ctx: CanvasRenderingContext2D = this.ctxCanvasList[pageNum + n],
         pageDom: HTMLCanvasElement = this.pageCanvasList[pageNum + n]
       if (ctx) ctx.clearRect(0, 0, Math.max(pageDom.width, this.size.getWidth()), Math.max(pageDom.height, this.size.getHeight()))
+      this.drawHeadFooter.render(this.ctxCanvasList[pageNum + n], pageNum + n)
     }
-
     // 移除多余页面
-    if (canvasPage.length > nextPageNo) {
+    if (canvasPage.length > nextPageNo && nextPageNo != -1) {
       for (let p: number = nextPageNo + 1; p < canvasPage.length; p++) {
         canvasPage[p].remove()
       }
     }
+    // 更新画布列表
+    this.pageCanvasList!.length = pageNum + clearPageNum
+    this.ctxCanvasList!.length = pageNum + clearPageNum
   }
   /**
    * 创建cnavas画布
@@ -342,15 +351,16 @@ export default class Editor {
     this.ctxCanvasList!.push(ctx)
     return true
   }
-  public scrollBar(): { drawCoordX: number; presentX: number } {
-    return { drawCoordX: this.drawCoordX, presentX: this.presentX }
+  //本次懒加载的页数
+  public getPageUpdate(val: number) {
+    this.pageUpdate = val
   }
   /**
    * 页面绘制
    */
-  public drawPage() {
+  public drawPage(loadPage: number) {
     // this.drawHeadFooter.render()
-    this.drawBody.render({ rowList: this.elementList.body!.rowList, drawCoordX: this.drawCoordX })
+    this.drawBody.render({ rowList: this.elementList.body!.rowList, drawCoordX: this.drawCoordX, loadPage })
   }
 
   /**
@@ -368,6 +378,7 @@ export default class Editor {
         isSourceHistory = false,
         isFirstRender = false,
         evtType,
+        loadPage,
       } = payload || {},
       { curIndex } = payload || {},
       innerWidth: number = this.size.getInnerWidth()
@@ -413,11 +424,9 @@ export default class Editor {
       }
       // this.createCanvas()
     }
-
     // 清除或者删除多余的画布
     if (!isInit) this.clearPage()
-
     // 绘制页面
-    this.drawPage()
+    this.drawPage(loadPage ? loadPage : 3)
   }
 }

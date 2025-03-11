@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-05 14:41:05
+ * @LastEditTime: 2025-03-10 18:23:20
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawBody.ts
  * @Description: 绘制信息
  */
@@ -13,6 +13,7 @@ import { Draw } from './Draw'
 import { DrawHeadFooter } from './DrawHeadFooter'
 import { initializePage } from '../../dataset/enum/Editor'
 import { ElementType } from '../../dataset/enum/ElementType'
+import { log } from 'console'
 
 export class DrawBody {
   private editor: Editor
@@ -32,7 +33,7 @@ export class DrawBody {
    */
   public render(payload: any) {
     // 解构负载参数，获取行列表和绘制的起始X坐标
-    let { rowList, drawCoordX } = payload,
+    let { rowList, drawCoordX, loadPage } = payload,
       currentPage: number = 0, // 当前页面索引，从0开始
       ctxCanvasList: any = this.editor.getCtxCanvas(), // 获取所有画布的上下文列表
       { offsetX, minTopBottomMargin, headerHeight, bodyHeight } = this.editor.getPosition().startPosition(),
@@ -42,8 +43,8 @@ export class DrawBody {
       PageHeight: number = this.editor.getSize().getHeight() + pageGap!, // 一页的总高度，包括页面间隔
       ctx: CanvasRenderingContext2D = ctxCanvasList[currentPage], // 当前页面的画布上下文
       coordPage: number = Math.ceil(drawCoordX / PageHeight) ? Math.ceil(drawCoordX / PageHeight) : 0, // 根据绘制坐标计算应该从第几页开始绘制
-      preloadPage: number = coordPage + initializePage.initializePages // 预加载的总页数
-
+      preloadPage: number = coordPage + loadPage // 预加载的总页数
+    this.editor.getPageUpdate(loadPage)
     // 如果是第一页，绘制页眉和页脚
     if (coordPage == 0) this.drawHeadFooter.render(ctx, currentPage)
 
