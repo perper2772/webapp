@@ -1,6 +1,6 @@
 <template>
   <el-form label-width="100px">
-    <el-form-item label="节点数据">
+    <el-form-item label="节点数据" label-position="top">
       <el-input
         type="textarea"
         v-model="localValue"
@@ -18,11 +18,20 @@
       <el-alert v-if="jsonError" :title="jsonError" type="error" show-icon class="error-alert" />
       <el-alert v-else title="数据格式校验通过" type="success" show-icon :closable="false" class="success-alert" />
     </el-form-item>
-    <el-form-item label="容器高度">
+    <el-form-item label="容器高度" label-position="left">
       <el-input v-model="module.options.height" />
     </el-form-item>
-    <el-form-item label="容器宽度">
+    <el-form-item label="容器宽度" label-position="left">
       <el-input v-model="module.options.width" />
+    </el-form-item>
+    <el-form-item label="默认展开所有节点" label-position="left">
+      <el-switch v-model="module.options.defaultExpandAll" />
+    </el-form-item>
+    <el-form-item label="勾选父节点是否选中子节点" label-position="left" label-width="150px">
+      <el-switch v-model="module.options.checkStrictly" active-text="是" inactive-text="否" />
+    </el-form-item>
+    <el-form-item label="隐藏展开按钮" label-position="left">
+      <el-switch v-model="module.options.hideExpandIcon" active-text="隐藏" inactive-text="显示" />
     </el-form-item>
   </el-form>
 </template>
