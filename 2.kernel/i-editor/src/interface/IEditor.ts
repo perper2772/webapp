@@ -3,14 +3,14 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-06 14:38:25
+ * @LastEditTime: 2025-03-12 15:13:12
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IEditor.ts
  * @Description: editor 相关的配置约束
  */
 import { EditorMode } from '../dataset/enum/Editor'
 import { PxMmRate } from '../dataset/enum/ConvertRate'
 import { ICurrentPaper } from '../interface/IPaperConfig'
-import { IElementList } from './IElementList'
+import { IElementList, IElement } from './IElementList'
 
 export interface IEditorOption {
   [key: string]: any // 循环对象对应的key
@@ -49,9 +49,9 @@ export interface IEditorConfig extends IEditorOption {
 }
 
 export interface ICursorRecordData {
-  prevElId?: string // 光标前元素的id
-  nxetElId?: string // 光标后元素的id
-  tableId?: string // 光标触发的那一个表格
+  prevEl?: IElement // 光标前元素
+  nxetEl?: IElement // 光标后元素
+  tableId?: string // 光标触发的那一个表格id
   colIndex?: string | number // 光标触发的表格的列数索引(tr中td的索引)
   rowIndex?: string | number // 光标触发的表格的行数索引(tr的索引)
 }

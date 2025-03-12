@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-12 11:55:40
+ * @LastEditTime: 2025-03-12 15:14:29
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -83,7 +83,7 @@ export class InsertNewData {
       } else {
         elementArr = [...newElement]
       }
-      cursorElement.prevElId = newElement[newElement.length - 1].id
+      cursorElement.prevEl = newElement[newElement.length - 1]
       editor.setcursorRecordData(cursorElement)
       // 开始渲染
       editor.render({
@@ -136,7 +136,7 @@ export class InsertNewData {
     } else if (payloads.type == ElementType.CHECKBOX || payloads.type == ElementType.RADIO) {
       // 处理复选框和单选框
       let values = payloads.option.split('\n'), // 获取选项值
-        controlParentId: string = !cursorElement.nxetElId!
+        controlParentId: string = !cursorElement.nxetEl!.id!
           ? ''
           : findBoundaryAttr!.controlId
             ? (findBoundaryAttr!.controlId as string)
@@ -163,7 +163,7 @@ export class InsertNewData {
         data: { ...newElement[1] },
       })
     } else {
-      if (findBoundaryAttr!.controlType == CONTROL_TYPE.TYPE1 && cursorElement.nxetElId!) {
+      if (findBoundaryAttr!.controlType == CONTROL_TYPE.TYPE1 && cursorElement.nxetEl!.id!) {
         // 花括号不能插入
         ElMessage({
           message: '插入失败，此区域中不能插入！',
@@ -173,7 +173,7 @@ export class InsertNewData {
         let controlType: number = payloads.controlType!,
           // values: string = !!payloads.defaultValue ? payloads.defaultValue! : payloads.placeholder!,
           values: any = payloads.value ? payloads.value : '',
-          controlParentId: string = !cursorElement.nxetElId!
+          controlParentId: string = !cursorElement.nxetEl!.id!
             ? ''
             : findBoundaryAttr!.controlId
               ? (findBoundaryAttr!.controlId as string)

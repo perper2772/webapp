@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-12 15:04:45
+ * @LastEditors: actor
+ * @LastEditTime: 2025-03-12 15:19:14
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -307,7 +307,7 @@ export class Cursor {
 
         if (!!dataSetCurrent && !!dataSetCurrent.elementList && dataSetCurrent.elementList.length > 0) {
           for (let element of dataSetCurrent.elementList) {
-            if (!!curlocElData.prevEl && Object.keys(curlocElData.prevEl).length == 0) {
+            if (!!curlocElData.prevEl && !Object.keys(curlocElData.prevEl).length) {
               break
             }
             cursorPosStartX += element.metrics!.width!
@@ -330,8 +330,8 @@ export class Cursor {
 
       if (!!curlocElData && Object.keys(curlocElData).length > 0) {
         // 保存鼠标元素前后的id
-        cursorData.prevElId = !!curlocElData.prevEl && Object.keys(curlocElData.prevEl).length > 0 ? curlocElData.prevEl.id : ''
-        cursorData.nxetElId = !!curlocElData.nxetEl && Object.keys(curlocElData.nxetEl).length > 0 ? curlocElData.nxetEl.id : ''
+        cursorData.prevEl = !!curlocElData.prevEl && Object.keys(curlocElData.prevEl).length > 0 ? curlocElData.prevEl : {}
+        cursorData.nxetEl = !!curlocElData.nxetEl && Object.keys(curlocElData.nxetEl).length > 0 ? curlocElData.nxetEl : {}
 
         for (let ItemKey in curlocElData) {
           let itemEL: IElement = curlocElData[ItemKey]
@@ -772,7 +772,7 @@ export class Cursor {
             curRow = curRowListData.curRow
             curlocElData = curRowListData.curlocElData
           } else {
-            if (!!cursorElement.prevElId && cursorElement.prevElId == rowData[i].id) {
+            if (!!cursorElement.prevEl.id && cursorElement.prevEl.id == rowData[i].id) {
               // 鼠标前元素id存在的情况
               curlocElData.prevEl = rowData[i]
               if (rowData[i].value === WRAP || rowData.length - 1 == i) {
@@ -793,7 +793,7 @@ export class Cursor {
                 curlocElData.nxetEl = rowData[i + 1]
               }
               break
-            } else if (!!cursorElement.nxetElId && cursorElement.nxetElId == rowData[i].id) {
+            } else if (!!cursorElement.nxetEl.id && cursorElement.nxetEl.id == rowData[i].id) {
               // 鼠标后元素id存在的情况
               curRow = rowList[r]
               curlocElData.prevEl = {}
@@ -901,17 +901,17 @@ export class Cursor {
       elementArr = elementArr[tableInsertion].trArr[Number(payload.rowIndex)][Number(payload.colIndex)].elementList!
     }
     // 判断鼠标前元素id是否存在
-    if (payload.prevElId) {
-      prevElIndex = elementArr.findIndex((item: any) => item.id === payload.prevElId)
+    if (payload.prevEl.id) {
+      prevElIndex = elementArr.findIndex((item: any) => item.id === payload.prevEl.id)
       cursorElement.prevEl = elementArr[prevElIndex]
       cursorElement.inheritedStyle = elementArr[prevElIndex]
     }
     // 判断鼠标后元素id是否存在
-    if (payload.nxetElId) {
-      nxetElIndex = elementArr.findIndex((item: any) => item.id === payload.nxetElId)
+    if (payload.nxetEl.id) {
+      nxetElIndex = elementArr.findIndex((item: any) => item.id === payload.nxetEl.id)
       cursorElement.nxetEl = elementArr[nxetElIndex]
     }
-    if (payload.prevElId) {
+    if (payload.prevEl.id) {
       cursorElement.elementIndex = prevElIndex + 1
       //判断是否在组件内
       if (cursorElement.prevEl.controlType === CONTROL_TYPE.TYPE2) {
@@ -980,8 +980,8 @@ export class Cursor {
         }
       } else if (cursorElement.prevEl.value == WRAP) {
         // 换行符，继承后一个元素
-        if (payload.nxetElId) {
-          let nxetElIndex = elementArr.findIndex((item: any) => item.id === payload.nxetElId)
+        if (payload.nxetEl.id) {
+          let nxetElIndex = elementArr.findIndex((item: any) => item.id === payload.nxetEl.id)
           cursorElement.elementIndex = nxetElIndex
           cursorElement.nxetEl = elementArr[nxetElIndex]
           // 判断后一个元素是否是组件，不是组件继承
@@ -993,7 +993,7 @@ export class Cursor {
         // 非组件||非换行符，继承前一个元素
         cursorElement.inheritedStyle = cursorElement.prevEl
       }
-    } else if (payload.nxetElId) {
+    } else if (payload.nxetEl.id) {
       cursorElement.elementIndex = nxetElIndex
       // 判断后一个元素是否是组件，不是组件继承
       if (cursorElement.nxetEl.controlType != CONTROL_TYPE.TYPE2 && cursorElement.nxetEl.controlType != CONTROL_TYPE.TYPE1) {

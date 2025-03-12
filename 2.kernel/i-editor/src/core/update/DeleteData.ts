@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-12 11:28:26
+ * @LastEditTime: 2025-03-12 15:21:52
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\DeleteData.ts
  * @Description: 删除旧的元素
  */
@@ -26,7 +26,7 @@ export class DeleteData {
   /**
    * 删除查找要删除的元素
    */
-  public deleteElementArr(deleteElId: string | undefined, evtType: string, elementListData?: IElement[]) {
+  public deleteElementArr(deleteEl: IElement | undefined, evtType: string, elementListData?: IElement[]) {
     let editor: Editor = this.editor,
       editorZone: string = editor.getEditorZone(),
       elementList: IElementList = editor.getElementList(),
@@ -36,32 +36,33 @@ export class DeleteData {
 
     // 判断向前或者向后删除的元素存不存在
     if (
-      (evtType == EventType.BACK_SPACE && cursorElement.prevElId == '') ||
-      (evtType == EventType.DELETE && cursorElement.nxetElId == '')
+      (evtType == EventType.BACK_SPACE && !!cursorElement.prevEl && !Object.keys(cursorElement.prevEl).length) ||
+      (evtType == EventType.DELETE && !!cursorElement.nxetEl && !Object.keys(cursorElement.nxetEl).length)
     ) {
       return
     }
 
     // 查找要删除的元素
-    for (let i = elementArr.length - 1; i >= 0; i--) {
+    for (let i = 0; i < elementArr.length; i++) {
+      console.log(44444, elementArr[i])
       if (!elementArr[i] || !Object.keys(elementArr[i]).length || !elementArr[i].hasOwnProperty('id')) {
         continue
       }
       // 判断是不是操作表格内的元素
       if (!!cursorElement.tableId && cursorElement.tableId === elementArr[i].id) {
         elementArr = elementArr[i].trArr[Number(cursorElement.rowIndex)][Number(cursorElement.colIndex)].elementList!
-        this.deleteElementArr(deleteElId, evtType, elementArr)
-      } else if (elementArr[i].id === deleteElId) {
+        this.deleteElementArr(deleteEl, evtType, elementArr)
+      } else if (elementArr[i].id === deleteEl!.id) {
         if (evtType == EventType.BACK_SPACE) {
           editor.setcursorRecordData({
             ...cursorElement,
-            prevElId: !!elementArr[i - 1] && !!elementArr[i - 1].id ? elementArr[i - 1].id : '',
+            prevEl: !!elementArr[i - 1] && !!Object.keys(elementArr[i - 1]).length ? elementArr[i - 1] : {},
           })
         }
         if (evtType === EventType.DELETE) {
           editor.setcursorRecordData({
             ...cursorElement,
-            nxetElId: !!elementArr[i + 1] && !!elementArr[i + 1].id ? elementArr[i + 1].id : '',
+            nxetEl: !!elementArr[i + 1] && !!Object.keys(elementArr[i + 1]).length ? elementArr[i + 1] : {},
           })
         }
         elementArr.splice(i, 1) // 删除元素
@@ -73,8 +74,8 @@ export class DeleteData {
           elementArr.push(newElment)
           editor.setcursorRecordData({
             ...cursorElement,
-            prevElId: newElment.id,
-            nxetElId: '',
+            prevEl: newElment,
+            nxetEl: {},
           })
         }
         break
@@ -113,9 +114,10 @@ export class DeleteData {
     // 向前删除数据 或 向后删除数据
     if (evtType == EventType.BACK_SPACE || evtType === EventType.DELETE) {
       if (!!cursorElement && typeof cursorElement == 'object' && Object.keys(cursorElement).length > 0) {
-        let rermovwElId: string | undefined = evtType === EventType.BACK_SPACE ? cursorElement.prevElId : cursorElement.nxetElId
-        if (!!rermovwElId) {
-          this.deleteElementArr(rermovwElId, evtType)
+        let rermovwEl: IElement | string | undefined =
+          evtType === EventType.BACK_SPACE ? cursorElement.prevEl : cursorElement.nxetEl
+        if (!!rermovwEl) {
+          this.deleteElementArr(rermovwEl, evtType)
         }
       }
       // let index: number = evtType == EventType.BACK_SPACE ? 0 : 1
