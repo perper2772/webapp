@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-17 18:27:15
+ * @LastEditTime: 2025-03-12 17:14:36
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -105,6 +105,7 @@
     textBarCodeInput,
     textQrCodeInput,
   } from '../../dataset/constant/ElasticArea' // 引入数据
+  import { ICursorElement } from '../../interface/IElementList'
   import { PAGE } from '../../dataset/constant/Common'
   const Tooltip = defineAsyncComponent(() => import('../popUpBox/Tooltip.vue'))
   const PullDownSet = defineAsyncComponent(() => import('../exhibition/PullDownSet.vue'))
@@ -286,7 +287,7 @@
 
   // 图片转换base64
   const handleFileChange = (event: any) => {
-    const innerWidth: number = EditorInstance().getSize().getInnerWidth()
+    const cursorElement: ICursorElement = EditorInstance().getCursorElement()
     //图片流转Base64
     const file = event.target.files[0]
     const reader = new FileReader()
@@ -295,7 +296,7 @@
       // 创建 Image 对象
       const img = new Image()
       img.onload = () => {
-        const width = img.width > innerWidth ? innerWidth : img.width
+        const width = img.width > cursorElement.zoneWidth! ? cursorElement.zoneWidth! : img.width
         const height = img.height * (width / img.width)
         // 在这里可以对 base64Data 和尺寸进行进一步处理
         state.PopUp.data.width = width

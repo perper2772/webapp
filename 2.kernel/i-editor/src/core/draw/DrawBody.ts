@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-12 15:58:26
+ * @LastEditTime: 2025-03-12 17:58:35
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawBody.ts
  * @Description: 绘制信息
  */
@@ -46,8 +46,8 @@ export class DrawBody {
     this.editor.getPageUpdate(loadPage)
     console.log('绘制数据：', rowList)
 
-    // 如果是第一页，绘制页眉和页脚
-    if (coordPage == 0) this.drawHeadFooter.render(ctx, currentPage)
+    // 初始化绘制页眉和页脚，判断当前是否是第一页，当前画布只有一页。
+    if (coordPage == 0 && ctxCanvasList.length == 1) this.drawHeadFooter.render(ctx, currentPage)
 
     // 循环遍历每一行数据进行绘制
     for (let index = 0; index < rowList.length; index++) {
