@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-10 17:42:44
+ * @LastEditTime: 2025-03-11 19:31:49
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\DeleteData.ts
  * @Description: 删除旧的元素
  */
@@ -37,11 +37,15 @@ export class DeleteData {
     if (
       (evtType == EventType.BACK_SPACE && cursorElement.prevElId == '') ||
       (evtType == EventType.DELETE && cursorElement.nxetElId == '')
-    )
+    ) {
       return
+    }
 
     // 查找要删除的元素
     for (let i = elementArr.length - 1; i >= 0; i--) {
+      if (!elementArr[i] || !Object.keys(elementArr[i]).length || !elementArr[i].hasOwnProperty('id')) {
+        continue
+      }
       // 判断是不是操作表格内的元素
       if (!!cursorElement.tableId && cursorElement.tableId === elementArr[i].id) {
         elementArr = elementArr[i].trArr[Number(cursorElement.rowIndex)][Number(cursorElement.colIndex)].elementList!
@@ -52,15 +56,14 @@ export class DeleteData {
             ...cursorElement,
             prevElId: !!elementArr[i - 1] && !!elementArr[i - 1].id ? elementArr[i - 1].id : '',
           })
-          elementArr.splice(i, 1) // 删除元素
         }
         if (evtType === EventType.DELETE) {
           editor.setcursorRecordData({
             ...cursorElement,
             nxetElId: !!elementArr[i + 1] && !!elementArr[i + 1].id ? elementArr[i + 1].id : '',
           })
-          elementArr.splice(i + 1, 1) // 删除元素
         }
+        elementArr.splice(i, 1) // 删除元素
         break
       }
     }
@@ -97,8 +100,10 @@ export class DeleteData {
     // 向前删除数据 或 向后删除数据
     if (evtType == EventType.BACK_SPACE || evtType === EventType.DELETE) {
       if (!!cursorElement && typeof cursorElement == 'object' && Object.keys(cursorElement).length > 0) {
-        let rermovwElId: string | undefined = EventType.BACK_SPACE ? cursorElement.prevElId : cursorElement.nxetElId
-        this.deleteElementArr(rermovwElId, evtType)
+        let rermovwElId: string | undefined = evtType === EventType.BACK_SPACE ? cursorElement.prevElId : cursorElement.nxetElId
+        if (!!rermovwElId) {
+          this.deleteElementArr(rermovwElId, evtType)
+        }
       }
       // let index: number = evtType == EventType.BACK_SPACE ? 0 : 1
       // if (!!cursorElement[index] && typeof cursorElement[index] == 'object' && Object.keys(cursorElement[index]).length > 0) {
