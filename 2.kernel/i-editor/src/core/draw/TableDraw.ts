@@ -38,10 +38,10 @@ export class TableDraw {
       rowHeight -= rowHeightS
 
       // 检查数据是否需要换页
-      let whetherTable = rowList[index].elementLists.find((item: any) => item.type == ElementType.TABLE)
+      let whetherTable = rowList[index].elementList.find((item: any) => item.type == ElementType.TABLE)
       if (whetherTable) {
         // 如果当前页大于预加载页，则停止渲染
-        if (currentPage > preloadPage) {
+        if (currentPage >= preloadPage) {
           break
         }
         // 处理表格数据的渲染
@@ -62,16 +62,16 @@ export class TableDraw {
         if (pageFeedHeight > renderHeight + rowHeightS) {
           renderHeight += rowHeightS // 累计当前高度
         } else {
-          if (currentPage < preloadPage) {
+          if (currentPage >= preloadPage) {
+            break
+          } else {
             // 每页绘画节点初始化
             renderHeight = minTopBottomMargin + headerHeight + rowHeightS
             currentPage++ // 页数自增
             this.editor.createCanvass(currentPage)
-          } else {
-            break
           }
         }
-
+        console.log(111111111111)
         rowList[index].renderCoordinate = {
           startPage: currentPage + 1,
           startY: renderHeight - rowHeightS,
@@ -80,7 +80,7 @@ export class TableDraw {
         }
 
         // 根据当前页和坐标页的关系，决定是否进行渲染
-        if (coordPage < currentPage || coordPage == 0) {
+        if (coordPage <= currentPage) {
           Draw.render({ ctx: ctxCanvasList[currentPage], renderHeight, rowList: rowList[index], renderWidth: renderWidth })
         }
       }
@@ -185,7 +185,7 @@ export class TableDraw {
           //当前单元格 跨页大约1页
           if (Page > 1) {
             for (let pageIndex = drawingData.startPage; pageIndex <= drawingData.endPage; pageIndex++) {
-              if (coordPage < pageIndex || coordPage == 0) {
+              if (coordPage <= pageIndex) {
                 if (pageIndex == drawingData.startPage) {
                   //此单元格 第一页
                   this.drawTableLines(
@@ -234,7 +234,7 @@ export class TableDraw {
               }
             }
           } else {
-            if (coordPage < drawingData.startPage || coordPage == 0) {
+            if (coordPage <= drawingData.startPage) {
               //此单元格 第一页
               this.drawTableLines(
                 startCtx,
@@ -247,7 +247,7 @@ export class TableDraw {
               //尾部横线
               this.drawSingleLine(startCtx, offsetX, pageFeedHeight, offsetX + rowList.metrics.width, pageFeedHeight)
             }
-            if (coordPage < drawingData.endPage || coordPage == 0) {
+            if (coordPage <= drawingData.endPage) {
               // 此单元格最后一页
               this.drawTableLines(
                 endCtx,
@@ -261,7 +261,7 @@ export class TableDraw {
               this.drawSingleLine(endCtx, offsetX, eachPage, offsetX + rowList.metrics.width, eachPage)
             }
           }
-        } else if (coordPage < drawingData.startPage || coordPage == 0) {
+        } else if (coordPage <= drawingData.startPage) {
           //单元格在一页情况
           this.drawTableLines(
             startCtx,

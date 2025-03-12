@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-11 10:08:34
+ * @LastEditTime: 2025-03-11 16:31:15
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -30,6 +30,7 @@ import { CanvasEvent } from './event/CanvasEvent'
 import { Keydown } from './event/Keydown'
 import { initializePage } from '../dataset/enum/Editor'
 import { EditorZone } from '../dataset/enum/Editor'
+import { log } from 'node:console'
 
 export default class Editor {
   private initialData: any
@@ -49,6 +50,7 @@ export default class Editor {
   private position: Position
   private computePage: ComputePage
   private cursorRecordData: ICursorRecordData
+  private cursorElement: any //数据占位
 
   private drawBody: DrawBody
   private drawHeadFooter: DrawHeadFooter
@@ -93,6 +95,7 @@ export default class Editor {
     this.position = new Position(this) // 获取相关绘制的位置信息
     this.computePage = new ComputePage(this) // 计算有多少页
     this.cursorRecordData = {}
+    this.cursorElement = {}
 
     this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
     this.createCanvas(0) // 创建第一个画布
@@ -197,7 +200,7 @@ export default class Editor {
     const size: Size = this.getSize(),
       height: number = size.getHeight()
     //判断是否在画布底部
-    if (this.drawCoordX + height * this.pageUpdate <= drawCoordX + clientHeight) {
+    if (this.drawCoordX + height * this.pageUpdate < drawCoordX + clientHeight) {
       this.drawCoordX = drawCoordX + clientHeight
       this.drawBody.render({
         rowList: this.elementList.body!.rowList,
@@ -220,6 +223,11 @@ export default class Editor {
   // 触发光标位置的信息
   public getcursorRecordData(): ICursorRecordData {
     return this.cursorRecordData
+  }
+
+  //点击鼠标的元素信息
+  public getCursorElement(): any {
+    return this.cursorElement
   }
   // 当前可操作编辑的区域
   public getEditorZone(): string {
@@ -293,9 +301,8 @@ export default class Editor {
       clearPageNum = 1
     }
     // 设置清除画布的坐标,此位置重新渲染画布
-    this.drawCoordX = (this.getSize().getHeight() + this.getSize().getScaleEditorOption().pageGap!) * (pageNum! - 1)
+    this.drawCoordX = (this.getSize().getHeight() + this.getSize().getScaleEditorOption().pageGap!) * pageNum!
     // 清除需要清除的画布
-    console.log(clearPageNum)
     for (let n: number = 0; n < clearPageNum; n++) {
       let ctx: CanvasRenderingContext2D = this.ctxCanvasList[pageNum + n],
         pageDom: HTMLCanvasElement = this.pageCanvasList[pageNum + n]

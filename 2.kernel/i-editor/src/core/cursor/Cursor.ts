@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-11 10:11:09
+ * @LastEditTime: 2025-03-11 18:26:56
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -19,8 +19,7 @@ import { EditorZone } from '../../dataset/enum/Editor'
 import { debounceFn, excludeAttrFn } from '../../utils/index'
 import { EventType } from '../../dataset/enum/EventType'
 import { ElementType } from '../../dataset/enum/ElementType'
-import { WRAP } from '../../dataset/constant/Common'
-import { el } from 'element-plus/es/locale'
+import { WRAP, CONTROL_TYPE, CONTROL_SYMBOL } from '../../dataset/constant/Common'
 
 export class Cursor {
   private editor: Editor
@@ -351,14 +350,12 @@ export class Cursor {
 
         // 存放当前触发的页数
         this.editor.setPageNo(pageNumber)
+        this.editor.setPageNo(pageNumber)
       }
-
-      console.log('存放鼠标的数据', cursorData)
-      console.log('鼠标的位置', curLoc)
-      console.log('当前行的数据', dataSetCurrent)
 
       this.setCursor(curLoc)
 
+      this.setCursorElement(cursorData)
       return curLoc
       //李开浪计算鼠标坐标
       // curLoc.x = cursorPosStartX
@@ -745,7 +742,7 @@ export class Cursor {
           // 判断是不是在表格内触发的
           if (!!cursorElement.tableId && !!rowData[i].id && cursorElement.tableId === rowData[i].id) {
             this.findRowList({
-              rowList: rowData[i].trArr[Number(cursorElement.rowIndex)][Number(cursorElement.colIndex)].elementList!,
+              rowList: rowData[i].trArr[Number(cursorElement.rowIndex)][Number(cursorElement.colIndex)],
               cursorElement,
             })
           } else if (!!cursorElement.prevElId && rowData[i].id === cursorElement.prevElId) {
@@ -805,7 +802,6 @@ export class Cursor {
    * 设置鼠标的位置
    */
   public setCursor(payload?: any) {
-    console.log('设置鼠标的位置:   ', payload)
     let editor: any = this.editor,
       container: HTMLDivElement = editor.getContainerParentNode(),
       editorCursor: any = container.querySelector('.editor-cursor'),
@@ -837,5 +833,84 @@ export class Cursor {
     const data = (<InputEvent>evt).data
     if (!data || this.canvasEvent.getIsCompositing()) return
     this.canvasEvent.input(data)
+  }
+
+  public setCursorElement(payload?: any) {
+    let editor: Editor = this.editor, // 编辑器实例
+      zone: string = editor.getEditorZone(),
+      elementList: IElementList = editor.getElementList(), // 所有canvas编辑器的配置项
+      elementArr: IElement[] = elementList[zone].elementList!, // 页眉、正文、页尾区域数据
+      // CONTROL_TYPE.TYPE1 //小括号
+      // CONTROL_TYPE.TYPE2 // 大括号
+      cursorElement = {
+        inComponent: false, //是否组件内
+        optionsType: 0, // 1:小括号 2: 大括号,0正文区域
+        inheritedStyle: {}, // 继承的样式
+        elementIndex: 1,
+      },
+      prevEl: IElement = {},
+      nxetEl: IElement = {}
+
+    if (payload.tableId) {
+      let tableInsertion = elementArr.findIndex((item: any) => item.id === payload.tableId)
+      elementArr = elementArr[tableInsertion].trArr[Number(payload.rowIndex)][Number(payload.colIndex)].elementList!
+    }
+
+    if (payload.prevElId) {
+      let prevElIndex = elementArr.findIndex((item: any) => item.id === payload.prevElId)
+      prevEl = elementArr[prevElIndex]
+      //判断是否在组件内
+      if (prevEl.controlType === CONTROL_TYPE.TYPE2) {
+        //大括号中
+        if (prevEl.value != CONTROL_SYMBOL.CONTROL_TYPE_2[1]) {
+          cursorElement.optionsType = CONTROL_TYPE.TYPE2
+          cursorElement.inComponent = true
+          cursorElement.inheritedStyle = prevEl
+        } else {
+          // 在大括号后面，继承大括号前面的元素属性
+          for (let index = prevElIndex; index >= 0; index--) {
+            if (elementArr[index].controlId != prevEl.controlId && elementArr[index].controlParentId != prevEl.controlId) {
+              cursorElement.inheritedStyle = elementArr[index]
+              break
+            }
+          }
+        }
+      } else if (prevEl.controlType === CONTROL_TYPE.TYPE1) {
+        //小括号中
+        if (prevEl.value != CONTROL_SYMBOL.CONTROL_TYPE_1[1]) {
+          cursorElement.optionsType = CONTROL_TYPE.TYPE1
+          cursorElement.inComponent = true
+          cursorElement.inheritedStyle = prevEl
+        } else {
+          // 在小括号后面，继承小括号前面的元素属性
+          for (let index = prevElIndex; index >= 0; index--) {
+            if (elementArr[index].controlId != prevEl.controlId) {
+              cursorElement.inheritedStyle = elementArr[index]
+              break
+            }
+          }
+        }
+      } else if (prevEl.value == WRAP) {
+        // 换行符，继承后一个元素
+        if (payload.nxetElId) {
+          let nxetElIndex = elementArr.findIndex((item: any) => item.id === payload.nxetElId)
+          nxetEl = elementArr[nxetElIndex]
+          // 判断后一个元素是否是组件，不是组件继承
+          if (nxetEl.controlType != CONTROL_TYPE.TYPE2 && nxetEl.controlType != CONTROL_TYPE.TYPE1) {
+            cursorElement.inheritedStyle = nxetEl
+          }
+        }
+      } else {
+        // 非组件||非换行符，继承前一个元素
+        cursorElement.inheritedStyle = prevEl
+      }
+    } else if (payload.nxetElId) {
+      let nxetElIndex = elementArr.findIndex((item: any) => item.id === payload.nxetElId)
+      nxetEl = elementArr[nxetElIndex]
+      // 判断后一个元素是否是组件，不是组件继承
+      if (nxetEl.controlType != CONTROL_TYPE.TYPE2 && nxetEl.controlType != CONTROL_TYPE.TYPE1) {
+        cursorElement.inheritedStyle = nxetEl
+      }
+    }
   }
 }

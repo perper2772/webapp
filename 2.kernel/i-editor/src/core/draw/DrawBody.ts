@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-10 18:23:20
+ * @LastEditTime: 2025-03-12 09:43:13
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawBody.ts
  * @Description: 绘制信息
  */
@@ -13,7 +13,6 @@ import { Draw } from './Draw'
 import { DrawHeadFooter } from './DrawHeadFooter'
 import { initializePage } from '../../dataset/enum/Editor'
 import { ElementType } from '../../dataset/enum/ElementType'
-import { log } from 'console'
 
 export class DrawBody {
   private editor: Editor
@@ -45,6 +44,8 @@ export class DrawBody {
       coordPage: number = Math.ceil(drawCoordX / PageHeight) ? Math.ceil(drawCoordX / PageHeight) : 0, // 根据绘制坐标计算应该从第几页开始绘制
       preloadPage: number = coordPage + loadPage // 预加载的总页数
     this.editor.getPageUpdate(loadPage)
+    console.log(coordPage, preloadPage)
+
     // 如果是第一页，绘制页眉和页脚
     if (coordPage == 0) this.drawHeadFooter.render(ctx, currentPage)
 
@@ -53,7 +54,7 @@ export class DrawBody {
       let rowHeight = rowList[index].height > 0 ? rowList[index].height + rowList[index].ascent : 0 // 计算当前行的高度
 
       // 检查当前行是否包含表格元素，以确定是否需要换页
-      let whetherTable = rowList[index].elementLists.find((item: any) => item.type == ElementType.TABLE)
+      let whetherTable = rowList[index].elementList.find((item: any) => item.type == ElementType.TABLE)
       if (whetherTable) {
         // 如果当前页剩余空间不足以绘制表格的最小高度，则换页
         if (pageFeedHeight < renderHeight + whetherTable.minHeight) {
@@ -69,7 +70,7 @@ export class DrawBody {
         }
 
         // 如果当前页数超过了预加载页数，停止绘制
-        if (currentPage > preloadPage) {
+        if (currentPage >= preloadPage) {
           break
         }
 
@@ -101,13 +102,13 @@ export class DrawBody {
         if (pageFeedHeight > renderHeight + rowHeight) {
           renderHeight += rowHeight // 累加当前行高度到绘制高度
         } else {
-          if (currentPage < preloadPage) {
+          if (currentPage >= preloadPage) {
+            break
+          } else {
             renderHeight = minTopBottomMargin + headerHeight + rowHeight // 重新初始化绘制高度并加上当前行高度
             currentPage++ // 页数自增
             this.editor.createCanvass(currentPage) // 创建新的画布
             ctx = ctxCanvasList[currentPage] // 更新当前画布上下文
-          } else {
-            break // 如果超过了预加载页数，停止绘制
           }
         }
 
@@ -118,7 +119,7 @@ export class DrawBody {
           endY: renderHeight,
         }
         // 绘制当前行，如果当前页大于预加载页数，则不绘制
-        if (coordPage < currentPage || coordPage == 0) {
+        if (coordPage <= currentPage) {
           this.draw.render({ ctx, renderHeight, rowList: rowList[index], renderWidth: offsetX })
         }
       }
