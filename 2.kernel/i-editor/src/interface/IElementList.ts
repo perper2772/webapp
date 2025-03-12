@@ -105,5 +105,7 @@ export interface ICursorElement {
   inComponent: boolean //是否组件内
   optionsType: number // 1:小括号 2: 大括号,0正文区域
   inheritedStyle: IElement //继承的样式
+  prevEl: IElement
+  nxetEl: IElement
   elementIndex: number // 当前光标所在的元素索引
 }

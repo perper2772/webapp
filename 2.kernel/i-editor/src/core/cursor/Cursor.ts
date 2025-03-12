@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-12 10:10:44
+ * @LastEditTime: 2025-03-12 14:41:19
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -888,73 +888,115 @@ export class Cursor {
         inComponent: false, //是否组件内
         optionsType: 0, // 1:小括号 2: 大括号,0正文区域
         inheritedStyle: {}, // 继承的样式
+        prevEl: {},
+        nxetEl: {},
         elementIndex: 1,
       },
-      prevEl: IElement = {},
-      nxetEl: IElement = {}
+      prevElIndex: number = 0,
+      nxetElIndex: number = 0
 
     if (payload.tableId) {
       let tableInsertion = elementArr.findIndex((item: any) => item.id === payload.tableId)
       elementArr = elementArr[tableInsertion].trArr[Number(payload.rowIndex)][Number(payload.colIndex)].elementList!
     }
-
+    // 判断鼠标前元素id是否存在
     if (payload.prevElId) {
-      let prevElIndex = elementArr.findIndex((item: any) => item.id === payload.prevElId)
+      prevElIndex = elementArr.findIndex((item: any) => item.id === payload.prevElId)
+      cursorElement.prevEl = elementArr[prevElIndex]
+      cursorElement.inheritedStyle = elementArr[prevElIndex]
+    }
+    // 判断鼠标后元素id是否存在
+    if (payload.nxetElId) {
+      nxetElIndex = elementArr.findIndex((item: any) => item.id === payload.nxetElId)
+      cursorElement.nxetEl = elementArr[nxetElIndex]
+    }
+    if (payload.prevElId) {
       cursorElement.elementIndex = prevElIndex + 1
-      prevEl = elementArr[prevElIndex]
       //判断是否在组件内
-      if (prevEl.controlType === CONTROL_TYPE.TYPE2) {
+      if (cursorElement.prevEl.controlType === CONTROL_TYPE.TYPE2) {
         //大括号中
-        if (prevEl.value != CONTROL_SYMBOL.CONTROL_TYPE_2[1]) {
-          cursorElement.optionsType = CONTROL_TYPE.TYPE2
-          cursorElement.inComponent = true
-          cursorElement.inheritedStyle = prevEl
-        } else {
+        if (cursorElement.prevEl.value == CONTROL_SYMBOL.CONTROL_TYPE_2[1]) {
+          console.log(333333333333333)
+
+          cursorElement.inComponent = false
           // 在大括号后面，继承大括号前面的元素属性
           for (let index = prevElIndex; index >= 0; index--) {
-            if (elementArr[index].controlId != prevEl.controlId && elementArr[index].controlParentId != prevEl.controlId) {
+            if (cursorElement.prevEl.controlType) {
               cursorElement.inheritedStyle = elementArr[index]
               break
             }
           }
-        }
-      } else if (prevEl.controlType === CONTROL_TYPE.TYPE1) {
-        //小括号中
-        if (prevEl.value != CONTROL_SYMBOL.CONTROL_TYPE_1[1]) {
-          cursorElement.optionsType = CONTROL_TYPE.TYPE1
+        } else if (cursorElement.prevEl.value == CONTROL_SYMBOL.CONTROL_TYPE_2[0]) {
           cursorElement.inComponent = true
-          cursorElement.inheritedStyle = prevEl
+          if (cursorElement.nxetEl.value == CONTROL_SYMBOL.CONTROL_TYPE_2[1]) {
+            //大括号内第一个位置
+            for (let index = prevElIndex; index >= 0; index--) {
+              if (cursorElement.prevEl.controlType) {
+                cursorElement.inheritedStyle = elementArr[index]
+                break
+              }
+            }
+          } else {
+            cursorElement.inheritedStyle = cursorElement.nxetEl
+          }
         } else {
+          cursorElement.inComponent = true
+          cursorElement.optionsType = CONTROL_TYPE.TYPE2
+          cursorElement.inheritedStyle = cursorElement.prevEl
+        }
+      } else if (cursorElement.prevEl.controlType === CONTROL_TYPE.TYPE1) {
+        //小括号中
+        if (cursorElement.prevEl.value == CONTROL_SYMBOL.CONTROL_TYPE_1[1]) {
           // 在小括号后面，继承小括号前面的元素属性
           for (let index = prevElIndex; index >= 0; index--) {
-            if (elementArr[index].controlId != prevEl.controlId) {
+            if (elementArr[index].controlId != cursorElement.prevEl.controlId) {
               cursorElement.inheritedStyle = elementArr[index]
               break
             }
           }
+        } else if (cursorElement.prevEl.value == CONTROL_SYMBOL.CONTROL_TYPE_1[0]) {
+          cursorElement.inComponent = true
+          if (cursorElement.nxetEl.value == CONTROL_SYMBOL.CONTROL_TYPE_1[1]) {
+            //小括号内第一个位置
+            if (
+              !CONTROL_SYMBOL.CONTROL_TYPE_1.includes(String(elementArr[prevElIndex - 1].value)) &&
+              !CONTROL_SYMBOL.CONTROL_TYPE_2.includes(String(elementArr[prevElIndex - 1].value))
+            ) {
+              cursorElement.inheritedStyle = elementArr[prevElIndex - 1]
+            } else if (
+              !CONTROL_SYMBOL.CONTROL_TYPE_1.includes(String(elementArr[nxetElIndex + 1].value)) &&
+              !CONTROL_SYMBOL.CONTROL_TYPE_2.includes(String(elementArr[nxetElIndex + 1].value))
+            ) {
+              cursorElement.inheritedStyle = elementArr[nxetElIndex + 1]
+            }
+          } else {
+            cursorElement.inheritedStyle = cursorElement.nxetEl
+          }
+        } else {
+          cursorElement.optionsType = CONTROL_TYPE.TYPE1
+          cursorElement.inComponent = true
+          cursorElement.inheritedStyle = cursorElement.prevEl
         }
-      } else if (prevEl.value == WRAP) {
+      } else if (cursorElement.prevEl.value == WRAP) {
         // 换行符，继承后一个元素
         if (payload.nxetElId) {
           let nxetElIndex = elementArr.findIndex((item: any) => item.id === payload.nxetElId)
           cursorElement.elementIndex = nxetElIndex
-          nxetEl = elementArr[nxetElIndex]
+          cursorElement.nxetEl = elementArr[nxetElIndex]
           // 判断后一个元素是否是组件，不是组件继承
-          if (nxetEl.controlType != CONTROL_TYPE.TYPE2 && nxetEl.controlType != CONTROL_TYPE.TYPE1) {
-            cursorElement.inheritedStyle = nxetEl
+          if (cursorElement.nxetEl.controlType != CONTROL_TYPE.TYPE2 && cursorElement.nxetEl.controlType != CONTROL_TYPE.TYPE1) {
+            cursorElement.inheritedStyle = cursorElement.nxetEl
           }
         }
       } else {
         // 非组件||非换行符，继承前一个元素
-        cursorElement.inheritedStyle = prevEl
+        cursorElement.inheritedStyle = cursorElement.prevEl
       }
     } else if (payload.nxetElId) {
-      let nxetElIndex = elementArr.findIndex((item: any) => item.id === payload.nxetElId)
       cursorElement.elementIndex = nxetElIndex
-      nxetEl = elementArr[nxetElIndex]
       // 判断后一个元素是否是组件，不是组件继承
-      if (nxetEl.controlType != CONTROL_TYPE.TYPE2 && nxetEl.controlType != CONTROL_TYPE.TYPE1) {
-        cursorElement.inheritedStyle = nxetEl
+      if (cursorElement.nxetEl.controlType != CONTROL_TYPE.TYPE2 && cursorElement.nxetEl.controlType != CONTROL_TYPE.TYPE1) {
+        cursorElement.inheritedStyle = cursorElement.nxetEl
       }
     }
     this.editor.setCursorElement(cursorElement)

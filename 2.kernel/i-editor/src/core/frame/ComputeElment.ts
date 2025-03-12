@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-02-21 10:30:52
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-03-12 14:33:54
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeElment.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -58,16 +58,16 @@ export class ComputeElment {
       isNotMeasureText: boolean = excludeAttrFn(element) // 不需要测量文本信息（分界线标识[文书索引tempIndex]）
 
     // 遇到控件符号，单独设置样式
-    if (!!element.value && !!element.controlId) {
-      if (
-        CONTROL_SYMBOL.CONTROL_TYPE_1.includes(String(element.value)) ||
-        CONTROL_SYMBOL.CONTROL_TYPE_2.includes(String(element.value))
-      ) {
-        element.color = controlColor
-        element.bold = true
-        delete element.italic
-      }
-    }
+    // if (!!element.value && !!element.controlId) {
+    //   if (
+    //     CONTROL_SYMBOL.CONTROL_TYPE_1.includes(String(element.value)) ||
+    //     CONTROL_SYMBOL.CONTROL_TYPE_2.includes(String(element.value))
+    //   ) {
+    //     element.color = controlColor
+    //     element.bold = true
+    //     delete element.italic
+    //   }
+    // }
 
     // 获取文本样式相关
     let fontSize: number = element.fontSize! * scale! || defaultFontSize!, // 当前元素的字体大小
