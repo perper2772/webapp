@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 14:39:07
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-12 14:25:00
+ * @LastEditTime: 2025-03-12 15:54:50
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\mousedown.ts
  * @Description: 鼠标按下事件，用于鼠标按下时触发
  */
@@ -62,7 +62,7 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
       //点击文本框
       sideConfigFormUp({
         modelValue: true,
-        data: { ...cursorElement.prevEl },
+        data: { ...cursorElement.inheritedStyle },
       })
     } else {
       sideConfigFormUp({

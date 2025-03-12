@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-03-06 14:38:32
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-03-12 16:07:15
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -213,7 +213,6 @@ export class ComputeRowList {
         } else {
           //当前数据
           currentData = this.setTemplateData(element)
-
           // 模版数据==当前数据，切不是[{}],  数据合并，放在一起绘画，否则放在一条数据中渲染(把相同属性的元素拼接在一起)
           if (
             JSON.stringify(TemplateData) == JSON.stringify(currentData) &&
@@ -222,7 +221,9 @@ export class ComputeRowList {
             element.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0] &&
             element.value != CONTROL_SYMBOL.CONTROL_TYPE_2[1] &&
             prevElement!.value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] &&
-            prevElement!.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0]
+            prevElement!.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0] &&
+            prevElement!.value != CONTROL_SYMBOL.CONTROL_TYPE_1[1] &&
+            prevElement!.value != CONTROL_SYMBOL.CONTROL_TYPE_2[1]
           ) {
             // 判断当前行数据是否为空
             if (curRow.elementLists!.length > 0) {

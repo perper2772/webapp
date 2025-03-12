@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-03-11 18:39:21
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-03-12 15:58:26
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawBody.ts
  * @Description: 绘制信息
  */
@@ -44,7 +44,7 @@ export class DrawBody {
       coordPage: number = Math.ceil(drawCoordX / PageHeight) ? Math.ceil(drawCoordX / PageHeight) : 0, // 根据绘制坐标计算应该从第几页开始绘制
       preloadPage: number = coordPage + loadPage // 预加载的总页数
     this.editor.getPageUpdate(loadPage)
-    console.log(coordPage, preloadPage)
+    console.log('绘制数据：', rowList)
 
     // 如果是第一页，绘制页眉和页脚
     if (coordPage == 0) this.drawHeadFooter.render(ctx, currentPage)

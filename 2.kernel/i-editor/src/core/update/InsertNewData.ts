@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-03-12 15:14:29
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-03-12 16:49:19
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -78,7 +78,7 @@ export class InsertNewData {
             ...newElement
           )
         } else {
-          elementArr.splice(point.elementIndex, 0, ...newElement)
+          elementArr.splice(point.elementIndex!, 0, ...newElement)
         }
       } else {
         elementArr = [...newElement]
