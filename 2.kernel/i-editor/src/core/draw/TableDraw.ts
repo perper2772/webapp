@@ -71,7 +71,6 @@ export class TableDraw {
             this.editor.createCanvass(currentPage)
           }
         }
-        console.log(111111111111)
         rowList[index].renderCoordinate = {
           startPage: currentPage + 1,
           startY: renderHeight - rowHeightS,

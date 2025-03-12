@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-12 10:14:58
+ * @LastEditors: actor
+ * @LastEditTime: 2025-03-12 11:55:40
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -60,9 +60,9 @@ export class InsertNewData {
       newElement = this.newControlElement(newElement, payload, cursorElement, point.inheritedStyle) // 处理控件元素
       for (let item of newElement) {
         item = this.editor.getComputeElment().render(item)
-        console.log(222222222, item)
       }
     }
+
     //   判断是否有新的元素需要写入
     if (newElement.length > 0) {
       // 测量插入新的元素

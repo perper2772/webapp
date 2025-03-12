@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-12 14:41:19
+ * @LastEditTime: 2025-03-12 15:04:45
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -293,7 +293,8 @@ export class Cursor {
         evtType == EventType.INPUT ||
         evtType == EventType.INSERT_ELMENT ||
         evtType == EventType.DELETE ||
-        evtType == EventType.BACK_SPACE
+        evtType == EventType.BACK_SPACE ||
+        evtType == EventType.ENTER
       ) {
         let cursorElement: ICursorRecordData = this.editor.getcursorRecordData(),
           curRowListData: any = this.findRowList({ rowList, cursorElement })
