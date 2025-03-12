@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-12 16:49:19
+ * @LastEditTime: 2025-03-12 18:14:30
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -149,8 +149,8 @@ export class InsertNewData {
       for (let index = 0; index < values.length; index++) {
         // 循环插入多个元素
         newElement.push({
-          ...findBoundaryAttr, // 插入的元素继承属性
           ...payloads, // 插入的元素属性
+          ...findBoundaryAttr, // 插入的元素继承属性
           controlId, // 控件ID
           controlParentId, // 控件父级控件ID
           value: values[index], // 插入的值
@@ -192,8 +192,8 @@ export class InsertNewData {
           for (let index = 0; index < values.length; index++) {
             // 循环插入多个元素
             newElement.push({
-              ...findBoundaryAttr, // 插入的元素继承属性
               ...payloads, // 插入的元素属性
+              ...findBoundaryAttr, // 插入的元素继承属性
               controlId, // 控件ID
               controlParentId, // 控件父级控件ID
               value: values[index], // 插入的值

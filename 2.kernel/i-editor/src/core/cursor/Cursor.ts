@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-12 16:46:52
+ * @LastEditTime: 2025-03-12 17:09:48
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -56,8 +56,8 @@ export class Cursor {
       cursorData: ICursorRecordData = {}, // 存放光标前后的信息
       pageData: IElement[] = [], //点击的本页数据
       dataSetCurrent: IRowList = {}, //点击的本行数据
-      curRowList: IRowList[] = rowList // 当前触发同级别所有的行（如果是表格，则是整个td中的行数据）
-
+      curRowList: IRowList[] = rowList, // 当前触发同级别所有的行（如果是表格，则是整个td中的行数据）
+      zoneWidth: number = innerWidth //默认正文宽度度，如是表格在下方改变
     // 判断是再页眉还是页脚
     if (zone == EditorZone.HEADER) {
       cursorPosStartY = minTopBottomMargin
@@ -141,7 +141,7 @@ export class Cursor {
               break
             }
           }
-
+          zoneWidth = tableElement.cols[indexX]
           // 如果不存在，直接返回
           if (!tableElement.trArr[indexY][indexX]) return
 
@@ -370,7 +370,7 @@ export class Cursor {
 
       this.setCursor(curLoc)
 
-      this.setCursorElement(cursorData)
+      this.setCursorElement(cursorData, zoneWidth)
       return curLoc
       //李开浪计算鼠标坐标
       // curLoc.x = cursorPosStartX
@@ -882,7 +882,7 @@ export class Cursor {
     this.canvasEvent.input(data)
   }
 
-  public setCursorElement(payload?: any) {
+  public setCursorElement(payload: ICursorRecordData, zoneWidth: number) {
     let editor: Editor = this.editor, // 编辑器实例
       zone: string = editor.getEditorZone(),
       elementList: IElementList = editor.getElementList(), // 所有canvas编辑器的配置项
@@ -895,24 +895,25 @@ export class Cursor {
         optionsType: 0, // 1:小括号 2: 大括号,0正文区域
         inheritedStyle: {}, // 继承的样式
         elementIndex: 0,
+        zoneWidth,
       },
       prevElIndex: number = 0,
       nxetElIndex: number = 0
 
     if (payload.tableId) {
-      let tableInsertion = elementArr.findIndex((item: any) => item.id === payload.tableId)
+      let tableInsertion = elementArr.findIndex((item: any) => item.id === payload!.tableId)
       elementArr = elementArr[tableInsertion].trArr[Number(payload.rowIndex)][Number(payload.colIndex)].elementList!
     }
     // 判断鼠标前元素id是否存在
-    if (payload.prevEl.id) {
-      prevElIndex = elementArr.findIndex((item: any) => item.id === payload.prevEl.id)
+    if (payload.prevEl!.id) {
+      prevElIndex = elementArr.findIndex((item: any) => item.id === payload.prevEl!.id)
       cursorElement.inheritedStyle = cursorRecordData.prevEl
     }
     // 判断鼠标后元素id是否存在
-    if (payload.nxetEl.id) {
-      nxetElIndex = elementArr.findIndex((item: any) => item.id === payload.nxetEl.id)
+    if (payload.nxetEl!.id) {
+      nxetElIndex = elementArr.findIndex((item: any) => item.id === payload.nxetEl!.id)
     }
-    if (payload.prevEl.id) {
+    if (payload.prevEl!.id) {
       cursorElement.elementIndex = prevElIndex + 1
       //判断是否在组件内
       if (cursorRecordData.prevEl!.controlType === CONTROL_TYPE.TYPE2) {
@@ -948,8 +949,8 @@ export class Cursor {
         }
       } else if (cursorRecordData.prevEl!.value == WRAP && cursorRecordData.nxetEl!.value != WRAP) {
         // 换行符，继承后一个元素
-        if (payload.nxetEl.id) {
-          let nxetElIndex = elementArr.findIndex((item: any) => item.id === payload.nxetEl.id)
+        if (payload.nxetEl!.id) {
+          let nxetElIndex = elementArr.findIndex((item: any) => item.id === payload.nxetEl!.id)
           cursorElement.elementIndex = nxetElIndex
           cursorRecordData.nxetEl! = elementArr[nxetElIndex]
           // 判断后一个元素是否是组件，不是组件继承
@@ -966,7 +967,7 @@ export class Cursor {
         // 非组件||非换行符，继承前一个元素
         cursorElement.inheritedStyle = cursorRecordData.prevEl!
       }
-    } else if (payload.nxetEl.id) {
+    } else if (payload.nxetEl!.id) {
       cursorElement.elementIndex = nxetElIndex
       // 判断后一个元素是否是组件，不是组件继承
       if (

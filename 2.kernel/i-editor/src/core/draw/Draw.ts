@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-03-04 17:58:46
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-03-12 17:32:15
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -44,7 +44,6 @@ export class Draw {
    */
   public render(payload: any) {
     let { ctx, renderHeight, rowList, renderWidth } = payload,
-      { scale } = this.editor.getSize().getScaleEditorOption(),
       lineSkew: boolean = false // 画线X方向是否居右偏移
 
     // 判断是否有渲染的面板
@@ -99,6 +98,7 @@ export class Draw {
       // 图片，选择框等等的宽度要随着scale的缩放大小而改变
       let curElementWidth: number = item.metrics.width
       if (!!item.type && item.type === ElementType.IMAGE) {
+        let { scale } = this.editor.getSize().getScaleEditorOption()
         curElementWidth = curElementWidth * scale!
       }
 

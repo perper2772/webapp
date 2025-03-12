@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-12 10:05:12
+ * @LastEditTime: 2025-03-12 17:13:08
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -224,13 +224,11 @@ export default class Editor {
     return this.cursorRecordData
   }
 
-  //点击鼠标的元素信息
+  //鼠标元素继承信息
   public getCursorElement(): ICursorElement {
     return this.cursorElement
   }
-  public setCursorElement(value: ICursorElement) {
-    this.cursorElement = value
-  }
+
   // 当前可操作编辑的区域
   public getEditorZone(): string {
     return this.editorZone
@@ -251,6 +249,15 @@ export default class Editor {
   //设置光标定位的元素相关信息
   public setcursorRecordData(val: ICursorRecordData) {
     this.cursorRecordData = val
+  }
+
+  /**
+   * 鼠标元素继承信息
+   *
+   * @param value - 鼠标元素继承信息，类型为ICursorElement
+   */
+  public setCursorElement(value: ICursorElement) {
+    this.cursorElement = value
   }
   //主体容器宽度需跟随纸张宽度
   public setEdtiorParentNodeStyle() {

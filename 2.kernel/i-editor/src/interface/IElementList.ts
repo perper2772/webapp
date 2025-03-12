@@ -106,4 +106,5 @@ export interface ICursorElement {
   optionsType?: number // 1:小括号 2: 大括号,0正文区域
   inheritedStyle?: IElement //继承的样式
   elementIndex?: number //索引
+  zoneWidth?: number //宽度
 }

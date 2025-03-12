@@ -56,7 +56,6 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
       editorCursor.style.display = 'none'
     }
     let cursorElement = editor.getCursorElement()
-    console.log(cursorElement.inComponent)
 
     if (cursorElement.inComponent) {
       //点击文本框
