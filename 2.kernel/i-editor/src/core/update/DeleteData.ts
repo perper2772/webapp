@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-11 19:31:49
+ * @LastEditTime: 2025-03-12 11:28:26
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\DeleteData.ts
  * @Description: 删除旧的元素
  */
@@ -12,6 +12,7 @@ import { IElement, IElementList } from '../../interface/IElementList'
 import { EventType } from '../../dataset/enum/EventType'
 import { CONTROL_SYMBOL } from '../../dataset/constant/Common'
 import { ICursorRecordData } from '../../interface/IEditor'
+import { generateRandomString } from '../../utils/generateMixed'
 // import { generateRandomString } from '../../utils/generateMixed'
 // import { excludeAttrFn } from '../../utils/index'
 // import { fi } from 'element-plus/es/locale'
@@ -64,6 +65,18 @@ export class DeleteData {
           })
         }
         elementArr.splice(i, 1) // 删除元素
+
+        // 删完的时候给一个默认空的value
+        if (!elementArr.length) {
+          let newElment: IElement = this.editor.getComputeElment().render({ value: '' })
+          newElment.id = generateRandomString()
+          elementArr.push(newElment)
+          editor.setcursorRecordData({
+            ...cursorElement,
+            prevElId: newElment.id,
+            nxetElId: '',
+          })
+        }
         break
       }
     }
