@@ -2,11 +2,21 @@
   <el-form label-position="top" v-if="data" :key="data.key">
     <el-collapse v-model="baseolapse">
       <el-collapse-item title="基础配置" name="base">
+        <template #title>
+          <h3> 基础配置</h3>
+        </template>
         <basicConfig :module="select" />
+      </el-collapse-item>
+      <el-collapse-item title="组件配置" name="customConfig">
+        <template #title>
+          <h3> 组件配置</h3>
+        </template>
+        <!--  自定义配置项  -->
+        <component :is="component" :module="select" v-if="exclude('grid,position')"></component>
       </el-collapse-item>
     </el-collapse>
 
-    <template v-if="data.type === 'time'">
+    <template v-if="include('time,datetime')">
       <el-form-item label="默认值">
         <el-time-picker
           style="width: 100%"
@@ -31,41 +41,6 @@
     <template v-if="data.type === 'time' || data.type === 'date'">
       <el-form-item label="格式">
         <el-input v-model="data.options.format" />
-      </el-form-item>
-    </template>
-
-    <template v-if="data.type === 'img-upload'">
-      <el-form-item label="模式">
-        <el-radio-group v-model="data.options.listType">
-          <el-radio-button value="text">text</el-radio-button>
-          <el-radio-button value="picture">picture</el-radio-button>
-          <el-radio-button value="picture-card">picture-card</el-radio-button>
-        </el-radio-group>
-      </el-form-item>
-
-      <el-form-item label="文件参数名">
-        <el-input v-model="data.options.name" />
-      </el-form-item>
-
-      <el-form-item label="上传地址">
-        <el-input v-model="data.options.action" />
-      </el-form-item>
-
-      <el-form-item label="接受上传的文件类型(多个使用 , 隔开)">
-        <el-input v-model="data.options.accept" />
-      </el-form-item>
-
-      <el-form-item label="最大上传数量">
-        <el-input-number v-model.number="data.options.limit" :min="1" />
-      </el-form-item>
-
-      <el-form-item label="上传请求方法">
-        <el-radio-group v-model="data.options.method">
-          <el-radio-button value="post">POST</el-radio-button>
-          <el-radio-button value="put">PUT</el-radio-button>
-          <el-radio-button value="get">GET</el-radio-button>
-          <el-radio-button value="delete">DELETE</el-radio-button>
-        </el-radio-group>
       </el-form-item>
     </template>
 
@@ -135,19 +110,24 @@
       </el-form-item>
     </template>
 
-    <!--  自定义配置项  -->
-    <component :is="component" :module="select" v-if="data.type !== 'grid' && data.type !== 'position'"></component>
-
     <advancedConfig :module="select" :list="list" />
 
     <widgetOptionsConfig v-if="hasKey('options') && data.type !== 'v_combogrid'" :module="select" />
 
-    <eventList v-if="hasKey('eventList') && data.type !== 'v_dialogue'" :module="select" />
+    <eventList v-if="exclude('grid,position')" :module="select" />
 
-    <template v-if="data.type !== 'grid' && data.type !== 'position'">
-      <el-form-item label="操作属性" v-if="hasKey('rules') || hasKey('readonly') || hasKey('disabled') || hasKey('allowClear')">
-        <el-checkbox v-if="hasKey('rules')" v-model="data.options.rules.required">必填</el-checkbox>
-        <el-checkbox v-if="hasKey('readonly')" v-model="data.options.readonly">只读</el-checkbox>
+    <template v-if="exclude('grid,position')">
+      <el-form-item label="操作属性" v-if="include('v_input')">
+        <el-checkbox
+          v-if="include('input,number,radio,checkbox,v_switch,v_select,textarea,v_timePicker,v_datePicker,v_combogrid')"
+          v-model="data.options.rules.required"
+          >必填</el-checkbox
+        >
+        <el-checkbox
+          v-if="include('input,number,radio,checkbox,v_switch,v_select,textarea,v_timePicker,v_datePicker,v_combogrid,v_button')"
+          v-model="data.options.rules.disabled"
+          >禁用</el-checkbox
+        >
         <el-checkbox v-if="hasKey('disabled')" v-model="data.options.disabled">禁用</el-checkbox>
         <el-checkbox v-if="hasKey('clearable')" v-model="data.options.clearable">清除</el-checkbox>
       </el-form-item>
@@ -237,7 +217,7 @@
       const data = ref<any>(props.select)
 
       const baseCrap = reactive({
-        baseolapse: 'base',
+        baseolapse: ['base', 'customConfig'],
       })
       // 配置文件
       const ModulesConfig: any = inject('ModulesConfig')
@@ -294,6 +274,16 @@
         }
       }
 
+      const include = (str: string) => {
+        const arr = str && str.split(',')
+        return arr.includes(data.value.type)
+      }
+
+      function exclude(str: string): Boolean {
+        const arr = str && str.split(',')
+        return !arr.includes(data.value.type)
+      }
+
       return {
         data,
         hasKey,
@@ -301,6 +291,8 @@
         handleInsertOption,
         handleOptionsRemove,
         component,
+        include,
+        exclude,
         ...toRefs(baseCrap),
       }
     },

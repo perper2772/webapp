@@ -1,7 +1,11 @@
 <template>
   <el-input
+    :class="[
+      module.options.lineStyle?.showLine ? 'line-input' : '',
+      module.options.appendStyle?.noBackground ? 'no-bg-append' : '',
+    ]"
     v-model="model[module.model]"
-    :type="module.type"
+    :type="module.options.type"
     :placeholder="module.options.placeholder"
     :style="{ width: module.options.width, ...styles }"
     :maxlength="parseInt(module.options.maxlength)"
@@ -81,3 +85,23 @@
     },
   })
 </script>
+
+<style>
+  .line-input .el-input__wrapper {
+    box-shadow: 0 1px 0 var(--el-border-color) !important;
+    border-radius: 0 !important;
+  }
+</style>
+
+<style scoped>
+  .no-bg-append :deep(.el-input-group__append) {
+    background: none !important;
+    box-shadow: none !important;
+    padding: 0 10px !important;
+  }
+  .no-bg-append :deep(.el-input-group__append .el-button) {
+    padding: 0 !important;
+    background: none !important;
+    border: none !important;
+  }
+</style>
