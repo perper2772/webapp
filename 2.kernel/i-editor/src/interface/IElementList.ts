@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-03-10 16:09:50
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-03-12 10:06:53
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IElementList.ts
  * @Description: 编辑画图的数据(canvas的页面内容)
  */
@@ -100,4 +100,10 @@ export interface IElementList {
 export interface IDrawPagePayload {
   elementList?: IElement[] // elment数据
   pageNo?: number // 绘制的页数
+}
+export interface ICursorElement {
+  inComponent: boolean //是否组件内
+  optionsType: number // 1:小括号 2: 大括号,0正文区域
+  inheritedStyle: IElement //继承的样式
+  elementIndex: number // 当前光标所在的元素索引
 }

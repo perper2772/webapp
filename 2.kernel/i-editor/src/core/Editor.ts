@@ -3,12 +3,12 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-11 16:31:15
+ * @LastEditTime: 2025-03-12 10:05:12
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
 import { IEditorConfig, IEditorOption, ICursorRecordData } from '../interface/IEditor'
-import { IElement, IElementList, IRowList } from '../interface/IElementList'
+import { IElement, IElementList, ICursorElement } from '../interface/IElementList'
 import { IDrawOption } from '../interface/IDraw'
 
 import { Size } from './frame/Size'
@@ -30,7 +30,6 @@ import { CanvasEvent } from './event/CanvasEvent'
 import { Keydown } from './event/Keydown'
 import { initializePage } from '../dataset/enum/Editor'
 import { EditorZone } from '../dataset/enum/Editor'
-import { log } from 'node:console'
 
 export default class Editor {
   private initialData: any
@@ -226,8 +225,11 @@ export default class Editor {
   }
 
   //点击鼠标的元素信息
-  public getCursorElement(): any {
+  public getCursorElement(): ICursorElement {
     return this.cursorElement
+  }
+  public setCursorElement(value: ICursorElement) {
+    this.cursorElement = value
   }
   // 当前可操作编辑的区域
   public getEditorZone(): string {

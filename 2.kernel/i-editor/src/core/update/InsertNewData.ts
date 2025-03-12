@@ -3,13 +3,13 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-11 15:52:25
+ * @LastEditTime: 2025-03-12 10:14:58
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
 import { ICursorRecordData } from '../../interface/IEditor'
 import Editor from '../Editor'
-import { IElement, IElementList } from '../../interface/IElementList'
+import { IElement, IElementList, ICursorElement } from '../../interface/IElementList'
 import { ElementType } from '../../dataset/enum/ElementType'
 import { EventType } from '../../dataset/enum/EventType'
 import { generateRandomString } from '../../utils/generateMixed'
@@ -18,7 +18,6 @@ import { CONTROL_TYPE, CONTROL_SYMBOL } from '../../dataset/constant/Common'
 import { sideConfigFormUp } from '../../core/module/popup'
 import { ElMessage } from 'element-plus'
 import { Size } from '../frame/Size'
-import { log } from 'node:util'
 export class InsertNewData {
   private editor: Editor
 
@@ -31,18 +30,10 @@ export class InsertNewData {
       editorZone: string = editor.getEditorZone(), // 当前可操作编辑的区域
       elementArr: IElement[] = elementList[editorZone].elementList!, // 页眉、正文、页尾区域数据
       cursorElement: ICursorRecordData = editor.getcursorRecordData(), // 获取光标记录数据
-      point: any = null, //insertion 插入点位，inheritedStyle需要继承的样式
+      point: ICursorElement = editor.getCursorElement(),
       tableInsertion: number = 0,
       newElement: IElement[] = []
-    if (cursorElement.tableId) {
-      tableInsertion = elementArr.findIndex((item: any) => item.id === cursorElement.tableId)
-      point = this.coordinateFiltrate(
-        elementArr[tableInsertion].trArr[Number(cursorElement.rowIndex)][Number(cursorElement.colIndex)].elementList!,
-        cursorElement
-      )
-    } else {
-      point = this.coordinateFiltrate(elementArr, cursorElement)
-    }
+
     if (!!evtType && evtType === EventType.INPUT) {
       for (let item of payload) {
         item = { ...point.inheritedStyle, ...item }
@@ -80,13 +71,14 @@ export class InsertNewData {
       if (!!elementArr && elementArr.length > 0) {
         // 找到指定对象的索引
         if (cursorElement.tableId) {
+          tableInsertion = elementArr.findIndex((item) => item.id === cursorElement.tableId)
           elementArr[tableInsertion].trArr[Number(cursorElement.rowIndex)][Number(cursorElement.colIndex)].elementList!.splice(
-            point.insertion,
+            point.elementIndex,
             0,
             ...newElement
           )
         } else {
-          elementArr.splice(point.insertion, 0, ...newElement)
+          elementArr.splice(point.elementIndex, 0, ...newElement)
         }
       } else {
         elementArr = [...newElement]
@@ -101,31 +93,6 @@ export class InsertNewData {
         evtType,
       })
     }
-  }
-  //返回鼠标位置的数据，样式属性
-  public coordinateFiltrate(elementArr: any, cursorElement: ICursorRecordData) {
-    let elementId: string = '',
-      frontBack: string = '',
-      inheritedStyle: any = {}
-    if (cursorElement.prevElId) {
-      elementId = cursorElement.prevElId
-      frontBack = 'prev'
-    } else {
-      elementId = cursorElement.nxetElId!
-      frontBack = 'nxet'
-    }
-    let insertion = elementArr.findIndex((item: any) => item.id === elementId)
-    if (elementArr[insertion].value == '\n' && frontBack == 'prev') {
-      if (elementArr[insertion + 1]) {
-        inheritedStyle = elementArr[insertion + 1]
-      }
-    } else {
-      inheritedStyle = elementArr[insertion]
-    }
-    if (frontBack == 'prev') {
-      insertion++
-    }
-    return { insertion, inheritedStyle }
   }
 
   /**

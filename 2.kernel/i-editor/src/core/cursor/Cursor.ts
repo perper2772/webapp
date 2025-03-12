@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-12 09:44:20
+ * @LastEditTime: 2025-03-12 10:10:44
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -11,7 +11,7 @@ import Editor from '../Editor'
 import { CanvasEvent } from '../event/CanvasEvent'
 import { Size } from '../frame/Size'
 import { Position } from '../position/Position'
-import { IElement, IElementList, IRowList } from '../../interface/IElementList'
+import { IElement, IElementList, IRowList, ICursorElement } from '../../interface/IElementList'
 import { ICursorRecordData, IEditorOption } from '../../interface/IEditor'
 import { ICurrentPaper } from '../../interface/IPaperConfig'
 import { IPosition } from '../../interface/IPosition'
@@ -884,7 +884,7 @@ export class Cursor {
       elementArr: IElement[] = elementList[zone].elementList!, // 页眉、正文、页尾区域数据
       // CONTROL_TYPE.TYPE1 //小括号
       // CONTROL_TYPE.TYPE2 // 大括号
-      cursorElement = {
+      cursorElement: ICursorElement = {
         inComponent: false, //是否组件内
         optionsType: 0, // 1:小括号 2: 大括号,0正文区域
         inheritedStyle: {}, // 继承的样式
@@ -900,6 +900,7 @@ export class Cursor {
 
     if (payload.prevElId) {
       let prevElIndex = elementArr.findIndex((item: any) => item.id === payload.prevElId)
+      cursorElement.elementIndex = prevElIndex + 1
       prevEl = elementArr[prevElIndex]
       //判断是否在组件内
       if (prevEl.controlType === CONTROL_TYPE.TYPE2) {
@@ -936,6 +937,7 @@ export class Cursor {
         // 换行符，继承后一个元素
         if (payload.nxetElId) {
           let nxetElIndex = elementArr.findIndex((item: any) => item.id === payload.nxetElId)
+          cursorElement.elementIndex = nxetElIndex
           nxetEl = elementArr[nxetElIndex]
           // 判断后一个元素是否是组件，不是组件继承
           if (nxetEl.controlType != CONTROL_TYPE.TYPE2 && nxetEl.controlType != CONTROL_TYPE.TYPE1) {
@@ -948,11 +950,13 @@ export class Cursor {
       }
     } else if (payload.nxetElId) {
       let nxetElIndex = elementArr.findIndex((item: any) => item.id === payload.nxetElId)
+      cursorElement.elementIndex = nxetElIndex
       nxetEl = elementArr[nxetElIndex]
       // 判断后一个元素是否是组件，不是组件继承
       if (nxetEl.controlType != CONTROL_TYPE.TYPE2 && nxetEl.controlType != CONTROL_TYPE.TYPE1) {
         cursorElement.inheritedStyle = nxetEl
       }
     }
+    this.editor.setCursorElement(cursorElement)
   }
 }
