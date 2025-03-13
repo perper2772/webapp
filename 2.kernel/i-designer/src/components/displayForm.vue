@@ -90,7 +90,7 @@
     },
   })
 
-  const emits = defineEmits(['back', 'update:modelValue'])
+  const emits = defineEmits(['back', 'update:modelValue', 'save'])
 
   const state = reactive({
     formConfig: {
@@ -223,6 +223,7 @@
       .then((res) => {
         if (res.code == 'KZ0000') {
           proxy.$message.success(res.message)
+          emits('save', res)
         } else {
           proxy.$message.error(res.message)
         }
