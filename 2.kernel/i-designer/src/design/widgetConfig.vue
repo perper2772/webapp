@@ -110,9 +110,9 @@
       </el-form-item>
     </template>
 
-    <advancedConfig :module="select" :list="list" />
+    <widgetOptionsConfig v-if="include('v_select')" :module="select" />
 
-    <widgetOptionsConfig v-if="hasKey('options') && data.type !== 'v_combogrid'" :module="select" />
+    <advancedConfig :module="select" :list="list" />
 
     <eventList v-if="exclude('grid,position')" :module="select" />
 

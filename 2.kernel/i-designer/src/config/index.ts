@@ -339,16 +339,7 @@ export const basicComponents = [
     label: '下拉选择框',
     type: 'v_select',
     modulePath: 'v_select.vue',
-    options: {
-      remote: false,
-      clearable: false,
-      props: {
-        label: 'label',
-        value: 'value',
-      },
-      options: [{ label: 'lable 1', value: 'value 1' }],
-      params: [{ label: 'label1', value: 'value1' }],
-    },
+    options: {},
   },
   {
     label: '开关',

@@ -162,6 +162,7 @@
   import widgetFormItem from '../widgetFormItem.vue'
   import SvgIcon from '../../components/SvgIcon.vue'
   import { WidgetForm } from '../../config'
+  import { guid } from '@e-hit/shared--utils'
 
   const handleListInsert = (key: string, list: any[], obj: any) => {
     const newList: any[] = []
@@ -230,14 +231,13 @@
       }
 
       const handleCopyClick = (index: number, list: any[]) => {
-        const key = v4().replaceAll('-', '')
+        const key = guid(8)
         const oldList = JSON.parse(JSON.stringify(props.list))
 
         let copyData = {
           ...list[index],
           key,
           model: `${list[index].type}_${key}`,
-          rules: list[index].rules ?? [],
         }
 
         if (list[index].type === 'radio' || list[index].type === 'checkbox' || list[index].type === 'select') {
@@ -285,7 +285,6 @@
           ...list[newIndex],
           key,
           model: `${list[newIndex].type}_${key}`,
-          rules: [],
         }
 
         if (list[newIndex].type === 'radio' || list[newIndex].type === 'checkbox' || list[newIndex].type === 'select') {
@@ -340,7 +339,6 @@
           ...row.columns[index].list[newIndex],
           key,
           model: `${row.columns[index].list[newIndex].type}_${key}`,
-          rules: [],
         }
 
         if (

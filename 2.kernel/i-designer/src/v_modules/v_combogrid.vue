@@ -160,7 +160,7 @@
       }
       const handleCopyClick = (index, list) => {
         const item = list[index]
-        list.splice(index, 0, { ...item, id: guid() })
+        list.splice(index, 0, { ...item, id: guid(8) })
       }
       const handleDeleteClick = (index, list) => {
         list.splice(index, 1)
