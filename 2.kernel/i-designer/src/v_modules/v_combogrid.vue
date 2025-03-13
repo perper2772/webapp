@@ -208,14 +208,13 @@
           event.item._underlying_vm_.options.left = event.originalEvent.offsetX + 'px'
         }
         const { newIndex } = event
-        const key = guid()
+        const key = guid(8)
         const list = JSON.parse(JSON.stringify(props.module.options.elements || []))
 
         list[newIndex] = {
           ...list[newIndex],
           key,
           model: `${list[newIndex].type}_${key}`,
-          rules: [],
         }
         console.log(`eventt event`, event)
         console.log(`output->list`, key, newIndex)

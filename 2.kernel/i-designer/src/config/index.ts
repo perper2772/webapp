@@ -201,15 +201,7 @@ export const basicComponents = [
   {
     label: '单行文本',
     type: 'v_input',
-    modulePath: 'v_input.vue',
-    options: {
-      lineStyle: {
-        showLine: false, // 新增横线样式开关
-      },
-      appendStyle: {
-        noBackground: false, // 新增无背景配置
-      },
-    },
+    options: {},
   },
   {
     label: '密码框',
@@ -456,26 +448,6 @@ export const basicComponents = [
     },
   },
   {
-    label: '标签页',
-    type: 'v_tabs',
-    modulePath: 'v_tabs.vue',
-    options: {
-      width: '100%',
-      height: '420px',
-      type: 'card',
-      editable: false,
-      tabPosition: 'top',
-      activeName: '',
-      columns: [
-        {
-          name: 'name',
-          title: '新标签页',
-          list: [],
-        },
-      ],
-    },
-  },
-  {
     label: '按钮',
     type: 'v_button',
     modulePath: 'v_button.vue',
@@ -534,6 +506,25 @@ export const advanceComponents = [
     type: 'v_text',
     modulePath: 'v_text.vue',
     options: {},
+  },
+  {
+    label: '标签页',
+    type: 'v_tabs',
+    modulePath: 'v_tabs.vue',
+    options: {
+      height: '320px',
+      type: 'card',
+      // editable: false,
+      // tabPosition: 'top',
+      // activeName: '',
+      columns: [
+        {
+          name: 'name',
+          title: '新标签页',
+          list: [],
+        },
+      ],
+    },
   },
   // {
   //   label: '富文本编辑器',

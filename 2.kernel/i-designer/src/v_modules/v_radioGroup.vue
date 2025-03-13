@@ -26,6 +26,7 @@
 
 <script>
   import { defineComponent, getCurrentInstance, inject, watchEffect } from 'vue'
+  import { getBaseComponent } from '../utils/baseComponents'
   export default defineComponent({
     name: 'v_radioGroup',
     props: {
@@ -41,7 +42,7 @@
     setup(props, context) {
       const { proxy } = getCurrentInstance()
       const _this = proxy
-      const formModel = inject('formModel', {})
+      const { formModel } = getBaseComponent(props.module, props.model)
 
       const focus = () => {
         eval(_this.module.options.event['focus'])

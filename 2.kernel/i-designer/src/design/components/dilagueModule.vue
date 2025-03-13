@@ -144,7 +144,7 @@
             </transition-group>
           </template>
         </Draggable>
-        <el-form-item v-if="widgetForm.config.isShowSubmitBtn">
+        <el-form-item v-if="widgetForm.config?.isShowSubmitBtn">
           <div class="module-action">
             <el-button type="primary">提交</el-button>
             <el-button>取消</el-button>

@@ -14,7 +14,7 @@
       <el-tab-pane v-for="column in module.options.columns" :key="column.name" :label="column.title" :name="column.name">
         <nested-draggable
           class="tab-content"
-          :style="{ height: `calc(${module.options.height} - 52px)` }"
+          style="min-height: 200px"
           item-key="key"
           ghost-class="ghost"
           handle=".drag-widget"
@@ -24,16 +24,60 @@
           :list="column.list"
         >
           <template #item="{ element, index }">
-            <transition-group name="fade" tag="div">
+            <template v-if="element.type === 'grid'">
+              <el-row
+                class="widget-col widget-view"
+                type="flex"
+                :key="element.key"
+                :gutter="element.options.gutter ?? 0"
+                :justify="element.options.justify"
+                :align="element.options.align"
+                @click.stop="handleItemClick(element)"
+              >
+                <el-col v-for="(col, colIndex) of element.columns" :key="colIndex" :span="col.span ?? 0">
+                  <nestedDraggable
+                    class="widget-col-list"
+                    item-key="key"
+                    ghostClass="ghost"
+                    handle=".drag-widget"
+                    :animation="200"
+                    :group="{ name: 'form-design' }"
+                    :no-transition-on-drag="true"
+                    :list="col.list"
+                  >
+                    <template #item="{ element, index }">
+                      <transition-group name="fade" tag="div">
+                        <widgetFormItem
+                          :key="element.key"
+                          :element="element"
+                          :model="model"
+                          :selectWidget="widgetFormSelect"
+                          @click.stop="handleItemClick(element)"
+                          @delete="handleDeleteClick(index, col.list)"
+                        />
+                      </transition-group>
+                    </template>
+                  </nestedDraggable>
+                </el-col>
+                <div class="widget-view-action widget-col-action" v-if="widgetFormSelect?.key === element.key">
+                  <SvgIcon iconClass="delete" @click.stop="handleDeleteClick(index, column.list)" />
+                </div>
+
+                <div class="widget-view-drag widget-col-drag" v-if="widgetFormSelect?.key === element.key">
+                  <SvgIcon iconClass="Rank" className="drag-widget" />
+                </div>
+              </el-row>
+            </template>
+            <template v-else>
               <widgetFormItem
                 :key="element.key"
-                :element="element"
-                :model="model"
                 :selectWidget="widgetFormSelect"
+                :model="model"
+                :element="element"
                 @click.stop="handleItemClick(element)"
                 @delete="handleDeleteClick(index, column.list)"
               />
-            </transition-group>
+            </template>
           </template>
         </nested-draggable>
       </el-tab-pane>
@@ -46,6 +90,7 @@
   import { ElTabs, ElTabPane } from 'element-plus'
   import NestedDraggable from '../components/nestedDraggable.vue'
   import WidgetFormItem from '../design/widgetFormItem.vue'
+  import SvgIcon from '../components/SvgIcon.vue'
 
   const props = defineProps({
     module: {
@@ -66,12 +111,13 @@
     setSelectWidget(element)
   }
   const handleDeleteClick = (index, list) => {
+    console.log(`output->index, list`, index, list)
     list.splice(index, 1)
   }
 
   // 初始化活动标签
   const initActiveName = () => {
-    if (props.module.options.columns.length > 0) {
+    if (props.module.options.columns && props.module.options.columns.length > 0) {
       activeName.value = props.module.options.columns[0].name
     }
   }

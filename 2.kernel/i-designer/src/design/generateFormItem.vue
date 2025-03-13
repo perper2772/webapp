@@ -47,8 +47,8 @@
       const Modules: any = inject('Modules')
       const component = ref()
 
-      if (typeof props.element.modulePath === 'string') {
-        const path = `../v_modules/${props.element.modulePath}`
+      if (typeof props.element.type === 'string') {
+        const path = `../v_modules/${props.element.type}.vue`
         // 开发环境直接本地动态引入
         if (import.meta.env.DEV) {
           component.value = markRaw(defineAsyncComponent(() => import(path)))
