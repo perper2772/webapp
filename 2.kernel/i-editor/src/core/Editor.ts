@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-02-18 16:00:03
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-02-13 11:33:30
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -74,6 +74,7 @@ export default class Editor {
     this.initialData = initialData
     this.container = container // 加载canvas画布的容器
     this.editorZone = EditorZone.BODY // 当前可操作编辑的区域
+    this.elementList = new ConvertToCanvasData(this).toCanvasData(data.elementList!) // 把传入的数据处理成绘图的数据格式
     this.editorOption = data.editorOption! // 所有canvas编辑器的配置项
     this.pageCanvasList = [] // 所有canvas画布元素列表
     this.ctxCanvasList = [] // canvas画布上下文对象列表
@@ -85,13 +86,12 @@ export default class Editor {
     this.marginLine = new MarginLine(this) // 设置纸张边界的辅助线
     this.pageNumber = new PageNumber(this) // 设置页码
     this.computeElment = new ComputeElment(this) // 计算测量的元素
-    this.elementList = new ConvertToCanvasData(this).toCanvasData(data.elementList!) // 把传入的数据处理成绘图的数据格式
     this.computedRowList = new ComputeRowList(this) // 计算每一行的数据
     this.mask = new Mask(this) // 设置不可编辑区域的遮罩层
     this.computePageElmentList = new ComputePageElmentList(this) // 计算正文中分页情况每一页的绘制数据
     this.findBoundaryAttr = new FindBoundaryAttr(this) // 返回需要继承的属性
     this.insertNewData = new InsertNewData(this) // 插入新的元素
-    this.deleteData = new DeleteData(this) // 删除的元素
+    this.deleteData = new DeleteData(this) // 插入新的元素
     this.editData = new EditData(this) // 插入编辑数据
 
     this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
@@ -534,9 +534,9 @@ export default class Editor {
       for (let key in this.elementList) {
         if (isInit || zone === key) {
           // 测量文本信息
-          // if (isComputeElment) {
-          //   this.elementList[key]!.elementList = this.getComputeElment().render(this.elementList[key].elementList)
-          // }
+          if (isComputeElment) {
+            this.elementList[key]!.elementList = this.getComputeElment().render(this.elementList[key].elementList)
+          }
 
           // 计算行数据; 每次再计算的时候， 先把之前计算的清空掉
           this.elementList[key].rowList = []
@@ -551,21 +551,21 @@ export default class Editor {
             })
 
             // 计算每一页正文的绘制数据
-            // if (key == EditorZone.BODY) {
-            //   this.computePageElmentList.computedPageData()
-            // }
+            if (key == EditorZone.BODY) {
+              this.computePageElmentList.computedPageData()
+            }
           }
         }
       }
     }
 
     // 绘制元素
-    // this.drawPage()
+    this.drawPage()
 
     // 计算定位鼠标光标
-    // if (!!isSetCursor) {
-    //   this.getCursor().setCursor(this.getCursor().getCursorPosition({ evtType }))
-    // }
+    if (!!isSetCursor) {
+      this.getCursor().setCursor(this.getCursor().getCursorPosition({ evtType }))
+    }
 
     console.log('绘制的元素', this)
   }

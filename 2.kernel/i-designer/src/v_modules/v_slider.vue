@@ -1,6 +1,6 @@
 <template>
   <el-slider
-    v-model="module.options.defaultValue"
+    v-model="model[module.model]"
     :min="module.options.min"
     :max="module.options.max"
     :step="module.options.step"
@@ -14,7 +14,7 @@
 </template>
 
 <script>
-  import { defineComponent, getCurrentInstance } from 'vue'
+  import { defineComponent, getCurrentInstance, inject } from 'vue'
   import merge from 'deepmerge'
   export default defineComponent({
     name: 'v_slider',
@@ -22,6 +22,9 @@
       module: {
         type: Object,
         default: null,
+      },
+      model: {
+        type: Object,
       },
     },
     components: {},

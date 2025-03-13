@@ -16,7 +16,7 @@ nameSpace('APP_GLOBAL')
 //基础配置
 APP_GLOBAL.CONFIG = {
   NEED_TOKEN: 'N',
-  BASE_URL: ' http://192.168.124.36:8181/api',
+  BASE_URL: ' http://192.168.124.86:8181/api',
   FILE_URL: 'http://127.0.0.1:8020/vframe',
   ORG_CODE: 'X00000000000000',
   ORG_NAME: '四川大学华西医院',
@@ -73,6 +73,34 @@ APP_GLOBAL.ICONS = [
   { type: 'el', label: 'Printer', value: 'Printer' },
   { type: 'el', label: 'Phone', value: 'Phone' },
   { type: 'image', value: 'avatar', value: './image/avatar/Avatar.jpg' }, //图片
+  { type: 'iconfont', label: 'daizhipaixuqiu1', value: 'icon-daizhipaixuqiu1' },
+  { type: 'iconfont', label: 'daiyanshouxuqiu', value: 'icon-daiyanshouxuqiu' },
+  { type: 'iconfont', label: 'daihuodongxuqiu', value: 'icon-daihuodongxuqiu' },
+  { type: 'iconfont', label: 'daiquerenKPI', value: 'icon-daiquerenKPI' },
+  { type: 'iconfont', label: 'benyuedaifenpeiKPIrenyuanshu', value: 'icon-benyuedaifenpeiKPIrenyuanshu' },
+  { type: 'iconfont', label: 'daichulixuqiu', value: 'icon-daichulixuqiu' },
+  { type: 'iconfont', label: 'daizhipaixuqiu', value: 'icon-daizhipaixuqiu' },
+  { type: 'iconfont', label: 'daishenheKPIbaogao', value: 'icon-daishenheKPIbaogao' },
+  { type: 'iconfont', label: 'shangyueyitijiaoKPIbaogao', value: 'icon-shangyueyitijiaoKPIbaogao' },
+  { type: 'iconfont', label: 'a-A-gerenKPIzhibiao', value: 'icon-a-A-gerenKPIzhibiao' },
+  { type: 'iconfont', label: 'a-A-tousuhuotongbaodengji', value: 'icon-a-A-tousuhuotongbaodengji' },
+  { type: 'iconfont', label: 'A-xiangmuguanli', value: 'icon-A-xiangmuguanli' },
+  { type: 'iconfont', label: 'a-A-biaoyangjiajiangdengji', value: 'icon-a-A-biaoyangjiajiangdengji' },
+  { type: 'iconfont', label: 'a-A-KPIzhibiaoguanli', value: 'icon-a-A-KPIzhibiaoguanli' },
+  { type: 'iconfont', label: 'a-A-KPIjichuzhibiaoguanli', value: 'icon-a-A-KPIjichuzhibiaoguanli' },
+  { type: 'iconfont', label: 'a-A-jihuawaigongzuodengji', value: 'icon-a-A-jihuawaigongzuodengji' },
+  { type: 'iconfont', label: 'A-wenjianguanli', value: 'icon-A-wenjianguanli' },
+  { type: 'iconfont', label: 'A-xitongpeizhi', value: 'icon-A-xitongpeizhi' },
+  { type: 'iconfont', label: 'A-xuqiuliebiao', value: 'icon-A-xuqiuliebiao' },
+  { type: 'iconfont', label: 'zuzhijiagou', value: 'icon-zuzhijiagou' },
+  { type: 'iconfont', label: 'a-A-gerenKPI', value: 'icon-a-A-gerenKPI' },
+  { type: 'iconfont', label: 'a-A-yuangongKPIfenpeiguanli', value: 'icon-a-A-yuangongKPIfenpeiguanli' },
+  { type: 'iconfont', label: 'A-chanpinxianguanli', value: 'icon-A-chanpinxianguanli' },
+  { type: 'iconfont', label: 'a-A-KPIguanli', value: 'icon-a-A-KPIguanli' },
+  { type: 'iconfont', label: 'A-shouyeguanli', value: 'icon-A-shouyeguanli' },
+  { type: 'iconfont', label: 'a-A-KPImobanguanli', value: 'icon-a-A-KPImobanguanli' },
+  { type: 'iconfont', label: 'a-A-yuangongguanli', value: 'icon-a-A-yuangongguanli' },
+  { type: 'iconfont', label: 'a-A-daibanshixiangguanli', value: 'icon-a-A-daibanshixiangguanli' },
 ]
 
 // 登录页面配置
@@ -83,7 +111,7 @@ APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
   'basis--i-context': 'http://localhost:3080',
   'demo--i-test': 'http://localhost:3081',
-  'ideal-mpm-web': 'http://192.168.124.55:3098',
+  'ideal-mpm-web': 'http://10.8.0.182:3098',
   // 'i-hos-base': 'http://localhost:3098',
   // 'i-emr': 'http://localhost:3099',
   // 'i-hos-dts': 'http://localhost:3068', // 医生工作站

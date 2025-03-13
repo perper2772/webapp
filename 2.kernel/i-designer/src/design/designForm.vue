@@ -18,7 +18,13 @@
               <ComponentGroup title="高级字段" :fields="advanceFields" :list="advanceComponents" />
               <ComponentGroup title="布局字段" :fields="layoutFields" :list="layoutComponents" />
             </div>
-            <Sidermodule v-if="activeBar === 'module'" v-model:moduleList="moduleList" :widgetForm="widgetForm" />
+
+            <Sidermodule
+              v-if="activeBar === 'module'"
+              :activeModule="activeModule"
+              :widgetForm="widgetForm"
+              @changeModule="changeModule"
+            />
           </el-aside>
           <el-main class="center-container">
             <customHeaderRef
@@ -33,17 +39,20 @@
             </customHeaderRef>
             <el-main :class="{ 'widget-empty': widgetForm.list }" :style="widgetForm.config.styleSize">
               <widgetFormRef
-                v-if="activeBar === 'components'"
+                v-if="activeModule.type === 'main'"
                 ref="widgetFormRef"
                 v-model:widgetForm="widgetForm"
                 v-model:widgetFormSelect="widgetFormSelect"
               />
-
               <dilagueModule
-                v-if="activeBar === 'module'"
+                v-if="activeModule.type === 'v_dialogue'"
                 ref="dilagueModuleRef"
-                v-model:widgetForm="widgetForm"
+                :model="activeModule.form"
+                :widgetForm="widgetForm.list[activeDialogueIndex]"
+                v-model:list="widgetForm.list[activeDialogueIndex].list"
                 v-model:widgetFormSelect="widgetFormSelect"
+                @selectModule="selectModule"
+                :isActive="widgetFormSelect?.model === activeModule.model"
               />
             </el-main>
           </el-main>
@@ -55,7 +64,7 @@
               </el-header>
               <el-main class="config-content">
                 <widgetConfigRef v-show="configTab === 'widget'" v-model:select="widgetFormSelect" :list="widgetForm.list" />
-                <formConfig v-show="configTab === 'form'"  v-model:config="widgetForm.config" />
+                <formConfig v-show="configTab === 'form'" v-model:config="widgetForm.config" />
               </el-main>
             </el-container>
           </el-aside>
@@ -167,27 +176,30 @@
       basicFields: {
         type: Array as PropType<Array<string>>,
         default: () => [
-          'input',
+          'v_input',
           'password',
           'textarea',
-          'number',
-          'radio',
-          'checkbox',
+          'v_inputNumber',
+          'v_radioGroup',
+          'v_checkboxGroup',
           'time',
           'date',
-          'datetime',
-          'rate',
-          'select',
-          'switch',
-          'slider',
-          'text',
+          'v_datePicker',
+          'v_rate',
+          'v_select',
+          'v_switch',
+          'v_slider',
+          'v_text',
           'v_combogrid',
           'v_table',
+          'v_tabs',
+          'v_button',
+          'v_tree',
         ],
       },
       advanceFields: {
         type: Array as PropType<Array<string>>,
-        default: () => ['img-upload', 'richtext-editor', 'cascader', 'editor'],
+        default: () => ['img-upload', 'richtext-editor', 'v_cascader', 'v_editor'],
       },
       layoutFields: {
         type: Array as PropType<Array<string>>,
@@ -217,7 +229,8 @@
         jsonEg: JSON.stringify(widgetForm, null, 2),
         form: {},
         activeBar: 'components',
-        moduleList: [{ type: 'main', name: '主体', default: true }],
+        activeModule: { form: {}, list: [], type: 'main', model: '' },
+        activeDialogueIndex: 0,
       })
 
       const handleUploadJson = () => {
@@ -277,13 +290,27 @@
         // defaultsDeep(state.widgetForm, json)
         state.widgetForm = JSON.parse(JSON.stringify(json))
         if (json.list.length) {
-          state.widgetFormSelect = json.list[0]
+          // 默认选中不是弹框的组件
+          state.widgetFormSelect = json.list.filter((it) => it.type !== 'v_dialogue')[0]
         }
       }
 
       const getTemplate = (codeType: CodeType) => generateCode(state.widgetForm, codeType, 'Element')
 
       const clear = () => handleClearable()
+
+      // 设置弹框模块为选中状态
+      const selectModule = () => {
+        const index = state.widgetForm.list.findIndex((it: any) => it.model === state.activeModule.model)
+        state.widgetFormSelect = state.widgetForm.list[index]
+      }
+
+      const changeModule = (item) => {
+        state.activeModule = item
+        state.activeDialogueIndex = state.widgetForm.list.findIndex((it: any) => it.model === item.model)
+
+        state.widgetFormSelect = item
+      }
 
       // 组件
       const Modules = import.meta.glob('../v_modules/**/**.vue')
@@ -302,10 +329,10 @@
       provide('setSelectWidget', setSelectWidget)
       provide('widgetFormSelect', widgetSelect)
       provide('mode', 'design')
+      provide('model', state.form)
 
       return {
         ...toRefs(state),
-
         handleUploadJson,
         handleCopyClick,
         handleGetData,
@@ -317,10 +344,12 @@
         setJson,
         getTemplate,
         clear,
+        changeModule,
         basicComponents,
         advanceComponents,
         layoutComponents,
         siderBar,
+        selectModule,
       }
     },
   })

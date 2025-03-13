@@ -4,9 +4,11 @@
     <el-form
       label-suffix=":"
       :size="widgetForm.config.size"
+      :model="formModel"
       :label-position="widgetForm.config.labelPosition"
       :label-width="`${widgetForm.config.labelWidth}px`"
       :hide-required-asterisk="widgetForm.config.hideRequiredAsterisk"
+      class="widget-formref"
     >
       <Draggable
         class="widget-form-list"
@@ -58,6 +60,7 @@
                       v-if="element.key"
                       :key="element.key"
                       :element="element"
+                      :model="formModel"
                       :list="widgetForm.list"
                       :config="widgetForm.config"
                       :selectWidget="widgetFormSelect"
@@ -106,6 +109,7 @@
                         <widgetFormItem
                           v-if="element.key"
                           :key="element.key"
+                          :model="formModel"
                           :element="element"
                           :list="widgetForm.list"
                           :config="widgetForm.config"
@@ -130,6 +134,7 @@
               <widgetFormItem
                 v-if="element.key"
                 :key="element.key"
+                :model="formModel"
                 :list="widgetForm.list"
                 :element="element"
                 :config="widgetForm.config"
@@ -147,7 +152,7 @@
 </template>
 
 <script lang="ts">
-  import { defineComponent, nextTick, PropType } from 'vue'
+  import { defineComponent, nextTick, PropType, ref } from 'vue'
   import Draggable from 'vuedraggable'
   import { v4 } from 'uuid'
   import widgetFormItem from './widgetFormItem.vue'
@@ -211,6 +216,8 @@
       const handleItemClick = (row: any) => {
         context.emit('update:widgetFormSelect', row)
       }
+
+      const formModel = ref({})
 
       const handleCopyClick = (index: number, list: any[]) => {
         const key = v4().replaceAll('-', '')
@@ -358,6 +365,7 @@
         positionMoveAdd,
         positionMoveStart,
         positionMoveEnd,
+        formModel,
       }
     },
   })

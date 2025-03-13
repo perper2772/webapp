@@ -14,9 +14,13 @@ interface MessageParams {
   type?: MessageType
 }
 
-export const message = function (msg: String, type: String = MessageType.success, errorInfo: any = {}) {
+export const message = function (msg: String | Object, type: String = MessageType.success, errorInfo: any = {}) {
   // 成功时默认显示3秒，失败时手动关闭
   const duration = type === MessageType.success ? 3000 : 0
+
+  if (typeof msg === 'object') {
+    return ElMessage(msg)
+  }
 
   if (type === MessageType.success || type === MessageType.info) {
     return ElMessage({

@@ -118,7 +118,7 @@
       emits('update:remoteQuery', query)
       if (props.url) {
         //用于远程搜索
-        proxy.$http.requestJSON(props.type, props.url, { ...props.params, keyword: query }).then((res: any) => {
+        proxy.$http.requestJSON(props.type, props.url, { ...props.params, [props.remoteName]: query }).then((res: any) => {
           if (res.data) {
             state.options = Array.isArray(res.data) ? res.data : res.data.records
           }
@@ -149,6 +149,17 @@
     props.label && emits('update:inputlabel', item[props.label])
     emits('change', oldvalue, item)
   }
+  watch(
+    () => props.modelValue,
+    (newVal) => {
+      if (!newVal) return
+      const item = state.options.find((it) => it[props.code] === newVal)
+      if (item) {
+        emits('update:inputlabel', item[props.label])
+      }
+    },
+    { immediate: true }
+  )
 </script>
 
 <style lang="scss" scoped></style>

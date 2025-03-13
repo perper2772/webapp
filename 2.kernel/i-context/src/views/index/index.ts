@@ -32,6 +32,8 @@ const GetAppConfig = function () {
 
 import adminMenu from './adminMenu.json' // admin 菜单
 import systemMenu from './system.json' // system 菜单
+import { generateRoute, createBaseRouter } from '../../router'
+
 // 系统初始化操作
 export const initApp = () => {
   const ViewStore = useViewStore()
@@ -69,7 +71,8 @@ export const initApp = () => {
 
     // 当 tab 没有标签时，跳转设置的首页
     if (!ViewStore.GET_TAG_VIEWS().length) {
-      // if (home) generateRoute(home, {}, true)
+      const router = createBaseRouter()
+      if (home) generateRoute(home, {}, true, router)
     }
   })
 }

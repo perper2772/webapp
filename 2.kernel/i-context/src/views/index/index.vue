@@ -22,7 +22,7 @@
           <!-- component 页面 -->
           <div class="main-container-views">
             <router-view v-slot="{ Component, route }">
-              <view-resolver :is="component" v-model="route.meta.view" :key="route.name"></view-resolver>
+              <view-resolver v-model="route.meta.view" :key="route.name"></view-resolver>
             </router-view>
           </div>
           <!-- 内部弹窗 -->
@@ -72,6 +72,7 @@
   import ViewResolver from '../display/view-resolver.vue'
   import { initApp } from './index.ts'
   import Header from './header/header.vue'
+  import toolBox from './tools/toolBox2.vue'
 
   //const route=useRoute();
   const AppStore = useAppStore()
@@ -197,6 +198,7 @@
     transform: scale(v-bind('zoom'));
     height: v-bind('scaleHeight');
     width: v-bind('scaleWidth');
+    position: relative;
   }
 
   .app-box {
