@@ -1,14 +1,16 @@
 /*
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 14:39:07
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-12 15:54:50
+ * @LastEditors: actor
+ * @LastEditTime: 2025-03-14 11:17:08
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\mousedown.ts
  * @Description: 鼠标按下事件，用于鼠标按下时触发
  */
 import { CanvasEvent } from '../CanvasEvent'
 import { EventType } from '../../../dataset/enum/EventType'
 import { sideConfigFormUp } from '../../../core/module/popup'
+import { ICursorElement } from '../../../interface/IElementList'
+import { EditorZone } from '../../../dataset/enum/Editor'
 /**
  * 处理鼠标按下事件
  *
@@ -20,27 +22,29 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
     console.log('鼠标左键按下')
     let editor: any = (host as any).editor,
       container: HTMLDivElement = editor.getContainerParentNode(),
+      zone: string = editor.getEditorZone(),
+      { minTopBottomMargin, headerHeight, bodyHeight, footerHeight } = editor.getPosition().startPosition(),
       editorCursor: any = container.querySelector('.editor-cursor'),
       loc: any = editor.getPosition().toCanvas(evt, evt.target as HTMLCanvasElement),
       page: number = Number((evt.target as HTMLCanvasElement).getAttribute('page') as string),
       curLoc: any
 
+    // 判断鼠标按下的位置，是不是属于当前可编辑的区域
+    if (
+      (zone == EditorZone.BODY &&
+        (loc.y <= minTopBottomMargin + headerHeight || loc.y > minTopBottomMargin + headerHeight + bodyHeight)) ||
+      (zone == EditorZone.HEADER && (loc.y > minTopBottomMargin + headerHeight || loc.y <= 0)) ||
+      (zone == EditorZone.FOOTER &&
+        (loc.y < minTopBottomMargin + headerHeight + bodyHeight ||
+          loc.y >= minTopBottomMargin + headerHeight + bodyHeight + footerHeight))
+    ) {
+      return
+    }
+
     // 设置页码
     editor.setPageNo(page)
     // 获取当前页码的鼠标的位置
     curLoc = editor.getCursor().getCursorPosition({ x: loc.x, y: loc.y, evtType: EventType.MOUSE_DOWN })
-
-    console.log(editorCursor, curLoc)
-
-    // let editor: any = (host as any).editor,
-    //   container: HTMLDivElement = editor.getContainerParentNode(),
-    //   editorCursor: any = container.querySelector('.editor-cursor'),
-    //   loc: any = editor.getPosition().toCanvas(evt, evt.target as HTMLCanvasElement),
-    //   page: number = Number((evt.target as HTMLCanvasElement).getAttribute('page') as string),
-    //   curLoc: any =
-    //     // 设置页码以及获取鼠标位置
-    //     editor.setPageNo(page)
-    // curLoc = editor.getCursor().getCursorPosition({ x: loc.x, y: loc.y, evtType: EventType.MOUSE_DOWN })
 
     if (!!editorCursor && !!curLoc && Object.keys(curLoc).length > 0) {
       editorCursor.style.display = 'block'
@@ -55,8 +59,8 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
     } else {
       editorCursor.style.display = 'none'
     }
-    let cursorElement = editor.getCursorElement()
 
+    let cursorElement: ICursorElement = editor.getCursorElement()
     if (cursorElement.inComponent) {
       //点击文本框
       sideConfigFormUp({

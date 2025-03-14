@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-18 10:50:50
  * @LastEditors: actor
- * @LastEditTime: 2025-01-16 14:11:17
+ * @LastEditTime: 2025-03-14 10:49:42
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\mousemove.ts
  * @Description: 处理鼠标移动事件
  */
@@ -17,25 +17,33 @@ export function mousemove(evt: MouseEvent, host: CanvasEvent) {
   let editor: any = (host as any).editor,
     container: HTMLElement = editor.getContainerParentNode(),
     loc: any = editor.getPosition().toCanvas(evt, evt.target as HTMLCanvasElement),
+    { pageGap } = editor.size.getScaleEditorOption(),
+    pagerHeight: number = editor.size.getHeight(),
     page: number = Number((evt.target as HTMLCanvasElement).getAttribute('page') as string),
+    { minTopBottomMargin, headerHeight, bodyHeight } = editor.getPosition().startPosition(),
     editorZone: string = editor.getEditorZone(),
     spanInfo: HTMLSpanElement | null = container.querySelector('.editor-handle-info'),
     spanInfoStyle: CSSStyleDeclaration = (spanInfo as HTMLSpanElement).style,
-    curLoc: any
+    zone: string = ''
 
-  // 设置页码以及获取鼠标位置
-  editor.setPageNo(page)
-  curLoc = editor.getCursor().getCursorPosition({ x: loc.x, y: loc.y })
+  // 判断双击的是哪一个区域，并把当前操作区域设置为当前双击的区域
+  if (loc.y <= minTopBottomMargin + headerHeight && loc.y >= 0) {
+    zone = EditorZone.HEADER
+  } else if (loc.y <= minTopBottomMargin + headerHeight + bodyHeight && loc.y > minTopBottomMargin + headerHeight) {
+    zone = EditorZone.BODY
+  } else {
+    zone = EditorZone.FOOTER
+  }
 
   // 送鼠标移动在编辑画布的时候， 提示那个区域不可编辑
-  if (curLoc.zone != editorZone) {
-    let text: string = curLoc.zone === EditorZone.HEADER ? '页眉' : curLoc.zone === EditorZone.FOOTER ? '页脚' : '正文'
+  if (zone && zone != editorZone) {
+    let text: string = zone === EditorZone.HEADER ? '页眉' : zone === EditorZone.FOOTER ? '页脚' : '正文'
     ;(evt.target as HTMLCanvasElement).style.cursor = 'no-drop'
     ;(spanInfo as HTMLSpanElement).innerText = '双击编辑' + text
     spanInfoStyle.position = 'absolute'
     spanInfoStyle.display = 'flex'
-    spanInfoStyle.left = curLoc.x + 'px'
-    spanInfoStyle.top = curLoc.y + 'px'
+    spanInfoStyle.left = loc.x + 'px'
+    spanInfoStyle.top = (pagerHeight + pageGap) * (page - 1) + loc.y + 'px'
   } else {
     ;(spanInfo as HTMLSpanElement).style.display = 'none'
     ;(evt.target as HTMLCanvasElement).style.cursor = 'text'
