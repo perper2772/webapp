@@ -17,7 +17,7 @@
       v-if="dialogueConfig.visible"
       v-model="dialogueConfig.visible"
       :title="dialogueConfig.label"
-      @open="beforeOpen"
+      @opened="beforeOpen"
       @close="beforeClose"
       :width="dialogueConfig.config?.floatWidth || 800"
     >
