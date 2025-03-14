@@ -2,8 +2,8 @@ import { min } from 'lodash'
 
 /*
  * @Date: 2024-12-27 09:41:55
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-14 11:28:19
+ * @LastEditors: actor
+ * @LastEditTime: 2025-03-14 17:37:29
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -39,7 +39,6 @@ const elementList = {
     },
   ],
   body: [
-    { value: '\n' },
     { value: '姓名：' },
     {
       type: 'table',
