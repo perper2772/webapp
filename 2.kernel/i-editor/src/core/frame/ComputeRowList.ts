@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-14 15:24:55
+ * @LastEditTime: 2025-03-14 16:30:09
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -240,9 +240,9 @@ export class ComputeRowList {
             TemplateData = this.setTemplateData(element)
             // 将当前元素添加到行列表中
             rowList.push({
-              width: !!element.metrics! ? curElementWidth : 0,
+              width: !!element.metrics! ? element.metrics!.width! : 0,
               height: !!element.metrics! ? curElementHeight : 0,
-              surplusWidth: innerWidth - curElementWidth,
+              surplusWidth: innerWidth - element.metrics!.width!,
               ascent,
               elementList: [element],
               elementLists: [JSON.parse(JSON.stringify(element))],

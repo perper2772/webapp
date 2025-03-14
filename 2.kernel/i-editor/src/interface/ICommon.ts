@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 16:45:31
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-14 10:48:35
+ * @LastEditTime: 2025-03-14 16:30:01
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\ICommon.ts
  * @Description: 公共常量的配置约束
  */

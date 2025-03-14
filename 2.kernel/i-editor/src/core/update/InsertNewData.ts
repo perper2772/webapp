@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-14 10:50:55
+ * @LastEditTime: 2025-03-14 17:08:05
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -29,14 +29,14 @@ export class InsertNewData {
       elementList: IElementList = editor.getElementList(), // 所有canvas编辑器的配置项
       editorZone: string = editor.getEditorZone(), // 当前可操作编辑的区域
       elementArr: IElement[] = elementList[editorZone].elementList!, // 页眉、正文、页尾区域数据
-      cursorElement: ICursorRecordData = editor.getcursorRecordData(), // 获取光标记录数据
-      point: ICursorElement = editor.getCursorElement(),
+      cursorRecordData: ICursorRecordData = editor.getcursorRecordData(), // 获取光标记录数据
+      cursorElement: ICursorElement = editor.getCursorElement(),
       tableInsertion: number = 0,
       newElement: IElement[] = []
 
     if (!!evtType && evtType === EventType.INPUT) {
       for (let item of payload) {
-        item = { ...point.inheritedStyle, ...item }
+        item = { ...cursorElement.inheritedStyle, ...item }
         item = this.editor.getComputeElment().render(item)
         newElement.push({
           ...item,
@@ -46,7 +46,7 @@ export class InsertNewData {
     }
     if (!!evtType && evtType === EventType.ENTER) {
       for (let item of payload) {
-        item = { ...point.inheritedStyle, ...item }
+        item = { ...cursorElement.inheritedStyle, ...item }
         item = this.editor.getComputeElment().render(item)
         newElement.push({
           ...item,
@@ -57,7 +57,7 @@ export class InsertNewData {
     // 插入新的控件元素
     if (!!evtType && evtType === EventType.INSERT_ELMENT) {
       newElement = []
-      newElement = this.newControlElement(newElement, payload, cursorElement, point.inheritedStyle) // 处理控件元素
+      newElement = this.newControlElement(newElement, payload, cursorRecordData, cursorElement) // 处理控件元素
       for (let item of newElement) {
         item = this.editor.getComputeElment().render(item)
         item.metrics!.defaultWidth = item.metrics!.width
@@ -71,21 +71,19 @@ export class InsertNewData {
       // 写入新的元素
       if (!!elementArr && elementArr.length > 0) {
         // 找到指定对象的索引
-        if (cursorElement.tableId) {
-          tableInsertion = elementArr.findIndex((item) => item.id === cursorElement.tableId)
-          elementArr[tableInsertion].trArr[Number(cursorElement.rowIndex)][Number(cursorElement.colIndex)].elementList!.splice(
-            point.elementIndex,
-            0,
-            ...newElement
-          )
+        if (cursorRecordData.tableId) {
+          tableInsertion = elementArr.findIndex((item) => item.id === cursorRecordData.tableId)
+          elementArr[tableInsertion].trArr[Number(cursorRecordData.rowIndex)][
+            Number(cursorRecordData.colIndex)
+          ].elementList!.splice(cursorElement.elementIndex, 0, ...newElement)
         } else {
-          elementArr.splice(point.elementIndex!, 0, ...newElement)
+          elementArr.splice(cursorElement.elementIndex!, 0, ...newElement)
         }
       } else {
         elementArr = [...newElement]
       }
-      cursorElement.prevEl = newElement[newElement.length - 1]
-      editor.setcursorRecordData(cursorElement)
+      cursorRecordData.prevEl = newElement[newElement.length - 1]
+      editor.setcursorRecordData(cursorRecordData)
       // 开始渲染
       editor.render({
         isSetCursor: true,
@@ -103,7 +101,7 @@ export class InsertNewData {
    *
    * @param newElement 新的元素数组，用于存储插入的元素
    * @param payload 要插入的元素数组，包含元素的类型和其他属性
-   * @param cursorElement 当前光标所在的元素数组，用于确定插入位置
+   * @param cursorRecordData 当前光标所在的元素数组，用于确定插入位置
    * @param cursorIndex 光标在cursorElement数组中的索引，用于精确定位插入位置
    * @param findBoundaryAttr 可选的元素属性，用于新插入元素继承属性
    * @returns 返回更新后的newElement数组
@@ -111,8 +109,8 @@ export class InsertNewData {
   public newControlElement(
     newElement: IElement[],
     payload: IElement[],
-    cursorElement: ICursorRecordData,
-    findBoundaryAttr: IElement | undefined
+    cursorRecordData: ICursorRecordData,
+    cursorElement: ICursorElement
   ) {
     // 插入新元素
     let payloads = payload as IElement
@@ -127,7 +125,7 @@ export class InsertNewData {
       // 处理图片、条形码、二维码、签名
       newElement.push({ ...payloads, id: generateRandomString() })
     } else if (payloads.type == ElementType.PAGE_BREAK || payloads.type == ElementType.SEPARATOR) {
-      if (!cursorElement.tableId) {
+      if (!cursorRecordData.tableId) {
         // 处理分页符和分隔线
         newElement.push({
           ...payload,
@@ -138,10 +136,10 @@ export class InsertNewData {
     } else if (payloads.type == ElementType.CHECKBOX || payloads.type == ElementType.RADIO) {
       // 处理复选框和单选框
       let values = payloads.option.split('\n'), // 获取选项值
-        controlParentId: string = !cursorElement.nxetEl!.id!
+        controlParentId: string = !cursorRecordData.nxetEl!.id!
           ? ''
-          : findBoundaryAttr!.controlId
-            ? (findBoundaryAttr!.controlId as string)
+          : cursorElement.inheritedStyle!.controlId
+            ? (cursorElement.inheritedStyle!.controlId as string)
             : '', // 获取控件父级控件ID
         controlId: string = 'control_' + generateRandomString() // 生成控件ID
       //values 最前面添加CONTROL_SYMBOL.CONTROL_TYPE_1[0] ，末尾添加CONTROL_SYMBOL.CONTROL_TYPE_1[1]
@@ -152,7 +150,7 @@ export class InsertNewData {
         // 循环插入多个元素
         newElement.push({
           ...payloads, // 插入的元素属性
-          ...findBoundaryAttr, // 插入的元素继承属性
+          ...cursorElement.inheritedStyle!, // 插入的元素继承属性
           controlId, // 控件ID
           controlParentId, // 控件父级控件ID
           value: values[index], // 插入的值
@@ -165,7 +163,8 @@ export class InsertNewData {
         data: { ...newElement[1] },
       })
     } else {
-      if (findBoundaryAttr!.controlType == CONTROL_TYPE.TYPE1 && cursorElement.nxetEl!.id!) {
+      console.log(cursorElement)
+      if (cursorElement.inComponent && cursorElement.optionsType != CONTROL_TYPE.TYPE2) {
         // 花括号不能插入
         ElMessage({
           message: '插入失败，此区域中不能插入！',
@@ -175,10 +174,10 @@ export class InsertNewData {
         let controlType: number = payloads.controlType!,
           // values: string = !!payloads.defaultValue ? payloads.defaultValue! : payloads.placeholder!,
           values: any = payloads.value ? payloads.value : '',
-          controlParentId: string = !cursorElement.nxetEl!.id!
+          controlParentId: string = !cursorRecordData.nxetEl!.id!
             ? ''
-            : findBoundaryAttr!.controlId
-              ? (findBoundaryAttr!.controlId as string)
+            : cursorElement.inheritedStyle!!.controlId
+              ? (cursorElement.inheritedStyle!!.controlId as string)
               : '',
           controlId: string = 'control_' + generateRandomString()
         if (!!controlType) {
@@ -195,7 +194,7 @@ export class InsertNewData {
             // 循环插入多个元素
             newElement.push({
               ...payloads, // 插入的元素属性
-              ...findBoundaryAttr, // 插入的元素继承属性
+              ...cursorElement.inheritedStyle!, // 插入的元素继承属性
               controlId, // 控件ID
               controlParentId, // 控件父级控件ID
               value: values[index], // 插入的值

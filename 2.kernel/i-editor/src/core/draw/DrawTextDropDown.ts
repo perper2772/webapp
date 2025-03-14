@@ -89,7 +89,8 @@ export class DrawTextDropDown {
           //占位字符
           let defaultValue: string = !!item.defaultValue ? item.defaultValue! : item.placeholder!
           //获取占位字符的度量信息
-          let newItem: any = {}
+          let newItem: any = {},
+            surplusWidth = rowList.surplusWidth // 剩余宽度
           //渲染{[
           ctx.fillText(item.value, renderWidth, renderHeight)
           renderWidth += item.metrics.width
@@ -100,13 +101,13 @@ export class DrawTextDropDown {
             newItem = { ...item, value: row }
             newItem.bold = false
             let measureTexts = this.editor.getComputeElment().render(newItem)
-            if (rowList.surplusWidth > measureTexts!.metrics!.width!) {
+            if (surplusWidth > measureTexts!.metrics!.width!) {
               ctx.fillStyle = controlBackGroundColor
               ctx.fillRect(renderWidth, renderHeight - rowList.height, measureTexts.metrics!.width, rowList.height)
               ctx.fillStyle = '#ccc'
               ctx.fillText(newItem.value, renderWidth, renderHeight)
               renderWidth += measureTexts.metrics!.width
-              rowList.surplusWidth -= measureTexts!.metrics!.width!
+              surplusWidth -= measureTexts!.metrics!.width!
             } else {
               break
             }
