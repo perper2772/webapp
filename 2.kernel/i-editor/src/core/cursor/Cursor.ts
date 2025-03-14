@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-03-14 11:04:23
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-03-14 17:00:04
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -152,7 +152,6 @@ export class Cursor {
               break
             }
           }
-          zoneWidth = tableElement.cols[indexX]
           // 如果不存在，直接返回
           if (!tableElement.trArr[indexY][indexX]) return
 
@@ -219,6 +218,7 @@ export class Cursor {
         //       3、处于当前页的中间某一行
         // 注意：
         //    需要根据鼠标按下的位置情况，在根据以上X，Y轴不同的情况，定位找鼠标光标前后的元素
+        console.log(2222)
         if (x > cursorPosStartX + innerWidth || x >= cursorPosStartX + dataSetCurrent.width!) {
           // x轴情况3 和 X轴情况4
           cursorPosStartX += dataSetCurrent.width!
@@ -317,12 +317,12 @@ export class Cursor {
         evtType == EventType.BACK_SPACE ||
         evtType == EventType.ENTER
       ) {
-        let cursorElement: ICursorRecordData = this.editor.getcursorRecordData(),
-          curRowListData: any = this.findRowList({ rowList, cursorElement })
+        let cursorRecordData: ICursorRecordData = this.editor.getcursorRecordData(),
+          curRowListData: any = this.findRowList({ rowList, cursorRecordData })
 
         dataSetCurrent = curRowListData.curRow
         curlocElData = curRowListData.curlocElData
-        cursorData = cursorElement
+        cursorData = cursorRecordData
         cursorPosStartX += curRowListData.offsetX
         console.log(333333, curRowListData)
 
@@ -387,8 +387,8 @@ export class Cursor {
 
       this.setCursor(curLoc)
 
-      this.setCursorElement(cursorData, zoneWidth)
-
+      this.setCursorElement(cursorData, innerWidth)
+      return curLoc
       //李开浪计算鼠标坐标
       // curLoc.x = cursorPosStartX
       // if (dataSetCurrent.renderCoordinate.endPage < curLoc.page || dataSetCurrent.renderCoordinate.endY < y) {
@@ -776,7 +776,7 @@ export class Cursor {
    * 通过指定的光标的元素找到当前所在的行
    */
   public findRowList(payload: any): any {
-    let { rowList, cursorElement } = payload,
+    let { rowList, cursorRecordData } = payload,
       curRow: IRowList = {},
       curlocElData: any = {},
       offsetX: number = 0
@@ -794,18 +794,18 @@ export class Cursor {
           }
 
           // 判断是不是在表格内触发的
-          if (!!cursorElement.tableId && !!rowData[i].id && cursorElement.tableId === rowData[i].id) {
-            for (let colI: number = 0; colI < cursorElement.colIndex; colI++) {
+          if (!!cursorRecordData.tableId && !!rowData[i].id && cursorRecordData.tableId === rowData[i].id) {
+            for (let colI: number = 0; colI < cursorRecordData.colIndex; colI++) {
               offsetX += rowData[i].cols[colI]
             }
             let curRowListData: any = this.findRowList({
-              rowList: rowData[i].trArr[Number(cursorElement.rowIndex)][Number(cursorElement.colIndex)].rowList,
-              cursorElement,
+              rowList: rowData[i].trArr[Number(cursorRecordData.rowIndex)][Number(cursorRecordData.colIndex)].rowList,
+              cursorRecordData,
             })
             curRow = curRowListData.curRow
             curlocElData = curRowListData.curlocElData
           } else {
-            if (!!cursorElement.prevEl.id && cursorElement.prevEl.id == rowData[i].id) {
+            if (!!cursorRecordData.prevEl.id && cursorRecordData.prevEl.id == rowData[i].id) {
               // 鼠标前元素id存在的情况
               curlocElData.prevEl = rowData[i]
               if (rowData[i].value === WRAP || rowData.length - 1 == i) {
@@ -826,7 +826,7 @@ export class Cursor {
                 curlocElData.nxetEl = rowData[i + 1]
               }
               break
-            } else if (!!cursorElement.nxetEl.id && cursorElement.nxetEl.id == rowData[i].id) {
+            } else if (!!cursorRecordData.nxetEl.id && cursorRecordData.nxetEl.id == rowData[i].id) {
               // 鼠标后元素id存在的情况
               curRow = rowList[r]
               curlocElData.prevEl = {}
@@ -931,12 +931,15 @@ export class Cursor {
 
     if (payload.tableId) {
       let tableInsertion = elementArr.findIndex((item: any) => item.id === payload!.tableId)
+      cursorElement.zoneWidth = elementArr[tableInsertion].cols[Number(payload.colIndex)]
       elementArr = elementArr[tableInsertion].trArr[Number(payload.rowIndex)][Number(payload.colIndex)].elementList!
     }
     // 判断鼠标前元素id是否存在
     if (payload.prevEl!.id) {
       prevElIndex = elementArr.findIndex((item: any) => item.id === payload.prevEl!.id)
-      cursorElement.inheritedStyle = cursorRecordData.prevEl
+      if (payload.prevEl!.type != ElementType.SEPARATOR) {
+        cursorElement.inheritedStyle = cursorRecordData.prevEl
+      }
     }
     // 判断鼠标后元素id是否存在
     if (payload.nxetEl!.id) {
@@ -993,8 +996,10 @@ export class Cursor {
           cursorElement.inheritedStyle = cursorRecordData.prevEl!
         }
       } else {
+        if (payload.prevEl!.type != ElementType.SEPARATOR) {
+          cursorElement.inheritedStyle = cursorRecordData.prevEl!
+        }
         // 非组件||非换行符，继承前一个元素
-        cursorElement.inheritedStyle = cursorRecordData.prevEl!
       }
     } else if (payload.nxetEl!.id) {
       cursorElement.elementIndex = nxetElIndex

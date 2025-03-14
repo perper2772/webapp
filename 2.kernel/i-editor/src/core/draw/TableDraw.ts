@@ -80,7 +80,13 @@ export class TableDraw {
 
         // 根据当前页和坐标页的关系，决定是否进行渲染
         if (coordPage <= currentPage) {
-          Draw.render({ ctx: ctxCanvasList[currentPage], renderHeight, rowList: rowList[index], renderWidth: renderWidth })
+          Draw.render({
+            ctx: ctxCanvasList[currentPage],
+            renderHeight,
+            rowList: rowList[index],
+            renderWidth: renderWidth,
+            elementList: tableData.elementList,
+          })
         }
       }
     }
@@ -157,6 +163,7 @@ export class TableDraw {
         if (tableData[a][b].merged) {
           continue
         }
+
         let col = tableData[a][b].col ? tableData[a][b].col - 1 : 0
         drawingData.startX = cols.reduce(
           (acc: any, currVal: any, idx: number) => (idx < b ? acc + currVal : acc),
@@ -175,6 +182,8 @@ export class TableDraw {
         }
         startCtx = ctxCanvasList[drawingData.startPage] // 当前画布
         endCtx = ctxCanvasList[drawingData.endPage] //终点画布 如换页
+        startCtx.setLineDash([])
+        endCtx.setLineDash([])
         // 绘制横线
         this.drawSingleLine(startCtx, drawingData.startX, drawingData.startY, drawingData.endX, drawingData.startY)
         // 绘制竖线

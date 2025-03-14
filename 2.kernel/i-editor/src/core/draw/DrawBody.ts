@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-12 17:58:35
+ * @LastEditTime: 2025-03-13 13:52:00
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawBody.ts
  * @Description: 绘制信息
  */
@@ -52,7 +52,6 @@ export class DrawBody {
     // 循环遍历每一行数据进行绘制
     for (let index = 0; index < rowList.length; index++) {
       let rowHeight = rowList[index].height > 0 ? rowList[index].height + rowList[index].ascent : 0 // 计算当前行的高度
-
       // 检查当前行是否包含表格元素，以确定是否需要换页
       let whetherTable = rowList[index].elementList.find((item: any) => item.type == ElementType.TABLE)
       if (whetherTable) {
@@ -100,7 +99,11 @@ export class DrawBody {
       } else {
         // 如果当前行不是表格，检查是否需要换页
         if (pageFeedHeight > renderHeight + rowHeight) {
-          renderHeight += rowHeight // 累加当前行高度到绘制高度
+          if (rowList[index].elementList[0].type == ElementType.PAGE_BREAK) {
+            renderHeight = pageFeedHeight
+          } else {
+            renderHeight += rowHeight // 累加当前行高度到绘制高度
+          }
         } else {
           if (currentPage >= preloadPage) {
             break
