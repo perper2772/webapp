@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-03-14 17:36:25
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-03-14 17:58:14
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -12,7 +12,7 @@ import { TableDraw } from './TableDraw'
 import { DrawImage } from './DrawImage'
 import { DrawSeparator } from './DrawSeparator'
 import { DrawText } from './DrawText'
-import { DrawTextDropDown } from './DrawTextDropDown'
+import { DrawTextControl } from './DrawTextControl'
 import { DrawSingleCheck } from './DrawSingleCheck'
 import { ElementType } from '../../dataset/enum/ElementType'
 import { CONTROL_SYMBOL, PAGE } from '../../dataset/constant/Common'
@@ -22,7 +22,7 @@ export class Draw {
   private drawImage: DrawImage
   private drawSeparator: DrawSeparator
   private drawText: DrawText
-  private drawTextDropDown: DrawTextDropDown
+  private drawTextControl: DrawTextControl
   private drawSingleCheck: DrawSingleCheck
 
   constructor(editor: Editor) {
@@ -31,7 +31,7 @@ export class Draw {
     this.drawSeparator = new DrawSeparator() // 绘制分割线
     this.drawSingleCheck = new DrawSingleCheck(this.editor) // 绘制单选复选
     this.drawText = new DrawText(this.editor) // 绘制文字信息
-    this.drawTextDropDown = new DrawTextDropDown(this.editor) // 绘制文字信息
+    this.drawTextControl = new DrawTextControl(this.editor) // 绘制文字信息
   }
 
   /**
@@ -73,8 +73,8 @@ export class Draw {
         // 绘制表格
         // this.tableDraw.render(ctx, item, renderHeight, renderWidth, this)
       } else if (item.type && (item.type === ElementType.DROP_DOWN_BOX || item.type === ElementType.INPUT)) {
-        // 绘制框
-        this.drawTextDropDown.render({ ctx, renderWidth, renderHeight, item, rowList, index, elementList })
+        // 控件
+        this.drawTextControl.render({ ctx, renderWidth, renderHeight, item, rowList, index, elementList })
       } else if (item.type && (item.type === ElementType.SEPARATOR || item.type === ElementType.PAGE_BREAK)) {
         // 分割线
         this.drawSeparator.render({ ctx, renderWidth, renderHeight, item, rowList, index })

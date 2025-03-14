@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-14 17:04:45
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-02-25 16:00:19
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-03-14 17:51:32
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\Editor.ts
  * @Description: 编辑器默认的配置数据
  */
@@ -45,5 +45,6 @@ export const editorOption: IEditorOption = {
 
   controlColor: 'blue', // 控件符号颜色
   controlBackGroundColor: '#f8f8f8', // 控件背景色颜色
+  controlDescriptorColor: '#ccc', // 控件背景色颜色
   // controlFamily: '微软雅黑' // 控件符号字体
 }

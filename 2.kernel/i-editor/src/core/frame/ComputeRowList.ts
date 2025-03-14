@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-14 16:30:09
+ * @LastEditTime: 2025-03-14 17:43:21
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -217,7 +217,7 @@ export class ComputeRowList {
             let defaultValue: string = !!element.defaultValue ? element.defaultValue! : element.placeholder! // 默认值
             // 用于存放剩余的文本信息
             let measureTexts: IElement = JSON.parse(JSON.stringify(element)) // 存放剩余的文本信息
-            measureTexts.bold = false
+            measureTexts.bold = true
             // 遍历默认值的每个字符
             for (let row of defaultValue) {
               // 获取文本的样式
@@ -343,7 +343,7 @@ export class ComputeRowList {
         let defaultValue: string = !!element.defaultValue ? element.defaultValue! : element.placeholder!,
           renderWidth: any = element.metrics.defaultWidth,
           measureTexts: IElement = JSON.parse(JSON.stringify(element))
-        measureTexts.bold = false
+        measureTexts.bold = true
         // 设置元素的宽度为占位符宽度
         // 遍历默认值的每一行，计算总宽度
         for (let row of defaultValue) {
