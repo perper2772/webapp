@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-12 18:14:30
+ * @LastEditTime: 2025-03-14 10:50:55
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -60,6 +60,7 @@ export class InsertNewData {
       newElement = this.newControlElement(newElement, payload, cursorElement, point.inheritedStyle) // 处理控件元素
       for (let item of newElement) {
         item = this.editor.getComputeElment().render(item)
+        item.metrics!.defaultWidth = item.metrics!.width
       }
     }
 
@@ -126,13 +127,14 @@ export class InsertNewData {
       // 处理图片、条形码、二维码、签名
       newElement.push({ ...payloads, id: generateRandomString() })
     } else if (payloads.type == ElementType.PAGE_BREAK || payloads.type == ElementType.SEPARATOR) {
-      // 处理分页符和分隔线
-      newElement.push({
-        ...payload,
-        width: innerWidth,
-        controlId: 'control_' + generateRandomString(),
-        id: generateRandomString(),
-      })
+      if (!cursorElement.tableId) {
+        // 处理分页符和分隔线
+        newElement.push({
+          ...payload,
+          controlId: 'control_' + generateRandomString(),
+          id: generateRandomString(),
+        })
+      }
     } else if (payloads.type == ElementType.CHECKBOX || payloads.type == ElementType.RADIO) {
       // 处理复选框和单选框
       let values = payloads.option.split('\n'), // 获取选项值

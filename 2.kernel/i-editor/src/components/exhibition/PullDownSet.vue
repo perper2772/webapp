@@ -100,7 +100,7 @@
   import { Ref, ref, defineAsyncComponent, reactive, defineProps } from 'vue'
   import { ElementType, editHandleType, BorderType } from '../../dataset/enum/ElementType'
   import { alterpopUp, popUpConfirmed, initialization, dataRecovery } from '../../core/module/popup'
-
+  import EditorInstance from '../../editor/Index'
   const DropDownBox = defineAsyncComponent(() => import('../popUpBox/DropDownBox.vue'))
   const props = defineProps({
     dropDown: {
@@ -158,6 +158,7 @@
           borderWidth: 1,
           borderColor: '#000000',
           value: item.value,
+          width: EditorInstance().getCursorElement().zoneWidth,
           type: ElementType.SEPARATOR,
         },
         elementType: ElementType.SEPARATOR,

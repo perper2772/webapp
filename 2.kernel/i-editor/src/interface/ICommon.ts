@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-14 16:45:31
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-02-21 10:31:54
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-03-14 10:48:35
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\ICommon.ts
  * @Description: 公共常量的配置约束
  */

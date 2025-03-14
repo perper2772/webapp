@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-03 13:48:44
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-17 17:44:50
+ * @LastEditTime: 2025-03-13 10:20:50
  * @FilePath: \webapp\2.kernel\i-editor\src\core\module\popup.ts
  * @Description: 下拉框、弹出框、侧边栏数据操作
  */
@@ -19,7 +19,6 @@ export const alterpopUp = (value: IPopUp) => {
 //插入编辑器
 export const initialization = (value: IsideConfigForm) => {
   if (value.modelValue) {
-    console.log('value', value)
     EditorInstance().getInsertNewData().insertAfterData(value.data, EventType.INSERT_ELMENT)
   }
 }

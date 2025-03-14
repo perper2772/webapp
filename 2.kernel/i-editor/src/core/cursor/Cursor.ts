@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-12 17:09:48
+ * @LastEditTime: 2025-03-13 17:47:40
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -56,8 +56,7 @@ export class Cursor {
       cursorData: ICursorRecordData = {}, // 存放光标前后的信息
       pageData: IElement[] = [], //点击的本页数据
       dataSetCurrent: IRowList = {}, //点击的本行数据
-      curRowList: IRowList[] = rowList, // 当前触发同级别所有的行（如果是表格，则是整个td中的行数据）
-      zoneWidth: number = innerWidth //默认正文宽度度，如是表格在下方改变
+      curRowList: IRowList[] = rowList // 当前触发同级别所有的行（如果是表格，则是整个td中的行数据）
     // 判断是再页眉还是页脚
     if (zone == EditorZone.HEADER) {
       cursorPosStartY = minTopBottomMargin
@@ -141,7 +140,6 @@ export class Cursor {
               break
             }
           }
-          zoneWidth = tableElement.cols[indexX]
           // 如果不存在，直接返回
           if (!tableElement.trArr[indexY][indexX]) return
 
@@ -208,6 +206,7 @@ export class Cursor {
         //       3、处于当前页的中间某一行
         // 注意：
         //    需要根据鼠标按下的位置情况，在根据以上X，Y轴不同的情况，定位找鼠标光标前后的元素
+        console.log(2222)
         if (x > cursorPosStartX + innerWidth || x >= cursorPosStartX + dataSetCurrent.width!) {
           // x轴情况3 和 X轴情况4
           cursorPosStartX += dataSetCurrent.width!
@@ -370,7 +369,7 @@ export class Cursor {
 
       this.setCursor(curLoc)
 
-      this.setCursorElement(cursorData, zoneWidth)
+      this.setCursorElement(cursorData, innerWidth)
       return curLoc
       //李开浪计算鼠标坐标
       // curLoc.x = cursorPosStartX
@@ -902,12 +901,15 @@ export class Cursor {
 
     if (payload.tableId) {
       let tableInsertion = elementArr.findIndex((item: any) => item.id === payload!.tableId)
+      cursorElement.zoneWidth = elementArr[tableInsertion].cols[Number(payload.colIndex)]
       elementArr = elementArr[tableInsertion].trArr[Number(payload.rowIndex)][Number(payload.colIndex)].elementList!
     }
     // 判断鼠标前元素id是否存在
     if (payload.prevEl!.id) {
       prevElIndex = elementArr.findIndex((item: any) => item.id === payload.prevEl!.id)
-      cursorElement.inheritedStyle = cursorRecordData.prevEl
+      if (payload.prevEl!.type != ElementType.SEPARATOR) {
+        cursorElement.inheritedStyle = cursorRecordData.prevEl
+      }
     }
     // 判断鼠标后元素id是否存在
     if (payload.nxetEl!.id) {
@@ -964,8 +966,10 @@ export class Cursor {
           cursorElement.inheritedStyle = cursorRecordData.prevEl!
         }
       } else {
+        if (payload.prevEl!.type != ElementType.SEPARATOR) {
+          cursorElement.inheritedStyle = cursorRecordData.prevEl!
+        }
         // 非组件||非换行符，继承前一个元素
-        cursorElement.inheritedStyle = cursorRecordData.prevEl!
       }
     } else if (payload.nxetEl!.id) {
       cursorElement.elementIndex = nxetElIndex
