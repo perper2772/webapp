@@ -33,7 +33,7 @@
 <script>
   import { defineComponent, getCurrentInstance, ref, computed } from 'vue'
   import eventList from '../components/eventList.vue'
-  import { basicDialogueEvent, basicFormConfig } from '../config'
+  import { basicFormConfig } from '../config'
 
   export default defineComponent({
     name: 'v_dialogue_config',
@@ -54,8 +54,6 @@
         return props.module.type === 'v_dialogue'
       })
 
-      // 设置弹框事件列表
-      props.module.options.eventList = basicDialogueEvent
       // 设置基础表单配置
       props.module.config = props.module.config || {
         ...basicFormConfig,

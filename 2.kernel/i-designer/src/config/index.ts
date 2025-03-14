@@ -148,12 +148,6 @@ export const widgetForm: WidgetForm = {
   },
 }
 
-export const basicDialogueEvent = [
-  { type: 'beforeClose', function: '', params: 'formModel, model', description: '关闭弹框前触发' },
-  { type: 'beforeOpen', function: '', params: 'formModel, model', description: '打开弹框前触发' },
-  { type: 'onsubmit', function: '', params: 'formModel, model', description: '点击确定按钮触发' },
-]
-
 // 基础弹框数据
 export const basicDialogue = () => {
   return {
@@ -195,6 +189,11 @@ export const eventList = {
     { type: 'rowDblclick', function: '' },
   ],
   v_button: [{ type: 'click', params: '' }],
+  v_dialogue: [
+    { type: 'beforeClose', function: '', params: 'formModel, model', description: '关闭弹框前触发' },
+    { type: 'beforeOpen', function: '', params: 'formModel, model', description: '打开弹框前触发' },
+    { type: 'onsubmit', function: '', params: 'formModel, model', description: '点击确定按钮触发' },
+  ],
 }
 
 export const basicComponents = [
