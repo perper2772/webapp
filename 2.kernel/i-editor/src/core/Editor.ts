@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-14 15:46:47
+ * @LastEditTime: 2025-03-14 18:25:39
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -305,7 +305,8 @@ export default class Editor {
     let canvasPage: NodeListOf<HTMLCanvasElement> = this.getContainer().querySelectorAll('canvas'),
       pageNum: number = !!pageNo ? pageNo : this.getPageNo(),
       nextPageNo: number = pageNum + 1,
-      clearPageNum: number = 2
+      clearPageNum: number = 2,
+      zone: string = this.getEditorZone()
 
     // 判断下一个存不存在, 默认是存在的， 不存在设置为-1
     if (!(!!canvasPage && !!canvasPage.length && canvasPage.length > nextPageNo)) {
@@ -315,6 +316,16 @@ export default class Editor {
     // 设置清除画布的坐标,此位置重新渲染画布
     this.drawCoordX = (this.getSize().getHeight() + this.getSize().getScaleEditorOption().pageGap!) * pageNum!
     // 清除需要清除的画布
+    if (zone == EditorZone.HEADER || zone == EditorZone.FOOTER) {
+      this.drawCoordX = 0
+      for (let j: number = 0; j < pageNum; j++) {
+        let ctx: CanvasRenderingContext2D = this.ctxCanvasList[j],
+          pageDom: HTMLCanvasElement = this.pageCanvasList[j]
+        if (ctx)
+          ctx.clearRect(0, 0, Math.max(pageDom.width, this.size.getWidth()), Math.max(pageDom.height, this.size.getHeight()))
+        this.drawHeadFooter.render(this.ctxCanvasList[j], j)
+      }
+    }
     for (let n: number = 0; n < clearPageNum; n++) {
       let ctx: CanvasRenderingContext2D = this.ctxCanvasList[pageNum + n],
         pageDom: HTMLCanvasElement = this.pageCanvasList[pageNum + n]
@@ -458,7 +469,6 @@ export default class Editor {
       // }
       // this.createCanvas()
     }
-
     // 清除或者删除多余的画布
     if (!isInit) {
       this.clearPage()
