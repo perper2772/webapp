@@ -110,7 +110,7 @@
       </el-form-item>
     </template>
 
-    <widgetOptionsConfig v-if="include('v_select')" :module="select" />
+    <widgetOptionsConfig v-if="include('v_select,v_radioGroup,v_checkboxGroup')" :module="select" />
 
     <advancedConfig :module="select" :list="list" />
 
