@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-02-25 15:51:26
+ * @LastEditTime: 2025-03-14 10:43:30
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawHeadFooter.ts
  * @Description: 绘制页眉和页脚
  */
@@ -39,12 +39,22 @@ export class DrawHeadFooter {
       { offsetX, minTopBottomMargin, headerHeight, bodyHeight } = this.editor.getPosition().startPosition(),
       headElementList: IRowList[] | undefined = elementList.header?.rowList,
       footerElementList: IRowList[] | undefined = elementList.footer?.rowList,
-      renderHeight: number = minTopBottomMargin
+      renderHeight: number = minTopBottomMargin,
+      renderCoordinate = {
+        startPage: page + 1,
+        endPage: page + 1,
+      }
 
     // 绘制页眉
     if (!!headElementList && headElementList.length > 0) {
       for (let row of headElementList) {
-        renderHeight += row.height! > 0 ? row.height! + row.ascent! : 0
+        let curHeight: number = row.height! > 0 ? row.height! + row.ascent! : 0
+        renderHeight += curHeight
+        row.renderCoordinate = {
+          ...renderCoordinate,
+          startY: renderHeight - curHeight,
+          endY: renderHeight,
+        }
         this.draw.render({ ctx, renderHeight, rowList: row, renderWidth: offsetX })
       }
     }
@@ -53,7 +63,13 @@ export class DrawHeadFooter {
     if (!!footerElementList && footerElementList.length > 0) {
       renderHeight = minTopBottomMargin + headerHeight + bodyHeight
       for (let row of footerElementList) {
-        renderHeight += row.height! > 0 ? row.height! + row.ascent! : 0
+        let curHeight: number = row.height! > 0 ? row.height! + row.ascent! : 0
+        renderHeight += curHeight
+        row.renderCoordinate = {
+          ...renderCoordinate,
+          startY: renderHeight - curHeight,
+          endY: renderHeight,
+        }
         this.draw.render({ ctx, renderHeight, rowList: row, renderWidth: offsetX })
       }
     }

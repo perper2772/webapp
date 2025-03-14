@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-12 17:13:08
+ * @LastEditors: actor
+ * @LastEditTime: 2025-03-14 11:30:10
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -246,11 +246,14 @@ export default class Editor {
   public setPageNo(val: number) {
     this.pageNo = val
   }
+  // 当前可操作编辑的区域
+  public setEditorZone(val: string) {
+    this.editorZone = val
+  }
   //设置光标定位的元素相关信息
   public setcursorRecordData(val: ICursorRecordData) {
     this.cursorRecordData = val
   }
-
   /**
    * 鼠标元素继承信息
    *
@@ -380,7 +383,7 @@ export default class Editor {
   }
 
   /**
-   * 创建cnavas画布
+   * 渲染页面
    */
   public render(payload?: IDrawOption) {
     let { header, body, footer } = this.getElementList(),
@@ -419,27 +422,43 @@ export default class Editor {
     if (isComputeRowAndPage) {
       // 处理数据的时候两种情况:
       //   1、初始化的时候，页眉，正文，页脚的数据都需要处理计算
-      //   2、页面操作，插入新的元素，只是更新处理计算当前编辑区域的数据
+      //   2、页面操作，插入新的元素等，如果是页眉或者页脚的时候需要从新计算页眉，正文，页脚的数据；如果是正文的时候只需要正文的数据
       //  注意: 只有初始化的时候，才全面测量文本信息， 操作，插入新的元素的时候只是测量新的元素
-      for (let key in this.elementList) {
-        // 计算行数据
-        this.elementList[key].rowList = []
-        if (isComputeRowAndPage) {
-          console.log('-----------------行与页的计算')
-          // 计算每一行的数据
+      // for (let key in this.elementList) {
+      //   // 计算行数据
+      //   this.elementList[key].rowList = []
+      //   this.getComputedRowList().render({
+      //     innerWidth,
+      //     ...this.elementList[key],
+      //   })
+      // }
+      let zone: string = this.getEditorZone()
+      if (!!isInit || zone == EditorZone.HEADER || zone == EditorZone.FOOTER) {
+        console.log('-----------------初始化，行与页的计算')
+        for (let key in this.elementList) {
+          // 计算行数据
+          this.elementList[key].rowList = []
           this.getComputedRowList().render({
             innerWidth,
             ...this.elementList[key],
           })
         }
+      } else {
+        console.log('-----------------操作正文区域，行与页的计算')
+        let key: string = 'body'
+        this.elementList[key].rowList = []
+        this.getComputedRowList().render({
+          innerWidth,
+          ...this.elementList[key],
+        })
       }
-
       // 计算每一页正文的绘制数据
-      if (isComputeRowAndPage) {
-        this.totalPageNumber = this.getComputePage().computedPageNumber()
-      }
+      // if (isComputeRowAndPage) {
+      //   this.totalPageNumber = this.getComputePage().computedPageNumber()
+      // }
       // this.createCanvas()
     }
+
     // 清除或者删除多余的画布
     if (!isInit) {
       this.clearPage()

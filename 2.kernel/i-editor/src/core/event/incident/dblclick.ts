@@ -1,12 +1,13 @@
 /*
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 14:17:25
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-20 11:20:45
- * @FilePath: \webapp\2.kernel\i-editor\src\event\incident\dblclick.ts
+ * @LastEditors: actor
+ * @LastEditTime: 2025-03-14 11:18:30
+ * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\dblclick.ts
  * @Description: 双击事件
  */
 import { CanvasEvent } from '../CanvasEvent'
+import { EditorZone } from '../../../dataset/enum/Editor'
 /**
  * 处理双击事件
  *
@@ -15,9 +16,26 @@ import { CanvasEvent } from '../CanvasEvent'
  */
 export function dblclick(evt: MouseEvent, host: CanvasEvent) {
   console.log(evt, host, '双击事件')
-  /* 
-    点击时间需求：
-    1.点击画布，原光标位置清除，点击处光标位置显示（计算当前是否有文字，并在文字后面显示光标）
-    2.点击文字，光标位置显示在文字上
-    */
+  let editor: any = (host as any).editor,
+    { minTopBottomMargin, headerHeight, bodyHeight } = editor.getPosition().startPosition(),
+    loc: any = editor.getPosition().toCanvas(evt, evt.target as HTMLCanvasElement),
+    page: number = Number((evt.target as HTMLCanvasElement).getAttribute('page') as string)
+
+  // 判断双击的是哪一个区域，并把当前操作区域设置为当前双击的区域
+  if (loc.y <= minTopBottomMargin + headerHeight && loc.y >= 0) {
+    editor.setEditorZone(EditorZone.HEADER)
+  } else if (loc.y <= minTopBottomMargin + headerHeight + bodyHeight && loc.y > minTopBottomMargin + headerHeight) {
+    editor.setEditorZone(EditorZone.BODY)
+  } else {
+    editor.setEditorZone(EditorZone.FOOTER)
+  }
+  editor.setPageNo(page)
+
+  // 设置编辑区域，并移除弹层提示和光标
+  let container: HTMLDivElement = editor.getContainerParentNode(),
+    editorCursor: any = container.querySelector('.editor-cursor'),
+    spanInfo: HTMLSpanElement | null = container.querySelector('.editor-handle-info')
+  ;(editorCursor as HTMLSpanElement).style.display = 'none'
+  ;(spanInfo as HTMLSpanElement).style.display = 'none'
+  ;(evt.target as HTMLCanvasElement).style.cursor = 'text'
 }

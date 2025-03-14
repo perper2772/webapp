@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-12 17:09:48
+ * @LastEditors: actor
+ * @LastEditTime: 2025-03-14 11:04:23
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -48,8 +48,10 @@ export class Cursor {
       innerWidth: number = this.size.getInnerWidth(),
       { currentPaper, defaultFontlineHeight, pageGap } = this.size.getScaleEditorOption(),
       { offsetX, minTopBottomMargin, headerHeight, bodyHeight } = this.editor.getPosition().startPosition(),
+      pageHeight: number = this.size.getHeight(),
       rowList: IRowList[] = this.elementList[zone]!.rowList!,
       pageNo: number = this.editor.getPageNo(),
+      pageNumber: number = 0,
       diffNum: number = defaultFontlineHeight! / 2, // 光标触发位置在两行之间，通过差值判断在哪一行，和那行差值越小，决定在哪一行
       cursorPosStartX: number = offsetX, // 光标开始计算的X轴起点位置， 默认为最左侧
       cursorPosStartY: number = headerHeight + minTopBottomMargin, // 光标开始计算的Y轴起点位置， 默认为正文的起点
@@ -57,7 +59,10 @@ export class Cursor {
       pageData: IElement[] = [], //点击的本页数据
       dataSetCurrent: IRowList = {}, //点击的本行数据
       curRowList: IRowList[] = rowList, // 当前触发同级别所有的行（如果是表格，则是整个td中的行数据）
-      zoneWidth: number = innerWidth //默认正文宽度度，如是表格在下方改变
+      zoneWidth: number = innerWidth, //默认正文宽度度，如是表格在下方改变
+      headerZoneSize: number = minTopBottomMargin + headerHeight, // 判断光标在不在页眉的区间
+      footerZoneSize: number = headerZoneSize + bodyHeight // 判断光标在不在页脚的区间
+
     // 判断是再页眉还是页脚
     if (zone == EditorZone.HEADER) {
       cursorPosStartY = minTopBottomMargin
@@ -71,6 +76,7 @@ export class Cursor {
       y: cursorPosStartY, // 光标Y轴的位置
       x: cursorPosStartX, // 光标X轴的位置
       h: 20, // 光标的高度
+      zone,
     }
 
     if (!!evtType) {
@@ -84,6 +90,11 @@ export class Cursor {
         //获取点击的本页数据
         for (let rowI: number = 0; rowI < rowList.length; rowI++) {
           let element: IRowList = rowList[rowI]
+          // 页眉页脚保存的页数设置为当前点击的页数
+          if (zone == EditorZone.HEADER || zone == EditorZone.FOOTER) {
+            element.renderCoordinate.startPage = pageNo
+            element.renderCoordinate.endPage = pageNo
+          }
           if (
             (element.renderCoordinate.startPage == pageNo && element.height !== 0) ||
             (element.renderCoordinate.endPage >= pageNo && element.renderCoordinate.startPage < pageNo && element.height !== 0)
@@ -288,6 +299,12 @@ export class Cursor {
             nxetEl: !!curNextEl && Object.keys(curNextEl).length > 0 && curNextEl.id ? curNextEl : {},
           }
         }
+
+        // 设置鼠标的位置
+        pageNumber =
+          dataSetCurrent.renderCoordinate.startPage > 0
+            ? dataSetCurrent.renderCoordinate.startPage - 1
+            : dataSetCurrent.renderCoordinate.startPage
       }
 
       /**
@@ -324,13 +341,14 @@ export class Cursor {
             }
           }
         }
+        pageNumber =
+          dataSetCurrent.renderCoordinate.startPage > 0
+            ? dataSetCurrent.renderCoordinate.startPage - 1
+            : dataSetCurrent.renderCoordinate.startPage
+        if (zone == EditorZone.HEADER || zone == EditorZone.FOOTER) {
+          pageNumber = pageNo
+        }
       }
-
-      // 设置鼠标的位置
-      let pageNumber: number =
-        dataSetCurrent.renderCoordinate.startPage > 0
-          ? dataSetCurrent.renderCoordinate.startPage - 1
-          : dataSetCurrent.renderCoordinate.startPage
 
       if (!!curlocElData && Object.keys(curlocElData).length > 0) {
         // 保存鼠标元素前后的id
@@ -360,7 +378,6 @@ export class Cursor {
 
         // 存放当前触发的页数
         this.editor.setPageNo(pageNumber)
-        this.editor.setPageNo(pageNumber)
       }
 
       console.log('存放鼠标的前后节点数据的id', cursorData)
@@ -371,7 +388,7 @@ export class Cursor {
       this.setCursor(curLoc)
 
       this.setCursorElement(cursorData, zoneWidth)
-      return curLoc
+
       //李开浪计算鼠标坐标
       // curLoc.x = cursorPosStartX
       // if (dataSetCurrent.renderCoordinate.endPage < curLoc.page || dataSetCurrent.renderCoordinate.endY < y) {
@@ -409,7 +426,19 @@ export class Cursor {
       // }
       // curLoc.y = dataSetCurrent.renderCoordinate.endY - curLoc.h
       // return curLoc
+    } else {
+      curLoc.zone = EditorZone.BODY
+      if (y <= headerZoneSize || y - headerZoneSize < diffNum) {
+        curLoc.zone = EditorZone.HEADER
+      }
+      if (y > footerZoneSize && y - footerZoneSize > diffNum && y <= pageHeight) {
+        curLoc.zone = EditorZone.FOOTER
+      }
+      curLoc.x = x
+      curLoc.y = (pageHeight + pageGap!) * pageNo + y
     }
+
+    return curLoc
     // 鼠标光标需要精准到每个具体元素
     // if (!!evtType) {
     //   // 根据鼠标按下Y轴的位置确定在哪一行
