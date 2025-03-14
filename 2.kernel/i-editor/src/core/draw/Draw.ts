@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-12 17:32:15
+ * @LastEditors: actor
+ * @LastEditTime: 2025-03-14 16:47:58
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -29,7 +29,7 @@ export class Draw {
     ;(this.editor = editor), (this.tableDraw = new TableDraw(this.editor)) // 绘制表格
     this.drawImage = new DrawImage(this.editor) // 绘制图片
     this.drawSeparator = new DrawSeparator() // 绘制分割线
-    this.drawSingleCheck = new DrawSingleCheck() // 绘制单选复选
+    this.drawSingleCheck = new DrawSingleCheck(this.editor) // 绘制单选复选
     this.drawText = new DrawText(this.editor) // 绘制文字信息
     this.drawTextDropDown = new DrawTextDropDown(this.editor) // 绘制文字信息
   }

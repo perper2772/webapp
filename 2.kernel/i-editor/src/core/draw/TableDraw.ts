@@ -332,6 +332,8 @@ export class TableDraw {
   public drawSingleLine(ctx: CanvasRenderingContext2D, moveToX: number, moveToY: number, lineToX: number, lineToY: number) {
     // 调整坐标轴，确保线条绘制在像素的中心
     ctx.translate(0.5, 0.5)
+    ctx.strokeStyle = '#000'
+    ctx.lineWidth = 1
     // 开始一个新的绘制路径
     ctx.beginPath()
     // 移动到起始点，减去1个像素以调整位置
