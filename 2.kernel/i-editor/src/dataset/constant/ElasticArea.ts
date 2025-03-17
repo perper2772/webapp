@@ -2,12 +2,12 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-10 11:16:16
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-18 16:18:18
+ * @LastEditTime: 2025-03-17 14:22:34
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\ElasticArea.ts
  * @Description: 弹窗内容区默认数据
  */
 import { IOptionsType, IdateInput, ISignature, IMetadata } from '../../interface/IPopupData'
-import { IElement } from '../../interface/IElementList'
+import { IElement, ITableCell } from '../../interface/IElementList'
 import { ElementType, BorderType } from '../../dataset/enum/ElementType'
 import { CONTROL_TYPE } from './Common'
 
@@ -186,6 +186,26 @@ const Signature: ISignature = {
   width: 0,
   height: 0,
   value: '',
+}
+//表格初始化数据
+const TableDefaultData: IElement = {
+  placeholder: '表格', // 描述值
+  borderType: '', //边框类型
+  minWidth: 10, //边框
+  minHeight: 20, //边框宽度
+  borderColor: '', //边框颜色
+  cols: [],
+  rows: [],
+  type: ElementType.TABLE,
+  trArr: [],
+}
+//表格单元格初始化数据
+const TablecellDefaultData: ITableCell = {
+  borderType: '',
+  specialLine: '',
+  borderPosition: '',
+  elementList: [{ value: '', metrics: { ascent: 8, height: 16, width: 0 } }],
+  merged: '',
 }
 // 文本格式
 const textFormat: IOptionsType[] = [
@@ -431,4 +451,6 @@ export {
   textBarCodeInput,
   textQrCodeInput,
   textSignatureInput,
+  TableDefaultData, //表格默认数据
+  TablecellDefaultData, //表格单元格默认数据
 }

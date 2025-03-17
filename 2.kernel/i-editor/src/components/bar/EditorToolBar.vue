@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-13 11:13:42
+ * @LastEditTime: 2025-03-17 10:06:54
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -80,6 +80,7 @@
       :modelValue="state.modelValue"
     ></Tooltip>
     <!-- 自定义下拉框数据 -->
+    <!-- 表格 字体颜色 分割线 等 -->
     <PullDownSet
       :dropDown="state.dropDown"
       :currentElement="state.currentElement"
@@ -112,7 +113,6 @@
   import { popUp } from '../../dataset/constant/PopupData'
   import EditorInstance from '../../editor/Index'
   import { alterpopUp, popUpConfirmed, initialization, initializations, dataRecovery } from '../../core/module/popup'
-  import { he } from 'element-plus/es/locale'
   // 数据初始化
   let toolBarJson: Ref<any> = ref(editorToolBarJson),
     toobarDroDownJson: Ref<any> = ref([]),

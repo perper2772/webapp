@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-03-14 16:57:21
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-03-17 10:57:38
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IElementList.ts
  * @Description: 编辑画图的数据(canvas的页面内容)
  */
@@ -105,4 +105,12 @@ export interface ICursorElement {
   inheritedStyle?: IElement //继承的样式
   elementIndex?: number //索引
   zoneWidth?: number //宽度
+}
+//表格单元格数据配置
+export interface ITableCell {
+  borderType?: string //边框类型
+  specialLine?: string //单元格内特殊线条
+  borderPosition?: string //边框位置如：上边框等
+  merged?: string //边框位置如：上边框等
+  elementList?: IElement[] //边框位置如：上边框等
 }

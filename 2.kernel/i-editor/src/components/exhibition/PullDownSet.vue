@@ -99,6 +99,7 @@
 <script setup lang="ts">
   import { Ref, ref, defineAsyncComponent, reactive, defineProps } from 'vue'
   import { ElementType, editHandleType, BorderType } from '../../dataset/enum/ElementType'
+  import { TableDefaultData, TablecellDefaultData } from '../../dataset/constant/ElasticArea'
   import { alterpopUp, popUpConfirmed, initialization, dataRecovery } from '../../core/module/popup'
   import EditorInstance from '../../editor/Index'
   const DropDownBox = defineAsyncComponent(() => import('../popUpBox/DropDownBox.vue'))
@@ -120,10 +121,27 @@
     modelValue: false as boolean, // 当前鼠标经过的元素是否显示下拉框
     markedWords: '' as string, // 提示框的文字内容
   })
-  // 插入表格选择事件
-  const insertTable = (item: any, index: number, i: number) => {
-    state.insertTables[0] = index
-    state.insertTables[1] = i
+  // 插入表格确定，表格数据处理
+  const insertTable = (item: any, row: number, col: number) => {
+    let tableData = JSON.parse(JSON.stringify(TableDefaultData)),
+      tableCols = [], // 一列数据
+      cols = Math.floor(EditorInstance().getCursorElement().zoneWidth / (col + 1))
+    // 每行 数据
+    for (let index = 0; index < col + 1; index++) {
+      tableCols.push(JSON.parse(JSON.stringify(TablecellDefaultData))) // 单元格数据
+      tableData.cols.push(cols) //  单元格宽度
+    }
+    for (let index = 0; index < row + 1; index++) {
+      tableData.trArr.push(JSON.parse(JSON.stringify(tableCols))) //列数
+      tableData.rows.push(tableData.minHeight) //每列默认高度
+    }
+    state.insertTables[0] = row
+    state.insertTables[1] = col
+    initialization({
+      modelValue: true,
+      data: tableData,
+      elementType: ElementType.TABLE,
+    })
   }
   // 鼠标离开tabs的下拉框
   const insertTableMouseleave = () => {

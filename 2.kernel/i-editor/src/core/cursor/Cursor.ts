@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-14 17:00:04
+ * @LastEditTime: 2025-03-17 17:01:51
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -937,10 +937,12 @@ export class Cursor {
     // 判断鼠标前元素id是否存在
     if (payload.prevEl!.id) {
       prevElIndex = elementArr.findIndex((item: any) => item.id === payload.prevEl!.id)
-      if (payload.prevEl!.type != ElementType.SEPARATOR) {
+      if (!payload.prevEl!.type) {
         cursorElement.inheritedStyle = cursorRecordData.prevEl
       }
     }
+    console.log('继承样式1', payload, cursorElement)
+
     // 判断鼠标后元素id是否存在
     if (payload.nxetEl!.id) {
       nxetElIndex = elementArr.findIndex((item: any) => item.id === payload.nxetEl!.id)
@@ -954,7 +956,7 @@ export class Cursor {
           cursorElement.inComponent = false
           // 在大括号后面，继承大括号前面的元素属性
           for (let index = prevElIndex; index >= 0; index--) {
-            if (!elementArr[index].controlType) {
+            if (!elementArr[index].type) {
               cursorElement.inheritedStyle = elementArr[index]
               break
             }
@@ -969,7 +971,7 @@ export class Cursor {
         if (cursorRecordData.prevEl!.value == CONTROL_SYMBOL.CONTROL_TYPE_1[1]) {
           // 在小括号后面，继承小括号前面的元素属性
           for (let index = prevElIndex; index >= 0; index--) {
-            if (elementArr[index].controlId != cursorRecordData.prevEl!.controlId) {
+            if (!elementArr[index].type) {
               cursorElement.inheritedStyle = elementArr[index]
               break
             }
@@ -995,8 +997,18 @@ export class Cursor {
         } else {
           cursorElement.inheritedStyle = cursorRecordData.prevEl!
         }
+      }
+      if (payload.prevEl!.type) {
+        cursorElement.inComponent = false
+        // 在大括号后面，继承大括号前面的元素属性
+        for (let index = prevElIndex; index >= 0; index--) {
+          if (!elementArr[index].type) {
+            cursorElement.inheritedStyle = elementArr[index]
+            break
+          }
+        }
       } else {
-        if (payload.prevEl!.type != ElementType.SEPARATOR) {
+        if (!payload.prevEl!.type) {
           cursorElement.inheritedStyle = cursorRecordData.prevEl!
         }
         // 非组件||非换行符，继承前一个元素
@@ -1004,14 +1016,10 @@ export class Cursor {
     } else if (payload.nxetEl!.id) {
       cursorElement.elementIndex = nxetElIndex
       // 判断后一个元素是否是组件，不是组件继承
-      if (
-        cursorRecordData.nxetEl!.controlType != CONTROL_TYPE.TYPE2 &&
-        cursorRecordData.nxetEl!.controlType != CONTROL_TYPE.TYPE1
-      ) {
+      if (!cursorRecordData.nxetEl!.type) {
         cursorElement.inheritedStyle = cursorRecordData.nxetEl!
       }
     }
-    console.log('基层的样式：', cursorElement)
 
     this.editor.setCursorElement(cursorElement)
   }

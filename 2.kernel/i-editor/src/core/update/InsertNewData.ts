@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-14 17:08:05
+ * @LastEditTime: 2025-03-17 16:14:39
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -56,8 +56,9 @@ export class InsertNewData {
     }
     // 插入新的控件元素
     if (!!evtType && evtType === EventType.INSERT_ELMENT) {
-      newElement = []
+      newElement.length = 0
       newElement = this.newControlElement(newElement, payload, cursorRecordData, cursorElement) // 处理控件元素
+      console.log('插入2：', newElement)
       for (let item of newElement) {
         item = this.editor.getComputeElment().render(item)
         item.metrics!.defaultWidth = item.metrics!.width
@@ -114,6 +115,7 @@ export class InsertNewData {
   ) {
     // 插入新元素
     let payloads = payload as IElement
+    console.log('插入：', payloads, payload)
     // 获取默认值和占位符的值
     //处理图片、条形码、二维码、签名
     if (
@@ -162,8 +164,11 @@ export class InsertNewData {
         modelValue: true,
         data: { ...newElement[1] },
       })
+    } else if (payloads.type == ElementType.TABLE) {
+      newElement = []
+      newElement.push({ ...payload, id: generateRandomString() })
+      //表格数据
     } else {
-      console.log(cursorElement)
       if (cursorElement.inComponent && cursorElement.optionsType != CONTROL_TYPE.TYPE2) {
         // 花括号不能插入
         ElMessage({
