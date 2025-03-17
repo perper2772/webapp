@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 10:01:51
  * @LastEditors: actor
- * @LastEditTime: 2025-03-13 14:21:59
+ * @LastEditTime: 2025-03-17 15:57:41
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\CanvasEvent.ts
  * @Description: Canvas画布事件监听器
  */
@@ -20,13 +20,13 @@ import Editor from '../Editor'
 // 画布事件监听器
 export class CanvasEvent {
   private pageContainer: HTMLElement
-  private pressedState: boolean // 鼠标是否按下
+  private isMouseDownState: boolean // 鼠标是否按下
   private isCompositing: boolean // 是否正在输入拼音
   private editor: Editor
   constructor(editor: Editor) {
     this.editor = editor
     this.pageContainer = editor.getContainerParentNode()
-    this.pressedState = false
+    this.isMouseDownState = false
     this.isCompositing = false
   }
   /**
@@ -48,8 +48,8 @@ export class CanvasEvent {
     // this.addEvent() //
   }
 
-  public isPressed(): boolean {
-    return this.pressedState
+  public getMouseDownState(): boolean {
+    return this.isMouseDownState
   }
 
   public getEditor(): Editor {
@@ -99,7 +99,7 @@ export class CanvasEvent {
    * @param evt MouseEvent - 鼠标事件对象
    */
   public mousedown(evt: MouseEvent) {
-    this.pressedState = true // 设置pressedState为true，表示鼠标已按下
+    this.isMouseDownState = true // 设置isMouseDownState为true，表示鼠标已按下
     mousedown(evt, this)
   }
   /**
@@ -107,7 +107,7 @@ export class CanvasEvent {
    * @param evt 鼠标事件对象
    */
   public mouseup(evt: MouseEvent) {
-    this.pressedState = false // 设置pressedState为false，表示鼠标已经释放
+    this.isMouseDownState = false // 设置isMouseDownState为false，表示鼠标已经释放
     // 调用名为mouseup的函数处理进一步的逻辑
     mouseup(evt, this)
   }

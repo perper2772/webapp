@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-14 18:25:39
+ * @LastEditors: actor
+ * @LastEditTime: 2025-03-17 17:14:35
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -16,10 +16,10 @@ import { ComputeElment } from './frame/ComputeElment'
 import { ComputeRowList } from './frame/ComputeRowList'
 import { Position } from './position/Position'
 import { ComputePage } from './frame/ComputePage'
+import { ComputeMouseSelection } from './frame/ComputeMouseSelection'
 
 import { DrawBody } from './draw/DrawBody'
 import { DrawHeadFooter } from './draw/DrawHeadFooter'
-import { Draw } from './draw/Draw'
 
 import { Cursor } from './cursor/Cursor'
 import { DeleteData } from './update/DeleteData'
@@ -48,12 +48,12 @@ export default class Editor {
   private computedRowList: ComputeRowList
   private position: Position
   private computePage: ComputePage
+  private computeMouseSelection: ComputeMouseSelection
   private cursorRecordData: ICursorRecordData
-  private cursorElement: any //数据占位
+  private cursorElement: ICursorElement
 
   private drawBody: DrawBody
   private drawHeadFooter: DrawHeadFooter
-  private draw: Draw
 
   private cursor: Cursor
   private deleteData: DeleteData
@@ -81,8 +81,6 @@ export default class Editor {
     this.container = container // 加载canvas画布的容器
     this.editorZone = EditorZone.BODY // 当前可操作编辑的区域
     this.editorOption = data.editorOption! // canvas编辑器的配置项
-    // this.pageCanvas = null // canvas画布
-    // this.ctxCanvas = null // canvas画布上下文对象
     this.pageCanvasList = [] // 所有canvas画布元素列表
     this.ctxCanvasList = [] // canvas画布上下文对象列表
     this.totalPageNumber = 0 // 总页数
@@ -93,15 +91,15 @@ export default class Editor {
     this.computedRowList = new ComputeRowList(this) // 计算每一行的数据
     this.position = new Position(this) // 获取相关绘制的位置信息
     this.computePage = new ComputePage(this) // 计算有多少页
-    this.cursorRecordData = {}
-    this.cursorElement = {}
+    this.computeMouseSelection = new ComputeMouseSelection(this) // 计算有多少页
+    this.cursorRecordData = {} // 鼠标光标前后的元素
+    this.cursorElement = {} // 鼠标元素继承信息
 
     this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
     this.createCanvas(0) // 创建第一个画布
 
     this.drawBody = new DrawBody(this) // 绘制正文
     this.drawHeadFooter = new DrawHeadFooter(this) // 绘制页眉页脚
-    this.draw = new Draw(this) // 绘制内容
 
     this.canvasEvent = new CanvasEvent(this) // 初始化canvas画布事件
     this.keydown = new Keydown(this) // 初始化keydown按键监听事件
@@ -170,6 +168,10 @@ export default class Editor {
   // 计算每行的数据
   public getComputedRowList(): ComputeRowList {
     return this.computedRowList
+  }
+  // 计算每行的数据
+  public getComputeMouseSelection(): ComputeMouseSelection {
+    return this.computeMouseSelection
   }
   // 计算的一些位置信息
   public getPosition(): Position {

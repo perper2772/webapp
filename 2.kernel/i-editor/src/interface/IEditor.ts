@@ -37,7 +37,7 @@ export interface IEditorOption {
   pageMode?: string // 纸张模式：连页、分页。默认：分页
   isHeaderDisabled?: boolean // 页眉是否处于可以操作或编辑的状态，默认：false，不可操作和编辑
   isFooterDisabled?: boolean // 页脚是否处于可以操作或编辑的状态，默认：false，不可操作和编辑
-  controlColor: string
+  controlColor?: string // 控件符号颜色
   controlBackGroundColor?: string //控件背景色颜色
   controlDescriptorColor?: string // 控件描述语字体颜色
 }
