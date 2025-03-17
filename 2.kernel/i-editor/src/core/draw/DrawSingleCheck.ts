@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-14 17:33:58
+ * @LastEditTime: 2025-03-17 16:14:29
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawSingleCheck.ts
  * @Description: 绘制单选复选框
  */
@@ -50,7 +50,7 @@ export class DrawSingleCheck {
     let { defaultFontlineHeight } = this.editor.getSize().getScaleEditorOption(),
       rectSize: number = defaultFontlineHeight! - 2, // 宽高度
       rectX: number = !!x ? x : 0, //x坐标
-      rectY: number = !!y ? y : 0, //y坐标
+      rectY: number = !!y ? y - rectSize - 2 : 0, //y坐标
       isSelect: boolean = !!element.isSelect, //是否被选中
       radius: number = rectSize / 2 // 半径
 
@@ -84,7 +84,7 @@ export class DrawSingleCheck {
     let { defaultFontlineHeight } = this.editor.getSize().getScaleEditorOption(),
       rectSize: number = defaultFontlineHeight! - 2, // 宽高度
       rectX: number = !!x ? x : 0, //x坐标
-      rectY: number = !!y ? y : 0, //y坐标
+      rectY: number = !!y ? y - rectSize - 2 : 0, //y坐标
       isSelect: boolean = !!element.isSelect //是否被选中
 
     // 绘制矩形边框
