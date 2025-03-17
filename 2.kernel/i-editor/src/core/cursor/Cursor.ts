@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-17 17:01:51
+ * @LastEditTime: 2025-03-17 17:13:18
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -941,8 +941,6 @@ export class Cursor {
         cursorElement.inheritedStyle = cursorRecordData.prevEl
       }
     }
-    console.log('继承样式1', payload, cursorElement)
-
     // 判断鼠标后元素id是否存在
     if (payload.nxetEl!.id) {
       nxetElIndex = elementArr.findIndex((item: any) => item.id === payload.nxetEl!.id)
@@ -997,8 +995,7 @@ export class Cursor {
         } else {
           cursorElement.inheritedStyle = cursorRecordData.prevEl!
         }
-      }
-      if (payload.prevEl!.type) {
+      } else if (payload.prevEl!.type) {
         cursorElement.inComponent = false
         // 在大括号后面，继承大括号前面的元素属性
         for (let index = prevElIndex; index >= 0; index--) {
@@ -1020,7 +1017,6 @@ export class Cursor {
         cursorElement.inheritedStyle = cursorRecordData.nxetEl!
       }
     }
-
     this.editor.setCursorElement(cursorElement)
   }
 }
