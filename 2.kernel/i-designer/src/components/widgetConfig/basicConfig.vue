@@ -18,11 +18,10 @@
   <el-form-item label="占位内容" v-if="include('v_input,v_text,v_radioGroup,v_checkboxGroup,v_select,v_rate,v_switch,v_slider')">
     <el-input v-model="module.options.placeholder" />
   </el-form-item>
-
-  <el-form-item
-    label="默认内容"
-    v-if="include('v_input,textarea,v_text,v_radioGroup,v_checkboxGroup,v_select,v_rate,v_switch,v_slider')"
-  >
+  <el-form-item label="范围选择" v-if="include('v_slider')">
+    <el-switch v-model="module.options.range" @change="handleSliderModeChange" />
+  </el-form-item>
+  <el-form-item label="默认内容" v-if="include('v_text')">
     <el-input type="textarea" v-if="include('v_input,v_text')" v-model="module.options.defaultValue" />
 
     <el-rate
@@ -32,7 +31,8 @@
       :allowHalf="module.options.allowHalf"
     />
     <el-switch v-if="module.type === 'v_switch'" v-model="module.options.defaultValue" />
-    <template v-if="module.type === 'v_slider'">
+    <template v-if="module.type === 'v_slider'"
+      >{{ module.options }}
       <el-input-number v-if="!module.options.range" v-model.number="module.options.defaultValue" />
       <template v-if="module.options.range">
         <el-input-number v-model.number="module.options.defaultValue[0]" :max="module.options.max" />
@@ -75,12 +75,7 @@
   <el-form-item label="后置标签" v-if="include('v_input')">
     <el-input v-model="module.options.append" />
   </el-form-item>
-  <el-form-item label="后置标签取消边框" v-if="include('v_input')">
-    <el-switch v-model="module.options.appendStyle.noBackground" />
-  </el-form-item>
-  <el-form-item label="横线样式" v-if="include('v_input')">
-    <el-switch v-model="module.options.lineStyle.showLine" />
-  </el-form-item>
+
   <el-form-item label="选中时的内容" v-if="include('v_switch')">
     <el-input v-model="module.options.activeText" />
   </el-form-item>
@@ -91,10 +86,6 @@
 
   <el-form-item label="文本框可输入" v-if="hasKey('editable')">
     <el-switch v-model="module.options.editable" />
-  </el-form-item>
-
-  <el-form-item label="范围选择" v-if="include('v_slider')">
-    <el-switch v-model="module.options.range" @change="handleSliderModeChange" />
   </el-form-item>
 
   <el-form-item label="是否显示字数" v-if="hasKey('showWordLimit')">

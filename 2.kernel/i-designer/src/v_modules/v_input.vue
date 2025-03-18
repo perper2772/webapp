@@ -1,9 +1,6 @@
 <template>
   <el-input
-    :class="[
-      module.options.lineStyle?.showLine ? 'line-input' : '',
-      module.options.appendStyle?.noBackground ? 'no-bg-append' : '',
-    ]"
+    :class="[module.options.showLine ? 'line-input' : '', module.options.noBackground ? 'no-bg-append' : '']"
     v-model="model[module.model]"
     :type="module.options.type"
     :placeholder="module.options.placeholder"
@@ -27,6 +24,7 @@
 
 <script>
   import { computed, defineComponent, getCurrentInstance, inject } from 'vue'
+  import { getBaseComponent } from '../utils/baseComponents'
   export default defineComponent({
     name: 'v_input',
     props: {
@@ -42,7 +40,7 @@
     setup(props, context) {
       const { proxy } = getCurrentInstance()
       const _this = proxy
-      const formModel = inject('formModel', {})
+      const { formModel } = getBaseComponent(props.module, props.model)
 
       const focus = () => {
         const event = '11111111111'

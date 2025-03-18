@@ -28,7 +28,7 @@
 
 <script lang="ts">
   export function cloneWidget(params: any) {
-    const key = guid()
+    const key = guid(8)
     params = cloneDeep({
       ...params,
       key,

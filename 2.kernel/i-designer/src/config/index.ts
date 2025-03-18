@@ -148,12 +148,6 @@ export const widgetForm: WidgetForm = {
   },
 }
 
-export const basicDialogueEvent = [
-  { type: 'beforeClose', function: '', params: 'formModel, model', description: '关闭弹框前触发' },
-  { type: 'beforeOpen', function: '', params: 'formModel, model', description: '打开弹框前触发' },
-  { type: 'onsubmit', function: '', params: 'formModel, model', description: '点击确定按钮触发' },
-]
-
 // 基础弹框数据
 export const basicDialogue = () => {
   return {
@@ -195,32 +189,17 @@ export const eventList = {
     { type: 'rowDblclick', function: '' },
   ],
   v_button: [{ type: 'click', params: '' }],
+  v_dialogue: [
+    { type: 'beforeClose', function: '', params: 'formModel, model', description: '关闭弹框前触发' },
+    { type: 'beforeOpen', function: '', params: 'formModel, model', description: '打开弹框前触发' },
+    { type: 'onsubmit', function: '', params: 'formModel, model', description: '点击确定按钮触发' },
+  ],
 }
 
 export const basicComponents = [
   {
     label: '单行文本',
     type: 'v_input',
-    modulePath: 'v_input.vue',
-    options: {
-      lineStyle: {
-        showLine: false, // 新增横线样式开关
-      },
-      appendStyle: {
-        noBackground: false, // 新增无背景配置
-      },
-    },
-  },
-  {
-    label: '密码框',
-    type: 'password',
-    modulePath: 'v_input.vue',
-    options: {},
-  },
-  {
-    label: '多行文本',
-    type: 'textarea',
-    modulePath: 'v_input.vue',
     options: {},
   },
   {
@@ -263,10 +242,6 @@ export const basicComponents = [
         {
           label: 'label 1',
           value: 'value 1',
-        },
-        {
-          label: 'label 2',
-          value: 'value 2',
         },
       ],
       remoteOptions: [],
@@ -347,16 +322,7 @@ export const basicComponents = [
     label: '下拉选择框',
     type: 'v_select',
     modulePath: 'v_select.vue',
-    options: {
-      remote: false,
-      clearable: false,
-      props: {
-        label: 'label',
-        value: 'value',
-      },
-      options: [{ label: 'lable 1', value: 'value 1' }],
-      params: [{ label: 'label1', value: 'value1' }],
-    },
+    options: {},
   },
   {
     label: '开关',
@@ -397,10 +363,6 @@ export const basicComponents = [
       },
       placeholder: '',
       fields: ['prop1', 'prop2'],
-      remoteFunc: null,
-      slotHeader: false,
-      width: '',
-      floatWidth: '450px',
       requestArgs: [
         {
           label: 'label',
@@ -451,26 +413,6 @@ export const basicComponents = [
         {
           label: 'label',
           prop: 'prop',
-        },
-      ],
-    },
-  },
-  {
-    label: '标签页',
-    type: 'v_tabs',
-    modulePath: 'v_tabs.vue',
-    options: {
-      width: '100%',
-      height: '420px',
-      type: 'card',
-      editable: false,
-      tabPosition: 'top',
-      activeName: '',
-      columns: [
-        {
-          name: 'name',
-          title: '新标签页',
-          list: [],
         },
       ],
     },
@@ -534,6 +476,25 @@ export const advanceComponents = [
     type: 'v_text',
     modulePath: 'v_text.vue',
     options: {},
+  },
+  {
+    label: '标签页',
+    type: 'v_tabs',
+    modulePath: 'v_tabs.vue',
+    options: {
+      height: '320px',
+      type: 'card',
+      // editable: false,
+      // tabPosition: 'top',
+      activeName: 'name',
+      columns: [
+        {
+          name: 'name',
+          title: '新标签页',
+          list: [],
+        },
+      ],
+    },
   },
   // {
   //   label: '富文本编辑器',

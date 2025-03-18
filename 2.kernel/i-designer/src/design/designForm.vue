@@ -192,14 +192,14 @@
           'v_text',
           'v_combogrid',
           'v_table',
-          'v_tabs',
+
           'v_button',
           'v_tree',
         ],
       },
       advanceFields: {
         type: Array as PropType<Array<string>>,
-        default: () => ['img-upload', 'richtext-editor', 'v_cascader', 'v_editor'],
+        default: () => ['v_upload', 'richtext-editor', 'v_tabs', 'v_cascader', 'v_editor'],
       },
       layoutFields: {
         type: Array as PropType<Array<string>>,

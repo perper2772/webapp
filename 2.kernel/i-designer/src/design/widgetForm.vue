@@ -154,7 +154,7 @@
 <script lang="ts">
   import { defineComponent, nextTick, PropType, ref } from 'vue'
   import Draggable from 'vuedraggable'
-  import { v4 } from 'uuid'
+  import { guid } from '@e-hit/shared--utils'
   import widgetFormItem from './widgetFormItem.vue'
   import SvgIcon from '../components/SvgIcon.vue'
   import { WidgetForm } from '../config'
@@ -220,14 +220,13 @@
       const formModel = ref({})
 
       const handleCopyClick = (index: number, list: any[]) => {
-        const key = v4().replaceAll('-', '')
+        const key = guid(8)
         const oldList = JSON.parse(JSON.stringify(props.widgetForm.list))
 
         let copyData = {
           ...list[index],
           key,
           model: `${list[index].type}_${key}`,
-          rules: list[index].rules ?? [],
         }
 
         if (list[index].type === 'radio' || list[index].type === 'checkbox' || list[index].type === 'select') {
@@ -274,14 +273,13 @@
           event.item._underlying_vm_.options.left = event.originalEvent.offsetX + 'px'
         }
         const { newIndex } = event
-        const key = v4().replaceAll('-', '')
+        const key = guid(8)
         const list = JSON.parse(JSON.stringify(props.widgetForm.list))
 
         list[newIndex] = {
           ...list[newIndex],
           key,
           model: `${list[newIndex].type}_${key}`,
-          rules: [],
         }
 
         if (list[newIndex].type === 'radio' || list[newIndex].type === 'checkbox' || list[newIndex].type === 'select') {
@@ -329,14 +327,11 @@
           row.columns[index].list.splice(newIndex, 1)
           return false
         }
-
-        const key = v4().replaceAll('-', '')
-
+        const key = guid(8)
         row.columns[index].list[newIndex] = {
           ...row.columns[index].list[newIndex],
           key,
           model: `${row.columns[index].list[newIndex].type}_${key}`,
-          rules: [],
         }
 
         if (

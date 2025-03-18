@@ -27,7 +27,7 @@
       </el-form-item>
     </template>
 
-    <template v-if="data.type === 'date'">
+    <template v-if="data.type === 'v_datePicker'">
       <el-form-item label="默认值">
         <el-date-picker
           style="width: 100%"
@@ -44,7 +44,7 @@
       </el-form-item>
     </template>
 
-    <el-form-item label="远端数据" v-if="data.type === 'cascader'">
+    <el-form-item label="远端数据" v-if="data.type === 'v_cascader'">
       <el-space direction="vertical" alignment="start">
         <el-input v-model="data.options.remoteFunc">
           <template #prepend> 远端方法 </template>
@@ -110,36 +110,32 @@
       </el-form-item>
     </template>
 
-    <advancedConfig :module="select" :list="list" />
+    <widgetOptionsConfig v-if="include('v_select,v_radioGroup,v_checkboxGroup')" :module="select" />
 
-    <widgetOptionsConfig v-if="hasKey('options') && data.type !== 'v_combogrid'" :module="select" />
+    <advancedConfig :module="select" :list="list" />
 
     <eventList v-if="exclude('grid,position')" :module="select" />
 
     <template v-if="exclude('grid,position')">
-      <el-form-item label="操作属性" v-if="include('v_input')">
-        <el-checkbox
-          v-if="include('input,number,radio,checkbox,v_switch,v_select,textarea,v_timePicker,v_datePicker,v_combogrid')"
-          v-model="data.options.rules.required"
-          >必填</el-checkbox
-        >
-        <el-checkbox
-          v-if="include('input,number,radio,checkbox,v_switch,v_select,textarea,v_timePicker,v_datePicker,v_combogrid,v_button')"
-          v-model="data.options.rules.disabled"
-          >禁用</el-checkbox
-        >
-        <el-checkbox v-if="hasKey('disabled')" v-model="data.options.disabled">禁用</el-checkbox>
-        <el-checkbox v-if="hasKey('clearable')" v-model="data.options.clearable">清除</el-checkbox>
+      <el-form-item
+        label="操作属性"
+        v-if="include('v_input,v_radioGroup,v_checkboxGroup,v_switch,v_select,v_timePicker,v_datePicker,v_combogrid')"
+      >
+        <!-- <el-checkbox v-model="data.options.rules?.required">必填</el-checkbox>
+        <el-checkbox v-model="data.options.rules?.disabled">禁用</el-checkbox> -->
+        <el-checkbox v-model="data.options.disabled">禁用</el-checkbox>
+        <el-checkbox v-if="exclude('v_button')" v-model="data.options.clearable">清除</el-checkbox>
       </el-form-item>
 
+      <!-- <template v-if="include('v_input,v_radioGroup,v_checkboxGroup,v_switch,v_select,v_timePicker,v_datePicker,v_combogrid')"> -->
       <template v-if="hasKey('rules')">
         <h4>验证规则</h4>
-        <!-- <el-form-item label="触发时机">
+        <el-form-item label="触发时机">
           <el-radio-group v-model="data.options.rules.trigger">
             <el-radio-button value="blur">Blur</el-radio-button>
             <el-radio-button value="change">Change</el-radio-button>
           </el-radio-group>
-        </el-form-item> -->
+        </el-form-item>
         <el-form-item label="枚举类型">
           <el-input v-model="data.options.rules.enum" />
         </el-form-item>
@@ -227,15 +223,18 @@
         () => props.select,
         (val) => {
           data.value = val
-          if (
-            (props.select && typeof props.select.modulePath === 'string') ||
-            (props.select && props.select.type === 'v_dialogue')
-          ) {
-            const fileName = props.select.type === 'v_dialogue' ? ['v_dialogue'] : props.select.modulePath?.split('.') || []
-            const path = `../widgetConfig/${fileName[0]}_config.vue`
+          if ((props.select && typeof props.select.type === 'string') || (props.select && props.select.type === 'v_dialogue')) {
+            const fileName = props.select.type || []
+
+            const path = `../widgetConfig/${fileName}_config.vue`
             // 开发环境直接本地动态引入
             if (import.meta.env.DEV) {
-              component.value = markRaw(defineAsyncComponent(() => import(path)))
+              component.value = markRaw(
+                defineAsyncComponent({
+                  loader: () => import(path),
+                  errorComponent: () => '',
+                })
+              )
             } else {
               if (ModulesConfig[path]) {
                 ModulesConfig[path]().then((mod) => {
@@ -261,8 +260,8 @@
       const handleInsertOption = () => {
         const index = data.value.options.options.length + 1
         data.value.options.options.push({
-          label: `label ${index}`,
-          value: `value ${index}`,
+          label: `label${index}`,
+          value: `value${index}`,
         })
       }
 

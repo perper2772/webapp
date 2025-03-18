@@ -168,7 +168,8 @@
   const eventInt = () => {
     props.module.options.event &&
       Object.keys(props.module.options.event).forEach((item) => {
-        state.settconfig.push({ function: props.module.options.event[item], type: item })
+        const ite = eventlists.find((i) => i.type == item)
+        state.settconfig.push({ ...ite, function: props.module.options.event[item] })
       })
 
     if (state.settconfig.length > 0) {

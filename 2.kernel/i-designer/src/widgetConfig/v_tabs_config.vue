@@ -27,10 +27,10 @@
   </el-form-item>
   <el-form-item label="标签页位置">
     <el-radio-group v-model="module.options.tabPosition">
-      <el-radio-button label="top">顶部</el-radio-button>
-      <el-radio-button label="bottom">底部</el-radio-button>
-      <el-radio-button label="left">左侧</el-radio-button>
-      <el-radio-button label="right">右侧</el-radio-button>
+      <el-radio-button value="top">顶部</el-radio-button>
+      <el-radio-button value="bottom">底部</el-radio-button>
+      <el-radio-button value="left">左侧</el-radio-button>
+      <el-radio-button value="right">右侧</el-radio-button>
     </el-radio-group>
   </el-form-item>
   <el-form-item label="高度">
@@ -45,6 +45,7 @@
   import { defineComponent, getCurrentInstance, ref, computed } from 'vue'
   import Draggable from 'vuedraggable'
   import SvgIcon from '../components/SvgIcon.vue'
+  import { guid } from '@e-hit/shared--utils'
 
   export default defineComponent({
     name: 'v_tabs_config',
@@ -71,13 +72,22 @@
       }
 
       const handleInsertColumns = () => {
+        _this.module.options.columns = _this.module.options.columns || []
+
+        _this.module.options.columns.map((it) => {
+          console.log(`output->it`, it)
+          it.model = guid(6)
+        })
         const index = _this.module.options.columns.length + 1
-        console.log(`output->_this`, _this)
         _this.module.options.columns.push({
-          name: `name ${index}`,
-          title: `title ${index}`,
+          name: `name${index}`,
+          title: `title${index}`,
+          model: guid(6),
           list: [],
         })
+        if (_this.module.options.columns.length === 1) {
+          _this.module.options.activeName = _this.module.options.columns[0].name
+        }
       }
       return {
         handleColumnsRemove,

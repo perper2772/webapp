@@ -9,10 +9,12 @@
         <el-input v-model="module.options.remoteFunc">
           <template #prepend> 远端方法 </template>
         </el-input>
-        <el-input v-model="module.options.props.value"> <template #prepend> 选中ID </template></el-input>
-        <el-input v-model="module.options.props.label">
-          <template #prepend> 选中标签 </template>
-        </el-input>
+        <div style="display: flex; align-items: center; margin-bottom: 5px">
+          <el-input v-model="module.options.code"> <template #prepend>code</template></el-input>
+          <el-input v-model="module.options.label">
+            <template #prepend>label</template>
+          </el-input>
+        </div>
       </el-space>
       <Draggable
         tag="ul"
@@ -137,16 +139,16 @@
         _this.module.options.options = _this.module.options.options || []
         const index = _this.module.options.options.length + 1
         _this.module.options.options.push({
-          label: `label ${index}`,
-          value: `value ${index}`,
+          label: `label${index}`,
+          value: `value${index}`,
         })
       }
       const handleInparameterOption = () => {
         _this.module.options.params = _this.module.options.params || []
         const index = _this.module.options.params.length + 1
         _this.module.options.params.push({
-          label: `label ${index}`,
-          value: `value ${index}`,
+          label: `label${index}`,
+          value: `value${index}`,
         })
       }
       const handleInparameterRemove = (index: number) => {
