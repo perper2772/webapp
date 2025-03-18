@@ -203,18 +203,6 @@ export const basicComponents = [
     options: {},
   },
   {
-    label: '密码框',
-    type: 'password',
-    modulePath: 'v_input.vue',
-    options: {},
-  },
-  {
-    label: '多行文本',
-    type: 'textarea',
-    modulePath: 'v_input.vue',
-    options: {},
-  },
-  {
     label: '计数器',
     type: 'v_inputNumber',
     modulePath: 'v_inputNumber.vue',
@@ -254,10 +242,6 @@ export const basicComponents = [
         {
           label: 'label 1',
           value: 'value 1',
-        },
-        {
-          label: 'label 2',
-          value: 'value 2',
         },
       ],
       remoteOptions: [],
@@ -379,10 +363,6 @@ export const basicComponents = [
       },
       placeholder: '',
       fields: ['prop1', 'prop2'],
-      remoteFunc: null,
-      slotHeader: false,
-      width: '',
-      floatWidth: '450px',
       requestArgs: [
         {
           label: 'label',
@@ -506,7 +486,7 @@ export const advanceComponents = [
       type: 'card',
       // editable: false,
       // tabPosition: 'top',
-      // activeName: '',
+      activeName: 'name',
       columns: [
         {
           name: 'name',
