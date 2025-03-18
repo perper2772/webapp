@@ -24,6 +24,7 @@ import { DrawHeadFooter } from './draw/DrawHeadFooter'
 import { Cursor } from './cursor/Cursor'
 import { DeleteData } from './update/DeleteData'
 import { InsertNewData } from './update/InsertNewData'
+import { EditData } from './update/EditData'
 
 import { ConvertToCanvasData } from './convert/ConvertToCanvasData'
 import { CanvasEvent } from './event/CanvasEvent'
@@ -59,6 +60,7 @@ export default class Editor {
   private cursor: Cursor
   private deleteData: DeleteData
   private insertNewData: InsertNewData
+  private editData: EditData //编辑控件属性数据
 
   private keydown: Keydown
   private canvasEvent: CanvasEvent
@@ -108,6 +110,7 @@ export default class Editor {
     this.cursor = new Cursor(this, this.canvasEvent) // 光标位置以及事件
     this.deleteData = new DeleteData(this) // 删除的元素
     this.insertNewData = new InsertNewData(this) // 插入新的元素
+    this.editData = new EditData(this) // 编辑控件属性数据
 
     this.canvasEvent.register() // 注册canvas画布事件
     this.keydown.register() // 注册键盘事件
@@ -246,7 +249,10 @@ export default class Editor {
   public getDeleteData(): DeleteData {
     return this.deleteData
   }
-
+  //编辑控件属性
+  public getEditData(): EditData {
+    return this.editData
+  }
   /**
    * 设置画布的数据和配置
    * */
@@ -325,6 +331,8 @@ export default class Editor {
       nextPageNo = -1
       clearPageNum = 1
     }
+    console.log(333333333333)
+
     // 设置清除画布的坐标,此位置重新渲染画布
     this.drawCoordX = (this.getSize().getHeight() + this.getSize().getScaleEditorOption().pageGap!) * pageNum!
     // 清除需要清除的画布
@@ -481,8 +489,11 @@ export default class Editor {
       // }
       // this.createCanvas()
     }
+    console.log(11111111)
+
     // 清除或者删除多余的画布
     if (!isInit) {
+      console.log(22222222)
       this.clearPage()
     }
 
