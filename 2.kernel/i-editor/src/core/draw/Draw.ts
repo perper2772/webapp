@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-14 17:58:14
+ * @LastEditTime: 2025-03-18 13:55:32
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -72,20 +72,24 @@ export class Draw {
       } else if (item.type && item.type === ElementType.TABLE) {
         // 绘制表格
         // this.tableDraw.render(ctx, item, renderHeight, renderWidth, this)
-      } else if (item.type && (item.type === ElementType.DROP_DOWN_BOX || item.type === ElementType.INPUT)) {
+      } else if (
+        item.type &&
+        (item.type === ElementType.DROP_DOWN_BOX || item.type === ElementType.INPUT || item.type === ElementType.DATE)
+      ) {
         // 控件
         this.drawTextControl.render({ ctx, renderWidth, renderHeight, item, rowList, index, elementList })
       } else if (item.type && (item.type === ElementType.SEPARATOR || item.type === ElementType.PAGE_BREAK)) {
         // 分割线
         this.drawSeparator.render({ ctx, renderWidth, renderHeight, item, rowList, index })
       } else if (item.type && (item.type === ElementType.RADIO || item.type === ElementType.CHECKBOX)) {
+        console.log('item.type', item.type)
         //单选复选
         let isControlSymbol: boolean =
           item.controlId &&
           (CONTROL_SYMBOL.CONTROL_TYPE_1.includes(item.value) || CONTROL_SYMBOL.CONTROL_TYPE_2.includes(item.value))
         if (isControlSymbol) {
           //绘制 [{}]
-          if (!!item.value) lineSkew = this.drawText.render({ ctx, renderWidth, renderHeight, item, rowList, index, lineSkew })
+          this.drawTextControl.render({ ctx, renderWidth, renderHeight, item, rowList, index, elementList })
         } else {
           this.drawSingleCheck.render({ ctx, renderWidth, renderHeight, item, rowList, index })
           // if (!!item.value) lineSkew = this.drawText.render({ ctx, renderWidth, renderHeight, item, rowList, index, lineSkew })

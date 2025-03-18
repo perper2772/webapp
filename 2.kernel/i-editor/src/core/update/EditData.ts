@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-13 16:20:13
+ * @LastEditTime: 2025-03-18 17:26:04
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -28,11 +28,10 @@ export class EditData {
       editorZone: string = editor.getEditorZone(),
       elementList: IElementList = editor.getElementList(),
       elementArr: IElement[] = elementList[editorZone].elementList!,
-      cursorElement: IElement[] = editor.getCursorElement(),
       controlType: number = payload.controlType!,
-      newElement: IElement[] = [],
       indexsss: number = 0,
       modifyNot: boolean = true
+
     // 遍历数组，查找是否有相同数据
     for (let index = 0; index < elementArr.length; index++) {
       if (elementArr[index].controlId === payload.controlId) {
@@ -175,6 +174,44 @@ export class EditData {
         }
       })
       return format
+    }
+  }
+  public selectEdit(payload: IElement, cursorData: any) {
+    let editor: Editor = this.editor, // 编辑器实例
+      elementList: IElementList = editor.getElementList(), // 所有canvas编辑器的配置项
+      editorZone: string = editor.getEditorZone(), // 当前可操作编辑的区域
+      elementArr: IElement[] = elementList[editorZone].elementList! // 页眉、正文、页尾区域数据
+    if (cursorData.tableId) {
+      //表格类处理
+      let tableInsertion = elementArr.findIndex((item) => item.id === cursorData.tableId)
+      this.selectModifyData(
+        payload,
+        elementArr[tableInsertion].trArr[Number(cursorData.rowIndex)][Number(cursorData.colIndex)].elementList
+      )
+    } else {
+      //正文数据处理
+      this.selectModifyData(payload, elementArr)
+    }
+    editor.render({
+      isSetCursor: true,
+      isComputeElment: true,
+    })
+  }
+  public selectModifyData(payload: IElement, elementArr: IElement[]) {
+    let node = 0
+    let nodes = 0
+    for (let index = 0; index < elementArr.length; index++) {
+      if (elementArr[index].controlId && elementArr[index].controlId == payload.controlId) {
+        if (payload.type == ElementType.RADIO && elementArr[index].id != payload.id) {
+          elementArr[index].isSelect = false
+        } else if (elementArr[index].id == payload.id) {
+          elementArr[index].isSelect = true
+          node = 1
+        }
+      } else if (node == 1) {
+        // 找到当前选中的元素之后，后面的元素就不需要再进行判断了
+        break
+      }
     }
   }
 }

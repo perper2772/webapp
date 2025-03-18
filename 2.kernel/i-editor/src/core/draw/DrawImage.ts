@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-02-26 10:02:12
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-03-18 10:24:59
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawImage.ts
  * @Description: 绘制图片
  */
@@ -35,7 +35,7 @@ export class DrawImage {
 
     const imgSrc: string = item.url!
     let img: HTMLImageElement
-
+    console.log(22222222)
     if (this.imageCache[imgSrc]) {
       img = this.imageCache[imgSrc]
       ctx.drawImage(img, x, y, w, h)

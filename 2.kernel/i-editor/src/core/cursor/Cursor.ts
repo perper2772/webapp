@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-17 17:13:18
+ * @LastEditTime: 2025-03-18 17:18:30
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -131,7 +131,6 @@ export class Cursor {
             }
           }
         }
-        console.log('当前行', dataSetCurrent)
 
         // 判断是否在表格内
         if (dataSetCurrent.elementList![0].type == ElementType.TABLE) {
@@ -166,7 +165,6 @@ export class Cursor {
 
           curRowList = tableElement.trArr[indexY][indexX].rowList
           //判断是否点击了单元格空白区域
-          console.log(tableElement.trArr[indexY][indexX].rowList)
           if (
             tableElement.trArr[indexY][indexX].rowList[length - 1].renderCoordinate.startPage < pageNo ||
             (tableElement.trArr[indexY][indexX].rowList[length - 1].renderCoordinate.startPage == pageNo &&
@@ -218,7 +216,6 @@ export class Cursor {
         //       3、处于当前页的中间某一行
         // 注意：
         //    需要根据鼠标按下的位置情况，在根据以上X，Y轴不同的情况，定位找鼠标光标前后的元素
-        console.log(2222)
         if (x > cursorPosStartX + innerWidth || x >= cursorPosStartX + dataSetCurrent.width!) {
           // x轴情况3 和 X轴情况4
           cursorPosStartX += dataSetCurrent.width!
@@ -280,6 +277,16 @@ export class Cursor {
                   prevEl: !!itemEl && Object.keys(itemEl).length > 0 && !!itemEl.id ? itemEl : {},
                   nxetEl: !!itemNextEl && Object.keys(itemNextEl).length > 0 && !!itemNextEl.id ? itemNextEl : {},
                 }
+              }
+              //点击复选框及选择框
+              if (
+                (itemEl.type == ElementType.CHECKBOX || itemEl.type == ElementType.RADIO) &&
+                !CONTROL_SYMBOL.CONTROL_TYPE_1.includes(itemEl.value as string) &&
+                !CONTROL_SYMBOL.CONTROL_TYPE_2.includes(itemEl.value as string)
+              ) {
+                //选项勾选
+                this.editor.setPageNo(dataSetCurrent.renderCoordinate.startPage - 1)
+                this.editor.getEditData().selectEdit(itemEl, cursorData)
               }
               break
             }

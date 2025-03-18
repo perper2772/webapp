@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-17 10:06:54
+ * @LastEditTime: 2025-03-18 10:15:27
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -107,11 +107,12 @@
     textQrCodeInput,
   } from '../../dataset/constant/ElasticArea' // 引入数据
   import { ICursorElement } from '../../interface/IElementList'
-  import { PAGE } from '../../dataset/constant/Common'
+  import { PAGE, CONTROL_TYPE } from '../../dataset/constant/Common'
   const Tooltip = defineAsyncComponent(() => import('../popUpBox/Tooltip.vue'))
   const PullDownSet = defineAsyncComponent(() => import('../exhibition/PullDownSet.vue'))
   import { popUp } from '../../dataset/constant/PopupData'
   import EditorInstance from '../../editor/Index'
+  import { ElMessage } from 'element-plus'
   import { alterpopUp, popUpConfirmed, initialization, initializations, dataRecovery } from '../../core/module/popup'
   // 数据初始化
   let toolBarJson: Ref<any> = ref(editorToolBarJson),
@@ -133,8 +134,6 @@
   // 函数方法
   // 点击tabs切换
   const handleToobarClick = (flag: any, index: number) => {
-    console.log(flag)
-
     let isCurIndex: boolean = toobarActiveIndex.value == index
     toobarDroDownJson.value = isCurIndex ? [] : flag.children
     toobarActiveIndex.value = isCurIndex ? -1 : index
@@ -143,7 +142,6 @@
 
   // 鼠标经过tabs的下拉框
   const handleToobarMouseMove = (event: any, child: any) => {
-    console.log(child)
     state.mousePosition = event.target.getBoundingClientRect() // 设置下拉框位置
     state.currentElement = child // 设置当前鼠标经过的元素
     state.currentElement.width = child.width ? child.width : 'auto' // 设置下拉框宽度
@@ -180,9 +178,32 @@
    * @param {any} child - 被点击元素的信息
    */
   const secondLevelClick = (child: any) => {
+    let cursorElement = EditorInstance().getCursorElement()
     // 设置弹出框的元素类型
     state.PopUp.elementType = child.elementType
 
+    if (cursorElement.optionsType == CONTROL_TYPE.TYPE1) {
+      // 花括号不能插入
+      ElMessage({
+        message: '插入失败，此区域不能插入控件',
+        type: 'warning',
+      })
+      return false
+    } else if (cursorElement.optionsType == CONTROL_TYPE.TYPE2) {
+      if (
+        child.elementType != ElementType.INPUT ||
+        child.elementType != ElementType.DROP_DOWN_BOX ||
+        child.elementType != ElementType.DATE ||
+        child.elementType != ElementType.CHECKBOX ||
+        child.elementType != ElementType.RADIO
+      ) {
+        ElMessage({
+          message: '插入失败，此区域不能插入',
+          type: 'warning',
+        })
+        return false
+      }
+    }
     // 如果被点击元素的类型是对话框
     if (child.type == editHandleType.DIALOG) {
       // 设置弹出框的标题
@@ -205,7 +226,6 @@
         state.PopUp.button = false
         state.PopUp.data = { ...textSignatureInput } // 初始化签名数据
       }
-
       // 更新弹出框的状态
       alterpopUp(state.PopUp)
     } else {
@@ -309,10 +329,12 @@
         state.PopUp.data.height = height
         state.PopUp.data.url = base64Data
         popUpConfirmed() // 调用数据确定
+        event.target.value = ''
       }
       img.src = base64Data
-
+      //
       // 在这里可以对base64Data进行进一步处理，例如上传到服务器
+      // 销毁图片数据
     }
     reader.readAsDataURL(file)
   }
