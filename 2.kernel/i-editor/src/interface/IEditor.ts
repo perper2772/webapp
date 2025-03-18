@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-12 15:13:12
+ * @LastEditTime: 2025-03-18 11:37:57
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IEditor.ts
  * @Description: editor 相关的配置约束
  */
@@ -57,4 +57,9 @@ export interface ICursorRecordData {
   tableId?: string // 光标触发的那一个表格id
   colIndex?: string | number // 光标触发的表格的列数索引(tr中td的索引)
   rowIndex?: string | number // 光标触发的表格的行数索引(tr的索引)
+}
+
+export interface IMouseDowanStartData {
+  loc?: any // 按下的x,y轴的坐标
+  page?: number // 在那一页上
 }
