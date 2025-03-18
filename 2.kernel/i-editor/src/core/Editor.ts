@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-18 11:50:30
+ * @LastEditTime: 2025-03-18 18:02:18
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -53,6 +53,7 @@ export default class Editor {
   private cursorRecordData: ICursorRecordData
   private cursorElement: ICursorElement
   private mouseDowanStartData: IMouseDowanStartData
+  private selectionELidArr: string[]
 
   private drawBody: DrawBody
   private drawHeadFooter: DrawHeadFooter
@@ -98,6 +99,7 @@ export default class Editor {
     this.cursorRecordData = {} // 鼠标光标前后的元素
     this.cursorElement = {} // 鼠标元素继承信息
     this.mouseDowanStartData = {} // 鼠标按下x，y轴的位置以及页码信息
+    this.selectionELidArr = [] // 鼠标选取元素的id
 
     this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
     this.createCanvas(0) // 创建第一个画布
@@ -239,6 +241,10 @@ export default class Editor {
   public getMouseDowanStartData(): IMouseDowanStartData {
     return this.mouseDowanStartData
   }
+  //鼠标选取元素的id
+  public getSelectionELidArr(): string[] {
+    return this.selectionELidArr
+  }
 
   // 当前可操作编辑的区域
   public getEditorZone(): string {
@@ -271,6 +277,10 @@ export default class Editor {
   //设置鼠标按下x，y轴的位置以及页码信息
   public setMouseDowanStartData(val: IMouseDowanStartData) {
     this.mouseDowanStartData = val
+  }
+  // 设置鼠标选取元素的id
+  public setSelectionELidArr(val: string[]) {
+    this.selectionELidArr = val
   }
   /**
    * 鼠标元素继承信息

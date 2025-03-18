@@ -7,11 +7,9 @@
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeMouseSelection.ts
  * @Description: 计算鼠标选区的内容
  */
-import { errorMonitor } from 'events'
 import { IMouseDowanStartData } from '../../interface/IEditor'
 import { IElement, IElementList, IRowList } from '../../interface/IElementList'
 import Editor from '../Editor'
-import { el } from 'element-plus/es/locale'
 
 export class ComputeMouseSelection {
   private editor: Editor
@@ -92,6 +90,12 @@ export class ComputeMouseSelection {
         }
       }
       console.log('计算选区的元素内容', selectionELidArr)
+      this.editor.setSelectionELidArr(selectionELidArr)
     }
+
+    // 开始渲染
+    this.editor.render({
+      isSetCursor: true,
+    })
   }
 }
