@@ -51,7 +51,6 @@
     "@e-hit/kernel--i-swiftdp": "workspace:^",
     "@e-hit/kernel--i-system": "workspace:^",
     "@e-hit/kernel--i-workflow": "workspace:^",
-    "@e-hit/i-epc-web": "workspace:^",
     "@e-hit/shared--constants": "workspace:^",
     "@e-hit/shared--directives": "workspace:^",
     "@e-hit/shared--hooks": "workspace:^",
