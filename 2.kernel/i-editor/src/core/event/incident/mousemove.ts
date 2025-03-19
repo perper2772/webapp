@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-18 10:50:50
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-19 17:30:21
+ * @LastEditTime: 2025-03-19 18:08:53
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\mousemove.ts
  * @Description: 处理鼠标移动事件
  */
@@ -58,6 +58,6 @@ export function mousemove(evt: MouseEvent, host: CanvasEvent) {
   //鼠标是否按下
   if (host.getMouseDownState()) {
     // console.log('mousemove 鼠标移动的时候', host.getMouseDownState(), loc)
-    editor.getComputeMouseSelection().render()
+    editor.getComputeMouseSelection().render({ page, loc })
   }
 }
