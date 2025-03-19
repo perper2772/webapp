@@ -111,18 +111,19 @@
   if (props.initFetch) initData()
 
   // 远程搜索
-  function remoteMethod(query: string) {
+  async function remoteMethod(query: string) {
     // 值为空，返回所有选项，只用filterable
     // if (!props.remote && !query) return
     if (props.remote) {
       emits('update:remoteQuery', query)
       if (props.url) {
+        state.options = []
         //用于远程搜索
-        proxy.$http.requestJSON(props.type, props.url, { ...props.params, [props.remoteName]: query }).then((res: any) => {
-          if (res.data) {
-            state.options = Array.isArray(res.data) ? res.data : res.data.records
-          }
-        })
+        const { data } = await proxy.$http.requestJSON(props.type, props.url, { ...props.params, [props.remoteName]: query })
+        if (data) {
+          state.options = Array.isArray(data) ? data : data.records
+          console.log('远程搜索', state.options)
+        }
       }
     } else {
       // const list = state.options.filter((item) => {
