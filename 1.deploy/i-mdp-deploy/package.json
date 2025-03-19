@@ -1,13 +1,11 @@
 {
-  "name": "@e-hit/i-epc-deploy",
+  "name": "@e-hit/i-mdp-deploy",
   "private": true,
   "version": "0.0.0",
   "scripts": {
     "dev": "npm-run-all --parallel dev-main dev-child:*",
     "dev-main": "vite",
-    "dev-child:epc": "pnpm --dir ../../3.project/i-epc-web run dev",
     "dev-child:mdp": "pnpm --dir ../../3.project/i-mdp-web run dev",
-    "dev-child:workflow": "pnpm --dir ../../3.project/workflow run dev",
     "build": "vite build",
     "preview": "vite preview"
   }
