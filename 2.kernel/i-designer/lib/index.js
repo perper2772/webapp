@@ -269,11 +269,11 @@ var KEYCODE_ENTER = 13,
                 q = G == null ? void 0 : G.match(/^\s+/)
               if (q && q[0]) {
                 r.preventDefault()
-                var H =
+                var W =
                     `
 ` + q[0],
-                  Z = f + H.length
-                this._applyEdits({ value: u.substring(0, f) + H + u.substring(d), selectionStart: Z, selectionEnd: Z })
+                  Z = f + W.length
+                this._applyEdits({ value: u.substring(0, f) + W + u.substring(d), selectionStart: Z, selectionEnd: Z })
               }
             }
           } else if (
@@ -282,23 +282,23 @@ var KEYCODE_ENTER = 13,
             r.keyCode === KEYCODE_QUOTE ||
             r.keyCode === KEYCODE_BACK_QUOTE
           ) {
-            var W
+            var H
             r.keyCode === KEYCODE_PARENS && r.shiftKey
-              ? (W = ['(', ')'])
+              ? (H = ['(', ')'])
               : r.keyCode === KEYCODE_BRACKETS
                 ? r.shiftKey
-                  ? (W = ['{', '}'])
-                  : (W = ['[', ']'])
+                  ? (H = ['{', '}'])
+                  : (H = ['[', ']'])
                 : r.keyCode === KEYCODE_QUOTE
                   ? r.shiftKey
-                    ? (W = ['"', '"'])
-                    : (W = ["'", "'"])
-                  : r.keyCode === KEYCODE_BACK_QUOTE && !r.shiftKey && (W = ['`', '`']),
+                    ? (H = ['"', '"'])
+                    : (H = ["'", "'"])
+                  : r.keyCode === KEYCODE_BACK_QUOTE && !r.shiftKey && (H = ['`', '`']),
               f !== d &&
-                W &&
+                H &&
                 (r.preventDefault(),
                 this._applyEdits({
-                  value: u.substring(0, f) + W[0] + u.substring(f, d) + W[1] + u.substring(d),
+                  value: u.substring(0, f) + H[0] + u.substring(f, d) + H[1] + u.substring(d),
                   selectionStart: f,
                   selectionEnd: d + 2,
                 }))
@@ -469,8 +469,8 @@ var prismCore = { exports: {} }
                     ? N[Q]
                     : ((V = []),
                       (N[Q] = V),
-                      L.forEach(function (q, H) {
-                        V[H] = I(q, N)
+                      L.forEach(function (q, W) {
+                        V[W] = I(q, N)
                       }),
                       V)
                 )
@@ -529,14 +529,14 @@ var prismCore = { exports: {} }
               G = {}
             for (var q in Q)
               if (Q.hasOwnProperty(q)) {
-                if (q == L) for (var H in N) N.hasOwnProperty(H) && (G[H] = N[H])
+                if (q == L) for (var W in N) N.hasOwnProperty(W) && (G[W] = N[W])
                 N.hasOwnProperty(q) || (G[q] = Q[q])
               }
             var Z = V[I]
             return (
               (V[I] = G),
-              f.languages.DFS(f.languages, function (W, X) {
-                X === Z && W != I && (this[W] = G)
+              f.languages.DFS(f.languages, function (H, X) {
+                X === Z && H != I && (this[H] = G)
               }),
               G
             )
@@ -547,11 +547,11 @@ var prismCore = { exports: {} }
             for (var q in L)
               if (L.hasOwnProperty(q)) {
                 N.call(L, q, L[q], V || q)
-                var H = L[q],
-                  Z = f.util.type(H)
-                Z === 'Object' && !Q[G(H)]
-                  ? ((Q[G(H)] = !0), I(H, N, null, Q))
-                  : Z === 'Array' && !Q[G(H)] && ((Q[G(H)] = !0), I(H, N, q, Q))
+                var W = L[q],
+                  Z = f.util.type(W)
+                Z === 'Object' && !Q[G(W)]
+                  ? ((Q[G(W)] = !0), I(W, N, null, Q))
+                  : Z === 'Array' && !Q[G(W)] && ((Q[G(W)] = !0), I(W, N, q, Q))
               }
           },
         },
@@ -577,35 +577,35 @@ var prismCore = { exports: {} }
           var G = I.parentElement
           G && G.nodeName.toLowerCase() === 'pre' && f.util.setLanguage(G, V)
           var q = I.textContent,
-            H = { element: I, language: V, grammar: Q, code: q }
+            W = { element: I, language: V, grammar: Q, code: q }
           function Z(X) {
-            ;(H.highlightedCode = X),
-              f.hooks.run('before-insert', H),
-              (H.element.innerHTML = H.highlightedCode),
-              f.hooks.run('after-highlight', H),
-              f.hooks.run('complete', H),
-              N && N.call(H.element)
+            ;(W.highlightedCode = X),
+              f.hooks.run('before-insert', W),
+              (W.element.innerHTML = W.highlightedCode),
+              f.hooks.run('after-highlight', W),
+              f.hooks.run('complete', W),
+              N && N.call(W.element)
           }
           if (
-            (f.hooks.run('before-sanity-check', H),
-            (G = H.element.parentElement),
+            (f.hooks.run('before-sanity-check', W),
+            (G = W.element.parentElement),
             G && G.nodeName.toLowerCase() === 'pre' && !G.hasAttribute('tabindex') && G.setAttribute('tabindex', '0'),
-            !H.code)
+            !W.code)
           ) {
-            f.hooks.run('complete', H), N && N.call(H.element)
+            f.hooks.run('complete', W), N && N.call(W.element)
             return
           }
-          if ((f.hooks.run('before-highlight', H), !H.grammar)) {
-            Z(f.util.encode(H.code))
+          if ((f.hooks.run('before-highlight', W), !W.grammar)) {
+            Z(f.util.encode(W.code))
             return
           }
           if (L && o.Worker) {
-            var W = new Worker(f.filename)
-            ;(W.onmessage = function (X) {
+            var H = new Worker(f.filename)
+            ;(H.onmessage = function (X) {
               Z(X.data)
             }),
-              W.postMessage(JSON.stringify({ language: H.language, code: H.code, immediateClose: !0 }))
-          } else Z(f.highlight(H.code, H.grammar, H.language))
+              H.postMessage(JSON.stringify({ language: W.language, code: W.code, immediateClose: !0 }))
+          } else Z(f.highlight(W.code, W.grammar, W.language))
         },
         highlight: function (I, L, N) {
           var V = { code: I, grammar: L, language: N }
@@ -658,7 +658,7 @@ var prismCore = { exports: {} }
         G = L.alias
       G && (Array.isArray(G) ? Array.prototype.push.apply(Q.classes, G) : Q.classes.push(G)), f.hooks.run('wrap', Q)
       var q = ''
-      for (var H in Q.attributes) q += ' ' + H + '="' + (Q.attributes[H] || '').replace(/"/g, '&quot;') + '"'
+      for (var W in Q.attributes) q += ' ' + W + '="' + (Q.attributes[W] || '').replace(/"/g, '&quot;') + '"'
       return '<' + Q.tag + ' class="' + Q.classes.join(' ') + '"' + q + '>' + Q.content + '</' + Q.tag + '>'
     }
     function p(I, L, N, V) {
@@ -673,21 +673,21 @@ var prismCore = { exports: {} }
     function v(I, L, N, V, Q, G) {
       for (var q in N)
         if (!(!N.hasOwnProperty(q) || !N[q])) {
-          var H = N[q]
-          H = Array.isArray(H) ? H : [H]
-          for (var Z = 0; Z < H.length; ++Z) {
+          var W = N[q]
+          W = Array.isArray(W) ? W : [W]
+          for (var Z = 0; Z < W.length; ++Z) {
             if (G && G.cause == q + ',' + Z) return
-            var W = H[Z],
-              X = W.inside,
-              Y = !!W.lookbehind,
-              K = !!W.greedy,
-              J = W.alias
-            if (K && !W.pattern.global) {
-              var ee = W.pattern.toString().match(/[imsuy]*$/)[0]
-              W.pattern = RegExp(W.pattern.source, ee + 'g')
+            var H = W[Z],
+              X = H.inside,
+              Y = !!H.lookbehind,
+              K = !!H.greedy,
+              J = H.alias
+            if (K && !H.pattern.global) {
+              var ee = H.pattern.toString().match(/[imsuy]*$/)[0]
+              H.pattern = RegExp(H.pattern.source, ee + 'g')
             }
             for (
-              var re = W.pattern || W, te = V.next, oe = Q;
+              var re = H.pattern || H, te = V.next, oe = Q;
               te !== L.tail && !(G && oe >= G.reach);
               oe += te.value.length, te = te.next
             ) {
@@ -807,7 +807,7 @@ Prism.languages.json = {
 }
 Prism.languages.webmanifest = Prism.languages.json
 var prismTomorrow = '',
-  _sfc_main$O = require$$0$1.defineComponent({
+  _sfc_main$P = require$$0$1.defineComponent({
     __name: 'CodeEditor',
     props: { modelValue: {}, language: {}, readonly: { type: Boolean } },
     emits: ['update:modelValue'],
@@ -2083,17 +2083,17 @@ Sortable.prototype = {
         var Q = 0,
           G,
           q = dragEl.parentNode !== n,
-          H = !_dragElInRowColumn((dragEl.animated && dragEl.toRect) || s, (o.animated && o.toRect) || l, b),
+          W = !_dragElInRowColumn((dragEl.animated && dragEl.toRect) || s, (o.animated && o.toRect) || l, b),
           Z = b ? 'top' : 'left',
-          W = isScrolledPast(o, 'top', 'top') || isScrolledPast(dragEl, 'top', 'top'),
-          X = W ? W.scrollTop : void 0
-        lastTarget !== o && ((G = l[Z]), (pastFirstInvertThresh = !1), (isCircumstantialInvert = (!H && f.invertSwap) || q)),
+          H = isScrolledPast(o, 'top', 'top') || isScrolledPast(dragEl, 'top', 'top'),
+          X = H ? H.scrollTop : void 0
+        lastTarget !== o && ((G = l[Z]), (pastFirstInvertThresh = !1), (isCircumstantialInvert = (!W && f.invertSwap) || q)),
           (Q = _getSwapDirection(
             r,
             o,
             l,
             b,
-            H ? 1 : f.swapThreshold,
+            W ? 1 : f.swapThreshold,
             f.invertedSwapThreshold == null ? f.swapThreshold : f.invertedSwapThreshold,
             isCircumstantialInvert,
             lastTarget === o
@@ -2117,7 +2117,7 @@ Sortable.prototype = {
             setTimeout(_unsilent, 30),
             R(),
             ee && !J ? n.appendChild(dragEl) : o.parentNode.insertBefore(dragEl, ee ? J : o),
-            W && scrollBy(W, 0, X - W.scrollTop),
+            H && scrollBy(H, 0, X - H.scrollTop),
             (parentEl = dragEl.parentNode),
             G !== void 0 && !isCircumstantialInvert && (targetMoveDistance = Math.abs(G - getRect(o)[Z])),
             L(),
@@ -2576,16 +2576,16 @@ var autoScroll = throttle$1(function (a, r, n, o) {
           Q = void 0,
           G = b.scrollWidth,
           q = b.scrollHeight,
-          H = css$2(b),
+          W = css$2(b),
           Z = b.scrollLeft,
-          W = b.scrollTop
+          H = b.scrollTop
         b === d
-          ? ((V = L < G && (H.overflowX === 'auto' || H.overflowX === 'scroll' || H.overflowX === 'visible')),
-            (Q = N < q && (H.overflowY === 'auto' || H.overflowY === 'scroll' || H.overflowY === 'visible')))
-          : ((V = L < G && (H.overflowX === 'auto' || H.overflowX === 'scroll')),
-            (Q = N < q && (H.overflowY === 'auto' || H.overflowY === 'scroll')))
+          ? ((V = L < G && (W.overflowX === 'auto' || W.overflowX === 'scroll' || W.overflowX === 'visible')),
+            (Q = N < q && (W.overflowY === 'auto' || W.overflowY === 'scroll' || W.overflowY === 'visible')))
+          : ((V = L < G && (W.overflowX === 'auto' || W.overflowX === 'scroll')),
+            (Q = N < q && (W.overflowY === 'auto' || W.overflowY === 'scroll')))
         var X = V && (Math.abs(I - s) <= u && Z + L < G) - (Math.abs(R - s) <= u && !!Z),
-          Y = Q && (Math.abs(_ - l) <= u && W + N < q) - (Math.abs(M - l) <= u && !!W)
+          Y = Q && (Math.abs(_ - l) <= u && H + N < q) - (Math.abs(M - l) <= u && !!H)
         if (!autoScrolls[g]) for (var K = 0; K <= g; K++) autoScrolls[K] || (autoScrolls[K] = {})
         ;(autoScrolls[g].vx != X || autoScrolls[g].vy != Y || autoScrolls[g].el !== b) &&
           ((autoScrolls[g].el = b),
@@ -3676,13 +3676,13 @@ var sortable_esm = Object.freeze(
             Q = 0,
             G,
             q,
-            H,
-            Z,
             W,
+            Z,
+            H,
             X
           if ((N && (L = f(L, I > 2 ? arguments[2] : void 0, 2)), V != null && !(R == Array && v(V))))
-            for (Z = V.call(_), W = Z.next, q = new R(); !(H = W.call(Z)).done; Q++)
-              (X = N ? p(Z, L, [H.value, Q], !0) : H.value), $(q, Q, X)
+            for (Z = V.call(_), H = Z.next, q = new R(); !(W = H.call(Z)).done; Q++)
+              (X = N ? p(Z, L, [W.value, Q], !0) : W.value), $(q, Q, X)
           else for (G = g(_.length), q = new R(G); G > Q; Q++) (X = N ? L(_[Q], Q) : _[Q]), $(q, Q, X)
           return (q.length = Q), q
         }
@@ -3730,9 +3730,9 @@ var sortable_esm = Object.freeze(
             return V === void 0 ? V : String(V)
           }
         f('replace', 2, function (V, Q, G, q) {
-          var H = q.REGEXP_REPLACE_SUBSTITUTES_UNDEFINED_CAPTURE,
+          var W = q.REGEXP_REPLACE_SUBSTITUTES_UNDEFINED_CAPTURE,
             Z = q.REPLACE_KEEPS_$0,
-            W = H ? '$' : '$0'
+            H = W ? '$' : '$0'
           return [
             function (K, J) {
               var ee = $(this),
@@ -3740,7 +3740,7 @@ var sortable_esm = Object.freeze(
               return re !== void 0 ? re.call(K, ee, J) : Q.call(String(ee), K, J)
             },
             function (Y, K) {
-              if ((!H && Z) || (typeof K == 'string' && K.indexOf(W) === -1)) {
+              if ((!W && Z) || (typeof K == 'string' && K.indexOf(H) === -1)) {
                 var J = G(Q, Y, this, K)
                 if (J.done) return J.value
               }
@@ -3919,14 +3919,14 @@ var sortable_esm = Object.freeze(
           M,
           _,
           R,
-          I = function (H) {
-            return R(H) ? _(H) : M(H, {})
+          I = function (W) {
+            return R(W) ? _(W) : M(W, {})
           },
-          L = function (H) {
+          L = function (W) {
             return function (Z) {
-              var W
-              if (!p(Z) || (W = _(Z)).type !== H) throw TypeError('Incompatible receiver, ' + H + ' required')
-              return W
+              var H
+              if (!p(Z) || (H = _(Z)).type !== W) throw TypeError('Incompatible receiver, ' + W + ' required')
+              return H
             }
           }
         if (f) {
@@ -3934,26 +3934,26 @@ var sortable_esm = Object.freeze(
             V = N.get,
             Q = N.has,
             G = N.set
-          ;(M = function (H, Z) {
-            return G.call(N, H, Z), Z
+          ;(M = function (W, Z) {
+            return G.call(N, W, Z), Z
           }),
-            (_ = function (H) {
-              return V.call(N, H) || {}
+            (_ = function (W) {
+              return V.call(N, W) || {}
             }),
-            (R = function (H) {
-              return Q.call(N, H)
+            (R = function (W) {
+              return Q.call(N, W)
             })
         } else {
           var q = $('state')
           ;(b[q] = !0),
-            (M = function (H, Z) {
-              return v(H, q, Z), Z
+            (M = function (W, Z) {
+              return v(W, q, Z), Z
             }),
-            (_ = function (H) {
-              return g(H, q) ? H[q] : {}
+            (_ = function (W) {
+              return g(W, q) ? W[q] : {}
             }),
-            (R = function (H) {
-              return g(H, q)
+            (R = function (W) {
+              return g(W, q)
             })
         }
         s.exports = { set: M, get: _, has: R, enforce: I, getterFor: L }
@@ -4047,27 +4047,27 @@ var sortable_esm = Object.freeze(
           R = 'script',
           I = b('IE_PROTO'),
           L = function () {},
-          N = function (H) {
-            return M + R + A + H + M + '/' + R + A
+          N = function (W) {
+            return M + R + A + W + M + '/' + R + A
           },
-          V = function (H) {
-            H.write(N('')), H.close()
-            var Z = H.parentWindow.Object
-            return (H = null), Z
+          V = function (W) {
+            W.write(N('')), W.close()
+            var Z = W.parentWindow.Object
+            return (W = null), Z
           },
           Q = function () {
-            var H = $('iframe'),
+            var W = $('iframe'),
               Z = 'java' + R + ':',
-              W
+              H
             return (
-              (H.style.display = 'none'),
-              g.appendChild(H),
-              (H.src = String(Z)),
-              (W = H.contentWindow.document),
-              W.open(),
-              W.write(N('document.F=Object')),
-              W.close(),
-              W.F
+              (W.style.display = 'none'),
+              g.appendChild(W),
+              (W.src = String(Z)),
+              (H = W.contentWindow.document),
+              H.open(),
+              H.write(N('document.F=Object')),
+              H.close(),
+              H.F
             )
           },
           G,
@@ -4076,16 +4076,16 @@ var sortable_esm = Object.freeze(
               G = document.domain && new ActiveXObject('htmlfile')
             } catch {}
             q = G ? V(G) : Q()
-            for (var H = p.length; H--; ) delete q[_][p[H]]
+            for (var W = p.length; W--; ) delete q[_][p[W]]
             return q()
           }
         ;(v[I] = !0),
           (s.exports =
             Object.create ||
-            function (Z, W) {
+            function (Z, H) {
               var X
               return (
-                Z !== null ? ((L[_] = f(Z)), (X = new L()), (L[_] = null), (X[I] = Z)) : (X = q()), W === void 0 ? X : d(X, W)
+                Z !== null ? ((L[_] = f(Z)), (X = new L()), (L[_] = null), (X[I] = Z)) : (X = q()), H === void 0 ? X : d(X, H)
               )
             })
       },
@@ -4110,32 +4110,32 @@ var sortable_esm = Object.freeze(
           q = function () {
             return this
           }
-        s.exports = function (H, Z, W, X, Y, K, J) {
-          d(W, Z, X)
+        s.exports = function (W, Z, H, X, Y, K, J) {
+          d(H, Z, X)
           var ee = function (ce) {
               if (ce === Y && ae) return ae
               if (!L && ce in oe) return oe[ce]
               switch (ce) {
                 case V:
                   return function () {
-                    return new W(this, ce)
+                    return new H(this, ce)
                   }
                 case Q:
                   return function () {
-                    return new W(this, ce)
+                    return new H(this, ce)
                   }
                 case G:
                   return function () {
-                    return new W(this, ce)
+                    return new H(this, ce)
                   }
               }
               return function () {
-                return new W(this)
+                return new H(this)
               }
             },
             re = Z + ' Iterator',
             te = !1,
-            oe = H.prototype,
+            oe = W.prototype,
             ne = oe[N] || oe['@@iterator'] || (Y && oe[Y]),
             ae = (!L && ne) || ee(Y),
             se = (Z == 'Array' && oe.entries) || ne,
@@ -4144,7 +4144,7 @@ var sortable_esm = Object.freeze(
             fe
           if (
             (se &&
-              ((le = p(se.call(new H()))),
+              ((le = p(se.call(new W()))),
               I !== Object.prototype &&
                 le.next &&
                 (!M && p(le) !== I && (v ? v(le, I) : typeof le[N] != 'function' && $(le, N, q)),
@@ -4305,25 +4305,25 @@ var sortable_esm = Object.freeze(
               Q,
               G = b && I.sticky,
               q = f.call(I),
-              H = I.source,
+              W = I.source,
               Z = 0,
-              W = R
+              H = R
             return (
               G &&
                 ((q = q.replace('y', '')),
                 q.indexOf('g') === -1 && (q += 'g'),
-                (W = String(R).slice(I.lastIndex)),
+                (H = String(R).slice(I.lastIndex)),
                 I.lastIndex > 0 &&
                   (!I.multiline ||
                     (I.multiline &&
                       R[I.lastIndex - 1] !==
                         `
 `)) &&
-                  ((H = '(?: ' + H + ')'), (W = ' ' + W), Z++),
-                (N = new RegExp('^(?:' + H + ')', q))),
-              A && (N = new RegExp('^' + H + '$(?!\\s)', q)),
+                  ((W = '(?: ' + W + ')'), (H = ' ' + H), Z++),
+                (N = new RegExp('^(?:' + W + ')', q))),
+              A && (N = new RegExp('^' + W + '$(?!\\s)', q)),
               $ && (L = I.lastIndex),
-              (V = p.call(G ? N : I, W)),
+              (V = p.call(G ? N : I, H)),
               G
                 ? V
                   ? ((V.input = V.input.slice(Z)), (V[0] = V[0].slice(Z)), (V.index = I.lastIndex), (I.lastIndex += V[0].length))
@@ -4373,22 +4373,22 @@ var sortable_esm = Object.freeze(
           V =
             R >= 51 ||
             !d(function () {
-              var H = []
-              return (H[I] = !1), H.concat()[0] !== H
+              var W = []
+              return (W[I] = !1), W.concat()[0] !== W
             }),
           Q = M('concat'),
-          G = function (H) {
-            if (!v(H)) return !1
-            var Z = H[I]
-            return Z !== void 0 ? !!Z : p(H)
+          G = function (W) {
+            if (!v(W)) return !1
+            var Z = W[I]
+            return Z !== void 0 ? !!Z : p(W)
           },
           q = !V || !Q
         f(
           { target: 'Array', proto: !0, forced: q },
           {
             concat: function (Z) {
-              var W = g(this),
-                X = A(W, 0),
+              var H = g(this),
+                X = A(H, 0),
                 Y = 0,
                 K,
                 J,
@@ -4396,7 +4396,7 @@ var sortable_esm = Object.freeze(
                 re,
                 te
               for (K = -1, ee = arguments.length; K < ee; K++)
-                if (((te = K === -1 ? W : arguments[K]), G(te))) {
+                if (((te = K === -1 ? H : arguments[K]), G(te))) {
                   if (((re = $(te.length)), Y + re > L)) throw TypeError(N)
                   for (J = 0; J < re; J++, Y++) J in te && b(X, Y, te[J])
                 } else {
@@ -4507,9 +4507,9 @@ var sortable_esm = Object.freeze(
           { target: 'Array', proto: !0, forced: !_ || !R },
           {
             splice: function (G, q) {
-              var H = g(this),
-                Z = v(H.length),
-                W = d(G, Z),
+              var W = g(this),
+                Z = v(W.length),
+                H = d(G, Z),
                 X = arguments.length,
                 Y,
                 K,
@@ -4518,18 +4518,18 @@ var sortable_esm = Object.freeze(
                 re,
                 te
               if (
-                (X === 0 ? (Y = K = 0) : X === 1 ? ((Y = 0), (K = Z - W)) : ((Y = X - 2), (K = L(I(p(q), 0), Z - W))),
+                (X === 0 ? (Y = K = 0) : X === 1 ? ((Y = 0), (K = Z - H)) : ((Y = X - 2), (K = L(I(p(q), 0), Z - H))),
                 Z + Y - K > N)
               )
                 throw TypeError(V)
-              for (J = $(H, K), ee = 0; ee < K; ee++) (re = W + ee), re in H && b(J, ee, H[re])
+              for (J = $(W, K), ee = 0; ee < K; ee++) (re = H + ee), re in W && b(J, ee, W[re])
               if (((J.length = K), Y < K)) {
-                for (ee = W; ee < Z - K; ee++) (re = ee + K), (te = ee + Y), re in H ? (H[te] = H[re]) : delete H[te]
-                for (ee = Z; ee > Z - K + Y; ee--) delete H[ee - 1]
+                for (ee = H; ee < Z - K; ee++) (re = ee + K), (te = ee + Y), re in W ? (W[te] = W[re]) : delete W[te]
+                for (ee = Z; ee > Z - K + Y; ee--) delete W[ee - 1]
               } else if (Y > K)
-                for (ee = Z - K; ee > W; ee--) (re = ee + K - 1), (te = ee + Y - 1), re in H ? (H[te] = H[re]) : delete H[te]
-              for (ee = 0; ee < Y; ee++) H[ee + W] = arguments[ee + 2]
-              return (H.length = Z - K + Y), J
+                for (ee = Z - K; ee > H; ee--) (re = ee + K - 1), (te = ee + Y - 1), re in W ? (W[te] = W[re]) : delete W[te]
+              for (ee = 0; ee < Y; ee++) W[ee + H] = arguments[ee + 2]
+              return (W.length = Z - K + Y), J
             },
           }
         )
@@ -4553,9 +4553,9 @@ var sortable_esm = Object.freeze(
           Q = u('5c6c'),
           G = u('7c73'),
           q = u('df75'),
-          H = u('241c'),
+          W = u('241c'),
           Z = u('057f'),
-          W = u('7418'),
+          H = u('7418'),
           X = u('06cf'),
           Y = u('9bf2'),
           K = u('d1e7'),
@@ -4604,14 +4604,14 @@ var sortable_esm = Object.freeze(
                 ).a != 7
               )
             })
-              ? function (Ce, Ae, Pe) {
+              ? function (Ce, Ae, Te) {
                   var Re = Ie(De, Ae)
-                  Re && delete De[Ae], ke(Ce, Ae, Pe), Re && Ce !== De && ke(De, Ae, Re)
+                  Re && delete De[Ae], ke(Ce, Ae, Te), Re && Ce !== De && ke(De, Ae, Re)
                 }
               : ke,
           Xe = function (Ce, Ae) {
-            var Pe = (Qe[Ce] = G(be[pe]))
-            return ye(Pe, { type: de, tag: Ce, description: Ae }), g || (Pe.description = Ae), Pe
+            var Te = (Qe[Ce] = G(be[pe]))
+            return ye(Te, { type: de, tag: Ce, description: Ae }), g || (Te.description = Ae), Te
           },
           ve = b
             ? function (Ce) {
@@ -4620,9 +4620,9 @@ var sortable_esm = Object.freeze(
             : function (Ce) {
                 return Object(Ce) instanceof be
               },
-          ge = function (Ae, Pe, Re) {
-            Ae === De && ge(Ne, Pe, Re), I(Ae)
-            var Le = V(Pe, !0)
+          ge = function (Ae, Te, Re) {
+            Ae === De && ge(Ne, Te, Re), I(Ae)
+            var Le = V(Te, !0)
             return (
               I(Re),
               M(Qe, Le)
@@ -4633,9 +4633,9 @@ var sortable_esm = Object.freeze(
                 : ke(Ae, Le, Re)
             )
           },
-          $e = function (Ae, Pe) {
+          $e = function (Ae, Te) {
             I(Ae)
-            var Re = N(Pe),
+            var Re = N(Te),
               Le = q(Re).concat(Ee(Re))
             return (
               ce(Le, function (Fe) {
@@ -4644,43 +4644,43 @@ var sortable_esm = Object.freeze(
               Ae
             )
           },
-          me = function (Ae, Pe) {
-            return Pe === void 0 ? G(Ae) : $e(G(Ae), Pe)
+          me = function (Ae, Te) {
+            return Te === void 0 ? G(Ae) : $e(G(Ae), Te)
           },
           Se = function (Ae) {
-            var Pe = V(Ae, !0),
-              Re = Ve.call(this, Pe)
-            return this === De && M(Qe, Pe) && !M(Ne, Pe)
+            var Te = V(Ae, !0),
+              Re = Ve.call(this, Te)
+            return this === De && M(Qe, Te) && !M(Ne, Te)
               ? !1
-              : Re || !M(this, Pe) || !M(Qe, Pe) || (M(this, he) && this[he][Pe])
+              : Re || !M(this, Te) || !M(Qe, Te) || (M(this, he) && this[he][Te])
                 ? Re
                 : !0
           },
-          we = function (Ae, Pe) {
+          we = function (Ae, Te) {
             var Re = N(Ae),
-              Le = V(Pe, !0)
+              Le = V(Te, !0)
             if (!(Re === De && M(Qe, Le) && !M(Ne, Le))) {
               var Fe = Ie(Re, Le)
               return Fe && M(Qe, Le) && !(M(Re, he) && Re[he][Le]) && (Fe.enumerable = !0), Fe
             }
           },
           Me = function (Ae) {
-            var Pe = Be(N(Ae)),
+            var Te = Be(N(Ae)),
               Re = []
             return (
-              ce(Pe, function (Le) {
+              ce(Te, function (Le) {
                 !M(Qe, Le) && !M(oe, Le) && Re.push(Le)
               }),
               Re
             )
           },
           Ee = function (Ae) {
-            var Pe = Ae === De,
-              Re = Be(Pe ? Ne : N(Ae)),
+            var Te = Ae === De,
+              Re = Be(Te ? Ne : N(Ae)),
               Le = []
             return (
               ce(Re, function (Fe) {
-                M(Qe, Fe) && (!Pe || M(De, Fe)) && Le.push(Qe[Fe])
+                M(Qe, Fe) && (!Te || M(De, Fe)) && Le.push(Qe[Fe])
               }),
               Le
             )
@@ -4690,11 +4690,11 @@ var sortable_esm = Object.freeze(
             ((be = function () {
               if (this instanceof be) throw TypeError('Symbol is not a constructor')
               var Ae = !arguments.length || arguments[0] === void 0 ? void 0 : String(arguments[0]),
-                Pe = ne(Ae),
+                Te = ne(Ae),
                 Re = function (Le) {
-                  this === De && Re.call(Ne, Le), M(this, he) && M(this[he], Pe) && (this[he][Pe] = !1), We(this, Pe, Q(1, Le))
+                  this === De && Re.call(Ne, Le), M(this, he) && M(this[he], Te) && (this[he][Te] = !1), We(this, Te, Q(1, Le))
                 }
-              return g && He && We(De, Pe, { configurable: !0, set: Re }), Xe(Pe, Ae)
+              return g && He && We(De, Te, { configurable: !0, set: Re }), Xe(Te, Ae)
             }),
             ee(be[pe], 'toString', function () {
               return xe(this).tag
@@ -4705,8 +4705,8 @@ var sortable_esm = Object.freeze(
             (K.f = Se),
             (Y.f = ge),
             (X.f = we),
-            (H.f = Z.f = Me),
-            (W.f = Ee),
+            (W.f = Z.f = Me),
+            (H.f = Ee),
             (se.f = function (Ce) {
               return Xe(ae(Ce), Ce)
             }),
@@ -4728,8 +4728,8 @@ var sortable_esm = Object.freeze(
               for: function (Ce) {
                 var Ae = String(Ce)
                 if (M(qe, Ae)) return qe[Ae]
-                var Pe = be(Ae)
-                return (qe[Ae] = Pe), (Ge[Pe] = Ae), Pe
+                var Te = be(Ae)
+                return (qe[Ae] = Te), (Ge[Te] = Ae), Te
               },
               keyFor: function (Ae) {
                 if (!ve(Ae)) throw TypeError(Ae + ' is not a symbol')
@@ -4753,35 +4753,35 @@ var sortable_esm = Object.freeze(
               target: 'Object',
               stat: !0,
               forced: A(function () {
-                W.f(1)
+                H.f(1)
               }),
             },
             {
               getOwnPropertySymbols: function (Ae) {
-                return W.f(L(Ae))
+                return H.f(L(Ae))
               },
             }
           ),
           _e)
         ) {
-          var Te =
+          var Pe =
             !$ ||
             A(function () {
               var Ce = be()
               return _e([Ce]) != '[null]' || _e({ a: Ce }) != '{}' || _e(Object(Ce)) != '{}'
             })
           f(
-            { target: 'JSON', stat: !0, forced: Te },
+            { target: 'JSON', stat: !0, forced: Pe },
             {
-              stringify: function (Ae, Pe, Re) {
+              stringify: function (Ae, Te, Re) {
                 for (var Le = [Ae], Fe = 1, Ue; arguments.length > Fe; ) Le.push(arguments[Fe++])
-                if (((Ue = Pe), !((!R(Pe) && Ae === void 0) || ve(Ae))))
+                if (((Ue = Te), !((!R(Te) && Ae === void 0) || ve(Ae))))
                   return (
-                    _(Pe) ||
-                      (Pe = function (Ke, je) {
+                    _(Te) ||
+                      (Te = function (Ke, je) {
                         if ((typeof Ue == 'function' && (je = Ue.call(this, Ke, je)), !ve(je))) return je
                       }),
-                    (Le[1] = Pe),
+                    (Le[1] = Te),
                     _e.apply(null, Le)
                   )
               },
@@ -4981,9 +4981,9 @@ var sortable_esm = Object.freeze(
               N = A == 5 || L
             return function (V, Q, G, q) {
               for (
-                var H = p(V),
-                  Z = d(H),
-                  W = f(Q, G, 3),
+                var W = p(V),
+                  Z = d(W),
+                  H = f(Q, G, 3),
                   X = v(Z.length),
                   Y = 0,
                   K = q || g,
@@ -4993,7 +4993,7 @@ var sortable_esm = Object.freeze(
                 X > Y;
                 Y++
               )
-                if ((N || Y in Z) && ((ee = Z[Y]), (re = W(ee, Y, H)), A)) {
+                if ((N || Y in Z) && ((ee = Z[Y]), (re = H(ee, Y, W)), A)) {
                   if (M) J[Y] = re
                   else if (re)
                     switch (A) {
@@ -5314,22 +5314,22 @@ var sortable_esm = Object.freeze(
                 )
               })
           if (!G || !q || (I === 'replace' && !(b && A && !_)) || (I === 'split' && !R)) {
-            var H = /./[Q],
+            var W = /./[Q],
               Z = N(
                 Q,
                 ''[I],
                 function (Y, K, J, ee, re) {
                   return K.exec === v
                     ? G && !re
-                      ? { done: !0, value: H.call(K, J, ee) }
+                      ? { done: !0, value: W.call(K, J, ee) }
                       : { done: !0, value: Y.call(J, K, ee) }
                     : { done: !1 }
                 },
                 { REPLACE_KEEPS_$0: A, REGEXP_REPLACE_SUBSTITUTES_UNDEFINED_CAPTURE: _ }
               ),
-              W = Z[0],
+              H = Z[0],
               X = Z[1]
-            f(String.prototype, I, W),
+            f(String.prototype, I, H),
               f(
                 RegExp.prototype,
                 Q,
@@ -5697,8 +5697,8 @@ var sortable_esm = Object.freeze(
                 !(me = (Ee = Me.next()).done) && ($e.push(Ee.value), !(ge && $e.length === ge));
                 me = !0
               );
-            } catch (Te) {
-              ;(Se = !0), (we = Te)
+            } catch (Pe) {
+              ;(Se = !0), (we = Pe)
             } finally {
               try {
                 !me && Me.return != null && Me.return()
@@ -5746,14 +5746,14 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
         }
         var G = u('a352'),
           q = u.n(G)
-        function H(ve) {
+        function W(ve) {
           ve.parentElement !== null && ve.parentElement.removeChild(ve)
         }
         function Z(ve, ge, $e) {
           var me = $e === 0 ? ve.children[0] : ve.children[$e - 1].nextSibling
           ve.insertBefore(ge, me)
         }
-        var W = u('dbf1')
+        var H = u('dbf1')
         u('13d5'), u('4fad'), u('ac1f'), u('5319')
         function X(ve) {
           var ge = Object.create(null)
@@ -5945,9 +5945,9 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
           Object.entries($e).forEach(function (we) {
             var Me = I(we, 2),
               Ee = Me[0],
-              Te = Me[1]
+              Pe = Me[1]
             oe[Ee].forEach(function (Ce) {
-              me['on'.concat(Ce)] = Te(Ce)
+              me['on'.concat(Ce)] = Pe(Ce)
             })
           })
           var Se = '[data-draggable]'.concat(me.draggable || '')
@@ -6056,12 +6056,12 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
                       Me = me.children,
                       Ee = Me.item($e)
                     if (Ee === null) return we
-                    var Te = be(Ee)
-                    if (Te) return Te.index
+                    var Pe = be(Ee)
+                    if (Pe) return Pe.index
                     if (we === 0) return 0
                     var Ce = xe(Se[0]),
-                      Ae = Q(Me).findIndex(function (Pe) {
-                        return Pe === Ce
+                      Ae = Q(Me).findIndex(function (Te) {
+                        return Te === Ce
                       })
                     return $e < Ae ? 0 : we
                   },
@@ -6086,21 +6086,21 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
             $e = ve.realList,
             me = ve.getKey,
             Se = $e || [],
-            we = ['header', 'footer'].map(function (Pe) {
-              return ke(ge, Pe)
+            we = ['header', 'footer'].map(function (Te) {
+              return ke(ge, Te)
             }),
             Me = I(we, 2),
             Ee = Me[0],
-            Te = Me[1],
+            Pe = Me[1],
             Ce = ge.item
           if (!Ce) throw new Error('draggable element must have an item slot')
-          var Ae = Se.flatMap(function (Pe, Re) {
-            return Ce({ element: Pe, index: Re }).map(function (Le) {
-              return (Le.key = me(Pe)), (Le.props = $($({}, Le.props || {}), {}, { 'data-draggable': !0 })), Le
+          var Ae = Se.flatMap(function (Te, Re) {
+            return Ce({ element: Te, index: Re }).map(function (Le) {
+              return (Le.key = me(Te)), (Le.props = $($({}, Le.props || {}), {}, { 'data-draggable': !0 })), Le
             })
           })
           if (Ae.length !== Se.length) throw new Error('Item slot must have only one child')
-          return { header: Ee, footer: Te, default: Ae }
+          return { header: Ee, footer: Pe, default: Ae }
         }
         function Ve(ve) {
           var ge = le(ve),
@@ -6180,8 +6180,8 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
                   Me = this.getKey,
                   Ee = Qe({ $slots: ge, tag: me, realList: we, getKey: Me })
                 this.componentStructure = Ee
-                var Te = ce({ $attrs: $e, componentData: Se })
-                return Ee.render(Ie.h, Te)
+                var Pe = ce({ $attrs: $e, componentData: Se })
+                return Ee.render(Ie.h, Pe)
               } catch (Ce) {
                 return (this.error = !0), Object(Ie.h)('pre', { style: { color: 'red' } }, Ce.stack)
               }
@@ -6189,7 +6189,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
             created: function () {
               this.list !== null &&
                 this.modelValue !== null &&
-                W.a.error('modelValue and list props are mutually exclusive! Please set one or another.')
+                H.a.error('modelValue and list props are mutually exclusive! Please set one or another.')
             },
             mounted: function () {
               var ge = this
@@ -6201,14 +6201,14 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
                 var we = he({
                     $attrs: $e,
                     callBackBuilder: {
-                      manageAndEmit: function (Te) {
-                        return Ge.call(ge, Te)
+                      manageAndEmit: function (Pe) {
+                        return Ge.call(ge, Pe)
                       },
-                      emit: function (Te) {
-                        return Ne.bind(ge, Te)
+                      emit: function (Pe) {
+                        return Ne.bind(ge, Pe)
                       },
-                      manage: function (Te) {
-                        return qe.call(ge, Te)
+                      manage: function (Pe) {
+                        return qe.call(ge, Pe)
                       },
                     },
                   }),
@@ -6309,7 +6309,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
               onDragAdd: function (ge) {
                 var $e = ge.item._underlying_vm_
                 if ($e !== void 0) {
-                  H(ge.item)
+                  W(ge.item)
                   var me = this.getVmIndexFromDomIndex(ge.newIndex)
                   this.spliceList(me, 0, $e)
                   var Se = { element: $e, newIndex: me }
@@ -6318,7 +6318,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
               },
               onDragRemove: function (ge) {
                 if ((Z(this.$el, ge.item, ge.oldIndex), ge.pullMode === 'clone')) {
-                  H(ge.clone)
+                  W(ge.clone)
                   return
                 }
                 var $e = this.context,
@@ -6329,7 +6329,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
                 this.emitChanges({ removed: we })
               },
               onDragUpdate: function (ge) {
-                H(ge.item), Z(ge.from, ge.item, ge.oldIndex)
+                W(ge.item), Z(ge.from, ge.item, ge.oldIndex)
                 var $e = this.context.index,
                   me = this.getVmIndexFromDomIndex(ge.newIndex)
                 this.updatePosition($e, me)
@@ -6353,8 +6353,8 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
                 var we = this.getRelatedContextFromMoveEvent(ge),
                   Me = this.computeFutureIndex(we, ge),
                   Ee = $($({}, this.context), {}, { futureIndex: Me }),
-                  Te = $($({}, ge), {}, { relatedContext: we, draggedContext: Ee })
-                return me(Te, $e)
+                  Pe = $($({}, ge), {}, { relatedContext: we, draggedContext: Ee })
+                return me(Pe, $e)
               },
               onDragEnd: function () {
                 ze = null
@@ -6384,23 +6384,23 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
           { target: 'Array', proto: !0, forced: !R || !I },
           {
             slice: function (G, q) {
-              var H = $(this),
-                Z = g(H.length),
-                W = v(G, Z),
+              var W = $(this),
+                Z = g(W.length),
+                H = v(G, Z),
                 X = v(q === void 0 ? Z : q, Z),
                 Y,
                 K,
                 J
               if (
-                p(H) &&
-                ((Y = H.constructor),
+                p(W) &&
+                ((Y = W.constructor),
                 typeof Y == 'function' && (Y === Array || p(Y.prototype))
                   ? (Y = void 0)
                   : d(Y) && ((Y = Y[L]), Y === null && (Y = void 0)),
                 Y === Array || Y === void 0)
               )
-                return N.call(H, W, X)
-              for (K = new (Y === void 0 ? Array : Y)(V(X - W, 0)), J = 0; W < X; W++, J++) W in H && b(K, J, H[W])
+                return N.call(W, H, X)
+              for (K = new (Y === void 0 ? Array : Y)(V(X - H, 0)), J = 0; H < X; H++, J++) H in W && b(K, J, W[H])
               return (K.length = J), K
             },
           }
@@ -7340,8 +7340,8 @@ function debounce(a, r, n) {
   function M(Q) {
     var G = Q - d,
       q = Q - p,
-      H = r - G
-    return g ? nativeMin(H, l - q) : H
+      W = r - G
+    return g ? nativeMin(W, l - q) : W
   }
   function _(Q) {
     var G = Q - d,
@@ -7858,7 +7858,7 @@ var cryptoJs = { exports: {} },
                   var q = (N[G >>> 2] >>> (24 - (G % 4) * 8)) & 255
                   L[(V + G) >>> 2] |= q << (24 - ((V + G) % 4) * 8)
                 }
-              else for (var H = 0; H < Q; H += 4) L[(V + H) >>> 2] = N[H >>> 2]
+              else for (var W = 0; W < Q; W += 4) L[(V + W) >>> 2] = N[W >>> 2]
               return (this.sigBytes += Q), this
             },
             clamp: function () {
@@ -7929,15 +7929,15 @@ var cryptoJs = { exports: {} },
                 Q = N.sigBytes,
                 G = this.blockSize,
                 q = G * 4,
-                H = Q / q
-              I ? (H = o.ceil(H)) : (H = o.max((H | 0) - this._minBufferSize, 0))
-              var Z = H * G,
-                W = o.min(Z * 4, Q)
+                W = Q / q
+              I ? (W = o.ceil(W)) : (W = o.max((W | 0) - this._minBufferSize, 0))
+              var Z = W * G,
+                H = o.min(Z * 4, Q)
               if (Z) {
                 for (var X = 0; X < Z; X += G) this._doProcessBlock(V, X)
-                ;(L = V.splice(0, Z)), (N.sigBytes -= W)
+                ;(L = V.splice(0, Z)), (N.sigBytes -= H)
               }
-              return new g.init(L, W)
+              return new g.init(L, H)
             },
             clone: function () {
               var I = v.clone.call(this)
@@ -8263,9 +8263,9 @@ var md5 = { exports: {} }
               Q = M[_ + 1],
               G = M[_ + 2],
               q = M[_ + 3],
-              H = M[_ + 4],
+              W = M[_ + 4],
               Z = M[_ + 5],
-              W = M[_ + 6],
+              H = M[_ + 6],
               X = M[_ + 7],
               Y = M[_ + 8],
               K = M[_ + 9],
@@ -8283,9 +8283,9 @@ var md5 = { exports: {} }
               (ue = g(ue, ae, se, le, Q, 12, p[1])),
               (le = g(le, ue, ae, se, G, 17, p[2])),
               (se = g(se, le, ue, ae, q, 22, p[3])),
-              (ae = g(ae, se, le, ue, H, 7, p[4])),
+              (ae = g(ae, se, le, ue, W, 7, p[4])),
               (ue = g(ue, ae, se, le, Z, 12, p[5])),
-              (le = g(le, ue, ae, se, W, 17, p[6])),
+              (le = g(le, ue, ae, se, H, 17, p[6])),
               (se = g(se, le, ue, ae, X, 22, p[7])),
               (ae = g(ae, se, le, ue, Y, 7, p[8])),
               (ue = g(ue, ae, se, le, K, 12, p[9])),
@@ -8296,13 +8296,13 @@ var md5 = { exports: {} }
               (le = g(le, ue, ae, se, oe, 17, p[14])),
               (se = g(se, le, ue, ae, ne, 22, p[15])),
               (ae = $(ae, se, le, ue, Q, 5, p[16])),
-              (ue = $(ue, ae, se, le, W, 9, p[17])),
+              (ue = $(ue, ae, se, le, H, 9, p[17])),
               (le = $(le, ue, ae, se, ee, 14, p[18])),
               (se = $(se, le, ue, ae, V, 20, p[19])),
               (ae = $(ae, se, le, ue, Z, 5, p[20])),
               (ue = $(ue, ae, se, le, J, 9, p[21])),
               (le = $(le, ue, ae, se, ne, 14, p[22])),
-              (se = $(se, le, ue, ae, H, 20, p[23])),
+              (se = $(se, le, ue, ae, W, 20, p[23])),
               (ae = $(ae, se, le, ue, K, 5, p[24])),
               (ue = $(ue, ae, se, le, oe, 9, p[25])),
               (le = $(le, ue, ae, se, q, 14, p[26])),
@@ -8316,13 +8316,13 @@ var md5 = { exports: {} }
               (le = b(le, ue, ae, se, ee, 16, p[34])),
               (se = b(se, le, ue, ae, oe, 23, p[35])),
               (ae = b(ae, se, le, ue, Q, 4, p[36])),
-              (ue = b(ue, ae, se, le, H, 11, p[37])),
+              (ue = b(ue, ae, se, le, W, 11, p[37])),
               (le = b(le, ue, ae, se, X, 16, p[38])),
               (se = b(se, le, ue, ae, J, 23, p[39])),
               (ae = b(ae, se, le, ue, te, 4, p[40])),
               (ue = b(ue, ae, se, le, V, 11, p[41])),
               (le = b(le, ue, ae, se, q, 16, p[42])),
-              (se = b(se, le, ue, ae, W, 23, p[43])),
+              (se = b(se, le, ue, ae, H, 23, p[43])),
               (ae = b(ae, se, le, ue, K, 4, p[44])),
               (ue = b(ue, ae, se, le, re, 11, p[45])),
               (le = b(le, ue, ae, se, ne, 16, p[46])),
@@ -8337,9 +8337,9 @@ var md5 = { exports: {} }
               (se = A(se, le, ue, ae, Q, 21, p[55])),
               (ae = A(ae, se, le, ue, Y, 6, p[56])),
               (ue = A(ue, ae, se, le, ne, 10, p[57])),
-              (le = A(le, ue, ae, se, W, 15, p[58])),
+              (le = A(le, ue, ae, se, H, 15, p[58])),
               (se = A(se, le, ue, ae, te, 21, p[59])),
-              (ae = A(ae, se, le, ue, H, 6, p[60])),
+              (ae = A(ae, se, le, ue, W, 6, p[60])),
               (ue = A(ue, ae, se, le, ee, 10, p[61])),
               (le = A(le, ue, ae, se, G, 15, p[62])),
               (se = A(se, le, ue, ae, K, 21, p[63])),
@@ -8499,10 +8499,10 @@ var sha256 = { exports: {} }
               ) {
                 if (q < 16) g[q] = b[A + q] | 0
                 else {
-                  var H = g[q - 15],
-                    Z = ((H << 25) | (H >>> 7)) ^ ((H << 14) | (H >>> 18)) ^ (H >>> 3),
-                    W = g[q - 2],
-                    X = ((W << 15) | (W >>> 17)) ^ ((W << 13) | (W >>> 19)) ^ (W >>> 10)
+                  var W = g[q - 15],
+                    Z = ((W << 25) | (W >>> 7)) ^ ((W << 14) | (W >>> 18)) ^ (W >>> 3),
+                    H = g[q - 2],
+                    X = ((H << 15) | (H >>> 17)) ^ ((H << 13) | (H >>> 19)) ^ (H >>> 10)
                   g[q] = Z + g[q - 7] + X + g[q - 16]
                 }
                 var Y = (N & V) ^ (~N & Q),
@@ -8703,9 +8703,9 @@ var sha512 = { exports: {} }
                 Q = _[5],
                 G = _[6],
                 q = _[7],
-                H = R.high,
+                W = R.high,
                 Z = R.low,
-                W = I.high,
+                H = I.high,
                 X = I.low,
                 Y = L.high,
                 K = L.low,
@@ -8719,9 +8719,9 @@ var sha512 = { exports: {} }
                 se = G.low,
                 le = q.high,
                 ue = q.low,
-                fe = H,
+                fe = W,
                 ce = Z,
-                he = W,
+                he = H,
                 de = X,
                 pe = Y,
                 Oe = K,
@@ -8756,16 +8756,16 @@ var sha512 = { exports: {} }
                   we = ((me >>> 19) | ($e << 13)) ^ ((me << 3) | ($e >>> 29)) ^ ((me >>> 6) | ($e << 26)),
                   Me = $[Ne - 7],
                   Ee = Me.high,
-                  Te = Me.low,
+                  Pe = Me.low,
                   Ce = $[Ne - 16],
                   Ae = Ce.high,
-                  Pe = Ce.low
-                ;(qe = ve + Te),
+                  Te = Ce.low
+                ;(qe = ve + Pe),
                   (Ge = Xe + Ee + (qe >>> 0 < ve >>> 0 ? 1 : 0)),
                   (qe = qe + we),
                   (Ge = Ge + Se + (qe >>> 0 < we >>> 0 ? 1 : 0)),
-                  (qe = qe + Pe),
-                  (Ge = Ge + Ae + (qe >>> 0 < Pe >>> 0 ? 1 : 0)),
+                  (qe = qe + Te),
+                  (Ge = Ge + Ae + (qe >>> 0 < Te >>> 0 ? 1 : 0)),
                   (ze.high = Ge),
                   (ze.low = qe)
               }
@@ -8808,9 +8808,9 @@ var sha512 = { exports: {} }
                 (fe = (Je + st + (ce >>> 0 < Ye >>> 0 ? 1 : 0)) | 0)
             }
             ;(Z = R.low = Z + ce),
-              (R.high = H + fe + (Z >>> 0 < ce >>> 0 ? 1 : 0)),
+              (R.high = W + fe + (Z >>> 0 < ce >>> 0 ? 1 : 0)),
               (X = I.low = X + de),
-              (I.high = W + he + (X >>> 0 < de >>> 0 ? 1 : 0)),
+              (I.high = H + he + (X >>> 0 < de >>> 0 ? 1 : 0)),
               (K = L.low = K + Oe),
               (L.high = Y + pe + (K >>> 0 < Oe >>> 0 ? 1 : 0)),
               (ee = N.low = ee + xe),
@@ -8912,9 +8912,9 @@ var sha3 = { exports: {} }
           }
           for (var _ = 0; _ < 5; _++) for (var R = 0; R < 5; R++) $[_ + 5 * R] = R + ((2 * _ + 3 * R) % 5) * 5
           for (var V = 1, Q = 0; Q < 24; Q++) {
-            for (var G = 0, q = 0, H = 0; H < 7; H++) {
+            for (var G = 0, q = 0, W = 0; W < 7; W++) {
               if (V & 1) {
-                var Z = (1 << H) - 1
+                var Z = (1 << W) - 1
                 Z < 32 ? (q ^= 1 << Z) : (G ^= 1 << (Z - 32))
               }
               V & 128 ? (V = (V << 1) ^ 113) : (V <<= 1)
@@ -8942,52 +8942,52 @@ var sha3 = { exports: {} }
               ;(G.high ^= Q), (G.low ^= V)
             }
             for (var q = 0; q < 24; q++) {
-              for (var H = 0; H < 5; H++) {
-                for (var Z = 0, W = 0, X = 0; X < 5; X++) {
-                  var G = I[H + 5 * X]
-                  ;(Z ^= G.high), (W ^= G.low)
+              for (var W = 0; W < 5; W++) {
+                for (var Z = 0, H = 0, X = 0; X < 5; X++) {
+                  var G = I[W + 5 * X]
+                  ;(Z ^= G.high), (H ^= G.low)
                 }
-                var Y = A[H]
-                ;(Y.high = Z), (Y.low = W)
+                var Y = A[W]
+                ;(Y.high = Z), (Y.low = H)
               }
-              for (var H = 0; H < 5; H++)
+              for (var W = 0; W < 5; W++)
                 for (
-                  var K = A[(H + 4) % 5],
-                    J = A[(H + 1) % 5],
+                  var K = A[(W + 4) % 5],
+                    J = A[(W + 1) % 5],
                     ee = J.high,
                     re = J.low,
                     Z = K.high ^ ((ee << 1) | (re >>> 31)),
-                    W = K.low ^ ((re << 1) | (ee >>> 31)),
+                    H = K.low ^ ((re << 1) | (ee >>> 31)),
                     X = 0;
                   X < 5;
                   X++
                 ) {
-                  var G = I[H + 5 * X]
-                  ;(G.high ^= Z), (G.low ^= W)
+                  var G = I[W + 5 * X]
+                  ;(G.high ^= Z), (G.low ^= H)
                 }
               for (var te = 1; te < 25; te++) {
                 var Z,
-                  W,
+                  H,
                   G = I[te],
                   oe = G.high,
                   ne = G.low,
                   ae = g[te]
                 ae < 32
-                  ? ((Z = (oe << ae) | (ne >>> (32 - ae))), (W = (ne << ae) | (oe >>> (32 - ae))))
-                  : ((Z = (ne << (ae - 32)) | (oe >>> (64 - ae))), (W = (oe << (ae - 32)) | (ne >>> (64 - ae))))
+                  ? ((Z = (oe << ae) | (ne >>> (32 - ae))), (H = (ne << ae) | (oe >>> (32 - ae))))
+                  : ((Z = (ne << (ae - 32)) | (oe >>> (64 - ae))), (H = (oe << (ae - 32)) | (ne >>> (64 - ae))))
                 var se = A[$[te]]
-                ;(se.high = Z), (se.low = W)
+                ;(se.high = Z), (se.low = H)
               }
               var le = A[0],
                 ue = I[0]
               ;(le.high = ue.high), (le.low = ue.low)
-              for (var H = 0; H < 5; H++)
+              for (var W = 0; W < 5; W++)
                 for (var X = 0; X < 5; X++) {
-                  var te = H + 5 * X,
+                  var te = W + 5 * X,
                     G = I[te],
                     fe = A[te],
-                    ce = A[((H + 1) % 5) + 5 * X],
-                    he = A[((H + 2) % 5) + 5 * X]
+                    ce = A[((W + 1) % 5) + 5 * X],
+                    he = A[((W + 2) % 5) + 5 * X]
                   ;(G.high = fe.high ^ (~ce.high & he.high)), (G.low = fe.low ^ (~ce.low & he.low))
                 }
               var G = I[0],
@@ -9006,12 +9006,12 @@ var sha3 = { exports: {} }
               (_.sigBytes = R.length * 4),
               this._process()
             for (var N = this._state, V = this.cfg.outputLength / 8, Q = V / 8, G = [], q = 0; q < Q; q++) {
-              var H = N[q],
-                Z = H.high,
-                W = H.low
+              var W = N[q],
+                Z = W.high,
+                H = W.low
               ;(Z = (((Z << 8) | (Z >>> 24)) & 16711935) | (((Z << 24) | (Z >>> 8)) & 4278255360)),
-                (W = (((W << 8) | (W >>> 24)) & 16711935) | (((W << 24) | (W >>> 8)) & 4278255360)),
-                G.push(W),
+                (H = (((H << 8) | (H >>> 24)) & 16711935) | (((H << 24) | (H >>> 8)) & 4278255360)),
+                G.push(H),
                 G.push(Z)
             }
             return new u.init(G, V)
@@ -9076,11 +9076,11 @@ var ripemd160 = { exports: {} }
             },
             _doProcessBlock: function (Q, G) {
               for (var q = 0; q < 16; q++) {
-                var H = G + q,
-                  Z = Q[H]
-                Q[H] = (((Z << 8) | (Z >>> 24)) & 16711935) | (((Z << 24) | (Z >>> 8)) & 4278255360)
+                var W = G + q,
+                  Z = Q[W]
+                Q[W] = (((Z << 8) | (Z >>> 24)) & 16711935) | (((Z << 24) | (Z >>> 8)) & 4278255360)
               }
-              var W = this._hash.words,
+              var H = this._hash.words,
                 X = b.words,
                 Y = A.words,
                 K = p.words,
@@ -9097,7 +9097,7 @@ var ripemd160 = { exports: {} }
                 fe,
                 ce,
                 he
-              ;(le = te = W[0]), (ue = oe = W[1]), (fe = ne = W[2]), (ce = ae = W[3]), (he = se = W[4])
+              ;(le = te = H[0]), (ue = oe = H[1]), (fe = ne = H[2]), (ce = ae = H[3]), (he = se = H[4])
               for (var de, q = 0; q < 80; q += 1)
                 (de = (te + Q[G + K[q]]) | 0),
                   q < 16
@@ -9135,25 +9135,25 @@ var ripemd160 = { exports: {} }
                   (ce = V(fe, 10)),
                   (fe = ue),
                   (ue = de)
-              ;(de = (W[1] + ne + ce) | 0),
-                (W[1] = (W[2] + ae + he) | 0),
-                (W[2] = (W[3] + se + le) | 0),
-                (W[3] = (W[4] + te + ue) | 0),
-                (W[4] = (W[0] + oe + fe) | 0),
-                (W[0] = de)
+              ;(de = (H[1] + ne + ce) | 0),
+                (H[1] = (H[2] + ae + he) | 0),
+                (H[2] = (H[3] + se + le) | 0),
+                (H[3] = (H[4] + te + ue) | 0),
+                (H[4] = (H[0] + oe + fe) | 0),
+                (H[0] = de)
             },
             _doFinalize: function () {
               var Q = this._data,
                 G = Q.words,
                 q = this._nDataBytes * 8,
-                H = Q.sigBytes * 8
-              ;(G[H >>> 5] |= 128 << (24 - (H % 32))),
-                (G[(((H + 64) >>> 9) << 4) + 14] = (((q << 8) | (q >>> 24)) & 16711935) | (((q << 24) | (q >>> 8)) & 4278255360)),
+                W = Q.sigBytes * 8
+              ;(G[W >>> 5] |= 128 << (24 - (W % 32))),
+                (G[(((W + 64) >>> 9) << 4) + 14] = (((q << 8) | (q >>> 24)) & 16711935) | (((q << 24) | (q >>> 8)) & 4278255360)),
                 (Q.sigBytes = (G.length + 1) * 4),
                 this._process()
-              for (var Z = this._hash, W = Z.words, X = 0; X < 5; X++) {
-                var Y = W[X]
-                W[X] = (((Y << 8) | (Y >>> 24)) & 16711935) | (((Y << 24) | (Y >>> 8)) & 4278255360)
+              for (var Z = this._hash, H = Z.words, X = 0; X < 5; X++) {
+                var Y = H[X]
+                H[X] = (((Y << 8) | (Y >>> 24)) & 16711935) | (((Y << 24) | (Y >>> 8)) & 4278255360)
               }
               return Z
             },
@@ -9260,9 +9260,9 @@ var pbkdf2 = { exports: {} }
               ) {
                 var V = A.update($).finalize(_)
                 A.reset()
-                for (var Q = V.words, G = Q.length, q = V, H = 1; H < N; H++) {
+                for (var Q = V.words, G = Q.length, q = V, W = 1; W < N; W++) {
                   ;(q = A.finalize(q)), A.reset()
-                  for (var Z = q.words, W = 0; W < G; W++) Q[W] ^= Z[W]
+                  for (var Z = q.words, H = 0; H < G; H++) Q[H] ^= Z[H]
                 }
                 M.concat(V), I[0]++
               }
@@ -9335,14 +9335,14 @@ var cipherCore = { exports: {} }
           $ = g.EvpKDF,
           b = (l.Cipher = d.extend({
             cfg: u.extend(),
-            createEncryptor: function (Z, W) {
-              return this.create(this._ENC_XFORM_MODE, Z, W)
+            createEncryptor: function (Z, H) {
+              return this.create(this._ENC_XFORM_MODE, Z, H)
             },
-            createDecryptor: function (Z, W) {
-              return this.create(this._DEC_XFORM_MODE, Z, W)
+            createDecryptor: function (Z, H) {
+              return this.create(this._DEC_XFORM_MODE, Z, H)
             },
-            init: function (Z, W, X) {
-              ;(this.cfg = this.cfg.extend(X)), (this._xformMode = Z), (this._key = W), this.reset()
+            init: function (Z, H, X) {
+              ;(this.cfg = this.cfg.extend(X)), (this._xformMode = Z), (this._key = H), this.reset()
             },
             reset: function () {
               d.reset.call(this), this._doReset()
@@ -9352,24 +9352,24 @@ var cipherCore = { exports: {} }
             },
             finalize: function (Z) {
               Z && this._append(Z)
-              var W = this._doFinalize()
-              return W
+              var H = this._doFinalize()
+              return H
             },
             keySize: 128 / 32,
             ivSize: 128 / 32,
             _ENC_XFORM_MODE: 1,
             _DEC_XFORM_MODE: 2,
             _createHelper: (function () {
-              function Z(W) {
-                return typeof W == 'string' ? H : Q
+              function Z(H) {
+                return typeof H == 'string' ? W : Q
               }
-              return function (W) {
+              return function (H) {
                 return {
                   encrypt: function (X, Y, K) {
-                    return Z(Y).encrypt(W, X, Y, K)
+                    return Z(Y).encrypt(H, X, Y, K)
                   },
                   decrypt: function (X, Y, K) {
-                    return Z(Y).decrypt(W, X, Y, K)
+                    return Z(Y).decrypt(H, X, Y, K)
                   },
                 }
               }
@@ -9384,14 +9384,14 @@ var cipherCore = { exports: {} }
         })
         var A = (s.mode = {}),
           M = (l.BlockCipherMode = u.extend({
-            createEncryptor: function (Z, W) {
-              return this.Encryptor.create(Z, W)
+            createEncryptor: function (Z, H) {
+              return this.Encryptor.create(Z, H)
             },
-            createDecryptor: function (Z, W) {
-              return this.Decryptor.create(Z, W)
+            createDecryptor: function (Z, H) {
+              return this.Decryptor.create(Z, H)
             },
-            init: function (Z, W) {
-              ;(this._cipher = Z), (this._iv = W)
+            init: function (Z, H) {
+              ;(this._cipher = Z), (this._iv = H)
             },
           })),
           _ = (A.CBC = (function () {
@@ -9400,7 +9400,7 @@ var cipherCore = { exports: {} }
               processBlock: function (X, Y) {
                 var K = this._cipher,
                   J = K.blockSize
-                W.call(this, X, Y, J), K.encryptBlock(X, Y), (this._prevBlock = X.slice(Y, Y + J))
+                H.call(this, X, Y, J), K.encryptBlock(X, Y), (this._prevBlock = X.slice(Y, Y + J))
               },
             })),
               (Z.Decryptor = Z.extend({
@@ -9408,10 +9408,10 @@ var cipherCore = { exports: {} }
                   var K = this._cipher,
                     J = K.blockSize,
                     ee = X.slice(Y, Y + J)
-                  K.decryptBlock(X, Y), W.call(this, X, Y, J), (this._prevBlock = ee)
+                  K.decryptBlock(X, Y), H.call(this, X, Y, J), (this._prevBlock = ee)
                 },
               }))
-            function W(X, Y, K) {
+            function H(X, Y, K) {
               var J,
                 ee = this._iv
               ee ? ((J = ee), (this._iv = o)) : (J = this._prevBlock)
@@ -9421,9 +9421,9 @@ var cipherCore = { exports: {} }
           })()),
           R = (s.pad = {}),
           I = (R.Pkcs7 = {
-            pad: function (Z, W) {
+            pad: function (Z, H) {
               for (
-                var X = W * 4, Y = X - (Z.sigBytes % X), K = (Y << 24) | (Y << 16) | (Y << 8) | Y, J = [], ee = 0;
+                var X = H * 4, Y = X - (Z.sigBytes % X), K = (Y << 24) | (Y << 16) | (Y << 8) | Y, J = [], ee = 0;
                 ee < Y;
                 ee += 4
               )
@@ -9432,8 +9432,8 @@ var cipherCore = { exports: {} }
               Z.concat(re)
             },
             unpad: function (Z) {
-              var W = Z.words[(Z.sigBytes - 1) >>> 2] & 255
-              Z.sigBytes -= W
+              var H = Z.words[(Z.sigBytes - 1) >>> 2] & 255
+              Z.sigBytes -= H
             },
           })
         l.BlockCipher = b.extend({
@@ -9441,9 +9441,9 @@ var cipherCore = { exports: {} }
           reset: function () {
             var Z
             b.reset.call(this)
-            var W = this.cfg,
-              X = W.iv,
-              Y = W.mode
+            var H = this.cfg,
+              X = H.iv,
+              Y = H.mode
             this._xformMode == this._ENC_XFORM_MODE
               ? (Z = Y.createEncryptor)
               : ((Z = Y.createDecryptor), (this._minBufferSize = 1)),
@@ -9451,16 +9451,16 @@ var cipherCore = { exports: {} }
                 ? this._mode.init(this, X && X.words)
                 : ((this._mode = Z.call(Y, this, X && X.words)), (this._mode.__creator = Z))
           },
-          _doProcessBlock: function (Z, W) {
-            this._mode.processBlock(Z, W)
+          _doProcessBlock: function (Z, H) {
+            this._mode.processBlock(Z, H)
           },
           _doFinalize: function () {
             var Z,
-              W = this.cfg.padding
+              H = this.cfg.padding
             return (
               this._xformMode == this._ENC_XFORM_MODE
-                ? (W.pad(this._data, this.blockSize), (Z = this._process(!0)))
-                : ((Z = this._process(!0)), W.unpad(Z)),
+                ? (H.pad(this._data, this.blockSize), (Z = this._process(!0)))
+                : ((Z = this._process(!0)), H.unpad(Z)),
               Z
             )
           },
@@ -9477,27 +9477,27 @@ var cipherCore = { exports: {} }
           N = (s.format = {}),
           V = (N.OpenSSL = {
             stringify: function (Z) {
-              var W,
+              var H,
                 X = Z.ciphertext,
                 Y = Z.salt
-              return Y ? (W = f.create([1398893684, 1701076831]).concat(Y).concat(X)) : (W = X), W.toString(v)
+              return Y ? (H = f.create([1398893684, 1701076831]).concat(Y).concat(X)) : (H = X), H.toString(v)
             },
             parse: function (Z) {
-              var W,
+              var H,
                 X = v.parse(Z),
                 Y = X.words
               return (
-                Y[0] == 1398893684 && Y[1] == 1701076831 && ((W = f.create(Y.slice(2, 4))), Y.splice(0, 4), (X.sigBytes -= 16)),
-                L.create({ ciphertext: X, salt: W })
+                Y[0] == 1398893684 && Y[1] == 1701076831 && ((H = f.create(Y.slice(2, 4))), Y.splice(0, 4), (X.sigBytes -= 16)),
+                L.create({ ciphertext: X, salt: H })
               )
             },
           }),
           Q = (l.SerializableCipher = u.extend({
             cfg: u.extend({ format: V }),
-            encrypt: function (Z, W, X, Y) {
+            encrypt: function (Z, H, X, Y) {
               Y = this.cfg.extend(Y)
               var K = Z.createEncryptor(X, Y),
-                J = K.finalize(W),
+                J = K.finalize(H),
                 ee = K.cfg
               return L.create({
                 ciphertext: J,
@@ -9510,38 +9510,38 @@ var cipherCore = { exports: {} }
                 formatter: Y.format,
               })
             },
-            decrypt: function (Z, W, X, Y) {
-              ;(Y = this.cfg.extend(Y)), (W = this._parse(W, Y.format))
-              var K = Z.createDecryptor(X, Y).finalize(W.ciphertext)
+            decrypt: function (Z, H, X, Y) {
+              ;(Y = this.cfg.extend(Y)), (H = this._parse(H, Y.format))
+              var K = Z.createDecryptor(X, Y).finalize(H.ciphertext)
               return K
             },
-            _parse: function (Z, W) {
-              return typeof Z == 'string' ? W.parse(Z, this) : Z
+            _parse: function (Z, H) {
+              return typeof Z == 'string' ? H.parse(Z, this) : Z
             },
           })),
           G = (s.kdf = {}),
           q = (G.OpenSSL = {
-            execute: function (Z, W, X, Y, K) {
-              if ((Y || (Y = f.random(64 / 8)), K)) var J = $.create({ keySize: W + X, hasher: K }).compute(Z, Y)
-              else var J = $.create({ keySize: W + X }).compute(Z, Y)
-              var ee = f.create(J.words.slice(W), X * 4)
-              return (J.sigBytes = W * 4), L.create({ key: J, iv: ee, salt: Y })
+            execute: function (Z, H, X, Y, K) {
+              if ((Y || (Y = f.random(64 / 8)), K)) var J = $.create({ keySize: H + X, hasher: K }).compute(Z, Y)
+              else var J = $.create({ keySize: H + X }).compute(Z, Y)
+              var ee = f.create(J.words.slice(H), X * 4)
+              return (J.sigBytes = H * 4), L.create({ key: J, iv: ee, salt: Y })
             },
           }),
-          H = (l.PasswordBasedCipher = Q.extend({
+          W = (l.PasswordBasedCipher = Q.extend({
             cfg: Q.cfg.extend({ kdf: q }),
-            encrypt: function (Z, W, X, Y) {
+            encrypt: function (Z, H, X, Y) {
               Y = this.cfg.extend(Y)
               var K = Y.kdf.execute(X, Z.keySize, Z.ivSize, Y.salt, Y.hasher)
               Y.iv = K.iv
-              var J = Q.encrypt.call(this, Z, W, K.key, Y)
+              var J = Q.encrypt.call(this, Z, H, K.key, Y)
               return J.mixIn(K), J
             },
-            decrypt: function (Z, W, X, Y) {
-              ;(Y = this.cfg.extend(Y)), (W = this._parse(W, Y.format))
-              var K = Y.kdf.execute(X, Z.keySize, Z.ivSize, W.salt, Y.hasher)
+            decrypt: function (Z, H, X, Y) {
+              ;(Y = this.cfg.extend(Y)), (H = this._parse(H, Y.format))
+              var K = Y.kdf.execute(X, Z.keySize, Z.ivSize, H.salt, Y.hasher)
               Y.iv = K.iv
-              var J = Q.decrypt.call(this, Z, W, K.key, Y)
+              var J = Q.decrypt.call(this, Z, H, K.key, Y)
               return J
             },
           }))
@@ -9852,15 +9852,15 @@ var aes = { exports: {} }
             var G = Q ^ (Q << 1) ^ (Q << 2) ^ (Q << 3) ^ (Q << 4)
             ;(G = (G >>> 8) ^ (G & 255) ^ 99), (f[V] = G), (d[G] = V)
             var q = L[V],
-              H = L[q],
-              Z = L[H],
-              W = (L[G] * 257) ^ (G * 16843008)
-            ;(p[V] = (W << 24) | (W >>> 8)), (v[V] = (W << 16) | (W >>> 16)), (g[V] = (W << 8) | (W >>> 24)), ($[V] = W)
-            var W = (Z * 16843009) ^ (H * 65537) ^ (q * 257) ^ (V * 16843008)
-            ;(b[G] = (W << 24) | (W >>> 8)),
-              (A[G] = (W << 16) | (W >>> 16)),
-              (M[G] = (W << 8) | (W >>> 24)),
-              (_[G] = W),
+              W = L[q],
+              Z = L[W],
+              H = (L[G] * 257) ^ (G * 16843008)
+            ;(p[V] = (H << 24) | (H >>> 8)), (v[V] = (H << 16) | (H >>> 16)), (g[V] = (H << 8) | (H >>> 24)), ($[V] = H)
+            var H = (Z * 16843009) ^ (W * 65537) ^ (q * 257) ^ (V * 16843008)
+            ;(b[G] = (H << 24) | (H >>> 8)),
+              (A[G] = (H << 16) | (H >>> 16)),
+              (M[G] = (H << 8) | (H >>> 24)),
+              (_[G] = H),
               V ? ((V = q ^ L[L[L[Z ^ q]]]), (Q ^= L[L[Q]])) : (V = Q = 1)
           }
         })()
@@ -9875,14 +9875,14 @@ var aes = { exports: {} }
                     Q = N.sigBytes / 4,
                     G = (this._nRounds = Q + 6),
                     q = (G + 1) * 4,
-                    H = (this._keySchedule = []),
+                    W = (this._keySchedule = []),
                     Z = 0;
                   Z < q;
                   Z++
                 )
                   Z < Q
-                    ? (H[Z] = V[Z])
-                    : ((L = H[Z - 1]),
+                    ? (W[Z] = V[Z])
+                    : ((L = W[Z - 1]),
                       Z % Q
                         ? Q > 6 &&
                           Z % Q == 4 &&
@@ -9890,14 +9890,14 @@ var aes = { exports: {} }
                         : ((L = (L << 8) | (L >>> 24)),
                           (L = (f[L >>> 24] << 24) | (f[(L >>> 16) & 255] << 16) | (f[(L >>> 8) & 255] << 8) | f[L & 255]),
                           (L ^= R[(Z / Q) | 0] << 24)),
-                      (H[Z] = H[Z - Q] ^ L))
-                for (var W = (this._invKeySchedule = []), X = 0; X < q; X++) {
+                      (W[Z] = W[Z - Q] ^ L))
+                for (var H = (this._invKeySchedule = []), X = 0; X < q; X++) {
                   var Z = q - X
-                  if (X % 4) var L = H[Z]
-                  else var L = H[Z - 4]
+                  if (X % 4) var L = W[Z]
+                  else var L = W[Z - 4]
                   X < 4 || Z <= 4
-                    ? (W[X] = L)
-                    : (W[X] = b[f[L >>> 24]] ^ A[f[(L >>> 16) & 255]] ^ M[f[(L >>> 8) & 255]] ^ _[f[L & 255]])
+                    ? (H[X] = L)
+                    : (H[X] = b[f[L >>> 24]] ^ A[f[(L >>> 16) & 255]] ^ M[f[(L >>> 8) & 255]] ^ _[f[L & 255]])
                 }
               }
             },
@@ -9910,22 +9910,22 @@ var aes = { exports: {} }
               var V = L[N + 1]
               ;(L[N + 1] = L[N + 3]), (L[N + 3] = V)
             },
-            _doCryptBlock: function (L, N, V, Q, G, q, H, Z) {
+            _doCryptBlock: function (L, N, V, Q, G, q, W, Z) {
               for (
-                var W = this._nRounds,
+                var H = this._nRounds,
                   X = L[N] ^ V[0],
                   Y = L[N + 1] ^ V[1],
                   K = L[N + 2] ^ V[2],
                   J = L[N + 3] ^ V[3],
                   ee = 4,
                   re = 1;
-                re < W;
+                re < H;
                 re++
               ) {
-                var te = Q[X >>> 24] ^ G[(Y >>> 16) & 255] ^ q[(K >>> 8) & 255] ^ H[J & 255] ^ V[ee++],
-                  oe = Q[Y >>> 24] ^ G[(K >>> 16) & 255] ^ q[(J >>> 8) & 255] ^ H[X & 255] ^ V[ee++],
-                  ne = Q[K >>> 24] ^ G[(J >>> 16) & 255] ^ q[(X >>> 8) & 255] ^ H[Y & 255] ^ V[ee++],
-                  ae = Q[J >>> 24] ^ G[(X >>> 16) & 255] ^ q[(Y >>> 8) & 255] ^ H[K & 255] ^ V[ee++]
+                var te = Q[X >>> 24] ^ G[(Y >>> 16) & 255] ^ q[(K >>> 8) & 255] ^ W[J & 255] ^ V[ee++],
+                  oe = Q[Y >>> 24] ^ G[(K >>> 16) & 255] ^ q[(J >>> 8) & 255] ^ W[X & 255] ^ V[ee++],
+                  ne = Q[K >>> 24] ^ G[(J >>> 16) & 255] ^ q[(X >>> 8) & 255] ^ W[Y & 255] ^ V[ee++],
+                  ae = Q[J >>> 24] ^ G[(X >>> 16) & 255] ^ q[(Y >>> 8) & 255] ^ W[K & 255] ^ V[ee++]
                 ;(X = te), (Y = oe), (K = ne), (J = ae)
               }
               var te = ((Z[X >>> 24] << 24) | (Z[(Y >>> 16) & 255] << 16) | (Z[(K >>> 8) & 255] << 8) | Z[J & 255]) ^ V[ee++],
@@ -10501,9 +10501,9 @@ var tripledes = { exports: {} }
                 L[N] = (I[V >>> 5] >>> (31 - (V % 32))) & 1
               }
               for (var Q = (this._subKeys = []), G = 0; G < 16; G++) {
-                for (var q = (Q[G] = []), H = v[G], N = 0; N < 24; N++)
-                  (q[(N / 6) | 0] |= L[(p[N] - 1 + H) % 28] << (31 - (N % 6))),
-                    (q[4 + ((N / 6) | 0)] |= L[28 + ((p[N + 24] - 1 + H) % 28)] << (31 - (N % 6)))
+                for (var q = (Q[G] = []), W = v[G], N = 0; N < 24; N++)
+                  (q[(N / 6) | 0] |= L[(p[N] - 1 + W) % 28] << (31 - (N % 6))),
+                    (q[4 + ((N / 6) | 0)] |= L[28 + ((p[N + 24] - 1 + W) % 28)] << (31 - (N % 6)))
                 q[0] = (q[0] << 1) | (q[0] >>> 31)
                 for (var N = 1; N < 7; N++) q[N] = q[N] >>> ((N - 1) * 4 + 3)
                 q[7] = (q[7] << 5) | (q[7] >>> 27)
@@ -10525,8 +10525,8 @@ var tripledes = { exports: {} }
                 M.call(this, 8, 16711935),
                 A.call(this, 1, 1431655765)
               for (var N = 0; N < 16; N++) {
-                for (var V = L[N], Q = this._lBlock, G = this._rBlock, q = 0, H = 0; H < 8; H++)
-                  q |= g[H][((G ^ V[H]) & $[H]) >>> 0]
+                for (var V = L[N], Q = this._lBlock, G = this._rBlock, q = 0, W = 0; W < 8; W++)
+                  q |= g[W][((G ^ V[W]) & $[W]) >>> 0]
                 ;(this._lBlock = G), (this._rBlock = Q ^ q)
               }
               var Z = this._lBlock
@@ -11183,38 +11183,38 @@ function createSetupStore(a, r, n = {}, o, s, l) {
   !l && !A && (o.state.value[a] = {}), require$$0$1.ref({})
   let M
   function _(q) {
-    let H
+    let W
     ;(p = v = !1),
       typeof q == 'function'
-        ? (q(o.state.value[a]), (H = { type: MutationType.patchFunction, storeId: a, events: b }))
-        : (mergeReactiveObjects(o.state.value[a], q), (H = { type: MutationType.patchObject, payload: q, storeId: a, events: b }))
+        ? (q(o.state.value[a]), (W = { type: MutationType.patchFunction, storeId: a, events: b }))
+        : (mergeReactiveObjects(o.state.value[a], q), (W = { type: MutationType.patchObject, payload: q, storeId: a, events: b }))
     const Z = (M = Symbol())
     require$$0$1.nextTick().then(() => {
       M === Z && (p = !0)
     }),
       (v = !0),
-      triggerSubscriptions(g, H, o.state.value[a])
+      triggerSubscriptions(g, W, o.state.value[a])
   }
   const R = l
     ? function () {
-        const { state: H } = n,
-          Z = H ? H() : {}
-        this.$patch((W) => {
-          assign$2(W, Z)
+        const { state: W } = n,
+          Z = W ? W() : {}
+        this.$patch((H) => {
+          assign$2(H, Z)
         })
       }
     : noop$1
   function I() {
     u.stop(), (g = []), ($ = []), o._s.delete(a)
   }
-  function L(q, H) {
+  function L(q, W) {
     return function () {
       setActivePinia(o)
       const Z = Array.from(arguments),
-        W = [],
+        H = [],
         X = []
       function Y(ee) {
-        W.push(ee)
+        H.push(ee)
       }
       function K(ee) {
         X.push(ee)
@@ -11222,13 +11222,13 @@ function createSetupStore(a, r, n = {}, o, s, l) {
       triggerSubscriptions($, { args: Z, name: q, store: V, after: Y, onError: K })
       let J
       try {
-        J = H.apply(this && this.$id === a ? this : V, Z)
+        J = W.apply(this && this.$id === a ? this : V, Z)
       } catch (ee) {
         throw (triggerSubscriptions(X, ee), ee)
       }
       return J instanceof Promise
-        ? J.then((ee) => (triggerSubscriptions(W, ee), ee)).catch((ee) => (triggerSubscriptions(X, ee), Promise.reject(ee)))
-        : (triggerSubscriptions(W, J), J)
+        ? J.then((ee) => (triggerSubscriptions(H, ee), ee)).catch((ee) => (triggerSubscriptions(X, ee), Promise.reject(ee)))
+        : (triggerSubscriptions(H, J), J)
     }
   }
   const N = {
@@ -11237,15 +11237,15 @@ function createSetupStore(a, r, n = {}, o, s, l) {
       $onAction: addSubscription.bind(null, $),
       $patch: _,
       $reset: R,
-      $subscribe(q, H = {}) {
-        const Z = addSubscription(g, q, H.detached, () => W()),
-          W = u.run(() =>
+      $subscribe(q, W = {}) {
+        const Z = addSubscription(g, q, W.detached, () => H()),
+          H = u.run(() =>
             require$$0$1.watch(
               () => o.state.value[a],
               (X) => {
-                ;(H.flush === 'sync' ? v : p) && q({ storeId: a, type: MutationType.direct, events: b }, X)
+                ;(W.flush === 'sync' ? v : p) && q({ storeId: a, type: MutationType.direct, events: b }, X)
               },
-              assign$2({}, d, H)
+              assign$2({}, d, W)
             )
           )
         return Z
@@ -11258,14 +11258,14 @@ function createSetupStore(a, r, n = {}, o, s, l) {
     o._e.run(() => (u = require$$0$1.effectScope()).run(r))
   )
   for (const q in G) {
-    const H = G[q]
-    if ((require$$0$1.isRef(H) && !isComputed(H)) || require$$0$1.isReactive(H))
+    const W = G[q]
+    if ((require$$0$1.isRef(W) && !isComputed(W)) || require$$0$1.isReactive(W))
       l ||
-        (A && shouldHydrate(H) && (require$$0$1.isRef(H) ? (H.value = A[q]) : mergeReactiveObjects(H, A[q])),
-        (o.state.value[a][q] = H))
-    else if (typeof H == 'function') {
-      const Z = L(q, H)
-      ;(G[q] = Z), (f.actions[q] = H)
+        (A && shouldHydrate(W) && (require$$0$1.isRef(W) ? (W.value = A[q]) : mergeReactiveObjects(W, A[q])),
+        (o.state.value[a][q] = W))
+    else if (typeof W == 'function') {
+      const Z = L(q, W)
+      ;(G[q] = Z), (f.actions[q] = W)
     }
   }
   return (
@@ -11274,8 +11274,8 @@ function createSetupStore(a, r, n = {}, o, s, l) {
     Object.defineProperty(V, '$state', {
       get: () => o.state.value[a],
       set: (q) => {
-        _((H) => {
-          assign$2(H, q)
+        _((W) => {
+          assign$2(W, q)
         })
       },
     }),
@@ -11846,16 +11846,16 @@ const withInstall = (a) => (
           Q = I - A - _ + g,
           G = L - M - R + $,
           q = (Z) => {
-            let W = g + Z.clientX - p,
+            let H = g + Z.clientX - p,
               X = $ + Z.clientY - v
-            ;(o != null && o.value) || ((W = Math.min(Math.max(W, N), Q)), (X = Math.min(Math.max(X, V), G))),
-              (s = { offsetX: W, offsetY: X }),
-              a.value && (a.value.style.transform = `translate(${addUnit(W)}, ${addUnit(X)})`)
+            ;(o != null && o.value) || ((H = Math.min(Math.max(H, N), Q)), (X = Math.min(Math.max(X, V), G))),
+              (s = { offsetX: H, offsetY: X }),
+              a.value && (a.value.style.transform = `translate(${addUnit(H)}, ${addUnit(X)})`)
           },
-          H = () => {
-            document.removeEventListener('mousemove', q), document.removeEventListener('mouseup', H)
+          W = () => {
+            document.removeEventListener('mousemove', q), document.removeEventListener('mouseup', W)
           }
-        document.addEventListener('mousemove', q), document.addEventListener('mouseup', H)
+        document.addEventListener('mousemove', q), document.addEventListener('mouseup', W)
       },
       u = () => {
         r.value && a.value && r.value.addEventListener('mousedown', l)
@@ -13445,16 +13445,16 @@ function createProxyDocument(a, r) {
     return (q.__MICRO_APP_NAME__ = a), q
   }
   function $(Q, G, q) {
-    const H = d.call(u, Q, G, q)
-    return (H.__MICRO_APP_NAME__ = a), H
+    const W = d.call(u, Q, G, q)
+    return (W.__MICRO_APP_NAME__ = a), W
   }
   function b(Q, G, q) {
-    const H = n.get(Q)
-    H ? H.add(G) : n.set(Q, new Set([G])), G && (G.__MICRO_APP_MARK_OPTIONS__ = q), p.call(u, Q, G, q)
+    const W = n.get(Q)
+    W ? W.add(G) : n.set(Q, new Set([G])), G && (G.__MICRO_APP_MARK_OPTIONS__ = q), p.call(u, Q, G, q)
   }
   function A(Q, G, q) {
-    const H = n.get(Q)
-    ;(H == null ? void 0 : H.size) && H.has(G) && H.delete(G), v.call(u, Q, G, q)
+    const W = n.get(Q)
+    ;(W == null ? void 0 : W.size) && W.has(G) && W.delete(G), v.call(u, Q, G, q)
   }
   const M = () => {
       o.clear(), (l = null)
@@ -14860,16 +14860,16 @@ function patchDocumentPrototype(a, r) {
     R = o.prototype.caretRangeFromPoint
   ;(o.prototype.caretRangeFromPoint = function (Q, G) {
     const q = _.call(n, Q, G),
-      H = R.call(n, Q, G)
-    return updateElementInfo(q, a), H
+      W = R.call(n, Q, G)
+    return updateElementInfo(q, a), W
   }),
     (o.prototype.createElement = function (Q, G) {
       const q = l.call(this, Q, G)
       return updateElementInfo(q, a)
     }),
     (o.prototype.createElementNS = function (Q, G, q) {
-      const H = u.call(this, Q, G, q)
-      return updateElementInfo(H, a)
+      const W = u.call(this, Q, G, q)
+      return updateElementInfo(W, a)
     }),
     (o.prototype.createTextNode = function (Q) {
       const G = f.call(this, Q)
@@ -15124,15 +15124,15 @@ function patchIframeNode(a, r, n) {
     }),
     (f.prototype.append = function (...G) {
       let q = 0,
-        H = !1
-      for (; q < G.length; ) (G[q] = isNode(G[q]) ? G[q] : l.createTextNode(G[q])), L(G[q]) && (H = !0), q++
-      return H ? $.call(this, ...G) : o.prototype.append.call(N(this), ...G)
+        W = !1
+      for (; q < G.length; ) (G[q] = isNode(G[q]) ? G[q] : l.createTextNode(G[q])), L(G[q]) && (W = !0), q++
+      return W ? $.call(this, ...G) : o.prototype.append.call(N(this), ...G)
     }),
     (f.prototype.prepend = function (...G) {
       let q = 0,
-        H = !1
-      for (; q < G.length; ) (G[q] = isNode(G[q]) ? G[q] : l.createTextNode(G[q])), L(G[q]) && (H = !0), q++
-      return H ? b.call(this, ...G) : o.prototype.prepend.call(N(this), ...G)
+        W = !1
+      for (; q < G.length; ) (G[q] = isNode(G[q]) ? G[q] : l.createTextNode(G[q])), L(G[q]) && (W = !0), q++
+      return W ? b.call(this, ...G) : o.prototype.prepend.call(N(this), ...G)
     }),
     (f.prototype.insertAdjacentElement = function (G, q) {
       return updateElementInfo(q, a), L(q) ? A.call(this, G, q) : o.prototype.insertAdjacentElement.call(N(this), G, q)
@@ -15167,11 +15167,11 @@ function patchIframeNode(a, r, n) {
       get() {
         var Q, G, q
         throttleDeferForSetAppName(a)
-        const H = R.get.call(this)
-        return isMicroAppBody(H) && ((Q = appInstanceMap.get(a)) === null || Q === void 0 ? void 0 : Q.container)
+        const W = R.get.call(this)
+        return isMicroAppBody(W) && ((Q = appInstanceMap.get(a)) === null || Q === void 0 ? void 0 : Q.container)
           ? ((q = (G = microApp.options).getRootElementParentNode) === null || q === void 0 ? void 0 : q.call(G, this, a)) ||
               globalEnv.rawDocument.body
-          : H
+          : W
       },
     })
   const V = new Proxy(r.Image, {
@@ -16142,9 +16142,9 @@ function initGlobalEnv() {
       Q = n.prototype.createDocumentFragment,
       G = n.prototype.createComment,
       q = n.prototype.querySelector,
-      H = n.prototype.querySelectorAll,
+      W = n.prototype.querySelectorAll,
       Z = n.prototype.getElementById,
-      W = n.prototype.getElementsByClassName,
+      H = n.prototype.getElementsByClassName,
       X = n.prototype.getElementsByTagName,
       Y = n.prototype.getElementsByName,
       K = new Proxy(Image, {
@@ -16190,9 +16190,9 @@ function initGlobalEnv() {
         rawCreateTextNode: V,
         rawCreateComment: G,
         rawQuerySelector: q,
-        rawQuerySelectorAll: H,
+        rawQuerySelectorAll: W,
         rawGetElementById: Z,
-        rawGetElementsByClassName: W,
+        rawGetElementsByClassName: H,
         rawGetElementsByTagName: X,
         rawGetElementsByName: Y,
         ImageProxy: K,
@@ -16961,17 +16961,17 @@ var overlay = require$$0$1.defineComponent({
 })
 const VOverlay = withInstall(overlay),
   _hoisted_1$y = ['id'],
-  _hoisted_2$o = { class: 'v-err-msg-box' },
-  _hoisted_3$h = { class: 'v-err-msg-info' },
-  _hoisted_4$c = { class: 'v-err-msg-info-item' },
-  _hoisted_5$6 = { class: 'v-err-msg-txt' },
-  _hoisted_6$5 = { key: 0 },
+  _hoisted_2$n = { class: 'v-err-msg-box' },
+  _hoisted_3$i = { class: 'v-err-msg-info' },
+  _hoisted_4$e = { class: 'v-err-msg-info-item' },
+  _hoisted_5$7 = { class: 'v-err-msg-txt' },
+  _hoisted_6$4 = { key: 0 },
   _hoisted_7$3 = { key: 1 },
   _hoisted_8$3 = ['onClick'],
   _hoisted_9$1 = { class: 'v-err-msg-footer' },
   _hoisted_10$1 = { key: 0 },
   _hoisted_11$1 = ['innerHTML']
-var _sfc_main$N = require$$0$1.defineComponent({
+var _sfc_main$O = require$$0$1.defineComponent({
   name: 'vMessage',
   __name: 'message',
   props: messageProps,
@@ -17018,11 +17018,11 @@ var _sfc_main$N = require$$0$1.defineComponent({
       )
     const Q = (G) => {
       var q = G.pointerId
-      const H = G.target,
+      const W = G.target,
         Z = v.value
-      typeof H.setPointerCapture != 'undefined' && H.setPointerCapture(q),
-        typeof H.setPointerCapture != 'undefined' && H.setPointerCapture(q)
-      let W = {
+      typeof W.setPointerCapture != 'undefined' && W.setPointerCapture(q),
+        typeof W.setPointerCapture != 'undefined' && W.setPointerCapture(q)
+      let H = {
         __point_s_x__: G.clientX,
         __point_s_y__: G.clientY,
         __e_rect_x__: Z.offsetLeft,
@@ -17035,16 +17035,16 @@ var _sfc_main$N = require$$0$1.defineComponent({
         Y.preventDefault && Y.preventDefault(), v.value
         var K = Y
         K.clientY == 0
-          ? (v.value.style.width = W.__e_rect_w__ + (K.clientX - W.__point_s_x__) + 'px')
+          ? (v.value.style.width = H.__e_rect_w__ + (K.clientX - H.__point_s_x__) + 'px')
           : K.clientX == 0
-            ? (v.value.style.height = W.__e_rect_h__ + (K.clientY - W.__point_s_y__) + 'px')
+            ? (v.value.style.height = H.__e_rect_h__ + (K.clientY - H.__point_s_y__) + 'px')
             : K.clientY != 0 &&
               K.clientX != 0 &&
-              ((v.value.style.width = W.__e_rect_w__ + (K.clientX - W.__point_s_x__) + 'px'),
-              (v.value.style.height = W.__e_rect_h__ + (K.clientY - W.__point_s_y__) + 'px'))
+              ((v.value.style.width = H.__e_rect_w__ + (K.clientX - H.__point_s_x__) + 'px'),
+              (v.value.style.height = H.__e_rect_h__ + (K.clientY - H.__point_s_y__) + 'px'))
       }),
         (document.onmouseup = function (X) {
-          ;(this.onmousemove = null), typeof H.releasePointerCapture != 'undefined' && H.releasePointerCapture(q)
+          ;(this.onmousemove = null), typeof W.releasePointerCapture != 'undefined' && W.releasePointerCapture(q)
         })
     }
     return (
@@ -17057,7 +17057,7 @@ var _sfc_main$N = require$$0$1.defineComponent({
         require$$0$1.openBlock(),
         require$$0$1.createBlock(
           require$$0$1.Transition,
-          { onBeforeLeave: G.onClose, onAfterLeave: q[1] || (q[1] = (H) => G.$emit('destroy')) },
+          { onBeforeLeave: G.onClose, onAfterLeave: q[1] || (q[1] = (W) => G.$emit('destroy')) },
           {
             default: require$$0$1.withCtx(() => [
               require$$0$1.withDirectives(
@@ -17108,31 +17108,31 @@ var _sfc_main$N = require$$0$1.defineComponent({
                                         ],
                                         512
                                       ),
-                                      require$$0$1.createElementVNode('div', _hoisted_2$o, [
-                                        require$$0$1.createElementVNode('div', _hoisted_3$h, [
+                                      require$$0$1.createElementVNode('div', _hoisted_2$n, [
+                                        require$$0$1.createElementVNode('div', _hoisted_3$i, [
                                           (require$$0$1.openBlock(!0),
                                           require$$0$1.createElementBlock(
                                             require$$0$1.Fragment,
                                             null,
                                             require$$0$1.renderList(
                                               G.messageList,
-                                              (H, Z) => (
+                                              (W, Z) => (
                                                 require$$0$1.openBlock(),
-                                                require$$0$1.createElementBlock('div', _hoisted_4$c, [
+                                                require$$0$1.createElementBlock('div', _hoisted_4$e, [
                                                   require$$0$1.createElementVNode(
                                                     'span',
-                                                    _hoisted_5$6,
+                                                    _hoisted_5$7,
                                                     require$$0$1.toDisplayString(Z + 1) +
                                                       '\uFF1A ' +
-                                                      require$$0$1.toDisplayString(H.msg),
+                                                      require$$0$1.toDisplayString(W.msg),
                                                     1
                                                   ),
-                                                  H.expand
+                                                  W.expand
                                                     ? (require$$0$1.openBlock(),
                                                       require$$0$1.createElementBlock(
                                                         'span',
-                                                        _hoisted_6$5,
-                                                        require$$0$1.toDisplayString(H.info),
+                                                        _hoisted_6$4,
+                                                        require$$0$1.toDisplayString(W.info),
                                                         1
                                                       ))
                                                     : (require$$0$1.openBlock(),
@@ -17141,7 +17141,7 @@ var _sfc_main$N = require$$0$1.defineComponent({
                                                           'span',
                                                           {
                                                             class: 'v-msg-detail',
-                                                            onClick: require$$0$1.withModifiers((W) => (H.expand = !0), ['stop']),
+                                                            onClick: require$$0$1.withModifiers((H) => (W.expand = !0), ['stop']),
                                                           },
                                                           '\u67E5\u770B\u8BE6\u60C5',
                                                           8,
@@ -17161,7 +17161,7 @@ var _sfc_main$N = require$$0$1.defineComponent({
                                               onClick:
                                                 q[0] ||
                                                 (q[0] = require$$0$1.withModifiers(
-                                                  (...H) => G.onClearMsg && G.onClearMsg(...H),
+                                                  (...W) => G.onClearMsg && G.onClearMsg(...W),
                                                   ['stop']
                                                 )),
                                             },
@@ -17264,7 +17264,7 @@ const normalizeOptions = (a) => {
         },
       },
       d = require$$0$1.createVNode(
-        _sfc_main$N,
+        _sfc_main$O,
         f,
         isFunction$2(f.message) || require$$0$1.isVNode(f.message)
           ? { default: isFunction$2(f.message) ? f.message : () => f.message }
@@ -17313,6 +17313,7 @@ message$1._context = null
 const VMessage = message$1,
   message = function (a, r = 'success', n = {}) {
     const o = r === 'success' ? 3e3 : 0
+    if (typeof a == 'object') return elementPlus.ElMessage(a)
     if (r === 'success' || r === 'info') return elementPlus.ElMessage({ type: r, dangerouslyUseHTMLString: !0, message: `${a}` })
     {
       if (n === !1)
@@ -17375,9 +17376,9 @@ function clone$5(a) {
     },
     _ = '0123456789abcdefghijklmnopqrstuvwxyz',
     R = !0
-  function I(q, H) {
+  function I(q, W) {
     var Z,
-      W,
+      H,
       X,
       Y,
       K,
@@ -17385,8 +17386,8 @@ function clone$5(a) {
       ee,
       re,
       te = this
-    if (!(te instanceof I)) return new I(q, H)
-    if (H == null) {
+    if (!(te instanceof I)) return new I(q, W)
+    if (W == null) {
       if (q && q._isBigNumber === !0) {
         ;(te.s = q.s),
           !q.c || q.e > g ? (te.c = te.e = null) : q.e < v ? (te.c = [(te.e = 0)]) : ((te.e = q.e), (te.c = q.c.slice()))
@@ -17408,15 +17409,15 @@ function clone$5(a) {
           ? (Y < 0 && (Y = K), (Y += +re.slice(K + 1)), (re = re.substring(0, K)))
           : Y < 0 && (Y = re.length)
     } else {
-      if ((intCheck(H, 2, _.length, 'Base'), H == 10 && R)) return (te = new I(q)), Q(te, u + te.e + 1, f)
+      if ((intCheck(W, 2, _.length, 'Base'), W == 10 && R)) return (te = new I(q)), Q(te, u + te.e + 1, f)
       if (((re = String(q)), (J = typeof q == 'number'))) {
-        if (q * 0 != 0) return o(te, re, J, H)
+        if (q * 0 != 0) return o(te, re, J, W)
         if (((te.s = 1 / q < 0 ? ((re = re.slice(1)), -1) : 1), I.DEBUG && re.replace(/^0\.0*|\./, '').length > 15))
           throw Error(tooManyDigits + q)
       } else te.s = re.charCodeAt(0) === 45 ? ((re = re.slice(1)), -1) : 1
-      for (Z = _.slice(0, H), Y = K = 0, ee = re.length; K < ee; K++)
-        if (Z.indexOf((W = re.charAt(K))) < 0) {
-          if (W == '.') {
+      for (Z = _.slice(0, W), Y = K = 0, ee = re.length; K < ee; K++)
+        if (Z.indexOf((H = re.charAt(K))) < 0) {
+          if (H == '.') {
             if (K > Y) {
               Y = ee
               continue
@@ -17428,9 +17429,9 @@ function clone$5(a) {
             ;(X = !0), (K = -1), (Y = 0)
             continue
           }
-          return o(te, String(q), J, H)
+          return o(te, String(q), J, W)
         }
-      ;(J = !1), (re = n(re, H, 10, te.s)), (Y = re.indexOf('.')) > -1 ? (re = re.replace('.', '')) : (Y = re.length)
+      ;(J = !1), (re = n(re, W, 10, te.s)), (Y = re.indexOf('.')) > -1 ? (re = re.replace('.', '')) : (Y = re.length)
     }
     for (K = 0; re.charCodeAt(K) === 48; K++);
     for (ee = re.length; re.charCodeAt(--ee) === 48; );
@@ -17462,40 +17463,40 @@ function clone$5(a) {
     (I.EUCLID = 9),
     (I.config = I.set =
       function (q) {
-        var H, Z
+        var W, Z
         if (q != null)
           if (typeof q == 'object') {
             if (
-              (q.hasOwnProperty((H = 'DECIMAL_PLACES')) && ((Z = q[H]), intCheck(Z, 0, MAX, H), (u = Z)),
-              q.hasOwnProperty((H = 'ROUNDING_MODE')) && ((Z = q[H]), intCheck(Z, 0, 8, H), (f = Z)),
-              q.hasOwnProperty((H = 'EXPONENTIAL_AT')) &&
-                ((Z = q[H]),
+              (q.hasOwnProperty((W = 'DECIMAL_PLACES')) && ((Z = q[W]), intCheck(Z, 0, MAX, W), (u = Z)),
+              q.hasOwnProperty((W = 'ROUNDING_MODE')) && ((Z = q[W]), intCheck(Z, 0, 8, W), (f = Z)),
+              q.hasOwnProperty((W = 'EXPONENTIAL_AT')) &&
+                ((Z = q[W]),
                 Z && Z.pop
-                  ? (intCheck(Z[0], -MAX, 0, H), intCheck(Z[1], 0, MAX, H), (d = Z[0]), (p = Z[1]))
-                  : (intCheck(Z, -MAX, MAX, H), (d = -(p = Z < 0 ? -Z : Z)))),
-              q.hasOwnProperty((H = 'RANGE')))
+                  ? (intCheck(Z[0], -MAX, 0, W), intCheck(Z[1], 0, MAX, W), (d = Z[0]), (p = Z[1]))
+                  : (intCheck(Z, -MAX, MAX, W), (d = -(p = Z < 0 ? -Z : Z)))),
+              q.hasOwnProperty((W = 'RANGE')))
             )
-              if (((Z = q[H]), Z && Z.pop)) intCheck(Z[0], -MAX, -1, H), intCheck(Z[1], 1, MAX, H), (v = Z[0]), (g = Z[1])
-              else if ((intCheck(Z, -MAX, MAX, H), Z)) v = -(g = Z < 0 ? -Z : Z)
-              else throw Error(bignumberError + H + ' cannot be zero: ' + Z)
-            if (q.hasOwnProperty((H = 'CRYPTO')))
-              if (((Z = q[H]), Z === !!Z))
+              if (((Z = q[W]), Z && Z.pop)) intCheck(Z[0], -MAX, -1, W), intCheck(Z[1], 1, MAX, W), (v = Z[0]), (g = Z[1])
+              else if ((intCheck(Z, -MAX, MAX, W), Z)) v = -(g = Z < 0 ? -Z : Z)
+              else throw Error(bignumberError + W + ' cannot be zero: ' + Z)
+            if (q.hasOwnProperty((W = 'CRYPTO')))
+              if (((Z = q[W]), Z === !!Z))
                 if (Z)
                   if (typeof crypto != 'undefined' && crypto && (crypto.getRandomValues || crypto.randomBytes)) $ = Z
                   else throw (($ = !Z), Error(bignumberError + 'crypto unavailable'))
                 else $ = Z
-              else throw Error(bignumberError + H + ' not true or false: ' + Z)
+              else throw Error(bignumberError + W + ' not true or false: ' + Z)
             if (
-              (q.hasOwnProperty((H = 'MODULO_MODE')) && ((Z = q[H]), intCheck(Z, 0, 9, H), (b = Z)),
-              q.hasOwnProperty((H = 'POW_PRECISION')) && ((Z = q[H]), intCheck(Z, 0, MAX, H), (A = Z)),
-              q.hasOwnProperty((H = 'FORMAT')))
+              (q.hasOwnProperty((W = 'MODULO_MODE')) && ((Z = q[W]), intCheck(Z, 0, 9, W), (b = Z)),
+              q.hasOwnProperty((W = 'POW_PRECISION')) && ((Z = q[W]), intCheck(Z, 0, MAX, W), (A = Z)),
+              q.hasOwnProperty((W = 'FORMAT')))
             )
-              if (((Z = q[H]), typeof Z == 'object')) M = Z
-              else throw Error(bignumberError + H + ' not an object: ' + Z)
-            if (q.hasOwnProperty((H = 'ALPHABET')))
-              if (((Z = q[H]), typeof Z == 'string' && !/^.?$|[+\-.\s]|(.).*\1/.test(Z)))
+              if (((Z = q[W]), typeof Z == 'object')) M = Z
+              else throw Error(bignumberError + W + ' not an object: ' + Z)
+            if (q.hasOwnProperty((W = 'ALPHABET')))
+              if (((Z = q[W]), typeof Z == 'string' && !/^.?$|[+\-.\s]|(.).*\1/.test(Z)))
                 (R = Z.slice(0, 10) == '0123456789'), (_ = Z)
-              else throw Error(bignumberError + H + ' invalid: ' + Z)
+              else throw Error(bignumberError + W + ' invalid: ' + Z)
           } else throw Error(bignumberError + 'Object expected: ' + q)
         return {
           DECIMAL_PLACES: u,
@@ -17512,23 +17513,23 @@ function clone$5(a) {
     (I.isBigNumber = function (q) {
       if (!q || q._isBigNumber !== !0) return !1
       if (!I.DEBUG) return !0
-      var H,
+      var W,
         Z,
-        W = q.c,
+        H = q.c,
         X = q.e,
         Y = q.s
-      e: if ({}.toString.call(W) == '[object Array]') {
+      e: if ({}.toString.call(H) == '[object Array]') {
         if ((Y === 1 || Y === -1) && X >= -MAX && X <= MAX && X === mathfloor(X)) {
-          if (W[0] === 0) {
-            if (X === 0 && W.length === 1) return !0
+          if (H[0] === 0) {
+            if (X === 0 && H.length === 1) return !0
             break e
           }
-          if (((H = (X + 1) % LOG_BASE), H < 1 && (H += LOG_BASE), String(W[0]).length == H)) {
-            for (H = 0; H < W.length; H++) if (((Z = W[H]), Z < 0 || Z >= BASE || Z !== mathfloor(Z))) break e
+          if (((W = (X + 1) % LOG_BASE), W < 1 && (W += LOG_BASE), String(H[0]).length == W)) {
+            for (W = 0; W < H.length; W++) if (((Z = H[W]), Z < 0 || Z >= BASE || Z !== mathfloor(Z))) break e
             if (Z !== 0) return !0
           }
         }
-      } else if (W === null && X === null && (Y === null || Y === 1 || Y === -1)) return !0
+      } else if (H === null && X === null && (Y === null || Y === 1 || Y === -1)) return !0
       throw Error(bignumberError + 'Invalid BigNumber: ' + q)
     }),
     (I.maximum = I.max =
@@ -17541,7 +17542,7 @@ function clone$5(a) {
       }),
     (I.random = (function () {
       var q = 9007199254740992,
-        H =
+        W =
           (Math.random() * q) & 2097151
             ? function () {
                 return mathfloor(Math.random() * q)
@@ -17550,7 +17551,7 @@ function clone$5(a) {
                 return ((Math.random() * 1073741824) | 0) * 8388608 + ((Math.random() * 8388608) | 0)
               }
       return function (Z) {
-        var W,
+        var H,
           X,
           Y,
           K,
@@ -17560,26 +17561,26 @@ function clone$5(a) {
           te = new I(l)
         if ((Z == null ? (Z = u) : intCheck(Z, 0, MAX), (K = mathceil(Z / LOG_BASE)), $))
           if (crypto.getRandomValues) {
-            for (W = crypto.getRandomValues(new Uint32Array((K *= 2))); ee < K; )
-              (J = W[ee] * 131072 + (W[ee + 1] >>> 11)),
+            for (H = crypto.getRandomValues(new Uint32Array((K *= 2))); ee < K; )
+              (J = H[ee] * 131072 + (H[ee + 1] >>> 11)),
                 J >= 9e15
-                  ? ((X = crypto.getRandomValues(new Uint32Array(2))), (W[ee] = X[0]), (W[ee + 1] = X[1]))
+                  ? ((X = crypto.getRandomValues(new Uint32Array(2))), (H[ee] = X[0]), (H[ee + 1] = X[1]))
                   : (re.push(J % 1e14), (ee += 2))
             ee = K / 2
           } else if (crypto.randomBytes) {
-            for (W = crypto.randomBytes((K *= 7)); ee < K; )
+            for (H = crypto.randomBytes((K *= 7)); ee < K; )
               (J =
-                (W[ee] & 31) * 281474976710656 +
-                W[ee + 1] * 1099511627776 +
-                W[ee + 2] * 4294967296 +
-                W[ee + 3] * 16777216 +
-                (W[ee + 4] << 16) +
-                (W[ee + 5] << 8) +
-                W[ee + 6]),
-                J >= 9e15 ? crypto.randomBytes(7).copy(W, ee) : (re.push(J % 1e14), (ee += 7))
+                (H[ee] & 31) * 281474976710656 +
+                H[ee + 1] * 1099511627776 +
+                H[ee + 2] * 4294967296 +
+                H[ee + 3] * 16777216 +
+                (H[ee + 4] << 16) +
+                (H[ee + 5] << 8) +
+                H[ee + 6]),
+                J >= 9e15 ? crypto.randomBytes(7).copy(H, ee) : (re.push(J % 1e14), (ee += 7))
             ee = K / 7
           } else throw (($ = !1), Error(bignumberError + 'crypto unavailable'))
-        if (!$) for (; ee < K; ) (J = H()), J < 9e15 && (re[ee++] = J % 1e14)
+        if (!$) for (; ee < K; ) (J = W()), J < 9e15 && (re[ee++] = J % 1e14)
         for (
           K = re[--ee], Z %= LOG_BASE, K && Z && ((J = POWS_TEN[LOG_BASE - Z]), (re[ee] = mathfloor(K / J) * J));
           re[ee] === 0;
@@ -17595,20 +17596,20 @@ function clone$5(a) {
       }
     })()),
     (I.sum = function () {
-      for (var q = 1, H = arguments, Z = new I(H[0]); q < H.length; ) Z = Z.plus(H[q++])
+      for (var q = 1, W = arguments, Z = new I(W[0]); q < W.length; ) Z = Z.plus(W[q++])
       return Z
     }),
     (n = (function () {
       var q = '0123456789'
-      function H(Z, W, X, Y) {
+      function W(Z, H, X, Y) {
         for (var K, J = [0], ee, re = 0, te = Z.length; re < te; ) {
-          for (ee = J.length; ee--; J[ee] *= W);
+          for (ee = J.length; ee--; J[ee] *= H);
           for (J[0] += Y.indexOf(Z.charAt(re++)), K = 0; K < J.length; K++)
             J[K] > X - 1 && (J[K + 1] == null && (J[K + 1] = 0), (J[K + 1] += (J[K] / X) | 0), (J[K] %= X))
         }
         return J.reverse()
       }
-      return function (Z, W, X, Y, K) {
+      return function (Z, H, X, Y, K) {
         var J,
           ee,
           re,
@@ -17625,12 +17626,12 @@ function clone$5(a) {
             ((te = A),
             (A = 0),
             (Z = Z.replace('.', '')),
-            (se = new I(W)),
+            (se = new I(H)),
             (ne = se.pow(Z.length - le)),
             (A = te),
-            (se.c = H(toFixedPoint(coeffToString(ne.c), ne.e, '0'), 10, X, q)),
+            (se.c = W(toFixedPoint(coeffToString(ne.c), ne.e, '0'), 10, X, q)),
             (se.e = se.c.length)),
-            ae = H(Z, W, X, K ? ((J = _), q) : ((J = q), _)),
+            ae = W(Z, H, X, K ? ((J = _), q) : ((J = q), _)),
             re = te = ae.length;
           ae[--te] == 0;
           ae.pop()
@@ -17661,40 +17662,40 @@ function clone$5(a) {
       }
     })()),
     (r = (function () {
-      function q(W, X, Y) {
+      function q(H, X, Y) {
         var K,
           J,
           ee,
           re,
           te = 0,
-          oe = W.length,
+          oe = H.length,
           ne = X % SQRT_BASE,
           ae = (X / SQRT_BASE) | 0
-        for (W = W.slice(); oe--; )
-          (ee = W[oe] % SQRT_BASE),
-            (re = (W[oe] / SQRT_BASE) | 0),
+        for (H = H.slice(); oe--; )
+          (ee = H[oe] % SQRT_BASE),
+            (re = (H[oe] / SQRT_BASE) | 0),
             (K = ae * ee + re * ne),
             (J = ne * ee + (K % SQRT_BASE) * SQRT_BASE + te),
             (te = ((J / Y) | 0) + ((K / SQRT_BASE) | 0) + ae * re),
-            (W[oe] = J % Y)
-        return te && (W = [te].concat(W)), W
+            (H[oe] = J % Y)
+        return te && (H = [te].concat(H)), H
       }
-      function H(W, X, Y, K) {
+      function W(H, X, Y, K) {
         var J, ee
         if (Y != K) ee = Y > K ? 1 : -1
         else
           for (J = ee = 0; J < Y; J++)
-            if (W[J] != X[J]) {
-              ee = W[J] > X[J] ? 1 : -1
+            if (H[J] != X[J]) {
+              ee = H[J] > X[J] ? 1 : -1
               break
             }
         return ee
       }
-      function Z(W, X, Y, K) {
-        for (var J = 0; Y--; ) (W[Y] -= J), (J = W[Y] < X[Y] ? 1 : 0), (W[Y] = J * K + W[Y] - X[Y])
-        for (; !W[0] && W.length > 1; W.splice(0, 1));
+      function Z(H, X, Y, K) {
+        for (var J = 0; Y--; ) (H[Y] -= J), (J = H[Y] < X[Y] ? 1 : 0), (H[Y] = J * K + H[Y] - X[Y])
+        for (; !H[0] && H.length > 1; H.splice(0, 1));
       }
-      return function (W, X, Y, K, J) {
+      return function (H, X, Y, K, J) {
         var ee,
           re,
           te,
@@ -17712,17 +17713,17 @@ function clone$5(a) {
           Oe,
           ye,
           xe,
-          De = W.s == X.s ? 1 : -1,
-          be = W.c,
+          De = H.s == X.s ? 1 : -1,
+          be = H.c,
           _e = X.c
         if (!be || !be[0] || !_e || !_e[0])
-          return new I(!W.s || !X.s || (be ? _e && be[0] == _e[0] : !_e) ? NaN : (be && be[0] == 0) || !_e ? De * 0 : De / 0)
+          return new I(!H.s || !X.s || (be ? _e && be[0] == _e[0] : !_e) ? NaN : (be && be[0] == 0) || !_e ? De * 0 : De / 0)
         for (
           le = new I(De),
             ue = le.c = [],
-            re = W.e - X.e,
+            re = H.e - X.e,
             De = Y + re + 1,
-            J || ((J = BASE), (re = bitFloor(W.e / LOG_BASE) - bitFloor(X.e / LOG_BASE)), (De = (De / LOG_BASE) | 0)),
+            J || ((J = BASE), (re = bitFloor(H.e / LOG_BASE) - bitFloor(X.e / LOG_BASE)), (De = (De / LOG_BASE) | 0)),
             te = 0;
           _e[te] == (be[te] || 0);
           te++
@@ -17744,13 +17745,13 @@ function clone$5(a) {
           );
           ;(xe = _e.slice()), (xe = [0].concat(xe)), (Oe = _e[0]), _e[1] >= J / 2 && Oe++
           do {
-            if (((ne = 0), (ee = H(_e, fe, ye, ce)), ee < 0)) {
+            if (((ne = 0), (ee = W(_e, fe, ye, ce)), ee < 0)) {
               if (((he = fe[0]), ye != ce && (he = he * J + (fe[1] || 0)), (ne = mathfloor(he / Oe)), ne > 1))
-                for (ne >= J && (ne = J - 1), ae = q(_e, ne, J), se = ae.length, ce = fe.length; H(ae, fe, se, ce) == 1; )
+                for (ne >= J && (ne = J - 1), ae = q(_e, ne, J), se = ae.length, ce = fe.length; W(ae, fe, se, ce) == 1; )
                   ne--, Z(ae, ye < se ? xe : _e, se, J), (se = ae.length), (ee = 1)
               else ne == 0 && (ee = ne = 1), (ae = _e.slice()), (se = ae.length)
               if ((se < ce && (ae = [0].concat(ae)), Z(fe, ae, ce, J), (ce = fe.length), ee == -1))
-                for (; H(_e, fe, ye, ce) < 1; ) ne++, Z(fe, ye < ce ? xe : _e, ce, J), (ce = fe.length)
+                for (; W(_e, fe, ye, ce) < 1; ) ne++, Z(fe, ye < ce ? xe : _e, ce, J), (ce = fe.length)
             } else ee === 0 && (ne++, (fe = [0]))
             ;(ue[te++] = ne), fe[0] ? (fe[ce++] = be[de] || 0) : ((fe = [be[de]]), (ce = 1))
           } while ((de++ < pe || fe[0] != null) && De--)
@@ -17763,52 +17764,52 @@ function clone$5(a) {
         return le
       }
     })())
-  function L(q, H, Z, W) {
+  function L(q, W, Z, H) {
     var X, Y, K, J, ee
     if ((Z == null ? (Z = f) : intCheck(Z, 0, 8), !q.c)) return q.toString()
-    if (((X = q.c[0]), (K = q.e), H == null))
-      (ee = coeffToString(q.c)), (ee = W == 1 || (W == 2 && (K <= d || K >= p)) ? toExponential(ee, K) : toFixedPoint(ee, K, '0'))
+    if (((X = q.c[0]), (K = q.e), W == null))
+      (ee = coeffToString(q.c)), (ee = H == 1 || (H == 2 && (K <= d || K >= p)) ? toExponential(ee, K) : toFixedPoint(ee, K, '0'))
     else if (
-      ((q = Q(new I(q), H, Z)), (Y = q.e), (ee = coeffToString(q.c)), (J = ee.length), W == 1 || (W == 2 && (H <= Y || Y <= d)))
+      ((q = Q(new I(q), W, Z)), (Y = q.e), (ee = coeffToString(q.c)), (J = ee.length), H == 1 || (H == 2 && (W <= Y || Y <= d)))
     ) {
-      for (; J < H; ee += '0', J++);
+      for (; J < W; ee += '0', J++);
       ee = toExponential(ee, Y)
-    } else if (((H -= K), (ee = toFixedPoint(ee, Y, '0')), Y + 1 > J)) {
-      if (--H > 0) for (ee += '.'; H--; ee += '0');
-    } else if (((H += Y - J), H > 0)) for (Y + 1 == J && (ee += '.'); H--; ee += '0');
+    } else if (((W -= K), (ee = toFixedPoint(ee, Y, '0')), Y + 1 > J)) {
+      if (--W > 0) for (ee += '.'; W--; ee += '0');
+    } else if (((W += Y - J), W > 0)) for (Y + 1 == J && (ee += '.'); W--; ee += '0');
     return q.s < 0 && X ? '-' + ee : ee
   }
-  function N(q, H) {
-    for (var Z, W = 1, X = new I(q[0]); W < q.length; W++)
-      if (((Z = new I(q[W])), Z.s)) H.call(X, Z) && (X = Z)
+  function N(q, W) {
+    for (var Z, H = 1, X = new I(q[0]); H < q.length; H++)
+      if (((Z = new I(q[H])), Z.s)) W.call(X, Z) && (X = Z)
       else {
         X = Z
         break
       }
     return X
   }
-  function V(q, H, Z) {
-    for (var W = 1, X = H.length; !H[--X]; H.pop());
-    for (X = H[0]; X >= 10; X /= 10, W++);
-    return (Z = W + Z * LOG_BASE - 1) > g ? (q.c = q.e = null) : Z < v ? (q.c = [(q.e = 0)]) : ((q.e = Z), (q.c = H)), q
+  function V(q, W, Z) {
+    for (var H = 1, X = W.length; !W[--X]; W.pop());
+    for (X = W[0]; X >= 10; X /= 10, H++);
+    return (Z = H + Z * LOG_BASE - 1) > g ? (q.c = q.e = null) : Z < v ? (q.c = [(q.e = 0)]) : ((q.e = Z), (q.c = W)), q
   }
   o = (function () {
     var q = /^(-?)0([xbo])(?=\w[\w.]*$)/i,
-      H = /^([^.]+)\.$/,
+      W = /^([^.]+)\.$/,
       Z = /^\.([^.]+)$/,
-      W = /^-?(Infinity|NaN)$/,
+      H = /^-?(Infinity|NaN)$/,
       X = /^\s*\+(?=[\w.])|^\s+|\s+$/g
     return function (Y, K, J, ee) {
       var re,
         te = J ? K : K.replace(X, '')
-      if (W.test(te)) Y.s = isNaN(te) ? null : te < 0 ? -1 : 1
+      if (H.test(te)) Y.s = isNaN(te) ? null : te < 0 ? -1 : 1
       else {
         if (
           !J &&
           ((te = te.replace(q, function (oe, ne, ae) {
             return (re = (ae = ae.toLowerCase()) == 'x' ? 16 : ae == 'b' ? 2 : 8), !ee || ee == re ? ne : oe
           })),
-          ee && ((re = ee), (te = te.replace(H, '$1').replace(Z, '0.$1'))),
+          ee && ((re = ee), (te = te.replace(W, '$1').replace(Z, '0.$1'))),
           K != te)
         )
           return new I(te, re)
@@ -17818,7 +17819,7 @@ function clone$5(a) {
       Y.c = Y.e = null
     }
   })()
-  function Q(q, H, Z, W) {
+  function Q(q, W, Z, H) {
     var X,
       Y,
       K,
@@ -17831,9 +17832,9 @@ function clone$5(a) {
     if (oe) {
       e: {
         for (X = 1, J = oe[0]; J >= 10; J /= 10, X++);
-        if (((Y = H - X), Y < 0)) (Y += LOG_BASE), (K = H), (ee = oe[(re = 0)]), (te = (ee / ne[X - K - 1]) % 10 | 0)
+        if (((Y = W - X), Y < 0)) (Y += LOG_BASE), (K = W), (ee = oe[(re = 0)]), (te = (ee / ne[X - K - 1]) % 10 | 0)
         else if (((re = mathceil((Y + 1) / LOG_BASE)), re >= oe.length))
-          if (W) {
+          if (H) {
             for (; oe.length <= re; oe.push(0));
             ;(ee = te = 0), (X = 1), (Y %= LOG_BASE), (K = Y - LOG_BASE + 1)
           } else break e
@@ -17842,28 +17843,28 @@ function clone$5(a) {
           ;(Y %= LOG_BASE), (K = Y - LOG_BASE + X), (te = K < 0 ? 0 : (ee / ne[X - K - 1]) % 10 | 0)
         }
         if (
-          ((W = W || H < 0 || oe[re + 1] != null || (K < 0 ? ee : ee % ne[X - K - 1])),
-          (W =
+          ((H = H || W < 0 || oe[re + 1] != null || (K < 0 ? ee : ee % ne[X - K - 1])),
+          (H =
             Z < 4
-              ? (te || W) && (Z == 0 || Z == (q.s < 0 ? 3 : 2))
+              ? (te || H) && (Z == 0 || Z == (q.s < 0 ? 3 : 2))
               : te > 5 ||
                 (te == 5 &&
                   (Z == 4 ||
-                    W ||
+                    H ||
                     (Z == 6 && (Y > 0 ? (K > 0 ? ee / ne[X - K] : 0) : oe[re - 1]) % 10 & 1) ||
                     Z == (q.s < 0 ? 8 : 7)))),
-          H < 1 || !oe[0])
+          W < 1 || !oe[0])
         )
           return (
             (oe.length = 0),
-            W ? ((H -= q.e + 1), (oe[0] = ne[(LOG_BASE - (H % LOG_BASE)) % LOG_BASE]), (q.e = -H || 0)) : (oe[0] = q.e = 0),
+            H ? ((W -= q.e + 1), (oe[0] = ne[(LOG_BASE - (W % LOG_BASE)) % LOG_BASE]), (q.e = -W || 0)) : (oe[0] = q.e = 0),
             q
           )
         if (
           (Y == 0
             ? ((oe.length = re), (J = 1), re--)
             : ((oe.length = re + 1), (J = ne[LOG_BASE - Y]), (oe[re] = K > 0 ? mathfloor((ee / ne[X - K]) % ne[K]) * J : 0)),
-          W)
+          H)
         )
           for (;;)
             if (re == 0) {
@@ -17882,11 +17883,11 @@ function clone$5(a) {
     return q
   }
   function G(q) {
-    var H,
+    var W,
       Z = q.e
     return Z === null
       ? q.toString()
-      : ((H = coeffToString(q.c)), (H = Z <= d || Z >= p ? toExponential(H, Z) : toFixedPoint(H, Z, '0')), q.s < 0 ? '-' + H : H)
+      : ((W = coeffToString(q.c)), (W = Z <= d || Z >= p ? toExponential(W, Z) : toFixedPoint(W, Z, '0')), q.s < 0 ? '-' + W : W)
   }
   return (
     (s.absoluteValue = s.abs =
@@ -17894,32 +17895,32 @@ function clone$5(a) {
         var q = new I(this)
         return q.s < 0 && (q.s = 1), q
       }),
-    (s.comparedTo = function (q, H) {
-      return compare$2(this, new I(q, H))
+    (s.comparedTo = function (q, W) {
+      return compare$2(this, new I(q, W))
     }),
     (s.decimalPlaces = s.dp =
-      function (q, H) {
+      function (q, W) {
         var Z,
-          W,
+          H,
           X,
           Y = this
-        if (q != null) return intCheck(q, 0, MAX), H == null ? (H = f) : intCheck(H, 0, 8), Q(new I(Y), q + Y.e + 1, H)
+        if (q != null) return intCheck(q, 0, MAX), W == null ? (W = f) : intCheck(W, 0, 8), Q(new I(Y), q + Y.e + 1, W)
         if (!(Z = Y.c)) return null
-        if (((W = ((X = Z.length - 1) - bitFloor(this.e / LOG_BASE)) * LOG_BASE), (X = Z[X]))) for (; X % 10 == 0; X /= 10, W--);
-        return W < 0 && (W = 0), W
+        if (((H = ((X = Z.length - 1) - bitFloor(this.e / LOG_BASE)) * LOG_BASE), (X = Z[X]))) for (; X % 10 == 0; X /= 10, H--);
+        return H < 0 && (H = 0), H
       }),
     (s.dividedBy = s.div =
-      function (q, H) {
-        return r(this, new I(q, H), u, f)
+      function (q, W) {
+        return r(this, new I(q, W), u, f)
       }),
     (s.dividedToIntegerBy = s.idiv =
-      function (q, H) {
-        return r(this, new I(q, H), 0, 1)
+      function (q, W) {
+        return r(this, new I(q, W), 0, 1)
       }),
     (s.exponentiatedBy = s.pow =
-      function (q, H) {
+      function (q, W) {
         var Z,
-          W,
+          H,
           X,
           Y,
           K,
@@ -17930,14 +17931,14 @@ function clone$5(a) {
           oe = this
         if (((q = new I(q)), q.c && !q.isInteger())) throw Error(bignumberError + 'Exponent not an integer: ' + G(q))
         if (
-          (H != null && (H = new I(H)),
+          (W != null && (W = new I(W)),
           (J = q.e > 14),
           !oe.c || !oe.c[0] || (oe.c[0] == 1 && !oe.e && oe.c.length == 1) || !q.c || !q.c[0])
         )
-          return (te = new I(Math.pow(+G(oe), J ? q.s * (2 - isOdd(q)) : +G(q)))), H ? te.mod(H) : te
-        if (((ee = q.s < 0), H)) {
-          if (H.c ? !H.c[0] : !H.s) return new I(NaN)
-          ;(W = !ee && oe.isInteger() && H.isInteger()), W && (oe = oe.mod(H))
+          return (te = new I(Math.pow(+G(oe), J ? q.s * (2 - isOdd(q)) : +G(q)))), W ? te.mod(W) : te
+        if (((ee = q.s < 0), W)) {
+          if (W.c ? !W.c[0] : !W.s) return new I(NaN)
+          ;(H = !ee && oe.isInteger() && W.isInteger()), H && (oe = oe.mod(W))
         } else {
           if (
             q.e > 9 &&
@@ -17955,7 +17956,7 @@ function clone$5(a) {
         ) {
           if (re) {
             if (((te = te.times(oe)), !te.c)) break
-            Y ? te.c.length > Y && (te.c.length = Y) : W && (te = te.mod(H))
+            Y ? te.c.length > Y && (te.c.length = Y) : H && (te = te.mod(W))
           }
           if (X) {
             if (((X = mathfloor(X / 2)), X === 0)) break
@@ -17965,39 +17966,39 @@ function clone$5(a) {
             if (((X = +G(q)), X === 0)) break
             re = X % 2
           }
-          ;(oe = oe.times(oe)), Y ? oe.c && oe.c.length > Y && (oe.c.length = Y) : W && (oe = oe.mod(H))
+          ;(oe = oe.times(oe)), Y ? oe.c && oe.c.length > Y && (oe.c.length = Y) : H && (oe = oe.mod(W))
         }
-        return W ? te : (ee && (te = l.div(te)), H ? te.mod(H) : Y ? Q(te, A, f, K) : te)
+        return H ? te : (ee && (te = l.div(te)), W ? te.mod(W) : Y ? Q(te, A, f, K) : te)
       }),
     (s.integerValue = function (q) {
-      var H = new I(this)
-      return q == null ? (q = f) : intCheck(q, 0, 8), Q(H, H.e + 1, q)
+      var W = new I(this)
+      return q == null ? (q = f) : intCheck(q, 0, 8), Q(W, W.e + 1, q)
     }),
     (s.isEqualTo = s.eq =
-      function (q, H) {
-        return compare$2(this, new I(q, H)) === 0
+      function (q, W) {
+        return compare$2(this, new I(q, W)) === 0
       }),
     (s.isFinite = function () {
       return !!this.c
     }),
     (s.isGreaterThan = s.gt =
-      function (q, H) {
-        return compare$2(this, new I(q, H)) > 0
+      function (q, W) {
+        return compare$2(this, new I(q, W)) > 0
       }),
     (s.isGreaterThanOrEqualTo = s.gte =
-      function (q, H) {
-        return (H = compare$2(this, new I(q, H))) === 1 || H === 0
+      function (q, W) {
+        return (W = compare$2(this, new I(q, W))) === 1 || W === 0
       }),
     (s.isInteger = function () {
       return !!this.c && bitFloor(this.e / LOG_BASE) > this.c.length - 2
     }),
     (s.isLessThan = s.lt =
-      function (q, H) {
-        return compare$2(this, new I(q, H)) < 0
+      function (q, W) {
+        return compare$2(this, new I(q, W)) < 0
       }),
     (s.isLessThanOrEqualTo = s.lte =
-      function (q, H) {
-        return (H = compare$2(this, new I(q, H))) === -1 || H === 0
+      function (q, W) {
+        return (W = compare$2(this, new I(q, W))) === -1 || W === 0
       }),
     (s.isNaN = function () {
       return !this.s
@@ -18011,65 +18012,65 @@ function clone$5(a) {
     (s.isZero = function () {
       return !!this.c && this.c[0] == 0
     }),
-    (s.minus = function (q, H) {
+    (s.minus = function (q, W) {
       var Z,
-        W,
+        H,
         X,
         Y,
         K = this,
         J = K.s
-      if (((q = new I(q, H)), (H = q.s), !J || !H)) return new I(NaN)
-      if (J != H) return (q.s = -H), K.plus(q)
+      if (((q = new I(q, W)), (W = q.s), !J || !W)) return new I(NaN)
+      if (J != W) return (q.s = -W), K.plus(q)
       var ee = K.e / LOG_BASE,
         re = q.e / LOG_BASE,
         te = K.c,
         oe = q.c
       if (!ee || !re) {
-        if (!te || !oe) return te ? ((q.s = -H), q) : new I(oe ? K : NaN)
-        if (!te[0] || !oe[0]) return oe[0] ? ((q.s = -H), q) : new I(te[0] ? K : f == 3 ? -0 : 0)
+        if (!te || !oe) return te ? ((q.s = -W), q) : new I(oe ? K : NaN)
+        if (!te[0] || !oe[0]) return oe[0] ? ((q.s = -W), q) : new I(te[0] ? K : f == 3 ? -0 : 0)
       }
       if (((ee = bitFloor(ee)), (re = bitFloor(re)), (te = te.slice()), (J = ee - re))) {
-        for ((Y = J < 0) ? ((J = -J), (X = te)) : ((re = ee), (X = oe)), X.reverse(), H = J; H--; X.push(0));
+        for ((Y = J < 0) ? ((J = -J), (X = te)) : ((re = ee), (X = oe)), X.reverse(), W = J; W--; X.push(0));
         X.reverse()
       } else
-        for (W = (Y = (J = te.length) < (H = oe.length)) ? J : H, J = H = 0; H < W; H++)
-          if (te[H] != oe[H]) {
-            Y = te[H] < oe[H]
+        for (H = (Y = (J = te.length) < (W = oe.length)) ? J : W, J = W = 0; W < H; W++)
+          if (te[W] != oe[W]) {
+            Y = te[W] < oe[W]
             break
           }
-      if ((Y && ((X = te), (te = oe), (oe = X), (q.s = -q.s)), (H = (W = oe.length) - (Z = te.length)), H > 0))
-        for (; H--; te[Z++] = 0);
-      for (H = BASE - 1; W > J; ) {
-        if (te[--W] < oe[W]) {
-          for (Z = W; Z && !te[--Z]; te[Z] = H);
-          --te[Z], (te[W] += BASE)
+      if ((Y && ((X = te), (te = oe), (oe = X), (q.s = -q.s)), (W = (H = oe.length) - (Z = te.length)), W > 0))
+        for (; W--; te[Z++] = 0);
+      for (W = BASE - 1; H > J; ) {
+        if (te[--H] < oe[H]) {
+          for (Z = H; Z && !te[--Z]; te[Z] = W);
+          --te[Z], (te[H] += BASE)
         }
-        te[W] -= oe[W]
+        te[H] -= oe[H]
       }
       for (; te[0] == 0; te.splice(0, 1), --re);
       return te[0] ? V(q, te, re) : ((q.s = f == 3 ? -1 : 1), (q.c = [(q.e = 0)]), q)
     }),
     (s.modulo = s.mod =
-      function (q, H) {
+      function (q, W) {
         var Z,
-          W,
+          H,
           X = this
         return (
-          (q = new I(q, H)),
+          (q = new I(q, W)),
           !X.c || !q.s || (q.c && !q.c[0])
             ? new I(NaN)
             : !q.c || (X.c && !X.c[0])
               ? new I(X)
-              : (b == 9 ? ((W = q.s), (q.s = 1), (Z = r(X, q, 0, 3)), (q.s = W), (Z.s *= W)) : (Z = r(X, q, 0, b)),
+              : (b == 9 ? ((H = q.s), (q.s = 1), (Z = r(X, q, 0, 3)), (q.s = H), (Z.s *= H)) : (Z = r(X, q, 0, b)),
                 (q = X.minus(Z.times(q))),
                 !q.c[0] && b == 1 && (q.s = X.s),
                 q)
         )
       }),
     (s.multipliedBy = s.times =
-      function (q, H) {
+      function (q, W) {
         var Z,
-          W,
+          H,
           X,
           Y,
           K,
@@ -18085,7 +18086,7 @@ function clone$5(a) {
           ue,
           fe = this,
           ce = fe.c,
-          he = (q = new I(q, H)).c
+          he = (q = new I(q, W)).c
         if (!ce || !he || !ce[0] || !he[0])
           return (
             !fe.s || !q.s || (ce && !ce[0] && !he) || (he && !he[0] && !ce)
@@ -18094,7 +18095,7 @@ function clone$5(a) {
             q
           )
         for (
-          W = bitFloor(fe.e / LOG_BASE) + bitFloor(q.e / LOG_BASE),
+          H = bitFloor(fe.e / LOG_BASE) + bitFloor(q.e / LOG_BASE),
             q.s *= fe.s,
             ee = ce.length,
             oe = he.length,
@@ -18114,47 +18115,47 @@ function clone$5(a) {
               (se[Y--] = re % le)
           se[Y] = Z
         }
-        return Z ? ++W : se.splice(0, 1), V(q, se, W)
+        return Z ? ++H : se.splice(0, 1), V(q, se, H)
       }),
     (s.negated = function () {
       var q = new I(this)
       return (q.s = -q.s || null), q
     }),
-    (s.plus = function (q, H) {
+    (s.plus = function (q, W) {
       var Z,
-        W = this,
-        X = W.s
-      if (((q = new I(q, H)), (H = q.s), !X || !H)) return new I(NaN)
-      if (X != H) return (q.s = -H), W.minus(q)
-      var Y = W.e / LOG_BASE,
+        H = this,
+        X = H.s
+      if (((q = new I(q, W)), (W = q.s), !X || !W)) return new I(NaN)
+      if (X != W) return (q.s = -W), H.minus(q)
+      var Y = H.e / LOG_BASE,
         K = q.e / LOG_BASE,
-        J = W.c,
+        J = H.c,
         ee = q.c
       if (!Y || !K) {
         if (!J || !ee) return new I(X / 0)
-        if (!J[0] || !ee[0]) return ee[0] ? q : new I(J[0] ? W : X * 0)
+        if (!J[0] || !ee[0]) return ee[0] ? q : new I(J[0] ? H : X * 0)
       }
       if (((Y = bitFloor(Y)), (K = bitFloor(K)), (J = J.slice()), (X = Y - K))) {
         for (X > 0 ? ((K = Y), (Z = ee)) : ((X = -X), (Z = J)), Z.reverse(); X--; Z.push(0));
         Z.reverse()
       }
-      for (X = J.length, H = ee.length, X - H < 0 && ((Z = ee), (ee = J), (J = Z), (H = X)), X = 0; H; )
-        (X = ((J[--H] = J[H] + ee[H] + X) / BASE) | 0), (J[H] = BASE === J[H] ? 0 : J[H] % BASE)
+      for (X = J.length, W = ee.length, X - W < 0 && ((Z = ee), (ee = J), (J = Z), (W = X)), X = 0; W; )
+        (X = ((J[--W] = J[W] + ee[W] + X) / BASE) | 0), (J[W] = BASE === J[W] ? 0 : J[W] % BASE)
       return X && ((J = [X].concat(J)), ++K), V(q, J, K)
     }),
     (s.precision = s.sd =
-      function (q, H) {
+      function (q, W) {
         var Z,
-          W,
+          H,
           X,
           Y = this
-        if (q != null && q !== !!q) return intCheck(q, 1, MAX), H == null ? (H = f) : intCheck(H, 0, 8), Q(new I(Y), q, H)
+        if (q != null && q !== !!q) return intCheck(q, 1, MAX), W == null ? (W = f) : intCheck(W, 0, 8), Q(new I(Y), q, W)
         if (!(Z = Y.c)) return null
-        if (((X = Z.length - 1), (W = X * LOG_BASE + 1), (X = Z[X]))) {
-          for (; X % 10 == 0; X /= 10, W--);
-          for (X = Z[0]; X >= 10; X /= 10, W++);
+        if (((X = Z.length - 1), (H = X * LOG_BASE + 1), (X = Z[X]))) {
+          for (; X % 10 == 0; X /= 10, H--);
+          for (X = Z[0]; X >= 10; X /= 10, H++);
         }
-        return q && Y.e + 1 > W && (W = Y.e + 1), W
+        return q && Y.e + 1 > H && (H = Y.e + 1), H
       }),
     (s.shiftedBy = function (q) {
       return intCheck(q, -MAX_SAFE_INTEGER$1, MAX_SAFE_INTEGER$1), this.times('1e' + q)
@@ -18162,9 +18163,9 @@ function clone$5(a) {
     (s.squareRoot = s.sqrt =
       function () {
         var q,
-          H,
-          Z,
           W,
+          Z,
+          H,
           X,
           Y = this,
           K = Y.c,
@@ -18176,12 +18177,12 @@ function clone$5(a) {
         if (
           ((J = Math.sqrt(+G(Y))),
           J == 0 || J == 1 / 0
-            ? ((H = coeffToString(K)),
-              (H.length + ee) % 2 == 0 && (H += '0'),
-              (J = Math.sqrt(+H)),
+            ? ((W = coeffToString(K)),
+              (W.length + ee) % 2 == 0 && (W += '0'),
+              (J = Math.sqrt(+W)),
               (ee = bitFloor((ee + 1) / 2) - (ee < 0 || ee % 2)),
-              J == 1 / 0 ? (H = '5e' + ee) : ((H = J.toExponential()), (H = H.slice(0, H.indexOf('e') + 1) + ee)),
-              (Z = new I(H)))
+              J == 1 / 0 ? (W = '5e' + ee) : ((W = J.toExponential()), (W = W.slice(0, W.indexOf('e') + 1) + ee)),
+              (Z = new I(W)))
             : (Z = new I(J + '')),
           Z.c[0])
         ) {
@@ -18189,40 +18190,40 @@ function clone$5(a) {
             if (
               ((X = Z),
               (Z = te.times(X.plus(r(Y, X, re, 1)))),
-              coeffToString(X.c).slice(0, J) === (H = coeffToString(Z.c)).slice(0, J))
+              coeffToString(X.c).slice(0, J) === (W = coeffToString(Z.c)).slice(0, J))
             )
-              if ((Z.e < ee && --J, (H = H.slice(J - 3, J + 1)), H == '9999' || (!W && H == '4999'))) {
-                if (!W && (Q(X, X.e + u + 2, 0), X.times(X).eq(Y))) {
+              if ((Z.e < ee && --J, (W = W.slice(J - 3, J + 1)), W == '9999' || (!H && W == '4999'))) {
+                if (!H && (Q(X, X.e + u + 2, 0), X.times(X).eq(Y))) {
                   Z = X
                   break
                 }
-                ;(re += 4), (J += 4), (W = 1)
+                ;(re += 4), (J += 4), (H = 1)
               } else {
-                ;(!+H || (!+H.slice(1) && H.charAt(0) == '5')) && (Q(Z, Z.e + u + 2, 1), (q = !Z.times(Z).eq(Y)))
+                ;(!+W || (!+W.slice(1) && W.charAt(0) == '5')) && (Q(Z, Z.e + u + 2, 1), (q = !Z.times(Z).eq(Y)))
                 break
               }
         }
         return Q(Z, Z.e + u + 1, f, q)
       }),
-    (s.toExponential = function (q, H) {
-      return q != null && (intCheck(q, 0, MAX), q++), L(this, q, H, 1)
+    (s.toExponential = function (q, W) {
+      return q != null && (intCheck(q, 0, MAX), q++), L(this, q, W, 1)
     }),
-    (s.toFixed = function (q, H) {
-      return q != null && (intCheck(q, 0, MAX), (q = q + this.e + 1)), L(this, q, H)
+    (s.toFixed = function (q, W) {
+      return q != null && (intCheck(q, 0, MAX), (q = q + this.e + 1)), L(this, q, W)
     }),
-    (s.toFormat = function (q, H, Z) {
-      var W,
+    (s.toFormat = function (q, W, Z) {
+      var H,
         X = this
       if (Z == null)
-        q != null && H && typeof H == 'object'
-          ? ((Z = H), (H = null))
+        q != null && W && typeof W == 'object'
+          ? ((Z = W), (W = null))
           : q && typeof q == 'object'
-            ? ((Z = q), (q = H = null))
+            ? ((Z = q), (q = W = null))
             : (Z = M)
       else if (typeof Z != 'object') throw Error(bignumberError + 'Argument not an object: ' + Z)
-      if (((W = X.toFixed(q, H)), X.c)) {
+      if (((H = X.toFixed(q, W)), X.c)) {
         var Y,
-          K = W.split('.'),
+          K = H.split('.'),
           J = +Z.groupSize,
           ee = +Z.secondaryGroupSize,
           re = Z.groupSeparator || '',
@@ -18235,7 +18236,7 @@ function clone$5(a) {
           for (Y = se % J || J, te = ae.substr(0, Y); Y < se; Y += J) te += re + ae.substr(Y, J)
           ee > 0 && (te += re + ae.slice(Y)), ne && (te = '-' + te)
         }
-        W = oe
+        H = oe
           ? te +
             (Z.decimalSeparator || '') +
             ((ee = +Z.fractionGroupSize)
@@ -18243,12 +18244,12 @@ function clone$5(a) {
               : oe)
           : te
       }
-      return (Z.prefix || '') + W + (Z.suffix || '')
+      return (Z.prefix || '') + H + (Z.suffix || '')
     }),
     (s.toFraction = function (q) {
-      var H,
+      var W,
         Z,
-        W,
+        H,
         X,
         Y,
         K,
@@ -18264,33 +18265,33 @@ function clone$5(a) {
         throw Error(bignumberError + 'Argument ' + (J.isInteger() ? 'out of range: ' : 'not an integer: ') + G(J))
       if (!se) return new I(ae)
       for (
-        H = new I(l),
+        W = new I(l),
           re = Z = new I(l),
-          W = ee = new I(l),
+          H = ee = new I(l),
           ne = coeffToString(se),
-          Y = H.e = ne.length - ae.e - 1,
-          H.c[0] = POWS_TEN[(K = Y % LOG_BASE) < 0 ? LOG_BASE + K : K],
-          q = !q || J.comparedTo(H) > 0 ? (Y > 0 ? H : re) : J,
+          Y = W.e = ne.length - ae.e - 1,
+          W.c[0] = POWS_TEN[(K = Y % LOG_BASE) < 0 ? LOG_BASE + K : K],
+          q = !q || J.comparedTo(W) > 0 ? (Y > 0 ? W : re) : J,
           K = g,
           g = 1 / 0,
           J = new I(ne),
           ee.c[0] = 0;
-        (te = r(J, H, 0, 1)), (X = Z.plus(te.times(W))), X.comparedTo(q) != 1;
+        (te = r(J, W, 0, 1)), (X = Z.plus(te.times(H))), X.comparedTo(q) != 1;
 
       )
-        (Z = W), (W = X), (re = ee.plus(te.times((X = re)))), (ee = X), (H = J.minus(te.times((X = H)))), (J = X)
+        (Z = H), (H = X), (re = ee.plus(te.times((X = re)))), (ee = X), (W = J.minus(te.times((X = W)))), (J = X)
       return (
-        (X = r(q.minus(Z), W, 0, 1)),
+        (X = r(q.minus(Z), H, 0, 1)),
         (ee = ee.plus(X.times(re))),
-        (Z = Z.plus(X.times(W))),
+        (Z = Z.plus(X.times(H))),
         (ee.s = re.s = ae.s),
         (Y = Y * 2),
         (oe =
-          r(re, W, Y, f)
+          r(re, H, Y, f)
             .minus(ae)
             .abs()
             .comparedTo(r(ee, Z, Y, f).minus(ae).abs()) < 1
-            ? [re, W]
+            ? [re, H]
             : [ee, Z]),
         (g = K),
         oe
@@ -18299,26 +18300,26 @@ function clone$5(a) {
     (s.toNumber = function () {
       return +G(this)
     }),
-    (s.toPrecision = function (q, H) {
-      return q != null && intCheck(q, 1, MAX), L(this, q, H, 2)
+    (s.toPrecision = function (q, W) {
+      return q != null && intCheck(q, 1, MAX), L(this, q, W, 2)
     }),
     (s.toString = function (q) {
-      var H,
+      var W,
         Z = this,
-        W = Z.s,
+        H = Z.s,
         X = Z.e
       return (
         X === null
-          ? W
-            ? ((H = 'Infinity'), W < 0 && (H = '-' + H))
-            : (H = 'NaN')
+          ? H
+            ? ((W = 'Infinity'), H < 0 && (W = '-' + W))
+            : (W = 'NaN')
           : (q == null
-              ? (H = X <= d || X >= p ? toExponential(coeffToString(Z.c), X) : toFixedPoint(coeffToString(Z.c), X, '0'))
+              ? (W = X <= d || X >= p ? toExponential(coeffToString(Z.c), X) : toFixedPoint(coeffToString(Z.c), X, '0'))
               : q === 10 && R
-                ? ((Z = Q(new I(Z), u + X + 1, f)), (H = toFixedPoint(coeffToString(Z.c), Z.e, '0')))
-                : (intCheck(q, 2, _.length, 'Base'), (H = n(toFixedPoint(coeffToString(Z.c), X, '0'), 10, q, W, !0))),
-            W < 0 && Z.c[0] && (H = '-' + H)),
-        H
+                ? ((Z = Q(new I(Z), u + X + 1, f)), (W = toFixedPoint(coeffToString(Z.c), Z.e, '0')))
+                : (intCheck(q, 2, _.length, 'Base'), (W = n(toFixedPoint(coeffToString(Z.c), X, '0'), 10, q, H, !0))),
+            H < 0 && Z.c[0] && (W = '-' + W)),
+        W
       )
     }),
     (s.valueOf = s.toJSON =
@@ -18595,10 +18596,10 @@ var utilInspect = require$$0,
     if (!isDate(r) && !isRegExp$2(r)) {
       var G = arrObjKeys(r, $),
         q = gPO ? gPO(r) === Object.prototype : r instanceof Object || r.constructor === Object,
-        H = r instanceof Object ? '' : 'null prototype',
-        Z = !q && toStringTag && Object(r) === r && toStringTag in r ? $slice.call(toStr$1(r), 8, -1) : H ? 'Object' : '',
-        W = q || typeof r.constructor != 'function' ? '' : r.constructor.name ? r.constructor.name + ' ' : '',
-        X = W + (Z || H ? '[' + $join.call($concat$1.call([], Z || [], H || []), ': ') + '] ' : '')
+        W = r instanceof Object ? '' : 'null prototype',
+        Z = !q && toStringTag && Object(r) === r && toStringTag in r ? $slice.call(toStr$1(r), 8, -1) : W ? 'Object' : '',
+        H = q || typeof r.constructor != 'function' ? '' : r.constructor.name ? r.constructor.name + ' ' : '',
+        X = H + (Z || W ? '[' + $join.call($concat$1.call([], Z || [], W || []), ': ') + '] ' : '')
       return G.length === 0 ? X + '{}' : g ? X + '{' + indentedJoin(G, g) + '}' : X + '{ ' + $join.call(G, ', ') + ' }'
     }
     return String(r)
@@ -19719,15 +19720,15 @@ var GetIntrinsic$2 = getIntrinsic,
       }
       return [M(n) + '=' + M(String(L))]
     }
-    var H = []
-    if (typeof L == 'undefined') return H
+    var W = []
+    if (typeof L == 'undefined') return W
     var Z
     if (o === 'comma' && isArray$3(L))
       _ && p && (L = utils$1.maybeMap(L, p)), (Z = [{ value: L.length > 0 ? L.join(',') || null : void 0 }])
     else if (isArray$3(v)) Z = v
     else {
-      var W = Object.keys(L)
-      Z = g ? W.sort(g) : W
+      var H = Object.keys(L)
+      Z = g ? H.sort(g) : H
     }
     var X = d ? n.replace(/\./g, '%2E') : n,
       Y = s && isArray$3(L) && L.length === 1 ? X + '[]' : X
@@ -19741,10 +19742,10 @@ var GetIntrinsic$2 = getIntrinsic,
         I.set(r, V)
         var oe = getSideChannel()
         oe.set(sentinel, I),
-          pushToArray(H, a(ee, te, o, s, l, u, f, d, o === 'comma' && _ && isArray$3(L) ? null : p, v, g, $, b, A, M, _, R, oe))
+          pushToArray(W, a(ee, te, o, s, l, u, f, d, o === 'comma' && _ && isArray$3(L) ? null : p, v, g, $, b, A, M, _, R, oe))
       }
     }
-    return H
+    return W
   },
   normalizeStringifyOptions = function (r) {
     if (!r) return defaults$4
@@ -20158,9 +20159,9 @@ var PatchFlags = ((a) => (
   a
 ))(PatchFlags || {})
 const _hoisted_1$x = { class: 'widget-title' },
-  _hoisted_2$n = { key: 0, class: 'widget-item' }
+  _hoisted_2$m = { key: 0, class: 'widget-item' }
 function cloneWidget(a) {
-  const r = guid$1()
+  const r = guid$1(8)
   return (
     (a = cloneDeep({ ...a, key: r, model: `${a.type}_${r}` })),
     a.type === 'grid' &&
@@ -20170,7 +20171,7 @@ function cloneWidget(a) {
     a
   )
 }
-var _sfc_main$M = require$$0$1.defineComponent({
+var _sfc_main$N = require$$0$1.defineComponent({
   __name: 'ComponentGroup',
   props: { fields: {}, title: {}, list: {} },
   setup(a) {
@@ -20195,7 +20196,7 @@ var _sfc_main$M = require$$0$1.defineComponent({
               item: require$$0$1.withCtx(({ element: o }) => [
                 r.fields.includes(o.type)
                   ? (require$$0$1.openBlock(),
-                    require$$0$1.createElementBlock('li', _hoisted_2$n, [
+                    require$$0$1.createElementBlock('li', _hoisted_2$m, [
                       require$$0$1.createElementVNode('i', { class: require$$0$1.normalizeClass('custom:' + o.type) }, null, 2),
                       require$$0$1.createElementVNode('span', null, require$$0$1.toDisplayString(o.label), 1),
                     ]))
@@ -20219,7 +20220,7 @@ function copy$2(a) {
   const r = document.createElement('textarea')
   ;(r.value = a), document.body.appendChild(r), r.select(), document.execCommand('copy'), document.body.removeChild(r)
 }
-var _sfc_main$L = require$$0$1.defineComponent({
+var _sfc_main$M = require$$0$1.defineComponent({
     name: 'SvgIcon',
     props: { iconClass: { type: String, required: !0 }, className: { type: String, default: '' } },
     setup(a) {
@@ -20267,8 +20268,8 @@ function _sfc_render$g(a, r, n, o, s, l) {
         ['class']
       ))
 }
-var SvgIcon = _export_sfc(_sfc_main$L, [['render', _sfc_render$g]]),
-  _sfc_main$K = require$$0$1.defineComponent({
+var SvgIcon = _export_sfc(_sfc_main$M, [['render', _sfc_render$g]]),
+  _sfc_main$L = require$$0$1.defineComponent({
     name: 'CustomHeader',
     components: { SvgIcon },
     emits: ['uploadJson', 'clearable', 'preview', 'generateJson', 'generateCode'],
@@ -20342,58 +20343,8 @@ function _sfc_render$f(a, r, n, o, s, l) {
     )
   )
 }
-var customHeaderRef = _export_sfc(_sfc_main$K, [['render', _sfc_render$f]])
-let getRandomValues
-const rnds8 = new Uint8Array(16)
-function rng() {
-  if (
-    !getRandomValues &&
-    ((getRandomValues = typeof crypto != 'undefined' && crypto.getRandomValues && crypto.getRandomValues.bind(crypto)),
-    !getRandomValues)
-  )
-    throw new Error('crypto.getRandomValues() not supported. See https://github.com/uuidjs/uuid#getrandomvalues-not-supported')
-  return getRandomValues(rnds8)
-}
-const byteToHex = []
-for (let a = 0; a < 256; ++a) byteToHex.push((a + 256).toString(16).slice(1))
-function unsafeStringify(a, r = 0) {
-  return (
-    byteToHex[a[r + 0]] +
-    byteToHex[a[r + 1]] +
-    byteToHex[a[r + 2]] +
-    byteToHex[a[r + 3]] +
-    '-' +
-    byteToHex[a[r + 4]] +
-    byteToHex[a[r + 5]] +
-    '-' +
-    byteToHex[a[r + 6]] +
-    byteToHex[a[r + 7]] +
-    '-' +
-    byteToHex[a[r + 8]] +
-    byteToHex[a[r + 9]] +
-    '-' +
-    byteToHex[a[r + 10]] +
-    byteToHex[a[r + 11]] +
-    byteToHex[a[r + 12]] +
-    byteToHex[a[r + 13]] +
-    byteToHex[a[r + 14]] +
-    byteToHex[a[r + 15]]
-  ).toLowerCase()
-}
-const randomUUID = typeof crypto != 'undefined' && crypto.randomUUID && crypto.randomUUID.bind(crypto)
-var native = { randomUUID }
-function v4(a, r, n) {
-  if (native.randomUUID && !r && !a) return native.randomUUID()
-  a = a || {}
-  const o = a.random || (a.rng || rng)()
-  if (((o[6] = (o[6] & 15) | 64), (o[8] = (o[8] & 63) | 128), r)) {
-    n = n || 0
-    for (let s = 0; s < 16; ++s) r[n + s] = o[s]
-    return r
-  }
-  return unsafeStringify(o)
-}
-var wangEditor = { exports: {} }
+var customHeaderRef = _export_sfc(_sfc_main$L, [['render', _sfc_render$f]]),
+  wangEditor = { exports: {} }
 ;(function (a, r) {
   ;(function (o, s) {
     a.exports = s()
@@ -20516,10 +20467,10 @@ var wangEditor = { exports: {} }
             return q
           }),
           s.d(o, '__makeTemplateObject', function () {
-            return H
+            return W
           }),
           s.d(o, '__importStar', function () {
-            return W
+            return H
           }),
           s.d(o, '__importDefault', function () {
             return X
@@ -20877,7 +20828,7 @@ PERFORMANCE OF THIS SOFTWARE.
             }, ae)
           }
         }
-        function H(J, ee) {
+        function W(J, ee) {
           return Object.defineProperty ? Object.defineProperty(J, 'raw', { value: ee }) : (J.raw = ee), J
         }
         var Z = Object.create
@@ -20887,7 +20838,7 @@ PERFORMANCE OF THIS SOFTWARE.
           : function (J, ee) {
               J.default = ee
             }
-        function W(J) {
+        function H(J) {
           if (J && J.__esModule) return J
           var ee = {}
           if (J != null) for (var re in J) re !== 'default' && Object.prototype.hasOwnProperty.call(J, re) && A(ee, J, re)
@@ -20923,24 +20874,24 @@ PERFORMANCE OF THIS SOFTWARE.
           I = s(6),
           L = []
         function N(Z) {
-          var W = document.createElement('div')
-          W.innerHTML = Z
-          var X = W.children
+          var H = document.createElement('div')
+          H.innerHTML = Z
+          var X = H.children
           return I.toArray(X)
         }
         function V(Z) {
           return Z ? Z instanceof HTMLCollection || Z instanceof NodeList : !1
         }
         function Q(Z) {
-          var W = document.querySelectorAll(Z)
-          return I.toArray(W)
+          var H = document.querySelectorAll(Z)
+          return I.toArray(H)
         }
         function G(Z) {
-          var W = [],
+          var H = [],
             X = []
           return (
-            (0, f.default)(Z) ? (W = Z) : (W = Z.split(';')),
-            (0, d.default)(W).call(W, function (Y) {
+            (0, f.default)(Z) ? (H = Z) : (H = Z.split(';')),
+            (0, d.default)(H).call(H, function (Y) {
               var K,
                 J = (0, p.default)((K = Y.split(':'))).call(K, function (ee) {
                   return (0, v.default)(ee).call(ee)
@@ -20951,18 +20902,18 @@ PERFORMANCE OF THIS SOFTWARE.
           )
         }
         var q = (function () {
-          function Z(W) {
-            if (((this.elems = []), (this.length = this.elems.length), (this.dataSource = new g.default()), !!W)) {
-              if (W instanceof Z) return W
+          function Z(H) {
+            if (((this.elems = []), (this.length = this.elems.length), (this.dataSource = new g.default()), !!H)) {
+              if (H instanceof Z) return H
               var X = [],
-                Y = W instanceof Node ? W.nodeType : -1
-              if (((this.selector = W), Y === 1 || Y === 9)) X = [W]
-              else if (V(W)) X = I.toArray(W)
-              else if (W instanceof Array) X = W
-              else if (typeof W == 'string') {
+                Y = H instanceof Node ? H.nodeType : -1
+              if (((this.selector = H), Y === 1 || Y === 9)) X = [H]
+              else if (V(H)) X = I.toArray(H)
+              else if (H instanceof Array) X = H
+              else if (typeof H == 'string') {
                 var K,
                   J = (0, v.default)(
-                    (K = W.replace(
+                    (K = H.replace(
                       `/
 /mg`,
                       ''
@@ -20984,57 +20935,57 @@ PERFORMANCE OF THIS SOFTWARE.
               enumerable: !1,
               configurable: !0,
             }),
-            (Z.prototype.forEach = function (W) {
+            (Z.prototype.forEach = function (H) {
               for (var X = 0; X < this.length; X++) {
                 var Y = this.elems[X],
-                  K = W.call(Y, Y, X)
+                  K = H.call(Y, Y, X)
                 if (K === !1) break
               }
               return this
             }),
-            (Z.prototype.clone = function (W) {
+            (Z.prototype.clone = function (H) {
               var X
-              W === void 0 && (W = !1)
+              H === void 0 && (H = !1)
               var Y = []
               return (
                 (0, d.default)((X = this.elems)).call(X, function (K) {
-                  Y.push(K.cloneNode(!!W))
+                  Y.push(K.cloneNode(!!H))
                 }),
-                H(Y)
+                W(Y)
               )
             }),
-            (Z.prototype.get = function (W) {
-              W === void 0 && (W = 0)
+            (Z.prototype.get = function (H) {
+              H === void 0 && (H = 0)
               var X = this.length
-              return W >= X && (W = W % X), H(this.elems[W])
+              return H >= X && (H = H % X), W(this.elems[H])
             }),
             (Z.prototype.first = function () {
               return this.get(0)
             }),
             (Z.prototype.last = function () {
-              var W = this.length
-              return this.get(W - 1)
+              var H = this.length
+              return this.get(H - 1)
             }),
-            (Z.prototype.on = function (W, X, Y) {
+            (Z.prototype.on = function (H, X, Y) {
               var K
-              return W
+              return H
                 ? (typeof X == 'function' && ((Y = X), (X = '')),
                   (0, d.default)((K = this)).call(K, function (J) {
                     if (!X) {
-                      J.addEventListener(W, Y)
+                      J.addEventListener(H, Y)
                       return
                     }
                     var ee = function (te) {
                       var oe = te.target
                       oe.matches(X) && Y.call(oe, te)
                     }
-                    J.addEventListener(W, ee), L.push({ elem: J, selector: X, fn: Y, agentFn: ee })
+                    J.addEventListener(H, ee), L.push({ elem: J, selector: X, fn: Y, agentFn: ee })
                   }))
                 : this
             }),
-            (Z.prototype.off = function (W, X, Y) {
+            (Z.prototype.off = function (H, X, Y) {
               var K
-              return W
+              return H
                 ? (typeof X == 'function' && ((Y = X), (X = '')),
                   (0, d.default)((K = this)).call(K, function (J) {
                     if (X) {
@@ -21047,73 +20998,73 @@ PERFORMANCE OF THIS SOFTWARE.
                       }
                       if (ee !== -1) {
                         var oe = (0, b.default)(L).call(L, ee, 1)[0].agentFn
-                        J.removeEventListener(W, oe)
+                        J.removeEventListener(H, oe)
                       }
-                    } else J.removeEventListener(W, Y)
+                    } else J.removeEventListener(H, Y)
                   }))
                 : this
             }),
-            (Z.prototype.attr = function (W, X) {
+            (Z.prototype.attr = function (H, X) {
               var Y
               return X == null
-                ? this.elems[0].getAttribute(W) || ''
+                ? this.elems[0].getAttribute(H) || ''
                 : (0, d.default)((Y = this)).call(Y, function (K) {
-                    K.setAttribute(W, X)
+                    K.setAttribute(H, X)
                   })
             }),
-            (Z.prototype.removeAttr = function (W) {
+            (Z.prototype.removeAttr = function (H) {
               var X
               ;(0, d.default)((X = this)).call(X, function (Y) {
-                Y.removeAttribute(W)
+                Y.removeAttribute(H)
               })
             }),
-            (Z.prototype.addClass = function (W) {
+            (Z.prototype.addClass = function (H) {
               var X
-              return W
+              return H
                 ? (0, d.default)((X = this)).call(X, function (Y) {
                     if (Y.className) {
                       var K = Y.className.split(/\s/)
                       ;(K = (0, A.default)(K).call(K, function (J) {
                         return !!(0, v.default)(J).call(J)
                       })),
-                        (0, $.default)(K).call(K, W) < 0 && K.push(W),
+                        (0, $.default)(K).call(K, H) < 0 && K.push(H),
                         (Y.className = K.join(' '))
-                    } else Y.className = W
+                    } else Y.className = H
                   })
                 : this
             }),
-            (Z.prototype.removeClass = function (W) {
+            (Z.prototype.removeClass = function (H) {
               var X
-              return W
+              return H
                 ? (0, d.default)((X = this)).call(X, function (Y) {
                     if (!!Y.className) {
                       var K = Y.className.split(/\s/)
                       ;(K = (0, A.default)(K).call(K, function (J) {
-                        return (J = (0, v.default)(J).call(J)), !(!J || J === W)
+                        return (J = (0, v.default)(J).call(J)), !(!J || J === H)
                       })),
                         (Y.className = K.join(' '))
                     }
                   })
                 : this
             }),
-            (Z.prototype.hasClass = function (W) {
-              if (!W) return !1
+            (Z.prototype.hasClass = function (H) {
+              if (!H) return !1
               var X = this.elems[0]
               if (!X.className) return !1
               var Y = X.className.split(/\s/)
-              return (0, M.default)(Y).call(Y, W)
+              return (0, M.default)(Y).call(Y, H)
             }),
-            (Z.prototype.css = function (W, X) {
+            (Z.prototype.css = function (H, X) {
               var Y, K
               return (
-                X == '' ? (K = '') : (K = W + ':' + X + ';'),
+                X == '' ? (K = '') : (K = H + ':' + X + ';'),
                 (0, d.default)((Y = this)).call(Y, function (J) {
                   var ee,
                     re = (0, v.default)((ee = J.getAttribute('style') || '')).call(ee)
                   if (re) {
                     var te = G(re)
                     ;(te = (0, p.default)(te).call(te, function (oe) {
-                      return (0, $.default)(oe).call(oe, W) === 0 ? K : oe
+                      return (0, $.default)(oe).call(oe, H) === 0 ? K : oe
                     })),
                       K != '' && (0, $.default)(te).call(te, K) < 0 && te.push(K),
                       K == '' && (te = G(te)),
@@ -21123,8 +21074,8 @@ PERFORMANCE OF THIS SOFTWARE.
               )
             }),
             (Z.prototype.getBoundingClientRect = function () {
-              var W = this.elems[0]
-              return W.getBoundingClientRect()
+              var H = this.elems[0]
+              return H.getBoundingClientRect()
             }),
             (Z.prototype.show = function () {
               return this.css('display', 'block')
@@ -21133,28 +21084,28 @@ PERFORMANCE OF THIS SOFTWARE.
               return this.css('display', 'none')
             }),
             (Z.prototype.children = function () {
-              var W = this.elems[0]
-              return W ? H(W.children) : null
+              var H = this.elems[0]
+              return H ? W(H.children) : null
             }),
             (Z.prototype.childNodes = function () {
-              var W = this.elems[0]
-              return W ? H(W.childNodes) : null
+              var H = this.elems[0]
+              return H ? W(H.childNodes) : null
             }),
-            (Z.prototype.replaceChildAll = function (W) {
+            (Z.prototype.replaceChildAll = function (H) {
               for (var X = this.getNode(), Y = this.elems[0]; Y.hasChildNodes(); ) X.firstChild && Y.removeChild(X.firstChild)
-              this.append(W)
+              this.append(H)
             }),
-            (Z.prototype.append = function (W) {
+            (Z.prototype.append = function (H) {
               var X
               return (0, d.default)((X = this)).call(X, function (Y) {
-                ;(0, d.default)(W).call(W, function (K) {
+                ;(0, d.default)(H).call(H, function (K) {
                   Y.appendChild(K)
                 })
               })
             }),
             (Z.prototype.remove = function () {
-              var W
-              return (0, d.default)((W = this)).call(W, function (X) {
+              var H
+              return (0, d.default)((H = this)).call(H, function (X) {
                 if (X.remove) X.remove()
                 else {
                   var Y = X.parentElement
@@ -21162,29 +21113,29 @@ PERFORMANCE OF THIS SOFTWARE.
                 }
               })
             }),
-            (Z.prototype.isContain = function (W) {
+            (Z.prototype.isContain = function (H) {
               var X = this.elems[0],
-                Y = W.elems[0]
+                Y = H.elems[0]
               return X.contains(Y)
             }),
             (Z.prototype.getNodeName = function () {
-              var W = this.elems[0]
-              return W.nodeName
+              var H = this.elems[0]
+              return H.nodeName
             }),
-            (Z.prototype.getNode = function (W) {
-              W === void 0 && (W = 0)
+            (Z.prototype.getNode = function (H) {
+              H === void 0 && (H = 0)
               var X
-              return (X = this.elems[W]), X
+              return (X = this.elems[H]), X
             }),
-            (Z.prototype.find = function (W) {
+            (Z.prototype.find = function (H) {
               var X = this.elems[0]
-              return H(X.querySelectorAll(W))
+              return W(X.querySelectorAll(H))
             }),
-            (Z.prototype.text = function (W) {
-              if (W) {
+            (Z.prototype.text = function (H) {
+              if (H) {
                 var Y
                 return (0, d.default)((Y = this)).call(Y, function (K) {
-                  K.innerHTML = W
+                  K.innerHTML = H
                 })
               } else {
                 var X = this.elems[0]
@@ -21193,55 +21144,55 @@ PERFORMANCE OF THIS SOFTWARE.
                 })
               }
             }),
-            (Z.prototype.html = function (W) {
+            (Z.prototype.html = function (H) {
               var X = this.elems[0]
-              return W ? ((X.innerHTML = W), this) : X.innerHTML
+              return H ? ((X.innerHTML = H), this) : X.innerHTML
             }),
             (Z.prototype.val = function () {
-              var W,
+              var H,
                 X = this.elems[0]
-              return (0, v.default)((W = X.value)).call(W)
+              return (0, v.default)((H = X.value)).call(H)
             }),
             (Z.prototype.focus = function () {
-              var W
-              return (0, d.default)((W = this)).call(W, function (X) {
+              var H
+              return (0, d.default)((H = this)).call(H, function (X) {
                 X.focus()
               })
             }),
             (Z.prototype.prev = function () {
-              var W = this.elems[0]
-              return H(W.previousElementSibling)
+              var H = this.elems[0]
+              return W(H.previousElementSibling)
             }),
             (Z.prototype.next = function () {
-              var W = this.elems[0]
-              return H(W.nextElementSibling)
+              var H = this.elems[0]
+              return W(H.nextElementSibling)
             }),
             (Z.prototype.getNextSibling = function () {
-              var W = this.elems[0]
-              return H(W.nextSibling)
+              var H = this.elems[0]
+              return W(H.nextSibling)
             }),
             (Z.prototype.parent = function () {
-              var W = this.elems[0]
-              return H(W.parentElement)
+              var H = this.elems[0]
+              return W(H.parentElement)
             }),
-            (Z.prototype.parentUntil = function (W, X) {
+            (Z.prototype.parentUntil = function (H, X) {
               var Y = X || this.elems[0]
               if (Y.nodeName === 'BODY') return null
               var K = Y.parentElement
-              return K === null ? null : K.matches(W) ? H(K) : this.parentUntil(W, K)
+              return K === null ? null : K.matches(H) ? W(K) : this.parentUntil(H, K)
             }),
-            (Z.prototype.parentUntilEditor = function (W, X, Y) {
+            (Z.prototype.parentUntilEditor = function (H, X, Y) {
               var K = Y || this.elems[0]
-              if (H(K).equal(X.$textContainerElem) || H(K).equal(X.$toolbarElem)) return null
+              if (W(K).equal(X.$textContainerElem) || W(K).equal(X.$toolbarElem)) return null
               var J = K.parentElement
-              return J === null ? null : J.matches(W) ? H(J) : this.parentUntilEditor(W, X, J)
+              return J === null ? null : J.matches(H) ? W(J) : this.parentUntilEditor(H, X, J)
             }),
-            (Z.prototype.equal = function (W) {
-              return W instanceof Z ? this.elems[0] === W.elems[0] : W instanceof HTMLElement ? this.elems[0] === W : !1
+            (Z.prototype.equal = function (H) {
+              return H instanceof Z ? this.elems[0] === H.elems[0] : H instanceof HTMLElement ? this.elems[0] === H : !1
             }),
-            (Z.prototype.insertBefore = function (W) {
+            (Z.prototype.insertBefore = function (H) {
               var X,
-                Y = H(W),
+                Y = W(H),
                 K = Y.elems[0]
               return K
                 ? (0, d.default)((X = this)).call(X, function (J) {
@@ -21250,9 +21201,9 @@ PERFORMANCE OF THIS SOFTWARE.
                   })
                 : this
             }),
-            (Z.prototype.insertAfter = function (W) {
+            (Z.prototype.insertAfter = function (H) {
               var X,
-                Y = H(W),
+                Y = W(H),
                 K = Y.elems[0],
                 J = K && K.nextSibling
               return K
@@ -21262,38 +21213,38 @@ PERFORMANCE OF THIS SOFTWARE.
                   })
                 : this
             }),
-            (Z.prototype.data = function (W, X) {
-              if (X != null) this.dataSource.set(W, X)
-              else return this.dataSource.get(W)
+            (Z.prototype.data = function (H, X) {
+              if (X != null) this.dataSource.set(H, X)
+              else return this.dataSource.get(H)
             }),
-            (Z.prototype.getNodeTop = function (W) {
+            (Z.prototype.getNodeTop = function (H) {
               if (this.length < 1) return this
               var X = this.parent()
-              return W.$textElem.equal(this) || W.$textElem.equal(X) ? this : ((X.prior = this), X.getNodeTop(W))
+              return H.$textElem.equal(this) || H.$textElem.equal(X) ? this : ((X.prior = this), X.getNodeTop(H))
             }),
             (Z.prototype.getOffsetData = function () {
-              var W = this.elems[0]
+              var H = this.elems[0]
               return {
-                top: W.offsetTop,
-                left: W.offsetLeft,
-                width: W.offsetWidth,
-                height: W.offsetHeight,
-                parent: W.offsetParent,
+                top: H.offsetTop,
+                left: H.offsetLeft,
+                width: H.offsetWidth,
+                height: H.offsetHeight,
+                parent: H.offsetParent,
               }
             }),
-            (Z.prototype.scrollTop = function (W) {
+            (Z.prototype.scrollTop = function (H) {
               var X = this.elems[0]
-              X.scrollTo({ top: W })
+              X.scrollTo({ top: H })
             }),
             Z
           )
         })()
         o.DomElement = q
-        function H() {
-          for (var Z = [], W = 0; W < arguments.length; W++) Z[W] = arguments[W]
+        function W() {
+          for (var Z = [], H = 0; H < arguments.length; H++) Z[H] = arguments[H]
           return new ((0, _.default)(q).apply(q, R.__spreadArrays([void 0], Z)))()
         }
-        o.default = H
+        o.default = W
       },
       function (n, o, s) {
         n.exports = s(180)
@@ -21334,19 +21285,19 @@ PERFORMANCE OF THIS SOFTWARE.
             Q,
             G,
             q,
-            H,
-            Z,
             W,
+            Z,
+            H,
             X,
             Y,
             K
-          for (H in A)
-            (Q = f(_ ? H : M + (R ? '.' : '#') + H, b.forced)),
-              (G = !Q && L && g(L, H)),
-              (W = N[H]),
-              G && (b.noTargetGet ? ((K = u(L, H)), (X = K && K.value)) : (X = L[H])),
-              (Z = G && X ? X : A[H]),
-              !(G && typeof W == typeof Z) &&
+          for (W in A)
+            (Q = f(_ ? W : M + (R ? '.' : '#') + W, b.forced)),
+              (G = !Q && L && g(L, W)),
+              (H = N[W]),
+              G && (b.noTargetGet ? ((K = u(L, W)), (X = K && K.value)) : (X = L[W])),
+              (Z = G && X ? X : A[W]),
+              !(G && typeof H == typeof Z) &&
                 (b.bind && G
                   ? (Y = p(Z, l))
                   : b.wrap && G
@@ -21354,9 +21305,9 @@ PERFORMANCE OF THIS SOFTWARE.
                     : I && typeof Z == 'function'
                       ? (Y = p(Function.call, Z))
                       : (Y = Z),
-                (b.sham || (Z && Z.sham) || (W && W.sham)) && v(Y, 'sham', !0),
-                (N[H] = Y),
-                I && ((q = M + 'Prototype'), g(d, q) || v(d, q, {}), (d[q][H] = Z), b.real && V && !V[H] && v(V, H, Z)))
+                (b.sham || (Z && Z.sham) || (H && H.sham)) && v(Y, 'sham', !0),
+                (N[W] = Y),
+                I && ((q = M + 'Prototype'), g(d, q) || v(d, q, {}), (d[q][W] = Z), b.real && V && !V[W] && v(V, W, Z)))
         }
       },
       function (n, o, s) {
@@ -21385,58 +21336,58 @@ PERFORMANCE OF THIS SOFTWARE.
               void 0)
         var b = s(2),
           A = (function () {
-            function W() {
+            function H() {
               this._ua = navigator.userAgent
               var X = this._ua.match(/(Edge?)\/(\d+)/)
               ;(this.isOldEdge = !!(X && X[1] == 'Edge' && (0, d.default)(X[2]) < 19)),
                 (this.isFirefox = !!(/Firefox\/\d+/.test(this._ua) && !/Seamonkey\/\d+/.test(this._ua)))
             }
             return (
-              (W.prototype.isIE = function () {
+              (H.prototype.isIE = function () {
                 return 'ActiveXObject' in window
               }),
-              (W.prototype.isWebkit = function () {
+              (H.prototype.isWebkit = function () {
                 return /webkit/i.test(this._ua)
               }),
-              W
+              H
             )
           })()
         o.UA = new A()
-        function M(W) {
+        function M(H) {
           var X
-          return W === void 0 && (W = ''), W + (0, p.default)((X = Math.random().toString())).call(X, 2)
+          return H === void 0 && (H = ''), H + (0, p.default)((X = Math.random().toString())).call(X, 2)
         }
         o.getRandom = M
-        function _(W) {
-          return W.replace(/</gm, '&lt;')
+        function _(H) {
+          return H.replace(/</gm, '&lt;')
             .replace(/>/gm, '&gt;')
             .replace(/"/gm, '&quot;')
             .replace(/(\r\n|\r|\n)/g, '<br/>')
         }
         o.replaceHtmlSymbol = _
-        function R(W) {
-          return W.replace(/&lt;/gm, '<')
+        function R(H) {
+          return H.replace(/&lt;/gm, '<')
             .replace(/&gt;/gm, '>')
             .replace(/&quot;/gm, '"')
         }
         o.replaceSpecialSymbol = R
-        function I(W, X) {
-          for (var Y in W)
-            if (Object.prototype.hasOwnProperty.call(W, Y)) {
-              var K = X(Y, W[Y])
+        function I(H, X) {
+          for (var Y in H)
+            if (Object.prototype.hasOwnProperty.call(H, Y)) {
+              var K = X(Y, H[Y])
               if (K === !1) break
             }
         }
         o.forEach = I
-        function L(W, X) {
+        function L(H, X) {
           var Y,
             K,
             J,
-            ee = W.length || 0
-          for (Y = 0; Y < ee && ((K = W[Y]), (J = X.call(W, K, Y)), J !== !1); Y++);
+            ee = H.length || 0
+          for (Y = 0; Y < ee && ((K = H[Y]), (J = X.call(H, K, Y)), J !== !1); Y++);
         }
         o.arrForEach = L
-        function N(W, X) {
+        function N(H, X) {
           X === void 0 && (X = 200)
           var Y = !1
           return function () {
@@ -21444,46 +21395,46 @@ PERFORMANCE OF THIS SOFTWARE.
             Y ||
               ((Y = !0),
               (0, v.default)(function () {
-                ;(Y = !1), W.call.apply(W, b.__spreadArrays([K], J))
+                ;(Y = !1), H.call.apply(H, b.__spreadArrays([K], J))
               }, X))
           }
         }
         o.throttle = N
-        function V(W, X) {
+        function V(H, X) {
           X === void 0 && (X = 200)
           var Y = 0
           return function () {
             for (var K = this, J = [], ee = 0; ee < arguments.length; ee++) J[ee] = arguments[ee]
             Y && window.clearTimeout(Y),
               (Y = (0, v.default)(function () {
-                ;(Y = 0), W.call.apply(W, b.__spreadArrays([K], J))
+                ;(Y = 0), H.call.apply(H, b.__spreadArrays([K], J))
               }, X))
           }
         }
         o.debounce = V
-        function Q(W) {
-          return typeof W == 'function'
+        function Q(H) {
+          return typeof H == 'function'
         }
         o.isFunction = Q
-        function G(W) {
-          if ((0, u.default)(W) !== 'object' || typeof W == 'function' || W === null) return W
+        function G(H) {
+          if ((0, u.default)(H) !== 'object' || typeof H == 'function' || H === null) return H
           var X
-          ;(0, g.default)(W) && (X = []), (0, g.default)(W) || (X = {})
-          for (var Y in W) Object.prototype.hasOwnProperty.call(W, Y) && (X[Y] = G(W[Y]))
+          ;(0, g.default)(H) && (X = []), (0, g.default)(H) || (X = {})
+          for (var Y in H) Object.prototype.hasOwnProperty.call(H, Y) && (X[Y] = G(H[Y]))
           return X
         }
         o.deepClone = G
-        function q(W) {
-          return (0, p.default)(Array.prototype).call(W)
+        function q(H) {
+          return (0, p.default)(Array.prototype).call(H)
         }
         o.toArray = q
-        function H() {
-          var W
-          return (0, p.default)((W = Math.random().toString(36))).call(W, -5)
+        function W() {
+          var H
+          return (0, p.default)((H = Math.random().toString(36))).call(H, -5)
         }
-        o.getRandomCode = H
-        function Z(W) {
-          var X = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(W)
+        o.getRandomCode = W
+        function Z(H) {
+          var X = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(H)
           if (X == null) return null
           var Y = (0, $.default)(X).call(X, function (re) {
               return (0, d.default)(re, 16)
@@ -21653,12 +21604,12 @@ PERFORMANCE OF THIS SOFTWARE.
           for (var N = {}, V = [], Q = 0; Q < I.length; Q++) {
             var G = I[Q],
               q = L.base ? G[0] + L.base : G[0],
-              H = N[q] || 0,
-              Z = ''.concat(q, ' ').concat(H)
-            N[q] = H + 1
-            var W = d(Z),
+              W = N[q] || 0,
+              Z = ''.concat(q, ' ').concat(W)
+            N[q] = W + 1
+            var H = d(Z),
               X = { css: G[1], media: G[2], sourceMap: G[3] }
-            W !== -1 ? (f[W].references++, f[W].updater(X)) : f.push({ identifier: Z, updater: R(X, L), references: 1 }),
+            H !== -1 ? (f[H].references++, f[H].updater(X)) : f.push({ identifier: Z, updater: R(X, L), references: 1 }),
               V.push(Z)
           }
           return V
@@ -21743,10 +21694,10 @@ PERFORMANCE OF THIS SOFTWARE.
               })
           return (
             V(I),
-            function (H) {
-              if (H) {
-                if (H.css === I.css && H.media === I.media && H.sourceMap === I.sourceMap) return
-                V((I = H))
+            function (W) {
+              if (W) {
+                if (W.css === I.css && W.media === I.media && W.sourceMap === I.sourceMap) return
+                V((I = W))
               } else Q()
             }
           )
@@ -21758,11 +21709,11 @@ PERFORMANCE OF THIS SOFTWARE.
             if (((Q = Q || []), Object.prototype.toString.call(Q) === '[object Array]')) {
               for (var G = 0; G < N.length; G++) {
                 var q = N[G],
-                  H = d(q)
-                f[H].references--
+                  W = d(q)
+                f[W].references--
               }
-              for (var Z = p(Q, L), W = 0; W < N.length; W++) {
-                var X = N[W],
+              for (var Z = p(Q, L), H = 0; H < N.length; H++) {
+                var X = N[H],
                   Y = d(X)
                 f[Y].references === 0 && (f[Y].updater(), f.splice(Y, 1))
               }
@@ -21878,9 +21829,9 @@ PERFORMANCE OF THIS SOFTWARE.
                 var V
                 ;(0, f.default)((V = I.list)).call(V, function (G) {
                   var q = G.$elem,
-                    H = v.default(q.children())
-                  if (H.length > 0) {
-                    var Z = H == null ? void 0 : H.getNodeName()
+                    W = v.default(q.children())
+                  if (W.length > 0) {
+                    var Z = W == null ? void 0 : W.getNodeName()
                     Z && Z === 'I' && q.addClass(N)
                   }
                 })
@@ -21959,18 +21910,18 @@ PERFORMANCE OF THIS SOFTWARE.
               for (
                 var G = f(L),
                   q = u(G),
-                  H = l(N, V, 3),
+                  W = l(N, V, 3),
                   Z = d(q.length),
-                  W = 0,
+                  H = 0,
                   X = Q || p,
                   Y = b ? X(L, Z) : A ? X(L, 0) : void 0,
                   K,
                   J;
-                Z > W;
-                W++
+                Z > H;
+                H++
               )
-                if ((I || W in q) && ((K = q[W]), (J = H(K, W, G)), $)) {
-                  if (b) Y[W] = J
+                if ((I || H in q) && ((K = q[H]), (J = W(K, H, G)), $)) {
+                  if (b) Y[H] = J
                   else if (J)
                     switch ($) {
                       case 3:
@@ -21978,7 +21929,7 @@ PERFORMANCE OF THIS SOFTWARE.
                       case 5:
                         return K
                       case 6:
-                        return W
+                        return H
                       case 2:
                         v.call(Y, K)
                     }
@@ -22026,16 +21977,16 @@ PERFORMANCE OF THIS SOFTWARE.
                       .css('margin-top', Q + 'px')
                       .css('margin-left', G + 'px')
                       .css('z-index', _.editor.zIndex.get('panel'))
-                  var H = g.default('<i class="w-e-icon-close w-e-panel-close"></i>')
-                  I.append(H),
-                    H.on('click', function () {
+                  var W = g.default('<i class="w-e-icon-close w-e-panel-close"></i>')
+                  I.append(W),
+                    W.on('click', function () {
                       M.remove()
                     })
                   var Z = g.default('<ul class="w-e-panel-tab-title"></ul>'),
-                    W = g.default('<div class="w-e-panel-tab-content"></div>')
-                  I.append(Z).append(W)
+                    H = g.default('<div class="w-e-panel-tab-content"></div>')
+                  I.append(Z).append(H)
                   var X = R.height
-                  X && W.css('height', X + 'px').css('overflow-y', 'auto')
+                  X && H.css('height', X + 'px').css('overflow-y', 'auto')
                   var Y = R.tabs || [],
                     K = [],
                     J = []
@@ -22046,7 +21997,7 @@ PERFORMANCE OF THIS SOFTWARE.
                         ae = g.default('<li class="w-e-item">' + oe + '</li>')
                       Z.append(ae)
                       var se = g.default(ne)
-                      W.append(se),
+                      H.append(se),
                         K.push(ae),
                         J.push(se),
                         te === 0 ? (ae.data('active', !0), ae.addClass('w-e-active')) : se.hide(),
@@ -22212,15 +22163,15 @@ PERFORMANCE OF THIS SOFTWARE.
                 if (((this._isInsertTextContainer = V.equal(this.editor.$textContainerElem)), this._isInsertTextContainer)) {
                   var G = V.getBoundingClientRect().height,
                     q = N.top,
-                    H = N.left,
+                    W = N.left,
                     Z = N.height,
-                    W = q - Q
-                  W > _ + 5
-                    ? ((A = W - _ - 15), b.addClass('w-e-tooltip-up'))
-                    : W + Z + _ < G
-                      ? ((A = W + Z + 10), b.addClass('w-e-tooltip-down'))
-                      : ((A = (W > 0 ? W : 0) + _ + 10), b.addClass('w-e-tooltip-down')),
-                    H < 0 ? (M = 0) : (M = H)
+                    H = q - Q
+                  H > _ + 5
+                    ? ((A = H - _ - 15), b.addClass('w-e-tooltip-up'))
+                    : H + Z + _ < G
+                      ? ((A = H + Z + 10), b.addClass('w-e-tooltip-down'))
+                      : ((A = (H > 0 ? H : 0) + _ + 10), b.addClass('w-e-tooltip-down')),
+                    W < 0 ? (M = 0) : (M = W)
                 } else
                   I.top < _ || I.top - L.top < _
                     ? ((A = I.bottom + R + 5), b.addClass('w-e-tooltip-down'))
@@ -22329,9 +22280,9 @@ PERFORMANCE OF THIS SOFTWARE.
           },
           R = function (G) {
             return function (q) {
-              var H
-              if (!f(q) || (H = A(q)).type !== G) throw TypeError('Incompatible receiver, ' + G + ' required')
-              return H
+              var W
+              if (!f(q) || (W = A(q)).type !== G) throw TypeError('Incompatible receiver, ' + G + ' required')
+              return W
             }
           }
         if (l) {
@@ -22667,19 +22618,19 @@ PERFORMANCE OF THIS SOFTWARE.
               Q,
               G,
               q,
-              H
+              W
             if (R) L = b
             else {
               if (((N = p(b)), typeof N != 'function')) throw TypeError('Target is not iterable')
               if (u(N)) {
                 for (V = 0, Q = f(b.length); Q > V; V++)
-                  if (((G = _ ? I(l((H = b[V]))[0], H[1]) : I(b[V])), G && G instanceof g)) return G
+                  if (((G = _ ? I(l((W = b[V]))[0], W[1]) : I(b[V])), G && G instanceof g)) return G
                 return new g(!1)
               }
               L = N.call(b)
             }
-            for (q = L.next; !(H = q.call(L)).done; )
-              if (((G = v(L, I, H.value, _)), typeof G == 'object' && G && G instanceof g)) return G
+            for (q = L.next; !(W = q.call(L)).done; )
+              if (((G = v(L, I, W.value, _)), typeof G == 'object' && G && G instanceof g)) return G
             return new g(!1)
           })
         $.stop = function (b) {
@@ -22793,34 +22744,34 @@ PERFORMANCE OF THIS SOFTWARE.
           Q = function () {
             return this
           }
-        n.exports = function (G, q, H, Z, W, X, Y) {
-          u(H, q, Z)
+        n.exports = function (G, q, W, Z, H, X, Y) {
+          u(W, q, Z)
           var K = function (ue) {
-              if (ue === W && oe) return oe
+              if (ue === H && oe) return oe
               if (!R && ue in re) return re[ue]
               switch (ue) {
                 case L:
                   return function () {
-                    return new H(this, ue)
+                    return new W(this, ue)
                   }
                 case N:
                   return function () {
-                    return new H(this, ue)
+                    return new W(this, ue)
                   }
                 case V:
                   return function () {
-                    return new H(this, ue)
+                    return new W(this, ue)
                   }
               }
               return function () {
-                return new H(this)
+                return new W(this)
               }
             },
             J = q + ' Iterator',
             ee = !1,
             re = G.prototype,
-            te = re[I] || re['@@iterator'] || (W && re[W]),
-            oe = (!R && te) || K(W),
+            te = re[I] || re['@@iterator'] || (H && re[H]),
+            oe = (!R && te) || K(H),
             ne = (q == 'Array' && re.entries) || te,
             ae,
             se,
@@ -22833,7 +22784,7 @@ PERFORMANCE OF THIS SOFTWARE.
                 (!b && f(ae) !== _ && (d ? d(ae, _) : typeof ae[I] != 'function' && v(ae, I, Q)),
                 p(ae, J, !0, !0),
                 b && (A[J] = Q))),
-            W == N &&
+            H == N &&
               te &&
               te.name !== N &&
               ((ee = !0),
@@ -22842,7 +22793,7 @@ PERFORMANCE OF THIS SOFTWARE.
               })),
             (!b || Y) && re[I] !== oe && v(re, I, oe),
             (A[q] = oe),
-            W)
+            H)
           )
             if (((se = { values: K(N), keys: X ? oe : K(L), entries: K(V) }), Y))
               for (le in se) (R || ee || !(le in re)) && g(re, le, se[le])
@@ -22883,16 +22834,16 @@ PERFORMANCE OF THIS SOFTWARE.
           N = function () {
             var G = v('iframe'),
               q = 'java' + M + ':',
-              H
+              W
             return (
               (G.style.display = 'none'),
               p.appendChild(G),
               (G.src = String(q)),
-              (H = G.contentWindow.document),
-              H.open(),
-              H.write(I('document.F=Object')),
-              H.close(),
-              H.F
+              (W = G.contentWindow.document),
+              W.open(),
+              W.write(I('document.F=Object')),
+              W.close(),
+              W.F
             )
           },
           V,
@@ -22907,10 +22858,10 @@ PERFORMANCE OF THIS SOFTWARE.
         ;(d[_] = !0),
           (n.exports =
             Object.create ||
-            function (q, H) {
+            function (q, W) {
               var Z
               return (
-                q !== null ? ((R[A] = l(q)), (Z = new R()), (R[A] = null), (Z[_] = q)) : (Z = Q()), H === void 0 ? Z : u(Z, H)
+                q !== null ? ((R[A] = l(q)), (Z = new R()), (R[A] = null), (Z[_] = q)) : (Z = Q()), W === void 0 ? Z : u(Z, W)
               )
             })
       },
@@ -23021,9 +22972,9 @@ PERFORMANCE OF THIS SOFTWARE.
           Q = d.__importDefault(s(424)),
           G = d.__importDefault(s(425)),
           q = d.__importDefault(s(427)),
-          H = d.__importDefault(s(437)),
+          W = d.__importDefault(s(437)),
           Z = d.__importDefault(s(440)),
-          W = d.__importStar(s(441)),
+          H = d.__importStar(s(441)),
           X = d.__importDefault(s(23)),
           Y = d.__importDefault(s(134)),
           K = d.__importDefault(s(24)),
@@ -23056,7 +23007,7 @@ PERFORMANCE OF THIS SOFTWARE.
                 (this.change = new G.default(this)),
                 (this.history = new q.default(this)),
                 (this.onSelectionChange = new Z.default(this))
-              var le = H.default(this),
+              var le = W.default(this),
                 ue = le.disable,
                 fe = le.enable
               ;(this.disable = ue), (this.enable = fe), (this.isEnable = !0)
@@ -23078,7 +23029,7 @@ PERFORMANCE OF THIS SOFTWARE.
                   I.default(this),
                   this.change.observe(),
                   this.history.observe(),
-                  W.default(this)
+                  H.default(this)
               }),
               (ne.prototype.beforeDestroy = function (ae) {
                 return this.beforeDestroyHooks.push(ae), this
@@ -23105,10 +23056,10 @@ PERFORMANCE OF THIS SOFTWARE.
                 !se || typeof se != 'function' || (ne.globalCustomMenuConstructorList[ae] = se)
               }),
               (ne.prototype.registerPlugin = function (ae, se) {
-                W.registerPlugin(ae, se, this.pluginsFunctionList)
+                H.registerPlugin(ae, se, this.pluginsFunctionList)
               }),
               (ne.registerPlugin = function (ae, se) {
-                W.registerPlugin(ae, se, ne.globalPluginsFunctionList)
+                H.registerPlugin(ae, se, ne.globalPluginsFunctionList)
               }),
               (ne.$ = p.default),
               (ne.BtnMenu = X.default),
@@ -23281,9 +23232,9 @@ PERFORMANCE OF THIS SOFTWARE.
                 G = G.replace("'", '"')
                 var q = ''
                 I && ((q = I.replace("'", '"')), (q = "data-href='" + encodeURIComponent(q) + "' "))
-                var H = ''
-                R && ((H = R.replace(/</g, '&lt;').replace(/>/g, '&gt;')), (H = H.replace("'", '"')), (H = "alt='" + H + "' ")),
-                  L.cmd.do('insertHTML', "<img src='" + G + "' " + H + q + 'style="max-width:100%;" contenteditable="false"/>'),
+                var W = ''
+                R && ((W = R.replace(/</g, '&lt;').replace(/>/g, '&gt;')), (W = W.replace("'", '"')), (W = "alt='" + W + "' ")),
+                  L.cmd.do('insertHTML', "<img src='" + G + "' " + W + q + 'style="max-width:100%;" contenteditable="false"/>'),
                   N.linkImgCallback(_, R, I)
                 var Z = document.createElement('img')
                 ;(Z.onload = function () {
@@ -23321,9 +23272,9 @@ PERFORMANCE OF THIS SOFTWARE.
                     Q = L.uploadImgServer,
                     G = L.uploadImgShowBase64,
                     q = L.uploadImgMaxSize,
-                    H = q / 1024 / 1024,
+                    W = q / 1024 / 1024,
                     Z = L.uploadImgMaxLength,
-                    W = L.uploadFileName,
+                    H = L.uploadFileName,
                     X = L.uploadImgParams,
                     Y = L.uploadImgParamsWithUrl,
                     K = L.uploadImgHeaders,
@@ -23348,7 +23299,7 @@ PERFORMANCE OF THIS SOFTWARE.
                               return
                             }
                             if (q < de) {
-                              ne.push('\u3010' + he + '\u3011' + V('\u5927\u4E8E') + ' ' + H + 'M')
+                              ne.push('\u3010' + he + '\u3011' + V('\u5927\u4E8E') + ' ' + W + 'M')
                               return
                             }
                             oe.push(ce)
@@ -23383,7 +23334,7 @@ PERFORMANCE OF THIS SOFTWARE.
                     var se = new FormData()
                     if (
                       ((0, d.default)(oe).call(oe, function (ce, he) {
-                        var de = W || ce.name
+                        var de = H || ce.name
                         oe.length > 1 && (de = de + (he + 1)), se.append(de, ce)
                       }),
                       Q)
@@ -23830,7 +23781,7 @@ PERFORMANCE OF THIS SOFTWARE.
               delete L[X], Y()
             }
           },
-          H = function (X) {
+          W = function (X) {
             return function () {
               q(X)
             }
@@ -23838,7 +23789,7 @@ PERFORMANCE OF THIS SOFTWARE.
           Z = function (X) {
             q(X.data)
           },
-          W = function (X) {
+          H = function (X) {
             l.postMessage(X + '', $.protocol + '//' + $.host)
           }
         ;(!b || !A) &&
@@ -23857,16 +23808,16 @@ PERFORMANCE OF THIS SOFTWARE.
           }),
           f(M) == 'process'
             ? (V = function (X) {
-                M.nextTick(H(X))
+                M.nextTick(W(X))
               })
             : R && R.now
               ? (V = function (X) {
-                  R.now(H(X))
+                  R.now(W(X))
                 })
               : _ && !g
                 ? ((Q = new _()), (G = Q.port2), (Q.port1.onmessage = Z), (V = d(G.postMessage, G, 1)))
-                : l.addEventListener && typeof postMessage == 'function' && !l.importScripts && !u(W) && $.protocol !== 'file:'
-                  ? ((V = W), l.addEventListener('message', Z, !1))
+                : l.addEventListener && typeof postMessage == 'function' && !l.importScripts && !u(H) && $.protocol !== 'file:'
+                  ? ((V = H), l.addEventListener('message', Z, !1))
                   : N in v('script')
                     ? (V = function (X) {
                         p.appendChild(v('script'))[N] = function () {
@@ -23874,7 +23825,7 @@ PERFORMANCE OF THIS SOFTWARE.
                         }
                       })
                     : (V = function (X) {
-                        setTimeout(H(X), 0)
+                        setTimeout(W(X), 0)
                       })),
           (n.exports = { set: b, clear: A })
       },
@@ -23924,9 +23875,9 @@ PERFORMANCE OF THIS SOFTWARE.
         n.exports = function (N, V, Q) {
           var G = N.indexOf('Map') !== -1,
             q = N.indexOf('Weak') !== -1,
-            H = G ? 'set' : 'add',
+            W = G ? 'set' : 'add',
             Z = u[N],
-            W = Z && Z.prototype,
+            H = Z && Z.prototype,
             X = {},
             Y
           if (
@@ -23934,21 +23885,21 @@ PERFORMANCE OF THIS SOFTWARE.
             typeof Z != 'function' ||
             !(
               q ||
-              (W.forEach &&
+              (H.forEach &&
                 !d(function () {
                   new Z().entries().next()
                 }))
             )
           )
-            (Y = Q.getConstructor(V, N, G, H)), (f.REQUIRED = !0)
+            (Y = Q.getConstructor(V, N, G, W)), (f.REQUIRED = !0)
           else {
             Y = V(function (J, ee) {
-              I(g(J, Y, N), { type: N, collection: new Z() }), ee != null && v(ee, J[H], J, G)
+              I(g(J, Y, N), { type: N, collection: new Z() }), ee != null && v(ee, J[W], J, G)
             })
             var K = L(N)
             M(['add', 'clear', 'delete', 'forEach', 'get', 'has', 'set', 'keys', 'values', 'entries'], function (J) {
               var ee = J == 'add' || J == 'set'
-              J in W &&
+              J in H &&
                 !(q && J == 'clear') &&
                 p(Y.prototype, J, function (re, te) {
                   var oe = K(this).collection
@@ -24024,23 +23975,23 @@ PERFORMANCE OF THIS SOFTWARE.
           R = M.getterFor
         n.exports = {
           getConstructor: function (I, L, N, V) {
-            var Q = I(function (Z, W) {
+            var Q = I(function (Z, H) {
                 p(Z, Q, L),
                   _(Z, { type: L, index: u(null), first: void 0, last: void 0, size: 0 }),
                   b || (Z.size = 0),
-                  W != null && v(W, Z[V], Z, N)
+                  H != null && v(H, Z[V], Z, N)
               }),
               G = R(L),
-              q = function (Z, W, X) {
+              q = function (Z, H, X) {
                 var Y = G(Z),
-                  K = H(Z, W),
+                  K = W(Z, H),
                   J,
                   ee
                 return (
                   K
                     ? (K.value = X)
                     : ((Y.last = K =
-                        { index: (ee = A(W, !0)), key: W, value: X, previous: (J = Y.last), next: void 0, removed: !1 }),
+                        { index: (ee = A(H, !0)), key: H, value: X, previous: (J = Y.last), next: void 0, removed: !1 }),
                       Y.first || (Y.first = K),
                       J && (J.next = K),
                       b ? Y.size++ : Z.size++,
@@ -24048,24 +23999,24 @@ PERFORMANCE OF THIS SOFTWARE.
                   Z
                 )
               },
-              H = function (Z, W) {
+              W = function (Z, H) {
                 var X = G(Z),
-                  Y = A(W),
+                  Y = A(H),
                   K
                 if (Y !== 'F') return X.index[Y]
-                for (K = X.first; K; K = K.next) if (K.key == W) return K
+                for (K = X.first; K; K = K.next) if (K.key == H) return K
               }
             return (
               f(Q.prototype, {
                 clear: function () {
-                  for (var W = this, X = G(W), Y = X.index, K = X.first; K; )
+                  for (var H = this, X = G(H), Y = X.index, K = X.first; K; )
                     (K.removed = !0), K.previous && (K.previous = K.previous.next = void 0), delete Y[K.index], (K = K.next)
-                  ;(X.first = X.last = void 0), b ? (X.size = 0) : (W.size = 0)
+                  ;(X.first = X.last = void 0), b ? (X.size = 0) : (H.size = 0)
                 },
                 delete: function (Z) {
-                  var W = this,
-                    X = G(W),
-                    Y = H(W, Z)
+                  var H = this,
+                    X = G(H),
+                    Y = W(H, Z)
                   if (Y) {
                     var K = Y.next,
                       J = Y.previous
@@ -24075,37 +24026,37 @@ PERFORMANCE OF THIS SOFTWARE.
                       K && (K.previous = J),
                       X.first == Y && (X.first = K),
                       X.last == Y && (X.last = J),
-                      b ? X.size-- : W.size--
+                      b ? X.size-- : H.size--
                   }
                   return !!Y
                 },
-                forEach: function (W) {
+                forEach: function (H) {
                   for (
-                    var X = G(this), Y = d(W, arguments.length > 1 ? arguments[1] : void 0, 3), K;
+                    var X = G(this), Y = d(H, arguments.length > 1 ? arguments[1] : void 0, 3), K;
                     (K = K ? K.next : X.first);
 
                   )
                     for (Y(K.value, K.key, this); K && K.removed; ) K = K.previous
                 },
-                has: function (W) {
-                  return !!H(this, W)
+                has: function (H) {
+                  return !!W(this, H)
                 },
               }),
               f(
                 Q.prototype,
                 N
                   ? {
-                      get: function (W) {
-                        var X = H(this, W)
+                      get: function (H) {
+                        var X = W(this, H)
                         return X && X.value
                       },
-                      set: function (W, X) {
-                        return q(this, W === 0 ? 0 : W, X)
+                      set: function (H, X) {
+                        return q(this, H === 0 ? 0 : H, X)
                       },
                     }
                   : {
-                      add: function (W) {
-                        return q(this, (W = W === 0 ? 0 : W), W)
+                      add: function (H) {
+                        return q(this, (H = H === 0 ? 0 : H), H)
                       },
                     }
               ),
@@ -24125,16 +24076,16 @@ PERFORMANCE OF THIS SOFTWARE.
             g(
               I,
               L,
-              function (q, H) {
-                _(this, { type: V, target: q, state: Q(q), kind: H, last: void 0 })
+              function (q, W) {
+                _(this, { type: V, target: q, state: Q(q), kind: W, last: void 0 })
               },
               function () {
-                for (var q = G(this), H = q.kind, Z = q.last; Z && Z.removed; ) Z = Z.previous
+                for (var q = G(this), W = q.kind, Z = q.last; Z && Z.removed; ) Z = Z.previous
                 return !q.target || !(q.last = Z = Z ? Z.next : q.state.first)
                   ? ((q.target = void 0), { value: void 0, done: !0 })
-                  : H == 'keys'
+                  : W == 'keys'
                     ? { value: Z.key, done: !1 }
-                    : H == 'values'
+                    : W == 'values'
                       ? { value: Z.value, done: !1 }
                       : { value: [Z.key, Z.value], done: !1 }
               },
@@ -24264,14 +24215,14 @@ PERFORMANCE OF THIS SOFTWARE.
                 Q = v.default('<ul class="' + (N === 'list' ? 'w-e-list' : 'w-e-block') + '"></ul>')
               ;(0, f.default)(L).call(L, function (G) {
                 var q = G.$elem,
-                  H = G.value,
+                  W = G.value,
                   Z = v.default('<li class="w-e-item"></li>')
                 q &&
                   (Z.append(q),
                   Q.append(Z),
-                  Z.on('click', function (W) {
-                    V(H),
-                      W.stopPropagation(),
+                  Z.on('click', function (H) {
+                    V(W),
+                      H.stopPropagation(),
                       (_.hideTimeoutId = (0, d.default)(function () {
                         _.hide()
                       }))
@@ -24498,7 +24449,7 @@ PERFORMANCE OF THIS SOFTWARE.
                 var G = I.getRange(),
                   q = G == null ? void 0 : G.collapsed
                 R.$textElem.equal(N) || (N = N.getNodeTop(R))
-                var H = { editor: R, listType: _, listTarget: L, $selectionElem: N, $startElem: V, $endElem: Q },
+                var W = { editor: R, listType: _, listTarget: L, $selectionElem: N, $startElem: V, $endElem: Q },
                   Z
                 this.isOrderElem(N)
                   ? (Z = g.ClassType.Wrap)
@@ -24509,8 +24460,8 @@ PERFORMANCE OF THIS SOFTWARE.
                       : this.isOrderElem(Q)
                         ? (Z = g.ClassType.EndJoin)
                         : (Z = g.ClassType.Other)
-                var W = new g.default(g.createListHandle(Z, H, G))
-                v.updateRange(R, W.getSelectionRangeElem(), !!q)
+                var H = new g.default(g.createListHandle(Z, W, G))
+                v.updateRange(R, H.getSelectionRangeElem(), !!q)
               }
             }),
             (M.prototype.isOrderElem = function (_) {
@@ -25590,9 +25541,9 @@ PERFORMANCE OF THIS SOFTWARE.
           Q = s(117).set,
           G = s(176),
           q = s(119),
-          H = s(177),
+          W = s(177),
           Z = s(85),
-          W = s(120),
+          H = s(120),
           X = s(42),
           Y = s(101),
           K = s(10),
@@ -25651,9 +25602,9 @@ PERFORMANCE OF THIS SOFTWARE.
               Se.notified = !0
               var Me = Se.reactions
               G(function () {
-                for (var Ee = Se.value, Te = Se.state == De, Ce = 0; Me.length > Ce; ) {
+                for (var Ee = Se.value, Pe = Se.state == De, Ce = 0; Me.length > Ce; ) {
                   var Ae = Me[Ce++],
-                    Pe = Te ? Ae.ok : Ae.fail,
+                    Te = Pe ? Ae.ok : Ae.fail,
                     Re = Ae.resolve,
                     Le = Ae.reject,
                     Fe = Ae.domain,
@@ -25661,9 +25612,9 @@ PERFORMANCE OF THIS SOFTWARE.
                     Ke,
                     je
                   try {
-                    Pe
-                      ? (Te || (Se.rejection === Ie && Xe(me, Se), (Se.rejection = _e)),
-                        Pe === !0 ? (Ue = Ee) : (Fe && Fe.enter(), (Ue = Pe(Ee)), Fe && (Fe.exit(), (je = !0))),
+                    Te
+                      ? (Pe || (Se.rejection === Ie && Xe(me, Se), (Se.rejection = _e)),
+                        Te === !0 ? (Ue = Ee) : (Fe && Fe.enter(), (Ue = Te(Ee)), Fe && (Fe.exit(), (je = !0))),
                         Ue === Ae.promise ? Le(se('Promise-chain cycle')) : (Ke = Ge(Ue)) ? Ke.call(Ue, Re, Le) : Re(Ue))
                       : Le(Ee)
                   } catch (et) {
@@ -25683,7 +25634,7 @@ PERFORMANCE OF THIS SOFTWARE.
                 Me.initEvent(me, !1, !0),
                 f.dispatchEvent(Me))
               : (Me = { promise: Se, reason: we }),
-              (Ee = f['on' + me]) ? Ee(Me) : me === Oe && H('Unhandled promise rejection', we)
+              (Ee = f['on' + me]) ? Ee(Me) : me === Oe && W('Unhandled promise rejection', we)
           },
           He = function (me, Se) {
             Q.call(f, function () {
@@ -25692,7 +25643,7 @@ PERFORMANCE OF THIS SOFTWARE.
                 Ee
               if (
                 Me &&
-                ((Ee = W(function () {
+                ((Ee = H(function () {
                   de ? ue.emit('unhandledRejection', we, me) : Ze(Oe, me, we)
                 })),
                 (Se.rejection = de || We(Se) ? Ie : _e),
@@ -25725,16 +25676,16 @@ PERFORMANCE OF THIS SOFTWARE.
                 var Ee = Ge(we)
                 Ee
                   ? G(function () {
-                      var Te = { done: !1 }
+                      var Pe = { done: !1 }
                       try {
-                        Ee.call(we, ve($e, me, Te, Se), ve(ge, me, Te, Se))
+                        Ee.call(we, ve($e, me, Pe, Se), ve(ge, me, Pe, Se))
                       } catch (Ce) {
-                        ge(me, Te, Ce, Se)
+                        ge(me, Pe, Ce, Se)
                       }
                     })
                   : ((Se.value = we), (Se.state = De), ze(me, Se, !1))
-              } catch (Te) {
-                ge(me, { done: !1 }, Te, Se)
+              } catch (Pe) {
+                ge(me, { done: !1 }, Pe, Se)
               }
             }
           }
@@ -25786,8 +25737,8 @@ PERFORMANCE OF THIS SOFTWARE.
               'then',
               function (Se, we) {
                 var Me = this
-                return new ae(function (Ee, Te) {
-                  Qe.call(Me, Ee, Te)
+                return new ae(function (Ee, Pe) {
+                  Qe.call(Me, Ee, Pe)
                 }).then(Se, we)
               },
               { unsafe: !0 }
@@ -25829,36 +25780,36 @@ PERFORMANCE OF THIS SOFTWARE.
                 var we = this,
                   Me = ce(we),
                   Ee = Me.resolve,
-                  Te = Me.reject,
-                  Ce = W(function () {
+                  Pe = Me.reject,
+                  Ce = H(function () {
                     var Ae = M(we.resolve),
-                      Pe = [],
+                      Te = [],
                       Re = 0,
                       Le = 1
                     L(Se, function (Fe) {
                       var Ue = Re++,
                         Ke = !1
-                      Pe.push(void 0),
+                      Te.push(void 0),
                         Le++,
                         Ae.call(we, Fe).then(function (je) {
-                          Ke || ((Ke = !0), (Pe[Ue] = je), --Le || Ee(Pe))
-                        }, Te)
+                          Ke || ((Ke = !0), (Te[Ue] = je), --Le || Ee(Te))
+                        }, Pe)
                     }),
-                      --Le || Ee(Pe)
+                      --Le || Ee(Te)
                   })
-                return Ce.error && Te(Ce.value), Me.promise
+                return Ce.error && Pe(Ce.value), Me.promise
               },
               race: function (Se) {
                 var we = this,
                   Me = ce(we),
                   Ee = Me.reject,
-                  Te = W(function () {
+                  Pe = H(function () {
                     var Ce = M(we.resolve)
                     L(Se, function (Ae) {
                       Ce.call(we, Ae).then(Me.resolve, Ee)
                     })
                   })
-                return Te.error && Ee(Te.value), Me.promise
+                return Pe.error && Ee(Pe.value), Me.promise
               },
             }
           )
@@ -25885,11 +25836,11 @@ PERFORMANCE OF THIS SOFTWARE.
           G
         M ||
           ((_ = function () {
-            var q, H
+            var q, W
             for (b && (q = g.domain) && q.exit(); R; ) {
-              ;(H = R.fn), (R = R.next)
+              ;(W = R.fn), (R = R.next)
               try {
-                H()
+                W()
               } catch (Z) {
                 throw (R ? L() : (I = void 0), Z)
               }
@@ -25919,8 +25870,8 @@ PERFORMANCE OF THIS SOFTWARE.
           (n.exports =
             M ||
             function (q) {
-              var H = { fn: q, next: void 0 }
-              I && (I.next = H), R || ((R = H), L()), (I = H)
+              var W = { fn: q, next: void 0 }
+              I && (I.next = W), R || ((R = W), L()), (I = W)
             })
       },
       function (n, o, s) {
@@ -26238,27 +26189,27 @@ PERFORMANCE OF THIS SOFTWARE.
             splice: function (V, Q) {
               var G = p(this),
                 q = d(G.length),
-                H = u(V, q),
+                W = u(V, q),
                 Z = arguments.length,
-                W,
+                H,
                 X,
                 Y,
                 K,
                 J,
                 ee
               if (
-                (Z === 0 ? (W = X = 0) : Z === 1 ? ((W = 0), (X = q - H)) : ((W = Z - 2), (X = R(_(f(Q), 0), q - H))),
-                q + W - X > I)
+                (Z === 0 ? (H = X = 0) : Z === 1 ? ((H = 0), (X = q - W)) : ((H = Z - 2), (X = R(_(f(Q), 0), q - W))),
+                q + H - X > I)
               )
                 throw TypeError(L)
-              for (Y = v(G, X), K = 0; K < X; K++) (J = H + K), J in G && g(Y, K, G[J])
-              if (((Y.length = X), W < X)) {
-                for (K = H; K < q - X; K++) (J = K + X), (ee = K + W), J in G ? (G[ee] = G[J]) : delete G[ee]
-                for (K = q; K > q - X + W; K--) delete G[K - 1]
-              } else if (W > X)
-                for (K = q - X; K > H; K--) (J = K + X - 1), (ee = K + W - 1), J in G ? (G[ee] = G[J]) : delete G[ee]
-              for (K = 0; K < W; K++) G[K + H] = arguments[K + 2]
-              return (G.length = q - X + W), Y
+              for (Y = v(G, X), K = 0; K < X; K++) (J = W + K), J in G && g(Y, K, G[J])
+              if (((Y.length = X), H < X)) {
+                for (K = W; K < q - X; K++) (J = K + X), (ee = K + H), J in G ? (G[ee] = G[J]) : delete G[ee]
+                for (K = q; K > q - X + H; K--) delete G[K - 1]
+              } else if (H > X)
+                for (K = q - X; K > W; K--) (J = K + X - 1), (ee = K + H - 1), J in G ? (G[ee] = G[J]) : delete G[ee]
+              for (K = 0; K < H; K++) G[K + W] = arguments[K + 2]
+              return (G.length = q - X + H), Y
             },
           }
         )
@@ -26506,23 +26457,23 @@ PERFORMANCE OF THIS SOFTWARE.
           { target: 'Array', proto: !0, forced: Q },
           {
             concat: function (q) {
-              var H = p(this),
-                Z = $(H, 0),
-                W = 0,
+              var W = p(this),
+                Z = $(W, 0),
+                H = 0,
                 X,
                 Y,
                 K,
                 J,
                 ee
               for (X = -1, K = arguments.length; X < K; X++)
-                if (((ee = X === -1 ? H : arguments[X]), V(ee))) {
-                  if (((J = v(ee.length)), W + J > R)) throw TypeError(I)
-                  for (Y = 0; Y < J; Y++, W++) Y in ee && g(Z, W, ee[Y])
+                if (((ee = X === -1 ? W : arguments[X]), V(ee))) {
+                  if (((J = v(ee.length)), H + J > R)) throw TypeError(I)
+                  for (Y = 0; Y < J; Y++, H++) Y in ee && g(Z, H, ee[Y])
                 } else {
-                  if (W >= R) throw TypeError(I)
-                  g(Z, W++, ee)
+                  if (H >= R) throw TypeError(I)
+                  g(Z, H++, ee)
                 }
-              return (Z.length = W), Z
+              return (Z.length = H), Z
             },
           }
         )
@@ -26548,9 +26499,9 @@ PERFORMANCE OF THIS SOFTWARE.
           Q = s(52),
           G = s(126),
           q = s(235),
-          H = s(127),
+          W = s(127),
           Z = s(71),
-          W = s(18),
+          H = s(18),
           X = s(59),
           Y = s(19),
           K = s(53),
@@ -26574,7 +26525,7 @@ PERFORMANCE OF THIS SOFTWARE.
           xe = u.Symbol,
           De = f('JSON', 'stringify'),
           be = Z.f,
-          _e = W.f,
+          _e = H.f,
           Ie = q.f,
           ke = X.f,
           Be = J('symbols'),
@@ -26597,14 +26548,14 @@ PERFORMANCE OF THIS SOFTWARE.
                 ).a != 7
               )
             })
-              ? function (Ee, Te, Ce) {
-                  var Ae = be(ye, Te)
-                  Ae && delete ye[Te], _e(Ee, Te, Ce), Ae && Ee !== ye && _e(ye, Te, Ae)
+              ? function (Ee, Pe, Ce) {
+                  var Ae = be(ye, Pe)
+                  Ae && delete ye[Pe], _e(Ee, Pe, Ce), Ae && Ee !== ye && _e(ye, Pe, Ae)
                 }
               : _e,
-          He = function (Ee, Te) {
+          He = function (Ee, Pe) {
             var Ce = (Be[Ee] = V(xe[he]))
-            return pe(Ce, { type: ce, tag: Ee, description: Te }), p || (Ce.description = Te), Ce
+            return pe(Ce, { type: ce, tag: Ee, description: Pe }), p || (Ce.description = Pe), Ce
           },
           We = g
             ? function (Ee) {
@@ -26613,35 +26564,35 @@ PERFORMANCE OF THIS SOFTWARE.
             : function (Ee) {
                 return Object(Ee) instanceof xe
               },
-          Xe = function (Te, Ce, Ae) {
-            Te === ye && Xe(Ve, Ce, Ae), _(Te)
-            var Pe = L(Ce, !0)
+          Xe = function (Pe, Ce, Ae) {
+            Pe === ye && Xe(Ve, Ce, Ae), _(Pe)
+            var Te = L(Ce, !0)
             return (
               _(Ae),
-              b(Be, Pe)
+              b(Be, Te)
                 ? (Ae.enumerable
-                    ? (b(Te, fe) && Te[fe][Pe] && (Te[fe][Pe] = !1), (Ae = V(Ae, { enumerable: N(0, !1) })))
-                    : (b(Te, fe) || _e(Te, fe, N(1, {})), (Te[fe][Pe] = !0)),
-                  Ze(Te, Pe, Ae))
-                : _e(Te, Pe, Ae)
+                    ? (b(Pe, fe) && Pe[fe][Te] && (Pe[fe][Te] = !1), (Ae = V(Ae, { enumerable: N(0, !1) })))
+                    : (b(Pe, fe) || _e(Pe, fe, N(1, {})), (Pe[fe][Te] = !0)),
+                  Ze(Pe, Te, Ae))
+                : _e(Pe, Te, Ae)
             )
           },
-          ve = function (Te, Ce) {
-            _(Te)
+          ve = function (Pe, Ce) {
+            _(Pe)
             var Ae = I(Ce),
-              Pe = Q(Ae).concat(we(Ae))
+              Te = Q(Ae).concat(we(Ae))
             return (
-              ue(Pe, function (Re) {
-                ;(!p || $e.call(Ae, Re)) && Xe(Te, Re, Ae[Re])
+              ue(Te, function (Re) {
+                ;(!p || $e.call(Ae, Re)) && Xe(Pe, Re, Ae[Re])
               }),
-              Te
+              Pe
             )
           },
-          ge = function (Te, Ce) {
-            return Ce === void 0 ? V(Te) : ve(V(Te), Ce)
+          ge = function (Pe, Ce) {
+            return Ce === void 0 ? V(Pe) : ve(V(Pe), Ce)
           },
-          $e = function (Te) {
-            var Ce = L(Te, !0),
+          $e = function (Pe) {
+            var Ce = L(Pe, !0),
               Ae = ke.call(this, Ce)
             return this === ye && b(Be, Ce) && !b(Ve, Ce)
               ? !1
@@ -26649,45 +26600,45 @@ PERFORMANCE OF THIS SOFTWARE.
                 ? Ae
                 : !0
           },
-          me = function (Te, Ce) {
-            var Ae = I(Te),
-              Pe = L(Ce, !0)
-            if (!(Ae === ye && b(Be, Pe) && !b(Ve, Pe))) {
-              var Re = be(Ae, Pe)
-              return Re && b(Be, Pe) && !(b(Ae, fe) && Ae[fe][Pe]) && (Re.enumerable = !0), Re
+          me = function (Pe, Ce) {
+            var Ae = I(Pe),
+              Te = L(Ce, !0)
+            if (!(Ae === ye && b(Be, Te) && !b(Ve, Te))) {
+              var Re = be(Ae, Te)
+              return Re && b(Be, Te) && !(b(Ae, fe) && Ae[fe][Te]) && (Re.enumerable = !0), Re
             }
           },
-          Se = function (Te) {
-            var Ce = Ie(I(Te)),
+          Se = function (Pe) {
+            var Ce = Ie(I(Pe)),
               Ae = []
             return (
-              ue(Ce, function (Pe) {
-                !b(Be, Pe) && !b(re, Pe) && Ae.push(Pe)
+              ue(Ce, function (Te) {
+                !b(Be, Te) && !b(re, Te) && Ae.push(Te)
               }),
               Ae
             )
           },
-          we = function (Te) {
-            var Ce = Te === ye,
-              Ae = Ie(Ce ? Ve : I(Te)),
-              Pe = []
+          we = function (Pe) {
+            var Ce = Pe === ye,
+              Ae = Ie(Ce ? Ve : I(Pe)),
+              Te = []
             return (
               ue(Ae, function (Re) {
-                b(Be, Re) && (!Ce || b(ye, Re)) && Pe.push(Be[Re])
+                b(Be, Re) && (!Ce || b(ye, Re)) && Te.push(Be[Re])
               }),
-              Pe
+              Te
             )
           }
         if (
           (v ||
             ((xe = function () {
               if (this instanceof xe) throw TypeError('Symbol is not a constructor')
-              var Te = !arguments.length || arguments[0] === void 0 ? void 0 : String(arguments[0]),
-                Ce = te(Te),
-                Ae = function (Pe) {
-                  this === ye && Ae.call(Ve, Pe), b(this, fe) && b(this[fe], Ce) && (this[fe][Ce] = !1), Ze(this, Ce, N(1, Pe))
+              var Pe = !arguments.length || arguments[0] === void 0 ? void 0 : String(arguments[0]),
+                Ce = te(Pe),
+                Ae = function (Te) {
+                  this === ye && Ae.call(Ve, Te), b(this, fe) && b(this[fe], Ce) && (this[fe][Ce] = !1), Ze(this, Ce, N(1, Te))
                 }
-              return p && ze && Ze(ye, Ce, { configurable: !0, set: Ae }), He(Ce, Te)
+              return p && ze && Ze(ye, Ce, { configurable: !0, set: Ae }), He(Ce, Pe)
             }),
             K(xe[he], 'toString', function () {
               return Oe(this).tag
@@ -26696,10 +26647,10 @@ PERFORMANCE OF THIS SOFTWARE.
               return He(te(Ee), Ee)
             }),
             (X.f = $e),
-            (W.f = Xe),
+            (H.f = Xe),
             (Z.f = me),
             (G.f = q.f = Se),
-            (H.f = we),
+            (W.f = we),
             (ne.f = function (Ee) {
               return He(oe(Ee), Ee)
             }),
@@ -26719,14 +26670,14 @@ PERFORMANCE OF THIS SOFTWARE.
             { target: ce, stat: !0, forced: !v },
             {
               for: function (Ee) {
-                var Te = String(Ee)
-                if (b(Qe, Te)) return Qe[Te]
-                var Ce = xe(Te)
-                return (Qe[Te] = Ce), (Ne[Ce] = Te), Ce
+                var Pe = String(Ee)
+                if (b(Qe, Pe)) return Qe[Pe]
+                var Ce = xe(Pe)
+                return (Qe[Pe] = Ce), (Ne[Ce] = Pe), Ce
               },
-              keyFor: function (Te) {
-                if (!We(Te)) throw TypeError(Te + ' is not a symbol')
-                if (b(Ne, Te)) return Ne[Te]
+              keyFor: function (Pe) {
+                if (!We(Pe)) throw TypeError(Pe + ' is not a symbol')
+                if (b(Ne, Pe)) return Ne[Pe]
               },
               useSetter: function () {
                 ze = !0
@@ -26746,12 +26697,12 @@ PERFORMANCE OF THIS SOFTWARE.
               target: 'Object',
               stat: !0,
               forced: $(function () {
-                H.f(1)
+                W.f(1)
               }),
             },
             {
-              getOwnPropertySymbols: function (Te) {
-                return H.f(R(Te))
+              getOwnPropertySymbols: function (Pe) {
+                return W.f(R(Pe))
               },
             }
           ),
@@ -26766,16 +26717,16 @@ PERFORMANCE OF THIS SOFTWARE.
           l(
             { target: 'JSON', stat: !0, forced: Me },
             {
-              stringify: function (Te, Ce, Ae) {
-                for (var Pe = [Te], Re = 1, Le; arguments.length > Re; ) Pe.push(arguments[Re++])
-                if (((Le = Ce), !((!M(Ce) && Te === void 0) || We(Te))))
+              stringify: function (Pe, Ce, Ae) {
+                for (var Te = [Pe], Re = 1, Le; arguments.length > Re; ) Te.push(arguments[Re++])
+                if (((Le = Ce), !((!M(Ce) && Pe === void 0) || We(Pe))))
                   return (
                     A(Ce) ||
                       (Ce = function (Fe, Ue) {
                         if ((typeof Le == 'function' && (Ue = Le.call(this, Fe, Ue)), !We(Ue))) return Ue
                       }),
-                    (Pe[1] = Ce),
-                    De.apply(null, Pe)
+                    (Te[1] = Ce),
+                    De.apply(null, Te)
                   )
               },
             }
@@ -26947,21 +26898,21 @@ PERFORMANCE OF THIS SOFTWARE.
             slice: function (V, Q) {
               var G = v(this),
                 q = p(G.length),
-                H = d(V, q),
+                W = d(V, q),
                 Z = d(Q === void 0 ? q : Q, q),
-                W,
+                H,
                 X,
                 Y
               if (
                 f(G) &&
-                ((W = G.constructor),
-                typeof W == 'function' && (W === Array || f(W.prototype))
-                  ? (W = void 0)
-                  : u(W) && ((W = W[R]), W === null && (W = void 0)),
-                W === Array || W === void 0)
+                ((H = G.constructor),
+                typeof H == 'function' && (H === Array || f(H.prototype))
+                  ? (H = void 0)
+                  : u(H) && ((H = H[R]), H === null && (H = void 0)),
+                H === Array || H === void 0)
               )
-                return I.call(G, H, Z)
-              for (X = new (W === void 0 ? Array : W)(L(Z - H, 0)), Y = 0; H < Z; H++, Y++) H in G && g(X, Y, G[H])
+                return I.call(G, W, Z)
+              for (X = new (H === void 0 ? Array : H)(L(Z - W, 0)), Y = 0; W < Z; W++, Y++) W in G && g(X, Y, G[W])
               return (X.length = Y), X
             },
           }
@@ -27087,8 +27038,8 @@ PERFORMANCE OF THIS SOFTWARE.
           })
             ? function (M, _) {
                 for (var R = v(M), I = arguments.length, L = 1, N = d.f, V = p.f; I > L; )
-                  for (var Q = g(arguments[L++]), G = N ? f(Q).concat(N(Q)) : f(Q), q = G.length, H = 0, Z; q > H; )
-                    (Z = G[H++]), (!l || V.call(Q, Z)) && (R[Z] = Q[Z])
+                  for (var Q = g(arguments[L++]), G = N ? f(Q).concat(N(Q)) : f(Q), q = G.length, W = 0, Z; q > W; )
+                    (Z = G[W++]), (!l || V.call(Q, Z)) && (R[Z] = Q[Z])
                 return R
               }
             : $
@@ -27844,10 +27795,10 @@ PERFORMANCE OF THIS SOFTWARE.
                     (q = q.replace(/<p><\/p>/gim, '')),
                     (q = q.replace(I.EMPTY_P_LAST_REGEX, '')),
                     (q = q.replace(I.EMPTY_P_REGEX, '<p>'))
-                  var H = q.match(/<(img|br|hr|input)[^>]*>/gi)
+                  var W = q.match(/<(img|br|hr|input)[^>]*>/gi)
                   return (
-                    H !== null &&
-                      (0, d.default)(H).call(H, function (Z) {
+                    W !== null &&
+                      (0, d.default)(W).call(W, function (Z) {
                         Z.match(/\/>/) || (q = q.replace(Z, Z.substring(0, Z.length - 1) + '/>'))
                       }),
                     q
@@ -27891,21 +27842,21 @@ PERFORMANCE OF THIS SOFTWARE.
                   V.selection.saveRange(), V.menus.changeActive()
                 }
                 Q.on('keyup', q)
-                function H() {
-                  q(), Q.off('click', H)
+                function W() {
+                  q(), Q.off('click', W)
                 }
-                Q.on('click', H)
+                Q.on('click', W)
                 function Z() {
                   q(), G.off('mouseup', Z)
                 }
-                function W() {
-                  G.on('mouseup', Z), Q.off('mouseleave', W)
+                function H() {
+                  G.on('mouseup', Z), Q.off('mouseleave', H)
                 }
                 Q.on('mousedown', function () {
-                  Q.on('mouseleave', W)
+                  Q.on('mouseleave', H)
                 }),
                   Q.on('mouseup', function (X) {
-                    Q.off('mouseleave', W),
+                    Q.off('mouseleave', H),
                       (0, g.default)(function () {
                         var Y = V.selection,
                           K = Y.getRange()
@@ -27917,108 +27868,108 @@ PERFORMANCE OF THIS SOFTWARE.
                 var V = this.editor,
                   Q = V.$textElem,
                   G = this.eventHooks
-                Q.on('click', function (H) {
+                Q.on('click', function (W) {
                   var Z = G.clickEvents
-                  ;(0, d.default)(Z).call(Z, function (W) {
-                    return W(H)
+                  ;(0, d.default)(Z).call(Z, function (H) {
+                    return H(W)
                   })
                 }),
-                  Q.on('keyup', function (H) {
-                    if (H.keyCode === 13) {
+                  Q.on('keyup', function (W) {
+                    if (W.keyCode === 13) {
                       var Z = G.enterUpEvents
-                      ;(0, d.default)(Z).call(Z, function (W) {
-                        return W(H)
+                      ;(0, d.default)(Z).call(Z, function (H) {
+                        return H(W)
                       })
                     }
                   }),
-                  Q.on('keyup', function (H) {
+                  Q.on('keyup', function (W) {
                     var Z = G.keyupEvents
-                    ;(0, d.default)(Z).call(Z, function (W) {
-                      return W(H)
+                    ;(0, d.default)(Z).call(Z, function (H) {
+                      return H(W)
                     })
                   }),
-                  Q.on('keydown', function (H) {
+                  Q.on('keydown', function (W) {
                     var Z = G.keydownEvents
-                    ;(0, d.default)(Z).call(Z, function (W) {
-                      return W(H)
+                    ;(0, d.default)(Z).call(Z, function (H) {
+                      return H(W)
                     })
                   }),
-                  Q.on('keyup', function (H) {
-                    if (!(H.keyCode !== 8 && H.keyCode !== 46)) {
+                  Q.on('keyup', function (W) {
+                    if (!(W.keyCode !== 8 && W.keyCode !== 46)) {
                       var Z = G.deleteUpEvents
-                      ;(0, d.default)(Z).call(Z, function (W) {
-                        return W(H)
+                      ;(0, d.default)(Z).call(Z, function (H) {
+                        return H(W)
                       })
                     }
                   }),
-                  Q.on('keydown', function (H) {
-                    if (!(H.keyCode !== 8 && H.keyCode !== 46)) {
+                  Q.on('keydown', function (W) {
+                    if (!(W.keyCode !== 8 && W.keyCode !== 46)) {
                       var Z = G.deleteDownEvents
-                      ;(0, d.default)(Z).call(Z, function (W) {
-                        return W(H)
+                      ;(0, d.default)(Z).call(Z, function (H) {
+                        return H(W)
                       })
                     }
                   }),
-                  Q.on('paste', function (H) {
+                  Q.on('paste', function (W) {
                     if (!M.UA.isIE()) {
-                      H.preventDefault()
+                      W.preventDefault()
                       var Z = G.pasteEvents
-                      ;(0, d.default)(Z).call(Z, function (W) {
-                        return W(H)
+                      ;(0, d.default)(Z).call(Z, function (H) {
+                        return H(W)
                       })
                     }
                   }),
-                  Q.on('keydown', function (H) {
+                  Q.on('keydown', function (W) {
                     ;(V.isFocus || V.isCompatibleMode) &&
-                      (H.ctrlKey || H.metaKey) &&
-                      H.keyCode === 90 &&
-                      (H.preventDefault(), H.shiftKey ? V.history.restore() : V.history.revoke())
+                      (W.ctrlKey || W.metaKey) &&
+                      W.keyCode === 90 &&
+                      (W.preventDefault(), W.shiftKey ? V.history.restore() : V.history.revoke())
                   }),
-                  Q.on('keyup', function (H) {
-                    if (H.keyCode === 9) {
-                      H.preventDefault()
+                  Q.on('keyup', function (W) {
+                    if (W.keyCode === 9) {
+                      W.preventDefault()
                       var Z = G.tabUpEvents
-                      ;(0, d.default)(Z).call(Z, function (W) {
-                        return W(H)
+                      ;(0, d.default)(Z).call(Z, function (H) {
+                        return H(W)
                       })
                     }
                   }),
-                  Q.on('keydown', function (H) {
-                    if (H.keyCode === 9) {
-                      H.preventDefault()
+                  Q.on('keydown', function (W) {
+                    if (W.keyCode === 9) {
+                      W.preventDefault()
                       var Z = G.tabDownEvents
-                      ;(0, d.default)(Z).call(Z, function (W) {
-                        return W(H)
+                      ;(0, d.default)(Z).call(Z, function (H) {
+                        return H(W)
                       })
                     }
                   }),
                   Q.on(
                     'scroll',
-                    M.throttle(function (H) {
+                    M.throttle(function (W) {
                       var Z = G.textScrollEvents
-                      ;(0, d.default)(Z).call(Z, function (W) {
-                        return W(H)
+                      ;(0, d.default)(Z).call(Z, function (H) {
+                        return H(W)
                       })
                     }, 100)
                   )
-                function q(H) {
-                  H.preventDefault()
+                function q(W) {
+                  W.preventDefault()
                 }
                 b.default(document).on('dragleave', q).on('drop', q).on('dragenter', q).on('dragover', q),
                   V.beforeDestroy(function () {
                     b.default(document).off('dragleave', q).off('drop', q).off('dragenter', q).off('dragover', q)
                   }),
-                  Q.on('drop', function (H) {
-                    H.preventDefault()
+                  Q.on('drop', function (W) {
+                    W.preventDefault()
                     var Z = G.dropEvents
-                    ;(0, d.default)(Z).call(Z, function (W) {
-                      return W(H)
+                    ;(0, d.default)(Z).call(Z, function (H) {
+                      return H(W)
                     })
                   }),
-                  Q.on('click', function (H) {
+                  Q.on('click', function (W) {
                     var Z = null,
-                      W = H.target,
-                      X = b.default(W)
+                      H = W.target,
+                      X = b.default(H)
                     if (X.getNodeName() === 'A') Z = X
                     else {
                       var Y = X.parentUntil('a')
@@ -28031,12 +27982,12 @@ PERFORMANCE OF THIS SOFTWARE.
                       })
                     }
                   }),
-                  Q.on('click', function (H) {
+                  Q.on('click', function (W) {
                     var Z = null,
-                      W = H.target,
-                      X = b.default(W)
+                      H = W.target,
+                      X = b.default(H)
                     if (
-                      (X.getNodeName() === 'IMG' && !X.elems[0].getAttribute('data-emoji') && (H.stopPropagation(), (Z = X)), !!Z)
+                      (X.getNodeName() === 'IMG' && !X.elems[0].getAttribute('data-emoji') && (W.stopPropagation(), (Z = X)), !!Z)
                     ) {
                       var Y = G.imgClickEvents
                       ;(0, d.default)(Y).call(Y, function (K) {
@@ -28044,10 +27995,10 @@ PERFORMANCE OF THIS SOFTWARE.
                       })
                     }
                   }),
-                  Q.on('click', function (H) {
+                  Q.on('click', function (W) {
                     var Z = null,
-                      W = H.target,
-                      X = b.default(W)
+                      H = W.target,
+                      X = b.default(H)
                     if (X.getNodeName() === 'PRE') Z = X
                     else {
                       var Y = X.parentUntil('pre')
@@ -28060,10 +28011,10 @@ PERFORMANCE OF THIS SOFTWARE.
                       })
                     }
                   }),
-                  Q.on('click', function (H) {
+                  Q.on('click', function (W) {
                     var Z = null,
-                      W = H.target,
-                      X = b.default(W)
+                      H = W.target,
+                      X = b.default(H)
                     if ((X.getNodeName() === 'HR' && (Z = X), !!Z)) {
                       V.selection.createRangeByElem(Z), V.selection.restoreSelection()
                       var Y = G.splitLineEvents
@@ -28072,45 +28023,45 @@ PERFORMANCE OF THIS SOFTWARE.
                       })
                     }
                   }),
-                  V.$toolbarElem.on('click', function (H) {
+                  V.$toolbarElem.on('click', function (W) {
                     var Z = G.toolbarClickEvents
-                    ;(0, d.default)(Z).call(Z, function (W) {
-                      return W(H)
+                    ;(0, d.default)(Z).call(Z, function (H) {
+                      return H(W)
                     })
                   }),
-                  V.$textContainerElem.on('mousedown', function (H) {
-                    var Z = H.target,
-                      W = b.default(Z)
-                    if (W.hasClass('w-e-img-drag-rb')) {
+                  V.$textContainerElem.on('mousedown', function (W) {
+                    var Z = W.target,
+                      H = b.default(Z)
+                    if (H.hasClass('w-e-img-drag-rb')) {
                       var X = G.imgDragBarMouseDownEvents
                       ;(0, d.default)(X).call(X, function (Y) {
                         return Y()
                       })
                     }
                   }),
-                  Q.on('click', function (H) {
+                  Q.on('click', function (W) {
                     var Z = null,
-                      W = H.target
-                    if (((Z = b.default(W).parentUntilEditor('TABLE', V, W)), !!Z)) {
+                      H = W.target
+                    if (((Z = b.default(H).parentUntilEditor('TABLE', V, H)), !!Z)) {
                       var X = G.tableClickEvents
                       ;(0, d.default)(X).call(X, function (Y) {
-                        return Y(Z, H)
+                        return Y(Z, W)
                       })
                     }
                   }),
-                  Q.on('keydown', function (H) {
-                    if (H.keyCode === 13) {
+                  Q.on('keydown', function (W) {
+                    if (W.keyCode === 13) {
                       var Z = G.enterDownEvents
-                      ;(0, d.default)(Z).call(Z, function (W) {
-                        return W(H)
+                      ;(0, d.default)(Z).call(Z, function (H) {
+                        return H(W)
                       })
                     }
                   }),
-                  Q.on('click', function (H) {
+                  Q.on('click', function (W) {
                     var Z = null,
-                      W = H.target,
-                      X = b.default(W)
-                    if ((X.getNodeName() === 'VIDEO' && (H.stopPropagation(), (Z = X)), !!Z)) {
+                      H = W.target,
+                      X = b.default(H)
+                    if ((X.getNodeName() === 'VIDEO' && (W.stopPropagation(), (Z = X)), !!Z)) {
                       var Y = G.videoClickEvents
                       ;(0, d.default)(Y).call(Y, function (K) {
                         return K(Z)
@@ -28250,8 +28201,8 @@ PERFORMANCE OF THIS SOFTWARE.
               L.html(v.EMPTY_P)
               var q = L.getNode()
               A.selection.createRangeByElems(q.childNodes[0], q.childNodes[0])
-              var H = A.selection.getSelectionContainerElem()
-              A.selection.restoreSelection(), A.selection.moveCursor(H.getNode(), 0)
+              var W = A.selection.getSelectionContainerElem()
+              A.selection.restoreSelection(), A.selection.moveCursor(W.getNode(), 0)
             }
           }
           M.push(R)
@@ -28348,13 +28299,13 @@ PERFORMANCE OF THIS SOFTWARE.
               Q = V.pasteFilterStyle,
               G = V.pasteIgnoreImg,
               q = V.pasteTextHandle,
-              H = p.getPasteHtml(N, Q, G),
+              W = p.getPasteHtml(N, Q, G),
               Z = p.getPasteText(N)
             Z = Z.replace(/\n/gm, '<br>')
-            var W = R.selection.getSelectionContainerElem()
-            if (!!W) {
-              var X = W == null ? void 0 : W.getNodeName(),
-                Y = W == null ? void 0 : W.getNodeTop(R),
+            var H = R.selection.getSelectionContainerElem()
+            if (!!H) {
+              var X = H == null ? void 0 : H.getNodeName(),
+                Y = H == null ? void 0 : H.getNodeTop(R),
                 K = ''
               if ((Y.elems[0] && (K = Y == null ? void 0 : Y.getNodeName()), X === 'CODE' || K === 'PRE')) {
                 q && v.isFunction(q) && (Z = '' + (q(Z) || '')), R.cmd.do('insertHTML', b(Z))
@@ -28378,16 +28329,16 @@ PERFORMANCE OF THIS SOFTWARE.
                   R.selection.clearWindowSelectionRange()
                 return
               }
-              if (!!H)
+              if (!!W)
                 try {
-                  q && v.isFunction(q) && (H = '' + (q(H) || ''))
-                  var ne = /[\.\#\@]?\w+[ ]+\{[^}]*\}/.test(H)
+                  q && v.isFunction(q) && (W = '' + (q(W) || ''))
+                  var ne = /[\.\#\@]?\w+[ ]+\{[^}]*\}/.test(W)
                   if (ne && Q) R.cmd.do('insertHTML', '' + $(Z))
                   else {
-                    var ae = $(H)
+                    var ae = $(W)
                     if (A(ae)) {
                       var se = R.$textElem
-                      if ((R.cmd.do('insertHTML', ae), se.equal(W))) {
+                      if ((R.cmd.do('insertHTML', ae), se.equal(H))) {
                         R.selection.createEmptyRange()
                         return
                       }
@@ -28443,14 +28394,14 @@ PERFORMANCE OF THIS SOFTWARE.
           L === void 0 && (L = !0), N === void 0 && (N = !1)
           var V = [],
             Q = ''
-          function G(W) {
-            ;(W = (0, f.default)(W).call(W)), W && (g.EMPTY_TAGS.has(W) || (Q = W))
+          function G(H) {
+            ;(H = (0, f.default)(H).call(H)), H && (g.EMPTY_TAGS.has(H) || (Q = H))
           }
           function q() {
             Q = ''
           }
-          var H = new $.default()
-          H.parse(I, {
+          var W = new $.default()
+          W.parse(I, {
             startElement: function (X, Y) {
               if ((G(X), !A(X, N))) {
                 var K = g.NECESSARY_ATTRS.get(X) || [],
@@ -28720,20 +28671,20 @@ PERFORMANCE OF THIS SOFTWARE.
                 var Q,
                   G,
                   q = this,
-                  H = this.editor.config,
-                  Z = H.excludeMenus
+                  W = this.editor.config,
+                  Z = W.excludeMenus
                 ;(0, f.default)(Z) === !1 && (Z = []),
-                  (H.menus = (0, d.default)((Q = H.menus)).call(Q, function (te) {
+                  (W.menus = (0, d.default)((Q = W.menus)).call(Q, function (te) {
                     return (0, p.default)(Z).call(Z, te) === !1
                   }))
-                var W = (0, v.default)(R.default.globalCustomMenuConstructorList)
-                ;(W = (0, d.default)(W).call(W, function (te) {
+                var H = (0, v.default)(R.default.globalCustomMenuConstructorList)
+                ;(H = (0, d.default)(H).call(H, function (te) {
                   return (0, p.default)(Z).call(Z, te)
                 })),
-                  (0, g.default)(W).call(W, function (te) {
+                  (0, g.default)(H).call(H, function (te) {
                     delete R.default.globalCustomMenuConstructorList[te]
                   }),
-                  (0, g.default)((G = H.menus)).call(G, function (te) {
+                  (0, g.default)((G = W.menus)).call(G, function (te) {
                     var oe = q.constructorList[te]
                     q._initMenuList(te, oe)
                   })
@@ -28744,7 +28695,7 @@ PERFORMANCE OF THIS SOFTWARE.
                     re = ee
                   this._initMenuList(J, re)
                 }
-                this._addToToolbar(), H.showMenuTooltips && this._bindMenuTooltips()
+                this._addToToolbar(), W.showMenuTooltips && this._bindMenuTooltips()
               }),
               (V.prototype._initMenuList = function (Q, G) {
                 var q
@@ -28756,18 +28707,18 @@ PERFORMANCE OF THIS SOFTWARE.
                   )
                     console.warn('\u83DC\u5355\u540D\u79F0\u91CD\u590D:' + Q)
                   else {
-                    var H = new G(this.editor)
-                    ;(H.key = Q), this.menuList.push(H)
+                    var W = new G(this.editor)
+                    ;(W.key = Q), this.menuList.push(W)
                   }
               }),
               (V.prototype._bindMenuTooltips = function () {
                 var Q = this.editor,
                   G = Q.$toolbarElem,
                   q = Q.config,
-                  H = q.menuTooltipPosition,
+                  W = q.menuTooltipPosition,
                   Z = L.default(
                     '<div class="w-e-menu-tooltip w-e-menu-tooltip-' +
-                      H +
+                      W +
                       `">
             <div class="w-e-menu-tooltip-item-wrapper">
               <div></div>
@@ -28775,9 +28726,9 @@ PERFORMANCE OF THIS SOFTWARE.
           </div>`
                   )
                 Z.css('visibility', 'hidden'), G.append(Z), Z.css('z-index', Q.zIndex.get('tooltip'))
-                var W = 0
+                var H = 0
                 function X() {
-                  W && clearTimeout(W)
+                  H && clearTimeout(H)
                 }
                 function Y() {
                   X(), Z.css('visibility', 'hidden')
@@ -28804,10 +28755,10 @@ PERFORMANCE OF THIS SOFTWARE.
                     var ae = Z.getOffsetData(),
                       se = ne.left + ne.width / 2 - ae.width / 2
                     Z.css('left', se + 'px'),
-                      H === 'up'
+                      W === 'up'
                         ? Z.css('top', ne.top - ae.height - 8 + 'px')
-                        : H === 'down' && Z.css('top', ne.top + ne.height + 8 + 'px'),
-                      (W = (0, A.default)(function () {
+                        : W === 'down' && Z.css('top', ne.top + ne.height + 8 + 'px'),
+                      (H = (0, A.default)(function () {
                         Z.css('visibility', 'visible')
                       }, 200))
                   } else Y()
@@ -28819,13 +28770,13 @@ PERFORMANCE OF THIS SOFTWARE.
                 var Q,
                   G = this.editor,
                   q = G.$toolbarElem
-                ;(0, g.default)((Q = this.menuList)).call(Q, function (H) {
-                  var Z = H.$elem
+                ;(0, g.default)((Q = this.menuList)).call(Q, function (W) {
+                  var Z = W.$elem
                   Z && q.append(Z)
                 })
               }),
               (V.prototype.menuFind = function (Q) {
-                for (var G = this.menuList, q = 0, H = G.length; q < H; q++) if (G[q].key === Q) return G[q]
+                for (var G = this.menuList, q = 0, W = G.length; q < W; q++) if (G[q].key === Q) return G[q]
                 return G[0]
               }),
               (V.prototype.changeActive = function () {
@@ -28959,9 +28910,9 @@ PERFORMANCE OF THIS SOFTWARE.
           Q = f.__importDefault(s(365)),
           G = f.__importDefault(s(369)),
           q = f.__importDefault(s(137)),
-          H = f.__importDefault(s(378)),
+          W = f.__importDefault(s(378)),
           Z = f.__importDefault(s(380)),
-          W = f.__importDefault(s(381)),
+          H = f.__importDefault(s(381)),
           X = f.__importDefault(s(382)),
           Y = f.__importDefault(s(401)),
           K = f.__importDefault(s(406)),
@@ -28984,9 +28935,9 @@ PERFORMANCE OF THIS SOFTWARE.
           indent: Q.default,
           emoticon: G.default,
           list: q.default,
-          lineHeight: H.default,
+          lineHeight: W.default,
           undo: Z.default,
-          redo: W.default,
+          redo: H.default,
           table: X.default,
           code: Y.default,
           splitLine: K.default,
@@ -29102,12 +29053,12 @@ PERFORMANCE OF THIS SOFTWARE.
                   Q = N.config.onCatalogChange,
                   G = (0, d.default)(V).call(V, 'h1,h2,h3,h4,h5'),
                   q = []
-                ;(0, p.default)(G).call(G, function (H, Z) {
-                  var W = A.default(H),
-                    X = W.attr('id'),
-                    Y = W.getNodeName(),
-                    K = W.text()
-                  X || ((X = M.getRandomCode()), W.attr('id', X)), K && q.push({ tag: Y, id: X, text: K })
+                ;(0, p.default)(G).call(G, function (W, Z) {
+                  var H = A.default(W),
+                    X = H.attr('id'),
+                    Y = H.getNodeName(),
+                    K = H.text()
+                  X || ((X = M.getRandomCode()), H.attr('id', X)), K && q.push({ tag: Y, id: X, text: K })
                 }),
                   (0, v.default)(this.oldCatalogs) !== (0, v.default)(q) && ((this.oldCatalogs = q), Q && Q(q))
               }),
@@ -29116,16 +29067,16 @@ PERFORMANCE OF THIS SOFTWARE.
                   Q,
                   G,
                   q = this.editor,
-                  H = q.selection,
-                  Z = (Q = H.getSelectionContainerElem()) === null || Q === void 0 ? void 0 : Q.elems[0],
-                  W = ['IMG', 'VIDEO', 'TABLE', 'TH', 'TR', 'UL', 'OL', 'PRE', 'HR', 'BLOCKQUOTE'],
-                  X = A.default(H.getSelectionStartElem()),
-                  Y = A.default(H.getSelectionEndElem())
+                  W = q.selection,
+                  Z = (Q = W.getSelectionContainerElem()) === null || Q === void 0 ? void 0 : Q.elems[0],
+                  H = ['IMG', 'VIDEO', 'TABLE', 'TH', 'TR', 'UL', 'OL', 'PRE', 'HR', 'BLOCKQUOTE'],
+                  X = A.default(W.getSelectionStartElem()),
+                  Y = A.default(W.getSelectionEndElem())
                 Y.elems[0].outerHTML === A.default(_.EMPTY_P).elems[0].outerHTML && !Y.elems[0].nextSibling && (Y = Y.prev())
                 var K = []
                 K.push(X.getNodeTop(q))
                 var J = [],
-                  ee = (G = H.getRange()) === null || G === void 0 ? void 0 : G.commonAncestorContainer.childNodes
+                  ee = (G = W.getRange()) === null || G === void 0 ? void 0 : G.commonAncestorContainer.childNodes
                 ee == null ||
                   (0, p.default)(ee).call(ee, function (oe, ne) {
                     oe === K[0].getNode() && J.push(ne), oe === Y.getNodeTop(q).getNode() && J.push(ne)
@@ -29137,13 +29088,13 @@ PERFORMANCE OF THIS SOFTWARE.
                 }
                 K == null ||
                   (0, p.default)(K).call(K, function (oe, ne) {
-                    if (!V.hasTag(oe, W)) {
+                    if (!V.hasTag(oe, H)) {
                       var ae = A.default(N),
                         se = oe.parent().getNode()
                       ae.html('' + oe.html()), se.insertBefore(ae.getNode(), oe.getNode()), oe.remove()
                     }
                   }),
-                  H.createRangeByElems(Z.children[J[0]], Z.children[J[1]])
+                  W.createRangeByElems(Z.children[J[0]], Z.children[J[1]])
               }),
               (L.prototype.hasTag = function (N, V) {
                 var Q = this,
@@ -29154,8 +29105,8 @@ PERFORMANCE OF THIS SOFTWARE.
                 return (
                   (G = N.children()) === null ||
                     G === void 0 ||
-                    (0, p.default)(G).call(G, function (H) {
-                      q = Q.hasTag(A.default(H), V)
+                    (0, p.default)(G).call(G, function (W) {
+                      q = Q.hasTag(A.default(W), V)
                     }),
                   q
                 )
@@ -29242,19 +29193,19 @@ PERFORMANCE OF THIS SOFTWARE.
                   G = Q.html(),
                   q = (0, f.default)(G).call(G)
                 if (q === M.EMPTY_P) {
-                  var H = Q.children()
-                  L.selection.createRangeByElem(H, !0, !0), (V = L.selection.getSelectionContainerElem())
+                  var W = Q.children()
+                  L.selection.createRangeByElem(W, !0, !0), (V = L.selection.getSelectionContainerElem())
                 }
                 if (!(V && L.$textElem.equal(V)))
                   if (this.isActive) {
                     var Z = '',
-                      W = ''
+                      H = ''
                     if (((N = L.selection.getSelectionContainerElem()), !N)) return
                     if (N.getNodeName() !== 'A') {
                       var X = $.getParentNodeA(N)
                       N = v.default(X)
                     }
-                    ;(Z = N.elems[0].innerText), (W = N.attr('href')), this.createPanel(Z, W)
+                    ;(Z = N.elems[0].innerText), (H = N.attr('href')), this.createPanel(Z, H)
                   } else
                     L.selection.isSelectionEmpty()
                       ? this.createPanel('', '')
@@ -29293,7 +29244,7 @@ PERFORMANCE OF THIS SOFTWARE.
             Q = g.getRandom('btn-del'),
             G = b.default(_) ? 'inline-block' : 'none',
             q
-          function H() {
+          function W() {
             if (!!b.default(_)) {
               var K = _.selection.getSelectionContainerElem()
               !K || (_.selection.createRangeByElem(K), _.selection.restoreSelection(), (q = K))
@@ -29303,11 +29254,11 @@ PERFORMANCE OF THIS SOFTWARE.
             var ee = K.replace(/</g, '&lt;').replace(/>/g, '&gt;'),
               re = $.default('<a target="_blank">' + ee + '</a>'),
               te = re.elems[0]
-            ;(te.innerText = K), (te.href = J), b.default(_) && H(), _.cmd.do('insertElem', re)
+            ;(te.innerText = K), (te.href = J), b.default(_) && W(), _.cmd.do('insertElem', re)
           }
-          function W() {
+          function H() {
             if (!!b.default(_))
-              if ((H(), q.getNodeName() === 'A')) {
+              if ((W(), q.getNodeName() === 'A')) {
                 var K,
                   J = q.elems[0],
                   ee = J.parentElement
@@ -29424,7 +29375,7 @@ PERFORMANCE OF THIS SOFTWARE.
                     selector: '#' + Q,
                     type: 'click',
                     fn: function () {
-                      return W(), !0
+                      return H(), !0
                     },
                   },
                 ],
@@ -29493,9 +29444,9 @@ PERFORMANCE OF THIS SOFTWARE.
             Q = A.focusNode,
             G = A.anchorOffset,
             q = A.focusOffset,
-            H = (_ = M.textContent) !== null && _ !== void 0 ? _ : '',
+            W = (_ = M.textContent) !== null && _ !== void 0 ? _ : '',
             Z = $(M),
-            W = '',
+            H = '',
             X = '',
             Y = '',
             K = '',
@@ -29503,14 +29454,14 @@ PERFORMANCE OF THIS SOFTWARE.
             ee = Q,
             re = V
           if (V != null && V.isEqualNode(Q != null ? Q : null)) {
-            var te = v(H, V, G, q)
+            var te = v(W, V, G, q)
             return (te = b(Z, te)), te
           }
           for (
-            V && (X = v(H, V, G != null ? G : 0)),
-              Q && (K = v(H, Q, 0, q)),
-              V && (J = d(V, H)),
-              Q && (ee = d(Q, H)),
+            V && (X = v(W, V, G != null ? G : 0)),
+              Q && (K = v(W, Q, 0, q)),
+              V && (J = d(V, W)),
+              Q && (ee = d(Q, W)),
               re = (R = J == null ? void 0 : J.nextSibling) !== null && R !== void 0 ? R : V;
             !(re != null && re.isEqualNode(ee != null ? ee : null));
 
@@ -29529,7 +29480,7 @@ PERFORMANCE OF THIS SOFTWARE.
             if (ae === re) break
             re = ae
           }
-          return (W = '' + X + Y + K), (W = b(Z, W)), W
+          return (H = '' + X + Y + K), (H = b(Z, H)), H
         }
         o.insertHtml = g
         function $(A) {
@@ -29586,8 +29537,8 @@ PERFORMANCE OF THIS SOFTWARE.
                 onClick: function (V, Q) {
                   var G, q
                   V.selection.createRangeByElem(Q), V.selection.restoreSelection()
-                  var H = Q.childNodes()
-                  if ((H == null ? void 0 : H.getNodeName()) === 'IMG') {
+                  var W = Q.childNodes()
+                  if ((W == null ? void 0 : W.getNodeName()) === 'IMG') {
                     var Z =
                       (q = (G = V.selection.getSelectionContainerElem()) === null || G === void 0 ? void 0 : G.children()) ===
                         null || q === void 0
@@ -29604,11 +29555,11 @@ PERFORMANCE OF THIS SOFTWARE.
                         '>'
                     )
                   } else {
-                    var W,
+                    var H,
                       X = Q.elems[0],
                       Y = X.innerHTML,
                       K = X.parentElement
-                    K && (0, f.default)((W = g.EXTRA_TAG)).call(W, K.nodeName)
+                    K && (0, f.default)((H = g.EXTRA_TAG)).call(H, K.nodeName)
                       ? (K.innerHTML = Y)
                       : V.cmd.do('insertHTML', '<span>' + Y + '</span>')
                   }
@@ -30021,30 +29972,30 @@ PERFORMANCE OF THIS SOFTWARE.
                   G = this.getTopNodeName()
                 if (G === 'BLOCKQUOTE') {
                   var q = p.default(Q.childNodes()),
-                    H = q.length,
+                    W = q.length,
                     Z = Q
                   ;(0, f.default)(q).call(q, function (K) {
                     var J = p.default(K)
                     J.insertAfter(Z), (Z = J)
                   }),
                     Q.remove(),
-                    L.selection.moveCursor(q.elems[H - 1]),
+                    L.selection.moveCursor(q.elems[W - 1]),
                     this.tryChangeActive()
                 } else {
-                  var W = $.default(V)
+                  var H = $.default(V)
                   if (L.$textElem.equal(Q)) {
                     var X = (R = L.selection.getSelectionContainerElem()) === null || R === void 0 ? void 0 : R.elems[0]
                     L.selection.createRangeByElems(X.children[0], X.children[0]),
                       (V = L.selection.getSelectionRangeTopNodes()),
-                      (W = $.default(V)),
-                      Q.append(W)
-                  } else W.insertAfter(Q)
+                      (H = $.default(V)),
+                      Q.append(H)
+                  } else H.insertAfter(Q)
                   this.delSelectNode(V)
-                  var Y = (I = W.childNodes()) === null || I === void 0 ? void 0 : I.last().getNode()
+                  var Y = (I = H.childNodes()) === null || I === void 0 ? void 0 : I.last().getNode()
                   if (Y == null) return
                   Y.textContent ? L.selection.moveCursor(Y) : L.selection.moveCursor(Y, 0),
                     this.tryChangeActive(),
-                    p.default(b.EMPTY_P).insertAfter(W)
+                    p.default(b.EMPTY_P).insertAfter(H)
                   return
                 }
                 N && (L.selection.collapseRange(), L.selection.restoreSelection())
@@ -30279,8 +30230,8 @@ PERFORMANCE OF THIS SOFTWARE.
             A.cmd.do('insertHTML', Z + $.EMPTY_P), A.config.onlineVideoCallback(Z)
           }
           function G(Z) {
-            var W = A.config.onlineVideoCheck(Z)
-            return W === !0 ? !0 : (typeof W == 'string' && A.config.customAlert(W, 'error'), !1)
+            var H = A.config.onlineVideoCheck(Z)
+            return H === !0 ? !0 : (typeof H == 'string' && A.config.customAlert(H, 'error'), !1)
           }
           var q = [
               {
@@ -30303,8 +30254,8 @@ PERFORMANCE OF THIS SOFTWARE.
                     selector: '#' + V,
                     type: 'click',
                     fn: function () {
-                      var W = v.default('#' + N),
-                        X = W.elems[0]
+                      var H = v.default('#' + N),
+                        X = H.elems[0]
                       if (X) X.click()
                       else return !0
                     },
@@ -30313,8 +30264,8 @@ PERFORMANCE OF THIS SOFTWARE.
                     selector: '#' + N,
                     type: 'change',
                     fn: function () {
-                      var W = v.default('#' + N),
-                        X = W.elems[0]
+                      var H = v.default('#' + N),
+                        X = H.elems[0]
                       if (!X) return !0
                       var Y = X.files
                       return Y.length && R.uploadVideo(Y), !0
@@ -30351,9 +30302,9 @@ PERFORMANCE OF THIS SOFTWARE.
                     selector: '#' + L,
                     type: 'click',
                     fn: function () {
-                      var W,
+                      var H,
                         X = v.default('#' + I),
-                        Y = (0, f.default)((W = X.val())).call(W)
+                        Y = (0, f.default)((H = X.val())).call(H)
                       if (!!Y && !!G(Y)) return Q(Y), !0
                     },
                     bindEnter: !0,
@@ -30361,11 +30312,11 @@ PERFORMANCE OF THIS SOFTWARE.
                 ],
               },
             ],
-            H = { width: 300, height: 0, tabs: [] }
+            W = { width: 300, height: 0, tabs: [] }
           return (
-            window.FileReader && (_.uploadVideoServer || _.customUploadVideo) && H.tabs.push(q[0]),
-            _.showLinkVideo && H.tabs.push(q[1]),
-            H
+            window.FileReader && (_.uploadVideoServer || _.customUploadVideo) && W.tabs.push(q[0]),
+            _.showLinkVideo && W.tabs.push(q[1]),
+            W
           )
         }
         o.default = b
@@ -30398,9 +30349,9 @@ PERFORMANCE OF THIS SOFTWARE.
                     q = function (pe) {
                       return V.i18next.t(G + pe)
                     },
-                    H = Q.uploadVideoServer,
+                    W = Q.uploadVideoServer,
                     Z = Q.uploadVideoMaxSize,
-                    W = Z / 1024,
+                    H = Z / 1024,
                     X = Q.uploadVideoName,
                     Y = Q.uploadVideoParams,
                     K = Q.uploadVideoParamsWithUrl,
@@ -30429,8 +30380,8 @@ PERFORMANCE OF THIS SOFTWARE.
                           se.push('\u3010' + pe + '\u3011' + q('\u4E0D\u662F\u89C6\u9891'))
                           return
                         }
-                        if (W < Oe) {
-                          se.push('\u3010' + pe + '\u3011' + q('\u5927\u4E8E') + ' ' + W + 'M')
+                        if (H < Oe) {
+                          se.push('\u3010' + pe + '\u3011' + q('\u5927\u4E8E') + ' ' + H + 'M')
                           return
                         }
                         ae.push(de)
@@ -30463,17 +30414,17 @@ PERFORMANCE OF THIS SOFTWARE.
                       var Oe = X || de.name
                       ae.length > 1 && (Oe = Oe + (pe + 1)), ue.append(Oe, de)
                     }),
-                    H)
+                    W)
                   ) {
-                    var fe = H.split('#')
-                    H = fe[0]
+                    var fe = W.split('#')
+                    W = fe[0]
                     var ce = fe[1] || ''
                     ;(0, p.default)($).call($, Y, function (de, pe) {
-                      K && ((0, v.default)(H).call(H, '?') > 0 ? (H += '&') : (H += '?'), (H = H + de + '=' + pe)),
+                      K && ((0, v.default)(W).call(W, '?') > 0 ? (W += '&') : (W += '?'), (W = W + de + '=' + pe)),
                         ue.append(de, pe)
                     }),
-                      ce && (H += '#' + ce)
-                    var he = b.default(H, {
+                      ce && (W += '#' + ce)
+                    var he = b.default(W, {
                       timeout: re,
                       formData: ue,
                       headers: J,
@@ -30541,8 +30492,8 @@ PERFORMANCE OF THIS SOFTWARE.
                 var N = this.editor,
                   V = N.config,
                   Q = 'validate.',
-                  G = function (Z, W) {
-                    return W === void 0 && (W = Q), N.i18next.t(W + Z)
+                  G = function (Z, H) {
+                    return H === void 0 && (H = Q), N.i18next.t(H + Z)
                   }
                 if (!V.customInsertVideo)
                   _.UA.isFirefox
@@ -30777,9 +30728,9 @@ PERFORMANCE OF THIS SOFTWARE.
                 ;(N = V.onlyUploadConf.$elem),
                   (0, f.default)((Q = V.onlyUploadConf.events)).call(Q, function (G) {
                     var q = G.type,
-                      H = G.fn || p.EMPTY_FN
+                      W = G.fn || p.EMPTY_FN
                     N.on(q, function (Z) {
-                      Z.stopPropagation(), H(Z)
+                      Z.stopPropagation(), W(Z)
                     })
                   })
               }
@@ -30907,15 +30858,15 @@ PERFORMANCE OF THIS SOFTWARE.
           var I = R.$textContainerElem,
             L,
             N = b(R, I)
-          function V(q, H) {
+          function V(q, W) {
             q.on('click', function (Z) {
               Z.stopPropagation()
             }),
               q.on('mousedown', '.w-e-img-drag-rb', function (Z) {
                 if ((Z.preventDefault(), !L)) return
-                var W = Z.clientX,
+                var H = Z.clientX,
                   X = Z.clientY,
-                  Y = H.getBoundingClientRect(),
+                  Y = W.getBoundingClientRect(),
                   K = L.getBoundingClientRect(),
                   J = K.width,
                   ee = K.height,
@@ -30931,7 +30882,7 @@ PERFORMANCE OF THIS SOFTWARE.
                 function ue(ce) {
                   ce.stopPropagation(),
                     ce.preventDefault(),
-                    (ne = J + (ce.clientX - W)),
+                    (ne = J + (ce.clientX - H)),
                     (ae = ee + (ce.clientY - X)),
                     ne / ae != oe && (ae = ne / oe),
                     (ne = (0, d.default)(ne.toFixed(2))),
@@ -31192,14 +31143,14 @@ PERFORMANCE OF THIS SOFTWARE.
             Q = g.getRandom('input-link-url-href'),
             G = g.getRandom('btn-link'),
             q = 'menus.panelMenus.image.',
-            H = function (oe, ne) {
+            W = function (oe, ne) {
               return ne === void 0 && (ne = q), A.i18next.t(ne + oe)
             }
           function Z(te, oe, ne) {
             var ae = _.linkImgCheck(te)
             return ae === !0 ? !0 : (typeof ae == 'string' && _.customAlert(ae, 'error'), !1)
           }
-          var W = _.uploadImgMaxLength === 1 ? '' : 'multiple="multiple"',
+          var H = _.uploadImgMaxLength === 1 ? '' : 'multiple="multiple"',
             X = (0, f.default)((M = _.uploadImgAccept))
               .call(M, function (te) {
                 return 'image/' + te
@@ -31223,7 +31174,7 @@ PERFORMANCE OF THIS SOFTWARE.
                 <input id="` +
                 L +
                 '" type="file" ' +
-                W +
+                H +
                 ' accept="' +
                 X +
                 `"/>
@@ -31264,7 +31215,7 @@ PERFORMANCE OF THIS SOFTWARE.
             type="text"
             class="block"
             placeholder="` +
-                H('\u56FE\u7247\u5730\u5740') +
+                W('\u56FE\u7247\u5730\u5740') +
                 '"/>',
             ]
           _.showLinkImgAlt &&
@@ -31277,7 +31228,7 @@ PERFORMANCE OF THIS SOFTWARE.
             type="text"
             class="block"
             placeholder="` +
-                H('\u56FE\u7247\u6587\u5B57\u8BF4\u660E') +
+                W('\u56FE\u7247\u6587\u5B57\u8BF4\u660E') +
                 '"/>'
             ),
             _.showLinkImgHref &&
@@ -31290,13 +31241,13 @@ PERFORMANCE OF THIS SOFTWARE.
             type="text"
             class="block"
             placeholder="` +
-                  H('\u8DF3\u8F6C\u94FE\u63A5') +
+                  W('\u8DF3\u8F6C\u94FE\u63A5') +
                   '"/>'
               )
           var ee = [
-              { title: H('\u4E0A\u4F20\u56FE\u7247'), tpl: Y('w-e-up-img-container', 'w-e-icon-upload2', ''), events: K },
+              { title: W('\u4E0A\u4F20\u56FE\u7247'), tpl: Y('w-e-up-img-container', 'w-e-icon-upload2', ''), events: K },
               {
-                title: H('\u7F51\u7EDC\u56FE\u7247'),
+                title: W('\u7F51\u7EDC\u56FE\u7247'),
                 tpl:
                   `<div>
                     ` +
@@ -31306,7 +31257,7 @@ PERFORMANCE OF THIS SOFTWARE.
                         <button type="button" id="` +
                   G +
                   '" class="right">' +
-                  H('\u63D2\u5165', '') +
+                  W('\u63D2\u5165', '') +
                   `</button>
                     </div>
                 </div>`,
@@ -31667,8 +31618,8 @@ PERFORMANCE OF THIS SOFTWARE.
                   Q = [],
                   G = I == null ? void 0 : I.getNodeName(),
                   q = L.prior,
-                  H = N.prior
-                if ((!L.prior && !N.prior) || (!(q != null && q.prev().length) && !(H != null && H.next().length))) {
+                  W = N.prior
+                if ((!L.prior && !N.prior) || (!(q != null && q.prev().length) && !(W != null && W.next().length))) {
                   var Z
                   ;(0, f.default)((Z = I == null ? void 0 : I.children())).call(Z, function (re) {
                     Q.push(p.default(re))
@@ -31683,9 +31634,9 @@ PERFORMANCE OF THIS SOFTWARE.
                     g.insertBefore(I, V, I.elems[0]),
                     I.remove()
                 } else {
-                  for (var W = q; W.length; ) Q.push(W), H != null && H.equal(W) ? (W = p.default(void 0)) : (W = W.next())
+                  for (var H = q; H.length; ) Q.push(H), W != null && W.equal(H) ? (H = p.default(void 0)) : (H = H.next())
                   var X = q.prev(),
-                    Y = H.next()
+                    Y = W.next()
                   if (
                     (G === _
                       ? (V = g.createElementFragment(Q, g.createDocumentFragment(), 'p'))
@@ -31775,13 +31726,13 @@ PERFORMANCE OF THIS SOFTWARE.
                   Q = this.options,
                   G = Q.editor,
                   q = Q.listType,
-                  H = Q.listTarget,
+                  W = Q.listTarget,
                   Z = Q.$startElem,
-                  W = Q.$endElem,
+                  H = Q.$endElem,
                   X,
                   Y = G.selection.getSelectionRangeTopNodes(),
                   K = Z == null ? void 0 : Z.getNodeName(),
-                  J = W == null ? void 0 : W.getNodeName()
+                  J = H == null ? void 0 : H.getNodeName()
                 if (K === J)
                   if (Y.length > 2)
                     if (
@@ -31790,12 +31741,12 @@ PERFORMANCE OF THIS SOFTWARE.
                       (X = g.createElementFragment(g.filterSelectionNodes(Y), g.createDocumentFragment())),
                       K === q)
                     )
-                      (M = W.children()) === null ||
+                      (M = H.children()) === null ||
                         M === void 0 ||
                         (0, f.default)(M).call(M, function (ce) {
                           X.append(ce)
                         }),
-                        W.remove(),
+                        H.remove(),
                         this.selectionRangeElem.set(X),
                         Z.elems[0].append(X)
                     else {
@@ -31809,11 +31760,11 @@ PERFORMANCE OF THIS SOFTWARE.
                         var oe = te.elems[0]
                         ;(te = te.next()), ee.append(oe)
                       }
-                      for (var ne = g.getEndPoint(W), ae = []; ne.length; ) ae.unshift(ne.elems[0]), (ne = ne.prev())
+                      for (var ne = g.getEndPoint(H), ae = []; ne.length; ) ae.unshift(ne.elems[0]), (ne = ne.prev())
                       ;(0, f.default)(ae).call(ae, function (ce) {
                         re.append(ce)
                       })
-                      var se = g.createElement(H)
+                      var se = g.createElement(W)
                       se.append(ee),
                         se.append(X),
                         se.append(re),
@@ -31821,28 +31772,28 @@ PERFORMANCE OF THIS SOFTWARE.
                         this.selectionRangeElem.set(X),
                         p.default(se).insertAfter(Z),
                         !(!((_ = Z.children()) === null || _ === void 0) && _.length) && Z.remove(),
-                        !(!((R = W.children()) === null || R === void 0) && R.length) && W.remove()
+                        !(!((R = H.children()) === null || R === void 0) && R.length) && H.remove()
                     }
                   else {
                     Y.length = 0
                     for (var te = g.getStartPoint(Z); te.length; ) Y.push(te), (te = te.next())
-                    for (var ne = g.getEndPoint(W), ae = []; ne.length; ) ae.unshift(ne), (ne = ne.prev())
+                    for (var ne = g.getEndPoint(H), ae = []; ne.length; ) ae.unshift(ne), (ne = ne.prev())
                     Y.push.apply(Y, ae),
                       K === q
                         ? ((X = g.createElementFragment(Y, g.createDocumentFragment(), 'p')),
                           this.selectionRangeElem.set(X),
-                          g.insertBefore(Z, X, W.elems[0]))
-                        : ((X = g.createElement(H)),
+                          g.insertBefore(Z, X, H.elems[0]))
+                        : ((X = g.createElement(W)),
                           (0, f.default)(Y).call(Y, function (pe) {
                             X.append(pe.elems[0])
                           }),
                           this.selectionRangeElem.set(X),
                           p.default(X).insertAfter(Z)),
-                      !(!((I = Z.children()) === null || I === void 0) && I.length) && W.remove(),
-                      !(!((L = W.children()) === null || L === void 0) && L.length) && W.remove()
+                      !(!((I = Z.children()) === null || I === void 0) && I.length) && H.remove(),
+                      !(!((L = H.children()) === null || L === void 0) && L.length) && H.remove()
                   }
                 else {
-                  for (var le = [], ne = g.getEndPoint(W); ne.length; ) le.unshift(ne), (ne = ne.prev())
+                  for (var le = [], ne = g.getEndPoint(H); ne.length; ) le.unshift(ne), (ne = ne.prev())
                   for (var ue = [], te = g.getStartPoint(Z); te.length; ) ue.push(te), (te = te.next())
                   if (
                     ((X = g.createDocumentFragment()),
@@ -31858,11 +31809,11 @@ PERFORMANCE OF THIS SOFTWARE.
                     this.selectionRangeElem.set(X),
                     K === q)
                   )
-                    Z.elems[0].append(X), !(!((N = W.children()) === null || N === void 0) && N.length) && W.remove()
-                  else if (!((V = W.children()) === null || V === void 0) && V.length) {
-                    var fe = W.children()
+                    Z.elems[0].append(X), !(!((N = H.children()) === null || N === void 0) && N.length) && H.remove()
+                  else if (!((V = H.children()) === null || V === void 0) && V.length) {
+                    var fe = H.children()
                     g.insertBefore(fe, X, fe.elems[0])
-                  } else W.elems[0].append(X)
+                  } else H.elems[0].append(X)
                 }
               }),
               A
@@ -31896,7 +31847,7 @@ PERFORMANCE OF THIS SOFTWARE.
                   Q = R.selection.getSelectionRangeTopNodes(),
                   G = N == null ? void 0 : N.getNodeName()
                 Q.shift()
-                for (var q = [], H = g.getStartPoint(N); H.length; ) q.push(H), (H = H.next())
+                for (var q = [], W = g.getStartPoint(N); W.length; ) q.push(W), (W = W.next())
                 G === I
                   ? ((V = g.createDocumentFragment()),
                     (0, f.default)(q).call(q, function (Z) {
@@ -31946,22 +31897,22 @@ PERFORMANCE OF THIS SOFTWARE.
                   G = I.selection.getSelectionRangeTopNodes(),
                   q = V == null ? void 0 : V.getNodeName()
                 G.pop()
-                for (var H = [], Z = g.getEndPoint(V); Z.length; ) H.unshift(Z), (Z = Z.prev())
+                for (var W = [], Z = g.getEndPoint(V); Z.length; ) W.unshift(Z), (Z = Z.prev())
                 if (q === L)
                   if (
                     ((Q = g.createElementFragment(g.filterSelectionNodes(G), g.createDocumentFragment())),
-                    (0, f.default)(H).call(H, function (Y) {
+                    (0, f.default)(W).call(W, function (Y) {
                       return Q.append(Y.elems[0])
                     }),
                     this.selectionRangeElem.set(Q),
                     !((M = V.children()) === null || M === void 0) && M.length)
                   ) {
-                    var W = V.children()
-                    g.insertBefore(W, Q, W.elems[0])
+                    var H = V.children()
+                    g.insertBefore(H, Q, H.elems[0])
                   } else V.elems[0].append(Q)
                 else {
                   var X = g.filterSelectionNodes(G)
-                  X.push.apply(X, H),
+                  X.push.apply(X, W),
                     (Q = g.createElementFragment(X, g.createElement(N))),
                     this.selectionRangeElem.set(Q),
                     p.default(Q).insertBefore(V),
@@ -32043,11 +31994,11 @@ PERFORMANCE OF THIS SOFTWARE.
                         Q = this.getDom(N),
                         G = this.getDom(V),
                         q = I.elems[0].children,
-                        H = 0;
-                      H < q.length;
-                      H++
+                        W = 0;
+                      W < q.length;
+                      W++
                     ) {
-                      var Z = q[H]
+                      var Z = q[W]
                       if (
                         g.default(Z).getNodeName() === 'P' &&
                         (Z === Q && (L = !0), L && (g.default(Z).css('line-height', _), Z === G))
@@ -32059,8 +32010,8 @@ PERFORMANCE OF THIS SOFTWARE.
                     R.selection.createRangeByElems(N, V)
                     return
                   }
-                  var W = I.elems[0],
-                    X = this.getDom(W)
+                  var H = I.elems[0],
+                    X = this.getDom(H)
                   g.default(X).getNodeName() === 'P' && (g.default(X).css('line-height', _), R.selection.createRangeByElems(X, X))
                 }
               }),
@@ -32295,9 +32246,9 @@ PERFORMANCE OF THIS SOFTWARE.
                     type: 'click',
                     fn: function () {
                       var q = Number(v.default('#' + _).val()),
-                        H = Number(v.default('#' + R).val())
-                      return $(H) && $(q)
-                        ? (M.createAction(H, q), !0)
+                        W = Number(v.default('#' + R).val())
+                      return $(W) && $(q)
+                        ? (M.createAction(W, q), !0)
                         : (A.config.customAlert('\u8868\u683C\u884C\u5217\u8BF7\u8F93\u5165\u6B63\u6574\u6570', 'warning'), !1)
                     },
                     bindEnter: !0,
@@ -32423,22 +32374,22 @@ PERFORMANCE OF THIS SOFTWARE.
           function L(V) {
             var Q = new g.default(R),
               G = 'menus.panelMenus.table.',
-              q = function (W, X) {
-                return X === void 0 && (X = G), R.i18next.t(X + W)
+              q = function (H, X) {
+                return X === void 0 && (X = G), R.i18next.t(X + H)
               },
-              H = [
+              W = [
                 {
                   $elem: d.default('<span>' + q('\u5220\u9664\u8868\u683C') + '</span>'),
-                  onClick: function (W, X) {
-                    return W.selection.createRangeByElem(X), W.selection.restoreSelection(), W.cmd.do('insertHTML', $.EMPTY_P), !0
+                  onClick: function (H, X) {
+                    return H.selection.createRangeByElem(X), H.selection.restoreSelection(), H.cmd.do('insertHTML', $.EMPTY_P), !0
                   },
                 },
                 {
                   $elem: d.default('<span>' + q('\u6DFB\u52A0\u884C') + '</span>'),
-                  onClick: function (W, X) {
-                    var Y = A(W)
+                  onClick: function (H, X) {
+                    var Y = A(H)
                     if (Y) return !0
-                    var K = d.default(W.selection.getSelectionStartElem()),
+                    var K = d.default(H.selection.getSelectionStartElem()),
                       J = Q.getRowNode(K.elems[0])
                     if (!J) return !0
                     var ee = Number(Q.getCurrentRowIndex(X.elems[0], J)),
@@ -32446,19 +32397,19 @@ PERFORMANCE OF THIS SOFTWARE.
                       te = Q.getTableHtml(v.default.ProcessingRow(d.default(re), ee).elems[0])
                     return (
                       (te = _(X, te)),
-                      W.selection.createRangeByElem(X),
-                      W.selection.restoreSelection(),
-                      W.cmd.do('insertHTML', te),
+                      H.selection.createRangeByElem(X),
+                      H.selection.restoreSelection(),
+                      H.cmd.do('insertHTML', te),
                       !0
                     )
                   },
                 },
                 {
                   $elem: d.default('<span>' + q('\u5220\u9664\u884C') + '</span>'),
-                  onClick: function (W, X) {
-                    var Y = A(W)
+                  onClick: function (H, X) {
+                    var Y = A(H)
                     if (Y) return !0
-                    var K = d.default(W.selection.getSelectionStartElem()),
+                    var K = d.default(H.selection.getSelectionStartElem()),
                       J = Q.getRowNode(K.elems[0])
                     if (!J) return !0
                     var ee = Number(Q.getCurrentRowIndex(X.elems[0], J)),
@@ -32466,60 +32417,60 @@ PERFORMANCE OF THIS SOFTWARE.
                       te = v.default.DeleteRow(d.default(re), ee).elems[0].children[0].children.length,
                       oe = ''
                     return (
-                      W.selection.createRangeByElem(X),
-                      W.selection.restoreSelection(),
+                      H.selection.createRangeByElem(X),
+                      H.selection.restoreSelection(),
                       te === 0 ? (oe = $.EMPTY_P) : (oe = Q.getTableHtml(v.default.DeleteRow(d.default(re), ee).elems[0])),
                       (oe = _(X, oe)),
-                      W.cmd.do('insertHTML', oe),
+                      H.cmd.do('insertHTML', oe),
                       !0
                     )
                   },
                 },
                 {
                   $elem: d.default('<span>' + q('\u6DFB\u52A0\u5217') + '</span>'),
-                  onClick: function (W, X) {
-                    var Y = A(W)
+                  onClick: function (H, X) {
+                    var Y = A(H)
                     if (Y) return !0
-                    var K = d.default(W.selection.getSelectionStartElem()),
+                    var K = d.default(H.selection.getSelectionStartElem()),
                       J = Q.getCurrentColIndex(K.elems[0]),
                       ee = Q.getTableHtml(X.elems[0]),
                       re = Q.getTableHtml(v.default.ProcessingCol(d.default(ee), J).elems[0])
                     return (
                       (re = _(X, re)),
-                      W.selection.createRangeByElem(X),
-                      W.selection.restoreSelection(),
-                      W.cmd.do('insertHTML', re),
+                      H.selection.createRangeByElem(X),
+                      H.selection.restoreSelection(),
+                      H.cmd.do('insertHTML', re),
                       !0
                     )
                   },
                 },
                 {
                   $elem: d.default('<span>' + q('\u5220\u9664\u5217') + '</span>'),
-                  onClick: function (W, X) {
-                    var Y = A(W)
+                  onClick: function (H, X) {
+                    var Y = A(H)
                     if (Y) return !0
-                    var K = d.default(W.selection.getSelectionStartElem()),
+                    var K = d.default(H.selection.getSelectionStartElem()),
                       J = Q.getCurrentColIndex(K.elems[0]),
                       ee = Q.getTableHtml(X.elems[0]),
                       re = v.default.DeleteCol(d.default(ee), J),
                       te = re.elems[0].children[0].children[0].children.length,
                       oe = ''
                     return (
-                      W.selection.createRangeByElem(X),
-                      W.selection.restoreSelection(),
+                      H.selection.createRangeByElem(X),
+                      H.selection.restoreSelection(),
                       te === 0 ? (oe = $.EMPTY_P) : (oe = Q.getTableHtml(re.elems[0])),
                       (oe = _(X, oe)),
-                      W.cmd.do('insertHTML', oe),
+                      H.cmd.do('insertHTML', oe),
                       !0
                     )
                   },
                 },
                 {
                   $elem: d.default('<span>' + q('\u8BBE\u7F6E\u8868\u5934') + '</span>'),
-                  onClick: function (W, X) {
-                    var Y = A(W)
+                  onClick: function (H, X) {
+                    var Y = A(H)
                     if (Y) return !0
-                    var K = d.default(W.selection.getSelectionStartElem()),
+                    var K = d.default(H.selection.getSelectionStartElem()),
                       J = Q.getRowNode(K.elems[0])
                     if (!J) return !0
                     var ee = Number(Q.getCurrentRowIndex(X.elems[0], J))
@@ -32528,17 +32479,17 @@ PERFORMANCE OF THIS SOFTWARE.
                       te = Q.getTableHtml(v.default.setTheHeader(d.default(re), ee, 'th').elems[0])
                     return (
                       (te = _(X, te)),
-                      W.selection.createRangeByElem(X),
-                      W.selection.restoreSelection(),
-                      W.cmd.do('insertHTML', te),
+                      H.selection.createRangeByElem(X),
+                      H.selection.restoreSelection(),
+                      H.cmd.do('insertHTML', te),
                       !0
                     )
                   },
                 },
                 {
                   $elem: d.default('<span>' + q('\u53D6\u6D88\u8868\u5934') + '</span>'),
-                  onClick: function (W, X) {
-                    var Y = d.default(W.selection.getSelectionStartElem()),
+                  onClick: function (H, X) {
+                    var Y = d.default(H.selection.getSelectionStartElem()),
                       K = Q.getRowNode(Y.elems[0])
                     if (!K) return !0
                     var J = Number(Q.getCurrentRowIndex(X.elems[0], K))
@@ -32547,15 +32498,15 @@ PERFORMANCE OF THIS SOFTWARE.
                       re = Q.getTableHtml(v.default.setTheHeader(d.default(ee), J, 'td').elems[0])
                     return (
                       (re = _(X, re)),
-                      W.selection.createRangeByElem(X),
-                      W.selection.restoreSelection(),
-                      W.cmd.do('insertHTML', re),
+                      H.selection.createRangeByElem(X),
+                      H.selection.restoreSelection(),
+                      H.cmd.do('insertHTML', re),
                       !0
                     )
                   },
                 },
               ]
-            ;(I = new p.default(R, V, H)), I.create()
+            ;(I = new p.default(R, V, W)), I.create()
           }
           function N() {
             I && (I.remove(), (I = null))
@@ -32599,40 +32550,40 @@ PERFORMANCE OF THIS SOFTWARE.
             var Q = L(N),
               G = (0, f.default)(Array.prototype).apply(Q.children),
               q = G[0].children.length,
-              H = document.createElement('tr'),
+              W = document.createElement('tr'),
               Z = 0;
             Z < q;
             Z++
           ) {
-            var W = document.createElement('td')
-            H.appendChild(W)
+            var H = document.createElement('td')
+            W.appendChild(H)
           }
-          return (0, d.default)(G).call(G, V + 1, 0, H), I(Q, G), $.default(Q.parentNode)
+          return (0, d.default)(G).call(G, V + 1, 0, W), I(Q, G), $.default(Q.parentNode)
         }
         function A(N, V) {
           for (
             var Q = L(N),
               G = (0, f.default)(Array.prototype).apply(Q.children),
-              q = function (W) {
+              q = function (H) {
                 var X,
                   Y = []
                 for (
-                  (0, p.default)((X = (0, v.default)(G[W].children))).call(X, function (ee) {
+                  (0, p.default)((X = (0, v.default)(G[H].children))).call(X, function (ee) {
                     Y.push(ee)
                   });
-                  G[W].children.length !== 0;
+                  G[H].children.length !== 0;
 
                 )
-                  G[W].removeChild(G[W].children[0])
+                  G[H].removeChild(G[H].children[0])
                 var K = $.default(Y[0]).getNodeName() !== 'TH' ? document.createElement('td') : document.createElement('th')
                 ;(0, d.default)(Y).call(Y, V + 1, 0, K)
-                for (var J = 0; J < Y.length; J++) G[W].appendChild(Y[J])
+                for (var J = 0; J < Y.length; J++) G[H].appendChild(Y[J])
               },
-              H = 0;
-            H < G.length;
-            H++
+              W = 0;
+            W < G.length;
+            W++
           )
-            q(H)
+            q(W)
           return I(Q, G), $.default(Q.parentNode)
         }
         function M(N, V) {
@@ -32644,47 +32595,47 @@ PERFORMANCE OF THIS SOFTWARE.
           for (
             var Q = L(N),
               G = (0, f.default)(Array.prototype).apply(Q.children),
-              q = function (W) {
+              q = function (H) {
                 var X,
                   Y = []
                 for (
-                  (0, p.default)((X = (0, v.default)(G[W].children))).call(X, function (J) {
+                  (0, p.default)((X = (0, v.default)(G[H].children))).call(X, function (J) {
                     Y.push(J)
                   });
-                  G[W].children.length !== 0;
+                  G[H].children.length !== 0;
 
                 )
-                  G[W].removeChild(G[W].children[0])
+                  G[H].removeChild(G[H].children[0])
                 ;(0, d.default)(Y).call(Y, V, 1)
-                for (var K = 0; K < Y.length; K++) G[W].appendChild(Y[K])
+                for (var K = 0; K < Y.length; K++) G[H].appendChild(Y[K])
               },
-              H = 0;
-            H < G.length;
-            H++
+              W = 0;
+            W < G.length;
+            W++
           )
-            q(H)
+            q(W)
           return I(Q, G), $.default(Q.parentNode)
         }
         function R(N, V, Q) {
           for (
             var G = L(N),
               q = (0, f.default)(Array.prototype).apply(G.children),
-              H = q[V].children,
+              W = q[V].children,
               Z = document.createElement('tr'),
-              W = function (K) {
+              H = function (K) {
                 var J,
                   ee = document.createElement(Q),
-                  re = H[K]
+                  re = W[K]
                 ;(0, p.default)((J = (0, v.default)(re.childNodes))).call(J, function (te) {
                   ee.appendChild(te)
                 }),
                   Z.appendChild(ee)
               },
               X = 0;
-            X < H.length;
+            X < W.length;
             X++
           )
-            W(X)
+            H(X)
           return (0, d.default)(q).call(q, V, 1, Z), I(G, q), $.default(G.parentNode)
         }
         function I(N, V) {
@@ -32735,10 +32686,10 @@ PERFORMANCE OF THIS SOFTWARE.
             Q,
             G,
             q,
-            H,
+            W,
             Z
           if ((I && (R = l(R, _ > 2 ? arguments[2] : void 0, 2)), L != null && !(M == Array && d(L))))
-            for (q = L.call(A), H = q.next, Q = new M(); !(G = H.call(q)).done; N++)
+            for (q = L.call(A), W = q.next, Q = new M(); !(G = W.call(q)).done; N++)
               (Z = I ? f(q, R, [G.value, N], !0) : G.value), v(Q, N, Z)
           else for (V = p(A.length), Q = new M(V); V > N; N++) (Z = I ? R(A[N], N) : A[N]), v(Q, N, Z)
           return (Q.length = N), Q
@@ -32895,14 +32846,14 @@ PERFORMANCE OF THIS SOFTWARE.
               q = Q.match(/<span\sclass="hljs[\s|\S]+?\/span>/gm)
             if (!q || !q.length) return Q
             for (
-              var H = (0, f.default)((G = g.deepClone(q))).call(G, function (W) {
-                  return (W = W.replace(/<span\sclass="hljs[^>]+>/, '')), W.replace(/<\/span>/, '')
+              var W = (0, f.default)((G = g.deepClone(q))).call(G, function (H) {
+                  return (H = H.replace(/<span\sclass="hljs[^>]+>/, '')), H.replace(/<\/span>/, '')
                 }),
                 Z = 0;
               Z < q.length;
               Z++
             )
-              Q = Q.replace(q[Z], H[Z])
+              Q = Q.replace(q[Z], W[Z])
             return V(Q)
           }
         }
@@ -32954,23 +32905,23 @@ PERFORMANCE OF THIS SOFTWARE.
             I = p.getRandom('input-iframe'),
             L = p.getRandom('select'),
             N = p.getRandom('btn-ok')
-          function V(H, Z) {
-            var W,
+          function V(W, Z) {
+            var H,
               X = g.default(A)
             X && Q()
-            var Y = (W = A.selection.getSelectionStartElem()) === null || W === void 0 ? void 0 : W.elems[0].innerHTML
+            var Y = (H = A.selection.getSelectionStartElem()) === null || H === void 0 ? void 0 : H.elems[0].innerHTML
             Y && A.cmd.do('insertHTML', $.EMPTY_P)
             var K = Z.replace(/</g, '&lt;').replace(/>/g, '&gt;')
             A.highlight && (K = A.highlight.highlightAuto(K).value),
-              A.cmd.do('insertHTML', '<pre><code class="' + H + '">' + K + '</code></pre>')
+              A.cmd.do('insertHTML', '<pre><code class="' + W + '">' + K + '</code></pre>')
             var J = A.selection.getSelectionStartElem(),
               ee = J == null ? void 0 : J.getNodeTop(A)
             ;(ee == null ? void 0 : ee.getNextSibling().elems.length) === 0 && v.default($.EMPTY_P).insertAfter(ee)
           }
           function Q() {
             if (!!g.default(A)) {
-              var H = A.selection.getSelectionStartElem(),
-                Z = H == null ? void 0 : H.getNodeTop(A)
+              var W = A.selection.getSelectionStartElem(),
+                Z = W == null ? void 0 : W.getNodeTop(A)
               !Z || (A.selection.createRangeByElem(Z), A.selection.restoreSelection())
             }
           }
@@ -32989,8 +32940,8 @@ PERFORMANCE OF THIS SOFTWARE.
                     L +
                     `">
                             ` +
-                    (0, f.default)((R = A.config.languageType)).call(R, function (H) {
-                      return '<option ' + (_ == H ? 'selected' : '') + ' value ="' + H + '">' + H + '</option>'
+                    (0, f.default)((R = A.config.languageType)).call(R, function (W) {
+                      return '<option ' + (_ == W ? 'selected' : '') + ' value ="' + W + '">' + W + '</option>'
                     }) +
                     `
                         </select>
@@ -33013,8 +32964,8 @@ PERFORMANCE OF THIS SOFTWARE.
                       type: 'click',
                       fn: function () {
                         var Z = document.getElementById(I),
-                          W = v.default('#' + L),
-                          X = W.val(),
+                          H = v.default('#' + L),
+                          X = H.val(),
                           Y = Z.value
                         if (!!Y) return g.default(A) ? !1 : (V(X, Y), !0)
                       },
@@ -33338,15 +33289,15 @@ PERFORMANCE OF THIS SOFTWARE.
               N.preventDefault()
               var G = M.selection,
                 q = G.getSelectionRangeTopNodes()[0],
-                H = (V = q.childNodes()) === null || V === void 0 ? void 0 : V.get(0),
+                W = (V = q.childNodes()) === null || V === void 0 ? void 0 : V.get(0),
                 Z = (Q = window.getSelection()) === null || Q === void 0 ? void 0 : Q.anchorNode,
-                W = G.getRange()
-              if (!(W != null && W.collapsed)) {
-                var X = W == null ? void 0 : W.commonAncestorContainer.childNodes,
-                  Y = W == null ? void 0 : W.startContainer,
-                  K = W == null ? void 0 : W.endContainer,
-                  J = W == null ? void 0 : W.startOffset,
-                  ee = W == null ? void 0 : W.endOffset,
+                H = G.getRange()
+              if (!(H != null && H.collapsed)) {
+                var X = H == null ? void 0 : H.commonAncestorContainer.childNodes,
+                  Y = H == null ? void 0 : H.startContainer,
+                  K = H == null ? void 0 : H.endContainer,
+                  J = H == null ? void 0 : H.startOffset,
+                  ee = H == null ? void 0 : H.endOffset,
                   re = 0,
                   te = 0,
                   oe = []
@@ -33372,14 +33323,14 @@ PERFORMANCE OF THIS SOFTWARE.
                 return
               }
               var ae = G.getCursorPos(),
-                se = v.getCursorNextNode(H == null ? void 0 : H.getNode(), Z, ae),
+                se = v.getCursorNextNode(W == null ? void 0 : W.getNode(), Z, ae),
                 le = g.default(p.default(se)),
                 ue = le.getInputContainer(),
                 fe = ue.parent().getNode(),
                 ce = le.getTodo(),
                 he = ue.getNode().nextSibling
               if (
-                ((H == null ? void 0 : H.text()) === '' && (H == null || H.append(p.default('<br>'))),
+                ((W == null ? void 0 : W.text()) === '' && (W == null || W.append(p.default('<br>'))),
                 ce.insertAfter(q),
                 !he || (he == null ? void 0 : he.textContent) === '')
               ) {
@@ -33396,9 +33347,9 @@ PERFORMANCE OF THIS SOFTWARE.
             if (v.isAllTodo(M)) {
               var G = M.selection,
                 q = G.getSelectionRangeTopNodes()[0],
-                H = (V = q.childNodes()) === null || V === void 0 ? void 0 : V.getNode(),
+                W = (V = q.childNodes()) === null || V === void 0 ? void 0 : V.getNode(),
                 Z = p.default('<p></p>'),
-                W = Z.getNode(),
+                H = Z.getNode(),
                 X = (Q = window.getSelection()) === null || Q === void 0 ? void 0 : Q.anchorNode,
                 Y = G.getCursorPos(),
                 K = X.previousSibling
@@ -33411,9 +33362,9 @@ PERFORMANCE OF THIS SOFTWARE.
               if ((K == null ? void 0 : K.nodeName) === 'SPAN' && K.childNodes[0].nodeName === 'INPUT' && Y === 0) {
                 var ee
                 N.preventDefault(),
-                  H == null ||
-                    (0, f.default)((ee = H.childNodes)).call(ee, function (re, te) {
-                      te !== 0 && W.appendChild(re.cloneNode(!0))
+                  W == null ||
+                    (0, f.default)((ee = W.childNodes)).call(ee, function (re, te) {
+                      te !== 0 && H.appendChild(re.cloneNode(!0))
                     }),
                   Z.insertAfter(q),
                   q.remove()
@@ -33458,26 +33409,26 @@ PERFORMANCE OF THIS SOFTWARE.
             Q = d.default('<div></div>'),
             G = d.default('<div></div>'),
             q,
-            H,
+            W,
             Z = null
           I == null
-            ? ((H = R.children()),
+            ? ((W = R.children()),
               R.append(Q).append(G),
               Q.css('background-color', $.toolbarBgColor).css('border', $.border).css('border-bottom', $.toolbarBottomBorder),
               G.css('border', $.border)
                 .css('border-top', 'none')
                 .css('height', N + 'px'))
-            : (R.append(Q), (Z = d.default(I).children()), d.default(I).append(G), (H = G.children())),
+            : (R.append(Q), (Z = d.default(I).children()), d.default(I).append(G), (W = G.children())),
             (q = d.default('<div></div>')),
             q.attr('contenteditable', 'true').css('width', '100%').css('height', '100%')
-          var W,
+          var H,
             X = M.config.placeholder
-          X !== g.default.placeholder ? (W = d.default('<div>' + X + '</div>')) : (W = d.default('<div>' + V.t(X) + '</div>')),
-            W.addClass('placeholder'),
-            H && H.length ? (q.append(H), W.hide()) : q.append(d.default(v.EMPTY_P)),
-            Z && Z.length && (q.append(Z), W.hide()),
+          X !== g.default.placeholder ? (H = d.default('<div>' + X + '</div>')) : (H = d.default('<div>' + V.t(X) + '</div>')),
+            H.addClass('placeholder'),
+            W && W.length ? (q.append(W), H.hide()) : q.append(d.default(v.EMPTY_P)),
+            Z && Z.length && (q.append(Z), H.hide()),
             G.append(q),
-            G.append(W),
+            G.append(H),
             Q.addClass('w-e-toolbar').css('z-index', M.zIndex.get('toolbar')),
             G.addClass('w-e-text-container'),
             G.css('z-index', M.zIndex.get()),
@@ -33585,10 +33536,10 @@ PERFORMANCE OF THIS SOFTWARE.
               Q = _.$toolbarElem,
               G = V.isContain(N),
               q = Q.isContain(N),
-              H = Q.elems[0] == I.target
+              W = Q.elems[0] == I.target
             if (G) _.isFocus || M(_), (_.isFocus = !0)
             else {
-              if ((q && !H) || !_.isFocus) return
+              if ((q && !W) || !_.isFocus) return
               A(_), (_.isFocus = !1)
             }
           }
@@ -34087,7 +34038,7 @@ PERFORMANCE OF THIS SOFTWARE.
               if ((I.push(G), !!p.UA.isFirefox)) {
                 if (L && V.addedNodes.length && V.addedNodes[0].nodeType == 1) {
                   var q = V.addedNodes[0],
-                    H = {
+                    W = {
                       type: 'node',
                       target: q,
                       attr: '',
@@ -34097,12 +34048,12 @@ PERFORMANCE OF THIS SOFTWARE.
                       position: { type: 'parent', target: q },
                     }
                   ;(0, d.default)(A).call(A, q.nodeName) != -1
-                    ? ((H.nodes.add = p.toArray(q.childNodes)), I.push(H))
+                    ? ((W.nodes.add = p.toArray(q.childNodes)), I.push(W))
                     : L.nodeType == 3
-                      ? (_(q, N) && (H.nodes.add = p.toArray(q.childNodes)), I.push(H))
+                      ? (_(q, N) && (W.nodes.add = p.toArray(q.childNodes)), I.push(W))
                       : (0, d.default)(A).call(A, V.target.nodeName) == -1 &&
                         _(q, N) &&
-                        ((H.nodes.add = p.toArray(q.childNodes)), I.push(H))
+                        ((W.nodes.add = p.toArray(q.childNodes)), I.push(W))
                 }
                 G.type == 'node' && V.removedNodes.length == 1 ? ((L = V.removedNodes[0]), N.push(L)) : ((L = !1), (N.length = 0))
               }
@@ -34151,15 +34102,15 @@ PERFORMANCE OF THIS SOFTWARE.
           for (var V = 0, Q = (0, d.default)(N.nodes); V < Q.length; V++) {
             var G = Q[V],
               q = G[0],
-              H = G[1]
+              W = G[1]
             switch (q) {
               case 'add':
-                ;(0, f.default)(H).call(H, function (Z) {
+                ;(0, f.default)(W).call(W, function (Z) {
                   N.target.removeChild(Z)
                 })
                 break
               default: {
-                p(N, H)
+                p(N, W)
                 break
               }
             }
@@ -34184,14 +34135,14 @@ PERFORMANCE OF THIS SOFTWARE.
           for (var V = 0, Q = (0, d.default)(N.nodes); V < Q.length; V++) {
             var G = Q[V],
               q = G[0],
-              H = G[1]
+              W = G[1]
             switch (q) {
               case 'add': {
-                p(N, H)
+                p(N, W)
                 break
               }
               default: {
-                ;(0, f.default)(H).call(H, function (Z) {
+                ;(0, f.default)(W).call(W, function (Z) {
                   Z.parentNode.removeChild(Z)
                 })
                 break
@@ -34585,7 +34536,7 @@ PERFORMANCE OF THIS SOFTWARE.
   })
 })(wangEditor)
 var E = getDefaultExportFromCjs(wangEditor.exports),
-  _sfc_main$J = require$$0$1.defineComponent({
+  _sfc_main$K = require$$0$1.defineComponent({
     name: 'RichTextEditor',
     props: { value: { type: String, default: '' }, disable: { type: Boolean, default: !1 } },
     emits: ['update:value'],
@@ -34611,17 +34562,23 @@ const _hoisted_1$v = { ref: 'editor' }
 function _sfc_render$e(a, r, n, o, s, l) {
   return require$$0$1.openBlock(), require$$0$1.createElementBlock('div', _hoisted_1$v, null, 512)
 }
-var RichTextEditor = _export_sfc(_sfc_main$J, [['render', _sfc_render$e]]),
-  _sfc_main$I = require$$0$1.defineComponent({
+var RichTextEditor = _export_sfc(_sfc_main$K, [['render', _sfc_render$e]]),
+  _sfc_main$J = require$$0$1.defineComponent({
     name: 'widgetFormItem',
     components: { SvgIcon, RichTextEditor },
-    props: { config: { type: Object }, element: { type: Object, required: !0 }, selectWidget: { type: Object }, list: Array },
+    props: {
+      config: { type: Object },
+      element: { type: Object, required: !0 },
+      selectWidget: { type: Object },
+      model: { type: Object },
+      list: Array,
+    },
     emits: ['copy', 'delete'],
     setup(a) {
       const r = require$$0$1.inject('Modules'),
         n = require$$0$1.ref()
-      if (typeof a.element.modulePath == 'string') {
-        const o = `../v_modules/${a.element.modulePath}`
+      if (typeof a.element.type == 'string') {
+        const o = `../v_modules/${a.element.type}.vue`
         r[o] &&
           r[o]().then((s) => {
             n.value = require$$0$1.markRaw(s.default)
@@ -34630,9 +34587,9 @@ var RichTextEditor = _export_sfc(_sfc_main$J, [['render', _sfc_render$e]]),
       return { component: n }
     },
   })
-const _hoisted_1$u = require$$0$1.createElementVNode('div', { class: 'widget-view-mask' }, null, -1),
-  _hoisted_2$m = { key: 0, class: 'widget-view-action' },
-  _hoisted_3$g = { key: 1, class: 'widget-view-drag' }
+const _hoisted_1$u = { key: 0, class: 'widget-view-mask' },
+  _hoisted_2$l = { key: 1, class: 'widget-view-action' },
+  _hoisted_3$h = { key: 2, class: 'widget-view-drag' }
 function _sfc_render$d(a, r, n, o, s, l) {
   var d, p, v, g
   const u = require$$0$1.resolveComponent('el-form-item'),
@@ -34656,10 +34613,10 @@ function _sfc_render$d(a, r, n, o, s, l) {
               (require$$0$1.openBlock(),
               require$$0$1.createBlock(
                 require$$0$1.resolveDynamicComponent(a.component),
-                { module: a.element, list: a.list },
+                { module: a.element, model: a.model, list: a.list },
                 null,
                 8,
-                ['module', 'list']
+                ['module', 'model', 'list']
               )),
             ]),
             _: 1,
@@ -34667,10 +34624,12 @@ function _sfc_render$d(a, r, n, o, s, l) {
           8,
           ['label', 'labelWidth', 'prop']
         ),
-        _hoisted_1$u,
+        ['v_tabs'].includes(a.element.type)
+          ? require$$0$1.createCommentVNode('', !0)
+          : (require$$0$1.openBlock(), require$$0$1.createElementBlock('div', _hoisted_1$u)),
         ((v = a.selectWidget) == null ? void 0 : v.key) === a.element.key
           ? (require$$0$1.openBlock(),
-            require$$0$1.createElementBlock('div', _hoisted_2$m, [
+            require$$0$1.createElementBlock('div', _hoisted_2$l, [
               require$$0$1.createVNode(f, {
                 iconClass: 'DocumentCopy',
                 onClick: r[0] || (r[0] = require$$0$1.withModifiers(($) => a.$emit('copy'), ['stop'])),
@@ -34683,7 +34642,7 @@ function _sfc_render$d(a, r, n, o, s, l) {
           : require$$0$1.createCommentVNode('', !0),
         ((g = a.selectWidget) == null ? void 0 : g.key) === a.element.key
           ? (require$$0$1.openBlock(),
-            require$$0$1.createElementBlock('div', _hoisted_3$g, [
+            require$$0$1.createElementBlock('div', _hoisted_3$h, [
               require$$0$1.createVNode(f, { iconClass: 'Rank', className: 'drag-widget' }),
             ]))
           : require$$0$1.createCommentVNode('', !0),
@@ -34692,7 +34651,7 @@ function _sfc_render$d(a, r, n, o, s, l) {
     )
   )
 }
-var WidgetFormItem = _export_sfc(_sfc_main$I, [['render', _sfc_render$d]])
+var WidgetFormItem = _export_sfc(_sfc_main$J, [['render', _sfc_render$d]])
 const handleListInsert$1 = (a, r, n) => {
     const o = []
     return (
@@ -34714,88 +34673,90 @@ const handleListInsert$1 = (a, r, n) => {
       n
     )
   }
-var _sfc_main$H = require$$0$1.defineComponent({
+var _sfc_main$I = require$$0$1.defineComponent({
   name: 'widgetForm',
   components: { SvgIcon, Draggable: Draggable$2, widgetFormItem: WidgetFormItem },
   props: { widgetForm: { type: Object, required: !0 }, widgetFormSelect: { type: Object } },
   emits: ['update:widgetForm', 'update:widgetFormSelect'],
   setup(a, r) {
+    const n = (g) => {
+        r.emit('update:widgetFormSelect', g)
+      },
+      o = require$$0$1.ref({})
     return {
-      handleItemClick: (v) => {
-        r.emit('update:widgetFormSelect', v)
+      handleItemClick: n,
+      handleCopyClick: (g, $) => {
+        const b = guid$1(8),
+          A = JSON.parse(JSON.stringify(a.widgetForm.list))
+        let M = { ...$[g], key: b, model: `${$[g].type}_${b}` }
+        ;($[g].type === 'radio' || $[g].type === 'checkbox' || $[g].type === 'select') &&
+          (M = { ...M, options: { ...M.options, options: M.options.options.map((_) => ({ ..._ })) } }),
+          r.emit('update:widgetForm', { ...a.widgetForm, list: handleListInsert$1($[g].key, A, M) }),
+          r.emit('update:widgetFormSelect', M)
       },
-      handleCopyClick: (v, g) => {
-        var M
-        const $ = v4().replaceAll('-', ''),
-          b = JSON.parse(JSON.stringify(a.widgetForm.list))
-        let A = { ...g[v], key: $, model: `${g[v].type}_${$}`, rules: (M = g[v].rules) != null ? M : [] }
-        ;(g[v].type === 'radio' || g[v].type === 'checkbox' || g[v].type === 'select') &&
-          (A = { ...A, options: { ...A.options, options: A.options.options.map((_) => ({ ..._ })) } }),
-          r.emit('update:widgetForm', { ...a.widgetForm, list: handleListInsert$1(g[v].key, b, A) }),
-          r.emit('update:widgetFormSelect', A)
-      },
-      handleDeleteClick: (v, g) => {
-        const $ = JSON.parse(JSON.stringify(a.widgetForm.list))
-        g.length - 1 === v
-          ? v === 0
+      handleDeleteClick: (g, $) => {
+        const b = JSON.parse(JSON.stringify(a.widgetForm.list))
+        $.length - 1 === g
+          ? g === 0
             ? require$$0$1.nextTick(() => r.emit('update:widgetFormSelect', null))
-            : r.emit('update:widgetFormSelect', g[v - 1])
-          : r.emit('update:widgetFormSelect', g[v + 1]),
-          r.emit('update:widgetForm', { ...a.widgetForm, list: handleListDelete$1(g[v].key, $) })
+            : r.emit('update:widgetFormSelect', $[g - 1])
+          : r.emit('update:widgetFormSelect', $[g + 1]),
+          r.emit('update:widgetForm', { ...a.widgetForm, list: handleListDelete$1($[g].key, b) })
       },
-      handleMoveAdd: (v) => {
-        console.log('\u6D41\u7A0B\u5F15\u64CE\u6D41\u7A0B\u5F15\u64CE\u6D41\u7A0B\u5F15\u64CE', v),
-          v.item._underlying_vm_.type == 'position' &&
-            ((v.item._underlying_vm_.options.top = v.originalEvent.offsetY + 'px'),
-            (v.item._underlying_vm_.options.left = v.originalEvent.offsetX + 'px'))
-        const { newIndex: g } = v,
-          $ = v4().replaceAll('-', ''),
-          b = JSON.parse(JSON.stringify(a.widgetForm.list))
-        ;(b[g] = { ...b[g], key: $, model: `${b[g].type}_${$}`, rules: [] }),
-          (b[g].type === 'radio' || b[g].type === 'checkbox' || b[g].type === 'select') &&
-            (b[g] = { ...b[g], options: { ...b[g].options, options: b[g].options.options.map((A) => ({ ...A })) } }),
-          b[g].type === 'grid' && (b[g] = { ...b[g], columns: b[g].columns.map((A) => ({ ...A })) }),
-          r.emit('update:widgetForm', { ...a.widgetForm, list: b }),
-          r.emit('update:widgetFormSelect', b[g])
+      handleMoveAdd: (g) => {
+        console.log('\u6D41\u7A0B\u5F15\u64CE\u6D41\u7A0B\u5F15\u64CE\u6D41\u7A0B\u5F15\u64CE', g),
+          g.item._underlying_vm_.type == 'position' &&
+            ((g.item._underlying_vm_.options.top = g.originalEvent.offsetY + 'px'),
+            (g.item._underlying_vm_.options.left = g.originalEvent.offsetX + 'px'))
+        const { newIndex: $ } = g,
+          b = guid$1(8),
+          A = JSON.parse(JSON.stringify(a.widgetForm.list))
+        ;(A[$] = { ...A[$], key: b, model: `${A[$].type}_${b}` }),
+          (A[$].type === 'radio' || A[$].type === 'checkbox' || A[$].type === 'select') &&
+            (A[$] = { ...A[$], options: { ...A[$].options, options: A[$].options.options.map((M) => ({ ...M })) } }),
+          A[$].type === 'grid' && (A[$] = { ...A[$], columns: A[$].columns.map((M) => ({ ...M })) }),
+          r.emit('update:widgetForm', { ...a.widgetForm, list: A }),
+          r.emit('update:widgetFormSelect', A[$])
       },
-      handleColMoveAdd: (v, g, $) => {
-        console.log('listlistlistlistlistlistlist', v)
-        const { newIndex: b, oldIndex: A, item: M } = v,
-          _ = JSON.parse(JSON.stringify(a.widgetForm.list))
-        if (M.className.includes('data-grid'))
-          return M.tagName === 'DIV' && _.splice(A, 0, g.columns[$].list[b]), g.columns[$].list.splice(b, 1), !1
-        const R = v4().replaceAll('-', '')
-        ;(g.columns[$].list[b] = { ...g.columns[$].list[b], key: R, model: `${g.columns[$].list[b].type}_${R}`, rules: [] }),
-          (g.columns[$].list[b].type === 'radio' ||
-            g.columns[$].list[b].type === 'checkbox' ||
-            g.columns[$].list[b].type === 'select') &&
-            (g.columns[$].list[b] = {
-              ...g.columns[$].list[b],
-              options: { ...g.columns[$].list[b].options, options: g.columns[$].list[b].options.options.map((I) => ({ ...I })) },
+      handleColMoveAdd: (g, $, b) => {
+        console.log('listlistlistlistlistlistlist', g)
+        const { newIndex: A, oldIndex: M, item: _ } = g,
+          R = JSON.parse(JSON.stringify(a.widgetForm.list))
+        if (_.className.includes('data-grid'))
+          return _.tagName === 'DIV' && R.splice(M, 0, $.columns[b].list[A]), $.columns[b].list.splice(A, 1), !1
+        const I = guid$1(8)
+        ;($.columns[b].list[A] = { ...$.columns[b].list[A], key: I, model: `${$.columns[b].list[A].type}_${I}` }),
+          ($.columns[b].list[A].type === 'radio' ||
+            $.columns[b].list[A].type === 'checkbox' ||
+            $.columns[b].list[A].type === 'select') &&
+            ($.columns[b].list[A] = {
+              ...$.columns[b].list[A],
+              options: { ...$.columns[b].list[A].options, options: $.columns[b].list[A].options.options.map((L) => ({ ...L })) },
             }),
-          r.emit('update:widgetFormSelect', g.columns[$].list[b])
+          r.emit('update:widgetFormSelect', $.columns[b].list[A])
       },
-      positionMoveAdd: (v, g, $) => {
-        console.log('position...add', v, g, $)
+      positionMoveAdd: (g, $, b) => {
+        console.log('position...add', g, $, b)
       },
-      positionMoveStart: (v) => {
-        console.log('position..start', v)
+      positionMoveStart: (g) => {
+        console.log('position..start', g)
       },
-      positionMoveEnd: (v) => {
-        console.log('position..end', v),
-          v.item._underlying_vm_.type == 'position' &&
-            ((v.item._underlying_vm_.options.top = v.originalEvent.offsetY + 'px'),
-            (v.item._underlying_vm_.options.left = v.originalEvent.offsetX + 'px'))
+      positionMoveEnd: (g) => {
+        console.log('position..end', g),
+          g.item._underlying_vm_.type == 'position' &&
+            ((g.item._underlying_vm_.options.top = g.originalEvent.offsetY + 'px'),
+            (g.item._underlying_vm_.options.left = g.originalEvent.offsetX + 'px'))
       },
+      formModel: o,
     }
   },
 })
 const _hoisted_1$t = { class: 'widget-form-container' },
-  _hoisted_2$l = { key: 0, class: 'form-empty' },
-  _hoisted_3$f = { key: 0, class: 'widget-view-action widget-col-action' },
-  _hoisted_4$b = { key: 1, class: 'widget-view-drag widget-col-drag' },
-  _hoisted_5$5 = { key: 0, class: 'widget-view-action widget-col-action' },
-  _hoisted_6$4 = { key: 1, class: 'widget-view-drag widget-col-drag' }
+  _hoisted_2$k = { key: 0, class: 'form-empty' },
+  _hoisted_3$g = { key: 0, class: 'widget-view-action widget-col-action' },
+  _hoisted_4$d = { key: 1, class: 'widget-view-drag widget-col-drag' },
+  _hoisted_5$6 = { key: 0, class: 'widget-view-action widget-col-action' },
+  _hoisted_6$3 = { key: 1, class: 'widget-view-drag widget-col-drag' }
 function _sfc_render$c(a, r, n, o, s, l) {
   const u = require$$0$1.resolveComponent('widgetFormItem'),
     f = require$$0$1.resolveComponent('Draggable'),
@@ -34809,15 +34770,17 @@ function _sfc_render$c(a, r, n, o, s, l) {
       a.widgetForm.list
         ? require$$0$1.createCommentVNode('', !0)
         : (require$$0$1.openBlock(),
-          require$$0$1.createElementBlock('div', _hoisted_2$l, '\u4ECE\u5DE6\u4FA7\u62D6\u62FD\u6765\u6DFB\u52A0\u5B57\u6BB5')),
+          require$$0$1.createElementBlock('div', _hoisted_2$k, '\u4ECE\u5DE6\u4FA7\u62D6\u62FD\u6765\u6DFB\u52A0\u5B57\u6BB5')),
       require$$0$1.createVNode(
         g,
         {
           'label-suffix': ':',
           size: a.widgetForm.config.size,
+          model: a.formModel,
           'label-position': a.widgetForm.config.labelPosition,
           'label-width': `${a.widgetForm.config.labelWidth}px`,
           'hide-required-asterisk': a.widgetForm.config.hideRequiredAsterisk,
+          class: 'widget-formref',
         },
         {
           default: require$$0$1.withCtx(() => [
@@ -34906,6 +34869,7 @@ function _sfc_render$c(a, r, n, o, s, l) {
                                                         {
                                                           key: N.key,
                                                           element: N,
+                                                          model: a.formModel,
                                                           list: a.widgetForm.list,
                                                           config: a.widgetForm.config,
                                                           selectWidget: a.widgetFormSelect,
@@ -34920,6 +34884,7 @@ function _sfc_render$c(a, r, n, o, s, l) {
                                                         8,
                                                         [
                                                           'element',
+                                                          'model',
                                                           'list',
                                                           'config',
                                                           'selectWidget',
@@ -34946,7 +34911,7 @@ function _sfc_render$c(a, r, n, o, s, l) {
                                 )),
                                 ((_ = a.widgetFormSelect) == null ? void 0 : _.key) === $.key
                                   ? (require$$0$1.openBlock(),
-                                    require$$0$1.createElementBlock('div', _hoisted_3$f, [
+                                    require$$0$1.createElementBlock('div', _hoisted_3$g, [
                                       require$$0$1.createVNode(
                                         d,
                                         {
@@ -34964,7 +34929,7 @@ function _sfc_render$c(a, r, n, o, s, l) {
                                   : require$$0$1.createCommentVNode('', !0),
                                 ((R = a.widgetFormSelect) == null ? void 0 : R.key) === $.key
                                   ? (require$$0$1.openBlock(),
-                                    require$$0$1.createElementBlock('div', _hoisted_4$b, [
+                                    require$$0$1.createElementBlock('div', _hoisted_4$d, [
                                       require$$0$1.createVNode(d, { iconClass: 'Rank', className: 'drag-widget' }),
                                     ]))
                                   : require$$0$1.createCommentVNode('', !0),
@@ -35048,21 +35013,23 @@ function _sfc_render$c(a, r, n, o, s, l) {
                                                                                   u,
                                                                                   {
                                                                                     key: G.key,
+                                                                                    model: a.formModel,
                                                                                     element: G,
                                                                                     list: a.widgetForm.list,
                                                                                     config: a.widgetForm.config,
                                                                                     selectWidget: a.widgetFormSelect,
                                                                                     onClick: require$$0$1.withModifiers(
-                                                                                      (H) => a.handleItemClick(G),
+                                                                                      (W) => a.handleItemClick(G),
                                                                                       ['stop']
                                                                                     ),
-                                                                                    onCopy: (H) => a.handleCopyClick(q, N.list),
-                                                                                    onDelete: (H) =>
+                                                                                    onCopy: (W) => a.handleCopyClick(q, N.list),
+                                                                                    onDelete: (W) =>
                                                                                       a.handleDeleteClick(q, N.list),
                                                                                   },
                                                                                   null,
                                                                                   8,
                                                                                   [
+                                                                                    'model',
                                                                                     'element',
                                                                                     'list',
                                                                                     'config',
@@ -35096,7 +35063,7 @@ function _sfc_render$c(a, r, n, o, s, l) {
                                                     )),
                                                     ((I = a.widgetFormSelect) == null ? void 0 : I.key) === $.key
                                                       ? (require$$0$1.openBlock(),
-                                                        require$$0$1.createElementBlock('div', _hoisted_5$5, [
+                                                        require$$0$1.createElementBlock('div', _hoisted_5$6, [
                                                           require$$0$1.createVNode(
                                                             d,
                                                             {
@@ -35114,7 +35081,7 @@ function _sfc_render$c(a, r, n, o, s, l) {
                                                       : require$$0$1.createCommentVNode('', !0),
                                                     ((L = a.widgetFormSelect) == null ? void 0 : L.key) === $.key
                                                       ? (require$$0$1.openBlock(),
-                                                        require$$0$1.createElementBlock('div', _hoisted_6$4, [
+                                                        require$$0$1.createElementBlock('div', _hoisted_6$3, [
                                                           require$$0$1.createVNode(d, {
                                                             iconClass: 'Rank',
                                                             className: 'drag-widget',
@@ -35143,6 +35110,7 @@ function _sfc_render$c(a, r, n, o, s, l) {
                                               u,
                                               {
                                                 key: $.key,
+                                                model: a.formModel,
                                                 list: a.widgetForm.list,
                                                 element: $,
                                                 config: a.widgetForm.config,
@@ -35153,7 +35121,16 @@ function _sfc_render$c(a, r, n, o, s, l) {
                                               },
                                               null,
                                               8,
-                                              ['list', 'element', 'config', 'selectWidget', 'onClick', 'onCopy', 'onDelete']
+                                              [
+                                                'model',
+                                                'list',
+                                                'element',
+                                                'config',
+                                                'selectWidget',
+                                                'onClick',
+                                                'onCopy',
+                                                'onDelete',
+                                              ]
                                             ))
                                           : require$$0$1.createCommentVNode('', !0),
                                       ],
@@ -35176,13 +35153,13 @@ function _sfc_render$c(a, r, n, o, s, l) {
           _: 1,
         },
         8,
-        ['size', 'label-position', 'label-width', 'hide-required-asterisk']
+        ['size', 'model', 'label-position', 'label-width', 'hide-required-asterisk']
       ),
     ])
   )
 }
-var widgetFormRef = _export_sfc(_sfc_main$H, [['render', _sfc_render$c]]),
-  _sfc_main$G = require$$0$1.defineComponent({
+var widgetFormRef = _export_sfc(_sfc_main$I, [['render', _sfc_render$c]]),
+  _sfc_main$H = require$$0$1.defineComponent({
     name: 'generateFormItem',
     components: { SvgIcon, RichTextEditor },
     props: {
@@ -35196,8 +35173,8 @@ var widgetFormRef = _export_sfc(_sfc_main$H, [['render', _sfc_render$c]]),
     setup(a, { emit: r }) {
       const n = require$$0$1.inject('Modules'),
         o = require$$0$1.ref()
-      if (typeof a.element.modulePath == 'string') {
-        const f = `../v_modules/${a.element.modulePath}`
+      if (typeof a.element.type == 'string') {
+        const f = `../v_modules/${a.element.type}.vue`
         n[f] &&
           n[f]().then((d) => {
             o.value = require$$0$1.markRaw(d.default)
@@ -35260,16 +35237,20 @@ function _sfc_render$b(a, r, n, o, s, l) {
         {
           key: 0,
           label: a.element.label,
-          prop: a.element.model,
+          prop: a.model[a.element.model],
           labelWidth: (f = a.element.options) == null ? void 0 : f.labelWidth,
           rules: a.rules,
         },
         {
           default: require$$0$1.withCtx(() => [
             (require$$0$1.openBlock(),
-            require$$0$1.createBlock(require$$0$1.resolveDynamicComponent(a.component), { module: a.element }, null, 8, [
-              'module',
-            ])),
+            require$$0$1.createBlock(
+              require$$0$1.resolveDynamicComponent(a.component),
+              { module: a.element, model: a.model },
+              null,
+              8,
+              ['module', 'model']
+            )),
           ]),
           _: 1,
         },
@@ -35277,196 +35258,116 @@ function _sfc_render$b(a, r, n, o, s, l) {
         ['label', 'prop', 'labelWidth', 'rules']
       ))
 }
-var widgetFormItem = _export_sfc(_sfc_main$G, [['render', _sfc_render$b]])
+var widgetFormItem = _export_sfc(_sfc_main$H, [['render', _sfc_render$b]])
 const siderBar = [
     { type: 'components', name: '\u7EC4\u4EF6\u5217\u8868', icon: 'el#Menu' },
     { type: 'module', name: '\u6A21\u5757\u7BA1\u7406', icon: 'el#CopyDocument' },
   ],
-  rules = {
-    trigger: 'blur',
-    enum: '',
-    len: void 0,
-    max: void 0,
-    message: '',
-    min: void 0,
-    pattern: '',
-    required: !1,
-    type: 'any',
+  basicFormConfig = {
+    size: 'default',
+    hideRequiredAsterisk: !1,
+    styleSize: { width: '', height: '', margin: 'auto' },
+    labelWidth: 110,
+    labelPosition: 'right',
+    isShowSubmitBtn: !0,
   },
   widgetForm = {
     list: [],
     config: {
-      size: 'default',
-      hideRequiredAsterisk: !1,
+      ...basicFormConfig,
       styleSize: { width: '', height: '', margin: 'auto' },
       event: {},
-      labelWidth: 100,
-      labelPosition: 'right',
       saveApi: '',
       getDataApi: '',
       setDataFun: '',
       setInitDataFun: '',
+      getDataApiParams: [],
+      bts: [],
     },
   },
+  basicDialogue = () => ({
+    type: 'v_dialogue',
+    form: {},
+    label: '\u5F39\u51FA\u6846',
+    list: [],
+    options: { floatWidth: '50%', isShowSubmitBtn: !0, eventList: [] },
+  }),
+  eventList$1 = {
+    v_input: [
+      { type: 'focus', function: '', params: 'event, api' },
+      { type: 'change', function: '', params: '' },
+      { type: 'blur', function: '', params: '' },
+    ],
+    v_radioGroup: [
+      { type: 'change', function: '', params: 'model' },
+      { type: 'effect', function: '', params: 'model' },
+    ],
+    v_rate: [{ type: 'change', function: '', params: 'model' }],
+    v_text: [{ type: 'effect', function: '', params: 'model' }],
+    v_combogrid: [
+      { type: 'focus', function: '' },
+      { type: 'change', function: '' },
+      { type: 'blur', function: '' },
+      { type: 'rowDblclick', function: '' },
+    ],
+    v_table: [
+      { type: 'focus', function: '' },
+      { type: 'change', function: '' },
+      { type: 'blur', function: '' },
+      { type: 'rowDblclick', function: '' },
+    ],
+    v_button: [{ type: 'click', params: '' }],
+    v_dialogue: [
+      {
+        type: 'beforeClose',
+        function: '',
+        params: 'formModel, model',
+        description: '\u5173\u95ED\u5F39\u6846\u524D\u89E6\u53D1',
+      },
+      { type: 'beforeOpen', function: '', params: 'formModel, model', description: '\u6253\u5F00\u5F39\u6846\u524D\u89E6\u53D1' },
+      {
+        type: 'onsubmit',
+        function: '',
+        params: 'formModel, model',
+        description: '\u70B9\u51FB\u786E\u5B9A\u6309\u94AE\u89E6\u53D1',
+      },
+    ],
+  },
   basicComponents = [
-    {
-      label: '\u5355\u884C\u6587\u672C',
-      type: 'input',
-      modulePath: 'v_input.vue',
-      options: {
-        width: '100%',
-        defaultValue: '',
-        placeholder: '',
-        maxlength: null,
-        prefix: '',
-        suffix: '',
-        prepend: '',
-        append: '',
-        disabled: !1,
-        clearable: !1,
-        hiding: !1,
-        readonly: !1,
-        required: !1,
-        size: 'default',
-        labelWidth: '',
-        style: '',
-        eventList: [
-          { type: 'focus', function: '', params: 'event, api' },
-          { type: 'change', function: '', params: '' },
-          { type: 'blur', function: '', params: '' },
-        ],
-        rules,
-        event: {},
-      },
-    },
-    {
-      label: '\u5BC6\u7801\u6846',
-      type: 'password',
-      modulePath: 'v_input.vue',
-      options: {
-        width: '100%',
-        defaultValue: '',
-        labelWidth: '',
-        placeholder: '',
-        maxlength: null,
-        prefix: '',
-        suffix: '',
-        prepend: '',
-        append: '',
-        showPassword: !0,
-        disabled: !1,
-        clearable: !1,
-        readonly: !1,
-        rules,
-        event: {},
-      },
-    },
-    {
-      label: '\u591A\u884C\u6587\u672C',
-      type: 'textarea',
-      modulePath: 'v_input.vue',
-      options: {
-        width: '100%',
-        labelWidth: '',
-        defaultValue: '',
-        placeholder: '',
-        maxlength: null,
-        rows: 3,
-        autosize: !1,
-        showWordLimit: !1,
-        disabled: !1,
-        clearable: !1,
-        readonly: !1,
-        rules,
-        event: {},
-        style: '',
-      },
-    },
-    {
-      label: '\u8BA1\u6570\u5668',
-      type: 'number',
-      modulePath: 'v_inputNumber.vue',
-      options: {
-        width: '100%',
-        defaultValue: 0,
-        placeholder: '',
-        min: 0,
-        max: 100,
-        step: 1,
-        controls: !0,
-        disabled: !1,
-        readonly: !1,
-        required: !1,
-        size: 'default',
-        labelWidth: '',
-        style: '',
-        options: [],
-        rules,
-        event: {},
-      },
-    },
+    { label: '\u5355\u884C\u6587\u672C', type: 'v_input', options: {} },
+    { label: '\u8BA1\u6570\u5668', type: 'v_inputNumber', modulePath: 'v_inputNumber.vue', options: {} },
     {
       label: '\u5355\u9009\u6846\u7EC4',
-      type: 'radio',
+      type: 'v_radioGroup',
       modulePath: 'v_radioGroup.vue',
       options: {
-        defaultValue: '',
-        width: '',
-        inline: !0,
+        layoutDirection: 'horizontal',
         remote: !1,
-        showLabel: !1,
         remoteFunc: null,
-        options: [
-          { value: 'value 1', label: 'label 1' },
-          { value: 'value 2', label: 'label 2' },
-        ],
-        required: !1,
+        options: [{ value: 'value 1', label: 'label 1' }],
         placeholder: '',
-        disabled: !1,
-        size: 'default',
-        labelWidth: '',
-        style: '',
         props: { value: 'value', label: 'label' },
-        rules,
-        event: {},
-        eventList: [
-          { type: 'change', function: '', params: 'model' },
-          { type: 'effect', function: '', params: 'model' },
-        ],
       },
     },
     {
       label: '\u591A\u9009\u6846\u7EC4',
-      type: 'checkbox',
+      type: 'v_checkboxGroup',
       modulePath: 'v_checkboxGroup.vue',
       options: {
         defaultValue: [],
-        width: '',
-        inline: !0,
         remote: !1,
-        showLabel: !1,
         remoteFunc: '',
-        labelWidth: '',
-        options: [
-          { label: 'label 1', value: 'value 1' },
-          { label: 'label 2', value: 'value 2' },
-          { label: 'label 3', value: 'value 3' },
-        ],
+        options: [{ label: 'label 1', value: 'value 1' }],
         remoteOptions: [],
         props: { value: 'value', label: 'label' },
-        disabled: !1,
-        required: !1,
         placeholder: '',
         size: 'default',
-        style: '',
         controls: !1,
-        rules,
-        event: {},
       },
     },
     {
       label: '\u65F6\u95F4\u9009\u62E9\u5668',
-      type: 'time',
+      type: 'v_timePicker',
       modulePath: 'v_timePicker.vue',
       options: {
         defaultValue: '',
@@ -35477,21 +35378,15 @@ const siderBar = [
         readonly: !1,
         editable: !0,
         clearable: !0,
-        disabled: !1,
-        required: !1,
         dataType: 'string',
         pattern: '',
         size: 'default',
-        labelWidth: '',
-        style: '',
         controls: !1,
-        rules,
-        event: {},
       },
     },
     {
       label: '\u65E5\u671F\u9009\u62E9\u5668',
-      type: 'date',
+      type: 'v_datePicker',
       modulePath: 'v_datePicker.vue',
       options: {
         defaultValue: '',
@@ -35503,25 +35398,18 @@ const siderBar = [
         readonly: !1,
         editable: !0,
         clearable: !0,
-        disabled: !1,
-        required: !1,
         dataType: 'string',
         pattern: '',
         size: 'default',
-        labelWidth: '',
-        style: '',
-        rules,
-        event: {},
       },
     },
     {
       label: '\u65E5\u671F\u65F6\u95F4',
-      type: 'datetime',
+      type: 'v_datePicker',
       modulePath: 'v_datePicker.vue',
       options: {
         defaultValue: '',
         width: '',
-        labelWidth: '',
         type: 'datetime',
         placeholder: '\u8BF7\u9009\u62E9\u65F6\u95F4',
         format: 'YYYY-MM-DD HH:mm:ss',
@@ -35529,114 +35417,24 @@ const siderBar = [
         readonly: !1,
         editable: !0,
         clearable: !0,
-        disabled: !1,
-        rules,
-        style: '',
-        event: {},
       },
     },
-    {
-      label: '\u8BC4\u5206',
-      type: 'rate',
-      modulePath: 'v_rate.vue',
-      options: { defaultValue: 0, labelWidth: '', max: 5, allowHalf: !1, disabled: !1, rules, style: '', event: {} },
-    },
-    {
-      label: '\u4E0B\u62C9\u9009\u62E9\u6846',
-      type: 'select',
-      modulePath: 'v_select.vue',
-      options: {
-        defaultValue: '',
-        width: '200px',
-        labelWidth: '',
-        multiple: !1,
-        placeholder: '',
-        remote: !1,
-        showLabel: !1,
-        filterable: !1,
-        clearable: !1,
-        disabled: !1,
-        props: { label: 'label', value: 'value' },
-        options: [{ label: 'lable 1', value: 'value 1' }],
-        params: [{ label: 'label1', value: 'value1' }],
-        remoteOptions: [],
-        remoteFunc: null,
-        rules,
-        style: '',
-        event: {},
-      },
-    },
-    {
-      label: '\u5F00\u5173',
-      type: 'switch',
-      modulePath: 'v_switch.vue',
-      options: { defaultValue: !1, labelWidth: '', disabled: !1, activeText: '', inactiveText: '', rules, style: '', event: {} },
-    },
-    {
-      label: '\u6ED1\u5757',
-      type: 'slider',
-      modulePath: 'v_slider.vue',
-      options: {
-        defaultValue: 0,
-        width: '',
-        labelWidth: '',
-        min: 0,
-        max: 100,
-        step: 1,
-        disabled: !1,
-        range: !1,
-        rules,
-        style: '',
-        event: {},
-      },
-    },
-    {
-      label: '\u6587\u5B57',
-      type: 'text',
-      modulePath: 'v_text.vue',
-      options: {
-        labelWidth: '',
-        defaultValue: 'This is a text',
-        style: '',
-        event: {},
-        eventList: [{ type: 'effect', function: '', params: 'model' }],
-      },
-    },
+    { label: '\u8BC4\u5206', type: 'v_rate', modulePath: 'v_rate.vue', options: { allowHalf: !1, clearable: !0 } },
+    { label: '\u4E0B\u62C9\u9009\u62E9\u6846', type: 'v_select', modulePath: 'v_select.vue', options: {} },
+    { label: '\u5F00\u5173', type: 'v_switch', modulePath: 'v_switch.vue', options: {} },
+    { label: '\u6ED1\u5757', type: 'v_slider', modulePath: 'v_slider.vue', options: { range: !1 } },
+    { label: '\u6587\u5B57', type: 'v_text', modulePath: 'v_text.vue', options: {} },
     {
       label: '\u8F93\u5165\u8868\u683C',
       type: 'v_combogrid',
       modulePath: 'v_combogrid.vue',
       options: {
-        defaultValue: '',
-        labelWidth: '',
-        showLabel: !1,
         inputlabel: '',
-        remote: !1,
         options: [{ prop1: 'prop1', prop2: 'prop2' }],
         props: { value: 'value', label: 'label' },
-        disabled: !1,
-        pagination: !1,
-        rules,
-        event: {},
-        required: !1,
-        placeholder: '',
-        style: '',
         fields: ['prop1', 'prop2'],
-        remoteFunc: null,
-        slotHeader: !1,
-        width: '',
-        floatWidth: '450px',
         requestArgs: [{ label: 'label', value: 'value' }],
-        columns: [
-          { label: '\u5217\u540D1', prop: 'prop1' },
-          { label: '\u5217\u540D2', prop: 'prop2' },
-        ],
-        eventList: [
-          { type: 'focus', function: '' },
-          { type: 'change', function: '' },
-          { type: 'blur', function: '' },
-          { type: 'rowDblclick', function: '' },
-        ],
+        columns: [{ label: '\u5217\u540D1', prop: 'prop1' }],
         elements: [],
       },
     },
@@ -35645,85 +35443,52 @@ const siderBar = [
       type: 'v_table',
       modulePath: 'v_table.vue',
       options: {
-        defaultValue: '',
-        showLabel: !1,
         inputlabel: '',
-        labelWidth: '',
         data: [{ label: 'label', value: 'value' }],
         props: { value: 'value', label: 'label' },
-        disabled: !1,
-        pagination: !1,
-        rules,
-        event: {},
-        required: !1,
-        pattern: '',
-        placeholder: '',
         width: 420,
-        style: '',
         fields: ['value', 'label'],
-        remoteFunc: null,
         requestArgs: [{ label: 'label', value: 'value' }],
         columns: [{ label: 'label', prop: 'prop' }],
-        eventList: [
-          { type: 'focus', function: '' },
-          { type: 'change', function: '' },
-          { type: 'blur', function: '' },
-          { type: 'rowDblclick', function: '' },
-        ],
       },
     },
+    { label: '\u6309\u94AE', type: 'v_button', modulePath: 'v_button.vue', options: { dialogConfig: { enable: !1 } } },
+    {
+      label: '\u6811\u5F62\u7EC4\u4EF6',
+      type: 'v_tree',
+      modulePath: 'v_tree.vue',
+      options: {
+        labelWidth: 0,
+        data: [],
+        defaultProps: { children: 'children', label: 'labelName' },
+        defaultExpandAll: !1,
+        checkStrictly: !1,
+        nodeKey: 'id',
+        exkeys: [],
+        ckkeys: [],
+        height: '400px',
+        width: '200px',
+        hideExpandIcon: !1,
+      },
+    },
+  ],
+  advanceComponents = [
+    { label: '\u4E0A\u4F20', type: 'v_upload', modulePath: 'v_upload.vue', options: {} },
+    { label: '\u6587\u5B57', type: 'v_text', modulePath: 'v_text.vue', options: {} },
     {
       label: '\u6807\u7B7E\u9875',
       type: 'v_tabs',
       modulePath: 'v_tabs.vue',
       options: {
-        width: '100%',
-        height: '420px',
+        height: '320px',
         type: 'card',
-        editable: !1,
-        tabPosition: 'top',
-        activeName: '',
+        activeName: 'name',
         columns: [{ name: 'name', title: '\u65B0\u6807\u7B7E\u9875', list: [] }],
-        eventList: {},
       },
     },
-    {
-      label: '\u6309\u94AE',
-      type: 'v_button',
-      modulePath: 'v_button.vue',
-      options: {
-        defaultValue: '\u6309\u94AE\u6587\u5B57',
-        type: 'default',
-        size: 'small',
-        disabled: !1,
-        dialogConfig: { enable: !1 },
-        event: {},
-        eventList: [{ type: 'click', params: '' }],
-      },
-    },
-  ],
-  advanceComponents = [
-    {
-      label: '\u4E0A\u4F20',
-      type: 'img-upload',
-      modulePath: 'v_upload.vue',
-      options: {
-        defaultValue: [],
-        name: 'file',
-        action: 'http://example.com/upload',
-        method: 'post',
-        listType: 'text',
-        accept: 'image/*',
-        limit: 3,
-        multiple: !1,
-        disabled: !1,
-        rules,
-      },
-    },
-    { label: '\u6587\u5B57', type: 'text', modulePath: 'v_text.vue', options: { defaultValue: 'This is a text' } },
     {
       label: '\u7EA7\u8054\u9009\u62E9\u5668',
-      type: 'cascader',
+      type: 'v_cascader',
       modulePath: 'v_cascader.vue',
       options: {
         defaultValue: [],
@@ -35731,20 +35496,13 @@ const siderBar = [
         placeholder: '',
         disabled: !1,
         clearable: !1,
-        filterable: !1,
         remote: !1,
         remoteOptions: [],
         props: { label: 'label', value: 'value', children: 'children' },
         remoteFunc: '',
-        rules,
       },
     },
-    {
-      label: '\u5BCC\u6587\u672C\u7F16\u8F91\u5668',
-      type: 'editor',
-      modulePath: 'v_editor.vue',
-      options: { defaultValue: 'This is a editor' },
-    },
+    { label: '\u5BCC\u6587\u672C\u7F16\u8F91\u5668', type: 'v_editor', modulePath: 'v_editor.vue', options: {} },
   ],
   layoutComponents = [
     {
@@ -35764,7 +35522,7 @@ const siderBar = [
     },
   ]
 var index$1 = '',
-  _sfc_main$F = require$$0$1.defineComponent({
+  _sfc_main$G = require$$0$1.defineComponent({
     name: 'renderForm',
     __name: 'renderForm',
     props: {
@@ -35950,210 +35708,264 @@ var index$1 = '',
         )
       }
     },
-  }),
-  _sfc_main$E = require$$0$1.defineComponent({
-    name: 'generateForm',
-    components: { generateFormItem: widgetFormItem, widgetFormItem, renderForm: _sfc_main$F },
-    props: {
-      data: { type: Object, default: widgetForm },
-      value: { type: Object },
-      disabled: { type: Boolean, default: !1 },
-      modelValue: { type: Object },
-    },
-    emits: ['update:modelValue'],
-    setup(props, { emit }) {
-      var a
-      const state = require$$0$1.reactive({
-          generateFormRef: null,
-          model: {},
-          rules: {},
-          widgetForm: (a = props.data && props.data) != null ? a : widgetForm,
-          dialogueConfig: { visible: !1, list: [], options: { title: '' } },
-        }),
-        formModel = require$$0$1.computed({
-          get: () => props.modelValue,
-          set: (r) => {
-            emit('update:modelValue', r)
-          },
-        }),
-        generateModel = (list) => {
-          for (let index = 0; index < list.length; index++) {
-            const model = list[index].model
-            if (!model) return
-            list[index].type === 'grid'
-              ? list[index].columns.forEach((r) => generateModel(r.list))
-              : ((formModel.value[model] = list[index].options.defaultValue),
-                list[index].options.rules &&
-                  ((state.rules[model] = []),
-                  state.rules[model].push(JSON.parse(JSON.stringify(list[index].options.rules))),
-                  state.rules[model][0].enum && (state.rules[model][0].enum = eval(state.rules[model].enum)),
-                  state.rules[model][0].pattern &&
-                    ((state.rules[model][0].pattern = eval(state.rules[model].pattern)),
-                    (state.rules[model][0].type = 'string'))))
-          }
-        },
-        generateOptions = (r) => {
-          r.forEach((n) => {
-            var o, s
-            n.type === 'grid'
-              ? n.columns.forEach((l) => generateOptions(l.list))
-              : n.type === 'tabs' ||
-                (((o = n.options) == null ? void 0 : o.remote) &&
-                  ((s = n.options) == null ? void 0 : s.remoteFunc) &&
-                  fetch(n.options.remoteFunc)
-                    .then((l) => l.json())
-                    .then((l) => {
-                      l instanceof Array &&
-                        (n.options.remoteOptions = l.map((u) => ({
-                          label: u[n.options.props.label],
-                          value: u[n.options.props.value],
-                          children: u[n.options.props.children],
-                        })))
-                    }))
-          })
-        },
-        locationAttribute = (r) => ({ width: r.width, minHeight: r.height, top: r.top, left: r.left }),
-        reset = () => {
-          require$$0$1.nextTick(() => {
-            state.generateFormRef.resetFields()
-          })
-        },
-        initializeMounted = () => {
-          var r
-          ;(r = state.widgetForm.config) != null && r.event && eval(state.widgetForm.config.event.onMounted)
-        }
-      require$$0$1.onMounted(() => {
-        initializeMounted()
-      })
-      const initialize = () => {
-        var r, n, o, s, l
-        ;(state.widgetForm = (r = props.data && props.data) != null ? r : widgetForm),
-          generateModel((o = (n = state.widgetForm) == null ? void 0 : n.list) != null ? o : []),
-          generateOptions((l = (s = state.widgetForm) == null ? void 0 : s.list) != null ? l : [])
-      }
-      require$$0$1.watch(
-        () => props.data,
-        () => {
-          initialize()
-        },
-        { immediate: !0 }
-      )
-      const getData = () =>
-          new Promise((r, n) => {
-            state.generateFormRef
-              .validate((o, s) => {
-                r({ valid: o, fields: s }), o || elementPlus.ElMessage.error('\u9A8C\u8BC1\u5931\u8D25')
-              })
-              .catch((o) => {
-                console.log(o)
-              })
-          }),
-        openDialogue = (r) => {
-          var o
-          const n = (o = state.widgetForm) == null ? void 0 : o.list.find((s) => s.model === r)
-          console.log('output->dialogueConfig', n), n && ((state.dialogueConfig = n), (state.dialogueConfig.visible = !0))
-        },
-        Modules = {
-          '../v_modules/v_button.vue': () =>
-            Promise.resolve().then(function () {
-              return require('./v_button.js')
-            }),
-          '../v_modules/v_cascader.vue': () =>
-            Promise.resolve().then(function () {
-              return require('./v_cascader.js')
-            }),
-          '../v_modules/v_checkboxGroup.vue': () =>
-            Promise.resolve().then(function () {
-              return require('./v_checkboxGroup.js')
-            }),
-          '../v_modules/v_combogrid.vue': () =>
-            Promise.resolve().then(function () {
-              return require('./v_combogrid.js')
-            }),
-          '../v_modules/v_datePicker.vue': () =>
-            Promise.resolve().then(function () {
-              return require('./v_datePicker.js')
-            }),
-          '../v_modules/v_dialogue.vue': () =>
-            Promise.resolve().then(function () {
-              return require('./v_dialogue.js')
-            }),
-          '../v_modules/v_editor.vue': () =>
-            Promise.resolve().then(function () {
-              return require('./v_editor.js')
-            }),
-          '../v_modules/v_input.vue': () =>
-            Promise.resolve().then(function () {
-              return require('./v_input.js')
-            }),
-          '../v_modules/v_inputNumber.vue': () =>
-            Promise.resolve().then(function () {
-              return require('./v_inputNumber.js')
-            }),
-          '../v_modules/v_radioGroup.vue': () =>
-            Promise.resolve().then(function () {
-              return require('./v_radioGroup.js')
-            }),
-          '../v_modules/v_rate.vue': () =>
-            Promise.resolve().then(function () {
-              return require('./v_rate.js')
-            }),
-          '../v_modules/v_select.vue': () =>
-            Promise.resolve().then(function () {
-              return require('./v_select.js')
-            }),
-          '../v_modules/v_slider.vue': () =>
-            Promise.resolve().then(function () {
-              return require('./v_slider.js')
-            }),
-          '../v_modules/v_switch.vue': () =>
-            Promise.resolve().then(function () {
-              return require('./v_switch.js')
-            }),
-          '../v_modules/v_table.vue': () =>
-            Promise.resolve().then(function () {
-              return require('./v_table.js')
-            }),
-          '../v_modules/v_tabs.vue': () =>
-            Promise.resolve().then(function () {
-              return require('./v_tabs.js')
-            }),
-          '../v_modules/v_text.vue': () =>
-            Promise.resolve().then(function () {
-              return require('./v_text.js')
-            }),
-          '../v_modules/v_timePicker.vue': () =>
-            Promise.resolve().then(function () {
-              return require('./v_timePicker.js')
-            }),
-          '../v_modules/v_upload.vue': () =>
-            Promise.resolve().then(function () {
-              return require('./v_upload.js')
-            }),
-        },
-        $api = require$$0$1.computed(() => ({ openDialogue }))
-      require$$0$1.provide('Modules', Modules), require$$0$1.provide('model', formModel), require$$0$1.provide('$api', $api.value)
-      const patchValue = (r, n) => {
-        var s
-        formModel.value[r] = n
-        const o = (s = state.widgetForm) == null ? void 0 : s.list.findIndex((l) => l.model === r)
-        o !== -1 && (state.widgetForm.list[o].options.defaultValue = n)
-      }
-      return (
-        require$$0$1.provide('patchValue', patchValue),
-        require$$0$1.provide('mode', 'preview'),
-        { ...require$$0$1.toRefs(state), formModel, getData, reset, locationAttribute }
-      )
-    },
   })
-const _hoisted_1$s = { calss: 'previewCase' }
+const generateDialogue = (a, r) => ({
+  beforeOpen: () => {
+    var l, u
+    if ((l = a.dialogueConfig.options.event) != null && l.beforeOpen) {
+      const f = (u = a.dialogueConfig.options.event) == null ? void 0 : u.beforeOpen
+      new Function('formModel', 'model', f)(r.value, a.dialogueConfig.form)
+    }
+  },
+  beforeClose: () => {
+    var l, u
+    if ((l = a.dialogueConfig.options.event) != null && l.beforeClose) {
+      const f = (u = a.dialogueConfig.options.event) == null ? void 0 : u.beforeClose
+      new Function('formModel', 'model', f)(r.value, a.dialogueConfig.form)
+    }
+  },
+  onsubmit: () => {
+    var l, u
+    if ((l = a.dialogueConfig.options.event) != null && l.onsubmit)
+      try {
+        const f = (u = a.dialogueConfig.options.event) == null ? void 0 : u.onsubmit
+        new Function('formModel', 'model', f)(r.value, a.dialogueConfig.form), (a.dialogueConfig.visible = !1)
+      } catch (f) {
+        console.error(`onsubmit\u65B9\u6CD5\u6267\u884C\u5931\u8D25\uFF1A${f}`)
+      }
+  },
+})
+var _sfc_main$F = require$$0$1.defineComponent({
+  name: 'generateForm',
+  components: { generateFormItem: widgetFormItem, widgetFormItem, renderForm: _sfc_main$G },
+  props: {
+    data: { type: Object, default: widgetForm },
+    value: { type: Object },
+    disabled: { type: Boolean, default: !1 },
+    modelValue: { type: Object },
+  },
+  emits: ['update:modelValue'],
+  setup(props, { emit }) {
+    var a
+    const state = require$$0$1.reactive({
+        generateFormRef: null,
+        model: {},
+        rules: {},
+        widgetForm: (a = props.data && props.data) != null ? a : widgetForm,
+        dialogueConfig: { visible: !1, list: [], options: { title: '' } },
+      }),
+      formModel = require$$0$1.computed({
+        get: () => props.modelValue,
+        set: (r) => {
+          emit('update:modelValue', r)
+        },
+      }),
+      formatModel = (r) => {
+        var o
+        const n = {}
+        for (let s = 0; s < r.length; s++) {
+          const l = r[s].model
+          if (!l) return
+          r[s].type === 'grid'
+            ? (n[l] = formatModel(r[s].columns))
+            : r[s].type === 'v_dialogue'
+              ? (n[l] = formatModel(r[s].list))
+              : (n[l] = ((o = r[s].options) == null ? void 0 : o.defaultValue) || '')
+        }
+        return n
+      },
+      generateModel = (list) => {
+        for (let index = 0; index < list.length; index++) {
+          const model = list[index].model
+          if (!model) return
+          ;['grid'].includes(list[index].type)
+            ? list[index].columns.forEach((r) => generateModel(r.list))
+            : list[index].type === 'v_dialogue'
+              ? (list[index].form = formatModel(list[index].list))
+              : list[index].type === 'v_tabs'
+                ? list[index].options.columns.forEach((r) => {
+                    generateModel(r.list)
+                  })
+                : (formModel.value.hasOwnProperty(model) || (formModel.value[model] = list[index].options.defaultValue || null),
+                  list[index].options.rules &&
+                    ((state.rules[model] = []),
+                    state.rules[model].push(JSON.parse(JSON.stringify(list[index].options.rules))),
+                    state.rules[model][0].enum && (state.rules[model][0].enum = eval(state.rules[model].enum)),
+                    state.rules[model][0].pattern &&
+                      ((state.rules[model][0].pattern = eval(state.rules[model].pattern)),
+                      (state.rules[model][0].type = 'string'))))
+        }
+      },
+      generateOptions = (r) => {
+        r.forEach((n) => {
+          var o, s
+          n.type === 'grid'
+            ? n.columns.forEach((l) => generateOptions(l.list))
+            : n.type === 'tabs' ||
+              (((o = n.options) == null ? void 0 : o.remote) &&
+                ((s = n.options) == null ? void 0 : s.remoteFunc) &&
+                fetch(n.options.remoteFunc)
+                  .then((l) => l.json())
+                  .then((l) => {
+                    l instanceof Array &&
+                      (n.options.remoteOptions = l.map((u) => ({
+                        label: u[n.options.props.label],
+                        value: u[n.options.props.value],
+                        children: u[n.options.props.children],
+                      })))
+                  }))
+        })
+      },
+      locationAttribute = (r) => ({ width: r.width, minHeight: r.height, top: r.top, left: r.left }),
+      reset = () => {
+        require$$0$1.nextTick(() => {
+          state.generateFormRef.resetFields()
+        })
+      },
+      initializeMounted = () => {
+        var r
+        ;(r = state.widgetForm.config) != null && r.event && eval(state.widgetForm.config.event.onMounted)
+      }
+    require$$0$1.onMounted(() => {
+      initializeMounted()
+    })
+    const initialize = () => {
+      var r, n, o, s, l
+      ;(state.widgetForm = (r = props.data && props.data) != null ? r : widgetForm),
+        generateModel((o = (n = state.widgetForm) == null ? void 0 : n.list) != null ? o : []),
+        generateOptions((l = (s = state.widgetForm) == null ? void 0 : s.list) != null ? l : [])
+    }
+    require$$0$1.watch(
+      () => props.data,
+      () => {
+        initialize()
+      },
+      { immediate: !0 }
+    )
+    const getData = () =>
+        new Promise((r, n) => {
+          state.generateFormRef
+            .validate((o, s) => {
+              r({ valid: o, fields: s }), o || elementPlus.ElMessage.error('\u9A8C\u8BC1\u5931\u8D25')
+            })
+            .catch((o) => {
+              console.log(o)
+            })
+        }),
+      { beforeOpen, beforeClose, onsubmit } = generateDialogue(state, formModel),
+      openDialogue = (r) => {
+        var o
+        const n = (o = state.widgetForm) == null ? void 0 : o.list.find((s) => s.model === r)
+        console.log('output->dialogueConfig', n), n && ((state.dialogueConfig = n), (state.dialogueConfig.visible = !0))
+      },
+      Modules = {
+        '../v_modules/v_button.vue': () =>
+          Promise.resolve().then(function () {
+            return require('./v_button.js')
+          }),
+        '../v_modules/v_cascader.vue': () =>
+          Promise.resolve().then(function () {
+            return require('./v_cascader.js')
+          }),
+        '../v_modules/v_checkboxGroup.vue': () =>
+          Promise.resolve().then(function () {
+            return require('./v_checkboxGroup.js')
+          }),
+        '../v_modules/v_combogrid.vue': () =>
+          Promise.resolve().then(function () {
+            return require('./v_combogrid.js')
+          }),
+        '../v_modules/v_datePicker.vue': () =>
+          Promise.resolve().then(function () {
+            return require('./v_datePicker.js')
+          }),
+        '../v_modules/v_dialogue.vue': () =>
+          Promise.resolve().then(function () {
+            return require('./v_dialogue.js')
+          }),
+        '../v_modules/v_editor.vue': () =>
+          Promise.resolve().then(function () {
+            return require('./v_editor.js')
+          }),
+        '../v_modules/v_input.vue': () =>
+          Promise.resolve().then(function () {
+            return require('./v_input.js')
+          }),
+        '../v_modules/v_inputNumber.vue': () =>
+          Promise.resolve().then(function () {
+            return require('./v_inputNumber.js')
+          }),
+        '../v_modules/v_radioGroup.vue': () =>
+          Promise.resolve().then(function () {
+            return require('./v_radioGroup.js')
+          }),
+        '../v_modules/v_rate.vue': () =>
+          Promise.resolve().then(function () {
+            return require('./v_rate.js')
+          }),
+        '../v_modules/v_select.vue': () =>
+          Promise.resolve().then(function () {
+            return require('./v_select.js')
+          }),
+        '../v_modules/v_slider.vue': () =>
+          Promise.resolve().then(function () {
+            return require('./v_slider.js')
+          }),
+        '../v_modules/v_switch.vue': () =>
+          Promise.resolve().then(function () {
+            return require('./v_switch.js')
+          }),
+        '../v_modules/v_table.vue': () =>
+          Promise.resolve().then(function () {
+            return require('./v_table.js')
+          }),
+        '../v_modules/v_tabs.vue': () =>
+          Promise.resolve().then(function () {
+            return require('./v_tabs.js')
+          }),
+        '../v_modules/v_text.vue': () =>
+          Promise.resolve().then(function () {
+            return require('./v_text.js')
+          }),
+        '../v_modules/v_timePicker.vue': () =>
+          Promise.resolve().then(function () {
+            return require('./v_timePicker.js')
+          }),
+        '../v_modules/v_tree.vue': () =>
+          Promise.resolve().then(function () {
+            return require('./v_tree.js')
+          }),
+        '../v_modules/v_upload.vue': () =>
+          Promise.resolve().then(function () {
+            return require('./v_upload.js')
+          }),
+      },
+      $api = require$$0$1.computed(() => ({ openDialogue }))
+    require$$0$1.provide('Modules', Modules),
+      require$$0$1.provide('formModel', formModel),
+      require$$0$1.provide('$api', $api.value)
+    const patchValue = (r, n) => {
+      var s
+      formModel.value[r] = n
+      const o = (s = state.widgetForm) == null ? void 0 : s.list.findIndex((l) => l.model === r)
+      o !== -1 && (state.widgetForm.list[o].options.defaultValue = n)
+    }
+    return (
+      require$$0$1.provide('patchValue', patchValue),
+      require$$0$1.provide('mode', 'preview'),
+      { ...require$$0$1.toRefs(state), formModel, getData, reset, locationAttribute, beforeOpen, beforeClose, onsubmit }
+    )
+  },
+})
 function _sfc_render$a(a, r, n, o, s, l) {
+  var v, g
   const u = require$$0$1.resolveComponent('renderForm'),
     f = require$$0$1.resolveComponent('el-form'),
-    d = require$$0$1.resolveComponent('v-window')
+    d = require$$0$1.resolveComponent('el-button'),
+    p = require$$0$1.resolveComponent('v-window')
   return (
     require$$0$1.openBlock(),
-    require$$0$1.createElementBlock('div', _hoisted_1$s, [
+    require$$0$1.createElementBlock('div', null, [
       require$$0$1.createVNode(
         f,
         {
@@ -36175,44 +35987,98 @@ function _sfc_render$a(a, r, n, o, s, l) {
         8,
         ['model', 'rules', 'size', 'label-position', 'label-width', 'hide-required-asterisk']
       ),
-      require$$0$1.createVNode(
-        d,
-        {
-          modelValue: a.dialogueConfig.visible,
-          'onUpdate:modelValue': r[0] || (r[0] = (p) => (a.dialogueConfig.visible = p)),
-          title: a.dialogueConfig.name,
-          width: 800,
-          height: '80vh',
-        },
-        {
-          default: require$$0$1.withCtx(() => [
-            require$$0$1.createVNode(
-              u,
-              { widgetForm: a.dialogueConfig, model: a.dialogueConfig.formModel, disabled: a.disabled },
-              null,
-              8,
-              ['widgetForm', 'model', 'disabled']
+      a.dialogueConfig.visible
+        ? (require$$0$1.openBlock(),
+          require$$0$1.createBlock(
+            p,
+            {
+              key: 0,
+              modelValue: a.dialogueConfig.visible,
+              'onUpdate:modelValue': r[1] || (r[1] = ($) => (a.dialogueConfig.visible = $)),
+              title: a.dialogueConfig.label,
+              onOpened: a.beforeOpen,
+              onClose: a.beforeClose,
+              width: ((v = a.dialogueConfig.config) == null ? void 0 : v.floatWidth) || 800,
+            },
+            require$$0$1.createSlots(
+              {
+                default: require$$0$1.withCtx(() => {
+                  var $, b, A, M
+                  return [
+                    require$$0$1.createVNode(
+                      f,
+                      {
+                        ref: 'generateFormRef',
+                        'label-suffix': ':',
+                        model: a.formModel,
+                        rules: a.rules,
+                        size: ($ = a.dialogueConfig.config) == null ? void 0 : $.size,
+                        'label-position': ((b = a.dialogueConfig.config) == null ? void 0 : b.labelPosition) || 'right',
+                        'label-width': `${(A = a.dialogueConfig.config) == null ? void 0 : A.labelWidth}px`,
+                        'hide-required-asterisk': (M = a.dialogueConfig.config) == null ? void 0 : M.hideRequiredAsterisk,
+                      },
+                      {
+                        default: require$$0$1.withCtx(() => [
+                          require$$0$1.createVNode(u, { widgetForm: a.dialogueConfig, model: a.dialogueConfig.form }, null, 8, [
+                            'widgetForm',
+                            'model',
+                          ]),
+                        ]),
+                        _: 1,
+                      },
+                      8,
+                      ['model', 'rules', 'size', 'label-position', 'label-width', 'hide-required-asterisk']
+                    ),
+                  ]
+                }),
+                _: 2,
+              },
+              [
+                (g = a.dialogueConfig.config) != null && g.isShowSubmitBtn
+                  ? {
+                      name: 'footer',
+                      fn: require$$0$1.withCtx(() => [
+                        require$$0$1.createVNode(
+                          d,
+                          { type: 'primary', size: a.dialogueConfig.config.size, onClick: a.onsubmit },
+                          { default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('\u786E\u5B9A')]), _: 1 },
+                          8,
+                          ['size', 'onClick']
+                        ),
+                        require$$0$1.createVNode(
+                          d,
+                          {
+                            size: a.dialogueConfig.config.size,
+                            onClick: r[0] || (r[0] = ($) => (a.dialogueConfig.visible = !1)),
+                          },
+                          { default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('\u53D6\u6D88')]), _: 1 },
+                          8,
+                          ['size']
+                        ),
+                      ]),
+                      key: '0',
+                    }
+                  : void 0,
+              ]
             ),
-          ]),
-          _: 1,
-        },
-        8,
-        ['modelValue', 'title']
-      ),
+            1032,
+            ['modelValue', 'title', 'onOpened', 'onClose', 'width']
+          ))
+        : require$$0$1.createCommentVNode('', !0),
     ])
   )
 }
-var generateForm = _export_sfc(_sfc_main$E, [['render', _sfc_render$a]]),
-  eventDialogue_vue_vue_type_style_index_0_scoped_bec5e149_lang = ''
-const _withScopeId$3 = (a) => (require$$0$1.pushScopeId('data-v-bec5e149'), (a = a()), require$$0$1.popScopeId(), a),
-  _hoisted_1$r = { class: 'event-dialogue-menu' },
-  _hoisted_2$k = { class: 'el-dropdown-link' },
-  _hoisted_3$e = { class: 'drop-item-li' },
-  _hoisted_4$a = _withScopeId$3(() =>
+var generateForm = _export_sfc(_sfc_main$F, [['render', _sfc_render$a]]),
+  eventDialogue_vue_vue_type_style_index_0_scoped_15b33c02_lang = ''
+const _withScopeId$3 = (a) => (require$$0$1.pushScopeId('data-v-15b33c02'), (a = a()), require$$0$1.popScopeId(), a),
+  _hoisted_1$s = { class: 'event-dialogue-menu' },
+  _hoisted_2$j = { class: 'el-dropdown-link' },
+  _hoisted_3$f = { class: 'drop-item-li' },
+  _hoisted_4$c = _withScopeId$3(() =>
     require$$0$1.createElementVNode('div', { class: 'drop-item-li' }, '\u81EA\u5B9A\u4E49\u4E8B\u4EF6', -1)
   ),
-  _hoisted_5$4 = { class: 'event-container' },
-  _hoisted_6$3 = { class: 'event-list' },
+  _hoisted_5$5 = { class: 'event-container' },
+  _hoisted_6$2 = { class: 'event-list' },
   _hoisted_7$2 = ['onClick'],
   _hoisted_8$2 = { key: 0 },
   _hoisted_9 = { key: 1 },
@@ -36221,7 +36087,7 @@ const _withScopeId$3 = (a) => (require$$0$1.pushScopeId('data-v-bec5e149'), (a =
   _hoisted_12 = { style: { display: 'flex' } },
   _hoisted_13 = { class: 'code-function-editor' },
   _hoisted_14 = _withScopeId$3(() => require$$0$1.createElementVNode('template', null, null, -1)),
-  _sfc_main$D = {
+  _sfc_main$E = {
     __name: 'eventDialogue',
     props: { modelValue: { type: Boolean, default: !1 }, module: { type: Object, default: () => ({}) } },
     emits: ['update:modelValue', 'done'],
@@ -36230,8 +36096,8 @@ const _withScopeId$3 = (a) => (require$$0$1.pushScopeId('data-v-bec5e149'), (a =
       const n = r,
         o = require$$0$1.computed({
           get: () => s.modelValue,
-          set: (b) => {
-            n('update:modelValue', b)
+          set: (A) => {
+            n('update:modelValue', A)
           },
         }),
         s = a,
@@ -36243,115 +36109,118 @@ const _withScopeId$3 = (a) => (require$$0$1.pushScopeId('data-v-bec5e149'), (a =
           loading: !1,
           settconfig: [],
         }),
-        u = function (b) {
-          const A = {}
-          l.settconfig.forEach((M) => {
-            M.function && (A[M.type] = M.function)
+        u = eventList$1[s.module.type] || [],
+        f = function (A) {
+          const M = {}
+          l.settconfig.forEach((_) => {
+            _.function && (M[_.type] = _.function)
           }),
-            n('done', A),
+            n('done', M),
             (o.value = !1)
         },
-        f = require$$0$1.computed({
+        d = require$$0$1.computed({
           get: () => {
-            var b
-            return ((b = l.settconfig[l.activeIndex]) == null ? void 0 : b.function) || ''
+            var A
+            return ((A = l.settconfig[l.activeIndex]) == null ? void 0 : A.function) || ''
           },
-          set: (b) => {
-            l.settconfig[l.activeIndex].function = b
+          set: (A) => {
+            l.settconfig[l.activeIndex].function = A
           },
         }),
-        d = (b) => {
-          !b.type || delete b.cached
+        p = (A) => {
+          !A.type || delete A.cached
         },
-        p = (b) => {
-          ;(l.eventName = b.type),
-            l.settconfig.push({ function: '', params: '', ...b }),
-            (l.activeIndex = l.settconfig.findIndex((A) => A.type == b.type))
+        v = (A) => {
+          ;(l.eventName = A.type),
+            l.settconfig.push({ function: '', params: '', ...A }),
+            (l.activeIndex = l.settconfig.findIndex((M) => M.type == A.type))
         },
-        v = (b) => {
-          const A = l.settconfig.findIndex((M) => M.type == b)
-          l.settconfig.splice(A, 1),
+        g = (A) => {
+          const M = l.settconfig.findIndex((_) => _.type == A)
+          l.settconfig.splice(M, 1),
             l.settconfig.length > 0
               ? ((l.activeIndex = 0), (l.eventName = l.settconfig[l.activeIndex].type))
               : ((l.activeIndex = null), (l.eventName = ''))
         },
-        g = (b, A) => {
-          ;(l.eventName = b), (l.activeIndex = A)
+        $ = (A, M) => {
+          ;(l.eventName = A), (l.activeIndex = M)
         }
       return (
         (() => {
-          Object.keys(s.module.options.event).forEach((b) => {
-            l.settconfig.push({ function: s.module.options.event[b], type: b })
-          }),
+          s.module.options.event &&
+            Object.keys(s.module.options.event).forEach((A) => {
+              const M = u.find((_) => _.type == A)
+              l.settconfig.push({ ...M, function: s.module.options.event[A] })
+            }),
             l.settconfig.length > 0 && ((l.activeIndex = 0), (l.eventName = l.settconfig[l.activeIndex].type))
         })(),
-        (b, A) => {
-          const M = require$$0$1.resolveComponent('arrow-down'),
-            _ = require$$0$1.resolveComponent('el-icon'),
-            R = require$$0$1.resolveComponent('el-dropdown-item'),
-            I = require$$0$1.resolveComponent('el-dropdown-menu'),
-            L = require$$0$1.resolveComponent('el-dropdown'),
-            N = require$$0$1.resolveComponent('el-input'),
-            V = require$$0$1.resolveComponent('v-icon'),
-            Q = require$$0$1.resolveComponent('el-tooltip'),
-            G = require$$0$1.resolveComponent('v-codemirror'),
-            q = require$$0$1.resolveComponent('el-button'),
-            H = require$$0$1.resolveComponent('v-window')
+        (A, M) => {
+          const _ = require$$0$1.resolveComponent('arrow-down'),
+            R = require$$0$1.resolveComponent('el-icon'),
+            I = require$$0$1.resolveComponent('el-dropdown-item'),
+            L = require$$0$1.resolveComponent('el-dropdown-menu'),
+            N = require$$0$1.resolveComponent('el-dropdown'),
+            V = require$$0$1.resolveComponent('el-input'),
+            Q = require$$0$1.resolveComponent('v-icon'),
+            G = require$$0$1.resolveComponent('el-tooltip'),
+            q = require$$0$1.resolveComponent('v-codemirror'),
+            W = require$$0$1.resolveComponent('el-button'),
+            Z = require$$0$1.resolveComponent('v-window')
           return (
             require$$0$1.openBlock(),
             require$$0$1.createBlock(
-              H,
+              Z,
               {
                 title: '\u8BBE\u7F6E\u4E8B\u4EF6',
                 modelValue: o.value,
-                'onUpdate:modelValue': A[2] || (A[2] = (Z) => (o.value = Z)),
+                'onUpdate:modelValue': M[2] || (M[2] = (H) => (o.value = H)),
                 width: '1080px',
               },
               {
                 footer: require$$0$1.withCtx(() => [
                   require$$0$1.createVNode(
-                    q,
-                    { onClick: A[1] || (A[1] = (Z) => (o.value = !1)) },
+                    W,
+                    { onClick: M[1] || (M[1] = (H) => (o.value = !1)) },
                     { default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('\u53D6\u6D88')]), _: 1 }
                   ),
                   require$$0$1.createVNode(
-                    q,
-                    { type: 'primary', onClick: u, loading: l.loading },
+                    W,
+                    { type: 'primary', onClick: f, loading: l.loading },
                     { default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('\u4FDD\u5B58')]), _: 1 },
                     8,
                     ['loading']
                   ),
                 ]),
                 default: require$$0$1.withCtx(() => [
-                  require$$0$1.createElementVNode('div', _hoisted_1$r, [
+                  require$$0$1.createElementVNode('div', _hoisted_1$s, [
                     require$$0$1.createVNode(
-                      L,
-                      { onCommand: p, placement: 'top-end' },
+                      N,
+                      { onCommand: v, placement: 'top-end' },
                       {
                         dropdown: require$$0$1.withCtx(() => [
-                          require$$0$1.createVNode(I, null, {
+                          require$$0$1.createVNode(L, null, {
                             default: require$$0$1.withCtx(() => [
                               (require$$0$1.openBlock(!0),
                               require$$0$1.createElementBlock(
                                 require$$0$1.Fragment,
                                 null,
                                 require$$0$1.renderList(
-                                  a.module.options.eventList,
-                                  (Z) => (
+                                  require$$0$1.unref(u),
+                                  (H) => (
                                     require$$0$1.openBlock(),
                                     require$$0$1.createBlock(
-                                      R,
+                                      I,
                                       {
-                                        key: Z.type,
-                                        command: Z,
-                                        disabled: l.settconfig.filter((W) => W.type === Z.type).length > 0,
+                                        key: H.type,
+                                        command: H,
+                                        disabled: l.settconfig.filter((X) => X.type === H.type).length > 0,
                                       },
                                       {
                                         default: require$$0$1.withCtx(() => [
                                           require$$0$1.createElementVNode(
                                             'div',
-                                            _hoisted_3$e,
-                                            require$$0$1.toDisplayString(Z.type),
+                                            _hoisted_3$f,
+                                            require$$0$1.toDisplayString(H.type),
                                             1
                                           ),
                                         ]),
@@ -36365,21 +36234,21 @@ const _withScopeId$3 = (a) => (require$$0$1.pushScopeId('data-v-bec5e149'), (a =
                                 128
                               )),
                               require$$0$1.createVNode(
-                                R,
+                                I,
                                 { command: { customEvent: !0, cached: !0, type: '', function: '' }, divided: '' },
-                                { default: require$$0$1.withCtx(() => [_hoisted_4$a]), _: 1 }
+                                { default: require$$0$1.withCtx(() => [_hoisted_4$c]), _: 1 }
                               ),
                             ]),
                             _: 1,
                           }),
                         ]),
                         default: require$$0$1.withCtx(() => [
-                          require$$0$1.createElementVNode('div', _hoisted_2$k, [
+                          require$$0$1.createElementVNode('div', _hoisted_2$j, [
                             require$$0$1.createTextVNode(' \u6DFB\u52A0\u4E8B\u4EF6 '),
                             require$$0$1.createVNode(
-                              _,
+                              R,
                               { class: 'el-icon--right' },
-                              { default: require$$0$1.withCtx(() => [require$$0$1.createVNode(M)]), _: 1 }
+                              { default: require$$0$1.withCtx(() => [require$$0$1.createVNode(_)]), _: 1 }
                             ),
                           ]),
                         ]),
@@ -36387,35 +36256,35 @@ const _withScopeId$3 = (a) => (require$$0$1.pushScopeId('data-v-bec5e149'), (a =
                       }
                     ),
                   ]),
-                  require$$0$1.createElementVNode('div', _hoisted_5$4, [
-                    require$$0$1.createElementVNode('div', _hoisted_6$3, [
+                  require$$0$1.createElementVNode('div', _hoisted_5$5, [
+                    require$$0$1.createElementVNode('div', _hoisted_6$2, [
                       (require$$0$1.openBlock(!0),
                       require$$0$1.createElementBlock(
                         require$$0$1.Fragment,
                         null,
                         require$$0$1.renderList(
                           l.settconfig,
-                          (Z, W) => (
+                          (H, X) => (
                             require$$0$1.openBlock(),
                             require$$0$1.createElementBlock(
                               'div',
                               {
-                                key: W,
+                                key: X,
                                 class: 'event-list-item',
                                 style: require$$0$1.normalizeStyle({
-                                  border: l.eventName == Z.type ? '1px solid var(--theme-color)' : '1px solid #ccc',
+                                  border: l.eventName == H.type ? '1px solid var(--theme-color)' : '1px solid #ccc',
                                 }),
-                                onClick: (X) => g(Z.type, W),
+                                onClick: (Y) => $(H.type, X),
                               },
                               [
-                                Z.cached
+                                H.cached
                                   ? (require$$0$1.openBlock(),
                                     require$$0$1.createElementBlock('div', _hoisted_8$2, [
                                       require$$0$1.createVNode(
-                                        N,
+                                        V,
                                         {
-                                          modelValue: Z.type,
-                                          'onUpdate:modelValue': (X) => (Z.type = X),
+                                          modelValue: H.type,
+                                          'onUpdate:modelValue': (Y) => (H.type = Y),
                                           placeholder: '\u81EA\u5B9A\u4E49\u4E8B\u4EF6\u7684\u540D\u79F0\uFF0C\u5982click',
                                         },
                                         null,
@@ -36430,24 +36299,24 @@ const _withScopeId$3 = (a) => (require$$0$1.pushScopeId('data-v-bec5e149'), (a =
                                       require$$0$1.createElementVNode(
                                         'span',
                                         _hoisted_11,
-                                        require$$0$1.toDisplayString(Z.type),
+                                        require$$0$1.toDisplayString(H.type),
                                         1
                                       ),
                                       require$$0$1.createElementVNode(
                                         'div',
                                         null,
-                                        require$$0$1.toDisplayString(Z.description),
+                                        require$$0$1.toDisplayString(H.description),
                                         1
                                       ),
                                     ])),
                                 require$$0$1.createElementVNode('div', _hoisted_12, [
-                                  Z.cached
+                                  H.cached
                                     ? (require$$0$1.openBlock(),
                                       require$$0$1.createBlock(
-                                        V,
+                                        Q,
                                         {
                                           key: 0,
-                                          onClick: require$$0$1.withModifiers((X) => d(Z), ['stop']),
+                                          onClick: require$$0$1.withModifiers((Y) => p(H), ['stop']),
                                           style: { 'margin-right': '8px' },
                                           value: 'el#Select',
                                         },
@@ -36457,14 +36326,14 @@ const _withScopeId$3 = (a) => (require$$0$1.pushScopeId('data-v-bec5e149'), (a =
                                       ))
                                     : require$$0$1.createCommentVNode('', !0),
                                   require$$0$1.createVNode(
-                                    Q,
+                                    G,
                                     { content: '\u6DFB\u52A0\u52A8\u4F5C', placement: 'top' },
                                     {
                                       default: require$$0$1.withCtx(() => [
-                                        Z.cached
+                                        H.cached
                                           ? require$$0$1.createCommentVNode('', !0)
                                           : (require$$0$1.openBlock(),
-                                            require$$0$1.createBlock(V, {
+                                            require$$0$1.createBlock(Q, {
                                               key: 0,
                                               value: 'el#Plus',
                                               style: { 'margin-right': '8px' },
@@ -36475,8 +36344,8 @@ const _withScopeId$3 = (a) => (require$$0$1.pushScopeId('data-v-bec5e149'), (a =
                                     1024
                                   ),
                                   require$$0$1.createVNode(
-                                    V,
-                                    { value: 'el#delete', onClick: require$$0$1.withModifiers((X) => v(Z.type), ['stop']) },
+                                    Q,
+                                    { value: 'el#delete', onClick: require$$0$1.withModifiers((Y) => g(H.type), ['stop']) },
                                     null,
                                     8,
                                     ['onClick']
@@ -36503,11 +36372,11 @@ const _withScopeId$3 = (a) => (require$$0$1.pushScopeId('data-v-bec5e149'), (a =
                             1
                           ),
                           require$$0$1.createVNode(
-                            G,
+                            q,
                             {
                               codeStyle: { width: '100%', height: '310px' },
-                              modelValue: f.value,
-                              'onUpdate:modelValue': A[0] || (A[0] = (Z) => (f.value = Z)),
+                              modelValue: d.value,
+                              'onUpdate:modelValue': M[0] || (M[0] = (H) => (d.value = H)),
                               dark: '',
                               language: 'json',
                             },
@@ -36534,11 +36403,11 @@ const _withScopeId$3 = (a) => (require$$0$1.pushScopeId('data-v-bec5e149'), (a =
       )
     },
   }
-var eventDialogue = _export_sfc(_sfc_main$D, [['__scopeId', 'data-v-bec5e149']])
-const _sfc_main$C = require$$0$1.defineComponent({
+var eventDialogue = _export_sfc(_sfc_main$E, [['__scopeId', 'data-v-15b33c02']])
+const _sfc_main$D = require$$0$1.defineComponent({
     name: 'eventList',
     props: { module: { type: Object, default: null } },
-    components: { CodeEditor: _sfc_main$O, SvgIcon, eventDialogue },
+    components: { CodeEditor: _sfc_main$P, SvgIcon, eventDialogue },
     setup(a, r) {
       const { proxy: n } = require$$0$1.getCurrentInstance(),
         o = n,
@@ -36546,11 +36415,15 @@ const _sfc_main$C = require$$0$1.defineComponent({
         l = (f) => {
           o.module.options.event = f
         },
-        u = require$$0$1.computed(() => Object.keys(o.module.options.event).length > 0)
+        u =
+          require$$0$1.computed(() => {
+            var f
+            return o.module.options.event && ((f = Object.keys(o.module.options.event)) == null ? void 0 : f.length) > 0
+          }) || !1
       return { ...require$$0$1.toRefs(s), onSaveM: l, hasEvent: u }
     },
   }),
-  _hoisted_1$q = require$$0$1.createElementVNode('h3', null, '\u4E8B\u4EF6', -1)
+  _hoisted_1$r = require$$0$1.createElementVNode('h3', null, '\u4E8B\u4EF6', -1)
 function _sfc_render$9(a, r, n, o, s, l) {
   const u = require$$0$1.resolveComponent('el-button'),
     f = require$$0$1.resolveComponent('eventDialogue')
@@ -36560,7 +36433,7 @@ function _sfc_render$9(a, r, n, o, s, l) {
       require$$0$1.Fragment,
       null,
       [
-        _hoisted_1$q,
+        _hoisted_1$r,
         require$$0$1.createVNode(
           u,
           {
@@ -36573,12 +36446,18 @@ function _sfc_render$9(a, r, n, o, s, l) {
             }),
           },
           {
-            default: require$$0$1.withCtx(() => [
-              require$$0$1.createTextVNode(
-                ' \u4E8B\u4EF6 ' + require$$0$1.toDisplayString(a.hasEvent ? Object.keys(a.module.options.event).length : ''),
-                1
-              ),
-            ]),
+            default: require$$0$1.withCtx(() => {
+              var d
+              return [
+                require$$0$1.createTextVNode(
+                  ' \u4E8B\u4EF6 ' +
+                    require$$0$1.toDisplayString(
+                      a.hasEvent ? ((d = Object.keys(a.module.options.event)) == null ? void 0 : d.length) : ''
+                    ),
+                  1
+                ),
+              ]
+            }),
             _: 1,
           },
           8,
@@ -36605,11 +36484,11 @@ function _sfc_render$9(a, r, n, o, s, l) {
     )
   )
 }
-var eventList = _export_sfc(_sfc_main$C, [['render', _sfc_render$9]]),
-  _sfc_main$B = require$$0$1.defineComponent({
+var eventList = _export_sfc(_sfc_main$D, [['render', _sfc_render$9]]),
+  _sfc_main$C = require$$0$1.defineComponent({
     name: 'basicConfig',
     props: { module: { type: Object, default: null } },
-    components: { CodeEditor: _sfc_main$O },
+    components: { CodeEditor: _sfc_main$P },
     setup(a, r) {
       const { proxy: n } = require$$0$1.getCurrentInstance(),
         o = n,
@@ -36618,20 +36497,7 @@ var eventList = _export_sfc(_sfc_main$C, [['render', _sfc_render$9]]),
         u = ($) => {
           l.eventName = $.type
         },
-        f = require$$0$1.computed(() => {
-          let $ = []
-          return (
-            o.module.options.eventList &&
-              Object.keys(o.module.options.event).forEach((b) => {
-                $.push({ type: b, function: o.module.options.event[b] })
-              }),
-            $
-          )
-        }),
-        d = ($) => {
-          o.module.options.eventList && (o.module.options.event[$] || (o.module.options.event[$] = ''))
-        },
-        p = require$$0$1.computed({
+        f = require$$0$1.computed({
           get() {
             return (
               console.log('output->_this.module.options.style', o.module.options.style),
@@ -36641,13 +36507,8 @@ var eventList = _export_sfc(_sfc_main$C, [['render', _sfc_render$9]]),
           set($) {
             console.log('output->style', $), console.log('output->style', o.module.options), (o.module.options.style = `${$}`)
           },
-        })
-      return {
-        haveBeenUsed: f,
-        clickLine: u,
-        addEvent: d,
-        hasKey: s,
-        handleSelectModeChange: ($) => {
+        }),
+        d = ($) => {
           o.module.type !== 'img-upload' &&
             ($
               ? o.module.options.defaultValue
@@ -36658,31 +36519,43 @@ var eventList = _export_sfc(_sfc_main$C, [['render', _sfc_render$9]]),
                 ? (o.module.options.defaultValue = o.module.options.defaultValue[0])
                 : (o.module.options.defaultValue = null))
         },
-        handleSliderModeChange: ($) => {
+        p = ($) => {
           $ ? (o.module.options.defaultValue = [10, 90]) : (o.module.options.defaultValue = 0)
         },
+        v = ($) => ($ && $.split(',')).includes(o.module.type)
+      function g($) {
+        return !($ && $.split(',')).includes(o.module.type)
+      }
+      return {
+        clickLine: u,
+        hasKey: s,
+        handleSelectModeChange: d,
+        handleSliderModeChange: p,
         ...require$$0$1.toRefs(l),
-        customStyle: p,
+        customStyle: f,
+        include: v,
+        exclude: g,
       }
     },
   })
-const _hoisted_1$p = { style: { width: '100%', height: '110px' } }
+const _hoisted_1$q = { style: { width: '100%', height: '110px' } }
 function _sfc_render$8(a, r, n, o, s, l) {
   const u = require$$0$1.resolveComponent('el-input'),
     f = require$$0$1.resolveComponent('el-form-item'),
-    d = require$$0$1.resolveComponent('el-rate'),
+    d = require$$0$1.resolveComponent('el-input-number'),
     p = require$$0$1.resolveComponent('el-switch'),
-    v = require$$0$1.resolveComponent('el-input-number'),
+    v = require$$0$1.resolveComponent('el-rate'),
     g = require$$0$1.resolveComponent('el-radio-button'),
     $ = require$$0$1.resolveComponent('el-radio-group'),
-    b = require$$0$1.resolveComponent('v-codemirror')
+    b = require$$0$1.resolveComponent('el-radio'),
+    A = require$$0$1.resolveComponent('v-codemirror')
   return (
     require$$0$1.openBlock(),
     require$$0$1.createElementBlock(
       require$$0$1.Fragment,
       null,
       [
-        a.module.type !== 'grid' && a.module.type !== 'position'
+        a.exclude('grid,position')
           ? (require$$0$1.openBlock(),
             require$$0$1.createBlock(
               f,
@@ -36691,7 +36564,7 @@ function _sfc_render$8(a, r, n, o, s, l) {
                 default: require$$0$1.withCtx(() => [
                   require$$0$1.createVNode(
                     u,
-                    { modelValue: a.module.model, 'onUpdate:modelValue': r[0] || (r[0] = (A) => (a.module.model = A)) },
+                    { modelValue: a.module.model, 'onUpdate:modelValue': r[0] || (r[0] = (M) => (a.module.model = M)) },
                     null,
                     8,
                     ['modelValue']
@@ -36701,7 +36574,7 @@ function _sfc_render$8(a, r, n, o, s, l) {
               }
             ))
           : require$$0$1.createCommentVNode('', !0),
-        a.module.type !== 'grid' && a.module.type !== 'position'
+        a.exclude('grid,position')
           ? (require$$0$1.openBlock(),
             require$$0$1.createBlock(
               f,
@@ -36710,7 +36583,7 @@ function _sfc_render$8(a, r, n, o, s, l) {
                 default: require$$0$1.withCtx(() => [
                   require$$0$1.createVNode(
                     u,
-                    { modelValue: a.module.label, 'onUpdate:modelValue': r[1] || (r[1] = (A) => (a.module.label = A)) },
+                    { modelValue: a.module.label, 'onUpdate:modelValue': r[1] || (r[1] = (M) => (a.module.label = M)) },
                     null,
                     8,
                     ['modelValue']
@@ -36720,7 +36593,7 @@ function _sfc_render$8(a, r, n, o, s, l) {
               }
             ))
           : require$$0$1.createCommentVNode('', !0),
-        a.hasKey('labelWidth')
+        a.exclude('grid,position')
           ? (require$$0$1.openBlock(),
             require$$0$1.createBlock(
               f,
@@ -36728,10 +36601,12 @@ function _sfc_render$8(a, r, n, o, s, l) {
               {
                 default: require$$0$1.withCtx(() => [
                   require$$0$1.createVNode(
-                    u,
+                    d,
                     {
                       modelValue: a.module.options.labelWidth,
-                      'onUpdate:modelValue': r[2] || (r[2] = (A) => (a.module.options.labelWidth = A)),
+                      'onUpdate:modelValue': r[2] || (r[2] = (M) => (a.module.options.labelWidth = M)),
+                      min: 0,
+                      precision: 0,
                     },
                     null,
                     8,
@@ -36742,7 +36617,7 @@ function _sfc_render$8(a, r, n, o, s, l) {
               }
             ))
           : require$$0$1.createCommentVNode('', !0),
-        a.hasKey('width')
+        a.exclude('grid,position')
           ? (require$$0$1.openBlock(),
             require$$0$1.createBlock(
               f,
@@ -36753,7 +36628,7 @@ function _sfc_render$8(a, r, n, o, s, l) {
                     u,
                     {
                       modelValue: a.module.options.width,
-                      'onUpdate:modelValue': r[3] || (r[3] = (A) => (a.module.options.width = A)),
+                      'onUpdate:modelValue': r[3] || (r[3] = (M) => (a.module.options.width = M)),
                     },
                     null,
                     8,
@@ -36764,7 +36639,7 @@ function _sfc_render$8(a, r, n, o, s, l) {
               }
             ))
           : require$$0$1.createCommentVNode('', !0),
-        a.hasKey('placeholder')
+        a.include('v_input,v_text,v_radioGroup,v_checkboxGroup,v_select,v_rate,v_switch,v_slider')
           ? (require$$0$1.openBlock(),
             require$$0$1.createBlock(
               f,
@@ -36775,7 +36650,7 @@ function _sfc_render$8(a, r, n, o, s, l) {
                     u,
                     {
                       modelValue: a.module.options.placeholder,
-                      'onUpdate:modelValue': r[4] || (r[4] = (A) => (a.module.options.placeholder = A)),
+                      'onUpdate:modelValue': r[4] || (r[4] = (M) => (a.module.options.placeholder = M)),
                     },
                     null,
                     8,
@@ -36786,57 +36661,59 @@ function _sfc_render$8(a, r, n, o, s, l) {
               }
             ))
           : require$$0$1.createCommentVNode('', !0),
-        a.hasKey('defaultValue') &&
-        (a.module.type === 'input' ||
-          a.module.type === 'password' ||
-          a.module.type === 'textarea' ||
-          a.module.type === 'text' ||
-          a.module.type === 'rate' ||
-          a.module.type === 'switch' ||
-          a.module.type === 'slider')
+        a.include('v_slider')
           ? (require$$0$1.openBlock(),
             require$$0$1.createBlock(
               f,
-              { key: 5, label: '\u9ED8\u8BA4\u5185\u5BB9' },
+              { key: 5, label: '\u8303\u56F4\u9009\u62E9' },
               {
                 default: require$$0$1.withCtx(() => [
-                  a.module.type === 'input' || a.module.type === 'password' || a.module.type === 'text'
+                  require$$0$1.createVNode(
+                    p,
+                    {
+                      modelValue: a.module.options.range,
+                      'onUpdate:modelValue': r[5] || (r[5] = (M) => (a.module.options.range = M)),
+                      onChange: a.handleSliderModeChange,
+                    },
+                    null,
+                    8,
+                    ['modelValue', 'onChange']
+                  ),
+                ]),
+                _: 1,
+              }
+            ))
+          : require$$0$1.createCommentVNode('', !0),
+        a.include('v_text')
+          ? (require$$0$1.openBlock(),
+            require$$0$1.createBlock(
+              f,
+              { key: 6, label: '\u9ED8\u8BA4\u5185\u5BB9' },
+              {
+                default: require$$0$1.withCtx(() => [
+                  a.include('v_input,v_text')
                     ? (require$$0$1.openBlock(),
                       require$$0$1.createBlock(
                         u,
                         {
                           key: 0,
-                          modelValue: a.module.options.defaultValue,
-                          'onUpdate:modelValue': r[5] || (r[5] = (A) => (a.module.options.defaultValue = A)),
-                        },
-                        null,
-                        8,
-                        ['modelValue']
-                      ))
-                    : require$$0$1.createCommentVNode('', !0),
-                  a.module.type === 'textarea'
-                    ? (require$$0$1.openBlock(),
-                      require$$0$1.createBlock(
-                        u,
-                        {
-                          key: 1,
                           type: 'textarea',
                           modelValue: a.module.options.defaultValue,
-                          'onUpdate:modelValue': r[6] || (r[6] = (A) => (a.module.options.defaultValue = A)),
+                          'onUpdate:modelValue': r[6] || (r[6] = (M) => (a.module.options.defaultValue = M)),
                         },
                         null,
                         8,
                         ['modelValue']
                       ))
                     : require$$0$1.createCommentVNode('', !0),
-                  a.module.type === 'rate'
+                  a.module.type === 'v_rate'
                     ? (require$$0$1.openBlock(),
                       require$$0$1.createBlock(
-                        d,
+                        v,
                         {
-                          key: 2,
+                          key: 1,
                           modelValue: a.module.options.defaultValue,
-                          'onUpdate:modelValue': r[7] || (r[7] = (A) => (a.module.options.defaultValue = A)),
+                          'onUpdate:modelValue': r[7] || (r[7] = (M) => (a.module.options.defaultValue = M)),
                           max: a.module.options.max,
                           allowHalf: a.module.options.allowHalf,
                         },
@@ -36845,35 +36722,36 @@ function _sfc_render$8(a, r, n, o, s, l) {
                         ['modelValue', 'max', 'allowHalf']
                       ))
                     : require$$0$1.createCommentVNode('', !0),
-                  a.module.type === 'switch'
+                  a.module.type === 'v_switch'
                     ? (require$$0$1.openBlock(),
                       require$$0$1.createBlock(
                         p,
                         {
-                          key: 3,
+                          key: 2,
                           modelValue: a.module.options.defaultValue,
-                          'onUpdate:modelValue': r[8] || (r[8] = (A) => (a.module.options.defaultValue = A)),
+                          'onUpdate:modelValue': r[8] || (r[8] = (M) => (a.module.options.defaultValue = M)),
                         },
                         null,
                         8,
                         ['modelValue']
                       ))
                     : require$$0$1.createCommentVNode('', !0),
-                  a.module.type === 'slider'
+                  a.module.type === 'v_slider'
                     ? (require$$0$1.openBlock(),
                       require$$0$1.createElementBlock(
                         require$$0$1.Fragment,
-                        { key: 4 },
+                        { key: 3 },
                         [
+                          require$$0$1.createTextVNode(require$$0$1.toDisplayString(a.module.options) + ' ', 1),
                           a.module.options.range
                             ? require$$0$1.createCommentVNode('', !0)
                             : (require$$0$1.openBlock(),
                               require$$0$1.createBlock(
-                                v,
+                                d,
                                 {
                                   key: 0,
                                   modelValue: a.module.options.defaultValue,
-                                  'onUpdate:modelValue': r[9] || (r[9] = (A) => (a.module.options.defaultValue = A)),
+                                  'onUpdate:modelValue': r[9] || (r[9] = (M) => (a.module.options.defaultValue = M)),
                                   modelModifiers: { number: !0 },
                                 },
                                 null,
@@ -36887,10 +36765,10 @@ function _sfc_render$8(a, r, n, o, s, l) {
                                 { key: 1 },
                                 [
                                   require$$0$1.createVNode(
-                                    v,
+                                    d,
                                     {
                                       modelValue: a.module.options.defaultValue[0],
-                                      'onUpdate:modelValue': r[10] || (r[10] = (A) => (a.module.options.defaultValue[0] = A)),
+                                      'onUpdate:modelValue': r[10] || (r[10] = (M) => (a.module.options.defaultValue[0] = M)),
                                       modelModifiers: { number: !0 },
                                       max: a.module.options.max,
                                     },
@@ -36899,10 +36777,10 @@ function _sfc_render$8(a, r, n, o, s, l) {
                                     ['modelValue', 'max']
                                   ),
                                   require$$0$1.createVNode(
-                                    v,
+                                    d,
                                     {
                                       modelValue: a.module.options.defaultValue[1],
-                                      'onUpdate:modelValue': r[11] || (r[11] = (A) => (a.module.options.defaultValue[1] = A)),
+                                      'onUpdate:modelValue': r[11] || (r[11] = (M) => (a.module.options.defaultValue[1] = M)),
                                       modelModifiers: { number: !0 },
                                       max: a.module.options.max,
                                     },
@@ -36923,18 +36801,18 @@ function _sfc_render$8(a, r, n, o, s, l) {
               }
             ))
           : require$$0$1.createCommentVNode('', !0),
-        a.hasKey('maxlength')
+        a.include('v_input,textarea,password')
           ? (require$$0$1.openBlock(),
             require$$0$1.createBlock(
               f,
-              { key: 6, label: '\u6700\u5927\u957F\u5EA6' },
+              { key: 7, label: '\u6700\u5927\u957F\u5EA6' },
               {
                 default: require$$0$1.withCtx(() => [
                   require$$0$1.createVNode(
                     u,
                     {
                       modelValue: a.module.options.maxlength,
-                      'onUpdate:modelValue': r[12] || (r[12] = (A) => (a.module.options.maxlength = A)),
+                      'onUpdate:modelValue': r[12] || (r[12] = (M) => (a.module.options.maxlength = M)),
                       modelModifiers: { number: !0 },
                     },
                     null,
@@ -36946,18 +36824,18 @@ function _sfc_render$8(a, r, n, o, s, l) {
               }
             ))
           : require$$0$1.createCommentVNode('', !0),
-        a.hasKey('max')
+        a.include('v_inputNumber,v_slider,v_rate')
           ? (require$$0$1.openBlock(),
             require$$0$1.createBlock(
               f,
-              { key: 7, label: '\u6700\u5927\u503C' },
+              { key: 8, label: '\u6700\u5927\u503C' },
               {
                 default: require$$0$1.withCtx(() => [
                   require$$0$1.createVNode(
-                    v,
+                    d,
                     {
                       modelValue: a.module.options.max,
-                      'onUpdate:modelValue': r[13] || (r[13] = (A) => (a.module.options.max = A)),
+                      'onUpdate:modelValue': r[13] || (r[13] = (M) => (a.module.options.max = M)),
                       modelModifiers: { number: !0 },
                     },
                     null,
@@ -36969,18 +36847,18 @@ function _sfc_render$8(a, r, n, o, s, l) {
               }
             ))
           : require$$0$1.createCommentVNode('', !0),
-        a.hasKey('min')
+        a.include('v_inputNumber,v_slider')
           ? (require$$0$1.openBlock(),
             require$$0$1.createBlock(
               f,
-              { key: 8, label: '\u6700\u5C0F\u503C' },
+              { key: 9, label: '\u6700\u5C0F\u503C' },
               {
                 default: require$$0$1.withCtx(() => [
                   require$$0$1.createVNode(
-                    v,
+                    d,
                     {
                       modelValue: a.module.options.min,
-                      'onUpdate:modelValue': r[14] || (r[14] = (A) => (a.module.options.min = A)),
+                      'onUpdate:modelValue': r[14] || (r[14] = (M) => (a.module.options.min = M)),
                       modelModifiers: { number: !0 },
                     },
                     null,
@@ -36992,18 +36870,18 @@ function _sfc_render$8(a, r, n, o, s, l) {
               }
             ))
           : require$$0$1.createCommentVNode('', !0),
-        a.hasKey('step')
+        a.include('v_inputNumber,v_slider')
           ? (require$$0$1.openBlock(),
             require$$0$1.createBlock(
               f,
-              { key: 9, label: '\u6B65\u957F' },
+              { key: 10, label: '\u6B65\u957F' },
               {
                 default: require$$0$1.withCtx(() => [
                   require$$0$1.createVNode(
-                    v,
+                    d,
                     {
                       modelValue: a.module.options.step,
-                      'onUpdate:modelValue': r[15] || (r[15] = (A) => (a.module.options.step = A)),
+                      'onUpdate:modelValue': r[15] || (r[15] = (M) => (a.module.options.step = M)),
                       modelModifiers: { number: !0 },
                       min: 0,
                     },
@@ -37016,18 +36894,42 @@ function _sfc_render$8(a, r, n, o, s, l) {
               }
             ))
           : require$$0$1.createCommentVNode('', !0),
-        a.hasKey('prepend')
+        a.include('v_inputNumber')
           ? (require$$0$1.openBlock(),
             require$$0$1.createBlock(
               f,
-              { key: 10, label: '\u524D\u7F6E\u6807\u7B7E' },
+              { key: 11, label: '\u7CBE\u5EA6' },
+              {
+                default: require$$0$1.withCtx(() => [
+                  require$$0$1.createVNode(
+                    d,
+                    {
+                      modelValue: a.module.options.precision,
+                      'onUpdate:modelValue': r[16] || (r[16] = (M) => (a.module.options.precision = M)),
+                      modelModifiers: { number: !0 },
+                      min: 0,
+                    },
+                    null,
+                    8,
+                    ['modelValue']
+                  ),
+                ]),
+                _: 1,
+              }
+            ))
+          : require$$0$1.createCommentVNode('', !0),
+        a.include('v_input')
+          ? (require$$0$1.openBlock(),
+            require$$0$1.createBlock(
+              f,
+              { key: 12, label: '\u524D\u7F6E\u6807\u7B7E' },
               {
                 default: require$$0$1.withCtx(() => [
                   require$$0$1.createVNode(
                     u,
                     {
                       modelValue: a.module.options.prepend,
-                      'onUpdate:modelValue': r[16] || (r[16] = (A) => (a.module.options.prepend = A)),
+                      'onUpdate:modelValue': r[17] || (r[17] = (M) => (a.module.options.prepend = M)),
                     },
                     null,
                     8,
@@ -37038,18 +36940,18 @@ function _sfc_render$8(a, r, n, o, s, l) {
               }
             ))
           : require$$0$1.createCommentVNode('', !0),
-        a.hasKey('append')
+        a.include('v_input')
           ? (require$$0$1.openBlock(),
             require$$0$1.createBlock(
               f,
-              { key: 11, label: '\u540E\u7F6E\u6807\u7B7E' },
+              { key: 13, label: '\u540E\u7F6E\u6807\u7B7E' },
               {
                 default: require$$0$1.withCtx(() => [
                   require$$0$1.createVNode(
                     u,
                     {
                       modelValue: a.module.options.append,
-                      'onUpdate:modelValue': r[17] || (r[17] = (A) => (a.module.options.append = A)),
+                      'onUpdate:modelValue': r[18] || (r[18] = (M) => (a.module.options.append = M)),
                     },
                     null,
                     8,
@@ -37060,18 +36962,18 @@ function _sfc_render$8(a, r, n, o, s, l) {
               }
             ))
           : require$$0$1.createCommentVNode('', !0),
-        a.hasKey('activeText')
+        a.include('v_switch')
           ? (require$$0$1.openBlock(),
             require$$0$1.createBlock(
               f,
-              { key: 12, label: '\u9009\u4E2D\u65F6\u7684\u5185\u5BB9' },
+              { key: 14, label: '\u9009\u4E2D\u65F6\u7684\u5185\u5BB9' },
               {
                 default: require$$0$1.withCtx(() => [
                   require$$0$1.createVNode(
                     u,
                     {
                       modelValue: a.module.options.activeText,
-                      'onUpdate:modelValue': r[18] || (r[18] = (A) => (a.module.options.activeText = A)),
+                      'onUpdate:modelValue': r[19] || (r[19] = (M) => (a.module.options.activeText = M)),
                     },
                     null,
                     8,
@@ -37082,18 +36984,18 @@ function _sfc_render$8(a, r, n, o, s, l) {
               }
             ))
           : require$$0$1.createCommentVNode('', !0),
-        a.hasKey('inactiveText')
+        a.include('v_switch')
           ? (require$$0$1.openBlock(),
             require$$0$1.createBlock(
               f,
-              { key: 13, label: '\u975E\u9009\u4E2D\u65F6\u7684\u5185\u5BB9' },
+              { key: 15, label: '\u975E\u9009\u4E2D\u65F6\u7684\u5185\u5BB9' },
               {
                 default: require$$0$1.withCtx(() => [
                   require$$0$1.createVNode(
                     u,
                     {
                       modelValue: a.module.options.inactiveText,
-                      'onUpdate:modelValue': r[19] || (r[19] = (A) => (a.module.options.inactiveText = A)),
+                      'onUpdate:modelValue': r[20] || (r[20] = (M) => (a.module.options.inactiveText = M)),
                     },
                     null,
                     8,
@@ -37108,59 +37010,14 @@ function _sfc_render$8(a, r, n, o, s, l) {
           ? (require$$0$1.openBlock(),
             require$$0$1.createBlock(
               f,
-              { key: 14, label: '\u6587\u672C\u6846\u53EF\u8F93\u5165' },
+              { key: 16, label: '\u6587\u672C\u6846\u53EF\u8F93\u5165' },
               {
                 default: require$$0$1.withCtx(() => [
                   require$$0$1.createVNode(
                     p,
                     {
                       modelValue: a.module.options.editable,
-                      'onUpdate:modelValue': r[20] || (r[20] = (A) => (a.module.options.editable = A)),
-                    },
-                    null,
-                    8,
-                    ['modelValue']
-                  ),
-                ]),
-                _: 1,
-              }
-            ))
-          : require$$0$1.createCommentVNode('', !0),
-        a.hasKey('range')
-          ? (require$$0$1.openBlock(),
-            require$$0$1.createBlock(
-              f,
-              { key: 15, label: '\u8303\u56F4\u9009\u62E9' },
-              {
-                default: require$$0$1.withCtx(() => [
-                  require$$0$1.createVNode(
-                    p,
-                    {
-                      modelValue: a.module.options.range,
-                      'onUpdate:modelValue': r[21] || (r[21] = (A) => (a.module.options.range = A)),
-                      onChange: a.handleSliderModeChange,
-                    },
-                    null,
-                    8,
-                    ['modelValue', 'onChange']
-                  ),
-                ]),
-                _: 1,
-              }
-            ))
-          : require$$0$1.createCommentVNode('', !0),
-        a.hasKey('showPassword')
-          ? (require$$0$1.openBlock(),
-            require$$0$1.createBlock(
-              f,
-              { key: 16, label: '\u662F\u5426\u663E\u793A\u5207\u6362\u6309\u94AE' },
-              {
-                default: require$$0$1.withCtx(() => [
-                  require$$0$1.createVNode(
-                    p,
-                    {
-                      modelValue: a.module.options.showPassword,
-                      'onUpdate:modelValue': r[22] || (r[22] = (A) => (a.module.options.showPassword = A)),
+                      'onUpdate:modelValue': r[21] || (r[21] = (M) => (a.module.options.editable = M)),
                     },
                     null,
                     8,
@@ -37182,7 +37039,7 @@ function _sfc_render$8(a, r, n, o, s, l) {
                     p,
                     {
                       modelValue: a.module.options.showWordLimit,
-                      'onUpdate:modelValue': r[23] || (r[23] = (A) => (a.module.options.showWordLimit = A)),
+                      'onUpdate:modelValue': r[22] || (r[22] = (M) => (a.module.options.showWordLimit = M)),
                     },
                     null,
                     8,
@@ -37204,7 +37061,7 @@ function _sfc_render$8(a, r, n, o, s, l) {
                     p,
                     {
                       modelValue: a.module.options.autosize,
-                      'onUpdate:modelValue': r[24] || (r[24] = (A) => (a.module.options.autosize = A)),
+                      'onUpdate:modelValue': r[23] || (r[23] = (M) => (a.module.options.autosize = M)),
                     },
                     null,
                     8,
@@ -37223,10 +37080,10 @@ function _sfc_render$8(a, r, n, o, s, l) {
               {
                 default: require$$0$1.withCtx(() => [
                   require$$0$1.createVNode(
-                    v,
+                    d,
                     {
                       modelValue: a.module.options.rows,
-                      'onUpdate:modelValue': r[25] || (r[25] = (A) => (a.module.options.rows = A)),
+                      'onUpdate:modelValue': r[24] || (r[24] = (M) => (a.module.options.rows = M)),
                       min: 0,
                     },
                     null,
@@ -37249,7 +37106,7 @@ function _sfc_render$8(a, r, n, o, s, l) {
                     p,
                     {
                       modelValue: a.module.options.allowHalf,
-                      'onUpdate:modelValue': r[26] || (r[26] = (A) => (a.module.options.allowHalf = A)),
+                      'onUpdate:modelValue': r[25] || (r[25] = (M) => (a.module.options.allowHalf = M)),
                     },
                     null,
                     8,
@@ -37260,7 +37117,7 @@ function _sfc_render$8(a, r, n, o, s, l) {
               }
             ))
           : require$$0$1.createCommentVNode('', !0),
-        a.hasKey('inline')
+        a.include('v_checkboxGroup')
           ? (require$$0$1.openBlock(),
             require$$0$1.createBlock(
               f,
@@ -37271,7 +37128,7 @@ function _sfc_render$8(a, r, n, o, s, l) {
                     $,
                     {
                       modelValue: a.module.options.inline,
-                      'onUpdate:modelValue': r[27] || (r[27] = (A) => (a.module.options.inline = A)),
+                      'onUpdate:modelValue': r[26] || (r[26] = (M) => (a.module.options.inline = M)),
                     },
                     {
                       default: require$$0$1.withCtx(() => [
@@ -37296,18 +37153,60 @@ function _sfc_render$8(a, r, n, o, s, l) {
               }
             ))
           : require$$0$1.createCommentVNode('', !0),
-        a.hasKey('multiple')
+        a.include('v_radioGroup')
           ? (require$$0$1.openBlock(),
             require$$0$1.createBlock(
               f,
-              { key: 22, label: '\u662F\u5426\u591A\u9009' },
+              { key: 22, label: '\u5355\u9009\u6846\u9009\u9879\u6392\u5217\u65B9\u5411' },
+              {
+                default: require$$0$1.withCtx(() => [
+                  require$$0$1.createVNode(
+                    $,
+                    {
+                      modelValue: a.module.options.layoutDirection,
+                      'onUpdate:modelValue': r[27] || (r[27] = (M) => (a.module.options.layoutDirection = M)),
+                    },
+                    {
+                      default: require$$0$1.withCtx(() => [
+                        require$$0$1.createVNode(
+                          b,
+                          { label: 'horizontal' },
+                          {
+                            default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('\u6A2A\u5411\u6392\u5217')]),
+                            _: 1,
+                          }
+                        ),
+                        require$$0$1.createVNode(
+                          b,
+                          { label: 'vertical' },
+                          {
+                            default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('\u7EB5\u5411\u6392\u5217')]),
+                            _: 1,
+                          }
+                        ),
+                      ]),
+                      _: 1,
+                    },
+                    8,
+                    ['modelValue']
+                  ),
+                ]),
+                _: 1,
+              }
+            ))
+          : require$$0$1.createCommentVNode('', !0),
+        a.include('v_select,v_upload')
+          ? (require$$0$1.openBlock(),
+            require$$0$1.createBlock(
+              f,
+              { key: 23, label: '\u662F\u5426\u591A\u9009' },
               {
                 default: require$$0$1.withCtx(() => [
                   require$$0$1.createVNode(
                     p,
                     {
                       modelValue: a.module.options.multiple,
-                      'onUpdate:modelValue': r[28] || (r[28] = (A) => (a.module.options.multiple = A)),
+                      'onUpdate:modelValue': r[28] || (r[28] = (M) => (a.module.options.multiple = M)),
                       onChange: a.handleSelectModeChange,
                     },
                     null,
@@ -37319,18 +37218,18 @@ function _sfc_render$8(a, r, n, o, s, l) {
               }
             ))
           : require$$0$1.createCommentVNode('', !0),
-        a.hasKey('filterable')
+        a.include('v_select,v_cascader')
           ? (require$$0$1.openBlock(),
             require$$0$1.createBlock(
               f,
-              { key: 23, label: '\u662F\u5426\u53EF\u641C\u7D22' },
+              { key: 24, label: '\u662F\u5426\u53EF\u641C\u7D22' },
               {
                 default: require$$0$1.withCtx(() => [
                   require$$0$1.createVNode(
                     p,
                     {
                       modelValue: a.module.options.filterable,
-                      'onUpdate:modelValue': r[29] || (r[29] = (A) => (a.module.options.filterable = A)),
+                      'onUpdate:modelValue': r[29] || (r[29] = (M) => (a.module.options.filterable = M)),
                     },
                     null,
                     8,
@@ -37341,18 +37240,18 @@ function _sfc_render$8(a, r, n, o, s, l) {
               }
             ))
           : require$$0$1.createCommentVNode('', !0),
-        a.hasKey('showLabel')
+        a.include('v_radioGroup, v_checkboxGroup, v_select')
           ? (require$$0$1.openBlock(),
             require$$0$1.createBlock(
               f,
-              { key: 24, label: '\u662F\u5426\u663E\u793A\u6807\u7B7E' },
+              { key: 25, label: '\u662F\u5426\u663E\u793A\u6807\u7B7E' },
               {
                 default: require$$0$1.withCtx(() => [
                   require$$0$1.createVNode(
                     p,
                     {
                       modelValue: a.module.options.showLabel,
-                      'onUpdate:modelValue': r[30] || (r[30] = (A) => (a.module.options.showLabel = A)),
+                      'onUpdate:modelValue': r[30] || (r[30] = (M) => (a.module.options.showLabel = M)),
                     },
                     null,
                     8,
@@ -37363,20 +37262,20 @@ function _sfc_render$8(a, r, n, o, s, l) {
               }
             ))
           : require$$0$1.createCommentVNode('', !0),
-        a.hasKey('style')
+        a.exclude('')
           ? (require$$0$1.openBlock(),
             require$$0$1.createBlock(
               f,
-              { key: 25, label: '\u81EA\u5B9A\u4E49\u6837\u5F0F' },
+              { key: 26, label: '\u81EA\u5B9A\u4E49\u6837\u5F0F' },
               {
                 default: require$$0$1.withCtx(() => [
-                  require$$0$1.createElementVNode('div', _hoisted_1$p, [
+                  require$$0$1.createElementVNode('div', _hoisted_1$q, [
                     require$$0$1.createVNode(
-                      b,
+                      A,
                       {
                         codeStyle: { height: '110px' },
                         modelValue: a.module.options.style,
-                        'onUpdate:modelValue': r[31] || (r[31] = (A) => (a.module.options.style = A)),
+                        'onUpdate:modelValue': r[31] || (r[31] = (M) => (a.module.options.style = M)),
                         dark: '',
                         language: 'json',
                       },
@@ -37390,18 +37289,18 @@ function _sfc_render$8(a, r, n, o, s, l) {
               }
             ))
           : require$$0$1.createCommentVNode('', !0),
-        a.hasKey('hiding')
+        a.exclude('grid,v_dialogue')
           ? (require$$0$1.openBlock(),
             require$$0$1.createBlock(
               f,
-              { key: 26, label: '\u662F\u5426\u9690\u85CF\u7EC4\u4EF6' },
+              { key: 27, label: '\u662F\u5426\u9690\u85CF\u7EC4\u4EF6' },
               {
                 default: require$$0$1.withCtx(() => [
                   require$$0$1.createVNode(
                     p,
                     {
                       modelValue: a.module.options.hiding,
-                      'onUpdate:modelValue': r[32] || (r[32] = (A) => (a.module.options.hiding = A)),
+                      'onUpdate:modelValue': r[32] || (r[32] = (M) => (a.module.options.hiding = M)),
                     },
                     null,
                     8,
@@ -37417,12 +37316,12 @@ function _sfc_render$8(a, r, n, o, s, l) {
     )
   )
 }
-var basicConfig = _export_sfc(_sfc_main$B, [['render', _sfc_render$8]])
-const _hoisted_1$o = require$$0$1.createElementVNode('h4', null, '\u8BBE\u7F6E\u6761\u4EF6', -1),
-  _hoisted_2$j = { style: { display: 'flex', width: '100%', 'align-items': 'center' } },
-  _hoisted_3$d = { style: { width: '80px' } },
-  _hoisted_4$9 = { style: { flex: '1' } },
-  _sfc_main$A = {
+var basicConfig = _export_sfc(_sfc_main$C, [['render', _sfc_render$8]])
+const _hoisted_1$p = require$$0$1.createElementVNode('h4', null, '\u8BBE\u7F6E\u6761\u4EF6', -1),
+  _hoisted_2$i = { style: { display: 'flex', width: '100%', 'align-items': 'center' } },
+  _hoisted_3$e = { style: { width: '80px' } },
+  _hoisted_4$b = { style: { flex: '1' } },
+  _sfc_main$B = {
     __name: 'statusConfig',
     props: {
       modelValue: { type: Boolean, default: !1 },
@@ -37507,9 +37406,9 @@ const _hoisted_1$o = require$$0$1.createElementVNode('h4', null, '\u8BBE\u7F6E\u
                 ),
               ]),
               default: require$$0$1.withCtx(() => [
-                _hoisted_1$o,
-                require$$0$1.createElementVNode('div', _hoisted_2$j, [
-                  require$$0$1.createElementVNode('div', _hoisted_3$d, [
+                _hoisted_1$p,
+                require$$0$1.createElementVNode('div', _hoisted_2$i, [
+                  require$$0$1.createElementVNode('div', _hoisted_3$e, [
                     require$$0$1.createVNode(
                       b,
                       {
@@ -37526,7 +37425,7 @@ const _hoisted_1$o = require$$0$1.createElementVNode('h4', null, '\u8BBE\u7F6E\u
                       ['modelValue']
                     ),
                   ]),
-                  require$$0$1.createElementVNode('div', _hoisted_4$9, [
+                  require$$0$1.createElementVNode('div', _hoisted_4$b, [
                     (require$$0$1.openBlock(!0),
                     require$$0$1.createElementBlock(
                       require$$0$1.Fragment,
@@ -37690,10 +37589,10 @@ const _hoisted_1$o = require$$0$1.createElementVNode('h4', null, '\u8BBE\u7F6E\u
       }
     },
   }
-var _sfc_main$z = require$$0$1.defineComponent({
+var _sfc_main$A = require$$0$1.defineComponent({
   name: 'basicConfig',
   props: { module: { type: Object, default: null }, list: Array },
-  components: { statusConfig: _sfc_main$A },
+  components: { statusConfig: _sfc_main$B },
   setup(a, r) {
     const { proxy: n } = require$$0$1.getCurrentInstance(),
       o = require$$0$1.ref(''),
@@ -37710,9 +37609,9 @@ var _sfc_main$z = require$$0$1.defineComponent({
     }
   },
 })
-const _hoisted_1$n = require$$0$1.createElementVNode('h3', null, '\u9AD8\u7EA7\u914D\u7F6E', -1),
-  _hoisted_2$i = require$$0$1.createElementVNode('div', { style: { 'margin-bottom': '6px' } }, '\u5FC5\u586B\u6761\u4EF6', -1),
-  _hoisted_3$c = require$$0$1.createElementVNode('div', { style: { 'margin-bottom': '6px' } }, '\u9690\u85CF\u6761\u4EF6', -1)
+const _hoisted_1$o = require$$0$1.createElementVNode('h3', null, '\u9AD8\u7EA7\u914D\u7F6E', -1),
+  _hoisted_2$h = require$$0$1.createElementVNode('div', { style: { 'margin-bottom': '6px' } }, '\u5FC5\u586B\u6761\u4EF6', -1),
+  _hoisted_3$d = require$$0$1.createElementVNode('div', { style: { 'margin-bottom': '6px' } }, '\u9690\u85CF\u6761\u4EF6', -1)
 function _sfc_render$7(a, r, n, o, s, l) {
   var d, p, v, g
   const u = require$$0$1.resolveComponent('el-button'),
@@ -37724,9 +37623,9 @@ function _sfc_render$7(a, r, n, o, s, l) {
       null,
       [
         require$$0$1.createElementVNode('div', null, [
-          _hoisted_1$n,
+          _hoisted_1$o,
           require$$0$1.createElementVNode('div', null, [
-            _hoisted_2$i,
+            _hoisted_2$h,
             require$$0$1.createElementVNode('div', null, [
               require$$0$1.createVNode(
                 u,
@@ -37758,7 +37657,7 @@ function _sfc_render$7(a, r, n, o, s, l) {
             ]),
           ]),
           require$$0$1.createElementVNode('div', null, [
-            _hoisted_3$c,
+            _hoisted_3$d,
             require$$0$1.createElementVNode('div', null, [
               require$$0$1.createVNode(
                 u,
@@ -37812,128 +37711,41 @@ function _sfc_render$7(a, r, n, o, s, l) {
     )
   )
 }
-var advancedConfig = _export_sfc(_sfc_main$z, [['render', _sfc_render$7]]),
-  isMergeableObject = function a(r) {
-    return isNonNullObject(r) && !isSpecial(r)
-  }
-function isNonNullObject(a) {
-  return !!a && typeof a == 'object'
-}
-function isSpecial(a) {
-  var r = Object.prototype.toString.call(a)
-  return r === '[object RegExp]' || r === '[object Date]' || isReactElement(a)
-}
-var canUseSymbol = typeof Symbol == 'function' && Symbol.for,
-  REACT_ELEMENT_TYPE = canUseSymbol ? Symbol.for('react.element') : 60103
-function isReactElement(a) {
-  return a.$$typeof === REACT_ELEMENT_TYPE
-}
-function emptyTarget(a) {
-  return Array.isArray(a) ? [] : {}
-}
-function cloneUnlessOtherwiseSpecified(a, r) {
-  return r.clone !== !1 && r.isMergeableObject(a) ? deepmerge(emptyTarget(a), a, r) : a
-}
-function defaultArrayMerge(a, r, n) {
-  return a.concat(r).map(function (o) {
-    return cloneUnlessOtherwiseSpecified(o, n)
-  })
-}
-function getMergeFunction(a, r) {
-  if (!r.customMerge) return deepmerge
-  var n = r.customMerge(a)
-  return typeof n == 'function' ? n : deepmerge
-}
-function getEnumerableOwnPropertySymbols(a) {
-  return Object.getOwnPropertySymbols
-    ? Object.getOwnPropertySymbols(a).filter(function (r) {
-        return Object.propertyIsEnumerable.call(a, r)
-      })
-    : []
-}
-function getKeys(a) {
-  return Object.keys(a).concat(getEnumerableOwnPropertySymbols(a))
-}
-function propertyIsOnObject(a, r) {
-  try {
-    return r in a
-  } catch {
-    return !1
-  }
-}
-function propertyIsUnsafe(a, r) {
-  return propertyIsOnObject(a, r) && !(Object.hasOwnProperty.call(a, r) && Object.propertyIsEnumerable.call(a, r))
-}
-function mergeObject(a, r, n) {
-  var o = {}
-  return (
-    n.isMergeableObject(a) &&
-      getKeys(a).forEach(function (s) {
-        o[s] = cloneUnlessOtherwiseSpecified(a[s], n)
-      }),
-    getKeys(r).forEach(function (s) {
-      propertyIsUnsafe(a, s) ||
-        (propertyIsOnObject(a, s) && n.isMergeableObject(r[s])
-          ? (o[s] = getMergeFunction(s, n)(a[s], r[s], n))
-          : (o[s] = cloneUnlessOtherwiseSpecified(r[s], n)))
-    }),
-    o
-  )
-}
-function deepmerge(a, r, n) {
-  ;(n = n || {}),
-    (n.arrayMerge = n.arrayMerge || defaultArrayMerge),
-    (n.isMergeableObject = n.isMergeableObject || isMergeableObject),
-    (n.cloneUnlessOtherwiseSpecified = cloneUnlessOtherwiseSpecified)
-  var o = Array.isArray(r),
-    s = Array.isArray(a),
-    l = o === s
-  return l ? (o ? n.arrayMerge(a, r, n) : mergeObject(a, r, n)) : cloneUnlessOtherwiseSpecified(r, n)
-}
-deepmerge.all = function a(r, n) {
-  if (!Array.isArray(r)) throw new Error('first argument should be an array')
-  return r.reduce(function (o, s) {
-    return deepmerge(o, s, n)
-  }, {})
-}
-var deepmerge_1 = deepmerge,
-  cjs = deepmerge_1,
-  _sfc_main$y = require$$0$1.defineComponent({
+var advancedConfig = _export_sfc(_sfc_main$A, [['render', _sfc_render$7]]),
+  _sfc_main$z = require$$0$1.defineComponent({
     name: 'widgetOptionsConfig',
     props: { module: { type: Object, default: null } },
     components: { Draggable: Draggable$2, SvgIcon },
     setup(a, r) {
       const { proxy: n } = require$$0$1.getCurrentInstance(),
         o = n,
-        s = {},
-        l = require$$0$1.reactive({})
-      return (
-        (function () {
-          o.module.options && (o.module.options = cjs(o.module.options, s))
-        })(),
-        {
-          handleOptionsRemove: (g) => {
-            o.module.type === 'grid' ? o.module.columns.splice(g, 1) : o.module.options.options.splice(g, 1)
-          },
-          handleInsertOption: () => {
-            const g = o.module.options.options.length + 1
-            o.module.options.options.push({ label: `label ${g}`, value: `value ${g}` })
-          },
-          handleInparameterOption: () => {
-            const g = o.module.options.params.length + 1
-            o.module.options.params.push({ label: `label ${g}`, value: `value ${g}` })
-          },
-          handleInparameterRemove: (g) => {
-            o.module.options.params.splice(g, 1)
-          },
-          ...require$$0$1.toRefs(l),
-        }
-      )
+        s = require$$0$1.reactive({})
+      return {
+        handleOptionsRemove: (p) => {
+          o.module.type === 'grid' ? o.module.columns.splice(p, 1) : o.module.options.options.splice(p, 1)
+        },
+        handleInsertOption: () => {
+          o.module.options.options = o.module.options.options || []
+          const p = o.module.options.options.length + 1
+          o.module.options.options.push({ label: `label${p}`, value: `value${p}` })
+        },
+        handleInparameterOption: () => {
+          o.module.options.params = o.module.options.params || []
+          const p = o.module.options.params.length + 1
+          o.module.options.params.push({ label: `label${p}`, value: `value${p}` })
+        },
+        handleInparameterRemove: (p) => {
+          o.module.options.params.splice(p, 1)
+        },
+        ...require$$0$1.toRefs(s),
+      }
     },
   })
-const _hoisted_1$m = { style: { display: 'flex', 'align-items': 'center', 'margin-bottom': '5px' } },
-  _hoisted_2$h = { style: { display: 'flex', 'align-items': 'center', 'margin-bottom': '5px' } },
-  _hoisted_3$b = { style: { display: 'flex', 'align-items': 'center', 'margin-bottom': '5px' } }
+const _hoisted_1$n = { style: { display: 'flex', 'align-items': 'center', 'margin-bottom': '5px' } },
+  _hoisted_2$g = { style: { display: 'flex', 'align-items': 'center', 'margin-bottom': '5px' } },
+  _hoisted_3$c = { style: { display: 'flex', 'align-items': 'center', 'margin-bottom': '5px' } },
+  _hoisted_4$a = { style: { display: 'flex', 'align-items': 'center', 'margin-bottom': '5px' } },
+  _hoisted_5$4 = { style: { margin: '0 auto' } }
 function _sfc_render$6(a, r, n, o, s, l) {
   const u = require$$0$1.resolveComponent('el-radio-button'),
     f = require$$0$1.resolveComponent('el-radio-group'),
@@ -37998,29 +37810,28 @@ function _sfc_render$6(a, r, n, o, s, l) {
                           8,
                           ['modelValue']
                         ),
-                        require$$0$1.createVNode(
-                          d,
-                          {
-                            modelValue: a.module.options.props.value,
-                            'onUpdate:modelValue': r[2] || (r[2] = (R) => (a.module.options.props.value = R)),
-                          },
-                          { prepend: require$$0$1.withCtx(() => [require$$0$1.createTextVNode(' \u9009\u4E2DID ')]), _: 1 },
-                          8,
-                          ['modelValue']
-                        ),
-                        require$$0$1.createVNode(
-                          d,
-                          {
-                            modelValue: a.module.options.props.label,
-                            'onUpdate:modelValue': r[3] || (r[3] = (R) => (a.module.options.props.label = R)),
-                          },
-                          {
-                            prepend: require$$0$1.withCtx(() => [require$$0$1.createTextVNode(' \u9009\u4E2D\u6807\u7B7E ')]),
-                            _: 1,
-                          },
-                          8,
-                          ['modelValue']
-                        ),
+                        require$$0$1.createElementVNode('div', _hoisted_1$n, [
+                          require$$0$1.createVNode(
+                            d,
+                            {
+                              modelValue: a.module.options.code,
+                              'onUpdate:modelValue': r[2] || (r[2] = (R) => (a.module.options.code = R)),
+                            },
+                            { prepend: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('code')]), _: 1 },
+                            8,
+                            ['modelValue']
+                          ),
+                          require$$0$1.createVNode(
+                            d,
+                            {
+                              modelValue: a.module.options.label,
+                              'onUpdate:modelValue': r[3] || (r[3] = (R) => (a.module.options.label = R)),
+                            },
+                            { prepend: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('label')]), _: 1 },
+                            8,
+                            ['modelValue']
+                          ),
+                        ]),
                       ]),
                       _: 1,
                     }
@@ -38037,7 +37848,7 @@ function _sfc_render$6(a, r, n, o, s, l) {
                     },
                     {
                       item: require$$0$1.withCtx(({ element: R, index: I }) => [
-                        require$$0$1.createElementVNode('li', _hoisted_1$m, [
+                        require$$0$1.createElementVNode('li', _hoisted_2$g, [
                           require$$0$1.createTextVNode(' key:'),
                           require$$0$1.createVNode(
                             d,
@@ -38046,7 +37857,7 @@ function _sfc_render$6(a, r, n, o, s, l) {
                             8,
                             ['modelValue', 'onUpdate:modelValue']
                           ),
-                          require$$0$1.createTextVNode(' value: '),
+                          require$$0$1.createTextVNode(' label: '),
                           require$$0$1.createVNode(
                             d,
                             { modelValue: R.label, 'onUpdate:modelValue': (L) => (R.label = L) },
@@ -38088,7 +37899,7 @@ function _sfc_render$6(a, r, n, o, s, l) {
                 require$$0$1.Fragment,
                 { key: 1 },
                 [
-                  a.module.type === 'radio' || (a.module.type === 'select' && !a.module.options.multiple)
+                  a.module.type === 'v_radioGroup' || (a.module.type === 'v_select' && !a.module.options.multiple)
                     ? (require$$0$1.openBlock(),
                       require$$0$1.createBlock(
                         f,
@@ -38112,12 +37923,13 @@ function _sfc_render$6(a, r, n, o, s, l) {
                               },
                               {
                                 item: require$$0$1.withCtx(({ element: R, index: I }) => [
-                                  require$$0$1.createElementVNode('div', _hoisted_2$h, [
+                                  require$$0$1.createElementVNode('div', _hoisted_3$c, [
                                     require$$0$1.createVNode(
                                       b,
                                       { value: R.value, style: { 'margin-right': '0px', 'margin-bottom': '0' } },
                                       {
                                         default: require$$0$1.withCtx(() => [
+                                          require$$0$1.createTextVNode(' key: '),
                                           require$$0$1.createVNode(
                                             d,
                                             {
@@ -38129,6 +37941,7 @@ function _sfc_render$6(a, r, n, o, s, l) {
                                             8,
                                             ['modelValue', 'onUpdate:modelValue']
                                           ),
+                                          require$$0$1.createTextVNode(' label: '),
                                           require$$0$1.createVNode(
                                             d,
                                             {
@@ -38177,7 +37990,7 @@ function _sfc_render$6(a, r, n, o, s, l) {
                         ['modelValue']
                       ))
                     : require$$0$1.createCommentVNode('', !0),
-                  a.module.type === 'checkbox' || (a.module.type === 'select' && a.module.options.multiple)
+                  a.module.type === 'v_checkboxGroup' || (a.module.type === 'v_select' && a.module.options.multiple)
                     ? (require$$0$1.openBlock(),
                       require$$0$1.createBlock(
                         M,
@@ -38201,40 +38014,36 @@ function _sfc_render$6(a, r, n, o, s, l) {
                               },
                               {
                                 item: require$$0$1.withCtx(({ element: R, index: I }) => [
-                                  require$$0$1.createElementVNode('li', _hoisted_3$b, [
+                                  require$$0$1.createElementVNode('li', _hoisted_4$a, [
                                     require$$0$1.createVNode(
                                       A,
                                       { label: R.value, style: { 'margin-right': '0px', 'margin-bottom': '0' } },
                                       {
                                         default: require$$0$1.withCtx(() => [
+                                          require$$0$1.createTextVNode(' key: '),
                                           require$$0$1.createVNode(
                                             d,
                                             {
-                                              style: require$$0$1.normalizeStyle({
-                                                width: a.module.options.showLabel ? '90px' : '180px',
-                                              }),
+                                              style: { width: '90px' },
                                               modelValue: R.value,
                                               'onUpdate:modelValue': (L) => (R.value = L),
                                             },
                                             null,
                                             8,
-                                            ['style', 'modelValue', 'onUpdate:modelValue']
+                                            ['modelValue', 'onUpdate:modelValue']
                                           ),
-                                          a.module.options.showLabel
-                                            ? (require$$0$1.openBlock(),
-                                              require$$0$1.createBlock(
-                                                d,
-                                                {
-                                                  key: 0,
-                                                  modelValue: R.label,
-                                                  'onUpdate:modelValue': (L) => (R.label = L),
-                                                  style: { width: '90px' },
-                                                },
-                                                null,
-                                                8,
-                                                ['modelValue', 'onUpdate:modelValue']
-                                              ))
-                                            : require$$0$1.createCommentVNode('', !0),
+                                          require$$0$1.createTextVNode(' label: '),
+                                          require$$0$1.createVNode(
+                                            d,
+                                            {
+                                              modelValue: R.label,
+                                              'onUpdate:modelValue': (L) => (R.label = L),
+                                              style: { width: '90px' },
+                                            },
+                                            null,
+                                            8,
+                                            ['modelValue', 'onUpdate:modelValue']
+                                          ),
                                         ]),
                                         _: 2,
                                       },
@@ -38272,13 +38081,26 @@ function _sfc_render$6(a, r, n, o, s, l) {
                         ['modelValue']
                       ))
                     : require$$0$1.createCommentVNode('', !0),
-                  require$$0$1.createVNode(
-                    g,
-                    { type: 'primary', onClick: a.handleInsertOption },
-                    { default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('\u6DFB\u52A0\u9009\u9879')]), _: 1 },
-                    8,
-                    ['onClick']
-                  ),
+                  require$$0$1.createElementVNode('div', _hoisted_5$4, [
+                    require$$0$1.createVNode(
+                      g,
+                      { type: 'primary', onClick: a.handleInsertOption },
+                      { default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('\u6DFB\u52A0\u9009\u9879')]), _: 1 },
+                      8,
+                      ['onClick']
+                    ),
+                    a.module.options.defaultValue
+                      ? (require$$0$1.openBlock(),
+                        require$$0$1.createBlock(
+                          g,
+                          { key: 0, onClick: r[6] || (r[6] = (R) => (a.module.options.defaultValue = [])) },
+                          {
+                            default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('\u53D6\u6D88\u9ED8\u8BA4\u503C')]),
+                            _: 1,
+                          }
+                        ))
+                      : require$$0$1.createCommentVNode('', !0),
+                  ]),
                 ],
                 64
               )),
@@ -38288,93 +38110,166 @@ function _sfc_render$6(a, r, n, o, s, l) {
     )
   )
 }
-var widgetOptionsConfig = _export_sfc(_sfc_main$y, [['render', _sfc_render$6]]),
-  _sfc_main$x = require$$0$1.defineComponent({
+var widgetOptionsConfig = _export_sfc(_sfc_main$z, [['render', _sfc_render$6]]),
+  baseComponent = {
+    sharedMethod() {
+      console.log('\u8FD9\u662F\u4E00\u4E2A\u5171\u4EAB\u65B9\u6CD5')
+    },
+    method() {},
+    setup() {
+      return {
+        Goods: () => {
+          console.log(3333333333333)
+        },
+      }
+    },
+  }
+console.log('baseComponent', baseComponent)
+var grid = require$$0$1.defineComponent({
+    extends: baseComponent,
+    name: 'Grid',
+    inheritAttrs: !1,
+    props: { module: { type: Object, default: () => ({}) } },
+    setup(a, { emit: r }) {
+      const n = require$$0$1.reactive({ form: 11111111111 })
+      return console.log('sharedMethod', this), { state: n }
+    },
+    render() {
+      return React.createElement(
+        React.Fragment,
+        null,
+        console.log('this.', this),
+        React.createElement(
+          React.Fragment,
+          null,
+          React.createElement(
+            'el-form-item',
+            { label: '\u683C\u5F0F' },
+            React.createElement('el-input', { 'v-model': this.state.form }),
+            'module ',
+            this.module.type
+          )
+        )
+      )
+    },
+  }),
+  _sfc_main$y = require$$0$1.defineComponent({
     name: 'widgetConfig',
-    components: { Draggable: Draggable$2, SvgIcon, basicConfig, advancedConfig, eventList, widgetOptionsConfig },
+    components: { Draggable: Draggable$2, SvgIcon, basicConfig, advancedConfig, eventList, widgetOptionsConfig, grid },
     props: { select: { type: Object }, list: Array },
     emits: ['update:select'],
     setup(a, r) {
       const n = require$$0$1.ref(a.select),
-        o = require$$0$1.reactive({ baseolapse: 'base' }),
+        o = require$$0$1.reactive({ baseolapse: ['base', 'customConfig'] }),
         s = require$$0$1.inject('ModulesConfig'),
         l = require$$0$1.ref()
-      return (
-        require$$0$1.watch(
-          () => a.select,
-          (v) => {
-            var g
-            if (((n.value = v), a.select && typeof a.select.modulePath == 'string')) {
-              const b = `../widgetConfig/${(((g = a.select.modulePath) == null ? void 0 : g.split('.')) || [])[0]}_config.vue`
-              s[b] &&
-                s[b]().then((A) => {
-                  l.value = require$$0$1.markRaw(A.default)
-                })
-            }
+      require$$0$1.watch(
+        () => a.select,
+        ($) => {
+          if (((n.value = $), (a.select && typeof a.select.type == 'string') || (a.select && a.select.type === 'v_dialogue'))) {
+            const A = `../widgetConfig/${a.select.type || []}_config.vue`
+            s[A] &&
+              s[A]().then((M) => {
+                l.value = require$$0$1.markRaw(M.default)
+              })
           }
-        ),
-        require$$0$1.watch(n, (v) => r.emit('update:select', v), { deep: !0 }),
-        {
-          data: n,
-          hasKey: (v) => Object.keys(n.value.options).includes(v),
-          handleInsertColumn: () => {
-            n.value.columns.push({ span: 0, list: [] })
-          },
-          handleInsertOption: () => {
-            const v = n.value.options.options.length + 1
-            n.value.options.options.push({ label: `label ${v}`, value: `value ${v}` })
-          },
-          handleOptionsRemove: (v) => {
-            n.value.type === 'grid' ? n.value.columns.splice(v, 1) : n.value.options.options.splice(v, 1)
-          },
-          component: l,
-          ...require$$0$1.toRefs(o),
         }
-      )
+      ),
+        require$$0$1.watch(n, ($) => r.emit('update:select', $), { deep: !0 })
+      const u = ($) => Object.keys(n.value.options).includes($),
+        f = () => {
+          n.value.columns.push({ span: 0, list: [] })
+        },
+        d = () => {
+          const $ = n.value.options.options.length + 1
+          n.value.options.options.push({ label: `label${$}`, value: `value${$}` })
+        },
+        p = ($) => {
+          n.value.type === 'grid' ? n.value.columns.splice($, 1) : n.value.options.options.splice($, 1)
+        },
+        v = ($) => ($ && $.split(',')).includes(n.value.type)
+      function g($) {
+        return !($ && $.split(',')).includes(n.value.type)
+      }
+      return {
+        data: n,
+        hasKey: u,
+        handleInsertColumn: f,
+        handleInsertOption: d,
+        handleOptionsRemove: p,
+        component: l,
+        include: v,
+        exclude: g,
+        ...require$$0$1.toRefs(o),
+      }
     },
   })
-const _hoisted_1$l = { style: { 'margin-bottom': '5px' } },
-  _hoisted_2$g = require$$0$1.createElementVNode('h4', null, '\u9A8C\u8BC1\u89C4\u5219', -1)
+const _hoisted_1$m = require$$0$1.createElementVNode('h3', null, ' \u57FA\u7840\u914D\u7F6E', -1),
+  _hoisted_2$f = require$$0$1.createElementVNode('h3', null, ' \u7EC4\u4EF6\u914D\u7F6E', -1),
+  _hoisted_3$b = { style: { 'margin-bottom': '5px' } },
+  _hoisted_4$9 = require$$0$1.createElementVNode('h4', null, '\u9A8C\u8BC1\u89C4\u5219', -1)
 function _sfc_render$5(a, r, n, o, s, l) {
   const u = require$$0$1.resolveComponent('basicConfig'),
     f = require$$0$1.resolveComponent('el-collapse-item'),
     d = require$$0$1.resolveComponent('el-collapse'),
-    p = require$$0$1.resolveComponent('eventList'),
+    p = require$$0$1.resolveComponent('grid'),
     v = require$$0$1.resolveComponent('el-time-picker'),
     g = require$$0$1.resolveComponent('el-form-item'),
     $ = require$$0$1.resolveComponent('el-date-picker'),
     b = require$$0$1.resolveComponent('el-input'),
-    A = require$$0$1.resolveComponent('el-radio-button'),
-    M = require$$0$1.resolveComponent('el-radio-group'),
-    _ = require$$0$1.resolveComponent('el-input-number'),
-    R = require$$0$1.resolveComponent('el-space'),
-    I = require$$0$1.resolveComponent('SvgIcon'),
-    L = require$$0$1.resolveComponent('el-button'),
-    N = require$$0$1.resolveComponent('Draggable'),
+    A = require$$0$1.resolveComponent('el-space'),
+    M = require$$0$1.resolveComponent('el-input-number'),
+    _ = require$$0$1.resolveComponent('SvgIcon'),
+    R = require$$0$1.resolveComponent('el-button'),
+    I = require$$0$1.resolveComponent('Draggable'),
+    L = require$$0$1.resolveComponent('el-radio-button'),
+    N = require$$0$1.resolveComponent('el-radio-group'),
     V = require$$0$1.resolveComponent('el-option'),
     Q = require$$0$1.resolveComponent('el-select'),
-    G = require$$0$1.resolveComponent('advancedConfig'),
-    q = require$$0$1.resolveComponent('widgetOptionsConfig'),
-    H = require$$0$1.resolveComponent('el-checkbox'),
-    Z = require$$0$1.resolveComponent('el-form')
+    G = require$$0$1.resolveComponent('widgetOptionsConfig'),
+    q = require$$0$1.resolveComponent('advancedConfig'),
+    W = require$$0$1.resolveComponent('eventList'),
+    Z = require$$0$1.resolveComponent('el-checkbox'),
+    H = require$$0$1.resolveComponent('el-form')
   return a.data
     ? (require$$0$1.openBlock(),
       require$$0$1.createBlock(
-        Z,
+        H,
         { 'label-position': 'top', key: a.data.key },
         {
           default: require$$0$1.withCtx(() => [
             require$$0$1.createVNode(
               d,
-              { modelValue: a.baseolapse, 'onUpdate:modelValue': r[0] || (r[0] = (W) => (a.baseolapse = W)) },
+              { modelValue: a.baseolapse, 'onUpdate:modelValue': r[0] || (r[0] = (X) => (a.baseolapse = X)) },
               {
                 default: require$$0$1.withCtx(() => [
                   require$$0$1.createVNode(
                     f,
                     { title: '\u57FA\u7840\u914D\u7F6E', name: 'base' },
                     {
+                      title: require$$0$1.withCtx(() => [_hoisted_1$m]),
                       default: require$$0$1.withCtx(() => [
                         require$$0$1.createVNode(u, { module: a.select }, null, 8, ['module']),
+                      ]),
+                      _: 1,
+                    }
+                  ),
+                  require$$0$1.createVNode(
+                    f,
+                    { title: '\u7EC4\u4EF6\u914D\u7F6E', name: 'customConfig' },
+                    {
+                      title: require$$0$1.withCtx(() => [_hoisted_2$f]),
+                      default: require$$0$1.withCtx(() => [
+                        a.exclude('grid,position')
+                          ? (require$$0$1.openBlock(),
+                            require$$0$1.createBlock(
+                              require$$0$1.resolveDynamicComponent(a.component),
+                              { key: 0, module: a.select },
+                              null,
+                              8,
+                              ['module']
+                            ))
+                          : require$$0$1.createCommentVNode('', !0),
                       ]),
                       _: 1,
                     }
@@ -38385,14 +38280,12 @@ function _sfc_render$5(a, r, n, o, s, l) {
               8,
               ['modelValue']
             ),
-            a.hasKey('eventList')
-              ? (require$$0$1.openBlock(), require$$0$1.createBlock(p, { key: 0, module: a.select }, null, 8, ['module']))
-              : require$$0$1.createCommentVNode('', !0),
-            a.data.type === 'time'
+            require$$0$1.createVNode(p),
+            a.include('time,datetime')
               ? (require$$0$1.openBlock(),
                 require$$0$1.createBlock(
                   g,
-                  { key: 1, label: '\u9ED8\u8BA4\u503C' },
+                  { key: 0, label: '\u9ED8\u8BA4\u503C' },
                   {
                     default: require$$0$1.withCtx(() => [
                       require$$0$1.createVNode(
@@ -38400,7 +38293,7 @@ function _sfc_render$5(a, r, n, o, s, l) {
                         {
                           style: { width: '100%' },
                           modelValue: a.data.options.defaultValue,
-                          'onUpdate:modelValue': r[1] || (r[1] = (W) => (a.data.options.defaultValue = W)),
+                          'onUpdate:modelValue': r[1] || (r[1] = (X) => (a.data.options.defaultValue = X)),
                           format: a.data.options.format,
                           placeholder: a.data.options.placeholder,
                         },
@@ -38413,11 +38306,11 @@ function _sfc_render$5(a, r, n, o, s, l) {
                   }
                 ))
               : require$$0$1.createCommentVNode('', !0),
-            a.data.type === 'date'
+            a.data.type === 'v_datePicker'
               ? (require$$0$1.openBlock(),
                 require$$0$1.createBlock(
                   g,
-                  { key: 2, label: '\u9ED8\u8BA4\u503C' },
+                  { key: 1, label: '\u9ED8\u8BA4\u503C' },
                   {
                     default: require$$0$1.withCtx(() => [
                       require$$0$1.createVNode(
@@ -38425,7 +38318,7 @@ function _sfc_render$5(a, r, n, o, s, l) {
                         {
                           style: { width: '100%' },
                           modelValue: a.data.options.defaultValue,
-                          'onUpdate:modelValue': r[2] || (r[2] = (W) => (a.data.options.defaultValue = W)),
+                          'onUpdate:modelValue': r[2] || (r[2] = (X) => (a.data.options.defaultValue = X)),
                           format: a.data.options.format,
                           placeholder: a.data.options.placeholder,
                         },
@@ -38442,14 +38335,14 @@ function _sfc_render$5(a, r, n, o, s, l) {
               ? (require$$0$1.openBlock(),
                 require$$0$1.createBlock(
                   g,
-                  { key: 3, label: '\u683C\u5F0F' },
+                  { key: 2, label: '\u683C\u5F0F' },
                   {
                     default: require$$0$1.withCtx(() => [
                       require$$0$1.createVNode(
                         b,
                         {
                           modelValue: a.data.options.format,
-                          'onUpdate:modelValue': r[3] || (r[3] = (W) => (a.data.options.format = W)),
+                          'onUpdate:modelValue': r[3] || (r[3] = (X) => (a.data.options.format = X)),
                         },
                         null,
                         8,
@@ -38460,186 +38353,15 @@ function _sfc_render$5(a, r, n, o, s, l) {
                   }
                 ))
               : require$$0$1.createCommentVNode('', !0),
-            a.data.type === 'img-upload'
-              ? (require$$0$1.openBlock(),
-                require$$0$1.createElementBlock(
-                  require$$0$1.Fragment,
-                  { key: 4 },
-                  [
-                    require$$0$1.createVNode(
-                      g,
-                      { label: '\u6A21\u5F0F' },
-                      {
-                        default: require$$0$1.withCtx(() => [
-                          require$$0$1.createVNode(
-                            M,
-                            {
-                              modelValue: a.data.options.listType,
-                              'onUpdate:modelValue': r[4] || (r[4] = (W) => (a.data.options.listType = W)),
-                            },
-                            {
-                              default: require$$0$1.withCtx(() => [
-                                require$$0$1.createVNode(
-                                  A,
-                                  { value: 'text' },
-                                  { default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('text')]), _: 1 }
-                                ),
-                                require$$0$1.createVNode(
-                                  A,
-                                  { value: 'picture' },
-                                  { default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('picture')]), _: 1 }
-                                ),
-                                require$$0$1.createVNode(
-                                  A,
-                                  { value: 'picture-card' },
-                                  { default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('picture-card')]), _: 1 }
-                                ),
-                              ]),
-                              _: 1,
-                            },
-                            8,
-                            ['modelValue']
-                          ),
-                        ]),
-                        _: 1,
-                      }
-                    ),
-                    require$$0$1.createVNode(
-                      g,
-                      { label: '\u6587\u4EF6\u53C2\u6570\u540D' },
-                      {
-                        default: require$$0$1.withCtx(() => [
-                          require$$0$1.createVNode(
-                            b,
-                            {
-                              modelValue: a.data.options.name,
-                              'onUpdate:modelValue': r[5] || (r[5] = (W) => (a.data.options.name = W)),
-                            },
-                            null,
-                            8,
-                            ['modelValue']
-                          ),
-                        ]),
-                        _: 1,
-                      }
-                    ),
-                    require$$0$1.createVNode(
-                      g,
-                      { label: '\u4E0A\u4F20\u5730\u5740' },
-                      {
-                        default: require$$0$1.withCtx(() => [
-                          require$$0$1.createVNode(
-                            b,
-                            {
-                              modelValue: a.data.options.action,
-                              'onUpdate:modelValue': r[6] || (r[6] = (W) => (a.data.options.action = W)),
-                            },
-                            null,
-                            8,
-                            ['modelValue']
-                          ),
-                        ]),
-                        _: 1,
-                      }
-                    ),
-                    require$$0$1.createVNode(
-                      g,
-                      {
-                        label: '\u63A5\u53D7\u4E0A\u4F20\u7684\u6587\u4EF6\u7C7B\u578B(\u591A\u4E2A\u4F7F\u7528 , \u9694\u5F00)',
-                      },
-                      {
-                        default: require$$0$1.withCtx(() => [
-                          require$$0$1.createVNode(
-                            b,
-                            {
-                              modelValue: a.data.options.accept,
-                              'onUpdate:modelValue': r[7] || (r[7] = (W) => (a.data.options.accept = W)),
-                            },
-                            null,
-                            8,
-                            ['modelValue']
-                          ),
-                        ]),
-                        _: 1,
-                      }
-                    ),
-                    require$$0$1.createVNode(
-                      g,
-                      { label: '\u6700\u5927\u4E0A\u4F20\u6570\u91CF' },
-                      {
-                        default: require$$0$1.withCtx(() => [
-                          require$$0$1.createVNode(
-                            _,
-                            {
-                              modelValue: a.data.options.limit,
-                              'onUpdate:modelValue': r[8] || (r[8] = (W) => (a.data.options.limit = W)),
-                              modelModifiers: { number: !0 },
-                              min: 1,
-                            },
-                            null,
-                            8,
-                            ['modelValue']
-                          ),
-                        ]),
-                        _: 1,
-                      }
-                    ),
-                    require$$0$1.createVNode(
-                      g,
-                      { label: '\u4E0A\u4F20\u8BF7\u6C42\u65B9\u6CD5' },
-                      {
-                        default: require$$0$1.withCtx(() => [
-                          require$$0$1.createVNode(
-                            M,
-                            {
-                              modelValue: a.data.options.method,
-                              'onUpdate:modelValue': r[9] || (r[9] = (W) => (a.data.options.method = W)),
-                            },
-                            {
-                              default: require$$0$1.withCtx(() => [
-                                require$$0$1.createVNode(
-                                  A,
-                                  { value: 'post' },
-                                  { default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('POST')]), _: 1 }
-                                ),
-                                require$$0$1.createVNode(
-                                  A,
-                                  { value: 'put' },
-                                  { default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('PUT')]), _: 1 }
-                                ),
-                                require$$0$1.createVNode(
-                                  A,
-                                  { value: 'get' },
-                                  { default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('GET')]), _: 1 }
-                                ),
-                                require$$0$1.createVNode(
-                                  A,
-                                  { value: 'delete' },
-                                  { default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('DELETE')]), _: 1 }
-                                ),
-                              ]),
-                              _: 1,
-                            },
-                            8,
-                            ['modelValue']
-                          ),
-                        ]),
-                        _: 1,
-                      }
-                    ),
-                  ],
-                  64
-                ))
-              : require$$0$1.createCommentVNode('', !0),
-            a.data.type === 'cascader'
+            a.data.type === 'v_cascader'
               ? (require$$0$1.openBlock(),
                 require$$0$1.createBlock(
                   g,
-                  { key: 5, label: '\u8FDC\u7AEF\u6570\u636E' },
+                  { key: 3, label: '\u8FDC\u7AEF\u6570\u636E' },
                   {
                     default: require$$0$1.withCtx(() => [
                       require$$0$1.createVNode(
-                        R,
+                        A,
                         { direction: 'vertical', alignment: 'start' },
                         {
                           default: require$$0$1.withCtx(() => [
@@ -38647,7 +38369,7 @@ function _sfc_render$5(a, r, n, o, s, l) {
                               b,
                               {
                                 modelValue: a.data.options.remoteFunc,
-                                'onUpdate:modelValue': r[10] || (r[10] = (W) => (a.data.options.remoteFunc = W)),
+                                'onUpdate:modelValue': r[4] || (r[4] = (X) => (a.data.options.remoteFunc = X)),
                               },
                               {
                                 prepend: require$$0$1.withCtx(() => [require$$0$1.createTextVNode(' \u8FDC\u7AEF\u65B9\u6CD5 ')]),
@@ -38660,7 +38382,7 @@ function _sfc_render$5(a, r, n, o, s, l) {
                               b,
                               {
                                 modelValue: a.data.options.props.label,
-                                'onUpdate:modelValue': r[11] || (r[11] = (W) => (a.data.options.props.label = W)),
+                                'onUpdate:modelValue': r[5] || (r[5] = (X) => (a.data.options.props.label = X)),
                               },
                               { prepend: require$$0$1.withCtx(() => [require$$0$1.createTextVNode(' \u6807\u7B7E ')]), _: 1 },
                               8,
@@ -38670,7 +38392,7 @@ function _sfc_render$5(a, r, n, o, s, l) {
                               b,
                               {
                                 modelValue: a.data.options.props.value,
-                                'onUpdate:modelValue': r[12] || (r[12] = (W) => (a.data.options.props.value = W)),
+                                'onUpdate:modelValue': r[6] || (r[6] = (X) => (a.data.options.props.value = X)),
                               },
                               { prepend: require$$0$1.withCtx(() => [require$$0$1.createTextVNode(' \u503C ')]), _: 1 },
                               8,
@@ -38680,7 +38402,7 @@ function _sfc_render$5(a, r, n, o, s, l) {
                               b,
                               {
                                 modelValue: a.data.options.props.children,
-                                'onUpdate:modelValue': r[13] || (r[13] = (W) => (a.data.options.props.children = W)),
+                                'onUpdate:modelValue': r[7] || (r[7] = (X) => (a.data.options.props.children = X)),
                               },
                               {
                                 prepend: require$$0$1.withCtx(() => [require$$0$1.createTextVNode(' \u5B50\u9009\u9879 ')]),
@@ -38702,7 +38424,7 @@ function _sfc_render$5(a, r, n, o, s, l) {
               ? (require$$0$1.openBlock(),
                 require$$0$1.createElementBlock(
                   require$$0$1.Fragment,
-                  { key: 6 },
+                  { key: 4 },
                   [
                     require$$0$1.createVNode(
                       g,
@@ -38710,10 +38432,10 @@ function _sfc_render$5(a, r, n, o, s, l) {
                       {
                         default: require$$0$1.withCtx(() => [
                           require$$0$1.createVNode(
-                            _,
+                            M,
                             {
                               modelValue: a.data.options.gutter,
-                              'onUpdate:modelValue': r[14] || (r[14] = (W) => (a.data.options.gutter = W)),
+                              'onUpdate:modelValue': r[8] || (r[8] = (X) => (a.data.options.gutter = X)),
                               modelModifiers: { number: !0 },
                               min: 0,
                             },
@@ -38731,7 +38453,7 @@ function _sfc_render$5(a, r, n, o, s, l) {
                       {
                         default: require$$0$1.withCtx(() => [
                           require$$0$1.createVNode(
-                            N,
+                            I,
                             {
                               tag: 'ul',
                               'item-key': 'index',
@@ -38741,15 +38463,15 @@ function _sfc_render$5(a, r, n, o, s, l) {
                               list: a.data.columns,
                             },
                             {
-                              item: require$$0$1.withCtx(({ element: W, index: X }) => [
-                                require$$0$1.createElementVNode('li', _hoisted_1$l, [
-                                  require$$0$1.createVNode(I, { iconClass: 'item', className: 'drag-item' }),
+                              item: require$$0$1.withCtx(({ element: X, index: Y }) => [
+                                require$$0$1.createElementVNode('li', _hoisted_3$b, [
+                                  require$$0$1.createVNode(_, { iconClass: 'item', className: 'drag-item' }),
                                   require$$0$1.createVNode(
-                                    _,
+                                    M,
                                     {
                                       placeholder: '\u6805\u683C\u503C',
-                                      modelValue: W.span,
-                                      'onUpdate:modelValue': (Y) => (W.span = Y),
+                                      modelValue: X.span,
+                                      'onUpdate:modelValue': (K) => (X.span = K),
                                       modelModifiers: { number: !0 },
                                       min: 0,
                                       max: 24,
@@ -38759,15 +38481,15 @@ function _sfc_render$5(a, r, n, o, s, l) {
                                     ['modelValue', 'onUpdate:modelValue']
                                   ),
                                   require$$0$1.createVNode(
-                                    L,
+                                    R,
                                     {
                                       type: 'primary',
                                       circle: '',
                                       style: { 'margin-left': '5px' },
-                                      onClick: (Y) => a.handleOptionsRemove(X),
+                                      onClick: (K) => a.handleOptionsRemove(Y),
                                     },
                                     {
-                                      default: require$$0$1.withCtx(() => [require$$0$1.createVNode(I, { iconClass: 'delete' })]),
+                                      default: require$$0$1.withCtx(() => [require$$0$1.createVNode(_, { iconClass: 'delete' })]),
                                       _: 2,
                                     },
                                     1032,
@@ -38782,7 +38504,7 @@ function _sfc_render$5(a, r, n, o, s, l) {
                           ),
                           require$$0$1.createElementVNode('div', null, [
                             require$$0$1.createVNode(
-                              L,
+                              R,
                               { link: '', onClick: a.handleInsertColumn },
                               {
                                 default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode(' \u6DFB\u52A0\u5217 ')]),
@@ -38802,15 +38524,15 @@ function _sfc_render$5(a, r, n, o, s, l) {
                       {
                         default: require$$0$1.withCtx(() => [
                           require$$0$1.createVNode(
-                            M,
+                            N,
                             {
                               modelValue: a.data.options.align,
-                              'onUpdate:modelValue': r[15] || (r[15] = (W) => (a.data.options.align = W)),
+                              'onUpdate:modelValue': r[9] || (r[9] = (X) => (a.data.options.align = X)),
                             },
                             {
                               default: require$$0$1.withCtx(() => [
                                 require$$0$1.createVNode(
-                                  A,
+                                  L,
                                   { value: 'top' },
                                   {
                                     default: require$$0$1.withCtx(() => [
@@ -38820,7 +38542,7 @@ function _sfc_render$5(a, r, n, o, s, l) {
                                   }
                                 ),
                                 require$$0$1.createVNode(
-                                  A,
+                                  L,
                                   { value: 'middle' },
                                   {
                                     default: require$$0$1.withCtx(() => [
@@ -38830,7 +38552,7 @@ function _sfc_render$5(a, r, n, o, s, l) {
                                   }
                                 ),
                                 require$$0$1.createVNode(
-                                  A,
+                                  L,
                                   { value: 'bottom' },
                                   {
                                     default: require$$0$1.withCtx(() => [
@@ -38858,7 +38580,7 @@ function _sfc_render$5(a, r, n, o, s, l) {
                             Q,
                             {
                               modelValue: a.data.options.justify,
-                              'onUpdate:modelValue': r[16] || (r[16] = (W) => (a.data.options.justify = W)),
+                              'onUpdate:modelValue': r[10] || (r[10] = (X) => (a.data.options.justify = X)),
                             },
                             {
                               default: require$$0$1.withCtx(() => [
@@ -38884,83 +38606,44 @@ function _sfc_render$5(a, r, n, o, s, l) {
                   64
                 ))
               : require$$0$1.createCommentVNode('', !0),
-            require$$0$1.createVNode(G, { module: a.select, list: a.list }, null, 8, ['module', 'list']),
-            a.hasKey('options') && a.data.type !== 'v_combogrid'
-              ? (require$$0$1.openBlock(), require$$0$1.createBlock(q, { key: 7, module: a.select }, null, 8, ['module']))
+            a.include('v_select,v_radioGroup,v_checkboxGroup')
+              ? (require$$0$1.openBlock(), require$$0$1.createBlock(G, { key: 5, module: a.select }, null, 8, ['module']))
               : require$$0$1.createCommentVNode('', !0),
-            a.data.type !== 'grid' && a.data.type !== 'position'
-              ? (require$$0$1.openBlock(),
-                require$$0$1.createBlock(
-                  require$$0$1.resolveDynamicComponent(a.component),
-                  { key: 8, module: a.select },
-                  null,
-                  8,
-                  ['module']
-                ))
+            require$$0$1.createVNode(q, { module: a.select, list: a.list }, null, 8, ['module', 'list']),
+            a.exclude('grid,position')
+              ? (require$$0$1.openBlock(), require$$0$1.createBlock(W, { key: 6, module: a.select }, null, 8, ['module']))
               : require$$0$1.createCommentVNode('', !0),
-            a.data.type !== 'grid' && a.data.type !== 'position'
+            a.exclude('grid,position')
               ? (require$$0$1.openBlock(),
                 require$$0$1.createElementBlock(
                   require$$0$1.Fragment,
-                  { key: 9 },
+                  { key: 7 },
                   [
-                    a.hasKey('rules') || a.hasKey('readonly') || a.hasKey('disabled') || a.hasKey('allowClear')
+                    a.include('v_input,v_radioGroup,v_checkboxGroup,v_switch,v_select,v_timePicker,v_datePicker,v_combogrid')
                       ? (require$$0$1.openBlock(),
                         require$$0$1.createBlock(
                           g,
                           { key: 0, label: '\u64CD\u4F5C\u5C5E\u6027' },
                           {
                             default: require$$0$1.withCtx(() => [
-                              a.hasKey('rules')
+                              require$$0$1.createVNode(
+                                Z,
+                                {
+                                  modelValue: a.data.options.disabled,
+                                  'onUpdate:modelValue': r[11] || (r[11] = (X) => (a.data.options.disabled = X)),
+                                },
+                                { default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('\u7981\u7528')]), _: 1 },
+                                8,
+                                ['modelValue']
+                              ),
+                              a.exclude('v_button')
                                 ? (require$$0$1.openBlock(),
                                   require$$0$1.createBlock(
-                                    H,
+                                    Z,
                                     {
                                       key: 0,
-                                      modelValue: a.data.options.rules.required,
-                                      'onUpdate:modelValue': r[17] || (r[17] = (W) => (a.data.options.rules.required = W)),
-                                    },
-                                    { default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('\u5FC5\u586B')]), _: 1 },
-                                    8,
-                                    ['modelValue']
-                                  ))
-                                : require$$0$1.createCommentVNode('', !0),
-                              a.hasKey('readonly')
-                                ? (require$$0$1.openBlock(),
-                                  require$$0$1.createBlock(
-                                    H,
-                                    {
-                                      key: 1,
-                                      modelValue: a.data.options.readonly,
-                                      'onUpdate:modelValue': r[18] || (r[18] = (W) => (a.data.options.readonly = W)),
-                                    },
-                                    { default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('\u53EA\u8BFB')]), _: 1 },
-                                    8,
-                                    ['modelValue']
-                                  ))
-                                : require$$0$1.createCommentVNode('', !0),
-                              a.hasKey('disabled')
-                                ? (require$$0$1.openBlock(),
-                                  require$$0$1.createBlock(
-                                    H,
-                                    {
-                                      key: 2,
-                                      modelValue: a.data.options.disabled,
-                                      'onUpdate:modelValue': r[19] || (r[19] = (W) => (a.data.options.disabled = W)),
-                                    },
-                                    { default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('\u7981\u7528')]), _: 1 },
-                                    8,
-                                    ['modelValue']
-                                  ))
-                                : require$$0$1.createCommentVNode('', !0),
-                              a.hasKey('clearable')
-                                ? (require$$0$1.openBlock(),
-                                  require$$0$1.createBlock(
-                                    H,
-                                    {
-                                      key: 3,
                                       modelValue: a.data.options.clearable,
-                                      'onUpdate:modelValue': r[20] || (r[20] = (W) => (a.data.options.clearable = W)),
+                                      'onUpdate:modelValue': r[12] || (r[12] = (X) => (a.data.options.clearable = X)),
                                     },
                                     { default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('\u6E05\u9664')]), _: 1 },
                                     8,
@@ -38978,7 +38661,40 @@ function _sfc_render$5(a, r, n, o, s, l) {
                           require$$0$1.Fragment,
                           { key: 1 },
                           [
-                            _hoisted_2$g,
+                            _hoisted_4$9,
+                            require$$0$1.createVNode(
+                              g,
+                              { label: '\u89E6\u53D1\u65F6\u673A' },
+                              {
+                                default: require$$0$1.withCtx(() => [
+                                  require$$0$1.createVNode(
+                                    N,
+                                    {
+                                      modelValue: a.data.options.rules.trigger,
+                                      'onUpdate:modelValue': r[13] || (r[13] = (X) => (a.data.options.rules.trigger = X)),
+                                    },
+                                    {
+                                      default: require$$0$1.withCtx(() => [
+                                        require$$0$1.createVNode(
+                                          L,
+                                          { value: 'blur' },
+                                          { default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('Blur')]), _: 1 }
+                                        ),
+                                        require$$0$1.createVNode(
+                                          L,
+                                          { value: 'change' },
+                                          { default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('Change')]), _: 1 }
+                                        ),
+                                      ]),
+                                      _: 1,
+                                    },
+                                    8,
+                                    ['modelValue']
+                                  ),
+                                ]),
+                                _: 1,
+                              }
+                            ),
                             require$$0$1.createVNode(
                               g,
                               { label: '\u679A\u4E3E\u7C7B\u578B' },
@@ -38988,7 +38704,7 @@ function _sfc_render$5(a, r, n, o, s, l) {
                                     b,
                                     {
                                       modelValue: a.data.options.rules.enum,
-                                      'onUpdate:modelValue': r[21] || (r[21] = (W) => (a.data.options.rules.enum = W)),
+                                      'onUpdate:modelValue': r[14] || (r[14] = (X) => (a.data.options.rules.enum = X)),
                                     },
                                     null,
                                     8,
@@ -39007,7 +38723,7 @@ function _sfc_render$5(a, r, n, o, s, l) {
                                     b,
                                     {
                                       modelValue: a.data.options.rules.len,
-                                      'onUpdate:modelValue': r[22] || (r[22] = (W) => (a.data.options.rules.len = W)),
+                                      'onUpdate:modelValue': r[15] || (r[15] = (X) => (a.data.options.rules.len = X)),
                                       modelModifiers: { number: !0 },
                                     },
                                     null,
@@ -39027,7 +38743,7 @@ function _sfc_render$5(a, r, n, o, s, l) {
                                     b,
                                     {
                                       modelValue: a.data.options.rules.max,
-                                      'onUpdate:modelValue': r[23] || (r[23] = (W) => (a.data.options.rules.max = W)),
+                                      'onUpdate:modelValue': r[16] || (r[16] = (X) => (a.data.options.rules.max = X)),
                                       modelModifiers: { number: !0 },
                                     },
                                     null,
@@ -39047,7 +38763,7 @@ function _sfc_render$5(a, r, n, o, s, l) {
                                     b,
                                     {
                                       modelValue: a.data.options.rules.min,
-                                      'onUpdate:modelValue': r[24] || (r[24] = (W) => (a.data.options.rules.min = W)),
+                                      'onUpdate:modelValue': r[17] || (r[17] = (X) => (a.data.options.rules.min = X)),
                                       modelModifiers: { number: !0 },
                                     },
                                     null,
@@ -39067,7 +38783,7 @@ function _sfc_render$5(a, r, n, o, s, l) {
                                     b,
                                     {
                                       modelValue: a.data.options.rules.message,
-                                      'onUpdate:modelValue': r[25] || (r[25] = (W) => (a.data.options.rules.message = W)),
+                                      'onUpdate:modelValue': r[18] || (r[18] = (X) => (a.data.options.rules.message = X)),
                                     },
                                     null,
                                     8,
@@ -39086,7 +38802,7 @@ function _sfc_render$5(a, r, n, o, s, l) {
                                     b,
                                     {
                                       modelValue: a.data.options.rules.pattern,
-                                      'onUpdate:modelValue': r[26] || (r[26] = (W) => (a.data.options.rules.pattern = W)),
+                                      'onUpdate:modelValue': r[19] || (r[19] = (X) => (a.data.options.rules.pattern = X)),
                                     },
                                     null,
                                     8,
@@ -39105,7 +38821,7 @@ function _sfc_render$5(a, r, n, o, s, l) {
                                     Q,
                                     {
                                       modelValue: a.data.options.rules.type,
-                                      'onUpdate:modelValue': r[27] || (r[27] = (W) => (a.data.options.rules.type = W)),
+                                      'onUpdate:modelValue': r[20] || (r[20] = (X) => (a.data.options.rules.type = X)),
                                     },
                                     {
                                       default: require$$0$1.withCtx(() => [
@@ -39269,10 +38985,97 @@ function _sfc_render$5(a, r, n, o, s, l) {
       ))
     : require$$0$1.createCommentVNode('', !0)
 }
-var widgetConfigRef = _export_sfc(_sfc_main$x, [['render', _sfc_render$5]]),
+var widgetConfigRef = _export_sfc(_sfc_main$y, [['render', _sfc_render$5]])
+const _hoisted_1$l = { style: { display: 'flex', 'align-items': 'center', 'margin-bottom': '5px' } }
+var _sfc_main$x = require$$0$1.defineComponent({
+    __name: 'optionsCustom',
+    props: { modelValue: { type: Array, default: () => [] } },
+    emits: ['update:modelValue'],
+    setup(a, { emit: r }) {
+      const n = a,
+        o = r,
+        s = require$$0$1.computed({
+          get: () => n.modelValue,
+          set: (f) => {
+            o('update:modelValue', f)
+          },
+        }),
+        l = () => {
+          s.value = s.value || []
+          const f = s.value.length + 1
+          s.value.push({ label: `label ${f}`, value: `value ${f}` })
+        },
+        u = (f) => {
+          s.value.splice(f, 1)
+        }
+      return (f, d) => {
+        const p = require$$0$1.resolveComponent('el-input'),
+          v = require$$0$1.resolveComponent('v-icon'),
+          g = require$$0$1.resolveComponent('el-button')
+        return (
+          require$$0$1.openBlock(),
+          require$$0$1.createElementBlock(
+            require$$0$1.Fragment,
+            null,
+            [
+              require$$0$1.createVNode(
+                require$$0$1.unref(Draggable$2),
+                {
+                  tag: 'ul',
+                  'item-key': 'index',
+                  ghostClass: 'ghost',
+                  handle: '.drag-item1',
+                  group: { name: 'params' },
+                  list: s.value,
+                },
+                {
+                  item: require$$0$1.withCtx(({ element: $, index: b }) => [
+                    require$$0$1.createElementVNode('li', _hoisted_1$l, [
+                      require$$0$1.createTextVNode(' key:'),
+                      require$$0$1.createVNode(p, { modelValue: $.value, 'onUpdate:modelValue': (A) => ($.value = A) }, null, 8, [
+                        'modelValue',
+                        'onUpdate:modelValue',
+                      ]),
+                      require$$0$1.createTextVNode(' label: '),
+                      require$$0$1.createVNode(p, { modelValue: $.label, 'onUpdate:modelValue': (A) => ($.label = A) }, null, 8, [
+                        'modelValue',
+                        'onUpdate:modelValue',
+                      ]),
+                      require$$0$1.createVNode(v, {
+                        style: { margin: '0 5px', cursor: 'move' },
+                        iconClass: 'item',
+                        className: 'drag-item1',
+                      }),
+                      require$$0$1.createVNode(
+                        g,
+                        { type: 'primary', circle: '', onClick: (A) => u(b) },
+                        { default: require$$0$1.withCtx(() => [require$$0$1.createVNode(v, { value: 'el#Delete' })]), _: 2 },
+                        1032,
+                        ['onClick']
+                      ),
+                    ]),
+                  ]),
+                  _: 1,
+                },
+                8,
+                ['list']
+              ),
+              require$$0$1.createVNode(
+                g,
+                { type: 'primary', onClick: l },
+                { default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('\u6DFB\u52A0\u9009\u9879')]), _: 1 }
+              ),
+            ],
+            64
+          )
+        )
+      }
+    },
+  }),
   _sfc_main$w = require$$0$1.defineComponent({
     name: 'formConfig',
     props: { config: { type: Object, required: !0 } },
+    components: { optionsCustom: _sfc_main$x },
     emits: ['update:config'],
     setup(a, r) {
       const n = require$$0$1.ref(a.config),
@@ -39352,7 +39155,7 @@ var widgetConfigRef = _export_sfc(_sfc_main$x, [['render', _sfc_render$5]]),
     },
   })
 const _hoisted_1$k = { class: 'form-config-container' },
-  _hoisted_2$f = { key: 0 },
+  _hoisted_2$e = { key: 0 },
   _hoisted_3$a = require$$0$1.createElementVNode('h4', null, '\u8BBE\u7F6E\u8868\u5355\u6570\u636E\u4EA4\u4E92', -1),
   _hoisted_4$8 = { class: 'code-function-editor' },
   _hoisted_5$3 = require$$0$1.createElementVNode(
@@ -39361,7 +39164,7 @@ const _hoisted_1$k = { class: 'form-config-container' },
     '\u8BF4\u660E',
     -1
   ),
-  _hoisted_6$2 = { class: 'code-function-editor' },
+  _hoisted_6$1 = { class: 'code-function-editor' },
   _hoisted_7$1 = require$$0$1.createElementVNode(
     'span',
     { style: { 'margin-left': '30px', color: 'black' } },
@@ -39379,20 +39182,23 @@ function _sfc_render$4(a, r, n, o, s, l) {
     $ = require$$0$1.resolveComponent('el-dropdown-item'),
     b = require$$0$1.resolveComponent('el-dropdown'),
     A = require$$0$1.resolveComponent('el-button-group'),
-    M = require$$0$1.resolveComponent('el-option'),
-    _ = require$$0$1.resolveComponent('el-select'),
-    R = require$$0$1.resolveComponent('el-table-column'),
-    I = require$$0$1.resolveComponent('el-table'),
-    L = require$$0$1.resolveComponent('el-input'),
-    N = require$$0$1.resolveComponent('el-popover'),
-    V = require$$0$1.resolveComponent('v-codemirror'),
-    Q = require$$0$1.resolveComponent('el-form'),
-    G = require$$0$1.resolveComponent('el-dialog')
+    M = require$$0$1.resolveComponent('el-checkbox'),
+    _ = require$$0$1.resolveComponent('el-checkbox-group'),
+    R = require$$0$1.resolveComponent('el-option'),
+    I = require$$0$1.resolveComponent('el-select'),
+    L = require$$0$1.resolveComponent('el-table-column'),
+    N = require$$0$1.resolveComponent('el-table'),
+    V = require$$0$1.resolveComponent('el-input'),
+    Q = require$$0$1.resolveComponent('optionsCustom'),
+    G = require$$0$1.resolveComponent('el-popover'),
+    q = require$$0$1.resolveComponent('v-codemirror'),
+    W = require$$0$1.resolveComponent('el-form'),
+    Z = require$$0$1.resolveComponent('el-dialog')
   return (
     require$$0$1.openBlock(),
     require$$0$1.createElementBlock('div', _hoisted_1$k, [
       require$$0$1.createVNode(
-        Q,
+        W,
         { 'label-position': 'top' },
         {
           default: require$$0$1.withCtx(() => [
@@ -39405,7 +39211,7 @@ function _sfc_render$4(a, r, n, o, s, l) {
                     f,
                     {
                       modelValue: a.config.labelPosition,
-                      'onUpdate:modelValue': r[0] || (r[0] = (q) => (a.config.labelPosition = q)),
+                      'onUpdate:modelValue': r[0] || (r[0] = (H) => (a.config.labelPosition = H)),
                     },
                     {
                       default: require$$0$1.withCtx(() => [
@@ -39446,7 +39252,7 @@ function _sfc_render$4(a, r, n, o, s, l) {
                     p,
                     {
                       modelValue: a.config.labelWidth,
-                      'onUpdate:modelValue': r[1] || (r[1] = (q) => (a.config.labelWidth = q)),
+                      'onUpdate:modelValue': r[1] || (r[1] = (H) => (a.config.labelWidth = H)),
                       modelModifiers: { number: !0 },
                       min: 0,
                     },
@@ -39465,7 +39271,7 @@ function _sfc_render$4(a, r, n, o, s, l) {
                 default: require$$0$1.withCtx(() => [
                   require$$0$1.createVNode(
                     f,
-                    { modelValue: a.config.size, 'onUpdate:modelValue': r[2] || (r[2] = (q) => (a.config.size = q)) },
+                    { modelValue: a.config.size, 'onUpdate:modelValue': r[2] || (r[2] = (H) => (a.config.size = H)) },
                     {
                       default: require$$0$1.withCtx(() => [
                         require$$0$1.createVNode(
@@ -39502,7 +39308,7 @@ function _sfc_render$4(a, r, n, o, s, l) {
                     v,
                     {
                       modelValue: a.config.hideRequiredAsterisk,
-                      'onUpdate:modelValue': r[3] || (r[3] = (q) => (a.config.hideRequiredAsterisk = q)),
+                      'onUpdate:modelValue': r[3] || (r[3] = (H) => (a.config.hideRequiredAsterisk = H)),
                     },
                     null,
                     8,
@@ -39528,25 +39334,25 @@ function _sfc_render$4(a, r, n, o, s, l) {
                           null,
                           require$$0$1.renderList(
                             a.paperName,
-                            (q) => (
+                            (H) => (
                               require$$0$1.openBlock(),
                               require$$0$1.createBlock(
                                 g,
                                 {
-                                  key: q.value,
-                                  label: q.label,
-                                  class: require$$0$1.normalizeClass(q.className),
-                                  type: q.className ? 'primary' : '',
-                                  onClick: (H) => a.changePaper(q, 'paperName'),
+                                  key: H.value,
+                                  label: H.label,
+                                  class: require$$0$1.normalizeClass(H.className),
+                                  type: H.className ? 'primary' : '',
+                                  onClick: (X) => a.changePaper(H, 'paperName'),
                                 },
                                 {
                                   default: require$$0$1.withCtx(() => [
-                                    q.label != 'custom'
+                                    H.label != 'custom'
                                       ? (require$$0$1.openBlock(),
                                         require$$0$1.createElementBlock(
                                           'span',
-                                          _hoisted_2$f,
-                                          require$$0$1.toDisplayString(q.value),
+                                          _hoisted_2$e,
+                                          require$$0$1.toDisplayString(H.value),
                                           1
                                         ))
                                       : (require$$0$1.openBlock(),
@@ -39561,20 +39367,20 @@ function _sfc_render$4(a, r, n, o, s, l) {
                                                 null,
                                                 require$$0$1.renderList(
                                                   a.customPaper,
-                                                  (H) => (
+                                                  (X) => (
                                                     require$$0$1.openBlock(),
                                                     require$$0$1.createBlock(
                                                       d,
-                                                      { key: H.label, label: H.label, style: { padding: '0', margin: '10px' } },
+                                                      { key: X.label, label: X.label, style: { padding: '0', margin: '10px' } },
                                                       {
                                                         default: require$$0$1.withCtx(() => [
                                                           require$$0$1.createVNode(
                                                             p,
                                                             {
-                                                              modelValue: H.value,
-                                                              'onUpdate:modelValue': (Z) => (H.value = Z),
-                                                              min: H.minVal,
-                                                              max: H.maxVal,
+                                                              modelValue: X.value,
+                                                              'onUpdate:modelValue': (Y) => (X.value = Y),
+                                                              min: X.minVal,
+                                                              max: X.maxVal,
                                                               style: { padding: '0' },
                                                               'controls-position': 'right',
                                                             },
@@ -39655,18 +39461,18 @@ function _sfc_render$4(a, r, n, o, s, l) {
                           null,
                           require$$0$1.renderList(
                             a.paperOrientation,
-                            (q) => (
+                            (H) => (
                               require$$0$1.openBlock(),
                               require$$0$1.createBlock(
                                 g,
                                 {
-                                  type: q.className ? 'primary' : '',
-                                  key: q.label,
-                                  onClick: (H) => a.changePaper(q, 'paperOrientation'),
+                                  type: H.className ? 'primary' : '',
+                                  key: H.label,
+                                  onClick: (X) => a.changePaper(H, 'paperOrientation'),
                                 },
                                 {
                                   default: require$$0$1.withCtx(() => [
-                                    require$$0$1.createTextVNode(require$$0$1.toDisplayString(q.label), 1),
+                                    require$$0$1.createTextVNode(require$$0$1.toDisplayString(H.label), 1),
                                   ]),
                                   _: 2,
                                 },
@@ -39687,15 +39493,46 @@ function _sfc_render$4(a, r, n, o, s, l) {
             ),
             require$$0$1.createVNode(
               d,
-              { label: '\u4E8B\u4EF6' },
+              { label: '\u6309\u94AE\u663E\u793A' },
               {
                 default: require$$0$1.withCtx(() => [
                   require$$0$1.createVNode(
                     _,
+                    { modelValue: a.config.bts, 'onUpdate:modelValue': r[4] || (r[4] = (H) => (a.config.bts = H)) },
+                    {
+                      default: require$$0$1.withCtx(() => [
+                        require$$0$1.createVNode(
+                          M,
+                          { label: '\u4FDD\u5B58', value: 'saveBtn' },
+                          { default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('\u4FDD\u5B58')]), _: 1 }
+                        ),
+                        require$$0$1.createVNode(
+                          M,
+                          { label: '\u6253\u5370', value: 'printBtn' },
+                          { default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('\u6253\u5370')]), _: 1 }
+                        ),
+                        require$$0$1.createVNode(M, { label: '\u5BFC\u51FAPDF', value: 'printPdfBtn' }),
+                      ]),
+                      _: 1,
+                    },
+                    8,
+                    ['modelValue']
+                  ),
+                ]),
+                _: 1,
+              }
+            ),
+            require$$0$1.createVNode(
+              d,
+              { label: '\u4E8B\u4EF6' },
+              {
+                default: require$$0$1.withCtx(() => [
+                  require$$0$1.createVNode(
+                    I,
                     {
                       modelValue: a.eveName,
-                      'onUpdate:modelValue': r[4] || (r[4] = (q) => (a.eveName = q)),
-                      onChange: r[5] || (r[5] = (q) => (a.scriptVisible = !0)),
+                      'onUpdate:modelValue': r[5] || (r[5] = (H) => (a.eveName = H)),
+                      onChange: r[6] || (r[6] = (H) => (a.scriptVisible = !0)),
                     },
                     {
                       default: require$$0$1.withCtx(() => [
@@ -39705,14 +39542,14 @@ function _sfc_render$4(a, r, n, o, s, l) {
                           null,
                           require$$0$1.renderList(
                             a.eventList,
-                            (q) => (
+                            (H) => (
                               require$$0$1.openBlock(),
                               require$$0$1.createBlock(
-                                M,
-                                { value: q.type },
+                                R,
+                                { value: H.type },
                                 {
                                   default: require$$0$1.withCtx(() => [
-                                    require$$0$1.createTextVNode(require$$0$1.toDisplayString(q.type), 1),
+                                    require$$0$1.createTextVNode(require$$0$1.toDisplayString(H.type), 1),
                                   ]),
                                   _: 2,
                                 },
@@ -39730,17 +39567,17 @@ function _sfc_render$4(a, r, n, o, s, l) {
                     ['modelValue']
                   ),
                   require$$0$1.createVNode(
-                    I,
+                    N,
                     { data: a.haveBeenUsed, style: { width: '100%' }, onRowClick: a.clickLine },
                     {
                       default: require$$0$1.withCtx(() => [
-                        require$$0$1.createVNode(R, {
+                        require$$0$1.createVNode(L, {
                           prop: 'type',
                           label: '\u4E8B\u4EF6\u540D',
                           'min-width': '80',
                           'show-overflow-tooltip': '',
                         }),
-                        require$$0$1.createVNode(R, {
+                        require$$0$1.createVNode(L, {
                           prop: 'function',
                           label: '\u811A\u672C',
                           'min-width': '120',
@@ -39763,8 +39600,8 @@ function _sfc_render$4(a, r, n, o, s, l) {
               {
                 default: require$$0$1.withCtx(() => [
                   require$$0$1.createVNode(
-                    L,
-                    { modelValue: a.config.getDataApi, 'onUpdate:modelValue': r[6] || (r[6] = (q) => (a.config.getDataApi = q)) },
+                    V,
+                    { modelValue: a.config.getDataApi, 'onUpdate:modelValue': r[7] || (r[7] = (H) => (a.config.getDataApi = H)) },
                     null,
                     8,
                     ['modelValue']
@@ -39775,13 +39612,32 @@ function _sfc_render$4(a, r, n, o, s, l) {
             ),
             require$$0$1.createVNode(
               d,
-              { label: '\u83B7\u53D6\u6570\u636E\u5904\u7406' },
+              { label: '\u83B7\u53D6\u6570\u636E\u53C2\u6570' },
+              {
+                default: require$$0$1.withCtx(() => [
+                  require$$0$1.createVNode(
+                    Q,
+                    {
+                      modelValue: a.config.getDataApiParams,
+                      'onUpdate:modelValue': r[8] || (r[8] = (H) => (a.config.getDataApiParams = H)),
+                    },
+                    null,
+                    8,
+                    ['modelValue']
+                  ),
+                ]),
+                _: 1,
+              }
+            ),
+            require$$0$1.createVNode(
+              d,
+              { label: '\u83B7\u53D6\u6570\u636E\u540E\u5904\u7406' },
               {
                 default: require$$0$1.withCtx(() => [
                   require$$0$1.createElementVNode('div', _hoisted_4$8, [
-                    require$$0$1.createTextVNode(' function (formValue, list, data) { '),
+                    require$$0$1.createTextVNode(' function (formValue, data) { '),
                     require$$0$1.createVNode(
-                      N,
+                      G,
                       {
                         width: 300,
                         'popper-style':
@@ -39791,18 +39647,17 @@ function _sfc_render$4(a, r, n, o, s, l) {
                         reference: require$$0$1.withCtx(() => [_hoisted_5$3]),
                         default: require$$0$1.withCtx(() => [
                           require$$0$1.createVNode(
-                            I,
+                            N,
                             {
                               data: [
                                 { type: 'formValue', date: '\u8868\u5355\u521D\u59CB\u6570\u636E' },
-                                { type: 'list', date: '\u8868\u5355\u7EC4\u4EF6\u914D\u7F6EJSON\u6570\u636E' },
                                 { type: 'data', date: '\u8FD4\u56DE\u7684\u8868\u5355\u4FDD\u5B58\u6570\u636E' },
                               ],
                             },
                             {
                               default: require$$0$1.withCtx(() => [
-                                require$$0$1.createVNode(R, { prop: 'type', label: '\u53C2\u6570\u540D', width: '80' }),
-                                require$$0$1.createVNode(R, { prop: 'date', label: '\u542B\u4E49' }),
+                                require$$0$1.createVNode(L, { prop: 'type', label: '\u53C2\u6570\u540D', width: '80' }),
+                                require$$0$1.createVNode(L, { prop: 'date', label: '\u542B\u4E49' }),
                               ]),
                               _: 1,
                             }
@@ -39812,11 +39667,11 @@ function _sfc_render$4(a, r, n, o, s, l) {
                       }
                     ),
                     require$$0$1.createVNode(
-                      V,
+                      q,
                       {
                         codeStyle: { width: '100%', height: '110px' },
                         modelValue: a.config.setInitDataFun,
-                        'onUpdate:modelValue': r[7] || (r[7] = (q) => (a.config.setInitDataFun = q)),
+                        'onUpdate:modelValue': r[9] || (r[9] = (H) => (a.config.setInitDataFun = H)),
                         dark: '',
                         language: 'json',
                       },
@@ -39836,8 +39691,8 @@ function _sfc_render$4(a, r, n, o, s, l) {
               {
                 default: require$$0$1.withCtx(() => [
                   require$$0$1.createVNode(
-                    L,
-                    { modelValue: a.config.saveApi, 'onUpdate:modelValue': r[8] || (r[8] = (q) => (a.config.saveApi = q)) },
+                    V,
+                    { modelValue: a.config.saveApi, 'onUpdate:modelValue': r[10] || (r[10] = (H) => (a.config.saveApi = H)) },
                     null,
                     8,
                     ['modelValue']
@@ -39851,10 +39706,10 @@ function _sfc_render$4(a, r, n, o, s, l) {
               { label: '\u4FDD\u5B58\u6570\u636E\u5904\u7406' },
               {
                 default: require$$0$1.withCtx(() => [
-                  require$$0$1.createElementVNode('div', _hoisted_6$2, [
+                  require$$0$1.createElementVNode('div', _hoisted_6$1, [
                     require$$0$1.createTextVNode(' function (params, list) { '),
                     require$$0$1.createVNode(
-                      N,
+                      G,
                       {
                         width: 300,
                         'popper-style':
@@ -39864,7 +39719,7 @@ function _sfc_render$4(a, r, n, o, s, l) {
                         reference: require$$0$1.withCtx(() => [_hoisted_7$1]),
                         default: require$$0$1.withCtx(() => [
                           require$$0$1.createVNode(
-                            I,
+                            N,
                             {
                               data: [
                                 { type: 'params', date: '\u50CF\u540E\u7AEF\u4F20\u9001\u7684\u6570\u636E' },
@@ -39873,8 +39728,8 @@ function _sfc_render$4(a, r, n, o, s, l) {
                             },
                             {
                               default: require$$0$1.withCtx(() => [
-                                require$$0$1.createVNode(R, { prop: 'type', label: '\u53C2\u6570\u540D', width: '80' }),
-                                require$$0$1.createVNode(R, { prop: 'date', label: '\u542B\u4E49' }),
+                                require$$0$1.createVNode(L, { prop: 'type', label: '\u53C2\u6570\u540D', width: '80' }),
+                                require$$0$1.createVNode(L, { prop: 'date', label: '\u542B\u4E49' }),
                               ]),
                               _: 1,
                             }
@@ -39884,11 +39739,11 @@ function _sfc_render$4(a, r, n, o, s, l) {
                       }
                     ),
                     require$$0$1.createVNode(
-                      V,
+                      q,
                       {
                         codeStyle: { width: '100%', height: '110px' },
                         modelValue: a.config.setDataFun,
-                        'onUpdate:modelValue': r[9] || (r[9] = (q) => (a.config.setDataFun = q)),
+                        'onUpdate:modelValue': r[11] || (r[11] = (H) => (a.config.setDataFun = H)),
                         dark: '',
                         language: 'json',
                       },
@@ -39907,10 +39762,10 @@ function _sfc_render$4(a, r, n, o, s, l) {
         }
       ),
       require$$0$1.createVNode(
-        G,
+        Z,
         {
           modelValue: a.scriptVisible,
-          'onUpdate:modelValue': r[12] || (r[12] = (q) => (a.scriptVisible = q)),
+          'onUpdate:modelValue': r[14] || (r[14] = (H) => (a.scriptVisible = H)),
           title: '\u811A\u672C',
           width: 800,
         },
@@ -39918,7 +39773,7 @@ function _sfc_render$4(a, r, n, o, s, l) {
           footer: require$$0$1.withCtx(() => [
             require$$0$1.createVNode(
               g,
-              { type: 'primary', onClick: r[11] || (r[11] = (q) => (a.scriptVisible = !1)) },
+              { type: 'primary', onClick: r[13] || (r[13] = (H) => (a.scriptVisible = !1)) },
               { default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('\u786E\u5B9A')]), _: 1 }
             ),
           ]),
@@ -39927,11 +39782,11 @@ function _sfc_render$4(a, r, n, o, s, l) {
               ? (require$$0$1.openBlock(),
                 require$$0$1.createElementBlock('div', _hoisted_8$1, [
                   require$$0$1.createVNode(
-                    V,
+                    q,
                     {
                       codeStyle: { width: '100%', height: '110px' },
                       modelValue: a.config.event[a.eveName],
-                      'onUpdate:modelValue': r[10] || (r[10] = (q) => (a.config.event[a.eveName] = q)),
+                      'onUpdate:modelValue': r[12] || (r[12] = (H) => (a.config.event[a.eveName] = H)),
                       dark: '',
                       language: 'json',
                     },
@@ -40039,8 +39894,8 @@ export default defineComponent({
 </html>
     `
 }
-var sidermodule_vue_vue_type_style_index_0_scoped_2c09b929_lang = ''
-const _withScopeId$2 = (a) => (require$$0$1.pushScopeId('data-v-2c09b929'), (a = a()), require$$0$1.popScopeId(), a),
+var sidermodule_vue_vue_type_style_index_0_scoped_f7e0cdab_lang = ''
+const _withScopeId$2 = (a) => (require$$0$1.pushScopeId('data-v-f7e0cdab'), (a = a()), require$$0$1.popScopeId(), a),
   _hoisted_1$j = _withScopeId$2(() =>
     require$$0$1.createElementVNode(
       'div',
@@ -40056,13 +39911,13 @@ const _withScopeId$2 = (a) => (require$$0$1.pushScopeId('data-v-2c09b929'), (a =
       -1
     )
   ),
-  _hoisted_2$e = { class: 'module-list' },
+  _hoisted_2$d = { class: 'module-list' },
   _hoisted_3$9 = _withScopeId$2(() =>
     require$$0$1.createElementVNode('div', null, [require$$0$1.createElementVNode('div', null, ' \u4E3B\u4F53 ')], -1)
   ),
   _hoisted_4$7 = [_hoisted_3$9],
   _hoisted_5$2 = ['onClick'],
-  _hoisted_6$1 = { key: 0, style: { 'margin-top': '8px' } },
+  _hoisted_6 = { key: 0, style: { 'margin-top': '8px' } },
   _hoisted_7 = { class: 'el-dropdown-link' },
   _hoisted_8 = { class: 'drop-item-li' },
   _sfc_main$v = {
@@ -40071,19 +39926,17 @@ const _withScopeId$2 = (a) => (require$$0$1.pushScopeId('data-v-2c09b929'), (a =
       modelValue: { type: Boolean, default: !1 },
       module: { type: Object, default: () => ({}) },
       widgetForm: { type: Object },
+      activeModule: { type: Object },
     },
     emits: ['update:modelValue', 'changeModule'],
     setup(a, { emit: r }) {
       const n = a,
-        o = require$$0$1.reactive({
-          activeIndex: 0,
-          eventName: 'main',
-          settconfig: [{ type: 'v_dialogue', label: '\u5F39\u51FA\u6846', options: {} }],
-        }),
-        s = require$$0$1.computed(() => n.widgetForm.list.filter((p) => p.type === 'v_dialogue')),
-        l = r,
-        u = (p) => {
-          n.widgetForm.list.push({ ...p, list: [], model: guid$1(18) }), console.log('output->', n.widgetForm.list)
+        o = require$$0$1.reactive({ activeIndex: 0, eventName: 'main', settconfig: [basicDialogue()] }),
+        s = require$$0$1.computed(() => n.widgetForm.list.filter((p) => p.type === 'v_dialogue'))
+      o.eventName = n.activeModule.model || 'main'
+      const l = r,
+        u = () => {
+          n.widgetForm.list.push({ ...basicDialogue(), model: guid$1(18) })
         },
         f = (p) => {
           ;(o.eventName = p.type === 'main' ? 'main' : p.model), l('changeModule', p)
@@ -40106,7 +39959,7 @@ const _withScopeId$2 = (a) => (require$$0$1.pushScopeId('data-v-2c09b929'), (a =
             null,
             [
               _hoisted_1$j,
-              require$$0$1.createElementVNode('div', _hoisted_2$e, [
+              require$$0$1.createElementVNode('div', _hoisted_2$d, [
                 require$$0$1.createElementVNode(
                   'div',
                   {
@@ -40138,7 +39991,7 @@ const _withScopeId$2 = (a) => (require$$0$1.pushScopeId('data-v-2c09b929'), (a =
                               ? (require$$0$1.openBlock(),
                                 require$$0$1.createElementBlock(
                                   'div',
-                                  _hoisted_6$1,
+                                  _hoisted_6,
                                   'ID: ' + require$$0$1.toDisplayString(R.model),
                                   1
                                 ))
@@ -40227,7 +40080,57 @@ const _withScopeId$2 = (a) => (require$$0$1.pushScopeId('data-v-2c09b929'), (a =
       }
     },
   }
-var Sidermodule = _export_sfc(_sfc_main$v, [['__scopeId', 'data-v-2c09b929']])
+var Sidermodule = _export_sfc(_sfc_main$v, [['__scopeId', 'data-v-f7e0cdab']])
+let getRandomValues
+const rnds8 = new Uint8Array(16)
+function rng() {
+  if (
+    !getRandomValues &&
+    ((getRandomValues = typeof crypto != 'undefined' && crypto.getRandomValues && crypto.getRandomValues.bind(crypto)),
+    !getRandomValues)
+  )
+    throw new Error('crypto.getRandomValues() not supported. See https://github.com/uuidjs/uuid#getrandomvalues-not-supported')
+  return getRandomValues(rnds8)
+}
+const byteToHex = []
+for (let a = 0; a < 256; ++a) byteToHex.push((a + 256).toString(16).slice(1))
+function unsafeStringify(a, r = 0) {
+  return (
+    byteToHex[a[r + 0]] +
+    byteToHex[a[r + 1]] +
+    byteToHex[a[r + 2]] +
+    byteToHex[a[r + 3]] +
+    '-' +
+    byteToHex[a[r + 4]] +
+    byteToHex[a[r + 5]] +
+    '-' +
+    byteToHex[a[r + 6]] +
+    byteToHex[a[r + 7]] +
+    '-' +
+    byteToHex[a[r + 8]] +
+    byteToHex[a[r + 9]] +
+    '-' +
+    byteToHex[a[r + 10]] +
+    byteToHex[a[r + 11]] +
+    byteToHex[a[r + 12]] +
+    byteToHex[a[r + 13]] +
+    byteToHex[a[r + 14]] +
+    byteToHex[a[r + 15]]
+  ).toLowerCase()
+}
+const randomUUID = typeof crypto != 'undefined' && crypto.randomUUID && crypto.randomUUID.bind(crypto)
+var native = { randomUUID }
+function v4(a, r, n) {
+  if (native.randomUUID && !r && !a) return native.randomUUID()
+  a = a || {}
+  const o = a.random || (a.rng || rng)()
+  if (((o[6] = (o[6] & 15) | 64), (o[8] = (o[8] & 63) | 128), r)) {
+    n = n || 0
+    for (let s = 0; s < 16; ++s) r[n + s] = o[s]
+    return r
+  }
+  return unsafeStringify(o)
+}
 const handleListInsert = (a, r, n) => {
     const o = []
     return (
@@ -40249,427 +40152,539 @@ const handleListInsert = (a, r, n) => {
     )
   }
 var _sfc_main$u = require$$0$1.defineComponent({
-  name: 'widgetForm',
+  name: 'dilagueModule',
   components: { SvgIcon, Draggable: Draggable$2, widgetFormItem: WidgetFormItem },
-  props: { widgetForm: { type: Object }, widgetFormSelect: { type: Object }, list: { type: Array } },
-  emits: ['update:list', 'update:widgetFormSelect'],
+  props: {
+    widgetForm: { type: Object },
+    widgetFormSelect: { type: Object },
+    list: { type: Array },
+    model: { type: Object },
+    isActive: { type: Boolean },
+  },
+  emits: ['update:list', 'update:widgetFormSelect', 'selectModule'],
   setup(a, r) {
     return {
-      handleItemClick: (v) => {
-        r.emit('update:widgetFormSelect', v)
+      handleItemClick: (g) => {
+        r.emit('update:widgetFormSelect', g)
       },
-      handleCopyClick: (v, g) => {
-        var M
-        const $ = v4().replaceAll('-', ''),
-          b = JSON.parse(JSON.stringify(a.list))
-        let A = { ...g[v], key: $, model: `${g[v].type}_${$}`, rules: (M = g[v].rules) != null ? M : [] }
-        ;(g[v].type === 'radio' || g[v].type === 'checkbox' || g[v].type === 'select') &&
-          (A = { ...A, options: { ...A.options, options: A.options.options.map((_) => ({ ..._ })) } }),
-          r.emit('update:list', handleListInsert(g[v].key, b, A)),
-          r.emit('update:widgetFormSelect', A)
+      handleCopyClick: (g, $) => {
+        const b = guid$1(8),
+          A = JSON.parse(JSON.stringify(a.list))
+        let M = { ...$[g], key: b, model: `${$[g].type}_${b}` }
+        ;($[g].type === 'radio' || $[g].type === 'checkbox' || $[g].type === 'select') &&
+          (M = { ...M, options: { ...M.options, options: M.options.options.map((_) => ({ ..._ })) } }),
+          r.emit('update:list', handleListInsert($[g].key, A, M)),
+          r.emit('update:widgetFormSelect', M)
       },
-      handleDeleteClick: (v, g) => {
-        const $ = JSON.parse(JSON.stringify(a.list))
-        g.length - 1 === v
-          ? v === 0
+      handleDeleteClick: (g, $) => {
+        const b = JSON.parse(JSON.stringify(a.list))
+        $.length - 1 === g
+          ? g === 0
             ? require$$0$1.nextTick(() => r.emit('update:widgetFormSelect', null))
-            : r.emit('update:widgetFormSelect', g[v - 1])
-          : r.emit('update:widgetFormSelect', g[v + 1]),
-          r.emit('update:list', handleListDelete(g[v].key, $))
+            : r.emit('update:widgetFormSelect', $[g - 1])
+          : r.emit('update:widgetFormSelect', $[g + 1]),
+          r.emit('update:list', handleListDelete($[g].key, b))
       },
-      handleMoveAdd: (v) => {
-        console.log('\u6D41\u7A0B\u5F15\u64CE\u6D41\u7A0B\u5F15\u64CE\u6D41\u7A0B\u5F15\u64CE', v),
-          v.item._underlying_vm_.type == 'position' &&
-            ((v.item._underlying_vm_.options.top = v.originalEvent.offsetY + 'px'),
-            (v.item._underlying_vm_.options.left = v.originalEvent.offsetX + 'px'))
-        const { newIndex: g } = v,
-          $ = v4().replaceAll('-', ''),
-          b = JSON.parse(JSON.stringify(a.list))
-        ;(b[g] = { ...b[g], key: $, model: `${b[g].type}_${$}`, rules: [] }),
-          (b[g].type === 'radio' || b[g].type === 'checkbox' || b[g].type === 'select') &&
-            (b[g] = { ...b[g], options: { ...b[g].options, options: b[g].options.options.map((A) => ({ ...A })) } }),
-          b[g].type === 'grid' && (b[g] = { ...b[g], columns: b[g].columns.map((A) => ({ ...A })) }),
-          r.emit('update:list', b),
-          r.emit('update:widgetFormSelect', b[g])
+      handleMoveAdd: (g) => {
+        console.log('\u6D41\u7A0B\u5F15\u64CE\u6D41\u7A0B\u5F15\u64CE\u6D41\u7A0B\u5F15\u64CE', g),
+          g.item._underlying_vm_.type == 'position' &&
+            ((g.item._underlying_vm_.options.top = g.originalEvent.offsetY + 'px'),
+            (g.item._underlying_vm_.options.left = g.originalEvent.offsetX + 'px'))
+        const { newIndex: $ } = g,
+          b = v4().replaceAll('-', ''),
+          A = JSON.parse(JSON.stringify(a.list))
+        ;(A[$] = { ...A[$], key: b, model: `${A[$].type}_${b}` }),
+          (A[$].type === 'radio' || A[$].type === 'checkbox' || A[$].type === 'select') &&
+            (A[$] = { ...A[$], options: { ...A[$].options, options: A[$].options.options.map((M) => ({ ...M })) } }),
+          A[$].type === 'grid' && (A[$] = { ...A[$], columns: A[$].columns.map((M) => ({ ...M })) }),
+          r.emit('update:list', A),
+          r.emit('update:widgetFormSelect', A[$])
       },
-      handleColMoveAdd: (v, g, $) => {
-        console.log('listlistlistlistlistlistlist', v)
-        const { newIndex: b, oldIndex: A, item: M } = v,
-          _ = JSON.parse(JSON.stringify(a.list))
-        if (M.className.includes('data-grid'))
-          return M.tagName === 'DIV' && _.splice(A, 0, g.columns[$].list[b]), g.columns[$].list.splice(b, 1), !1
-        const R = v4().replaceAll('-', '')
-        ;(g.columns[$].list[b] = { ...g.columns[$].list[b], key: R, model: `${g.columns[$].list[b].type}_${R}`, rules: [] }),
-          (g.columns[$].list[b].type === 'radio' ||
-            g.columns[$].list[b].type === 'checkbox' ||
-            g.columns[$].list[b].type === 'select') &&
-            (g.columns[$].list[b] = {
-              ...g.columns[$].list[b],
-              options: { ...g.columns[$].list[b].options, options: g.columns[$].list[b].options.options.map((I) => ({ ...I })) },
+      handleColMoveAdd: (g, $, b) => {
+        console.log('listlistlistlistlistlistlist', g)
+        const { newIndex: A, oldIndex: M, item: _ } = g,
+          R = JSON.parse(JSON.stringify(a.list))
+        if (_.className.includes('data-grid'))
+          return _.tagName === 'DIV' && R.splice(M, 0, $.columns[b].list[A]), $.columns[b].list.splice(A, 1), !1
+        const I = v4().replaceAll('-', '')
+        ;($.columns[b].list[A] = { ...$.columns[b].list[A], key: I, model: `${$.columns[b].list[A].type}_${I}` }),
+          ($.columns[b].list[A].type === 'radio' ||
+            $.columns[b].list[A].type === 'checkbox' ||
+            $.columns[b].list[A].type === 'select') &&
+            ($.columns[b].list[A] = {
+              ...$.columns[b].list[A],
+              options: { ...$.columns[b].list[A].options, options: $.columns[b].list[A].options.options.map((L) => ({ ...L })) },
             }),
-          r.emit('update:widgetFormSelect', g.columns[$].list[b])
+          r.emit('update:widgetFormSelect', $.columns[b].list[A])
       },
-      positionMoveAdd: (v, g, $) => {
-        console.log('position...add', v, g, $)
+      positionMoveAdd: (g, $, b) => {
+        console.log('position...add', g, $, b)
       },
-      positionMoveStart: (v) => {
-        console.log('position..start', v)
+      positionMoveStart: (g) => {
+        console.log('position..start', g)
       },
-      positionMoveEnd: (v) => {
-        console.log('position..end', v),
-          v.item._underlying_vm_.type == 'position' &&
-            ((v.item._underlying_vm_.options.top = v.originalEvent.offsetY + 'px'),
-            (v.item._underlying_vm_.options.left = v.originalEvent.offsetX + 'px'))
+      positionMoveEnd: (g) => {
+        console.log('position..end', g),
+          g.item._underlying_vm_.type == 'position' &&
+            ((g.item._underlying_vm_.options.top = g.originalEvent.offsetY + 'px'),
+            (g.item._underlying_vm_.options.left = g.originalEvent.offsetX + 'px'))
+      },
+      handleDialogueClick: () => {
+        r.emit('selectModule')
       },
     }
   },
 })
-const _hoisted_1$i = { class: 'widget-form-container' },
-  _hoisted_2$d = require$$0$1.createElementVNode('h2', null, '\u5F39\u51FA\u6846', -1),
+const _hoisted_1$i = { key: 0, class: 'widget-view-action widget-col-action' },
+  _hoisted_2$c = { key: 1, class: 'widget-view-drag widget-col-drag' },
   _hoisted_3$8 = { key: 0, class: 'widget-view-action widget-col-action' },
   _hoisted_4$6 = { key: 1, class: 'widget-view-drag widget-col-drag' },
-  _hoisted_5$1 = { key: 0, class: 'widget-view-action widget-col-action' },
-  _hoisted_6 = { key: 1, class: 'widget-view-drag widget-col-drag' }
+  _hoisted_5$1 = { class: 'module-action' }
 function _sfc_render$3(a, r, n, o, s, l) {
+  var A, M, _, R, I, L
   const u = require$$0$1.resolveComponent('widgetFormItem'),
     f = require$$0$1.resolveComponent('Draggable'),
     d = require$$0$1.resolveComponent('SvgIcon'),
     p = require$$0$1.resolveComponent('el-col'),
-    v = require$$0$1.resolveComponent('el-row')
+    v = require$$0$1.resolveComponent('el-row'),
+    g = require$$0$1.resolveComponent('el-button'),
+    $ = require$$0$1.resolveComponent('el-form-item'),
+    b = require$$0$1.resolveComponent('el-form')
   return (
     require$$0$1.openBlock(),
-    require$$0$1.createElementBlock('div', _hoisted_1$i, [
-      _hoisted_2$d,
-      require$$0$1.createVNode(
-        f,
-        {
-          class: 'widget-form-list',
-          'item-key': 'key',
-          ghostClass: 'ghost',
-          handle: '.drag-widget',
-          animation: 200,
-          group: { name: 'form-design' },
-          list: a.list,
-          onAdd: a.handleMoveAdd,
-          onEnd: a.positionMoveEnd,
-          onStart: a.positionMoveStart,
-        },
-        {
-          item: require$$0$1.withCtx(({ element: g, index: $ }) => {
-            var b, A
-            return [
-              g.type === 'position'
-                ? (require$$0$1.openBlock(),
-                  require$$0$1.createBlock(
-                    require$$0$1.TransitionGroup,
-                    {
-                      key: 0,
-                      name: 'fade',
-                      tag: 'div',
-                      style: require$$0$1.normalizeStyle([
-                        { display: 'inline-block', position: 'absolute' },
-                        {
-                          width: g.options.width,
-                          'min-height': g.options.height,
-                          top: g.options.top,
-                          left: g.options.left,
-                          zIndex: 111,
-                        },
-                      ]),
-                      gutter: (b = g.options.gutter) != null ? b : 0,
-                      justify: g.options.justify,
-                      align: g.options.align,
-                      class: require$$0$1.normalizeClass([
-                        'widget-col widget-view',
-                        { active: ((A = a.widgetFormSelect) == null ? void 0 : A.key) === g.key },
-                      ]),
-                      onClick: (M) => a.handleItemClick(g),
-                    },
-                    {
-                      default: require$$0$1.withCtx(() => {
-                        var M, _
-                        return [
-                          (require$$0$1.openBlock(!0),
-                          require$$0$1.createElementBlock(
-                            require$$0$1.Fragment,
-                            null,
-                            require$$0$1.renderList(
-                              g.columns,
-                              (R, I) => (
-                                require$$0$1.openBlock(),
+    require$$0$1.createElementBlock(
+      'div',
+      {
+        class: 'widget-form-container',
+        onClick:
+          r[0] || (r[0] = require$$0$1.withModifiers((...N) => a.handleDialogueClick && a.handleDialogueClick(...N), ['stop'])),
+      },
+      [
+        require$$0$1.createElementVNode(
+          'div',
+          { class: require$$0$1.normalizeClass(['widget-dialogue', { 'widget-module-active': a.isActive }]) },
+          [
+            require$$0$1.createElementVNode('h2', null, require$$0$1.toDisplayString(a.widgetForm.label), 1),
+            require$$0$1.createVNode(
+              b,
+              {
+                'label-suffix': ':',
+                model: a.model,
+                size: (M = (A = a.widgetForm) == null ? void 0 : A.config) == null ? void 0 : M.size,
+                'label-position':
+                  ((R = (_ = a.widgetForm) == null ? void 0 : _.config) == null ? void 0 : R.labelPosition) || 'right',
+                'label-width': (L = (I = a.widgetForm) == null ? void 0 : I.config) == null ? void 0 : L.labelWidth,
+                class: 'widget-formref',
+              },
+              {
+                default: require$$0$1.withCtx(() => {
+                  var N
+                  return [
+                    require$$0$1.createVNode(
+                      f,
+                      {
+                        class: 'widget-form-list',
+                        'item-key': 'key',
+                        ghostClass: 'ghost',
+                        handle: '.drag-widget',
+                        animation: 200,
+                        group: { name: 'form-design' },
+                        list: a.list,
+                        onAdd: a.handleMoveAdd,
+                        onEnd: a.positionMoveEnd,
+                        onStart: a.positionMoveStart,
+                      },
+                      {
+                        item: require$$0$1.withCtx(({ element: V, index: Q }) => {
+                          var G, q
+                          return [
+                            V.type === 'position'
+                              ? (require$$0$1.openBlock(),
                                 require$$0$1.createBlock(
-                                  f,
+                                  require$$0$1.TransitionGroup,
                                   {
-                                    key: I,
-                                    class: 'widget-col-list',
-                                    'item-key': 'key',
-                                    ghostClass: 'ghost',
-                                    handle: '.drag-widget',
-                                    animation: 200,
-                                    group: { name: 'form-design' },
-                                    'no-transition-on-drag': !0,
-                                    list: R.list,
-                                    onAdd: (L) => a.positionMoveAdd(L, g, I),
-                                  },
-                                  {
-                                    item: require$$0$1.withCtx(({ element: L, index: N }) => [
-                                      require$$0$1.createVNode(
-                                        require$$0$1.TransitionGroup,
-                                        { name: 'fade', tag: 'div' },
-                                        {
-                                          default: require$$0$1.withCtx(() => [
-                                            L.key
-                                              ? (require$$0$1.openBlock(),
-                                                require$$0$1.createBlock(
-                                                  u,
-                                                  {
-                                                    key: L.key,
-                                                    element: L,
-                                                    list: a.list,
-                                                    selectWidget: a.widgetFormSelect,
-                                                    onClick: require$$0$1.withModifiers((V) => a.handleItemClick(L), ['stop']),
-                                                    onCopy: (V) => a.handleCopyClick(N, R.list),
-                                                    onDelete: (V) => a.handleDeleteClick(N, R.list),
-                                                  },
-                                                  null,
-                                                  8,
-                                                  ['element', 'list', 'selectWidget', 'onClick', 'onCopy', 'onDelete']
-                                                ))
-                                              : require$$0$1.createCommentVNode('', !0),
-                                          ]),
-                                          _: 2,
-                                        },
-                                        1024
-                                      ),
+                                    key: 0,
+                                    name: 'fade',
+                                    tag: 'div',
+                                    style: require$$0$1.normalizeStyle([
+                                      { display: 'inline-block', position: 'absolute' },
+                                      {
+                                        width: V.options.width,
+                                        'min-height': V.options.height,
+                                        top: V.options.top,
+                                        left: V.options.left,
+                                        zIndex: 111,
+                                      },
                                     ]),
-                                    _: 2,
+                                    gutter: (G = V.options.gutter) != null ? G : 0,
+                                    justify: V.options.justify,
+                                    align: V.options.align,
+                                    class: require$$0$1.normalizeClass([
+                                      'widget-col widget-view',
+                                      { active: ((q = a.widgetFormSelect) == null ? void 0 : q.key) === V.key },
+                                    ]),
+                                    onClick: require$$0$1.withModifiers((W) => a.handleItemClick(V), ['stop']),
                                   },
-                                  1032,
-                                  ['list', 'onAdd']
-                                )
-                              )
-                            ),
-                            128
-                          )),
-                          ((M = a.widgetFormSelect) == null ? void 0 : M.key) === g.key
-                            ? (require$$0$1.openBlock(),
-                              require$$0$1.createElementBlock('div', _hoisted_3$8, [
-                                require$$0$1.createVNode(
-                                  d,
                                   {
-                                    iconClass: 'delete',
-                                    onClick: require$$0$1.withModifiers((R) => a.handleDeleteClick($, a.list), ['stop']),
-                                  },
-                                  null,
-                                  8,
-                                  ['onClick']
-                                ),
-                              ]))
-                            : require$$0$1.createCommentVNode('', !0),
-                          ((_ = a.widgetFormSelect) == null ? void 0 : _.key) === g.key
-                            ? (require$$0$1.openBlock(),
-                              require$$0$1.createElementBlock('div', _hoisted_4$6, [
-                                require$$0$1.createVNode(d, { iconClass: 'Rank', className: 'drag-widget' }),
-                              ]))
-                            : require$$0$1.createCommentVNode('', !0),
-                        ]
-                      }),
-                      _: 2,
-                    },
-                    1032,
-                    ['style', 'gutter', 'justify', 'align', 'class', 'onClick']
-                  ))
-                : (require$$0$1.openBlock(),
-                  require$$0$1.createBlock(
-                    require$$0$1.TransitionGroup,
-                    { key: 1, name: 'fade', tag: 'div' },
-                    {
-                      default: require$$0$1.withCtx(() => {
-                        var M, _
-                        return [
-                          g.type === 'grid'
-                            ? (require$$0$1.openBlock(),
-                              require$$0$1.createElementBlock(
-                                require$$0$1.Fragment,
-                                { key: 0 },
-                                [
-                                  g.key
-                                    ? (require$$0$1.openBlock(),
-                                      require$$0$1.createBlock(
-                                        v,
-                                        {
-                                          class: require$$0$1.normalizeClass([
-                                            'widget-col widget-view',
-                                            { active: ((M = a.widgetFormSelect) == null ? void 0 : M.key) === g.key },
-                                          ]),
-                                          type: 'flex',
-                                          key: g.key,
-                                          gutter: (_ = g.options.gutter) != null ? _ : 0,
-                                          justify: g.options.justify,
-                                          align: g.options.align,
-                                          onClick: (R) => a.handleItemClick(g),
-                                        },
-                                        {
-                                          default: require$$0$1.withCtx(() => {
-                                            var R, I
-                                            return [
-                                              (require$$0$1.openBlock(!0),
-                                              require$$0$1.createElementBlock(
-                                                require$$0$1.Fragment,
-                                                null,
-                                                require$$0$1.renderList(g.columns, (L, N) => {
-                                                  var V
-                                                  return (
-                                                    require$$0$1.openBlock(),
-                                                    require$$0$1.createBlock(
-                                                      p,
-                                                      { key: N, span: (V = L.span) != null ? V : 0 },
+                                    default: require$$0$1.withCtx(() => {
+                                      var W, Z
+                                      return [
+                                        (require$$0$1.openBlock(!0),
+                                        require$$0$1.createElementBlock(
+                                          require$$0$1.Fragment,
+                                          null,
+                                          require$$0$1.renderList(
+                                            V.columns,
+                                            (H, X) => (
+                                              require$$0$1.openBlock(),
+                                              require$$0$1.createBlock(
+                                                f,
+                                                {
+                                                  key: X,
+                                                  class: 'widget-col-list',
+                                                  'item-key': 'key',
+                                                  ghostClass: 'ghost',
+                                                  handle: '.drag-widget',
+                                                  animation: 200,
+                                                  group: { name: 'form-design' },
+                                                  'no-transition-on-drag': !0,
+                                                  list: H.list,
+                                                  onAdd: (Y) => a.positionMoveAdd(Y, V, X),
+                                                },
+                                                {
+                                                  item: require$$0$1.withCtx(({ element: Y, index: K }) => [
+                                                    require$$0$1.createVNode(
+                                                      require$$0$1.TransitionGroup,
+                                                      { name: 'fade', tag: 'div' },
                                                       {
                                                         default: require$$0$1.withCtx(() => [
-                                                          require$$0$1.createVNode(
-                                                            f,
-                                                            {
-                                                              class: 'widget-col-list',
-                                                              'item-key': 'key',
-                                                              ghostClass: 'ghost',
-                                                              handle: '.drag-widget',
-                                                              animation: 200,
-                                                              group: { name: 'form-design' },
-                                                              'no-transition-on-drag': !0,
-                                                              list: L.list,
-                                                              onAdd: (Q) => a.handleColMoveAdd(Q, g, N),
-                                                            },
-                                                            {
-                                                              item: require$$0$1.withCtx(({ element: Q, index: G }) => [
-                                                                require$$0$1.createVNode(
-                                                                  require$$0$1.TransitionGroup,
-                                                                  { name: 'fade', tag: 'div' },
-                                                                  {
-                                                                    default: require$$0$1.withCtx(() => [
-                                                                      Q.key
-                                                                        ? (require$$0$1.openBlock(),
-                                                                          require$$0$1.createBlock(
-                                                                            u,
-                                                                            {
-                                                                              key: Q.key,
-                                                                              element: Q,
-                                                                              list: a.list,
-                                                                              selectWidget: a.widgetFormSelect,
-                                                                              onClick: require$$0$1.withModifiers(
-                                                                                (q) => a.handleItemClick(Q),
-                                                                                ['stop']
-                                                                              ),
-                                                                              onCopy: (q) => a.handleCopyClick(G, L.list),
-                                                                              onDelete: (q) => a.handleDeleteClick(G, L.list),
-                                                                            },
-                                                                            null,
-                                                                            8,
-                                                                            [
-                                                                              'element',
-                                                                              'list',
-                                                                              'selectWidget',
-                                                                              'onClick',
-                                                                              'onCopy',
-                                                                              'onDelete',
-                                                                            ]
-                                                                          ))
-                                                                        : require$$0$1.createCommentVNode('', !0),
-                                                                    ]),
-                                                                    _: 2,
-                                                                  },
-                                                                  1024
-                                                                ),
-                                                              ]),
-                                                              _: 2,
-                                                            },
-                                                            1032,
-                                                            ['list', 'onAdd']
-                                                          ),
+                                                          Y.key
+                                                            ? (require$$0$1.openBlock(),
+                                                              require$$0$1.createBlock(
+                                                                u,
+                                                                {
+                                                                  key: Y.key,
+                                                                  element: Y,
+                                                                  model: a.model,
+                                                                  list: a.list,
+                                                                  selectWidget: a.widgetFormSelect,
+                                                                  onClick: require$$0$1.withModifiers(
+                                                                    (J) => a.handleItemClick(Y),
+                                                                    ['stop']
+                                                                  ),
+                                                                  onCopy: (J) => a.handleCopyClick(K, H.list),
+                                                                  onDelete: (J) => a.handleDeleteClick(K, H.list),
+                                                                },
+                                                                null,
+                                                                8,
+                                                                [
+                                                                  'element',
+                                                                  'model',
+                                                                  'list',
+                                                                  'selectWidget',
+                                                                  'onClick',
+                                                                  'onCopy',
+                                                                  'onDelete',
+                                                                ]
+                                                              ))
+                                                            : require$$0$1.createCommentVNode('', !0),
                                                         ]),
                                                         _: 2,
                                                       },
-                                                      1032,
-                                                      ['span']
-                                                    )
-                                                  )
-                                                }),
-                                                128
-                                              )),
-                                              ((R = a.widgetFormSelect) == null ? void 0 : R.key) === g.key
-                                                ? (require$$0$1.openBlock(),
-                                                  require$$0$1.createElementBlock('div', _hoisted_5$1, [
-                                                    require$$0$1.createVNode(
-                                                      d,
+                                                      1024
+                                                    ),
+                                                  ]),
+                                                  _: 2,
+                                                },
+                                                1032,
+                                                ['list', 'onAdd']
+                                              )
+                                            )
+                                          ),
+                                          128
+                                        )),
+                                        ((W = a.widgetFormSelect) == null ? void 0 : W.key) === V.key
+                                          ? (require$$0$1.openBlock(),
+                                            require$$0$1.createElementBlock('div', _hoisted_1$i, [
+                                              require$$0$1.createVNode(
+                                                d,
+                                                {
+                                                  iconClass: 'delete',
+                                                  onClick: require$$0$1.withModifiers(
+                                                    (H) => a.handleDeleteClick(Q, a.list),
+                                                    ['stop']
+                                                  ),
+                                                },
+                                                null,
+                                                8,
+                                                ['onClick']
+                                              ),
+                                            ]))
+                                          : require$$0$1.createCommentVNode('', !0),
+                                        ((Z = a.widgetFormSelect) == null ? void 0 : Z.key) === V.key
+                                          ? (require$$0$1.openBlock(),
+                                            require$$0$1.createElementBlock('div', _hoisted_2$c, [
+                                              require$$0$1.createVNode(d, { iconClass: 'Rank', className: 'drag-widget' }),
+                                            ]))
+                                          : require$$0$1.createCommentVNode('', !0),
+                                      ]
+                                    }),
+                                    _: 2,
+                                  },
+                                  1032,
+                                  ['style', 'gutter', 'justify', 'align', 'class', 'onClick']
+                                ))
+                              : (require$$0$1.openBlock(),
+                                require$$0$1.createBlock(
+                                  require$$0$1.TransitionGroup,
+                                  { key: 1, name: 'fade', tag: 'div' },
+                                  {
+                                    default: require$$0$1.withCtx(() => {
+                                      var W, Z
+                                      return [
+                                        V.type === 'grid'
+                                          ? (require$$0$1.openBlock(),
+                                            require$$0$1.createElementBlock(
+                                              require$$0$1.Fragment,
+                                              { key: 0 },
+                                              [
+                                                V.key
+                                                  ? (require$$0$1.openBlock(),
+                                                    require$$0$1.createBlock(
+                                                      v,
                                                       {
-                                                        iconClass: 'delete',
+                                                        class: require$$0$1.normalizeClass([
+                                                          'widget-col widget-view',
+                                                          {
+                                                            active: ((W = a.widgetFormSelect) == null ? void 0 : W.key) === V.key,
+                                                          },
+                                                        ]),
+                                                        type: 'flex',
+                                                        key: V.key,
+                                                        gutter: (Z = V.options.gutter) != null ? Z : 0,
+                                                        justify: V.options.justify,
+                                                        align: V.options.align,
                                                         onClick: require$$0$1.withModifiers(
-                                                          (L) => a.handleDeleteClick($, a.list),
+                                                          (H) => a.handleItemClick(V),
                                                           ['stop']
                                                         ),
                                                       },
+                                                      {
+                                                        default: require$$0$1.withCtx(() => {
+                                                          var H, X
+                                                          return [
+                                                            (require$$0$1.openBlock(!0),
+                                                            require$$0$1.createElementBlock(
+                                                              require$$0$1.Fragment,
+                                                              null,
+                                                              require$$0$1.renderList(V.columns, (Y, K) => {
+                                                                var J
+                                                                return (
+                                                                  require$$0$1.openBlock(),
+                                                                  require$$0$1.createBlock(
+                                                                    p,
+                                                                    { key: K, span: (J = Y.span) != null ? J : 0 },
+                                                                    {
+                                                                      default: require$$0$1.withCtx(() => [
+                                                                        require$$0$1.createVNode(
+                                                                          f,
+                                                                          {
+                                                                            class: 'widget-col-list',
+                                                                            'item-key': 'key',
+                                                                            ghostClass: 'ghost',
+                                                                            handle: '.drag-widget',
+                                                                            animation: 200,
+                                                                            group: { name: 'form-design' },
+                                                                            'no-transition-on-drag': !0,
+                                                                            list: Y.list,
+                                                                            onAdd: (ee) => a.handleColMoveAdd(ee, V, K),
+                                                                          },
+                                                                          {
+                                                                            item: require$$0$1.withCtx(
+                                                                              ({ element: ee, index: re }) => [
+                                                                                require$$0$1.createVNode(
+                                                                                  require$$0$1.TransitionGroup,
+                                                                                  { name: 'fade', tag: 'div' },
+                                                                                  {
+                                                                                    default: require$$0$1.withCtx(() => [
+                                                                                      ee.key
+                                                                                        ? (require$$0$1.openBlock(),
+                                                                                          require$$0$1.createBlock(
+                                                                                            u,
+                                                                                            {
+                                                                                              key: ee.key,
+                                                                                              model: a.model,
+                                                                                              element: ee,
+                                                                                              list: a.list,
+                                                                                              selectWidget: a.widgetFormSelect,
+                                                                                              onClick: require$$0$1.withModifiers(
+                                                                                                (te) => a.handleItemClick(ee),
+                                                                                                ['stop']
+                                                                                              ),
+                                                                                              onCopy: (te) =>
+                                                                                                a.handleCopyClick(re, Y.list),
+                                                                                              onDelete: (te) =>
+                                                                                                a.handleDeleteClick(re, Y.list),
+                                                                                            },
+                                                                                            null,
+                                                                                            8,
+                                                                                            [
+                                                                                              'model',
+                                                                                              'element',
+                                                                                              'list',
+                                                                                              'selectWidget',
+                                                                                              'onClick',
+                                                                                              'onCopy',
+                                                                                              'onDelete',
+                                                                                            ]
+                                                                                          ))
+                                                                                        : require$$0$1.createCommentVNode('', !0),
+                                                                                    ]),
+                                                                                    _: 2,
+                                                                                  },
+                                                                                  1024
+                                                                                ),
+                                                                              ]
+                                                                            ),
+                                                                            _: 2,
+                                                                          },
+                                                                          1032,
+                                                                          ['list', 'onAdd']
+                                                                        ),
+                                                                      ]),
+                                                                      _: 2,
+                                                                    },
+                                                                    1032,
+                                                                    ['span']
+                                                                  )
+                                                                )
+                                                              }),
+                                                              128
+                                                            )),
+                                                            ((H = a.widgetFormSelect) == null ? void 0 : H.key) === V.key
+                                                              ? (require$$0$1.openBlock(),
+                                                                require$$0$1.createElementBlock('div', _hoisted_3$8, [
+                                                                  require$$0$1.createVNode(
+                                                                    d,
+                                                                    {
+                                                                      iconClass: 'delete',
+                                                                      onClick: require$$0$1.withModifiers(
+                                                                        (Y) => a.handleDeleteClick(Q, a.list),
+                                                                        ['stop']
+                                                                      ),
+                                                                    },
+                                                                    null,
+                                                                    8,
+                                                                    ['onClick']
+                                                                  ),
+                                                                ]))
+                                                              : require$$0$1.createCommentVNode('', !0),
+                                                            ((X = a.widgetFormSelect) == null ? void 0 : X.key) === V.key
+                                                              ? (require$$0$1.openBlock(),
+                                                                require$$0$1.createElementBlock('div', _hoisted_4$6, [
+                                                                  require$$0$1.createVNode(d, {
+                                                                    iconClass: 'Rank',
+                                                                    className: 'drag-widget',
+                                                                  }),
+                                                                ]))
+                                                              : require$$0$1.createCommentVNode('', !0),
+                                                          ]
+                                                        }),
+                                                        _: 2,
+                                                      },
+                                                      1032,
+                                                      ['class', 'gutter', 'justify', 'align', 'onClick']
+                                                    ))
+                                                  : require$$0$1.createCommentVNode('', !0),
+                                              ],
+                                              64
+                                            ))
+                                          : (require$$0$1.openBlock(),
+                                            require$$0$1.createElementBlock(
+                                              require$$0$1.Fragment,
+                                              { key: 1 },
+                                              [
+                                                V.key
+                                                  ? (require$$0$1.openBlock(),
+                                                    require$$0$1.createBlock(
+                                                      u,
+                                                      {
+                                                        key: V.key,
+                                                        list: a.list,
+                                                        model: a.model,
+                                                        element: V,
+                                                        selectWidget: a.widgetFormSelect,
+                                                        onClick: require$$0$1.withModifiers(
+                                                          (H) => a.handleItemClick(V),
+                                                          ['stop']
+                                                        ),
+                                                        onCopy: (H) => a.handleCopyClick(Q, a.list),
+                                                        onDelete: (H) => a.handleDeleteClick(Q, a.list),
+                                                      },
                                                       null,
                                                       8,
-                                                      ['onClick']
-                                                    ),
-                                                  ]))
-                                                : require$$0$1.createCommentVNode('', !0),
-                                              ((I = a.widgetFormSelect) == null ? void 0 : I.key) === g.key
-                                                ? (require$$0$1.openBlock(),
-                                                  require$$0$1.createElementBlock('div', _hoisted_6, [
-                                                    require$$0$1.createVNode(d, { iconClass: 'Rank', className: 'drag-widget' }),
-                                                  ]))
-                                                : require$$0$1.createCommentVNode('', !0),
-                                            ]
-                                          }),
-                                          _: 2,
-                                        },
-                                        1032,
-                                        ['class', 'gutter', 'justify', 'align', 'onClick']
-                                      ))
-                                    : require$$0$1.createCommentVNode('', !0),
-                                ],
-                                64
-                              ))
-                            : (require$$0$1.openBlock(),
-                              require$$0$1.createElementBlock(
-                                require$$0$1.Fragment,
-                                { key: 1 },
-                                [
-                                  g.key
-                                    ? (require$$0$1.openBlock(),
-                                      require$$0$1.createBlock(
-                                        u,
-                                        {
-                                          key: g.key,
-                                          list: a.list,
-                                          element: g,
-                                          selectWidget: a.widgetFormSelect,
-                                          onClick: (R) => a.handleItemClick(g),
-                                          onCopy: (R) => a.handleCopyClick($, a.list),
-                                          onDelete: (R) => a.handleDeleteClick($, a.list),
-                                        },
-                                        null,
-                                        8,
-                                        ['list', 'element', 'selectWidget', 'onClick', 'onCopy', 'onDelete']
-                                      ))
-                                    : require$$0$1.createCommentVNode('', !0),
-                                ],
-                                64
-                              )),
-                        ]
-                      }),
-                      _: 2,
-                    },
-                    1024
-                  )),
-            ]
-          }),
-          _: 1,
-        },
-        8,
-        ['list', 'onAdd', 'onEnd', 'onStart']
-      ),
-    ])
+                                                      [
+                                                        'list',
+                                                        'model',
+                                                        'element',
+                                                        'selectWidget',
+                                                        'onClick',
+                                                        'onCopy',
+                                                        'onDelete',
+                                                      ]
+                                                    ))
+                                                  : require$$0$1.createCommentVNode('', !0),
+                                              ],
+                                              64
+                                            )),
+                                      ]
+                                    }),
+                                    _: 2,
+                                  },
+                                  1024
+                                )),
+                          ]
+                        }),
+                        _: 1,
+                      },
+                      8,
+                      ['list', 'onAdd', 'onEnd', 'onStart']
+                    ),
+                    (N = a.widgetForm.config) != null && N.isShowSubmitBtn
+                      ? (require$$0$1.openBlock(),
+                        require$$0$1.createBlock(
+                          $,
+                          { key: 0 },
+                          {
+                            default: require$$0$1.withCtx(() => [
+                              require$$0$1.createElementVNode('div', _hoisted_5$1, [
+                                require$$0$1.createVNode(
+                                  g,
+                                  { type: 'primary' },
+                                  { default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('\u63D0\u4EA4')]), _: 1 }
+                                ),
+                                require$$0$1.createVNode(g, null, {
+                                  default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('\u53D6\u6D88')]),
+                                  _: 1,
+                                }),
+                              ]),
+                            ]),
+                            _: 1,
+                          }
+                        ))
+                      : require$$0$1.createCommentVNode('', !0),
+                  ]
+                }),
+                _: 1,
+              },
+              8,
+              ['model', 'size', 'label-position', 'label-width']
+            ),
+          ],
+          2
+        ),
+      ]
+    )
   )
 }
 var dilagueModule = _export_sfc(_sfc_main$u, [['render', _sfc_render$3]]),
@@ -40677,8 +40692,8 @@ var dilagueModule = _export_sfc(_sfc_main$u, [['render', _sfc_render$3]]),
     name: 'designForm',
     components: {
       customHeaderRef,
-      ComponentGroup: _sfc_main$M,
-      CodeEditor: _sfc_main$O,
+      ComponentGroup: _sfc_main$N,
+      CodeEditor: _sfc_main$P,
       widgetFormRef,
       generateForm,
       widgetConfigRef,
@@ -40696,27 +40711,27 @@ var dilagueModule = _export_sfc(_sfc_main$u, [['render', _sfc_render$3]]),
       basicFields: {
         type: Array,
         default: () => [
-          'input',
+          'v_input',
           'password',
           'textarea',
-          'number',
-          'radio',
-          'checkbox',
+          'v_inputNumber',
+          'v_radioGroup',
+          'v_checkboxGroup',
           'time',
           'date',
-          'datetime',
-          'rate',
-          'select',
-          'switch',
-          'slider',
-          'text',
+          'v_datePicker',
+          'v_rate',
+          'v_select',
+          'v_switch',
+          'v_slider',
+          'v_text',
           'v_combogrid',
           'v_table',
-          'v_tabs',
           'v_button',
+          'v_tree',
         ],
       },
-      advanceFields: { type: Array, default: () => ['img-upload', 'richtext-editor', 'cascader', 'editor'] },
+      advanceFields: { type: Array, default: () => ['v_upload', 'richtext-editor', 'v_tabs', 'v_cascader', 'v_editor'] },
       layoutFields: { type: Array, default: () => ['grid', 'position'] },
     },
     setup() {
@@ -40740,7 +40755,7 @@ var dilagueModule = _export_sfc(_sfc_main$u, [['render', _sfc_render$3]]),
           jsonEg: JSON.stringify(widgetForm, null, 2),
           form: {},
           activeBar: 'components',
-          activeModule: { type: 'main', model: '' },
+          activeModule: { form: {}, list: [], type: 'main', model: '' },
           activeDialogueIndex: 0,
         }),
         r = () => {
@@ -40754,11 +40769,11 @@ var dilagueModule = _export_sfc(_sfc_main$u, [['render', _sfc_render$3]]),
             elementPlus.ElMessage.error('\u4E0A\u4F20\u5931\u8D25')
           }
         },
-        n = (R) => {
-          copy$2(R), elementPlus.ElMessage.success('Copy\u6210\u529F')
+        n = (I) => {
+          copy$2(I), elementPlus.ElMessage.success('Copy\u6210\u529F')
         },
         o = () => {
-          a.generateFormRef.getData().then((R) => {
+          a.generateFormRef.getData().then((I) => {
             ;(a.dataJsonTemplate = JSON.stringify(a.form, null, 2)), (a.dataJsonVisible = !0)
           })
         },
@@ -40776,19 +40791,23 @@ var dilagueModule = _export_sfc(_sfc_main$u, [['render', _sfc_render$3]]),
         },
         f = () => a.generateFormRef.reset(),
         d = () => a.widgetForm,
-        p = (R) => {
+        p = (I) => {
           ;(a.widgetForm.list = []),
-            (a.widgetForm = JSON.parse(JSON.stringify(R))),
-            R.list.length && (a.widgetFormSelect = R.list[0])
+            (a.widgetForm = JSON.parse(JSON.stringify(I))),
+            I.list.length && (a.widgetFormSelect = I.list.filter((L) => L.type !== 'v_dialogue')[0])
         },
-        v = (R) => generateCode(a.widgetForm, R),
+        v = (I) => generateCode(a.widgetForm, I),
         g = () => u(),
-        $ = (R) => {
-          ;(a.activeModule = R),
-            (a.activeDialogueIndex = a.widgetForm.list.findIndex((I) => I.model === R.model)),
-            console.log('output->state.activeDialogueIndex', a.activeDialogueIndex)
+        $ = () => {
+          const I = a.widgetForm.list.findIndex((L) => L.model === a.activeModule.model)
+          a.widgetFormSelect = a.widgetForm.list[I]
         },
-        b = {
+        b = (I) => {
+          ;(a.activeModule = I),
+            (a.activeDialogueIndex = a.widgetForm.list.findIndex((L) => L.model === I.model)),
+            (a.widgetFormSelect = I)
+        },
+        A = {
           '../v_modules/v_button.vue': () =>
             Promise.resolve().then(function () {
               return require('./v_button.js')
@@ -40861,13 +40880,17 @@ var dilagueModule = _export_sfc(_sfc_main$u, [['render', _sfc_render$3]]),
             Promise.resolve().then(function () {
               return require('./v_timePicker.js')
             }),
+          '../v_modules/v_tree.vue': () =>
+            Promise.resolve().then(function () {
+              return require('./v_tree.js')
+            }),
           '../v_modules/v_upload.vue': () =>
             Promise.resolve().then(function () {
               return require('./v_upload.js')
             }),
         }
-      require$$0$1.provide('Modules', b)
-      const A = {
+      require$$0$1.provide('Modules', A)
+      const M = {
         '../widgetConfig/v_button_config.vue': () =>
           Promise.resolve().then(function () {
             return require('./v_button_config.js')
@@ -40875,6 +40898,10 @@ var dilagueModule = _export_sfc(_sfc_main$u, [['render', _sfc_render$3]]),
         '../widgetConfig/v_combogrid_config.vue': () =>
           Promise.resolve().then(function () {
             return require('./v_combogrid_config.js')
+          }),
+        '../widgetConfig/v_dialogue_config.vue': () =>
+          Promise.resolve().then(function () {
+            return require('./v_dialogue_config.js')
           }),
         '../widgetConfig/v_input_config.vue': () =>
           Promise.resolve().then(function () {
@@ -40888,15 +40915,23 @@ var dilagueModule = _export_sfc(_sfc_main$u, [['render', _sfc_render$3]]),
           Promise.resolve().then(function () {
             return require('./v_tabs_config.js')
           }),
+        '../widgetConfig/v_tree_config.vue': () =>
+          Promise.resolve().then(function () {
+            return require('./v_tree_config.js')
+          }),
+        '../widgetConfig/v_upload_config.vue': () =>
+          Promise.resolve().then(function () {
+            return require('./v_upload_config.js')
+          }),
       }
-      require$$0$1.provide('ModulesConfig', A)
-      const M = (R) => {
-          a.widgetFormSelect = R
+      require$$0$1.provide('ModulesConfig', M)
+      const _ = (I) => {
+          a.widgetFormSelect = I
         },
-        _ = require$$0$1.computed(() => a.widgetFormSelect)
+        R = require$$0$1.computed(() => a.widgetFormSelect)
       return (
-        require$$0$1.provide('setSelectWidget', M),
-        require$$0$1.provide('widgetFormSelect', _),
+        require$$0$1.provide('setSelectWidget', _),
+        require$$0$1.provide('widgetFormSelect', R),
         require$$0$1.provide('mode', 'design'),
         require$$0$1.provide('model', a.form),
         {
@@ -40912,17 +40947,18 @@ var dilagueModule = _export_sfc(_sfc_main$u, [['render', _sfc_render$3]]),
           setJson: p,
           getTemplate: v,
           clear: g,
-          changeModule: $,
+          changeModule: b,
           basicComponents,
           advanceComponents,
           layoutComponents,
           siderBar,
+          selectModule: $,
         }
       )
     },
   })
 const _hoisted_1$h = { class: 'v-hit-designer' },
-  _hoisted_2$c = { class: 'fc-menu' },
+  _hoisted_2$b = { class: 'fc-menu' },
   _hoisted_3$7 = ['onClick'],
   _hoisted_4$5 = { key: 0, class: 'v-sider' }
 function _sfc_render$2(a, r, n, o, s, l) {
@@ -40964,7 +41000,7 @@ function _sfc_render$2(a, r, n, o, s, l) {
                         { width: '40px' },
                         {
                           default: require$$0$1.withCtx(() => [
-                            require$$0$1.createElementVNode('div', _hoisted_2$c, [
+                            require$$0$1.createElementVNode('div', _hoisted_2$b, [
                               (require$$0$1.openBlock(!0),
                               require$$0$1.createElementBlock(
                                 require$$0$1.Fragment,
@@ -40975,7 +41011,7 @@ function _sfc_render$2(a, r, n, o, s, l) {
                                     require$$0$1.openBlock(),
                                     require$$0$1.createElementBlock(
                                       'div',
-                                      { class: 'fc-menu-item', onClick: (H) => (a.activeBar = q.type) },
+                                      { class: 'fc-menu-item', onClick: (W) => (a.activeBar = q.type) },
                                       [
                                         require$$0$1.createVNode(
                                           f,
@@ -41043,10 +41079,15 @@ function _sfc_render$2(a, r, n, o, s, l) {
                               ? (require$$0$1.openBlock(),
                                 require$$0$1.createBlock(
                                   v,
-                                  { key: 1, widgetForm: a.widgetForm, onChangeModule: a.changeModule },
+                                  {
+                                    key: 1,
+                                    activeModule: a.activeModule,
+                                    widgetForm: a.widgetForm,
+                                    onChangeModule: a.changeModule,
+                                  },
                                   null,
                                   8,
-                                  ['widgetForm', 'onChangeModule']
+                                  ['activeModule', 'widgetForm', 'onChangeModule']
                                 ))
                               : require$$0$1.createCommentVNode('', !0),
                           ]),
@@ -41078,43 +41119,51 @@ function _sfc_render$2(a, r, n, o, s, l) {
                                 style: require$$0$1.normalizeStyle(a.widgetForm.config.styleSize),
                               },
                               {
-                                default: require$$0$1.withCtx(() => [
-                                  a.activeModule.type === 'main'
-                                    ? (require$$0$1.openBlock(),
-                                      require$$0$1.createBlock(
-                                        $,
-                                        {
-                                          key: 0,
-                                          ref: 'widgetFormRef',
-                                          widgetForm: a.widgetForm,
-                                          'onUpdate:widgetForm': r[2] || (r[2] = (q) => (a.widgetForm = q)),
-                                          widgetFormSelect: a.widgetFormSelect,
-                                          'onUpdate:widgetFormSelect': r[3] || (r[3] = (q) => (a.widgetFormSelect = q)),
-                                        },
-                                        null,
-                                        8,
-                                        ['widgetForm', 'widgetFormSelect']
-                                      ))
-                                    : require$$0$1.createCommentVNode('', !0),
-                                  a.activeModule.type === 'v_dialogue'
-                                    ? (require$$0$1.openBlock(),
-                                      require$$0$1.createBlock(
-                                        b,
-                                        {
-                                          key: 1,
-                                          ref: 'dilagueModuleRef',
-                                          list: a.widgetForm.list[a.activeDialogueIndex].list,
-                                          'onUpdate:list':
-                                            r[4] || (r[4] = (q) => (a.widgetForm.list[a.activeDialogueIndex].list = q)),
-                                          widgetFormSelect: a.widgetFormSelect,
-                                          'onUpdate:widgetFormSelect': r[5] || (r[5] = (q) => (a.widgetFormSelect = q)),
-                                        },
-                                        null,
-                                        8,
-                                        ['list', 'widgetFormSelect']
-                                      ))
-                                    : require$$0$1.createCommentVNode('', !0),
-                                ]),
+                                default: require$$0$1.withCtx(() => {
+                                  var q
+                                  return [
+                                    a.activeModule.type === 'main'
+                                      ? (require$$0$1.openBlock(),
+                                        require$$0$1.createBlock(
+                                          $,
+                                          {
+                                            key: 0,
+                                            ref: 'widgetFormRef',
+                                            widgetForm: a.widgetForm,
+                                            'onUpdate:widgetForm': r[2] || (r[2] = (W) => (a.widgetForm = W)),
+                                            widgetFormSelect: a.widgetFormSelect,
+                                            'onUpdate:widgetFormSelect': r[3] || (r[3] = (W) => (a.widgetFormSelect = W)),
+                                          },
+                                          null,
+                                          8,
+                                          ['widgetForm', 'widgetFormSelect']
+                                        ))
+                                      : require$$0$1.createCommentVNode('', !0),
+                                    a.activeModule.type === 'v_dialogue'
+                                      ? (require$$0$1.openBlock(),
+                                        require$$0$1.createBlock(
+                                          b,
+                                          {
+                                            key: 1,
+                                            ref: 'dilagueModuleRef',
+                                            model: a.activeModule.form,
+                                            widgetForm: a.widgetForm.list[a.activeDialogueIndex],
+                                            list: a.widgetForm.list[a.activeDialogueIndex].list,
+                                            'onUpdate:list':
+                                              r[4] || (r[4] = (W) => (a.widgetForm.list[a.activeDialogueIndex].list = W)),
+                                            widgetFormSelect: a.widgetFormSelect,
+                                            'onUpdate:widgetFormSelect': r[5] || (r[5] = (W) => (a.widgetFormSelect = W)),
+                                            onSelectModule: a.selectModule,
+                                            isActive:
+                                              ((q = a.widgetFormSelect) == null ? void 0 : q.model) === a.activeModule.model,
+                                          },
+                                          null,
+                                          8,
+                                          ['model', 'widgetForm', 'list', 'widgetFormSelect', 'onSelectModule', 'isActive']
+                                        ))
+                                      : require$$0$1.createCommentVNode('', !0),
+                                  ]
+                                }),
                                 _: 1,
                               },
                               8,
@@ -41629,7 +41678,7 @@ var _sfc_main$r = require$$0$1.defineComponent({
         Q = () => v(s.splitterSize) * (s.panes.length - 1)
       function G(ne) {
         const ae = s.touch.activeSplitter
-        let se = { prevPanesSize: q(ae), nextPanesSize: H(ae), prevReachedMinPanes: 0, nextReachedMinPanes: 0 },
+        let se = { prevPanesSize: q(ae), nextPanesSize: W(ae), prevReachedMinPanes: 0, nextReachedMinPanes: 0 },
           le = d() - Q(),
           ue = [ae, ae + 1],
           fe = s.panes[ue[0]] || null,
@@ -41647,7 +41696,7 @@ var _sfc_main$r = require$$0$1.defineComponent({
         }
       }
       const q = (ne) => s.panes.reduce((ae, se, le) => ae + (le < ne ? v(se.size) : 0), 0),
-        H = (ne) => s.panes.reduce((ae, se, le) => ae + (le > ne + 1 ? v(se.size) : 0), 0),
+        W = (ne) => s.panes.reduce((ae, se, le) => ae + (le > ne + 1 ? v(se.size) : 0), 0),
         Z = () => {
           let ne = []
           s.container && (ne = Array.from(s.container.children)),
@@ -41663,7 +41712,7 @@ var _sfc_main$r = require$$0$1.defineComponent({
                 ))
             })
         },
-        W = (ne, ae) => {
+        H = (ne, ae) => {
           var ue
           const se = ne - 1,
             le = document.createElement('div')
@@ -41700,7 +41749,7 @@ var _sfc_main$r = require$$0$1.defineComponent({
             })
           let ae = 0
           ne.forEach((se) => {
-            se.className.includes('v-split-pane__pane') && (ae > 0 && W(ae, se), ae++)
+            se.className.includes('v-split-pane__pane') && (ae > 0 && H(ae, se), ae++)
           })
         },
         K = ({ uid: ne, ...ae }) => {
@@ -42700,7 +42749,7 @@ const _hoisted_1$e = ['title'],
 var v_icon = _export_sfc(_sfc_main$n, [['__scopeId', 'data-v-ca95fe86']]),
   vIconOption_vue_vue_type_style_index_0_lang = ''
 const _hoisted_1$d = { class: 'flex-column', style: { width: '100%', height: '320px' } },
-  _hoisted_2$b = { class: 'v-table-toolbar border-bottom' },
+  _hoisted_2$a = { class: 'v-table-toolbar border-bottom' },
   _hoisted_3$6 = { style: { width: '100%', height: 'calc(100% - 32px)' } },
   _hoisted_4$4 = ['onClick'],
   _sfc_main$m = Object.assign(
@@ -42784,7 +42833,7 @@ const _hoisted_1$d = { class: 'flex-column', style: { width: '100%', height: '32
                       ]),
                       default: require$$0$1.withCtx(() => [
                         require$$0$1.createElementVNode('div', _hoisted_1$d, [
-                          require$$0$1.createElementVNode('div', _hoisted_2$b, [
+                          require$$0$1.createElementVNode('div', _hoisted_2$a, [
                             require$$0$1.createVNode(
                               v,
                               {
@@ -42858,7 +42907,7 @@ const _hoisted_1$d = { class: 'flex-column', style: { width: '100%', height: '32
   VIcon = withInstall(v_icon)
 withInstall(_sfc_main$m)
 const _hoisted_1$c = { class: 'flex-column flex-1' },
-  _hoisted_2$a = { key: 0, class: 'filter-search' }
+  _hoisted_2$9 = { key: 0, class: 'filter-search' }
 var _sfc_main$l = require$$0$1.defineComponent({
     name: 'v-combogrid',
     __name: 'combogrid',
@@ -42978,12 +43027,12 @@ var _sfc_main$l = require$$0$1.defineComponent({
       const q = (se) => {
         v('change', se)
       }
-      let H = null
+      let W = null
       const Z = (se) => {
           d.requestEvent.includes('change') &&
             ((M.value = 1),
-            H && clearTimeout(H),
-            (H = setTimeout(() => {
+            W && clearTimeout(W),
+            (W = setTimeout(() => {
               A()
             }, d.delay))),
             v('update:inputlabel', se),
@@ -42991,7 +43040,7 @@ var _sfc_main$l = require$$0$1.defineComponent({
             v('input', se),
             (p.enterFlag = !1)
         },
-        W = ({ rowIndex: se }) => (se === p.index ? 'active-row' : ''),
+        H = ({ rowIndex: se }) => (se === p.index ? 'active-row' : ''),
         X = (se, le, ue) => {
           ;(p.index = p.Data.indexOf(se)), (p.rowFocus = !0), v('rowClick', se, le, ue)
         },
@@ -43173,7 +43222,7 @@ var _sfc_main$l = require$$0$1.defineComponent({
                           require$$0$1.createElementVNode('div', _hoisted_1$c, [
                             $
                               ? (require$$0$1.openBlock(),
-                                require$$0$1.createElementBlock('div', _hoisted_2$a, [
+                                require$$0$1.createElementBlock('div', _hoisted_2$9, [
                                   require$$0$1.renderSlot(
                                     se.$slots,
                                     'search',
@@ -43200,7 +43249,7 @@ var _sfc_main$l = require$$0$1.defineComponent({
                                     onRowDblclick: Y,
                                     'default-expand-all': se.defaultExpand,
                                     'row-style': se.rowStyle,
-                                    'row-class-name': W,
+                                    'row-class-name': H,
                                     'current-row-key': p.index,
                                     'row-key': se.rowKey,
                                     'element-loading-text': '\u52A0\u8F7D\u4E2D',
@@ -43317,7 +43366,7 @@ var _sfc_main$l = require$$0$1.defineComponent({
 withInstall(combogrid)
 var title_vue_vue_type_style_index_0_scoped_b479176f_rel_stylesheet_2Fscss_lang = ''
 const _hoisted_1$b = { class: 'v-title' },
-  _hoisted_2$9 = { class: 'v-title-left' },
+  _hoisted_2$8 = { class: 'v-title-left' },
   _hoisted_3$5 = { key: 0, class: 'v-title-required' },
   _hoisted_4$3 = { class: 'v-title-right' },
   _sfc_main$k = Object.assign(
@@ -43338,7 +43387,7 @@ const _hoisted_1$b = { class: 'v-title' },
           (n, o) => (
             require$$0$1.openBlock(),
             require$$0$1.createElementBlock('div', _hoisted_1$b, [
-              require$$0$1.createElementVNode('div', _hoisted_2$9, [
+              require$$0$1.createElementVNode('div', _hoisted_2$8, [
                 a.required
                   ? (require$$0$1.openBlock(), require$$0$1.createElementBlock('div', _hoisted_3$5, '*'))
                   : require$$0$1.createCommentVNode('', !0),
@@ -43537,17 +43586,17 @@ const useElementEvent = (a, r) => {
       f = (R = [], I, L) => {
         if (!R.length) return []
         const N = L * (I - 1)
-        let V = I == 1 ? '' : R.find((Z, W) => W == N - 1) || ''
+        let V = I == 1 ? '' : R.find((Z, H) => H == N - 1) || ''
         const Q = L * I
-        let G = (Q + 1 <= R.length && R.find((Z, W) => W == Q)) || ''
+        let G = (Q + 1 <= R.length && R.find((Z, H) => H == Q)) || ''
         const q = R.slice(N, N + L),
-          H = N + L
-        for (let Z = N; Z < H; Z++) {
-          const W = R[Z]
-          if (!W) return
+          W = N + L
+        for (let Z = N; Z < W; Z++) {
+          const H = R[Z]
+          if (!H) return
           const X = q.length == Z + 1 ? G : q[Z + 1],
             Y = Z == 0 ? V : q[Z - 1]
-          W.groupFlag = d(W, Y, X)
+          H.groupFlag = d(H, Y, X)
         }
       },
       d = (R, I = {}, L = {}) => {
@@ -43576,8 +43625,8 @@ const useElementEvent = (a, r) => {
           if (!Q && N == l.tableData.length - 1) return
           let G = Q || s.value[0]
           const q = Q ? I : l.tableData[N + 1]
-          let H = Q ? V : 0
-          for (; q[G.prop + 'disabled'] || (!G.subassembly && H < s.value.length - 1); ) G = s.value[++H]
+          let W = Q ? V : 0
+          for (; q[G.prop + 'disabled'] || (!G.subassembly && W < s.value.length - 1); ) G = s.value[++W]
           if (!G.prop) return
           ;(q[G.prop + 'focus'] = !0),
             require$$0$1.nextTick(() => {
@@ -43714,10 +43763,10 @@ const useElementEvent = (a, r) => {
       { updateVisibleContent: s }
     )
   },
-  _withScopeId$1 = (a) => (require$$0$1.pushScopeId('data-v-e83ec282'), (a = a()), require$$0$1.popScopeId(), a),
+  _withScopeId$1 = (a) => (require$$0$1.pushScopeId('data-v-76e5fd7d'), (a = a()), require$$0$1.popScopeId(), a),
   _hoisted_1$a = { key: 0, class: 'gather' },
-  _hoisted_2$8 = _withScopeId$1(() => require$$0$1.createElementVNode('div', { class: 'square_brackets' }, null, -1)),
-  _hoisted_3$4 = [_hoisted_2$8],
+  _hoisted_2$7 = _withScopeId$1(() => require$$0$1.createElementVNode('div', { class: 'square_brackets' }, null, -1)),
+  _hoisted_3$4 = [_hoisted_2$7],
   _hoisted_4$2 = { key: 1 }
 var _sfc_main$j = require$$0$1.defineComponent({
     name: 'VTable',
@@ -43750,9 +43799,9 @@ var _sfc_main$j = require$$0$1.defineComponent({
           selectAll: Q,
           handleSelectionChange: G,
           toggleRowSelection: q,
-          getSelectionRows: H,
+          getSelectionRows: W,
           setCurrentRow: Z,
-          toggleAllSelection: W,
+          toggleAllSelection: H,
           setScrollTop: X,
         } = rowspan(f, l),
         { updateVisibleContent: Y } = useScroll(f, l, R),
@@ -43832,7 +43881,7 @@ var _sfc_main$j = require$$0$1.defineComponent({
         },
         re = (te, oe, ne) => {
           if (f.clickToggleSelected && ['DIV', 'TD'].includes(ne.target.tagName)) {
-            const ae = H()
+            const ae = W()
             q(te, !hasSelected(ae, te))
           }
           u('row-click', te, oe, ne)
@@ -43842,9 +43891,9 @@ var _sfc_main$j = require$$0$1.defineComponent({
           validate: ee,
           Tableref: l,
           toggleRowSelection: q,
-          getSelectionRows: H,
+          getSelectionRows: W,
           setCurrentRow: Z,
-          toggleAllSelection: W,
+          toggleAllSelection: H,
           setScrollTop: X,
         }),
         (te, oe) => {
@@ -44161,6 +44210,7 @@ var _sfc_main$j = require$$0$1.defineComponent({
                         ['width']
                       ))
                     : require$$0$1.createCommentVNode('', !0),
+                  require$$0$1.renderSlot(te.$slots, 'default', {}, void 0, !0),
                 ]),
                 _: 3,
               },
@@ -44184,8 +44234,8 @@ var _sfc_main$j = require$$0$1.defineComponent({
     },
   }),
   VTable_vue_vue_type_style_index_0_lang = '',
-  VTable_vue_vue_type_style_index_1_scoped_e83ec282_lang = '',
-  Mtable = _export_sfc(_sfc_main$j, [['__scopeId', 'data-v-e83ec282']])
+  VTable_vue_vue_type_style_index_1_scoped_76e5fd7d_lang = '',
+  Mtable = _export_sfc(_sfc_main$j, [['__scopeId', 'data-v-76e5fd7d']])
 withInstall(Mtable)
 var main$1 = '',
   main = require$$0$1.defineComponent({
@@ -44842,13 +44892,13 @@ const vContentProps = buildProps({
     function q() {
       p.value = !1
     }
-    function H() {
+    function W() {
       o('openAutoFocus')
     }
     function Z() {
       o('closeAutoFocus')
     }
-    function W(ee) {
+    function H(ee) {
       var re
       ;((re = ee.detail) == null ? void 0 : re.focusReason) === 'pointer' && ee.preventDefault()
     }
@@ -44888,10 +44938,10 @@ const vContentProps = buildProps({
         onModalClick: Q,
         close: N,
         doClose: q,
-        onOpenAutoFocus: H,
+        onOpenAutoFocus: W,
         onCloseAutoFocus: Z,
         onCloseRequested: X,
-        onFocusoutPrevented: W,
+        onFocusoutPrevented: H,
         MakeResizable: function (ee) {
           var re = ee.pointerId
           const te = ee.target,
@@ -44945,7 +44995,7 @@ const vContentProps = buildProps({
   },
   dialogInjectionKey = Symbol('dialogInjectionKey'),
   _hoisted_1$9 = ['id'],
-  _hoisted_2$7 = { key: 0, class: 'v-window-footer' }
+  _hoisted_2$6 = { key: 0, class: 'v-window-footer' }
 var _sfc_main$g = require$$0$1.defineComponent({
   name: 'vContent',
   __name: 'v-content',
@@ -45001,7 +45051,7 @@ var _sfc_main$g = require$$0$1.defineComponent({
               ),
               p.$slots.footer
                 ? (require$$0$1.openBlock(),
-                  require$$0$1.createElementBlock('footer', _hoisted_2$7, [
+                  require$$0$1.createElementBlock('footer', _hoisted_2$6, [
                     require$$0$1.renderSlot(p.$slots, 'footer', {}, () => [
                       require$$0$1.createVNode(
                         $,
@@ -45172,12 +45222,12 @@ var _sfc_main$f = require$$0$1.defineComponent({
           G = document.activeElement
         if (Q && G) {
           const q = L,
-            [H, Z] = getEdges(q)
-          if (H && Z) {
+            [W, Z] = getEdges(q)
+          if (W && Z) {
             if (!N && G === Z) {
               const X = createFocusOutPreventedEvent({ focusReason: l.value })
-              r('focusout-prevented', X), X.defaultPrevented || (A.preventDefault(), V && tryFocus(H, !0))
-            } else if (N && [H, q].includes(G)) {
+              r('focusout-prevented', X), X.defaultPrevented || (A.preventDefault(), V && tryFocus(W, !0))
+            } else if (N && [W, q].includes(G)) {
               const X = createFocusOutPreventedEvent({ focusReason: l.value })
               r('focusout-prevented', X), X.defaultPrevented || (A.preventDefault(), V && tryFocus(Z, !0))
             }
@@ -45330,9 +45380,9 @@ var _sfc_main$e = require$$0$1.defineComponent({
         })
       require$$0$1.provide(dialogInjectionKey, { dialogRef: n, headerRef: o, rendered: v, bodyId: _, style: f })
       const q = require$$0$1.ref(),
-        H = composeRefs(q, n),
+        W = composeRefs(q, n),
         Z = useSameTarget(A),
-        W = require$$0$1.computed(() => u.draggable && !u.fullscreen)
+        H = require$$0$1.computed(() => u.draggable && !u.fullscreen)
       return (
         r({ state: G, visible: I, dialogContentRef: s }),
         (X, Y) => (
@@ -45399,7 +45449,7 @@ var _sfc_main$e = require$$0$1.defineComponent({
                                       require$$0$1.createElementVNode(
                                         'div',
                                         require$$0$1.mergeProps(
-                                          { ref: require$$0$1.unref(H), class: 'v-dialog', style: require$$0$1.unref(f) },
+                                          { ref: require$$0$1.unref(W), class: 'v-dialog', style: require$$0$1.unref(f) },
                                           X.$attrs
                                         ),
                                         [
@@ -45413,7 +45463,7 @@ var _sfc_main$e = require$$0$1.defineComponent({
                                                 'align-center': X.alignCenter,
                                                 title: X.title,
                                                 loading: X.loading,
-                                                draggable: W.value,
+                                                draggable: H.value,
                                                 closable: X.closable,
                                                 fullscreen: X.fullscreen,
                                                 onClose: require$$0$1.unref(b),
@@ -45511,6 +45561,7 @@ const baseProps = buildProps({
     url: { type: String, default: '' },
     filterable: { type: Boolean, default: !1 },
     remote: { type: Boolean, default: !1 },
+    remoteName: { type: String, default: 'keyword' },
     options: { type: Object, default: () => [] },
     inputlabel: { type: [String, Number, null, Array] },
     placeholder: { type: String, default: '\u8BF7\u9009\u62E9' },
@@ -45524,7 +45575,7 @@ const baseProps = buildProps({
     clearable: { type: Boolean, default: !0 },
   }),
   _hoisted_1$7 = { style: { float: 'left' } },
-  _hoisted_2$6 = { style: { float: 'right', color: 'var(--el-text-color-secondary)', 'font-size': '13px' } }
+  _hoisted_2$5 = { style: { float: 'right', color: 'var(--el-text-color-secondary)', 'font-size': '13px' } }
 var _sfc_main$d = require$$0$1.defineComponent({
     name: 'VSelect',
     __name: 'vselect',
@@ -45593,7 +45644,7 @@ var _sfc_main$d = require$$0$1.defineComponent({
         o.remote &&
           (l('update:remoteQuery', b),
           o.url &&
-            n.$http.requestJSON(o.type, o.url, { ...o.params, keyword: b }).then((A) => {
+            n.$http.requestJSON(o.type, o.url, { ...o.params, [o.remoteName]: b }).then((A) => {
               A.data && (s.options = Array.isArray(A.data) ? A.data : A.data.records)
             }))
       }
@@ -45660,7 +45711,7 @@ var _sfc_main$d = require$$0$1.defineComponent({
                               require$$0$1.createElementVNode('span', _hoisted_1$7, require$$0$1.toDisplayString(R[b.label]), 1),
                               require$$0$1.createElementVNode(
                                 'span',
-                                _hoisted_2$6,
+                                _hoisted_2$5,
                                 require$$0$1.toDisplayString(b.codeName ? R[b.codeName] : ''),
                                 1
                               ),
@@ -45855,7 +45906,7 @@ withInstall(_sfc_main$b)
 var calc_vue_vue_type_style_index_0_scoped_288f29c3_rel_stylesheet_2Fscss_lang = ''
 const _withScopeId = (a) => (require$$0$1.pushScopeId('data-v-288f29c3'), (a = a()), require$$0$1.popScopeId(), a),
   _hoisted_1$6 = _withScopeId(() => require$$0$1.createElementVNode('span', null, '\u8BA1\u7B97\u5668', -1)),
-  _hoisted_2$5 = { class: 'calc' },
+  _hoisted_2$4 = { class: 'calc' },
   _sfc_main$a = Object.assign(
     { name: 'v-calc' },
     {
@@ -45992,7 +46043,7 @@ const _withScopeId = (a) => (require$$0$1.pushScopeId('data-v-288f29c3'), (a = a
                             ],
                             32
                           ),
-                          require$$0$1.createElementVNode('div', _hoisted_2$5, [
+                          require$$0$1.createElementVNode('div', _hoisted_2$4, [
                             require$$0$1.createElementVNode(
                               'div',
                               {
@@ -46123,7 +46174,7 @@ var calc = _export_sfc(_sfc_main$a, [['__scopeId', 'data-v-288f29c3']])
 withInstall(calc)
 var vTabs_vue_vue_type_style_index_0_scoped_6b78d5b1_lang = ''
 const _hoisted_1$5 = { class: 'v-tab-banner' },
-  _hoisted_2$4 = ['onClick'],
+  _hoisted_2$3 = ['onClick'],
   _hoisted_3$3 = { class: 'v-tab-view' },
   _sfc_main$9 = Object.assign(
     { name: 'v-tabs' },
@@ -46225,7 +46276,7 @@ const _hoisted_1$5 = { class: 'v-tab-banner' },
                             ]),
                           ],
                           14,
-                          _hoisted_2$4
+                          _hoisted_2$3
                         )
                       )
                     ),
@@ -54959,20 +55010,20 @@ function rectanglesForRange(a, r, n) {
   }
   function I({ top: V, bottom: Q, horizontal: G }) {
     let q = []
-    for (let H = 0; H < G.length; H += 2) q.push(R(G[H], V, G[H + 1], Q))
+    for (let W = 0; W < G.length; W += 2) q.push(R(G[W], V, G[W + 1], Q))
     return q
   }
   function L(V, Q, G) {
     let q = 1e9,
-      H = -1e9,
+      W = -1e9,
       Z = []
-    function W(K, J, ee, re, te) {
+    function H(K, J, ee, re, te) {
       let oe = a.coordsAtPos(K, K == G.to ? -2 : 2),
         ne = a.coordsAtPos(ee, ee == G.from ? 2 : -2)
       !oe ||
         !ne ||
         ((q = Math.min(oe.top, ne.top, q)),
-        (H = Math.max(oe.bottom, ne.bottom, H)),
+        (W = Math.max(oe.bottom, ne.bottom, W)),
         te == Direction.LTR
           ? Z.push(l && J ? g : oe.left, l && re ? $ : ne.right)
           : Z.push(!l && re ? g : ne.left, !l && J ? $ : oe.right))
@@ -54987,11 +55038,11 @@ function rectanglesForRange(a, r, n) {
             let oe = te.from + re.from,
               ne = te.to + re.from
             if (oe >= ee) break
-            ne > J && W(Math.max(oe, J), V == null && oe <= X, Math.min(ne, ee), Q == null && ne >= Y, te.dir)
+            ne > J && H(Math.max(oe, J), V == null && oe <= X, Math.min(ne, ee), Q == null && ne >= Y, te.dir)
           }
           if (((J = re.to + 1), J >= ee)) break
         }
-    return Z.length == 0 && W(X, V == null, Y, Q == null, a.textDirection), { top: q, bottom: H, horizontal: Z }
+    return Z.length == 0 && H(X, V == null, Y, Q == null, a.textDirection), { top: q, bottom: W, horizontal: Z }
   }
   function N(V, Q) {
     let G = f.top + (Q ? V.top : V.bottom)
@@ -57425,27 +57476,27 @@ function buildTree(a) {
     d = o.types,
     p = 0,
     v = 0
-  function g(V, Q, G, q, H, Z) {
-    let { id: W, start: X, end: Y, size: K } = f,
+  function g(V, Q, G, q, W, Z) {
+    let { id: H, start: X, end: Y, size: K } = f,
       J = v,
       ee = p
     for (; K < 0; )
       if ((f.next(), K == -1)) {
-        let ae = l[W]
+        let ae = l[H]
         G.push(ae), q.push(X - V)
         return
       } else if (K == -3) {
-        p = W
+        p = H
         return
       } else if (K == -4) {
-        v = W
+        v = H
         return
       } else throw new RangeError(`Unrecognized record size: ${K}`)
-    let re = d[W],
+    let re = d[H],
       te,
       oe,
       ne = X - V
-    if (Y - X <= s && (oe = _(f.pos - Q, H))) {
+    if (Y - X <= s && (oe = _(f.pos - Q, W))) {
       let ae = new Uint16Array(oe.size - oe.skip),
         se = f.pos - oe.size,
         le = ae.length
@@ -57456,7 +57507,7 @@ function buildTree(a) {
       f.next()
       let se = [],
         le = [],
-        ue = W >= u ? W : -1,
+        ue = H >= u ? H : -1,
         fe = 0,
         ce = Y
       for (; f.pos > ae; )
@@ -57475,70 +57526,70 @@ function buildTree(a) {
     G.push(te), q.push(ne)
   }
   function $(V, Q, G, q) {
-    let H = [],
+    let W = [],
       Z = 0,
-      W = -1
+      H = -1
     for (; f.pos > Q; ) {
       let { id: X, start: Y, end: K, size: J } = f
       if (J > 4) f.next()
       else {
-        if (W > -1 && Y < W) break
-        W < 0 && (W = K - s), H.push(X, Y, K), Z++, f.next()
+        if (H > -1 && Y < H) break
+        H < 0 && (H = K - s), W.push(X, Y, K), Z++, f.next()
       }
     }
     if (Z) {
       let X = new Uint16Array(Z * 4),
-        Y = H[H.length - 2]
-      for (let K = H.length - 3, J = 0; K >= 0; K -= 3)
-        (X[J++] = H[K]), (X[J++] = H[K + 1] - Y), (X[J++] = H[K + 2] - Y), (X[J++] = J)
-      G.push(new TreeBuffer(X, H[2] - Y, o)), q.push(Y - V)
+        Y = W[W.length - 2]
+      for (let K = W.length - 3, J = 0; K >= 0; K -= 3)
+        (X[J++] = W[K]), (X[J++] = W[K + 1] - Y), (X[J++] = W[K + 2] - Y), (X[J++] = J)
+      G.push(new TreeBuffer(X, W[2] - Y, o)), q.push(Y - V)
     }
   }
   function b(V, Q) {
-    return (G, q, H) => {
+    return (G, q, W) => {
       let Z = 0,
-        W = G.length - 1,
+        H = G.length - 1,
         X,
         Y
-      if (W >= 0 && (X = G[W]) instanceof Tree$2) {
-        if (!W && X.type == V && X.length == H) return X
-        ;(Y = X.prop(NodeProp.lookAhead)) && (Z = q[W] + X.length + Y)
+      if (H >= 0 && (X = G[H]) instanceof Tree$2) {
+        if (!H && X.type == V && X.length == W) return X
+        ;(Y = X.prop(NodeProp.lookAhead)) && (Z = q[H] + X.length + Y)
       }
-      return M(V, G, q, H, Z, Q)
+      return M(V, G, q, W, Z, Q)
     }
   }
-  function A(V, Q, G, q, H, Z, W, X, Y) {
+  function A(V, Q, G, q, W, Z, H, X, Y) {
     let K = [],
       J = []
-    for (; V.length > q; ) K.push(V.pop()), J.push(Q.pop() + G - H)
-    V.push(M(o.types[W], K, J, Z - H, X - Z, Y)), Q.push(H - G)
+    for (; V.length > q; ) K.push(V.pop()), J.push(Q.pop() + G - W)
+    V.push(M(o.types[H], K, J, Z - W, X - Z, Y)), Q.push(W - G)
   }
-  function M(V, Q, G, q, H, Z, W) {
+  function M(V, Q, G, q, W, Z, H) {
     if (Z) {
       let X = [NodeProp.contextHash, Z]
-      W = W ? [X].concat(W) : [X]
+      H = H ? [X].concat(H) : [X]
     }
-    if (H > 25) {
-      let X = [NodeProp.lookAhead, H]
-      W = W ? [X].concat(W) : [X]
+    if (W > 25) {
+      let X = [NodeProp.lookAhead, W]
+      H = H ? [X].concat(H) : [X]
     }
-    return new Tree$2(V, Q, G, q, W)
+    return new Tree$2(V, Q, G, q, H)
   }
   function _(V, Q) {
     let G = f.fork(),
       q = 0,
-      H = 0,
+      W = 0,
       Z = 0,
-      W = G.end - s,
+      H = G.end - s,
       X = { size: 0, start: 0, skip: 0 }
     e: for (let Y = G.pos - V; G.pos > Y; ) {
       let K = G.size
       if (G.id == Q && K >= 0) {
-        ;(X.size = q), (X.start = H), (X.skip = Z), (Z += 4), (q += 4), G.next()
+        ;(X.size = q), (X.start = W), (X.skip = Z), (Z += 4), (q += 4), G.next()
         continue
       }
       let J = G.pos - K
-      if (K < 0 || J < Y || G.start < W) break
+      if (K < 0 || J < Y || G.start < H) break
       let ee = G.id >= u ? 4 : 0,
         re = G.start
       for (G.next(); G.pos > J; ) {
@@ -57548,20 +57599,20 @@ function buildTree(a) {
         else G.id >= u && (ee += 4)
         G.next()
       }
-      ;(H = re), (q += K), (Z += ee)
+      ;(W = re), (q += K), (Z += ee)
     }
-    return (Q < 0 || q == V) && ((X.size = q), (X.start = H), (X.skip = Z)), X.size > 4 ? X : void 0
+    return (Q < 0 || q == V) && ((X.size = q), (X.start = W), (X.skip = Z)), X.size > 4 ? X : void 0
   }
   function R(V, Q, G) {
-    let { id: q, start: H, end: Z, size: W } = f
-    if ((f.next(), W >= 0 && q < u)) {
+    let { id: q, start: W, end: Z, size: H } = f
+    if ((f.next(), H >= 0 && q < u)) {
       let X = G
-      if (W > 4) {
-        let Y = f.pos - (W - 4)
+      if (H > 4) {
+        let Y = f.pos - (H - 4)
         for (; f.pos > Y; ) G = R(V, Q, G)
       }
-      ;(Q[--G] = X), (Q[--G] = Z - V), (Q[--G] = H - V), (Q[--G] = q)
-    } else W == -3 ? (p = q) : W == -4 && (v = q)
+      ;(Q[--G] = X), (Q[--G] = Z - V), (Q[--G] = W - V), (Q[--G] = q)
+    } else H == -3 ? (p = q) : H == -4 && (v = q)
     return G
   }
   let I = [],
@@ -69970,19 +70021,19 @@ function TimSort(a, r) {
     }
     for (var G = n; ; ) {
       var q = 0,
-        H = 0,
+        W = 0,
         Z = !1
       do
         if (r(u[L], a[I]) < 0) {
-          if (((a[N--] = a[I--]), q++, (H = 0), --A === 0)) {
+          if (((a[N--] = a[I--]), q++, (W = 0), --A === 0)) {
             Z = !0
             break
           }
-        } else if (((a[N--] = u[L--]), H++, (q = 0), --_ === 1)) {
+        } else if (((a[N--] = u[L--]), W++, (q = 0), --_ === 1)) {
           Z = !0
           break
         }
-      while ((q | H) < G)
+      while ((q | W) < G)
       if (Z) break
       do {
         if (((q = A - gallopRight(u[L], a, b, A, A - 1, r)), q !== 0)) {
@@ -69996,8 +70047,8 @@ function TimSort(a, r) {
           Z = !0
           break
         }
-        if (((H = _ - gallopLeft(a[I], u, 0, _, _ - 1, r)), H !== 0)) {
-          for (N -= H, L -= H, _ -= H, Q = N + 1, V = L + 1, R = 0; R < H; R++) a[Q + R] = u[V + R]
+        if (((W = _ - gallopLeft(a[I], u, 0, _, _ - 1, r)), W !== 0)) {
+          for (N -= W, L -= W, _ -= W, Q = N + 1, V = L + 1, R = 0; R < W; R++) a[Q + R] = u[V + R]
           if (_ <= 1) {
             Z = !0
             break
@@ -70008,7 +70059,7 @@ function TimSort(a, r) {
           break
         }
         G--
-      } while (q >= DEFAULT_MIN_GALLOPING || H >= DEFAULT_MIN_GALLOPING)
+      } while (q >= DEFAULT_MIN_GALLOPING || W >= DEFAULT_MIN_GALLOPING)
       if (Z) break
       G < 0 && (G = 0), (G += 2)
     }
@@ -70330,8 +70381,8 @@ function cubicRootAt(a, r, n, o, s, l) {
         q = Math.cos(Q),
         A = (-f - 2 * G * q) / (3 * u),
         R = (-f + G * (q + THREE_SQRT * Math.sin(Q))) / (3 * u),
-        H = (-f + G * (q - THREE_SQRT * Math.sin(Q))) / (3 * u)
-      A >= 0 && A <= 1 && (l[b++] = A), R >= 0 && R <= 1 && (l[b++] = R), H >= 0 && H <= 1 && (l[b++] = H)
+        W = (-f + G * (q - THREE_SQRT * Math.sin(Q))) / (3 * u)
+      A >= 0 && A <= 1 && (l[b++] = A), R >= 0 && R <= 1 && (l[b++] = R), W >= 0 && W <= 1 && (l[b++] = W)
     }
   }
   return b
@@ -71356,10 +71407,10 @@ var tmpRgba = [0, 0, 0, 0],
                 x: interpolateNumber$1(L.x, N.x, R),
                 y: interpolateNumber$1(L.y, N.y, R),
                 colorStops: map$1(L.colorStops, function (G, q) {
-                  var H = N.colorStops[q]
+                  var W = N.colorStops[q]
                   return {
-                    offset: interpolateNumber$1(G.offset, H.offset, R),
-                    color: rgba2String(interpolate1DArray([], G.color, H.color, R)),
+                    offset: interpolateNumber$1(G.offset, W.offset, R),
+                    color: rgba2String(interpolate1DArray([], G.color, W.color, R)),
                   }
                 }),
                 global: N.global,
@@ -72774,20 +72825,20 @@ function animateToShallow(a, r, n, o, s, l, u, f) {
     }
   if (
     (s.force ||
-      ((M = filter(M, function (W) {
-        return !isValueSame(o[W], n[W])
+      ((M = filter(M, function (H) {
+        return !isValueSame(o[H], n[H])
       })),
       (L = M.length)),
     L > 0 || (s.force && !u.length))
   ) {
     var q = void 0,
-      H = void 0,
+      W = void 0,
       Z = void 0
     if (f) {
-      ;(H = {}), $ && (q = {})
+      ;(W = {}), $ && (q = {})
       for (var N = 0; N < L; N++) {
         var R = M[N]
-        ;(H[R] = n[R]), $ ? (q[R] = o[R]) : (n[R] = o[R])
+        ;(W[R] = n[R]), $ ? (q[R] = o[R]) : (n[R] = o[R])
       }
     } else if ($) {
       Z = {}
@@ -72810,7 +72861,7 @@ function animateToShallow(a, r, n, o, s, l, u, f) {
       s.scope && (V.scope = s.scope),
       $ && q && V.whenWithKeys(0, q, M),
       Z && V.whenWithKeys(0, Z, M),
-      V.whenWithKeys(p == null ? 500 : p, f ? H : o, M).delay(v || 0),
+      V.whenWithKeys(p == null ? 500 : p, f ? W : o, M).delay(v || 0),
       a.addAnimator(V, r),
       u.push(V)
   }
@@ -74047,15 +74098,15 @@ function parseRichText(a, r) {
       var Q = I.tokens[V],
         G = (Q.styleName && r.rich[Q.styleName]) || {},
         q = (Q.textPadding = G.padding),
-        H = q ? q[1] + q[3] : 0,
+        W = q ? q[1] + q[3] : 0,
         Z = (Q.font = G.font || r.font)
       Q.contentHeight = getLineHeight(Z)
-      var W = retrieve2(G.height, Q.contentHeight)
+      var H = retrieve2(G.height, Q.contentHeight)
       if (
-        ((Q.innerHeight = W),
-        q && (W += q[0] + q[2]),
-        (Q.height = W),
-        (Q.lineHeight = retrieve3(G.lineHeight, r.lineHeight, W)),
+        ((Q.innerHeight = H),
+        q && (H += q[0] + q[2]),
+        (Q.height = H),
+        (Q.lineHeight = retrieve3(G.lineHeight, r.lineHeight, H)),
         (Q.align = (G && G.align) || r.align),
         (Q.verticalAlign = (G && G.verticalAlign) || 'middle'),
         M && s != null && g + Q.lineHeight > s)
@@ -74073,17 +74124,17 @@ function parseRichText(a, r) {
         if (Y) {
           var K = G.backgroundColor,
             J = K && K.image
-          J && ((J = findExistImage(J)), isImageReady(J) && (Q.width = Math.max(Q.width, (J.width * W) / J.height)))
+          J && ((J = findExistImage(J)), isImageReady(J) && (Q.width = Math.max(Q.width, (J.width * H) / J.height)))
         }
         var ee = A && o != null ? o - N : null
         ee != null && ee < Q.width
-          ? !Y || ee < H
+          ? !Y || ee < W
             ? ((Q.text = ''), (Q.width = Q.contentWidth = 0))
-            : ((Q.text = truncateText(Q.text, ee - H, Z, r.ellipsis, { minChar: r.truncateMinChar })),
+            : ((Q.text = truncateText(Q.text, ee - W, Z, r.ellipsis, { minChar: r.truncateMinChar })),
               (Q.width = Q.contentWidth = getWidth(Q.text, Z)))
           : (Q.contentWidth = getWidth(Q.text, Z))
       }
-      ;(Q.width += H), (N += Q.width), G && (L = Math.max(L, Q.lineHeight))
+      ;(Q.width += W), (N += Q.width), G && (L = Math.max(L, Q.lineHeight))
     }
     _(I, N, L)
   }
@@ -74774,17 +74825,17 @@ var PathProxy = (function () {
             }
             case CMD$4.A:
               var q = r[$++],
-                H = r[$++],
-                Z = r[$++],
                 W = r[$++],
+                Z = r[$++],
+                H = r[$++],
                 X = r[$++],
                 Y = r[$++],
                 K = Y + X
               ;($ += 1),
-                A && ((f = mathCos$3(X) * Z + q), (d = mathSin$3(X) * W + H)),
-                (M = mathMax$8(Z, W) * mathMin$8(PI2$7, Math.abs(Y))),
+                A && ((f = mathCos$3(X) * Z + q), (d = mathSin$3(X) * H + W)),
+                (M = mathMax$8(Z, H) * mathMin$8(PI2$7, Math.abs(Y))),
                 (l = mathCos$3(K) * Z + q),
-                (u = mathSin$3(K) * W + H)
+                (u = mathSin$3(K) * H + W)
               break
             case CMD$4.R: {
               ;(f = l = r[$++]), (d = u = r[$++])
@@ -74835,21 +74886,21 @@ var PathProxy = (function () {
               break
             case CMD$4.L: {
               ;(g = o[Q++]), ($ = o[Q++])
-              var H = mathAbs$2(g - p),
+              var W = mathAbs$2(g - p),
                 Z = mathAbs$2($ - v)
-              if (H > s || Z > l) {
+              if (W > s || Z > l) {
                 if (b) {
-                  var W = A[R++]
-                  if (_ + W > I) {
-                    var X = (I - _) / W
+                  var H = A[R++]
+                  if (_ + H > I) {
+                    var X = (I - _) / H
                     r.lineTo(p * (1 - X) + g * X, v * (1 - X) + $ * X)
                     break e
                   }
-                  _ += W
+                  _ += H
                 }
                 r.lineTo(g, $), (p = g), (v = $), (L = 0)
               } else {
-                var Y = H * H + Z * Z
+                var Y = W * W + Z * Z
                 Y > L && ((N = g), (V = $), (L = Y))
               }
               break
@@ -74862,15 +74913,15 @@ var PathProxy = (function () {
                 te = o[Q++],
                 oe = o[Q++]
               if (b) {
-                var W = A[R++]
-                if (_ + W > I) {
-                  var X = (I - _) / W
+                var H = A[R++]
+                if (_ + H > I) {
+                  var X = (I - _) / H
                   cubicSubdivide(p, K, ee, te, X, tmpOutX),
                     cubicSubdivide(v, J, re, oe, X, tmpOutY),
                     r.bezierCurveTo(tmpOutX[1], tmpOutY[1], tmpOutX[2], tmpOutY[2], tmpOutX[3], tmpOutY[3])
                   break e
                 }
-                _ += W
+                _ += H
               }
               r.bezierCurveTo(K, J, ee, re, te, oe), (p = te), (v = oe)
               break
@@ -74881,15 +74932,15 @@ var PathProxy = (function () {
                 ee = o[Q++],
                 re = o[Q++]
               if (b) {
-                var W = A[R++]
-                if (_ + W > I) {
-                  var X = (I - _) / W
+                var H = A[R++]
+                if (_ + H > I) {
+                  var X = (I - _) / H
                   quadraticSubdivide(p, K, ee, X, tmpOutX),
                     quadraticSubdivide(v, J, re, X, tmpOutY),
                     r.quadraticCurveTo(tmpOutX[1], tmpOutY[1], tmpOutX[2], tmpOutY[2])
                   break e
                 }
-                _ += W
+                _ += H
               }
               r.quadraticCurveTo(K, J, ee, re), (p = ee), (v = re)
               break
@@ -74908,8 +74959,8 @@ var PathProxy = (function () {
                 Oe = ue + fe,
                 ye = !1
               if (b) {
-                var W = A[R++]
-                _ + W > I && ((Oe = ue + (fe * (I - _)) / W), (ye = !0)), (_ += W)
+                var H = A[R++]
+                _ + H > I && ((Oe = ue + (fe * (I - _)) / H), (ye = !0)), (_ += H)
               }
               if ((pe && r.ellipse ? r.ellipse(ne, ae, se, le, ce, ue, Oe, he) : r.arc(ne, ae, de, ue, Oe, he), ye)) break e
               q && ((f = mathCos$3(ue) * se + ne), (d = mathSin$3(ue) * le + ae)),
@@ -74921,8 +74972,8 @@ var PathProxy = (function () {
               var xe = o[Q++],
                 De = o[Q++]
               if (b) {
-                var W = A[R++]
-                if (_ + W > I) {
+                var H = A[R++]
+                if (_ + H > I) {
                   var be = I - _
                   r.moveTo(g, $),
                     r.lineTo(g + mathMin$8(be, xe), $),
@@ -74934,19 +74985,19 @@ var PathProxy = (function () {
                     be > 0 && r.lineTo(g, $ + mathMax$8(De - be, 0))
                   break e
                 }
-                _ += W
+                _ += H
               }
               r.rect(g, $, xe, De)
               break
             case CMD$4.Z:
               if (b) {
-                var W = A[R++]
-                if (_ + W > I) {
-                  var X = (I - _) / W
+                var H = A[R++]
+                if (_ + H > I) {
+                  var X = (I - _) / H
                   r.lineTo(p * (1 - X) + f * X, v * (1 - X) + d * X)
                   break e
                 }
-                _ += W
+                _ += H
               }
               r.closePath(), (p = f), (v = d)
           }
@@ -75163,9 +75214,9 @@ function containPath(a, r, n, o, s) {
         break
       case CMD$3.R:
         ;(v = d = l[A++]), (g = p = l[A++])
-        var H = l[A++],
+        var W = l[A++],
           Z = l[A++]
-        if ((($ = v + H), (b = g + Z), n)) {
+        if ((($ = v + W), (b = g + Z), n)) {
           if (
             containStroke$4(v, g, $, g, r, o, s) ||
             containStroke$4($, g, $, b, r, o, s) ||
@@ -75815,11 +75866,11 @@ var Rect$3 = Rect$2,
         for (
           var G = 0,
             q = !1,
-            H = getFill(('fill' in n) ? n.fill : ((q = !0), A.fill)),
+            W = getFill(('fill' in n) ? n.fill : ((q = !0), A.fill)),
             Z = getStroke(
               ('stroke' in n) ? n.stroke : !d && (!A.autoStroke || q) ? ((G = DEFAULT_STROKE_LINE_WIDTH), A.stroke) : null
             ),
-            W = n.textShadowBlur > 0,
+            H = n.textShadowBlur > 0,
             X = n.width != null && (n.overflow === 'truncate' || n.overflow === 'break' || n.overflow === 'breakAll'),
             Y = u.calculatedLineHeight,
             K = 0;
@@ -75836,13 +75887,13 @@ var Rect$3 = Rect$2,
             (ee.textBaseline = 'middle'),
             (ee.opacity = n.opacity),
             (ee.strokeFirst = !0),
-            W &&
+            H &&
               ((ee.shadowBlur = n.textShadowBlur || 0),
               (ee.shadowColor = n.textShadowColor || 'transparent'),
               (ee.shadowOffsetX = n.textShadowOffsetX || 0),
               (ee.shadowOffsetY = n.textShadowOffsetY || 0)),
             (ee.stroke = Z),
-            (ee.fill = H),
+            (ee.fill = W),
             Z && ((ee.lineWidth = n.lineWidth || G), (ee.lineDash = n.lineDash), (ee.lineDashOffset = n.lineDashOffset || 0)),
             (ee.font = o),
             setSeparateFont(ee, n),
@@ -75879,20 +75930,20 @@ var Rect$3 = Rect$2,
               Q = V.tokens,
               G = Q.length,
               q = V.lineHeight,
-              H = V.width,
+              W = V.width,
               Z = 0,
-              W = _,
+              H = _,
               X = I,
               Y = G - 1,
               K = void 0;
             Z < G && ((K = Q[Z]), !K.align || K.align === 'left');
 
           )
-            this._placeToken(K, n, q, R, W, 'left', L), (H -= K.width), (W += K.width), Z++
+            this._placeToken(K, n, q, R, H, 'left', L), (W -= K.width), (H += K.width), Z++
           for (; Y >= 0 && ((K = Q[Y]), K.align === 'right'); )
-            this._placeToken(K, n, q, R, X, 'right', L), (H -= K.width), (X -= K.width), Y--
-          for (W += (l - (W - _) - (I - X) - H) / 2; Z <= Y; )
-            (K = Q[Z]), this._placeToken(K, n, q, R, W + K.width / 2, 'center', L), (W += K.width), Z++
+            this._placeToken(K, n, q, R, X, 'right', L), (W -= K.width), (X -= K.width), Y--
+          for (H += (l - (H - _) - (I - X) - W) / 2; Z <= Y; )
+            (K = Q[Z]), this._placeToken(K, n, q, R, H + K.width / 2, 'center', L), (H += K.width), Z++
           R += q
         }
       }),
@@ -76591,9 +76642,9 @@ function createPathProxyFromString(a) {
         Q = void 0,
         G = void 0,
         q = n,
-        H = o,
+        W = o,
         Z = void 0,
-        W = void 0
+        H = void 0
       switch (g) {
         case 'l':
           ;(n += b[_++]), (o += b[_++]), ($ = f.L), r.addData($, n, o)
@@ -76632,40 +76683,40 @@ function createPathProxyFromString(a) {
           ;(R = n),
             (I = o),
             (Z = r.len()),
-            (W = r.data),
-            u === f.C && ((R += n - W[Z - 4]), (I += o - W[Z - 3])),
+            (H = r.data),
+            u === f.C && ((R += n - H[Z - 4]), (I += o - H[Z - 3])),
             ($ = f.C),
             (q = b[_++]),
-            (H = b[_++]),
+            (W = b[_++]),
             (n = b[_++]),
             (o = b[_++]),
-            r.addData($, R, I, q, H, n, o)
+            r.addData($, R, I, q, W, n, o)
           break
         case 's':
           ;(R = n),
             (I = o),
             (Z = r.len()),
-            (W = r.data),
-            u === f.C && ((R += n - W[Z - 4]), (I += o - W[Z - 3])),
+            (H = r.data),
+            u === f.C && ((R += n - H[Z - 4]), (I += o - H[Z - 3])),
             ($ = f.C),
             (q = n + b[_++]),
-            (H = o + b[_++]),
+            (W = o + b[_++]),
             (n += b[_++]),
             (o += b[_++]),
-            r.addData($, R, I, q, H, n, o)
+            r.addData($, R, I, q, W, n, o)
           break
         case 'Q':
-          ;(q = b[_++]), (H = b[_++]), (n = b[_++]), (o = b[_++]), ($ = f.Q), r.addData($, q, H, n, o)
+          ;(q = b[_++]), (W = b[_++]), (n = b[_++]), (o = b[_++]), ($ = f.Q), r.addData($, q, W, n, o)
           break
         case 'q':
-          ;(q = b[_++] + n), (H = b[_++] + o), (n += b[_++]), (o += b[_++]), ($ = f.Q), r.addData($, q, H, n, o)
+          ;(q = b[_++] + n), (W = b[_++] + o), (n += b[_++]), (o += b[_++]), ($ = f.Q), r.addData($, q, W, n, o)
           break
         case 'T':
           ;(R = n),
             (I = o),
             (Z = r.len()),
-            (W = r.data),
-            u === f.Q && ((R += n - W[Z - 4]), (I += o - W[Z - 3])),
+            (H = r.data),
+            u === f.Q && ((R += n - H[Z - 4]), (I += o - H[Z - 3])),
             (n = b[_++]),
             (o = b[_++]),
             ($ = f.Q),
@@ -76675,8 +76726,8 @@ function createPathProxyFromString(a) {
           ;(R = n),
             (I = o),
             (Z = r.len()),
-            (W = r.data),
-            u === f.Q && ((R += n - W[Z - 4]), (I += o - W[Z - 3])),
+            (H = r.data),
+            u === f.Q && ((R += n - H[Z - 4]), (I += o - H[Z - 3])),
             (n += b[_++]),
             (o += b[_++]),
             ($ = f.Q),
@@ -76689,11 +76740,11 @@ function createPathProxyFromString(a) {
             (Q = b[_++]),
             (G = b[_++]),
             (q = n),
-            (H = o),
+            (W = o),
             (n = b[_++]),
             (o = b[_++]),
             ($ = f.A),
-            processArc(q, H, n, o, Q, G, L, N, V, $, r)
+            processArc(q, W, n, o, Q, G, L, N, V, $, r)
           break
         case 'a':
           ;(L = b[_++]),
@@ -76702,11 +76753,11 @@ function createPathProxyFromString(a) {
             (Q = b[_++]),
             (G = b[_++]),
             (q = n),
-            (H = o),
+            (W = o),
             (n += b[_++]),
             (o += b[_++]),
             ($ = f.A),
-            processArc(q, H, n, o, Q, G, L, N, V, $, r)
+            processArc(q, W, n, o, Q, G, L, N, V, $, r)
           break
       }
     }
@@ -76892,16 +76943,16 @@ function computeCornerTangents(a, r, n, o, s, l, u) {
     Q = $ * M - A * b,
     G = (L < 0 ? -1 : 1) * mathSqrt(mathMax$7(0, V * V * N - Q * Q)),
     q = (Q * L - I * G) / N,
-    H = (-Q * I - L * G) / N,
+    W = (-Q * I - L * G) / N,
     Z = (Q * L + I * G) / N,
-    W = (-Q * I + L * G) / N,
+    H = (-Q * I + L * G) / N,
     X = q - _,
-    Y = H - R,
+    Y = W - R,
     K = Z - _,
-    J = W - R
+    J = H - R
   return (
-    X * X + Y * Y > K * K + J * J && ((q = Z), (H = W)),
-    { cx: q, cy: H, x0: -v, y0: -g, x1: q * (s / V - 1), y1: H * (s / V - 1) }
+    X * X + Y * Y > K * K + J * J && ((q = Z), (W = H)),
+    { cx: q, cy: W, x0: -v, y0: -g, x1: q * (s / V - 1), y1: W * (s / V - 1) }
   )
 }
 function normalizeCornerRadius(a) {
@@ -76948,9 +76999,9 @@ function buildPath$1(a, r) {
           Q = void 0,
           G = void 0,
           q = void 0,
-          H = void 0,
-          Z = void 0,
           W = void 0,
+          Z = void 0,
+          H = void 0,
           X = void 0,
           Y = void 0,
           K = void 0,
@@ -76968,33 +77019,33 @@ function buildPath$1(a, r) {
             (N = mathMin$7(ae, I)),
             (V = mathMin$7(ae, M)),
             (Q = mathMin$7(ae, _)),
-            (H = G = mathMax$7(L, N)),
+            (W = G = mathMax$7(L, N)),
             (Z = q = mathMax$7(V, Q)),
             (G > e || q > e) &&
-              ((W = o * mathCos$1(p)), (X = o * mathSin$1(p)), (Y = s * mathCos$1(d)), (K = s * mathSin$1(d)), b < PI$6))
+              ((H = o * mathCos$1(p)), (X = o * mathSin$1(p)), (Y = s * mathCos$1(d)), (K = s * mathSin$1(d)), b < PI$6))
           ) {
-            var se = intersect(J, ee, Y, K, W, X, re, te)
+            var se = intersect(J, ee, Y, K, H, X, re, te)
             if (se) {
               var le = J - se[0],
                 ue = ee - se[1],
-                fe = W - se[0],
+                fe = H - se[0],
                 ce = X - se[1],
                 he =
                   1 / mathSin$1(mathACos((le * fe + ue * ce) / (mathSqrt(le * le + ue * ue) * mathSqrt(fe * fe + ce * ce))) / 2),
                 de = mathSqrt(se[0] * se[0] + se[1] * se[1])
-              ;(H = mathMin$7(G, (o - de) / (he + 1))), (Z = mathMin$7(q, (s - de) / (he - 1)))
+              ;(W = mathMin$7(G, (o - de) / (he + 1))), (Z = mathMin$7(q, (s - de) / (he - 1)))
             }
           }
         }
         if (!oe) a.moveTo(v + J, g + ee)
-        else if (H > e) {
-          var pe = mathMin$7(R, H),
-            Oe = mathMin$7(I, H),
+        else if (W > e) {
+          var pe = mathMin$7(R, W),
+            Oe = mathMin$7(I, W),
             ye = computeCornerTangents(Y, K, J, ee, o, pe, $),
-            xe = computeCornerTangents(W, X, re, te, o, Oe, $)
+            xe = computeCornerTangents(H, X, re, te, o, Oe, $)
           a.moveTo(v + ye.cx + ye.x0, g + ye.cy + ye.y0),
-            H < G && pe === Oe
-              ? a.arc(v + ye.cx, g + ye.cy, H, mathATan2(ye.y0, ye.x0), mathATan2(xe.y0, xe.x0), !$)
+            W < G && pe === Oe
+              ? a.arc(v + ye.cx, g + ye.cy, W, mathATan2(ye.y0, ye.x0), mathATan2(xe.y0, xe.x0), !$)
               : (pe > 0 && a.arc(v + ye.cx, g + ye.cy, pe, mathATan2(ye.y0, ye.x0), mathATan2(ye.y1, ye.x1), !$),
                 a.arc(v, g, o, mathATan2(ye.cy + ye.y1, ye.cx + ye.x1), mathATan2(xe.cy + xe.y1, xe.cx + xe.x1), !$),
                 Oe > 0 && a.arc(v + xe.cx, g + xe.cy, Oe, mathATan2(xe.y1, xe.x1), mathATan2(xe.y0, xe.x0), !$))
@@ -77003,7 +77054,7 @@ function buildPath$1(a, r) {
         else if (Z > e) {
           var pe = mathMin$7(M, Z),
             Oe = mathMin$7(_, Z),
-            ye = computeCornerTangents(re, te, W, X, s, -Oe, $),
+            ye = computeCornerTangents(re, te, H, X, s, -Oe, $),
             xe = computeCornerTangents(J, ee, Y, K, s, -pe, $)
           a.lineTo(v + ye.cx + ye.x0, g + ye.cy + ye.y0),
             Z < q && pe === Oe
@@ -79531,16 +79582,16 @@ var reCreateSeriesIndices,
               if (!G) Q && (Q.mergeOption({}, this), Q.optionUpdated({}, !1))
               else {
                 var q = g === 'series',
-                  H = ComponentModel$1.getClass(g, N.keyInfo.subType, !q)
-                if (!H) return
+                  W = ComponentModel$1.getClass(g, N.keyInfo.subType, !q)
+                if (!W) return
                 if (g === 'tooltip') {
                   if (L) return
                   L = !0
                 }
-                if (Q && Q.constructor === H) (Q.name = N.keyInfo.name), Q.mergeOption(G, this), Q.optionUpdated(G, !1)
+                if (Q && Q.constructor === W) (Q.name = N.keyInfo.name), Q.mergeOption(G, this), Q.optionUpdated(G, !1)
                 else {
                   var Z = extend({ componentIndex: V }, N.keyInfo)
-                  ;(Q = new H(G, this, this, Z)),
+                  ;(Q = new W(G, this, this, Z)),
                     extend(Q, Z),
                     N.brandNew && (Q.__requireNewView = !0),
                     Q.init(G, this, this),
@@ -81386,8 +81437,8 @@ var DataStore = (function () {
             }
           else
             for (var R = 0; R < u; R++) {
-              for (var q = !0, G = n.getRawIndex(R), H = 0; H < l; H++) {
-                var Z = s[H],
+              for (var q = !0, G = n.getRawIndex(R), W = 0; W < l; W++) {
+                var Z = s[W],
                   I = b[Z][G]
                 ;(I < r[Z][0] || I > r[Z][1]) && (q = !1)
               }
@@ -81444,18 +81495,18 @@ var DataStore = (function () {
           var Q = A,
             G = Math.min(A + d, u),
             q = A - 1,
-            H = l[p]
+            W = l[p]
           ;(v = -1), ($ = Q)
-          for (var Z = -1, W = 0, L = Q; L < G; L++) {
+          for (var Z = -1, H = 0, L = Q; L < G; L++) {
             var N = this.getRawIndex(L),
               V = l[N]
             if (isNaN(V)) {
-              W++, Z < 0 && (Z = N)
+              H++, Z < 0 && (Z = N)
               continue
             }
-            ;(g = Math.abs((q - R) * (V - H) - (q - L) * (I - H))), g > v && ((v = g), ($ = N))
+            ;(g = Math.abs((q - R) * (V - W) - (q - L) * (I - W))), g > v && ((v = g), ($ = N))
           }
-          W > 0 && W < G - Q && ((b[f++] = Math.min(Z, $)), ($ = Math.max(Z, $))), (b[f++] = $), (p = $)
+          H > 0 && H < G - Q && ((b[f++] = Math.min(Z, $)), ($ = Math.max(Z, $))), (b[f++] = $), (p = $)
         }
         return (b[f++] = this.getRawIndex(u - 1)), (o._count = f), (o._indices = b), (o.getRawIndex = this._getRawIdx), o
       }),
@@ -83559,8 +83610,8 @@ function brushPath(a, r, n, o) {
   }
   var G = r.getGlobalScale()
   v.setScale(G[0], G[1], r.segmentIgnoreThreshold)
-  var q, H
-  a.setLineDash && n.lineDash && ((s = getLineDash(r)), (q = s[0]), (H = s[1]))
+  var q, W
+  a.setLineDash && n.lineDash && ((s = getLineDash(r)), (q = s[0]), (W = s[1]))
   var Z = !0
   ;(p || g & SHAPE_CHANGED_BIT) &&
     (v.setDPR(a.dpr),
@@ -83570,7 +83621,7 @@ function brushPath(a, r, n, o) {
     v.toStatic(),
     r.pathUpdated()),
     Z && v.rebuildPath(a, d ? f : 1),
-    q && (a.setLineDash(q), (a.lineDashOffset = H)),
+    q && (a.setLineDash(q), (a.lineDashOffset = W)),
     o || (n.strokeFirst ? (l && doStrokePath(a, n), u && doFillPath(a, n)) : (u && doFillPath(a, n), l && doStrokePath(a, n))),
     q && a.setLineDash([])
 }
@@ -83856,7 +83907,7 @@ function createOrUpdatePatternFromDecal(a, r) {
       N = getLineBlockLengthY(R),
       V = !s && platformApi.createCanvas(),
       Q = s && { tag: 'g', attrs: {}, key: 'dcl', children: [] },
-      G = H(),
+      G = W(),
       q
     V && ((V.width = G.width * n), (V.height = G.height * n), (q = V.getContext('2d'))),
       Z(),
@@ -83865,19 +83916,19 @@ function createOrUpdatePatternFromDecal(a, r) {
       (p.svgElement = Q),
       (p.svgWidth = G.width),
       (p.svgHeight = G.height)
-    function H() {
-      for (var W = 1, X = 0, Y = L.length; X < Y; ++X) W = getLeastCommonMultiple(W, L[X])
+    function W() {
+      for (var H = 1, X = 0, Y = L.length; X < Y; ++X) H = getLeastCommonMultiple(H, L[X])
       for (var K = 1, X = 0, Y = I.length; X < Y; ++X) K = getLeastCommonMultiple(K, I[X].length)
-      W *= K
+      H *= K
       var J = N * L.length * I.length
-      return { width: Math.max(1, Math.min(W, u.maxTileWidth)), height: Math.max(1, Math.min(J, u.maxTileHeight)) }
+      return { width: Math.max(1, Math.min(H, u.maxTileWidth)), height: Math.max(1, Math.min(J, u.maxTileHeight)) }
     }
     function Z() {
       q &&
         (q.clearRect(0, 0, V.width, V.height),
         u.backgroundColor && ((q.fillStyle = u.backgroundColor), q.fillRect(0, 0, V.width, V.height)))
-      for (var W = 0, X = 0; X < R.length; ++X) W += R[X]
-      if (W <= 0) return
+      for (var H = 0, X = 0; X < R.length; ++X) H += R[X]
+      if (H <= 0) return
       for (var Y = -N, K = 0, J = 0, ee = 0; Y < G.height; ) {
         if (K % 2 === 0) {
           for (var re = (J / 2) % I.length, te = 0, oe = 0, ne = 0; te < G.width * 2; ) {
@@ -84618,17 +84669,17 @@ var prepare,
               var G = Q.__requireNewView
               Q.__requireNewView = !1
               var q = '_ec_' + Q.id + '_' + Q.type,
-                H = !G && _[q]
-              if (!H) {
+                W = !G && _[q]
+              if (!W) {
                 var Z = parseClassType(Q.type),
-                  W = $ ? ComponentView$1.getClass(Z.main, Z.sub) : ChartView$1.getClass(Z.sub)
-                ;(H = new W()), H.init(b, I), (_[q] = H), M.push(H), R.add(H.group)
+                  H = $ ? ComponentView$1.getClass(Z.main, Z.sub) : ChartView$1.getClass(Z.sub)
+                ;(W = new H()), W.init(b, I), (_[q] = W), M.push(W), R.add(W.group)
               }
-              ;(Q.__viewId = H.__id = q),
-                (H.__alive = !0),
-                (H.__model = Q),
-                (H.group.__ecComponentInfo = { mainType: Q.mainType, index: Q.componentIndex }),
-                !$ && A.prepareView(H, Q, b, I)
+              ;(Q.__viewId = W.__id = q),
+                (W.__alive = !0),
+                (W.__model = Q),
+                (W.group.__ecComponentInfo = { mainType: Q.mainType, index: Q.componentIndex }),
+                !$ && A.prepareView(W, Q, b, I)
             }
             for (var L = 0; L < M.length; ) {
               var V = M[L]
@@ -84674,15 +84725,15 @@ var prepare,
                             blurSeriesFromHighlightPayload(Q, b, g._api)
                         else {
                           var q = findComponentHighDownDispatchers(Q.mainType, Q.componentIndex, b.name, g._api),
-                            H = q.focusSelf,
+                            W = q.focusSelf,
                             Z = q.dispatchers
                           b.type === HIGHLIGHT_ACTION_TYPE &&
-                            H &&
+                            W &&
                             !b.notBlur &&
                             blurComponent(Q.mainType, Q.componentIndex, g._api),
                             Z &&
-                              each$f(Z, function (W) {
-                                b.type === HIGHLIGHT_ACTION_TYPE ? enterEmphasis(W) : leaveEmphasis(W)
+                              each$f(Z, function (H) {
+                                b.type === HIGHLIGHT_ACTION_TYPE ? enterEmphasis(H) : leaveEmphasis(H)
                               })
                         }
                       else
@@ -84839,13 +84890,13 @@ var prepare,
                 return (K = defaults(extend({}, K), g)), (K.batch = null), K
               })))
             var q = [],
-              H,
+              W,
               Z = isSelectChangePayload(g),
-              W = isHighDownPayload(g)
+              H = isHighDownPayload(g)
             if (
-              (W && allLeaveBlur(this._api),
+              (H && allLeaveBlur(this._api),
               each$f(Q, function (K) {
-                if (((H = R.action(K, b._model, b._api)), (H = H || extend({}, K)), (H.type = I.event || H.type), q.push(H), W)) {
+                if (((W = R.action(K, b._model, b._api)), (W = W || extend({}, K)), (W.type = I.event || W.type), q.push(W), H)) {
                   var J = preParseFinder(g),
                     ee = J.queryOptionMap,
                     re = J.mainTypeSpecified,
@@ -84854,7 +84905,7 @@ var prepare,
                 } else
                   Z ? (updateDirectly(b, N, K, 'series'), markStatusToUpdate(b)) : V && updateDirectly(b, N, K, V.main, V.sub)
               }),
-              N !== 'none' && !W && !Z && !V)
+              N !== 'none' && !H && !Z && !V)
             )
               try {
                 this[PENDING_UPDATE]
@@ -84864,10 +84915,10 @@ var prepare,
                 throw ((this[IN_MAIN_PROCESS_KEY] = !1), K)
               }
             if (
-              (G ? (H = { type: I.event || M, escapeConnect: _, batch: q }) : (H = q[0]), (this[IN_MAIN_PROCESS_KEY] = !1), !$)
+              (G ? (W = { type: I.event || M, escapeConnect: _, batch: q }) : (W = q[0]), (this[IN_MAIN_PROCESS_KEY] = !1), !$)
             ) {
               var X = this._messageCenter
-              if ((X.trigger(H.type, H), Z)) {
+              if ((X.trigger(W.type, W), Z)) {
                 var Y = {
                   type: 'selectchanged',
                   escapeConnect: _,
@@ -86162,82 +86213,82 @@ function prepareSeriesDataSchema(a, r) {
     v = r.encodeDefine
   !v && r.encodeDefaulter && (v = r.encodeDefaulter(a, u))
   for (var g = createHashMap(v), $ = new CtorInt32Array$1(u), b = 0; b < $.length; b++) $[b] = -1
-  function A(H) {
-    var Z = $[H]
+  function A(W) {
+    var Z = $[W]
     if (Z < 0) {
-      var W = o[H],
-        X = isObject$3(W) ? W : { name: W },
+      var H = o[W],
+        X = isObject$3(H) ? H : { name: H },
         Y = new SeriesDimensionDefine$1(),
         K = X.name
       K != null && p.get(K) != null && (Y.name = Y.displayName = K),
         X.type != null && (Y.type = X.type),
         X.displayName != null && (Y.displayName = X.displayName)
       var J = l.length
-      return ($[H] = J), (Y.storeDimIndex = H), l.push(Y), Y
+      return ($[W] = J), (Y.storeDimIndex = W), l.push(Y), Y
     }
     return l[Z]
   }
   if (!f) for (var b = 0; b < u; b++) A(b)
-  g.each(function (H, Z) {
-    var W = normalizeToArray(H).slice()
-    if (W.length === 1 && !isString(W[0]) && W[0] < 0) {
+  g.each(function (W, Z) {
+    var H = normalizeToArray(W).slice()
+    if (H.length === 1 && !isString(H[0]) && H[0] < 0) {
       g.set(Z, !1)
       return
     }
     var X = g.set(Z, [])
-    each$f(W, function (Y, K) {
+    each$f(H, function (Y, K) {
       var J = isString(Y) ? p.get(Y) : Y
       J != null && J < u && ((X[K] = J), _(A(J), Z, K))
     })
   })
   var M = 0
-  each$f(n, function (H) {
-    var Z, W, X, Y
-    if (isString(H)) (Z = H), (Y = {})
+  each$f(n, function (W) {
+    var Z, H, X, Y
+    if (isString(W)) (Z = W), (Y = {})
     else {
-      ;(Y = H), (Z = Y.name)
+      ;(Y = W), (Z = Y.name)
       var K = Y.ordinalMeta
       ;(Y.ordinalMeta = null),
         (Y = extend({}, Y)),
         (Y.ordinalMeta = K),
-        (W = Y.dimsDef),
+        (H = Y.dimsDef),
         (X = Y.otherDims),
         (Y.name = Y.coordDim = Y.coordDimIndex = Y.dimsDef = Y.otherDims = null)
     }
     var J = g.get(Z)
     if (J !== !1) {
       if (((J = normalizeToArray(J)), !J.length))
-        for (var ee = 0; ee < ((W && W.length) || 1); ee++) {
+        for (var ee = 0; ee < ((H && H.length) || 1); ee++) {
           for (; M < u && A(M).coordDim != null; ) M++
           M < u && J.push(M++)
         }
       each$f(J, function (re, te) {
         var oe = A(re)
-        if ((d && Y.type != null && (oe.type = Y.type), _(defaults(oe, Y), Z, te), oe.name == null && W)) {
-          var ne = W[te]
+        if ((d && Y.type != null && (oe.type = Y.type), _(defaults(oe, Y), Z, te), oe.name == null && H)) {
+          var ne = H[te]
           !isObject$3(ne) && (ne = { name: ne }), (oe.name = oe.displayName = ne.name), (oe.defaultTooltip = ne.defaultTooltip)
         }
         X && defaults(oe.otherDims, X)
       })
     }
   })
-  function _(H, Z, W) {
-    VISUAL_DIMENSIONS.get(Z) != null ? (H.otherDims[Z] = W) : ((H.coordDim = Z), (H.coordDimIndex = W), s.set(Z, !0))
+  function _(W, Z, H) {
+    VISUAL_DIMENSIONS.get(Z) != null ? (W.otherDims[Z] = H) : ((W.coordDim = Z), (W.coordDimIndex = H), s.set(Z, !0))
   }
   var R = r.generateCoord,
     I = r.generateCoordCount,
     L = I != null
   I = R ? I || 1 : 0
   var N = R || 'value'
-  function V(H) {
-    H.name == null && (H.name = H.coordDim)
+  function V(W) {
+    W.name == null && (W.name = W.coordDim)
   }
   if (f)
-    each$f(l, function (H) {
-      V(H)
+    each$f(l, function (W) {
+      V(W)
     }),
-      l.sort(function (H, Z) {
-        return H.storeDimIndex - Z.storeDimIndex
+      l.sort(function (W, Z) {
+        return W.storeDimIndex - Z.storeDimIndex
       })
   else
     for (var Q = 0; Q < u; Q++) {
@@ -87006,19 +87057,19 @@ function createProgressiveLayout(a) {
                 Q = A && createFloat32Array(V * 3),
                 G = A && d && createFloat32Array(V * 3),
                 q = A && createFloat32Array(V),
-                H = o.master.getRect(),
-                Z = $ ? H.width : H.height,
-                W,
+                W = o.master.getRect(),
+                Z = $ ? W.width : W.height,
+                H,
                 X = N.getStore(),
                 Y = 0;
-              (W = L.next()) != null;
+              (H = L.next()) != null;
 
             ) {
-              var K = X.get(g ? _ : u, W),
-                J = X.get(f, W),
+              var K = X.get(g ? _ : u, H),
+                J = X.get(f, H),
                 ee = b,
                 re = void 0
-              g && (re = +K - X.get(u, W))
+              g && (re = +K - X.get(u, H))
               var te = void 0,
                 oe = void 0,
                 ne = void 0,
@@ -87042,9 +87093,9 @@ function createProgressiveLayout(a) {
                 ? ((Q[Y] = te),
                   (Q[Y + 1] = oe),
                   (Q[Y + 2] = $ ? ne : ae),
-                  G && ((G[Y] = $ ? H.x : te), (G[Y + 1] = $ ? oe : H.y), (G[Y + 2] = Z)),
-                  (q[W] = W))
-                : N.setItemLayout(W, { x: te, y: oe, width: ne, height: ae }),
+                  G && ((G[Y] = $ ? W.x : te), (G[Y + 1] = $ ? oe : W.y), (G[Y + 2] = Z)),
+                  (q[H] = H))
+                : N.setItemLayout(H, { x: te, y: oe, width: ne, height: ae }),
                 (Y += 3)
             }
             A && N.setLayout({ largePoints: Q, largeDataIndices: q, largeBackgroundPoints: G, valueAxisHorizontal: $ })
@@ -87232,19 +87283,19 @@ function getIntervalTicks(a, r, n, o) {
   var s = 1e4,
     l = timeUnits,
     u = 0
-  function f(Z, W, X, Y, K, J, ee) {
-    for (var re = new Date(W), te = W, oe = re[Y](); te < X && te <= o[1]; )
+  function f(Z, H, X, Y, K, J, ee) {
+    for (var re = new Date(H), te = H, oe = re[Y](); te < X && te <= o[1]; )
       ee.push({ value: te }), (oe += Z), re[K](oe), (te = re.getTime())
     ee.push({ value: te, notAdd: !0 })
   }
-  function d(Z, W, X) {
+  function d(Z, H, X) {
     var Y = [],
-      K = !W.length
+      K = !H.length
     if (!isUnitValueSame(getPrimaryTimeUnit(Z), o[0], o[1], n)) {
-      K && (W = [{ value: getFirstTimestampOfUnit(new Date(o[0]), Z, n) }, { value: o[1] }])
-      for (var J = 0; J < W.length - 1; J++) {
-        var ee = W[J].value,
-          re = W[J + 1].value
+      K && (H = [{ value: getFirstTimestampOfUnit(new Date(o[0]), Z, n) }, { value: o[1] }])
+      for (var J = 0; J < H.length - 1; J++) {
+        var ee = H[J].value,
+          re = H[J + 1].value
         if (ee !== re) {
           var te = void 0,
             oe = void 0,
@@ -87294,8 +87345,8 @@ function getIntervalTicks(a, r, n, o) {
       if (A !== M) {
         if (v.length) {
           ;($ = g),
-            v.sort(function (Z, W) {
-              return Z.value - W.value
+            v.sort(function (Z, H) {
+              return Z.value - H.value
             })
           for (var _ = [], R = 0; R < v.length; ++R) {
             var I = v[R].value
@@ -87311,8 +87362,8 @@ function getIntervalTicks(a, r, n, o) {
   for (
     var N = filter(
         map$1(p, function (Z) {
-          return filter(Z, function (W) {
-            return W.value >= o[0] && W.value <= o[1] && !W.notAdd
+          return filter(Z, function (H) {
+            return H.value >= o[0] && H.value <= o[1] && !H.notAdd
           })
         }),
         function (Z) {
@@ -87326,11 +87377,11 @@ function getIntervalTicks(a, r, n, o) {
     ++b
   )
     for (var G = N[b], q = 0; q < G.length; ++q) V.push({ value: G[q].value, level: Q - b })
-  V.sort(function (Z, W) {
-    return Z.value - W.value
+  V.sort(function (Z, H) {
+    return Z.value - H.value
   })
-  for (var H = [], b = 0; b < V.length; ++b) (b === 0 || V[b].value !== V[b - 1].value) && H.push(V[b])
-  return H
+  for (var W = [], b = 0; b < V.length; ++b) (b === 0 || V[b].value !== V[b - 1].value) && W.push(V[b])
+  return W
 }
 Scale$1.registerClass(TimeScale)
 var TimeScale$1 = TimeScale,
@@ -88330,8 +88381,8 @@ function nearestPointOnPath(a, r, n) {
       case CMD$1.R:
         ;(l = o = v[b++]), (u = s = v[b++])
         var q = v[b++],
-          H = v[b++]
-        M = projectPointToRect(l, u, q, H, g, $, tmpPt)
+          W = v[b++]
+        M = projectPointToRect(l, u, q, W, g, $, tmpPt)
         break
       case CMD$1.Z:
         ;(M = projectPointToLine(o, s, l, u, g, $, tmpPt, !0)), (o = l), (s = u)
@@ -88535,8 +88586,8 @@ function prepareLayoutList(a) {
 function shiftLayout(a, r, n, o, s, l) {
   var u = a.length
   if (u < 2) return
-  a.sort(function (q, H) {
-    return q.rect[r] - H.rect[r]
+  a.sort(function (q, W) {
+    return q.rect[r] - W.rect[r]
   })
   for (var f = 0, d, p = !1, v = 0, g = 0; g < u; g++) {
     var $ = a[g],
@@ -88554,32 +88605,32 @@ function shiftLayout(a, r, n, o, s, l) {
   function L() {
     ;(R = M.rect[r] - o), (I = s - _.rect[r] - _.rect[n])
   }
-  function N(q, H, Z) {
+  function N(q, W, Z) {
     if (q < 0) {
-      var W = Math.min(H, -q)
-      if (W > 0) {
-        V(W * Z, 0, u)
-        var X = W + q
+      var H = Math.min(W, -q)
+      if (H > 0) {
+        V(H * Z, 0, u)
+        var X = H + q
         X < 0 && Q(-X * Z, 1)
       } else Q(-q * Z, 1)
     }
   }
-  function V(q, H, Z) {
+  function V(q, W, Z) {
     q !== 0 && (p = !0)
-    for (var W = H; W < Z; W++) {
-      var X = a[W],
+    for (var H = W; H < Z; H++) {
+      var X = a[H],
         Y = X.rect
       ;(Y[r] += q), (X.label[r] += q)
     }
   }
-  function Q(q, H) {
-    for (var Z = [], W = 0, X = 1; X < u; X++) {
+  function Q(q, W) {
+    for (var Z = [], H = 0, X = 1; X < u; X++) {
       var Y = a[X - 1].rect,
         K = Math.max(a[X].rect[r] - Y[r] - Y[n], 0)
-      Z.push(K), (W += K)
+      Z.push(K), (H += K)
     }
-    if (!!W) {
-      var J = Math.min(Math.abs(q) / W, H)
+    if (!!H) {
+      var J = Math.min(Math.abs(q) / H, W)
       if (q > 0)
         for (var X = 0; X < u - 1; X++) {
           var ee = Z[X] * J
@@ -88593,10 +88644,10 @@ function shiftLayout(a, r, n, o, s, l) {
     }
   }
   function G(q) {
-    var H = q < 0 ? -1 : 1
+    var W = q < 0 ? -1 : 1
     q = Math.abs(q)
-    for (var Z = Math.ceil(q / (u - 1)), W = 0; W < u - 1; W++)
-      if ((H > 0 ? V(Z, 0, W + 1) : V(-Z, u - W - 1, u), (q -= Z), q <= 0)) return
+    for (var Z = Math.ceil(q / (u - 1)), H = 0; H < u - 1; H++)
+      if ((W > 0 ? V(Z, 0, H + 1) : V(-Z, u - H - 1, u), (q -= Z), q <= 0)) return
   }
   return p
 }
@@ -89288,7 +89339,7 @@ function createCSSAnimation(a, r, n, o) {
       Q = {},
       G = {},
       q = 'animation-timing-function'
-    function H(de, pe, Oe) {
+    function W(de, pe, Oe) {
       for (var ye = de.getTracks(), xe = de.getMaxTime(), De = 0; De < ye.length; De++) {
         var be = ye[De]
         if (be.needsAnimate()) {
@@ -89306,9 +89357,9 @@ function createCSSAnimation(a, r, n, o) {
       }
     }
     for (var Z = 0; Z < N; Z++) {
-      var W = L[Z],
-        X = W.targetName
-      X ? X === 'shape' && H(W, Q) : !o && H(W, V)
+      var H = L[Z],
+        X = H.targetName
+      X ? X === 'shape' && W(H, Q) : !o && W(H, V)
     }
     for (var Y in V) {
       var K = {}
@@ -89336,10 +89387,10 @@ function createCSSAnimation(a, r, n, o) {
     if (!te) for (var Y in G) delete G[Y].d
     if (!o)
       for (var Z = 0; Z < N; Z++) {
-        var W = L[Z],
-          X = W.targetName
+        var H = L[Z],
+          X = H.targetName
         X === 'style' &&
-          H(W, G, function (ye) {
+          W(H, G, function (ye) {
             return ANIMATE_STYLE_MAP[ye]
           })
       }
@@ -89646,11 +89697,11 @@ function setPattern(a, r, n, o) {
       var _ = 'Image width/height must been given explictly in svg-ssr renderer.'
       assert($, _), assert(b, _)
     } else if ($ == null || b == null) {
-      var R = function (Z, W) {
+      var R = function (Z, H) {
           if (Z) {
             var X = Z.elm,
-              Y = $ || W.width,
-              K = b || W.height
+              Y = $ || H.width,
+              K = b || H.height
             Z.tag === 'pattern' && (p ? ((K = 1), (Y /= l.width)) : v && ((Y = 1), (K /= l.height))),
               (Z.attrs.width = Y),
               (Z.attrs.height = K),
@@ -89680,9 +89731,9 @@ function setPattern(a, r, n, o) {
     var Q = createVNode('pattern', '', u, [g]),
       G = vNodeToString(Q),
       q = o.patternCache,
-      H = q[G]
-    H || ((H = o.zrId + '-p' + o.patternIdx++), (q[G] = H), (u.id = H), (Q = o.defs[H] = createVNode('pattern', H, u, [g]))),
-      (r[n] = getIdURL(H))
+      W = q[G]
+    W || ((W = o.zrId + '-p' + o.patternIdx++), (q[G] = W), (u.id = W), (Q = o.defs[W] = createVNode('pattern', W, u, [g]))),
+      (r[n] = getIdURL(W))
   }
 }
 function setClipPath(a, r, n) {
@@ -90137,15 +90188,15 @@ var Layer = (function (a) {
               for (var N = !1, V = 1 / 0, Q = 0, G = 0; G < u.length; ++G) {
                 var q = u[G]
                 if (q.intersect(I)) {
-                  var H = new BoundingRect$1(0, 0, 0, 0)
-                  H.copy(q), H.union(I), (u[G] = H), (N = !0)
+                  var W = new BoundingRect$1(0, 0, 0, 0)
+                  W.copy(q), W.union(I), (u[G] = W), (N = !0)
                   break
                 } else if (d) {
                   p.copy(I), p.union(q)
                   var Z = I.width * I.height,
-                    W = q.width * q.height,
+                    H = q.width * q.height,
                     X = p.width * p.height,
-                    Y = X - Z - W
+                    Y = X - Z - H
                   Y < V && ((V = Y), (Q = G))
                 }
               }
@@ -90411,7 +90462,7 @@ var CanvasPainter = (function () {
               }
               L === -1 && (console.error('For some unknown reason. drawIndex is -1'), (L = _.__startIndex))
               var q,
-                H = function (Y) {
+                W = function (Y) {
                   var K = { inHover: !1, allClipped: !1, prevEl: null, viewWidth: s._width, viewHeight: s._height }
                   for (q = L; q < _.__endIndex; q++) {
                     var J = r[q]
@@ -90425,11 +90476,11 @@ var CanvasPainter = (function () {
               if (I)
                 if (I.length === 0) q = _.__endIndex
                 else
-                  for (var Z = b.dpr, W = 0; W < I.length; ++W) {
-                    var X = I[W]
-                    R.save(), R.beginPath(), R.rect(X.x * Z, X.y * Z, X.width * Z, X.height * Z), R.clip(), H(X), R.restore()
+                  for (var Z = b.dpr, H = 0; H < I.length; ++H) {
+                    var X = I[H]
+                    R.save(), R.beginPath(), R.rect(X.x * Z, X.y * Z, X.width * Z, X.height * Z), R.clip(), W(X), R.restore()
                   }
-              else R.save(), H(), R.restore()
+              else R.save(), W(), R.restore()
               ;(_.__drawIndex = q), _.__drawIndex < _.__endIndex && (v = !1)
             },
             b = this,
@@ -90853,13 +90904,13 @@ var Symbol$1 = (function (a) {
           (f.style.decal = null),
           f.setColor(G, u && u.symbolInnerColor),
           (f.style.strokeNoScale = !0)
-      var H = n.getItemVisual(o, 'liftZ'),
+      var W = n.getItemVisual(o, 'liftZ'),
         Z = this._z2
-      H != null ? Z == null && ((this._z2 = f.z2), (f.z2 += H)) : Z != null && ((f.z2 = Z), (this._z2 = null))
-      var W = u && u.useNameLabel
+      W != null ? Z == null && ((this._z2 = f.z2), (f.z2 += W)) : Z != null && ((f.z2 = Z), (this._z2 = null))
+      var H = u && u.useNameLabel
       setLabelStyle(f, M, { labelFetcher: d, labelDataIndex: o, defaultText: X, inheritColor: G, defaultOpacity: Q.opacity })
       function X(J) {
-        return W ? n.getName(J) : getDefaultLabel(n, J)
+        return H ? n.getName(J) : getDefaultLabel(n, J)
       }
       ;(this._sizeX = s[0] / 2), (this._sizeY = s[1] / 2)
       var Y = f.ensureState('emphasis')
@@ -91121,12 +91172,12 @@ function lineAnimationDiff(a, r, n, o, s, l, u, f) {
       case '=':
         ;(Q = N.idx * 2), (G = N.idx1 * 2)
         var q = R[Q],
-          H = R[Q + 1],
+          W = R[Q + 1],
           Z = I[G],
-          W = I[G + 1]
-        ;(isNaN(q) || isNaN(H)) && ((q = Z), (H = W)),
-          p.push(q, H),
-          v.push(Z, W),
+          H = I[G + 1]
+        ;(isNaN(q) || isNaN(W)) && ((q = Z), (W = H)),
+          p.push(q, W),
+          v.push(Z, H),
           g.push(n[Q], n[Q + 1]),
           $.push(o[G], o[G + 1]),
           M.push(r.getRawIndex(N.idx1))
@@ -91211,14 +91262,14 @@ function drawSegment(a, r, n, o, s, l, u, f, d) {
             (N = I - v)
         var q = _ + 1
         if (d) for (; isPointNull$1(Q, G) && q < o; ) q++, (V += l), (Q = r[V * 2]), (G = r[V * 2 + 1])
-        var H = 0.5,
+        var W = 0.5,
           Z = 0,
-          W = 0,
+          H = 0,
           X = void 0,
           Y = void 0
         if (q >= o || isPointNull$1(Q, G)) (b = R), (A = I)
         else {
-          ;(Z = Q - p), (W = G - v)
+          ;(Z = Q - p), (H = G - v)
           var K = R - p,
             J = Q - R,
             ee = I - v,
@@ -91231,32 +91282,32 @@ function drawSegment(a, r, n, o, s, l, u, f, d) {
             ;(b = R - ne * te * u), (A = I), (X = R + ne * oe * u), (Y = I)
           } else if (f === 'y') {
             ;(te = Math.abs(ee)), (oe = Math.abs(re))
-            var ae = W > 0 ? 1 : -1
+            var ae = H > 0 ? 1 : -1
             ;(b = R), (A = I - ae * te * u), (X = R), (Y = I + ae * oe * u)
           } else
             (te = Math.sqrt(K * K + ee * ee)),
               (oe = Math.sqrt(J * J + re * re)),
-              (H = oe / (oe + te)),
-              (b = R - Z * u * (1 - H)),
-              (A = I - W * u * (1 - H)),
-              (X = R + Z * u * H),
-              (Y = I + W * u * H),
+              (W = oe / (oe + te)),
+              (b = R - Z * u * (1 - W)),
+              (A = I - H * u * (1 - W)),
+              (X = R + Z * u * W),
+              (Y = I + H * u * W),
               (X = mathMin$5(X, mathMax$5(Q, R))),
               (Y = mathMin$5(Y, mathMax$5(G, I))),
               (X = mathMax$5(X, mathMin$5(Q, R))),
               (Y = mathMax$5(Y, mathMin$5(G, I))),
               (Z = X - R),
-              (W = Y - I),
+              (H = Y - I),
               (b = R - (Z * te) / oe),
-              (A = I - (W * te) / oe),
+              (A = I - (H * te) / oe),
               (b = mathMin$5(b, mathMax$5(p, R))),
               (A = mathMin$5(A, mathMax$5(v, I))),
               (b = mathMax$5(b, mathMin$5(p, R))),
               (A = mathMax$5(A, mathMin$5(v, I))),
               (Z = R - b),
-              (W = I - A),
+              (H = I - A),
               (X = R + (Z * oe) / te),
-              (Y = I + (W * oe) / te)
+              (Y = I + (H * oe) / te)
         }
         a.bezierCurveTo(g, $, b, A, R, I), (g = X), ($ = Y)
       } else a.lineTo(R, I)
@@ -91675,7 +91726,7 @@ var LineView = (function (a) {
           Q = L && getStackedOnPoints(u, d, V),
           G = n.get('showSymbol'),
           q = n.get('connectNulls'),
-          H = G && !$ && getIsIgnoreFunc(n, d, u),
+          W = G && !$ && getIsIgnoreFunc(n, d, u),
           Z = this._data
         Z &&
           Z.eachItemGraphicEl(function (ce, he) {
@@ -91683,7 +91734,7 @@ var LineView = (function (a) {
           }),
           G || A.remove(),
           f.add(R)
-        var W = $ ? !1 : n.get('step'),
+        var H = $ ? !1 : n.get('step'),
           X
         u &&
           u.getArea &&
@@ -91694,10 +91745,10 @@ var LineView = (function (a) {
             : X.r0 && ((X.r0 -= 0.5), (X.r += 0.5))),
           (this._clipShapeForSymbol = X)
         var Y = getVisualGradient(d, u, s) || d.getVisual('style')[d.getVisual('drawType')]
-        if (!(M && b.type === u.type && W === this._step))
+        if (!(M && b.type === u.type && H === this._step))
           G &&
             A.updateData(d, {
-              isIgnore: H,
+              isIgnore: W,
               clipShape: X,
               disableAnimation: !0,
               getSymbolPoint: function (ce) {
@@ -91705,7 +91756,7 @@ var LineView = (function (a) {
               },
             }),
             I && this._initSymbolLabelAnimation(d, u, X),
-            W && ((g = turnPointsIntoStep(g, u, W, q)), Q && (Q = turnPointsIntoStep(Q, u, W, q))),
+            H && ((g = turnPointsIntoStep(g, u, H, q)), Q && (Q = turnPointsIntoStep(Q, u, H, q))),
             (M = this._newPolyline(g)),
             L ? (_ = this._newPolygon(g, Q)) : _ && (R.remove(_), (_ = this._polygon = null)),
             $ || this._initOrUpdateEndLabel(n, u, convertToColorString(Y)),
@@ -91720,7 +91771,7 @@ var LineView = (function (a) {
           } else R.setClipPath(createLineClipPath(this, u, !0, n))
           G &&
             A.updateData(d, {
-              isIgnore: H,
+              isIgnore: W,
               clipShape: X,
               disableAnimation: !0,
               getSymbolPoint: function (ce) {
@@ -91729,8 +91780,8 @@ var LineView = (function (a) {
             }),
             (!isPointsSame(this._stackedOnPoints, Q) || !isPointsSame(this._points, g)) &&
               (I
-                ? this._doUpdateAnimation(d, Q, u, s, W, N, q)
-                : (W && ((g = turnPointsIntoStep(g, u, W, q)), Q && (Q = turnPointsIntoStep(Q, u, W, q))),
+                ? this._doUpdateAnimation(d, Q, u, s, H, N, q)
+                : (H && ((g = turnPointsIntoStep(g, u, H, q)), Q && (Q = turnPointsIntoStep(Q, u, H, q))),
                   M.setShape({ points: g }),
                   _ && _.setShape({ points: g, stackedOnPoints: Q })))
         }
@@ -91770,7 +91821,7 @@ var LineView = (function (a) {
           (this._coordSys = u),
           (this._stackedOnPoints = Q),
           (this._points = g),
-          (this._step = W),
+          (this._step = H),
           (this._valueOrigin = N),
           n.get('triggerLineEvent') && (this.packEventData(n, M), _ && this.packEventData(n, _))
       }),
@@ -91869,12 +91920,12 @@ var LineView = (function (a) {
             var G = I === R ? 0 : (L - R) / (I - R)
             d && (G = 1 - G)
             var q = isFunction(g) ? g(A) : v * G + $,
-              H = M.getSymbolPath(),
-              Z = H.getTextContent()
+              W = M.getSymbolPath(),
+              Z = W.getTextContent()
             M.attr({ scaleX: 0, scaleY: 0 }),
               M.animateTo({ scaleX: 1, scaleY: 1 }, { duration: 200, setToFinal: !0, delay: q }),
               Z && Z.animateFrom({ style: { opacity: 0 } }, { duration: 300, delay: q }),
-              (H.disableLabelAnimation = !0)
+              (W.disableLabelAnimation = !0)
           }
         })
       }),
@@ -91932,29 +91983,29 @@ var LineView = (function (a) {
             Q = (R ? 0 : -M) * (I ? -1 : 1),
             G = R ? 'x' : 'y',
             q = getIndexRange(g, N, G),
-            H = q.range,
-            Z = H[1] - H[0],
-            W = void 0
+            W = q.range,
+            Z = W[1] - W[0],
+            H = void 0
           if (Z >= 1) {
             if (Z > 1 && !b) {
-              var X = getPointAtIndex(g, H[0])
-              p.attr({ x: X[0] + V, y: X[1] + Q }), u && (W = $.getRawValue(H[0]))
+              var X = getPointAtIndex(g, W[0])
+              p.attr({ x: X[0] + V, y: X[1] + Q }), u && (H = $.getRawValue(W[0]))
             } else {
               var X = v.getPointOn(N, G)
               X && p.attr({ x: X[0] + V, y: X[1] + Q })
-              var Y = $.getRawValue(H[0]),
-                K = $.getRawValue(H[1])
-              u && (W = interpolateRawValues(s, A, Y, K, q.t))
+              var Y = $.getRawValue(W[0]),
+                K = $.getRawValue(W[1])
+              u && (H = interpolateRawValues(s, A, Y, K, q.t))
             }
-            l.lastFrameIndex = H[0]
+            l.lastFrameIndex = W[0]
           } else {
-            var J = n === 1 || l.lastFrameIndex > 0 ? H[0] : 0,
+            var J = n === 1 || l.lastFrameIndex > 0 ? W[0] : 0,
               X = getPointAtIndex(g, J)
-            u && (W = $.getRawValue(J)), p.attr({ x: X[0] + V, y: X[1] + Q })
+            u && (H = $.getRawValue(J)), p.attr({ x: X[0] + V, y: X[1] + Q })
           }
           if (u) {
             var ee = labelInner(p)
-            typeof ee.setLabelText == 'function' && ee.setLabelText(W)
+            typeof ee.setLabelText == 'function' && ee.setLabelText(H)
           }
         }
       }),
@@ -92000,9 +92051,9 @@ var LineView = (function (a) {
           p.animators[0].during(function () {
             v && v.dirtyShape()
             for (var G = p.shape.__points, q = 0; q < I.length; q++) {
-              var H = I[q].el,
+              var W = I[q].el,
                 Z = I[q].ptIdx * 2
-              ;(H.x = G[Z]), (H.y = G[Z + 1]), H.markRedraw()
+              ;(W.x = G[Z]), (W.y = G[Z + 1]), W.markRedraw()
             }
           })
       }),
@@ -92497,39 +92548,39 @@ var BarView = (function (a) {
           V = this._backgroundEls,
           Q = l && l.isInitSort,
           G = l && l.type === 'changeAxisOrder'
-        function q(W) {
-          var X = getLayout[p.type](f, W),
+        function q(H) {
+          var X = getLayout[p.type](f, H),
             Y = createBackgroundEl(p, g, X)
           return (
             Y.useStyle(I.getItemStyle()),
             p.type === 'cartesian2d' ? Y.setShape('r', L) : Y.setShape('cornerRadius', L),
-            (N[W] = Y),
+            (N[H] = Y),
             Y
           )
         }
         f.diff(d)
-          .add(function (W) {
-            var X = f.getItemModel(W),
-              Y = getLayout[p.type](f, W, X)
-            if ((R && q(W), !(!f.hasValue(W) || !isValidLayout[p.type](Y)))) {
+          .add(function (H) {
+            var X = f.getItemModel(H),
+              Y = getLayout[p.type](f, H, X)
+            if ((R && q(H), !(!f.hasValue(H) || !isValidLayout[p.type](Y)))) {
               var K = !1
               A && (K = clip[p.type](M, Y))
-              var J = elementCreator[p.type](n, f, W, Y, g, $, v.model, !1, _)
+              var J = elementCreator[p.type](n, f, H, Y, g, $, v.model, !1, _)
               b && (J.forceLabelAnimation = !0),
-                updateStyle(J, f, W, X, Y, n, g, p.type === 'polar'),
+                updateStyle(J, f, H, X, Y, n, g, p.type === 'polar'),
                 Q
                   ? J.attr({ shape: Y })
                   : b
-                    ? updateRealtimeAnimation(b, $, J, Y, W, g, !1, !1)
-                    : initProps(J, { shape: Y }, n, W),
-                f.setItemGraphicEl(W, J),
+                    ? updateRealtimeAnimation(b, $, J, Y, H, g, !1, !1)
+                    : initProps(J, { shape: Y }, n, H),
+                f.setItemGraphicEl(H, J),
                 u.add(J),
                 (J.ignore = K)
             }
           })
-          .update(function (W, X) {
-            var Y = f.getItemModel(W),
-              K = getLayout[p.type](f, W, Y)
+          .update(function (H, X) {
+            var Y = f.getItemModel(H),
+              K = getLayout[p.type](f, H, Y)
             if (R) {
               var J = void 0
               V.length === 0
@@ -92537,20 +92588,20 @@ var BarView = (function (a) {
                 : ((J = V[X]),
                   J.useStyle(I.getItemStyle()),
                   p.type === 'cartesian2d' ? J.setShape('r', L) : J.setShape('cornerRadius', L),
-                  (N[W] = J))
-              var ee = getLayout[p.type](f, W),
+                  (N[H] = J))
+              var ee = getLayout[p.type](f, H),
                 re = createBackgroundShape(g, ee, p)
-              updateProps$1(J, { shape: re }, $, W)
+              updateProps$1(J, { shape: re }, $, H)
             }
             var te = d.getItemGraphicEl(X)
-            if (!f.hasValue(W) || !isValidLayout[p.type](K)) {
+            if (!f.hasValue(H) || !isValidLayout[p.type](K)) {
               u.remove(te)
               return
             }
             var oe = !1
             if (
               (A && ((oe = clip[p.type](M, K)), oe && u.remove(te)),
-              te ? saveOldStyle(te) : (te = elementCreator[p.type](n, f, W, K, g, $, v.model, !!te, _)),
+              te ? saveOldStyle(te) : (te = elementCreator[p.type](n, f, H, K, g, $, v.model, !!te, _)),
               b && (te.forceLabelAnimation = !0),
               G)
             ) {
@@ -92559,25 +92610,25 @@ var BarView = (function (a) {
                 var ae = labelInner(ne)
                 ae.prevValue != null && (ae.prevValue = ae.value)
               }
-            } else updateStyle(te, f, W, Y, K, n, g, p.type === 'polar')
+            } else updateStyle(te, f, H, Y, K, n, g, p.type === 'polar')
             Q
               ? te.attr({ shape: K })
               : b
-                ? updateRealtimeAnimation(b, $, te, K, W, g, !0, G)
-                : updateProps$1(te, { shape: K }, n, W, null),
-              f.setItemGraphicEl(W, te),
+                ? updateRealtimeAnimation(b, $, te, K, H, g, !0, G)
+                : updateProps$1(te, { shape: K }, n, H, null),
+              f.setItemGraphicEl(H, te),
               (te.ignore = oe),
               u.add(te)
           })
-          .remove(function (W) {
-            var X = d.getItemGraphicEl(W)
-            X && removeElementWithFadeOut(X, n, W)
+          .remove(function (H) {
+            var X = d.getItemGraphicEl(H)
+            X && removeElementWithFadeOut(X, n, H)
           })
           .execute()
-        var H = this._backgroundGroup || (this._backgroundGroup = new Group$4())
-        H.removeAll()
-        for (var Z = 0; Z < N.length; ++Z) H.add(N[Z])
-        u.add(H), (this._backgroundEls = N), (this._data = f)
+        var W = this._backgroundGroup || (this._backgroundGroup = new Group$4())
+        W.removeAll()
+        for (var Z = 0; Z < N.length; ++Z) W.add(N[Z])
+        u.add(W), (this._backgroundEls = N), (this._data = f)
       }),
       (r.prototype._renderLarge = function (n, o, s) {
         this._clear(), createLarge$1(n, this.group), this._updateLargeClip(n)
@@ -93050,11 +93101,11 @@ function pieLayout(a, r, n) {
       G = s.getDataExtent(l)
     G[0] = 0
     var q = N ? 1 : -1,
-      H = [$, b],
+      W = [$, b],
       Z = (q * A) / 2
-    normalizeArcAngles(H, !N), ($ = H[0]), (b = H[1])
-    var W = Math.abs(b - $),
-      X = W,
+    normalizeArcAngles(W, !N), ($ = W[0]), (b = W[1])
+    var H = Math.abs(b - $),
+      X = H,
       Y = 0,
       K = $
     if (
@@ -93065,7 +93116,7 @@ function pieLayout(a, r, n) {
           s.setItemLayout(re, { angle: NaN, startAngle: NaN, endAngle: NaN, clockwise: N, cx: d, cy: p, r0: g, r: V ? NaN : v })
           return
         }
-        V !== 'area' ? (te = I === 0 && Q ? L : ee * L) : (te = W / R), te < _ ? ((te = _), (X -= _)) : (Y += ee)
+        V !== 'area' ? (te = I === 0 && Q ? L : ee * L) : (te = H / R), te < _ ? ((te = _), (X -= _)) : (Y += ee)
         var oe = K + q * te,
           ne = 0,
           ae = 0
@@ -93085,7 +93136,7 @@ function pieLayout(a, r, n) {
       X < PI2 && R)
     )
       if (X <= 0.001) {
-        var J = W / R
+        var J = H / R
         s.each(l, function (ee, re) {
           if (!isNaN(ee)) {
             var te = s.getItemLayout(re)
@@ -93140,8 +93191,8 @@ function adjustSingleSide(a, r, n, o, s, l, u, f, d, p) {
         Q = V * V,
         G = Math.sqrt((1 - Math.abs((N * N) / R)) * Q),
         q = r + (G + L.len2) * s,
-        H = q - L.label.x,
-        Z = L.targetTextWidth - H * s
+        W = q - L.label.x,
+        Z = L.targetTextWidth - W * s
       constrainTextWidth(L, Z, !0), (L.label.x = q)
     }
   }
@@ -93271,24 +93322,24 @@ function pieLabelLayout(a) {
   r.each(function (Q) {
     var G = r.getItemGraphicEl(Q),
       q = G.shape,
-      H = G.getTextContent(),
+      W = G.getTextContent(),
       Z = G.getTextGuideLine(),
-      W = r.getItemModel(Q),
-      X = W.getModel('label'),
-      Y = X.get('position') || W.get(['emphasis', 'label', 'position']),
+      H = r.getItemModel(Q),
+      X = H.getModel('label'),
+      Y = X.get('position') || H.get(['emphasis', 'label', 'position']),
       K = X.get('distanceToLabelLine'),
       J = X.get('alignTo'),
       ee = parsePercent$1(X.get('edgeDistance'), p),
       re = X.get('bleedMargin'),
-      te = W.getModel('labelLine'),
+      te = H.getModel('labelLine'),
       oe = te.get('length')
     oe = parsePercent$1(oe, p)
     var ne = te.get('length2')
     if (((ne = parsePercent$1(ne, p)), Math.abs(q.endAngle - q.startAngle) < u)) {
-      each$f(H.states, b), (H.ignore = !0), Z && (each$f(Z.states, b), (Z.ignore = !0))
+      each$f(W.states, b), (W.ignore = !0), Z && (each$f(Z.states, b), (Z.ignore = !0))
       return
     }
-    if (!!A(H)) {
+    if (!!A(W)) {
       var ae = (q.startAngle + q.endAngle) / 2,
         se = Math.cos(ae),
         le = Math.sin(ae),
@@ -93331,18 +93382,18 @@ function pieLabelLayout(a) {
         var Qe = le > 0
         Qe && (Ve = _e + Ve), (Ie = Ve - _e)
       }
-      if (((l = !!Ie), (H.x = ue), (H.y = fe), (H.rotation = Ie), H.setStyle({ verticalAlign: 'middle' }), de)) {
-        H.setStyle({ align: he })
-        var Ge = H.states.select
-        Ge && ((Ge.x += H.x), (Ge.y += H.y))
+      if (((l = !!Ie), (W.x = ue), (W.y = fe), (W.rotation = Ie), W.setStyle({ verticalAlign: 'middle' }), de)) {
+        W.setStyle({ align: he })
+        var Ge = W.states.select
+        Ge && ((Ge.x += W.x), (Ge.y += W.y))
       } else {
-        var Ne = H.getBoundingRect().clone()
-        Ne.applyTransform(H.getComputedTransform())
-        var qe = (H.style.margin || 0) + 2.1
+        var Ne = W.getBoundingRect().clone()
+        Ne.applyTransform(W.getComputedTransform())
+        var qe = (W.style.margin || 0) + 2.1
         ;(Ne.y -= qe / 2),
           (Ne.height += qe),
           n.push({
-            label: H,
+            label: W,
             labelLine: Z,
             position: Y,
             len: oe,
@@ -93358,7 +93409,7 @@ function pieLabelLayout(a) {
             bleedMargin: re,
             rect: Ne,
             unconstrainedWidth: Ne.width,
-            labelStyleWidth: H.style.width,
+            labelStyleWidth: W.style.width,
           })
       }
       G.setTextConfig({ inside: de })
@@ -94918,11 +94969,11 @@ function buildAxisLabel(a, r, n, o) {
         var Q = N.getTextColor() || n.get(['axisLine', 'lineStyle', 'color']),
           G = s.dataToCoord(R),
           q = N.getShallow('align', !0) || v.textAlign,
-          H = retrieve2(N.getShallow('alignMinLabel', !0), q),
+          W = retrieve2(N.getShallow('alignMinLabel', !0), q),
           Z = retrieve2(N.getShallow('alignMaxLabel', !0), q),
-          W = N.getShallow('verticalAlign', !0) || N.getShallow('baseline', !0) || v.textVerticalAlign,
-          X = retrieve2(N.getShallow('verticalAlignMinLabel', !0), W),
-          Y = retrieve2(N.getShallow('verticalAlignMaxLabel', !0), W),
+          H = N.getShallow('verticalAlign', !0) || N.getShallow('baseline', !0) || v.textVerticalAlign,
+          X = retrieve2(N.getShallow('verticalAlignMinLabel', !0), H),
+          Y = retrieve2(N.getShallow('verticalAlignMaxLabel', !0), H),
           K = new ZRText$1({
             x: G,
             y: o.labelOffset + o.labelDirection * f,
@@ -94931,8 +94982,8 @@ function buildAxisLabel(a, r, n, o) {
             z2: 10 + (M.level || 0),
             style: createTextStyle$1(N, {
               text: I,
-              align: _ === 0 ? H : _ === d.length - 1 ? Z : q,
-              verticalAlign: _ === 0 ? X : _ === d.length - 1 ? Y : W,
+              align: _ === 0 ? W : _ === d.length - 1 ? Z : q,
+              verticalAlign: _ === 0 ? X : _ === d.length - 1 ? Y : H,
               fill: isFunction(Q) ? Q(s.type === 'category' ? L : s.type === 'value' ? R + '' : R, _) : Q,
             }),
           })
@@ -94982,7 +95033,7 @@ function collectAxesInfo(a, r, n) {
           Q = L.get('triggerEmphasis'),
           G = makeKey(I.model),
           q = R || V || I.type === 'category',
-          H = (a.axesInfo[G] = {
+          W = (a.axesInfo[G] = {
             key: G,
             axis: I,
             coordSys: f,
@@ -94995,11 +95046,11 @@ function collectAxesInfo(a, r, n) {
             seriesModels: [],
             linkGroup: null,
           })
-        ;(p[G] = H), (a.seriesInvolved = a.seriesInvolved || q)
+        ;(p[G] = W), (a.seriesInvolved = a.seriesInvolved || q)
         var Z = getLinkGroupIndex(l, I)
         if (Z != null) {
-          var W = u[Z] || (u[Z] = { axesInfo: {} })
-          ;(W.axesInfo[G] = H), (W.mapper = l[Z].mapper), (H.linkGroup = W)
+          var H = u[Z] || (u[Z] = { axesInfo: {} })
+          ;(H.axesInfo[G] = W), (H.mapper = l[Z].mapper), (W.linkGroup = H)
         }
       }
     }
@@ -95511,8 +95562,8 @@ var RadarView$2 = (function (a) {
               V = N.isEmpty() && N.parentModel.isEmpty()
             ;(_.ignore = V),
               each$f(['emphasis', 'select', 'blur'], function (q) {
-                var H = A.getModel([q, 'areaStyle']),
-                  Z = H.isEmpty() && H.parentModel.isEmpty()
+                var W = A.getModel([q, 'areaStyle']),
+                  Z = W.isEmpty() && W.parentModel.isEmpty()
                 _.ensureState(q).ignore = Z && V
               }),
               _.useStyle(defaults(N.getAreaStyle(), { fill: L, opacity: 0.7, decal: I.decal }))
@@ -95520,18 +95571,18 @@ var RadarView$2 = (function (a) {
               G = Q.getModel('itemStyle').getItemStyle()
             R.eachChild(function (q) {
               if (q instanceof ZRImage$1) {
-                var H = q.style
-                q.useStyle(extend({ image: H.image, x: H.x, y: H.y, width: H.width, height: H.height }, I))
+                var W = q.style
+                q.useStyle(extend({ image: W.image, x: W.x, y: W.y, width: W.width, height: W.height }, I))
               } else q.useStyle(I), q.setColor(L), (q.style.strokeNoScale = !0)
               var Z = q.ensureState('emphasis')
               Z.style = clone$4(G)
-              var W = f.getStore().get(f.getDimensionIndex(q.__dimIdx), b)
-              ;(W == null || isNaN(W)) && (W = ''),
+              var H = f.getStore().get(f.getDimensionIndex(q.__dimIdx), b)
+              ;(H == null || isNaN(H)) && (H = ''),
                 setLabelStyle(q, getLabelStatesModels(A), {
                   labelFetcher: f.hostModel,
                   labelDataIndex: b,
                   labelDimIndex: q.__dimIdx,
-                  defaultText: W,
+                  defaultText: H,
                   inheritColor: L,
                   defaultOpacity: I.opacity,
                 })
@@ -95776,7 +95827,7 @@ var RadarModel = (function (a) {
         else
           for (
             var q,
-              H = map$1(s, function (J, ee) {
+              W = map$1(s, function (J, ee) {
                 var re = J.getTicksCoords()
                 return (
                   (q = q == null ? re.length - 1 : Math.min(re.length - 1, q)),
@@ -95790,16 +95841,16 @@ var RadarModel = (function (a) {
             Q <= q;
             Q++
           ) {
-            for (var W = [], X = 0; X < s.length; X++) W.push(H[X][Q])
-            if ((W[0] && W.push(W[0].slice()), v)) {
+            for (var H = [], X = 0; X < s.length; X++) H.push(W[X][Q])
+            if ((H[0] && H.push(H[0].slice()), v)) {
               var G = I(_, A, Q)
-              _[G].push(new Polyline$3({ shape: { points: W } }))
+              _[G].push(new Polyline$3({ shape: { points: H } }))
             }
             if (g && Z) {
               var G = I(R, M, Q - 1)
-              R[G].push(new Polygon$1({ shape: { points: W.concat(Z) } }))
+              R[G].push(new Polygon$1({ shape: { points: H.concat(Z) } }))
             }
-            Z = W.slice().reverse()
+            Z = H.slice().reverse()
           }
         var Y = d.getLineStyle(),
           K = p.getAreaStyle()
@@ -97026,9 +97077,9 @@ var MapDraw = (function () {
                   L.push(new Polygon$1($(Z)))
                 })
             } else {
-              var H = G.points
-              p && (H = projectPolys(H, p, !0)),
-                each$f(H, function (Z) {
+              var W = G.points
+              p && (W = projectPolys(W, p, !0)),
+                each$f(W, function (Z) {
                   N.push(new Polyline$3($(Z)))
                 })
             }
@@ -97036,11 +97087,11 @@ var MapDraw = (function () {
           var V = v(b.getCenter(), d && d.project)
           function Q(G, q) {
             if (!!G.length) {
-              var H = new CompoundPath$1({ culling: !0, segmentIgnoreThreshold: 1, shape: { paths: G } })
-              M.add(H),
-                applyOptionStyleForRegion(r, H, R, I),
-                resetLabelForRegion(r, H, A, I, u, R, V),
-                q && (fixLineStyle(H), each$f(H.states, fixLineStyle))
+              var W = new CompoundPath$1({ culling: !0, segmentIgnoreThreshold: 1, shape: { paths: G } })
+              M.add(W),
+                applyOptionStyleForRegion(r, W, R, I),
+                resetLabelForRegion(r, W, A, I, u, R, V),
+                q && (fixLineStyle(W), each$f(W.states, fixLineStyle))
             }
           }
           Q(L), Q(N, !0)
@@ -97802,10 +97853,10 @@ function resizeGeo(a, r) {
           d = s[0],
           p = s[1]
         ;(o = [1 / 0, 1 / 0]), (s = [-1 / 0, -1 / 0])
-        var v = function (Q, G, q, H) {
-          for (var Z = q - Q, W = H - G, X = 0; X <= 100; X++) {
+        var v = function (Q, G, q, W) {
+          for (var Z = q - Q, H = W - G, X = 0; X <= 100; X++) {
             var Y = X / 100,
-              K = l.project([Q + Z * Y, G + W * Y])
+              K = l.project([Q + Z * Y, G + H * Y])
             min$1(o, o, K), max$1(s, s, K)
           }
         }
@@ -98455,12 +98506,12 @@ function updateNode(a, r, n, o, s) {
           : ((V = M.x > I.x), V || (N = N - Math.PI))
     var G = V ? 'left' : 'right',
       q = f.getModel('label'),
-      H = q.get('rotate'),
-      Z = H * (Math.PI / 180),
-      W = _.getTextContent()
-    W &&
-      (_.setTextConfig({ position: q.get('position') || G, rotation: H == null ? -N : Z, origin: 'center' }),
-      W.setStyle('verticalAlign', 'middle'))
+      W = q.get('rotate'),
+      Z = W * (Math.PI / 180),
+      H = _.getTextContent()
+    H &&
+      (_.setTextConfig({ position: q.get('position') || G, rotation: W == null ? -N : Z, origin: 'center' }),
+      H.setStyle('verticalAlign', 'middle'))
   }
   var X = f.get(['emphasis', 'focus']),
     Y =
@@ -99450,10 +99501,10 @@ var Group$2 = Group$4,
             return G.getId()
           }
           function Q(G, q) {
-            var H = G != null ? _[G] : null,
+            var W = G != null ? _[G] : null,
               Z = q != null ? R[q] : null,
-              W = g(H, Z, I, N)
-            W && b((H && H.viewChildren) || [], (Z && Z.viewChildren) || [], W, L, N + 1)
+              H = g(W, Z, I, N)
+            H && b((W && W.viewChildren) || [], (Z && Z.viewChildren) || [], H, L, N + 1)
           }
         }
         function A(_) {
@@ -99690,40 +99741,40 @@ function renderNode(a, r, n, o, s, l, u, f, d, p) {
     Q = $.getModel('itemStyle'),
     G = $.getModel(['emphasis', 'itemStyle']),
     q = $.getModel(['blur', 'itemStyle']),
-    H = $.getModel(['select', 'itemStyle']),
+    W = $.getModel(['select', 'itemStyle']),
     Z = Q.get('borderRadius') || 0,
-    W = ue('nodeGroup', Group$2)
-  if (!W) return
+    H = ue('nodeGroup', Group$2)
+  if (!H) return
   if (
-    (d.add(W),
-    (W.x = v.x || 0),
-    (W.y = v.y || 0),
-    W.markRedraw(),
-    (inner$d(W).nodeWidth = b),
-    (inner$d(W).nodeHeight = A),
+    (d.add(H),
+    (H.x = v.x || 0),
+    (H.y = v.y || 0),
+    H.markRedraw(),
+    (inner$d(H).nodeWidth = b),
+    (inner$d(H).nodeHeight = A),
     v.isAboveViewRoot)
   )
-    return W
+    return H
   var X = ue('background', Rect$1, p, Z2_BG)
-  X && oe(W, X, V && v.upperLabelHeight)
+  X && oe(H, X, V && v.upperLabelHeight)
   var Y = $.getModel('emphasis'),
     K = Y.get('focus'),
     J = Y.get('blurScope'),
     ee = Y.get('disabled'),
     re = K === 'ancestor' ? u.getAncestorsIndices() : K === 'descendant' ? u.getDescendantIndices() : K
   if (V)
-    isHighDownDispatcher(W) && setAsHighDownDispatcher(W, !1),
+    isHighDownDispatcher(H) && setAsHighDownDispatcher(H, !1),
       X && (setAsHighDownDispatcher(X, !ee), g.setItemGraphicEl(u.dataIndex, X), enableHoverFocus(X, re, J))
   else {
     var te = ue('content', Rect$1, p, Z2_CONTENT)
-    te && ne(W, te),
+    te && ne(H, te),
       (X.disableMorphing = !0),
       X && isHighDownDispatcher(X) && setAsHighDownDispatcher(X, !1),
-      setAsHighDownDispatcher(W, !ee),
-      g.setItemGraphicEl(u.dataIndex, W),
-      enableHoverFocus(W, re, J)
+      setAsHighDownDispatcher(H, !ee),
+      g.setItemGraphicEl(u.dataIndex, H),
+      enableHoverFocus(H, re, J)
   }
-  return W
+  return H
   function oe(he, de, pe) {
     var Oe = getECData(de)
     if (
@@ -99740,8 +99791,8 @@ function renderNode(a, r, n, o, s, l, u, f, d, p) {
       be.fill = G.get('borderColor')
       var _e = getStateItemStyle(q)
       _e.fill = q.get('borderColor')
-      var Ie = getStateItemStyle(H)
-      if (((Ie.fill = H.get('borderColor')), pe)) {
+      var Ie = getStateItemStyle(W)
+      if (((Ie.fill = W.get('borderColor')), pe)) {
         var ke = b - 2 * M
         se(de, xe, ye.opacity, { x: M, y: 0, width: ke, height: N })
       } else de.removeTextContent()
@@ -99767,7 +99818,7 @@ function renderNode(a, r, n, o, s, l, u, f, d, p) {
       ;(be.fill = De), (be.decal = xe.decal)
       var _e = getStateItemStyle(G),
         Ie = getStateItemStyle(q),
-        ke = getStateItemStyle(H)
+        ke = getStateItemStyle(W)
       se(de, De, xe.opacity, null),
         de.setStyle(be),
         (de.ensureState('emphasis').style = _e),
@@ -100840,8 +100891,8 @@ function forceLayout(a, r, n) {
         }
       }
       for (var L = 0; L < I; L++) {
-        var H = o[L]
-        H.fixed || (sub(R, d, H.p), scaleAndAdd(H.p, H.p, R, p * b))
+        var W = o[L]
+        W.fixed || (sub(R, d, W.p), scaleAndAdd(W.p, W.p, R, p * b))
       }
       for (var L = 0; L < I; L++)
         for (var V = o[L], Z = L + 1; Z < I; Z++) {
@@ -100849,12 +100900,12 @@ function forceLayout(a, r, n) {
           sub(R, Q.p, V.p)
           var G = len(R)
           G === 0 && (set$1(R, Math.random() - 0.5, Math.random() - 0.5), (G = 1))
-          var W = (V.rep + Q.rep) / G / G
-          !V.fixed && scaleAndAdd(V.pp, V.pp, R, W), !Q.fixed && scaleAndAdd(Q.pp, Q.pp, R, -W)
+          var H = (V.rep + Q.rep) / G / G
+          !V.fixed && scaleAndAdd(V.pp, V.pp, R, H), !Q.fixed && scaleAndAdd(Q.pp, Q.pp, R, -H)
         }
       for (var X = [], L = 0; L < I; L++) {
-        var H = o[L]
-        H.fixed || (sub(X, H.p, H.pp), scaleAndAdd(H.p, H.p, X, b), copy$1(H.pp, H.p))
+        var W = o[L]
+        W.fixed || (sub(X, W.p, W.pp), scaleAndAdd(W.p, W.p, X, b), copy$1(W.pp, W.p))
       }
       b = b * 0.992
       var Y = b < 0.01
@@ -100920,18 +100971,18 @@ function graphForceLayout(a) {
               L[Q].fixed || s.getNodeByIndex(Q).setLayout(L[Q].p), (o[l.getId(Q)] = L[Q].p)
             for (var Q = 0, G = N.length; Q < G; Q++) {
               var q = N[Q],
-                H = s.getEdgeByIndex(Q),
+                W = s.getEdgeByIndex(Q),
                 Z = q.n1.p,
-                W = q.n2.p,
-                X = H.getLayout()
+                H = q.n2.p,
+                X = W.getLayout()
               ;(X = X ? X.slice() : []),
                 (X[0] = X[0] || []),
                 (X[1] = X[1] || []),
                 copy$1(X[0], Z),
-                copy$1(X[1], W),
+                copy$1(X[1], H),
                 +q.curveness &&
-                  (X[2] = [(Z[0] + W[0]) / 2 - (Z[1] - W[1]) * q.curveness, (Z[1] + W[1]) / 2 - (W[0] - Z[0]) * q.curveness]),
-                H.setLayout(X)
+                  (X[2] = [(Z[0] + H[0]) / 2 - (Z[1] - H[1]) * q.curveness, (Z[1] + H[1]) / 2 - (H[0] - Z[0]) * q.curveness]),
+                W.setLayout(X)
             }
           }),
           (r.forceLayout = I),
@@ -101146,14 +101197,14 @@ var Line = (function (a) {
               if (G) {
                 G.setColor(R), (G.style.opacity = _.opacity)
                 for (var q = 0; q < SPECIAL_STATES.length; q++) {
-                  var H = SPECIAL_STATES[q],
-                    Z = u.getState(H)
+                  var W = SPECIAL_STATES[q],
+                    Z = u.getState(W)
                   if (Z) {
-                    var W = Z.style || {},
-                      X = G.ensureState(H),
+                    var H = Z.style || {},
+                      X = G.ensureState(W),
                       Y = X.style || (X.style = {})
-                    W.stroke != null && (Y[G.__isEmptyBrush ? 'stroke' : 'fill'] = W.stroke),
-                      W.opacity != null && (Y.opacity = W.opacity)
+                    H.stroke != null && (Y[G.__isEmptyBrush ? 'stroke' : 'fill'] = H.stroke),
+                      H.opacity != null && (Y.opacity = H.opacity)
                   }
                 }
                 G.markRedraw()
@@ -101211,11 +101262,11 @@ var Line = (function (a) {
           g = d.pointAt(p),
           $ = sub([], g, v)
         normalize$3($, $)
-        function b(Z, W) {
+        function b(Z, H) {
           var X = Z.__specifiedRotation
           if (X == null) {
-            var Y = d.tangentAt(W)
-            Z.attr('rotation', ((W === 1 ? -1 : 1) * Math.PI) / 2 - Math.atan2(Y[1], Y[0]))
+            var Y = d.tangentAt(H)
+            Z.attr('rotation', ((H === 1 ? -1 : 1) * Math.PI) / 2 - Math.atan2(Y[1], Y[0]))
           } else Z.attr('rotation', X)
         }
         if (
@@ -101239,21 +101290,21 @@ var Line = (function (a) {
             var q = -Math.atan2(N[1], N[0])
             g[0] < v[0] && (q = Math.PI + q), (l.rotation = q)
           }
-          var H = void 0
+          var W = void 0
           switch (l.__position) {
             case 'insideStartTop':
             case 'insideMiddleTop':
             case 'insideEndTop':
             case 'middle':
-              ;(H = -I), (M = 'bottom')
+              ;(W = -I), (M = 'bottom')
               break
             case 'insideStartBottom':
             case 'insideMiddleBottom':
             case 'insideEndBottom':
-              ;(H = I), (M = 'top')
+              ;(W = I), (M = 'top')
               break
             default:
-              ;(H = 0), (M = 'middle')
+              ;(W = 0), (M = 'middle')
           }
           switch (l.__position) {
             case 'end':
@@ -101271,18 +101322,18 @@ var Line = (function (a) {
             case 'insideStartTop':
             case 'insideStart':
             case 'insideStartBottom':
-              ;(l.x = R * G + v[0]), (l.y = v[1] + H), (A = N[0] < 0 ? 'right' : 'left'), (l.originX = -R * G), (l.originY = -H)
+              ;(l.x = R * G + v[0]), (l.y = v[1] + W), (A = N[0] < 0 ? 'right' : 'left'), (l.originX = -R * G), (l.originY = -W)
               break
             case 'insideMiddleTop':
             case 'insideMiddle':
             case 'insideMiddleBottom':
             case 'middle':
-              ;(l.x = Q[0]), (l.y = Q[1] + H), (A = 'center'), (l.originY = -H)
+              ;(l.x = Q[0]), (l.y = Q[1] + W), (A = 'center'), (l.originY = -W)
               break
             case 'insideEndTop':
             case 'insideEnd':
             case 'insideEndBottom':
-              ;(l.x = -R * G + g[0]), (l.y = g[1] + H), (A = N[0] >= 0 ? 'right' : 'left'), (l.originX = R * G), (l.originY = -H)
+              ;(l.x = -R * G + g[0]), (l.y = g[1] + W), (A = N[0] >= 0 ? 'right' : 'left'), (l.originX = R * G), (l.originY = -W)
               break
           }
           ;(l.scaleX = l.scaleY = u), l.setStyle({ verticalAlign: l.__verticalAlign || M, align: l.__align || A })
@@ -101511,7 +101562,7 @@ var GraphView = (function (a) {
             V.off('drag').off('dragend')
             var G = Q.get('draggable')
             G &&
-              V.on('drag', function (H) {
+              V.on('drag', function (W) {
                 switch (M) {
                   case 'force':
                     b.warmUp(), !l._layouting && l._startForceLayoutIteration(b, A), b.setFixed(N), g.setItemLayout(N, [V.x, V.y])
@@ -101519,7 +101570,7 @@ var GraphView = (function (a) {
                   case 'circular':
                     g.setItemLayout(N, [V.x, V.y]),
                       L.setLayout({ fixed: !0 }, !0),
-                      circularLayout(n, 'symbolSize', L, [H.offsetX, H.offsetY]),
+                      circularLayout(n, 'symbolSize', L, [W.offsetX, W.offsetY]),
                       l.updateLayout(n)
                     break
                   case 'none':
@@ -102130,13 +102181,13 @@ var GaugeView = (function (a) {
           G.setStyle({ fill: l[V][1] }), G.setStyle(M.getLineStyle(['color', 'width'])), N.push(G), (L = v)
         }
         N.reverse(),
-          each$f(N, function (H) {
-            return f.add(H)
+          each$f(N, function (W) {
+            return f.add(W)
           })
-        var q = function (H) {
-          if (H <= 0) return l[0][1]
+        var q = function (W) {
+          if (W <= 0) return l[0][1]
           var Z
-          for (Z = 0; Z < l.length; Z++) if (l[Z][0] >= H && (Z === 0 ? 0 : l[Z - 1][0]) < H) return l[Z][1]
+          for (Z = 0; Z < l.length; Z++) if (l[Z][0] >= W && (Z === 0 ? 0 : l[Z - 1][0]) < W) return l[Z][1]
           return l[Z - 1][1]
         }
         this._renderTicks(n, o, s, q, u, p, v, d, _),
@@ -102160,9 +102211,9 @@ var GaugeView = (function (a) {
             Q = parsePercent$1(R.get('length'), A),
             G = parsePercent$1(I.get('length'), A),
             q = f,
-            H = (d - f) / N,
-            Z = H / V,
-            W = R.getModel('lineStyle').getLineStyle(),
+            W = (d - f) / N,
+            Z = W / V,
+            H = R.getModel('lineStyle').getLineStyle(),
             X = I.getModel('lineStyle').getLineStyle(),
             Y = R.get('distance'),
             K,
@@ -102175,10 +102226,10 @@ var GaugeView = (function (a) {
             var re = Y ? Y + v : v,
               te = new Line$3({
                 shape: { x1: K * (A - re) + $, y1: J * (A - re) + b, x2: K * (A - Q - re) + $, y2: J * (A - Q - re) + b },
-                style: W,
+                style: H,
                 silent: !0,
               })
-            W.stroke === 'auto' && te.setStyle({ stroke: l(ee / N) }), g.add(te)
+            H.stroke === 'auto' && te.setStyle({ stroke: l(ee / N) }), g.add(te)
           }
           if (L.get('show')) {
             var re = L.get('distance') + Y,
@@ -102237,7 +102288,7 @@ var GaugeView = (function (a) {
               X.stroke === 'auto' && ce.setStyle({ stroke: l((ee + fe / V) / N) }), g.add(ce), (q += Z)
             }
             q -= Z
-          } else q += H
+          } else q += W
         }
       }),
       (r.prototype._renderPointer = function (n, o, s, l, u, f, d, p, v) {
@@ -102254,7 +102305,7 @@ var GaugeView = (function (a) {
           V = +n.get('max'),
           Q = [N, V],
           G = [f, d]
-        function q(Z, W) {
+        function q(Z, H) {
           var X = I.getItemModel(Z),
             Y = X.getModel('pointer'),
             K = parsePercent$1(Y.get('width'), u.r),
@@ -102269,45 +102320,45 @@ var GaugeView = (function (a) {
             ee
               ? (ae = createSymbol$1(ee, te - K / 2, oe - J, K, J, null, ne))
               : (ae = new PointerPath$1({ shape: { angle: -Math.PI / 2, width: K, r: J, x: te, y: oe } })),
-            (ae.rotation = -(W + Math.PI / 2)),
+            (ae.rotation = -(H + Math.PI / 2)),
             (ae.x = u.cx),
             (ae.y = u.cy),
             ae
           )
         }
-        function H(Z, W) {
+        function W(Z, H) {
           var X = _.get('roundCap'),
             Y = X ? Sausage : Sector$1,
             K = _.get('overlap'),
             J = K ? _.get('width') : v / I.count(),
             ee = K ? u.r - J : u.r - (Z + 1) * J,
             re = K ? u.r : u.r - Z * J,
-            te = new Y({ shape: { startAngle: f, endAngle: W, cx: u.cx, cy: u.cy, clockwise: p, r0: ee, r: re } })
+            te = new Y({ shape: { startAngle: f, endAngle: H, cx: u.cx, cy: u.cy, clockwise: p, r0: ee, r: re } })
           return K && (te.z2 = V - (I.get(L, Z) % V)), te
         }
         ;(R || M) &&
           (I.diff($)
             .add(function (Z) {
-              var W = I.get(L, Z)
+              var H = I.get(L, Z)
               if (M) {
                 var X = q(Z, f)
-                initProps(X, { rotation: -((isNaN(+W) ? G[0] : linearMap$2(W, Q, G, !0)) + Math.PI / 2) }, n),
+                initProps(X, { rotation: -((isNaN(+H) ? G[0] : linearMap$2(H, Q, G, !0)) + Math.PI / 2) }, n),
                   g.add(X),
                   I.setItemGraphicEl(Z, X)
               }
               if (R) {
-                var Y = H(Z, f),
+                var Y = W(Z, f),
                   K = _.get('clip')
-                initProps(Y, { shape: { endAngle: linearMap$2(W, Q, G, K) } }, n),
+                initProps(Y, { shape: { endAngle: linearMap$2(H, Q, G, K) } }, n),
                   g.add(Y),
                   setCommonECData(n.seriesIndex, I.dataType, Z, Y),
                   (A[Z] = Y)
               }
             })
-            .update(function (Z, W) {
+            .update(function (Z, H) {
               var X = I.get(L, Z)
               if (M) {
-                var Y = $.getItemGraphicEl(W),
+                var Y = $.getItemGraphicEl(H),
                   K = Y ? Y.rotation : f,
                   J = q(Z, K)
                 ;(J.rotation = K),
@@ -102316,9 +102367,9 @@ var GaugeView = (function (a) {
                   I.setItemGraphicEl(Z, J)
               }
               if (R) {
-                var ee = b[W],
+                var ee = b[H],
                   re = ee ? ee.shape.endAngle : f,
-                  te = H(Z, re),
+                  te = W(Z, re),
                   oe = _.get('clip')
                 updateProps$1(te, { shape: { endAngle: linearMap$2(X, Q, G, oe) } }, n),
                   g.add(te),
@@ -102328,8 +102379,8 @@ var GaugeView = (function (a) {
             })
             .execute(),
           I.each(function (Z) {
-            var W = I.getItemModel(Z),
-              X = W.getModel('emphasis'),
+            var H = I.getItemModel(Z),
+              X = H.getModel('emphasis'),
               Y = X.get('focus'),
               K = X.get('blurScope'),
               J = X.get('disabled')
@@ -102341,18 +102392,18 @@ var GaugeView = (function (a) {
                 var oe = ee.style
                 ee.useStyle(extend({ image: oe.image, x: oe.x, y: oe.y, width: oe.width, height: oe.height }, re))
               } else ee.useStyle(re), ee.type !== 'pointer' && ee.setColor(te)
-              ee.setStyle(W.getModel(['pointer', 'itemStyle']).getItemStyle()),
+              ee.setStyle(H.getModel(['pointer', 'itemStyle']).getItemStyle()),
                 ee.style.fill === 'auto' && ee.setStyle('fill', l(linearMap$2(I.get(L, Z), Q, [0, 1], !0))),
                 (ee.z2EmphasisLift = 0),
-                setStatesStylesFromModel(ee, W),
+                setStatesStylesFromModel(ee, H),
                 toggleHoverEmphasis(ee, Y, K, J)
             }
             if (R) {
               var ne = A[Z]
               ne.useStyle(I.getItemVisual(Z, 'style')),
-                ne.setStyle(W.getModel(['progress', 'itemStyle']).getItemStyle()),
+                ne.setStyle(H.getModel(['progress', 'itemStyle']).getItemStyle()),
                 (ne.z2EmphasisLift = 0),
-                setStatesStylesFromModel(ne, W),
+                setStatesStylesFromModel(ne, H),
                 toggleHoverEmphasis(ne, Y, K, J)
             }
           }),
@@ -102407,32 +102458,32 @@ var GaugeView = (function (a) {
             if (Q.get('show')) {
               var G = Q.get('offsetCenter'),
                 q = u.cx + parsePercent$1(G[0], u.r),
-                H = u.cy + parsePercent$1(G[1], u.r),
+                W = u.cy + parsePercent$1(G[1], u.r),
                 Z = b[R]
               Z.attr({
                 z2: _ ? 0 : 2,
                 style: createTextStyle$1(
                   Q,
-                  { x: q, y: H, text: d.getName(R), align: 'center', verticalAlign: 'middle' },
+                  { x: q, y: W, text: d.getName(R), align: 'center', verticalAlign: 'middle' },
                   { inheritColor: V }
                 ),
               }),
                 N.add(Z)
             }
-            var W = I.getModel('detail')
-            if (W.get('show')) {
-              var X = W.get('offsetCenter'),
+            var H = I.getModel('detail')
+            if (H.get('show')) {
+              var X = H.get('offsetCenter'),
                 Y = u.cx + parsePercent$1(X[0], u.r),
                 K = u.cy + parsePercent$1(X[1], u.r),
-                J = parsePercent$1(W.get('width'), u.r),
-                ee = parsePercent$1(W.get('height'), u.r),
+                J = parsePercent$1(H.get('width'), u.r),
+                ee = parsePercent$1(H.get('height'), u.r),
                 re = n.get(['progress', 'show']) ? d.getItemVisual(R, 'style').fill : V,
                 Z = A[R],
-                te = W.get('formatter')
+                te = H.get('formatter')
               Z.attr({
                 z2: _ ? 0 : 2,
                 style: createTextStyle$1(
-                  W,
+                  H,
                   {
                     x: Y,
                     y: K,
@@ -102445,7 +102496,7 @@ var GaugeView = (function (a) {
                   { inheritColor: re }
                 ),
               }),
-                setLabelValueAnimation(Z, { normal: W }, L, function (ne) {
+                setLabelValueAnimation(Z, { normal: H }, L, function (ne) {
                   return formatLabel(ne, te)
                 }),
                 M &&
@@ -102846,19 +102897,19 @@ function funnelLayout(a, r) {
     for (var Q = 0; Q < v.length; Q++) {
       var G = v[Q],
         q = v[Q + 1],
-        H = o.getItemModel(G)
+        W = o.getItemModel(G)
       if (f === 'horizontal') {
-        var Z = H.get(['itemStyle', 'width'])
+        var Z = W.get(['itemStyle', 'width'])
         Z == null ? (Z = N) : ((Z = parsePercent$1(Z, d)), l === 'ascending' && (Z = -Z))
-        var W = V(G, g),
+        var H = V(G, g),
           X = V(q, g + Z)
-        ;(g += Z + I), o.setItemLayout(G, { points: W.concat(X.slice().reverse()) })
+        ;(g += Z + I), o.setItemLayout(G, { points: H.concat(X.slice().reverse()) })
       } else {
-        var Y = H.get(['itemStyle', 'height'])
+        var Y = W.get(['itemStyle', 'height'])
         Y == null ? (Y = N) : ((Y = parsePercent$1(Y, p)), l === 'ascending' && (Y = -Y))
-        var W = V(G, $),
+        var H = V(G, $),
           X = V(q, $ + Y)
-        ;($ += Y + I), o.setItemLayout(G, { points: W.concat(X.slice().reverse()) })
+        ;($ += Y + I), o.setItemLayout(G, { points: H.concat(X.slice().reverse()) })
       }
     }
     labelLayout(o)
@@ -104308,9 +104359,9 @@ var SankeyPathShape = (function () {
               Q = V.get('localX'),
               G = V.get('localY'),
               q = A.node2.getLayout(),
-              H = A.node2.getModel(),
-              Z = H.get('localX'),
-              W = H.get('localY'),
+              W = A.node2.getModel(),
+              Z = W.get('localX'),
+              H = W.get('localY'),
               X = A.getLayout(),
               Y,
               K,
@@ -104326,7 +104377,7 @@ var SankeyPathShape = (function () {
                 ? ((Y = (Q != null ? Q * p : N.x) + X.sy),
                   (K = (G != null ? G * v : N.y) + N.dy),
                   (J = (Z != null ? Z * p : q.x) + X.ty),
-                  (ee = W != null ? W * v : q.y),
+                  (ee = H != null ? H * v : q.y),
                   (re = Y),
                   (te = K * (1 - L) + ee * L),
                   (oe = J),
@@ -104334,7 +104385,7 @@ var SankeyPathShape = (function () {
                 : ((Y = (Q != null ? Q * p : N.x) + N.dx),
                   (K = (G != null ? G * v : N.y) + X.sy),
                   (J = Z != null ? Z * p : q.x),
-                  (ee = (W != null ? W * v : q.y) + X.ty),
+                  (ee = (H != null ? H * v : q.y) + X.ty),
                   (re = Y * (1 - L) + J * L),
                   (te = K),
                   (oe = Y * L + J * (1 - L)),
@@ -105132,21 +105183,21 @@ function layoutSingleSeries(a, r, n) {
     N(I, M, !1), N(I, _, !0), I.push(A, M, R, _), V(I, A), V(I, R), V(I, b), s.setItemLayout(g, { initBaseline: b[f], ends: I })
   }
   function L(Q, G, q) {
-    var H = s.get(G, q),
+    var W = s.get(G, q),
       Z = []
-    ;(Z[u] = Q), (Z[f] = H)
-    var W
-    return isNaN(Q) || isNaN(H) ? (W = [NaN, NaN]) : ((W = o.dataToPoint(Z)), (W[u] += r)), W
+    ;(Z[u] = Q), (Z[f] = W)
+    var H
+    return isNaN(Q) || isNaN(W) ? (H = [NaN, NaN]) : ((H = o.dataToPoint(Z)), (H[u] += r)), H
   }
   function N(Q, G, q) {
-    var H = G.slice(),
+    var W = G.slice(),
       Z = G.slice()
-    ;(H[u] += l), (Z[u] -= l), q ? Q.push(H, Z) : Q.push(Z, H)
+    ;(W[u] += l), (Z[u] -= l), q ? Q.push(W, Z) : Q.push(Z, W)
   }
   function V(Q, G) {
     var q = G.slice(),
-      H = G.slice()
-    ;(q[u] -= l), (H[u] += l), Q.push(q, H)
+      W = G.slice()
+    ;(q[u] -= l), (W[u] += l), Q.push(q, W)
   }
 }
 function prepareBoxplotData(a, r) {
@@ -105509,18 +105560,18 @@ var positiveBorderColorQuery = ['itemStyle', 'borderColor'],
             Q = I.get(g, R),
             G = I.get($, R),
             q = Math.min(N, V),
-            H = Math.max(N, V),
+            W = Math.max(N, V),
             Z = re(q, L),
-            W = re(H, L),
+            H = re(W, L),
             X = re(Q, L),
             Y = re(G, L),
             K = []
-          te(K, W, 0), te(K, Z, 1), K.push(ne(Y), ne(W), ne(X), ne(Z))
+          te(K, H, 0), te(K, Z, 1), K.push(ne(Y), ne(H), ne(X), ne(Z))
           var J = _.getItemModel(R),
             ee = !!J.get(['itemStyle', 'borderColorDoji'])
           _.setItemLayout(R, {
             sign: getSign(I, R, N, V, v, ee),
-            initBaseline: N > V ? W[l] : Z[l],
+            initBaseline: N > V ? H[l] : Z[l],
             ends: K,
             brushRect: oe(Q, G, L),
           })
@@ -105558,17 +105609,17 @@ var positiveBorderColorQuery = ['itemStyle', 'borderColor'],
           (Q = M.next()) != null;
 
         ) {
-          var H = G.get(f, Q),
+          var W = G.get(f, Q),
             Z = G.get(p, Q),
-            W = G.get(v, Q),
+            H = G.get(v, Q),
             X = G.get(g, Q),
             Y = G.get($, Q)
-          if (isNaN(H) || isNaN(X) || isNaN(Y)) {
+          if (isNaN(W) || isNaN(X) || isNaN(Y)) {
             ;(R[I++] = NaN), (I += 3)
             continue
           }
-          ;(R[I++] = getSign(G, Q, Z, W, v, q)),
-            (N[s] = H),
+          ;(R[I++] = getSign(G, Q, Z, H, v, q)),
+            (N[s] = W),
             (N[l] = X),
             (L = r.dataToPoint(N, null, V)),
             (R[I++] = L ? L[0] : NaN),
@@ -106503,16 +106554,16 @@ var GRADIENT_LEVELS = 256,
             Q = 0,
             G = V.length,
             q = this.minOpacity,
-            H = this.maxOpacity,
-            Z = H - q;
+            W = this.maxOpacity,
+            Z = W - q;
           Q < G;
 
         ) {
           var L = V[Q + 3] / 256,
-            W = Math.floor(L * (GRADIENT_LEVELS - 1)) * 4
+            H = Math.floor(L * (GRADIENT_LEVELS - 1)) * 4
           if (L > 0) {
             var X = u(L) ? d : p
-            L > 0 && (L = L * Z + q), (V[Q++] = X[W]), (V[Q++] = X[W + 1]), (V[Q++] = X[W + 2]), (V[Q++] = X[W + 3] * L * 256)
+            L > 0 && (L = L * Z + q), (V[Q++] = X[H]), (V[Q++] = X[H + 1]), (V[Q++] = X[H + 2]), (V[Q++] = X[H + 3] * L * 256)
           } else Q += 4
         }
         return $.putImageData(N, 0, 0), g
@@ -106645,28 +106696,28 @@ var HeatmapView = (function (a) {
             Q = n.getModel('emphasis'),
             G = Q.get('focus'),
             q = Q.get('blurScope'),
-            H = Q.get('disabled'),
+            W = Q.get('disabled'),
             Z = d
               ? [_.mapDimension('x'), _.mapDimension('y'), _.mapDimension('value')]
               : [_.mapDimension('time'), _.mapDimension('value')],
-            W = s;
-          W < l;
-          W++
+            H = s;
+          H < l;
+          H++
         ) {
           var X = void 0,
-            Y = _.getItemVisual(W, 'style')
+            Y = _.getItemVisual(H, 'style')
           if (d) {
-            var K = _.get(Z[0], W),
-              J = _.get(Z[1], W)
-            if (isNaN(_.get(Z[2], W)) || isNaN(K) || isNaN(J) || K < g[0] || K > g[1] || J < $[0] || J > $[1]) continue
+            var K = _.get(Z[0], H),
+              J = _.get(Z[1], H)
+            if (isNaN(_.get(Z[2], H)) || isNaN(K) || isNaN(J) || K < g[0] || K > g[1] || J < $[0] || J > $[1]) continue
             var ee = f.dataToPoint([K, J])
             X = new Rect$3({ shape: { x: ee[0] - p / 2, y: ee[1] - v / 2, width: p, height: v }, style: Y })
           } else {
-            if (isNaN(_.get(Z[1], W))) continue
-            X = new Rect$3({ z2: 1, shape: f.dataToRect([_.get(Z[0], W)]).contentShape, style: Y })
+            if (isNaN(_.get(Z[1], H))) continue
+            X = new Rect$3({ z2: 1, shape: f.dataToRect([_.get(Z[0], H)]).contentShape, style: Y })
           }
           if (_.hasItemOption) {
-            var re = _.getItemModel(W),
+            var re = _.getItemModel(H),
               te = re.getModel('emphasis')
             ;(R = te.getModel('itemStyle').getItemStyle()),
               (I = re.getModel(['blur', 'itemStyle']).getItemStyle()),
@@ -106674,22 +106725,22 @@ var HeatmapView = (function (a) {
               (N = re.get(['itemStyle', 'borderRadius'])),
               (G = te.get('focus')),
               (q = te.get('blurScope')),
-              (H = te.get('disabled')),
+              (W = te.get('disabled')),
               (V = getLabelStatesModels(re))
           }
           X.shape.r = N
-          var oe = n.getRawValue(W),
+          var oe = n.getRawValue(H),
             ne = '-'
           oe && oe[2] != null && (ne = oe[2] + ''),
-            setLabelStyle(X, V, { labelFetcher: n, labelDataIndex: W, defaultOpacity: Y.opacity, defaultText: ne }),
+            setLabelStyle(X, V, { labelFetcher: n, labelDataIndex: H, defaultOpacity: Y.opacity, defaultText: ne }),
             (X.ensureState('emphasis').style = R),
             (X.ensureState('blur').style = I),
             (X.ensureState('select').style = L),
-            toggleHoverEmphasis(X, G, q, H),
+            toggleHoverEmphasis(X, G, q, W),
             (X.incremental = u),
             u && (X.states.emphasis.hoverLayer = !0),
             M.add(X),
-            _.setItemGraphicEl(W, X),
+            _.setItemGraphicEl(H, X),
             this._progressiveEls && this._progressiveEls.push(X)
         }
       }),
@@ -106712,9 +106763,9 @@ var HeatmapView = (function (a) {
           _ = A - $,
           R = M - b,
           I = [d.mapDimension('lng'), d.mapDimension('lat'), d.mapDimension('value')],
-          L = d.mapArray(I, function (G, q, H) {
+          L = d.mapArray(I, function (G, q, W) {
             var Z = n.dataToPoint([G, q])
-            return (Z[0] -= $), (Z[1] -= b), Z.push(H), Z
+            return (Z[0] -= $), (Z[1] -= b), Z.push(W), Z
           }),
           N = s.getExtent(),
           V =
@@ -106928,8 +106979,8 @@ function prepareLayoutInfo(a, r, n, o, s, l, u, f, d, p, v, g) {
       Q = L ? 0 : N * 2,
       G = isNumeric(o),
       q = G ? o : toIntTimes((R + Q) / V),
-      H = R - q * M
-    ;(N = H / 2 / (L ? q : Math.max(q - 1, 1))),
+      W = R - q * M
+    ;(N = W / 2 / (L ? q : Math.max(q - 1, 1))),
       (V = M + N * 2),
       (Q = L ? 0 : N * 2),
       !G && o !== 'fixed' && (q = p ? toIntTimes((Math.abs(p) + Q) / V) : 0),
@@ -106938,14 +106989,14 @@ function prepareLayoutInfo(a, r, n, o, s, l, u, f, d, p, v, g) {
       (g.symbolMargin = N)
   }
   var Z = A * (_ / 2),
-    W = (g.pathPosition = [])
-  ;(W[$.index] = n[$.wh] / 2),
-    (W[b.index] = u === 'start' ? Z : u === 'end' ? d - Z : d / 2),
-    l && ((W[0] += l[0]), (W[1] += l[1]))
+    H = (g.pathPosition = [])
+  ;(H[$.index] = n[$.wh] / 2),
+    (H[b.index] = u === 'start' ? Z : u === 'end' ? d - Z : d / 2),
+    l && ((H[0] += l[0]), (H[1] += l[1]))
   var X = (g.bundlePosition = [])
   ;(X[$.index] = n[$.xy]), (X[b.index] = n[b.xy])
   var Y = (g.barRectShape = extend({}, n))
-  ;(Y[b.wh] = A * Math.max(Math.abs(n[b.wh]), Math.abs(W[b.index] + Z))), (Y[$.wh] = n[$.wh])
+  ;(Y[b.wh] = A * Math.max(Math.abs(n[b.wh]), Math.abs(H[b.index] + Z))), (Y[$.wh] = n[$.wh])
   var K = (g.clipShape = {})
   ;(K[$.xy] = -n[$.xy]), (K[$.wh] = v.ecSize[$.wh]), (K[b.xy] = 0), (K[b.wh] = n[b.wh])
 }
@@ -107216,11 +107267,11 @@ var ThemeRiverView = (function (a) {
           return
         }
         for (var N = [], V = [], Q, G = d[R].indices, q = 0; q < G.length; q++) {
-          var H = l.getItemLayout(G[q]),
-            Z = H.x,
-            W = H.y0,
-            X = H.y
-          N.push(Z, W), V.push(Z, W + X), (Q = l.getItemVisual(G[q], 'style'))
+          var W = l.getItemLayout(G[q]),
+            Z = W.x,
+            H = W.y0,
+            X = W.y
+          N.push(Z, H), V.push(Z, H + X), (Q = l.getItemVisual(G[q], 'style'))
         }
         var Y,
           K = l.getItemLayout(G[0]),
@@ -107521,10 +107572,10 @@ var DEFAULT_SECTOR_Z = 2,
             Q != null && !L && (N.ignore = !Q)
             var G = _(I, 'position'),
               q = L ? g : g.states[R],
-              H = q.style.fill
-            q.textConfig = { outsideFill: I.get('color') === 'inherit' ? H : null, inside: G !== 'outside' }
+              W = q.style.fill
+            q.textConfig = { outsideFill: I.get('color') === 'inherit' ? W : null, inside: G !== 'outside' }
             var Z,
-              W = _(I, 'distance') || 0,
+              H = _(I, 'distance') || 0,
               X = _(I, 'align'),
               Y = _(I, 'rotate'),
               K = Math.PI * 0.5,
@@ -107532,12 +107583,12 @@ var DEFAULT_SECTOR_Z = 2,
               ee = normalizeRadian(Y === 'tangential' ? Math.PI / 2 - d : d),
               re = ee > K && !isRadianAroundZero(ee - K) && ee < J
             G === 'outside'
-              ? ((Z = u.r + W), (X = re ? 'right' : 'left'))
+              ? ((Z = u.r + H), (X = re ? 'right' : 'left'))
               : !X || X === 'center'
                 ? (f === 2 * Math.PI && u.r0 === 0 ? (Z = 0) : (Z = (u.r + u.r0) / 2), (X = 'center'))
                 : X === 'left'
-                  ? ((Z = u.r0 + W), (X = re ? 'right' : 'left'))
-                  : X === 'right' && ((Z = u.r - W), (X = re ? 'left' : 'right')),
+                  ? ((Z = u.r0 + H), (X = re ? 'right' : 'left'))
+                  : X === 'right' && ((Z = u.r - H), (X = re ? 'left' : 'right')),
               (N.style.align = X),
               (N.style.verticalAlign = _(I, 'verticalAlign') || 'middle'),
               (N.x = Z * p + u.cx),
@@ -107615,8 +107666,8 @@ var SunburstView = (function (a) {
           }
           function V(Q, G) {
             var q = Q == null ? null : I[Q],
-              H = G == null ? null : L[G]
-            M(q, H)
+              W = G == null ? null : L[G]
+            M(q, W)
           }
         }
         function M(I, L) {
@@ -107810,16 +107861,16 @@ function sunburstLayout(a, r, n) {
       Q = _.depth > 0,
       G = _.height - (Q ? -1 : 1),
       q = ($ - g) / (G || 1),
-      H = o.get('clockwise'),
+      W = o.get('clockwise'),
       Z = o.get('stillShowZeroSum'),
-      W = H ? 1 : -1,
+      H = W ? 1 : -1,
       X = function (ee, re) {
         if (!!ee) {
           var te = re
           if (ee !== M) {
             var oe = ee.getValue(),
               ne = N === 0 && Z ? V : oe * V
-            ne < A && (ne = A), (te = re + W * ne)
+            ne < A && (ne = A), (te = re + H * ne)
             var ae = ee.depth - R - (Q ? -1 : 1),
               se = g + q * ae,
               le = g + q * (ae + 1),
@@ -107832,7 +107883,7 @@ function sunburstLayout(a, r, n) {
                 fe != null && (se = parsePercent$1(fe, d / 2)),
                 ce != null && (le = parsePercent$1(ce, d / 2))
             }
-            ee.setLayout({ angle: ne, startAngle: re, endAngle: te, clockwise: H, cx: p, cy: v, r0: se, r: le })
+            ee.setLayout({ angle: ne, startAngle: re, endAngle: te, clockwise: W, cx: p, cy: v, r0: se, r: le })
           }
           if (ee.children && ee.children.length) {
             var de = 0
@@ -107847,7 +107898,7 @@ function sunburstLayout(a, r, n) {
       var Y = g,
         K = g + q,
         J = Math.PI * 2
-      M.setLayout({ angle: J, startAngle: b, endAngle: b + J, clockwise: H, cx: p, cy: v, r0: Y, r: K })
+      M.setLayout({ angle: J, startAngle: b, endAngle: b + J, clockwise: W, cx: p, cy: v, r0: Y, r: K })
     }
     X(_, b)
   })
@@ -108691,7 +108742,7 @@ function makeRenderItem(a, r, n, o) {
           ordinalRawValue: V,
           styleEmphasis: G,
           visual: Z,
-          barLayout: W,
+          barLayout: H,
           currentSeriesIndices: X,
           font: Y,
         },
@@ -108767,7 +108818,7 @@ function makeRenderItem(a, r, n, o) {
       se = createTextStyle$1(ae, null, ne, !1, !0)
     se.text = ae.getShallow('show') ? retrieve2(a.getFormattedLabel(J, NORMAL), getDefaultLabel(r, J)) : null
     var le = createTextConfig(ae, ne, !1)
-    return H(K, oe), (oe = convertToEC4StyleForCustomSerise(oe, se, le)), K && q(oe, K), (oe.legacy = !0), oe
+    return W(K, oe), (oe = convertToEC4StyleForCustomSerise(oe, se, le)), K && q(oe, K), (oe.legacy = !0), oe
   }
   function G(K, J) {
     J == null && (J = p)
@@ -108778,12 +108829,12 @@ function makeRenderItem(a, r, n, o) {
       ? retrieve3(a.getFormattedLabel(J, EMPHASIS), a.getFormattedLabel(J, NORMAL), getDefaultLabel(r, J))
       : null
     var oe = createTextConfig(re, null, !0)
-    return H(K, ee), (ee = convertToEC4StyleForCustomSerise(ee, te, oe)), K && q(ee, K), (ee.legacy = !0), ee
+    return W(K, ee), (ee = convertToEC4StyleForCustomSerise(ee, te, oe)), K && q(ee, K), (ee.legacy = !0), ee
   }
   function q(K, J) {
     for (var ee in J) hasOwn(J, ee) && (K[ee] = J[ee])
   }
-  function H(K, J) {
+  function W(K, J) {
     K && (K.textFill && (J.textFill = K.textFill), K.textPosition && (J.textPosition = K.textPosition))
   }
   function Z(K, J) {
@@ -108793,7 +108844,7 @@ function makeRenderItem(a, r, n, o) {
     }
     if (hasOwn(NON_STYLE_VISUAL_PROPS, K)) return r.getItemVisual(J, K)
   }
-  function W(K) {
+  function H(K) {
     if (l.type === 'cartesian2d') {
       var J = l.getBaseAxis()
       return getLayoutOnAxis(defaults({ axis: J }, K))
@@ -110489,37 +110540,37 @@ function barLayoutPolar(a, r, n) {
           Q = d.dim !== 'radius' || !l.get('roundCap', !0),
           G = A.dataToCoord(0),
           q = 0,
-          H = u.count();
-        q < H;
+          W = u.count();
+        q < W;
         q++
       ) {
         var Z = u.get(L, q),
-          W = u.get(N, q),
+          H = u.get(N, q),
           X = Z >= 0 ? 'p' : 'n',
           Y = G
-        V && (o[v][W] || (o[v][W] = { p: G, n: G }), (Y = o[v][W][X]))
+        V && (o[v][H] || (o[v][H] = { p: G, n: G }), (Y = o[v][H][X]))
         var K = void 0,
           J = void 0,
           ee = void 0,
           re = void 0
         if (A.dim === 'radius') {
           var te = A.dataToCoord(Z) - G,
-            oe = d.dataToCoord(W)
+            oe = d.dataToCoord(H)
           Math.abs(te) < R && (te = (te < 0 ? -1 : 1) * R),
             (K = Y),
             (J = Y + te),
             (ee = oe - $),
             (re = ee - b),
-            V && (o[v][W][X] = J)
+            V && (o[v][H][X] = J)
         } else {
           var ne = A.dataToCoord(Z, Q) - G,
-            ae = d.dataToCoord(W)
+            ae = d.dataToCoord(H)
           Math.abs(ne) < I && (ne = (ne < 0 ? -1 : 1) * I),
             (K = ae + $),
             (J = K + b),
             (ee = Y),
             (re = Y + ne),
-            V && (o[v][W][X] = re)
+            V && (o[v][H][X] = re)
         }
         u.setItemLayout(q, {
           cx: M,
@@ -111613,30 +111664,30 @@ var GraphicComponentModel = (function (a) {
               var q = createEl(p, $, d.type, s)
               q && (applyUpdateTransition(q, I, n, { isInit: !0 }), updateCommonAttrs(q, d, u, f))
             } else L === 'remove' && (updateLeaveTo(v, d), removeEl$1(v, d, s, n))
-            var H = s.get(p)
-            if (H && M)
+            var W = s.get(p)
+            if (W && M)
               if (N) {
-                var Z = H.getTextContent()
-                Z ? Z.attr(M) : H.setTextContent(new ZRText$1(M))
-              } else V && H.setTextContent(new ZRText$1(M))
-            if (H) {
-              var W = d.clipPath
-              if (W) {
-                var X = W.type,
+                var Z = W.getTextContent()
+                Z ? Z.attr(M) : W.setTextContent(new ZRText$1(M))
+              } else V && W.setTextContent(new ZRText$1(M))
+            if (W) {
+              var H = d.clipPath
+              if (H) {
+                var X = H.type,
                   Y = void 0,
                   Q = !1
                 if (N) {
-                  var K = H.getClipPath()
+                  var K = W.getClipPath()
                   ;(Q = !K || inner$7(K).type !== X), (Y = Q ? newEl(X) : K)
                 } else V && ((Q = !0), (Y = newEl(X)))
-                H.setClipPath(Y), applyUpdateTransition(Y, W, n, { isInit: Q }), applyKeyframeAnimation(Y, W.keyframeAnimation, n)
+                W.setClipPath(Y), applyUpdateTransition(Y, H, n, { isInit: Q }), applyKeyframeAnimation(Y, H.keyframeAnimation, n)
               }
-              var J = inner$7(H)
-              H.setTextConfig(_),
+              var J = inner$7(W)
+              W.setTextConfig(_),
                 (J.option = d),
-                setEventData(H, n, d),
-                setTooltipConfig({ el: H, componentModel: n, itemName: H.name, itemTooltipOption: d.tooltip }),
-                applyKeyframeAnimation(H, d.keyframeAnimation, n)
+                setEventData(W, n, d),
+                setTooltipConfig({ el: W, componentModel: n, itemName: W.name, itemTooltipOption: d.tooltip }),
+                applyKeyframeAnimation(W, d.keyframeAnimation, n)
             }
           })
         }
@@ -111672,8 +111723,8 @@ var GraphicComponentModel = (function (a) {
             if (!inner$7(b).isNew && N) {
               for (var V = g.transition, Q = {}, G = 0; G < p.length; G++) {
                 var q = p[G],
-                  H = L[q]
-                V && (isTransitionAll(V) || indexOf(V, q) >= 0) ? (Q[q] = H) : (b[q] = H)
+                  W = L[q]
+                V && (isTransitionAll(V) || indexOf(V, q) >= 0) ? (Q[q] = W) : (b[q] = W)
               }
               updateProps$1(b, Q, n, 0)
             } else b.attr(L)
@@ -112468,10 +112519,10 @@ var ToolboxView = (function (a) {
         }
         b(L, N, _),
           (L.setIconStatus = function (G, q) {
-            var H = this.option,
+            var W = this.option,
               Z = this.iconPaths
-            ;(H.iconStatus = H.iconStatus || {}),
-              (H.iconStatus[G] = q),
+            ;(W.iconStatus = W.iconStatus || {}),
+              (W.iconStatus[G] = q),
               Z[G] && (q === 'emphasis' ? enterEmphasis : leaveEmphasis)(Z[G])
           }),
           N instanceof ToolboxFeature && N.render && N.render(L, o, s, l)
@@ -112485,14 +112536,14 @@ var ToolboxView = (function (a) {
           Q
         isString(L) ? ((V = {}), (V[_] = L)) : (V = L), isString(N) ? ((Q = {}), (Q[_] = N)) : (Q = N)
         var G = (A.iconPaths = {})
-        each$f(V, function (q, H) {
+        each$f(V, function (q, W) {
           var Z = createIcon(q, {}, { x: -f / 2, y: -f / 2, width: f, height: f })
           Z.setStyle(R.getItemStyle())
-          var W = Z.ensureState('emphasis')
-          W.style = I.getItemStyle()
+          var H = Z.ensureState('emphasis')
+          H.style = I.getItemStyle()
           var X = new ZRText$1({
             style: {
-              text: Q[H],
+              text: Q[W],
               align: I.get('textAlign'),
               borderRadius: I.get('textBorderRadius'),
               padding: I.get('textPadding'),
@@ -112510,8 +112561,8 @@ var ToolboxView = (function (a) {
             ignore: !0,
           })
           Z.setTextContent(X),
-            setTooltipConfig({ el: Z, componentModel: n, itemName: H, formatterParamsExtra: { title: Q[H] } }),
-            (Z.__title = Q[H]),
+            setTooltipConfig({ el: Z, componentModel: n, itemName: W, formatterParamsExtra: { title: Q[W] } }),
+            (Z.__title = Q[W]),
             Z.on('mouseover', function () {
               var Y = I.getItemStyle(),
                 K = d
@@ -112529,12 +112580,12 @@ var ToolboxView = (function (a) {
                 (X.ignore = !n.get('showTitle')),
                 s.enterEmphasis(this)
             }).on('mouseout', function () {
-              A.get(['iconStatus', H]) !== 'emphasis' && s.leaveEmphasis(this), X.hide()
+              A.get(['iconStatus', W]) !== 'emphasis' && s.leaveEmphasis(this), X.hide()
             }),
-            (A.get(['iconStatus', H]) === 'emphasis' ? enterEmphasis : leaveEmphasis)(Z),
+            (A.get(['iconStatus', W]) === 'emphasis' ? enterEmphasis : leaveEmphasis)(Z),
             u.add(Z),
-            Z.on('click', bind$1(M.onclick, M, o, s, H)),
-            (G[H] = Z)
+            Z.on('click', bind$1(M.onclick, M, o, s, W)),
+            (G[W] = Z)
         })
       }
       layout(u, n, s),
@@ -112553,10 +112604,10 @@ var ToolboxView = (function (a) {
                 G = A.y + u.y + f,
                 q = !1
               G + V.height > s.getHeight() && ((R.position = 'top'), (q = !0))
-              var H = q ? -5 - V.height : f + 10
+              var W = q ? -5 - V.height : f + 10
               Q + V.width / 2 > s.getWidth()
-                ? ((R.position = ['100%', H]), (N.align = 'right'))
-                : Q - V.width / 2 < 0 && ((R.position = [0, H]), (N.align = 'left'))
+                ? ((R.position = ['100%', W]), (N.align = 'right'))
+                : Q - V.width / 2 < 0 && ((R.position = [0, W]), (N.align = 'left'))
             }
           })
     }),
@@ -114139,24 +114190,24 @@ var TooltipRichContent$1 = TooltipRichContent,
                 G = createTooltipMarkup('section', { header: Q, noHeader: !trim$1(Q), sortBlocks: !0, blocks: [] })
               v.blocks.push(G),
                 each$f(L.seriesDataIndices, function (q) {
-                  var H = s.getSeriesByIndex(q.seriesIndex),
+                  var W = s.getSeriesByIndex(q.seriesIndex),
                     Z = q.dataIndexInside,
-                    W = H.getDataParams(Z)
-                  if (!(W.dataIndex < 0)) {
-                    ;(W.axisDim = L.axisDim),
-                      (W.axisIndex = L.axisIndex),
-                      (W.axisType = L.axisType),
-                      (W.axisId = L.axisId),
-                      (W.axisValue = getAxisRawValue(N.axis, { value: V })),
-                      (W.axisValueLabel = Q),
-                      (W.marker = $.makeTooltipMarker('item', convertToColorString(W.color), d))
-                    var X = normalizeTooltipFormatResult(H.formatTooltip(Z, !0, null)),
+                    H = W.getDataParams(Z)
+                  if (!(H.dataIndex < 0)) {
+                    ;(H.axisDim = L.axisDim),
+                      (H.axisIndex = L.axisIndex),
+                      (H.axisType = L.axisType),
+                      (H.axisId = L.axisId),
+                      (H.axisValue = getAxisRawValue(N.axis, { value: V })),
+                      (H.axisValueLabel = Q),
+                      (H.marker = $.makeTooltipMarker('item', convertToColorString(H.color), d))
+                    var X = normalizeTooltipFormatResult(W.formatTooltip(Z, !0, null)),
                       Y = X.frag
                     if (Y) {
-                      var K = buildTooltipModel([H], l).get('valueFormatter')
+                      var K = buildTooltipModel([W], l).get('valueFormatter')
                       G.blocks.push(K ? extend({ valueFormatter: K }, Y) : Y)
                     }
-                    X.text && g.push(X.text), p.push(W)
+                    X.text && g.push(X.text), p.push(H)
                   }
                 })
             }
@@ -114684,21 +114735,21 @@ function brushVisual(a, r, n) {
         var G = V.coordinateSystem
         ;(A = A || G.hasAxisBrushed()),
           R(Q) &&
-            G.eachActiveState(V.getData(), function (q, H) {
-              q === 'active' && ($[H] = 1)
+            G.eachActiveState(V.getData(), function (q, W) {
+              q === 'active' && ($[W] = 1)
             })
       }
       function N(V, Q, G) {
         if (
           !(!V.brushSelector || brushModelNotControll(u, Q)) &&
-          (each$f(M, function (H) {
-            u.brushTargetManager.controlSeries(H, V, a) && G.push(H), (A = A || I(G))
+          (each$f(M, function (W) {
+            u.brushTargetManager.controlSeries(W, V, a) && G.push(W), (A = A || I(G))
           }),
           R(Q) && I(G))
         ) {
           var q = V.getData()
-          q.each(function (H) {
-            checkInRange(V, G, q, H) && ($[H] = 1)
+          q.each(function (W) {
+            checkInRange(V, G, q, W) && ($[W] = 1)
           })
         }
       }
@@ -114706,15 +114757,15 @@ function brushVisual(a, r, n) {
         var G = { seriesId: V.id, seriesIndex: Q, seriesName: V.name, dataIndex: [] }
         d.selected.push(G)
         var q = b[Q],
-          H = V.getData(),
+          W = V.getData(),
           Z = R(Q)
-            ? function (W) {
-                return $[W] ? (G.dataIndex.push(H.getRawIndex(W)), 'inBrush') : 'outOfBrush'
+            ? function (H) {
+                return $[H] ? (G.dataIndex.push(W.getRawIndex(H)), 'inBrush') : 'outOfBrush'
               }
-            : function (W) {
-                return checkInRange(V, q, H, W) ? (G.dataIndex.push(H.getRawIndex(W)), 'inBrush') : 'outOfBrush'
+            : function (H) {
+                return checkInRange(V, q, W, H) ? (G.dataIndex.push(W.getRawIndex(H)), 'inBrush') : 'outOfBrush'
               }
-        ;(R(Q) ? A : I(q)) && applyVisual(STATE_LIST, _, H, Z)
+        ;(R(Q) ? A : I(q)) && applyVisual(STATE_LIST, _, W, Z)
       })
     }),
     dispatchAction$1(r, s, l, o, n)
@@ -115323,14 +115374,14 @@ var SliderTimelineModel$1 = SliderTimelineModel,
           Q = b && $.get('showPlayBtn', !0),
           G = b && $.get('showPrevBtn', !0),
           q = b && $.get('showNextBtn', !0),
-          H = 0,
+          W = 0,
           Z = g
         V === 'left' || V === 'bottom'
-          ? (Q && ((I = [0, 0]), (H += _)), G && ((L = [H, 0]), (H += _)), q && ((N = [Z - A, 0]), (Z -= _)))
-          : (Q && ((I = [Z - A, 0]), (Z -= _)), G && ((L = [0, 0]), (H += _)), q && ((N = [Z - A, 0]), (Z -= _)))
-        var W = [H, Z]
+          ? (Q && ((I = [0, 0]), (W += _)), G && ((L = [W, 0]), (W += _)), q && ((N = [Z - A, 0]), (Z -= _)))
+          : (Q && ((I = [Z - A, 0]), (Z -= _)), G && ((L = [0, 0]), (W += _)), q && ((N = [Z - A, 0]), (Z -= _)))
+        var H = [W, Z]
         return (
-          n.get('inverse') && W.reverse(),
+          n.get('inverse') && H.reverse(),
           {
             viewRect: u,
             mainLength: g,
@@ -115343,7 +115394,7 @@ var SliderTimelineModel$1 = SliderTimelineModel,
             playPosition: I,
             prevBtnPosition: L,
             nextBtnPosition: N,
-            axisExtent: W,
+            axisExtent: H,
             controlSize: A,
             controlGap: M,
           }
@@ -116775,12 +116826,12 @@ var getDefaultSelectorOptions = function (a, r) {
                     if (!v.get(M) && G.legendVisualProvider) {
                       var q = G.legendVisualProvider
                       if (!q.containName(M)) return
-                      var H = q.indexOfName(M),
-                        Z = q.getItemVisual(H, 'style'),
-                        W = q.getItemVisual(H, 'legendIcon'),
+                      var W = q.indexOfName(M),
+                        Z = q.getItemVisual(W, 'style'),
+                        H = q.getItemVisual(W, 'legendIcon'),
                         X = parse(Z.fill)
                       X && X[3] === 0 && ((X[3] = 0.2), (Z = extend(extend({}, Z), { fill: stringify(X, 'rgba') })))
-                      var Y = this._createItem(G, M, A, b, o, n, {}, Z, W, g, l)
+                      var Y = this._createItem(G, M, A, b, o, n, {}, Z, H, g, l)
                       Y.on('click', curry(dispatchSelectAction, null, M, l, $))
                         .on('mouseover', curry(dispatchHighlightAction, null, M, l, $))
                         .on('mouseout', curry(dispatchDownplayAction, null, M, l, $)),
@@ -116853,16 +116904,16 @@ var getDefaultSelectorOptions = function (a, r) {
           )
         }
         var q = f === 'left' ? A + 5 : -5,
-          H = f,
+          W = f,
           Z = u.get('formatter'),
-          W = o
-        isString(Z) && Z ? (W = Z.replace('{name}', o != null ? o : '')) : isFunction(Z) && (W = Z(o))
+          H = o
+        isString(Z) && Z ? (H = Z.replace('{name}', o != null ? o : '')) : isFunction(Z) && (H = Z(o))
         var X = _ ? Q.getTextColor() : l.get('inactiveColor')
         V.add(
           new ZRText$1({
             style: createTextStyle$1(
               Q,
-              { text: W, x: q, y: M / 2, fill: X, align: H, verticalAlign: 'middle' },
+              { text: H, x: q, y: M / 2, fill: X, align: W, verticalAlign: 'middle' },
               { inheritColor: X }
             ),
           })
@@ -117731,29 +117782,29 @@ var SliderZoomModel = (function (a) {
             I = 0,
             L = Math.round(u.count() / o[0]),
             N
-          u.each([d], function (H, Z) {
+          u.each([d], function (W, Z) {
             if (L > 0 && Z % L) {
               I += R
               return
             }
-            var W = H == null || isNaN(H) || H === '',
-              X = W ? 0 : linearMap$2(H, g, b, !0)
-            W && !N && Z
+            var H = W == null || isNaN(W) || W === '',
+              X = H ? 0 : linearMap$2(W, g, b, !0)
+            H && !N && Z
               ? (M.push([M[M.length - 1][0], 0]), _.push([_[_.length - 1][0], 0]))
-              : !W && N && (M.push([I, 0]), _.push([I, 0])),
+              : !H && N && (M.push([I, 0]), _.push([I, 0])),
               M.push([I, X]),
               _.push([I, X]),
               (I += R),
-              (N = W)
+              (N = H)
           }),
             (p = this._shadowPolygonPts = M),
             (v = this._shadowPolylinePts = _)
         }
         ;(this._shadowData = u), (this._shadowDim = d), (this._shadowSize = [o[0], o[1]])
         var V = this.dataZoomModel
-        function Q(H) {
-          var Z = V.getModel(H ? 'selectedDataBackground' : 'dataBackground'),
-            W = new Group$4(),
+        function Q(W) {
+          var Z = V.getModel(W ? 'selectedDataBackground' : 'dataBackground'),
+            H = new Group$4(),
             X = new Polygon$1({
               shape: { points: p },
               segmentIgnoreThreshold: 1,
@@ -117768,7 +117819,7 @@ var SliderZoomModel = (function (a) {
               silent: !0,
               z2: -19,
             })
-          return W.add(X), W.add(Y), W
+          return H.add(X), H.add(Y), H
         }
         for (var G = 0; G < 3; G++) {
           var q = Q(G === 1)
@@ -117855,19 +117906,19 @@ var SliderZoomModel = (function (a) {
                 enableHoverEmphasis(V)
               var q = d.get('handleColor')
               q != null && (V.style.fill = q), u.add((s[L] = V))
-              var H = d.getModel('textStyle')
+              var W = d.getModel('textStyle')
               n.add(
                 (l[L] = new ZRText$1({
                   silent: !0,
                   invisible: !0,
-                  style: createTextStyle$1(H, {
+                  style: createTextStyle$1(W, {
                     x: 0,
                     y: 0,
                     text: '',
                     verticalAlign: 'middle',
                     align: 'center',
-                    fill: H.getTextColor(),
-                    font: H.getFont(),
+                    fill: W.getTextColor(),
+                    font: W.getFont(),
                   }),
                   z2: 10,
                 }))
@@ -118861,12 +118912,12 @@ var linearMap = linearMap$2,
           var G = { x: _, y: M, style: { fill: b } },
             q = { style: { x: I[0], y: I[1] } }
           if (u.ecModel.isAnimationEnabled() && !this._firstShowIndicator) {
-            var H = { duration: 100, easing: 'cubicInOut', additive: !0 }
-            ;(g.x = R.x), (g.y = R.y), g.animateTo(G, H), L.animateTo(q, H)
+            var W = { duration: 100, easing: 'cubicInOut', additive: !0 }
+            ;(g.x = R.x), (g.y = R.y), g.animateTo(G, W), L.animateTo(q, W)
           } else g.attr(G), L.attr(q)
           this._firstShowIndicator = !1
           var Z = this._shapes.handleLabels
-          if (Z) for (var W = 0; W < Z.length; W++) this.api.enterBlur(Z[W])
+          if (Z) for (var H = 0; H < Z.length; H++) this.api.enterBlur(Z[H])
         }
       }),
       (r.prototype._enableHoverLinkToSeries = function () {
@@ -119545,8 +119596,8 @@ function ariaVisual(a, r) {
               var Q = M[V],
                 G = A.getName(V) || V + '',
                 q = getDecalFromPalette($.ecModel, G, _, R),
-                H = b.getItemVisual(Q, 'decal')
-              b.setItemVisual(Q, 'decal', N(H, q))
+                W = b.getItemVisual(Q, 'decal')
+              b.setItemVisual(Q, 'decal', N(W, q))
             })
           }
           function N(V, Q) {
@@ -119579,11 +119630,11 @@ function ariaVisual(a, r) {
         var L = [],
           N = $ > 1 ? v.get(['series', 'multiple', 'prefix']) : v.get(['series', 'single', 'prefix'])
         ;(_ += u(N, { seriesCount: $ })),
-          a.eachSeries(function (q, H) {
-            if (H < M) {
+          a.eachSeries(function (q, W) {
+            if (W < M) {
               var Z = void 0,
-                W = q.get('name'),
-                X = W ? 'withName' : 'withoutName'
+                H = q.get('name'),
+                X = H ? 'withName' : 'withoutName'
               ;(Z = $ > 1 ? v.get(['series', 'multiple', X]) : v.get(['series', 'single', X])),
                 (Z = u(Z, { seriesId: q.seriesIndex, seriesName: q.get('name'), seriesType: d(q.subType) }))
               var Y = q.getData()
@@ -119976,15 +120027,15 @@ function pathToBezierCurves(a) {
           G = r[_++],
           q = r[_++] + G
         _ += 1
-        var H = !r[_++]
+        var W = !r[_++]
         ;($ = Math.cos(G) * V + L),
           (b = Math.sin(G) * Q + N),
           I ? ((f = $), (d = b), p(f, d)) : v(l, u, $, b),
           (l = Math.cos(q) * V + L),
           (u = Math.sin(q) * Q + N)
-        for (var Z = ((H ? -1 : 1) * Math.PI) / 2, W = G; H ? W > q : W < q; W += Z) {
-          var X = H ? Math.max(W + Z, q) : Math.min(W + Z, q)
-          g(W, X, L, N, V, Q)
+        for (var Z = ((W ? -1 : 1) * Math.PI) / 2, H = G; W ? H > q : H < q; H += Z) {
+          var X = W ? Math.max(H + Z, q) : Math.min(H + Z, q)
+          g(H, X, L, N, V, Q)
         }
         break
       case CMD.R:
@@ -120034,12 +120085,12 @@ function adpativeBezier(a, r, n, o, s, l, u, f, d, p) {
     d.push(u, f)
     return
   }
-  var H = [],
+  var W = [],
     Z = []
-  cubicSubdivide(a, n, s, u, 0.5, H),
+  cubicSubdivide(a, n, s, u, 0.5, W),
     cubicSubdivide(r, o, l, f, 0.5, Z),
-    adpativeBezier(H[0], Z[0], H[1], Z[1], H[2], Z[2], H[3], Z[3], d, p),
-    adpativeBezier(H[4], Z[4], H[5], Z[5], H[6], Z[6], H[7], Z[7], d, p)
+    adpativeBezier(W[0], Z[0], W[1], Z[1], W[2], Z[2], W[3], Z[3], d, p),
+    adpativeBezier(W[4], Z[4], W[5], Z[5], W[6], Z[6], W[7], Z[7], d, p)
 }
 function pathToPolygons(a, r) {
   var n = pathToBezierCurves(a),
@@ -120380,20 +120431,20 @@ function findBestMorphingRotation(a, r, n, o) {
     }
     if (((g[0] = f[R] - p[0]), (g[1] = f[R + 1] - p[1]), n > 0))
       for (var V = o / n, Q = -o / 2; Q <= o / 2; Q += V) {
-        for (var G = Math.sin(Q), q = Math.cos(Q), H = 0, L = 0; L < f.length; L += 2) {
+        for (var G = Math.sin(Q), q = Math.cos(Q), W = 0, L = 0; L < f.length; L += 2) {
           var Z = g[L],
-            W = g[L + 1],
+            H = g[L + 1],
             X = d[L] - v[0],
             Y = d[L + 1] - v[1],
             K = X * q - Y * G,
             J = X * G + Y * q
           ;(M[L] = K), (M[L + 1] = J)
           var ee = K - Z,
-            re = J - W
-          H += ee * ee + re * re
+            re = J - H
+          W += ee * ee + re * re
         }
-        if (H < A) {
-          ;(A = H), (b = Q)
+        if (W < A) {
+          ;(A = W), (b = Q)
           for (var te = 0; te < M.length; te++) $[te] = M[te]
         }
       }
@@ -120460,25 +120511,25 @@ function prepareMorphPath(a, r) {
           G = Math.sin(N),
           q = Math.cos(N)
         lerp$1(M, V, Q, b)
-        for (var H = 0; H < I.length; H += 2) {
-          var Z = I[H],
-            W = I[H + 1],
-            X = L[H],
-            Y = L[H + 1],
+        for (var W = 0; W < I.length; W += 2) {
+          var Z = I[W],
+            H = I[W + 1],
+            X = L[W],
+            Y = L[W + 1],
             K = Z * A + X * b,
-            J = W * A + Y * b
-          ;(g[H] = K * q - J * G + M[0]), (g[H + 1] = K * G + J * q + M[1])
+            J = H * A + Y * b
+          ;(g[W] = K * q - J * G + M[0]), (g[W + 1] = K * G + J * q + M[1])
         }
         var ee = g[0],
           re = g[1]
         $.moveTo(ee, re)
-        for (var H = 2; H < I.length; ) {
-          var X = g[H++],
-            Y = g[H++],
-            te = g[H++],
-            oe = g[H++],
-            ne = g[H++],
-            ae = g[H++]
+        for (var W = 2; W < I.length; ) {
+          var X = g[W++],
+            Y = g[W++],
+            te = g[W++],
+            oe = g[W++],
+            ne = g[W++],
+            ae = g[W++]
           ee === X && re === Y && te === ne && oe === ae ? $.lineTo(ne, ae) : $.bezierCurveTo(X, Y, te, oe, ne, ae),
             (ee = ne),
             (re = ae)
@@ -120710,15 +120761,15 @@ function applyMorphAnimation(a, r, n, o, s, l) {
       G = R.one
     if (Q.length === 1 && !V) {
       var q = I ? Q[0] : G,
-        H = I ? G : Q[0]
-      if (isCombineMorphing(q)) g({ many: [q], one: H }, !0, L, N, !0)
+        W = I ? G : Q[0]
+      if (isCombineMorphing(q)) g({ many: [q], one: W }, !0, L, N, !0)
       else {
         var Z = f ? defaults({ delay: f(L, N) }, d) : d
-        morphPath(q, H, Z), l(q, H, q, H, Z)
+        morphPath(q, W, Z), l(q, W, q, W, Z)
       }
     } else
       for (
-        var W = defaults(
+        var H = defaults(
             {
               dividePath: pathDividers[n],
               individualDelay:
@@ -120729,7 +120780,7 @@ function applyMorphAnimation(a, r, n, o, s, l) {
             },
             d
           ),
-          X = I ? combineMorph(Q, G, W) : separateMorph(G, Q, W),
+          X = I ? combineMorph(Q, G, H) : separateMorph(G, Q, H),
           Y = X.fromIndividuals,
           K = X.toIndividuals,
           J = Y.length,
@@ -120907,17 +120958,17 @@ function transitionBetween(a, r, n) {
       Q = s[L],
       G = Q.data.hostModel,
       q = V.data.getItemGraphicEl(V.dataIndex),
-      H = Q.data.getItemGraphicEl(Q.dataIndex)
-    if (q === H) {
-      H && animateElementStyles(H, Q.dataIndex, G)
+      W = Q.data.getItemGraphicEl(Q.dataIndex)
+    if (q === W) {
+      W && animateElementStyles(W, Q.dataIndex, G)
       return
     }
     ;(q && M[q.id]) ||
-      (H &&
-        (stopAnimation(H),
+      (W &&
+        (stopAnimation(W),
         q
-          ? (stopAnimation(q), removeEl(q), (u = !0), applyMorphAnimation(getPathList(q), getPathList(H), Q.divide, G, L, l))
-          : fadeInElement(H, G, L)))
+          ? (stopAnimation(q), removeEl(q), (u = !0), applyMorphAnimation(getPathList(q), getPathList(W), Q.divide, G, L, l))
+          : fadeInElement(W, G, L)))
   }
   new DataDiffer$1(o, s, b(!0, A), b(!1, A), null, 'multiple')
     .update(I)
@@ -120926,7 +120977,7 @@ function transitionBetween(a, r, n) {
         Q = V.data,
         G = Q.hostModel,
         q = Q.getItemGraphicEl(V.dataIndex),
-        H = filter(
+        W = filter(
           map$1(N, function (Z) {
             return o[Z].data.getItemGraphicEl(o[Z].dataIndex)
           }),
@@ -120936,12 +120987,12 @@ function transitionBetween(a, r, n) {
         )
       q &&
         (stopAnimation(q),
-        H.length
-          ? (each$f(H, function (Z) {
+        W.length
+          ? (each$f(W, function (Z) {
               stopAnimation(Z), removeEl(Z)
             }),
             (u = !0),
-            applyMorphAnimation(getPathList(H), getPathList(q), V.divide, G, L, l))
+            applyMorphAnimation(getPathList(W), getPathList(q), V.divide, G, L, l))
           : fadeInElement(q, G, V.dataIndex))
     })
     .updateOneToMany(function (L, N) {
@@ -120949,22 +121000,22 @@ function transitionBetween(a, r, n) {
         Q = V.data.getItemGraphicEl(V.dataIndex)
       if (!(Q && M[Q.id])) {
         var G = filter(
-            map$1(L, function (H) {
-              return s[H].data.getItemGraphicEl(s[H].dataIndex)
+            map$1(L, function (W) {
+              return s[W].data.getItemGraphicEl(s[W].dataIndex)
             }),
-            function (H) {
-              return H && H !== Q
+            function (W) {
+              return W && W !== Q
             }
           ),
           q = s[L[0]].data.hostModel
         G.length &&
-          (each$f(G, function (H) {
-            return stopAnimation(H)
+          (each$f(G, function (W) {
+            return stopAnimation(W)
           }),
           Q
             ? (stopAnimation(Q), removeEl(Q), (u = !0), applyMorphAnimation(getPathList(Q), getPathList(G), V.divide, q, L[0], l))
-            : each$f(G, function (H) {
-                return fadeInElement(H, q, L[0])
+            : each$f(G, function (W) {
+                return fadeInElement(W, q, L[0])
               }))
       }
     })
@@ -121329,10 +121380,10 @@ extendChartView({
     }
     var G = N ? 0 : M - d,
       q = N ? 0 : _ - d,
-      H = null
+      W = null
     s.add(K())
     var Z = this._data,
-      W = []
+      H = []
     l
       .diff(Z)
       .add(function (te) {
@@ -121344,7 +121395,7 @@ extendChartView({
           ee(te, oe, null),
           s.add(oe),
           l.setItemGraphicEl(te, oe),
-          W.push(oe)
+          H.push(oe)
       })
       .update(function (te, oe) {
         for (
@@ -121376,14 +121427,14 @@ extendChartView({
           ee(te, ne, ne),
           s.add(ne),
           l.setItemGraphicEl(te, ne),
-          W.push(ne)
+          H.push(ne)
       })
       .remove(function (te) {
         var oe = Z.getItemGraphicEl(te)
         s.remove(oe)
       })
       .execute(),
-      u.get('label.show') && s.add(re(W)),
+      u.get('label.show') && s.add(re(H)),
       (this._shape = V),
       (this._data = l)
     function X(te, oe) {
@@ -121491,7 +121542,7 @@ extendChartView({
             .when(he / 2, { phase: de + fe })
             .when(he, { phase: de * 2 + fe })
             .during(function () {
-              H && H.dirty(!0)
+              W && W.dirty(!0)
             })
             .start()
     }
@@ -121523,7 +121574,7 @@ extendChartView({
       var de = new Group$4()
       de.add(le), de.add(ue)
       var pe = X(d, !0)
-      return (H = new CompoundPath$1({ shape: { paths: te }, x: M, y: _ })), H.setClipPath(pe), ue.setClipPath(H), de
+      return (W = new CompoundPath$1({ shape: { paths: te }, x: M, y: _ })), W.setClipPath(pe), ue.setClipPath(W), de
     }
   },
   dispose: function () {},
@@ -121581,7 +121632,7 @@ const _sfc_main$4 = {
 var figureCard = _export_sfc(_sfc_main$4, [['__scopeId', 'data-v-1923e8b2']]),
   Hydrograph_vue_vue_type_style_index_0_scoped_42612070_lang = ''
 const _hoisted_1$3 = { class: 'v-figure-content' },
-  _hoisted_2$3 = { class: 'flex-row v-figure-label' },
+  _hoisted_2$2 = { class: 'flex-row v-figure-label' },
   _hoisted_3$2 = ['id'],
   _hoisted_4$1 = { key: 0, class: 'flex-row v-figure-footer' },
   _sfc_main$3 = {
@@ -121703,7 +121754,7 @@ const _hoisted_1$3 = { class: 'v-figure-content' },
             {
               default: require$$0$1.withCtx(() => [
                 require$$0$1.createElementVNode('div', _hoisted_1$3, [
-                  require$$0$1.createElementVNode('div', _hoisted_2$3, require$$0$1.toDisplayString(o.label), 1),
+                  require$$0$1.createElementVNode('div', _hoisted_2$2, require$$0$1.toDisplayString(o.label), 1),
                   require$$0$1.createElementVNode(
                     'div',
                     {
@@ -121738,7 +121789,7 @@ const _hoisted_1$2 = {
     class: 'flex-column',
     style: { width: '100%', height: '100%', 'justify-content': 'space-between', 'align-items': 'flex-start' },
   },
-  _hoisted_2$2 = { class: 'flex-column hexagon-icon-content' },
+  _hoisted_2$1 = { class: 'flex-column hexagon-icon-content' },
   _hoisted_3$1 = { class: 'flex-row figure-label' },
   _hoisted_4 = { class: 'figure-value-number' },
   _hoisted_5 = { key: 0, class: 'flex-row v-figure-footer' },
@@ -121835,7 +121886,7 @@ const _hoisted_1$2 = {
                       style: require$$0$1.normalizeStyle({ 'padding-bottom': '4px', height: r ? 'calc(100% - 20px)' : '100%' }),
                     },
                     [
-                      require$$0$1.createElementVNode('div', _hoisted_2$2, [
+                      require$$0$1.createElementVNode('div', _hoisted_2$1, [
                         require$$0$1.createElementVNode(
                           'div',
                           { class: 'hexagon-icon-box1', style: require$$0$1.normalizeStyle({ background: o.fontColor }) },
@@ -121930,7 +121981,7 @@ const _hoisted_1$2 = {
 var hexagonB = _export_sfc(_sfc_main$2, [['__scopeId', 'data-v-e167bb99']]),
   RectangleA_vue_vue_type_style_index_0_scoped_fd335db5_rel_stylesheet_2Fscss_lang = ''
 const _hoisted_1$1 = { class: 'v-figure-content' },
-  _hoisted_2$1 = { class: 'figure-value-bar' },
+  _hoisted_2 = { class: 'figure-value-bar' },
   _hoisted_3 = { key: 0, class: 'flex-row v-figure-footer' },
   _sfc_main$1 = {
     __name: 'RectangleA',
@@ -122010,7 +122061,7 @@ const _hoisted_1$1 = { class: 'v-figure-content' },
                       }),
                     },
                     [
-                      require$$0$1.createElementVNode('div', _hoisted_2$1, [
+                      require$$0$1.createElementVNode('div', _hoisted_2, [
                         require$$0$1.createElementVNode(
                           'span',
                           {
@@ -122056,16 +122107,19 @@ withInstall(figureCard)
 withInstall(hexagonB)
 withInstall(hexagonB)
 withInstall(rectangleA)
-const _hoisted_1 = { id: 'displayGenerate' },
-  _hoisted_2 = { style: { margin: '12px 0', 'text-align': 'center', width: '100%' } },
+const _hoisted_1 = { style: { margin: '12px 0', 'text-align': 'center', width: '100%' } },
   _sfc_main = {
     __name: 'displayForm',
     props: {
       formId: { type: String, default: () => null },
       formConfig: { type: Object, default: () => ({}) },
       modelValue: { type: Object, default: () => ({}) },
+      saveBtn: { type: Boolean, default: () => !1 },
+      printBtn: { type: Boolean, default: () => !1 },
+      printPdfBtn: { type: Boolean, default: () => !1 },
+      getDataApiParams: { type: Object },
     },
-    emits: ['back'],
+    emits: ['back', 'update:modelValue', 'save'],
     setup(a, { expose: r, emit: n }) {
       const o = require$$0$1.ref(),
         s = (M = '') => {
@@ -122090,113 +122144,158 @@ const _hoisted_1 = { id: 'displayGenerate' },
           set: (M) => {
             f('update:modelValue', M)
           },
-        })
-      ;(() => {
-        if (!u.formId) {
-          d.formConfig = u.formConfig
-          return
+        }),
+        v = () => {
+          if (!u.formId) {
+            d.formConfig = u.formConfig
+            return
+          }
+          const M = { formsId: u.formId, pageSize: 1e4, pageNum: 1 }
+          let _ = APP_GLOBAL.API.FORM_URL.dynamicMetadataGetDynamicComponentsMetadataPage
+          window.rawWindow && (_ = window.rawWindow.APP_GLOBAL.API.FORM_URL.dynamicMetadataGetDynamicComponentsMetadataPage),
+            l.$http
+              .requestJSON('post', _, M)
+              .then((R) => {
+                R.code == 'KZ0000' && ((d.data = R.data.records), g(d.data))
+              })
+              .finally(() => {
+                d.viewRemoveLoading = !1
+              })
         }
-        const M = { formsId: u.formId, pageSize: 1e4, pageNum: 1 },
-          _ = APP_GLOBAL.API.FORM_URL.dynamicMetadataGetDynamicComponentsMetadataPage
-        l.$http
-          .requestJSON('post', _, M)
-          .then((R) => {
-            R.code == 'KZ0000' && ((d.data = R.data.records), g(d.data))
-          })
-          .finally(() => {
-            d.viewRemoveLoading = !1
-          })
-      })()
+      require$$0$1.watch(
+        () => u.formId,
+        (M) => {
+          v()
+        }
+      ),
+        v()
       const g = (M) => {
           const _ = { config: {}, list: [] }
           M.forEach((R) => {
             R.type == 'form_config' ? (_.config = JSON.parse(R.extension)) : _.list.push({ ...JSON.parse(R.extension) })
           }),
             (d.formConfig = _),
+            (d.formConfig.config.bts = d.formConfig.config.bts || []),
             d.formConfig.config.getDataApi && b()
         },
         $ = () => o.value.getData(),
         b = () => {
-          const M = APP_GLOBAL.CONFIG.BASE_URL + d.formConfig.config.getDataApi
-          l.$http
-            .requestJSON('post', M, {})
-            .then((_) => {
-              if (_.code == 'KZ0000')
-                if (d.formConfig.config.setInitDataFun) {
-                  const R = `${d.formConfig.config.setInitDataFun} ;return list`,
-                    L = new Function('formValue', 'list', 'data', R)(p.value, d.formConfig.list, _.data)
-                  d.formConfig.list = L
-                } else p.value = _.data
-            })
-            .finally(() => {
-              d.loading = !1
-            })
+          const M = APP_GLOBAL.CONFIG.BASE_URL + d.formConfig.config.getDataApi,
+            _ = { ...u.getDataApiParams }
+          d.formConfig.config.getDataApiParams &&
+            d.formConfig.config.getDataApiParams.forEach((R) => {
+              _[R.label] = R.value
+            }),
+            l.$http
+              .requestJSON('post', M, _)
+              .then((R) => {
+                if (R.code == 'KZ0000')
+                  if (d.formConfig.config.setInitDataFun) {
+                    const I = `${d.formConfig.config.setInitDataFun}`,
+                      N = new Function('formValue', 'data', I)(p.value, R.data || {})
+                    p.value = Object.assign(p.value, N)
+                  } else Object.assign(p.value, R.data)
+              })
+              .finally(() => {
+                d.loading = !1
+              })
         },
         A = () => {
-          d.loading = !0
           const M = APP_GLOBAL.CONFIG.BASE_URL + d.formConfig.config.saveApi
           let _ = { ...p.value }
           if (d.formConfig.config.setDataFun) {
-            const R = `${d.formConfig.config.setDataFun} ;return params`
-            _ = new Function('params', 'list', R)(_, d.formConfig.list)
+            const R = `${d.formConfig.config.setDataFun}`
+            _ = new Function('params', 'list', R)(_, d.formConfig.list) || _
           }
           l.$http
             .requestJSON('post', M, _)
             .then((R) => {
-              R.code == 'KZ0000' ? l.$message.success(R.message) : l.$message.error(R.message)
+              R.code == 'KZ0000' ? (l.$message.success(R.message), f('save', R)) : l.$message.error(R.message)
             })
             .finally(() => {
               d.loading = !1
             })
         }
       return (
-        r({ validate: $ }),
+        r({ fecthFormConfig: v, validate: $ }),
         (M, _) => {
+          var I
           const R = require$$0$1.resolveComponent('el-button')
           return (
             require$$0$1.openBlock(),
-            require$$0$1.createBlock(require$$0$1.unref(VMain), null, {
-              default: require$$0$1.withCtx(({ tableHeight: I }) => [
-                require$$0$1.createElementVNode('div', _hoisted_1, [
-                  require$$0$1.createVNode(
-                    generateForm,
-                    {
-                      ref_key: 'generateFormRef',
-                      ref: o,
-                      modelValue: p.value,
-                      'onUpdate:modelValue': _[0] || (_[0] = (L) => (p.value = L)),
-                      data: d.formConfig,
-                      style: { flex: '1' },
-                    },
-                    null,
-                    8,
-                    ['modelValue', 'data']
-                  ),
-                ]),
-              ]),
-              pageFooter: require$$0$1.withCtx(() => [
-                require$$0$1.createElementVNode('div', _hoisted_2, [
-                  require$$0$1.createVNode(
-                    R,
-                    { type: 'primary', loading: d.loading, onClick: A },
-                    { default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('\u4FDD\u5B58')]), _: 1 },
-                    8,
-                    ['loading']
-                  ),
-                  require$$0$1.createVNode(
-                    R,
-                    { type: 'primary', onClick: s },
-                    { default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('\u6253\u5370')]), _: 1 }
-                  ),
-                  require$$0$1.createVNode(
-                    R,
-                    { type: 'primary', onClick: _[1] || (_[1] = (I) => s('pdf')) },
-                    { default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('\u5BFC\u51FAPDF')]), _: 1 }
-                  ),
-                ]),
-              ]),
-              _: 1,
-            })
+            require$$0$1.createBlock(
+              require$$0$1.unref(VMain),
+              null,
+              require$$0$1.createSlots(
+                {
+                  default: require$$0$1.withCtx(({ tableHeight: L }) => [
+                    require$$0$1.createElementVNode(
+                      'div',
+                      {
+                        id: 'displayGenerate',
+                        style: require$$0$1.normalizeStyle({ flex: 1, height: L + 'px', overflow: 'auto' }),
+                      },
+                      [
+                        require$$0$1.createVNode(
+                          generateForm,
+                          {
+                            ref_key: 'generateFormRef',
+                            ref: o,
+                            modelValue: p.value,
+                            'onUpdate:modelValue': _[0] || (_[0] = (N) => (p.value = N)),
+                            data: d.formConfig,
+                          },
+                          null,
+                          8,
+                          ['modelValue', 'data']
+                        ),
+                      ],
+                      4
+                    ),
+                  ]),
+                  _: 2,
+                },
+                [
+                  a.saveBtn || a.printBtn || a.printPdfBtn || ((I = d.formConfig.config.bts) == null ? void 0 : I.length) > 0
+                    ? {
+                        name: 'pageFooter',
+                        fn: require$$0$1.withCtx(() => [
+                          require$$0$1.createElementVNode('div', _hoisted_1, [
+                            a.saveBtn || d.formConfig.config.bts.includes('saveBtn')
+                              ? (require$$0$1.openBlock(),
+                                require$$0$1.createBlock(
+                                  R,
+                                  { key: 0, type: 'primary', loading: d.loading, onClick: A },
+                                  { default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('\u4FDD\u5B58')]), _: 1 },
+                                  8,
+                                  ['loading']
+                                ))
+                              : require$$0$1.createCommentVNode('', !0),
+                            a.printBtn || d.formConfig.config.bts.includes('printBtn')
+                              ? (require$$0$1.openBlock(),
+                                require$$0$1.createBlock(
+                                  R,
+                                  { key: 1, type: 'primary', onClick: s },
+                                  { default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('\u6253\u5370')]), _: 1 }
+                                ))
+                              : require$$0$1.createCommentVNode('', !0),
+                            a.printPdfBtn || d.formConfig.config.bts.includes('printPdfBtn')
+                              ? (require$$0$1.openBlock(),
+                                require$$0$1.createBlock(
+                                  R,
+                                  { key: 2, type: 'primary', onClick: _[1] || (_[1] = (L) => s('pdf')) },
+                                  { default: require$$0$1.withCtx(() => [require$$0$1.createTextVNode('\u5BFC\u51FAPDF')]), _: 1 }
+                                ))
+                              : require$$0$1.createCommentVNode('', !0),
+                          ]),
+                        ]),
+                        key: '0',
+                      }
+                    : void 0,
+                ]
+              ),
+              1024
+            )
           )
         }
       )
@@ -122208,7 +122307,9 @@ exports.SvgIcon = SvgIcon
 exports.WidgetFormItem = WidgetFormItem
 exports._export_sfc = _export_sfc
 exports._sfc_main = _sfc_main
-exports.cjs = cjs
+exports.basicFormConfig = basicFormConfig
+exports.debounce = debounce
 exports.designForm = designForm
+exports.eventList = eventList
 exports.generateForm = generateForm
 exports.guid = guid$1

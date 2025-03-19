@@ -1,159 +1,281 @@
 'use strict'
 Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' })
 var e = require('vue'),
-  u = require('element-plus'),
-  f = require('./nestedDraggable.js'),
-  m = require('./index.js')
+  b = require('element-plus'),
+  C = require('./nestedDraggable.js'),
+  u = require('./index.js')
 require('lodash')
 require('axios')
 require('@element-plus/icons-vue')
-const y = { class: 'border-container' },
-  k = {
+const D = { class: 'border-container' },
+  E = { key: 0, class: 'widget-view-action widget-col-action' },
+  S = { key: 1, class: 'widget-view-drag widget-col-drag' },
+  $ = {
     __name: 'v_tabs',
-    props: { module: { type: Object, default: null } },
+    props: { module: { type: Object, default: null }, model: { type: Object } },
     emits: ['item-click', 'delete'],
-    setup(l, { emit: x }) {
+    setup(l, { emit: I }) {
       const n = l,
-        c = e.inject('widgetFormSelect', {}),
-        r = e.inject('setSelectWidget', () => {}),
-        a = e.ref(''),
-        g = (o) => {
-          r(o)
+        m = e.inject('widgetFormSelect', {}),
+        _ = e.inject('setSelectWidget', () => {}),
+        d = e.ref(''),
+        p = (i) => {
+          _(i)
         },
-        h = (o, s) => {
-          s.splice(o, 1)
+        k = (i, s) => {
+          console.log('output->index, list', i, s), s.splice(i, 1)
         },
-        p = () => {
-          n.module.options.columns.length > 0 && (a.value = n.module.options.columns[0].name)
+        B = () => {
+          n.module.options.columns && n.module.options.columns.length > 0 && (d.value = n.module.options.columns[0].name)
         },
-        v = (o, s) => {
+        x = (i, s) => {
           if (s === 'add') {
-            const t = `tab-${Date.now()}`
+            const a = `tab-${Date.now()}`
             n.module.options.columns.push({
-              name: t,
+              name: a,
               title: `\u65B0\u6807\u7B7E\u9875 ${n.module.options.columns.length + 1}`,
               list: [],
             }),
-              (a.value = t)
+              (d.value = a)
           } else if (s === 'remove') {
-            const t = n.module.options.columns,
-              i = t.findIndex((d) => d.name === o)
-            if (i === -1) return
-            if (a.value === o) {
-              const d = t[i + 1] || t[i - 1]
-              a.value = (d == null ? void 0 : d.name) || ''
+            const a = n.module.options.columns,
+              c = a.findIndex((t) => t.name === i)
+            if (c === -1) return
+            if (d.value === i) {
+              const t = a[c + 1] || a[c - 1]
+              d.value = (t == null ? void 0 : t.name) || ''
             }
-            t.splice(i, 1),
-              t.length === 0 &&
+            a.splice(c, 1),
+              a.length === 0 &&
                 (n.module.options.columns.push({ name: 'default-tab', title: '\u9ED8\u8BA4\u6807\u7B7E', list: [] }),
-                (a.value = 'default-tab'))
+                (d.value = 'default-tab'))
           }
         }
       return (
         e.watch(
           () => n.module.options.columns,
           () => {
-            p()
+            B()
           },
           { immediate: !0, deep: !0 }
         ),
-        e.watch(a, (o) => {
-          !o && n.module.options.columns.length > 0 && (a.value = n.module.options.columns[0].name)
+        e.watch(d, (i) => {
+          !i && n.module.options.columns.length > 0 && (d.value = n.module.options.columns[0].name)
         }),
-        (o, s) => (
-          e.openBlock(),
-          e.createElementBlock('div', y, [
-            e.createVNode(
-              e.unref(u.ElTabs),
-              {
-                modelValue: l.module.options.activeName,
-                'onUpdate:modelValue': s[0] || (s[0] = (t) => (l.module.options.activeName = t)),
-                type: l.module.options.type,
-                style: e.normalizeStyle({ width: l.module.options.width, height: l.module.options.height, ...o.styles }),
-                editable: l.module.options.editable,
-                tabPosition: l.module.options.tabPosition,
-                onEdit: v,
-              },
-              {
-                default: e.withCtx(() => [
-                  (e.openBlock(!0),
-                  e.createElementBlock(
-                    e.Fragment,
-                    null,
-                    e.renderList(
-                      l.module.options.columns,
-                      (t) => (
-                        e.openBlock(),
-                        e.createBlock(
-                          e.unref(u.ElTabPane),
-                          { key: t.name, label: t.title, name: t.name },
-                          {
-                            default: e.withCtx(() => [
-                              e.createVNode(
-                                f.NestedDraggable,
-                                {
-                                  class: 'tab-content',
-                                  style: e.normalizeStyle({ height: `calc(${l.module.options.height} - 52px)` }),
-                                  'item-key': 'key',
-                                  'ghost-class': 'ghost',
-                                  handle: '.drag-widget',
-                                  animation: 600,
-                                  group: { name: 'form-design' },
-                                  'no-transition-on-drag': !0,
-                                  list: t.list,
-                                },
-                                {
-                                  item: e.withCtx(({ element: i, index: d }) => [
-                                    e.createVNode(
-                                      e.TransitionGroup,
-                                      { name: 'fade', tag: 'div' },
-                                      {
-                                        default: e.withCtx(() => [
-                                          (e.openBlock(),
-                                          e.createBlock(
-                                            m.WidgetFormItem,
-                                            {
-                                              key: i.key,
-                                              element: i,
-                                              selectWidget: e.unref(c),
-                                              onClick: e.withModifiers((b) => g(i), ['stop']),
-                                              onDelete: (b) => h(d, t.list),
-                                            },
-                                            null,
-                                            8,
-                                            ['element', 'selectWidget', 'onClick', 'onDelete']
-                                          )),
-                                        ]),
-                                        _: 2,
-                                      },
-                                      1024
-                                    ),
-                                  ]),
-                                  _: 2,
-                                },
-                                1032,
-                                ['style', 'list']
-                              ),
-                            ]),
-                            _: 2,
-                          },
-                          1032,
-                          ['label', 'name']
+        (i, s) => {
+          const a = e.resolveComponent('el-col'),
+            c = e.resolveComponent('el-row')
+          return (
+            e.openBlock(),
+            e.createElementBlock('div', D, [
+              e.createVNode(
+                e.unref(b.ElTabs),
+                {
+                  modelValue: l.module.options.activeName,
+                  'onUpdate:modelValue': s[0] || (s[0] = (t) => (l.module.options.activeName = t)),
+                  type: l.module.options.type,
+                  style: e.normalizeStyle({ width: l.module.options.width, height: l.module.options.height }),
+                  editable: l.module.options.editable,
+                  tabPosition: l.module.options.tabPosition,
+                  onEdit: x,
+                },
+                {
+                  default: e.withCtx(() => [
+                    (e.openBlock(!0),
+                    e.createElementBlock(
+                      e.Fragment,
+                      null,
+                      e.renderList(
+                        l.module.options.columns,
+                        (t) => (
+                          e.openBlock(),
+                          e.createBlock(
+                            e.unref(b.ElTabPane),
+                            { key: t.name, label: t.title, name: t.name },
+                            {
+                              default: e.withCtx(() => [
+                                e.createVNode(
+                                  C.NestedDraggable,
+                                  {
+                                    class: 'tab-content',
+                                    style: { 'min-height': '200px' },
+                                    'item-key': 'key',
+                                    'ghost-class': 'ghost',
+                                    handle: '.drag-widget',
+                                    animation: 600,
+                                    group: { name: 'form-design' },
+                                    'no-transition-on-drag': !0,
+                                    list: t.list,
+                                  },
+                                  {
+                                    item: e.withCtx(({ element: o, index: h }) => {
+                                      var f
+                                      return [
+                                        o.type === 'grid'
+                                          ? (e.openBlock(),
+                                            e.createBlock(
+                                              c,
+                                              {
+                                                class: 'widget-col widget-view',
+                                                type: 'flex',
+                                                key: o.key,
+                                                gutter: (f = o.options.gutter) != null ? f : 0,
+                                                justify: o.options.justify,
+                                                align: o.options.align,
+                                                onClick: e.withModifiers((r) => p(o), ['stop']),
+                                              },
+                                              {
+                                                default: e.withCtx(() => {
+                                                  var r, y
+                                                  return [
+                                                    (e.openBlock(!0),
+                                                    e.createElementBlock(
+                                                      e.Fragment,
+                                                      null,
+                                                      e.renderList(o.columns, (g, N) => {
+                                                        var w
+                                                        return (
+                                                          e.openBlock(),
+                                                          e.createBlock(
+                                                            a,
+                                                            { key: N, span: (w = g.span) != null ? w : 0 },
+                                                            {
+                                                              default: e.withCtx(() => [
+                                                                e.createVNode(
+                                                                  C.NestedDraggable,
+                                                                  {
+                                                                    class: 'widget-col-list',
+                                                                    'item-key': 'key',
+                                                                    ghostClass: 'ghost',
+                                                                    handle: '.drag-widget',
+                                                                    animation: 200,
+                                                                    group: { name: 'form-design' },
+                                                                    'no-transition-on-drag': !0,
+                                                                    list: g.list,
+                                                                  },
+                                                                  {
+                                                                    item: e.withCtx(({ element: v, index: V }) => [
+                                                                      e.createVNode(
+                                                                        e.TransitionGroup,
+                                                                        { name: 'fade', tag: 'div' },
+                                                                        {
+                                                                          default: e.withCtx(() => [
+                                                                            (e.openBlock(),
+                                                                            e.createBlock(
+                                                                              u.WidgetFormItem,
+                                                                              {
+                                                                                key: v.key,
+                                                                                element: v,
+                                                                                model: l.model,
+                                                                                selectWidget: e.unref(m),
+                                                                                onClick: e.withModifiers((j) => p(v), ['stop']),
+                                                                                onDelete: (j) => k(V, g.list),
+                                                                              },
+                                                                              null,
+                                                                              8,
+                                                                              [
+                                                                                'element',
+                                                                                'model',
+                                                                                'selectWidget',
+                                                                                'onClick',
+                                                                                'onDelete',
+                                                                              ]
+                                                                            )),
+                                                                          ]),
+                                                                          _: 2,
+                                                                        },
+                                                                        1024
+                                                                      ),
+                                                                    ]),
+                                                                    _: 2,
+                                                                  },
+                                                                  1032,
+                                                                  ['list']
+                                                                ),
+                                                              ]),
+                                                              _: 2,
+                                                            },
+                                                            1032,
+                                                            ['span']
+                                                          )
+                                                        )
+                                                      }),
+                                                      128
+                                                    )),
+                                                    ((r = e.unref(m)) == null ? void 0 : r.key) === o.key
+                                                      ? (e.openBlock(),
+                                                        e.createElementBlock('div', E, [
+                                                          e.createVNode(
+                                                            u.SvgIcon,
+                                                            {
+                                                              iconClass: 'delete',
+                                                              onClick: e.withModifiers((g) => k(h, t.list), ['stop']),
+                                                            },
+                                                            null,
+                                                            8,
+                                                            ['onClick']
+                                                          ),
+                                                        ]))
+                                                      : e.createCommentVNode('', !0),
+                                                    ((y = e.unref(m)) == null ? void 0 : y.key) === o.key
+                                                      ? (e.openBlock(),
+                                                        e.createElementBlock('div', S, [
+                                                          e.createVNode(u.SvgIcon, {
+                                                            iconClass: 'Rank',
+                                                            className: 'drag-widget',
+                                                          }),
+                                                        ]))
+                                                      : e.createCommentVNode('', !0),
+                                                  ]
+                                                }),
+                                                _: 2,
+                                              },
+                                              1032,
+                                              ['gutter', 'justify', 'align', 'onClick']
+                                            ))
+                                          : (e.openBlock(),
+                                            e.createBlock(
+                                              u.WidgetFormItem,
+                                              {
+                                                key: o.key,
+                                                selectWidget: e.unref(m),
+                                                model: l.model,
+                                                element: o,
+                                                onClick: e.withModifiers((r) => p(o), ['stop']),
+                                                onDelete: (r) => k(h, t.list),
+                                              },
+                                              null,
+                                              8,
+                                              ['selectWidget', 'model', 'element', 'onClick', 'onDelete']
+                                            )),
+                                      ]
+                                    }),
+                                    _: 2,
+                                  },
+                                  1032,
+                                  ['list']
+                                ),
+                              ]),
+                              _: 2,
+                            },
+                            1032,
+                            ['label', 'name']
+                          )
                         )
-                      )
-                    ),
-                    128
-                  )),
-                ]),
-                _: 1,
-              },
-              8,
-              ['modelValue', 'type', 'style', 'editable', 'tabPosition']
-            ),
-          ])
-        )
+                      ),
+                      128
+                    )),
+                  ]),
+                  _: 1,
+                },
+                8,
+                ['modelValue', 'type', 'style', 'editable', 'tabPosition']
+              ),
+            ])
+          )
+        }
       )
     },
   }
-var w = m._export_sfc(k, [['__scopeId', 'data-v-67ede3e8']])
-exports.default = w
+var q = u._export_sfc($, [['__scopeId', 'data-v-a3a7e396']])
+exports.default = q

@@ -8,13 +8,13 @@ require('axios')
 require('@element-plus/icons-vue')
 const _sfc_main = require$$0.defineComponent({
   name: 'v_switch',
-  props: { module: { type: Object, default: null } },
+  props: { module: { type: Object, default: null }, model: { type: Object } },
   components: {},
   setup(props, context) {
     const { proxy } = require$$0.getCurrentInstance(),
-      _this = proxy,
-      model = require$$0.inject('model', {}),
-      focus = () => {
+      _this = proxy
+    require$$0.inject('formModel', {})
+    const focus = () => {
         eval(_this.module.options.event.focus)
       },
       change = () => {
@@ -23,7 +23,7 @@ const _sfc_main = require$$0.defineComponent({
       blur = () => {
         eval(_this.module.options.event.blur)
       }
-    return { model, focus, change, blur }
+    return { focus, change, blur }
   },
 })
 function _sfc_render(e, o, r, s, i, u) {

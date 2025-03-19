@@ -1,58 +1,71 @@
 'use strict'
 Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' })
 var e = require('vue'),
-  c = require('./index.js')
+  i = require('./index.js')
 require('element-plus')
 require('lodash')
 require('axios')
 require('@element-plus/icons-vue')
-var h = e.defineComponent({
+var f = e.defineComponent({
   name: 'v_combogrid_config',
   props: { module: { type: Object, default: null } },
-  components: { Draggable: c.Draggable, SvgIcon: c.SvgIcon },
-  setup(l, a) {
-    const V = e.ref(!1),
-      { proxy: C } = e.getCurrentInstance(),
-      d = C
+  components: { Draggable: i.Draggable, SvgIcon: i.SvgIcon },
+  setup(n, u) {
+    const m = e.ref(!1),
+      { proxy: p } = e.getCurrentInstance(),
+      t = p
     return {
-      scriptVisible: V,
-      handleColumnsRemove: (t) => {
-        d.module.type, d.module.options.columns.splice(t, 1)
+      scriptVisible: m,
+      handleColumnsRemove: (o) => {
+        t.module.type, t.module.options.columns.splice(o, 1)
       },
       handleInsertColumns: () => {
-        const t = d.module.options.columns.length + 1
-        console.log('output->_this', d), d.module.options.columns.push({ label: `label ${t}`, prop: `prop ${t}` })
+        const o = t.module.options.columns.length + 1
+        console.log('output->_this', t), t.module.options.columns.push({ prop: `prop${o}`, label: `label${o}` })
       },
-      handleOptionsRemove: (t) => {
-        d.module.type, d.module.options.data.splice(t, 1)
+      handleOptionsRemove: (o) => {
+        t.module.type, t.module.options.data.splice(o, 1)
       },
       handleInsertOption: () => {
-        const t = d.module.options.data.length + 1
-        d.module.options.data.push({ label: `label ${t}`, value: `value ${t}` })
+        const o = t.module.options.data.length + 1
+        t.module.options.data.push({ label: `label${o}`, value: `value${o}` })
       },
-      handleInparameterRemove: (t) => {
-        d.module.options.requestArgs.splice(t, 1)
+      handleInparameterRemove: (o) => {
+        t.module.options.requestArgs.splice(o, 1)
       },
       handleInparameterOption: () => {
-        const t = d.module.options.requestArgs.length + 1
-        d.module.options.requestArgs.push({ label: `label ${t}`, value: `value ${t}` })
+        const o = t.module.options.requestArgs.length + 1
+        t.module.options.requestArgs.push({ label: `label${o}`, value: `value${o}` })
       },
     }
   },
 })
-const f = { style: { display: 'flex', 'align-items': 'center', 'margin-bottom': '5px' } },
-  b = { style: { display: 'flex' } },
-  y = { style: { display: 'flex', 'align-items': 'center', 'margin-bottom': '5px' } },
-  x = { style: { display: 'flex', 'align-items': 'center', 'margin-bottom': '5px' } }
-function _(l, a, V, C, d, N) {
-  const i = e.resolveComponent('el-button'),
-    r = e.resolveComponent('SvgIcon'),
-    u = e.resolveComponent('el-input'),
-    p = e.resolveComponent('Draggable'),
-    s = e.resolveComponent('el-form-item'),
-    t = e.resolveComponent('el-radio-button'),
-    g = e.resolveComponent('el-radio-group'),
-    v = e.resolveComponent('el-space')
+const N = { style: { display: 'flex', 'align-items': 'center', 'margin-bottom': '5px' } },
+  x = { style: { display: 'flex' } },
+  E = e.createElementVNode(
+    'div',
+    null,
+    [
+      e.createTextVNode('JSON\u6570\u636E\u683C\u5F0F\uFF1A '),
+      e.createElementVNode(
+        'span',
+        { style: { color: 'cadetblue' } },
+        ' [{"prop": "\u6570\u636E1","prop": "\u6570\u636E\u4E8C"}]'
+      ),
+    ],
+    -1
+  )
+function y(n, u, m, p, t, v) {
+  const c = e.resolveComponent('el-button'),
+    s = e.resolveComponent('SvgIcon'),
+    a = e.resolveComponent('el-input'),
+    V = e.resolveComponent('Draggable'),
+    d = e.resolveComponent('el-form-item'),
+    o = e.resolveComponent('el-checkbox'),
+    C = e.resolveComponent('el-checkbox-group'),
+    h = e.resolveComponent('v-codemirror'),
+    g = e.resolveComponent('el-radio-button'),
+    _ = e.resolveComponent('el-radio-group')
   return (
     e.openBlock(),
     e.createElementBlock(
@@ -60,48 +73,48 @@ function _(l, a, V, C, d, N) {
       null,
       [
         e.createVNode(
-          s,
+          d,
           { label: '\u8868\u683C\u5217\u8BBE\u7F6E' },
           {
             default: e.withCtx(() => [
               e.createVNode(
-                i,
-                { type: 'primary', onClick: l.handleInsertColumns },
+                c,
+                { type: 'primary', onClick: n.handleInsertColumns },
                 { default: e.withCtx(() => [e.createTextVNode('\u6DFB\u52A0\u5217')]), _: 1 },
                 8,
                 ['onClick']
               ),
               e.createVNode(
-                p,
+                V,
                 {
                   tag: 'ul',
                   'item-key': 'index',
                   ghostClass: 'ghost',
                   handle: '.drag-item',
                   group: { name: 'columns' },
-                  list: l.module.options.columns,
+                  list: n.module.options.columns,
                 },
                 {
-                  item: e.withCtx(({ element: o, index: m }) => [
-                    e.createElementVNode('div', f, [
-                      e.createVNode(r, {
+                  item: e.withCtx(({ element: l, index: b }) => [
+                    e.createElementVNode('div', N, [
+                      e.createVNode(s, {
                         style: { margin: '0 5px', cursor: 'move' },
                         iconClass: 'RemoveFilled',
                         className: 'drag-item',
                       }),
-                      e.createVNode(u, { modelValue: o.prop, 'onUpdate:modelValue': (n) => (o.prop = n) }, null, 8, [
+                      e.createVNode(a, { modelValue: l.prop, 'onUpdate:modelValue': (r) => (l.prop = r) }, null, 8, [
                         'modelValue',
                         'onUpdate:modelValue',
                       ]),
-                      e.createVNode(u, { modelValue: o.label, 'onUpdate:modelValue': (n) => (o.label = n) }, null, 8, [
+                      e.createVNode(a, { modelValue: l.label, 'onUpdate:modelValue': (r) => (l.label = r) }, null, 8, [
                         'modelValue',
                         'onUpdate:modelValue',
                       ]),
                       e.createVNode(
-                        u,
+                        a,
                         {
-                          modelValue: o.width,
-                          'onUpdate:modelValue': (n) => (o.width = n),
+                          modelValue: l.width,
+                          'onUpdate:modelValue': (r) => (l.width = r),
                           modelModifiers: { number: !0 },
                           placeholder: '\u5217\u5BBD',
                         },
@@ -109,7 +122,7 @@ function _(l, a, V, C, d, N) {
                         8,
                         ['modelValue', 'onUpdate:modelValue']
                       ),
-                      e.createVNode(r, { iconClass: 'delete', onClick: (n) => l.handleColumnsRemove(m) }, null, 8, ['onClick']),
+                      e.createVNode(s, { iconClass: 'delete', onClick: (r) => n.handleColumnsRemove(b) }, null, 8, ['onClick']),
                     ]),
                   ]),
                   _: 1,
@@ -122,16 +135,42 @@ function _(l, a, V, C, d, N) {
           }
         ),
         e.createVNode(
-          s,
+          d,
+          { label: '\u64CD\u4F5C\u5217\u662F\u5426\u5C55\u793A' },
+          {
+            default: e.withCtx(() => [
+              e.createVNode(
+                C,
+                {
+                  modelValue: n.module.options.operate,
+                  'onUpdate:modelValue': u[0] || (u[0] = (l) => (n.module.options.operate = l)),
+                },
+                {
+                  default: e.withCtx(() => [
+                    e.createVNode(o, { label: '\u4FDD\u5B58', value: 'S' }),
+                    e.createVNode(o, { label: '\u7F16\u8F91', value: 'E' }),
+                    e.createVNode(o, { label: '\u5220\u9664', value: 'D' }),
+                  ]),
+                  _: 1,
+                },
+                8,
+                ['modelValue']
+              ),
+            ]),
+            _: 1,
+          }
+        ),
+        e.createVNode(
+          d,
           { label: '\u8868\u5355\u9009\u4E2D\u6570\u636E\u56DE\u663E\u503C' },
           {
             default: e.withCtx(() => [
-              e.createElementVNode('div', b, [
+              e.createElementVNode('div', x, [
                 e.createVNode(
-                  u,
+                  a,
                   {
-                    modelValue: l.module.options.fields[0],
-                    'onUpdate:modelValue': a[0] || (a[0] = (o) => (l.module.options.fields[0] = o)),
+                    modelValue: n.module.options.fields[0],
+                    'onUpdate:modelValue': u[1] || (u[1] = (l) => (n.module.options.fields[0] = l)),
                     modelModifiers: { number: !0 },
                   },
                   null,
@@ -139,10 +178,10 @@ function _(l, a, V, C, d, N) {
                   ['modelValue']
                 ),
                 e.createVNode(
-                  u,
+                  a,
                   {
-                    modelValue: l.module.options.fields[1],
-                    'onUpdate:modelValue': a[1] || (a[1] = (o) => (l.module.options.fields[1] = o)),
+                    modelValue: n.module.options.fields[1],
+                    'onUpdate:modelValue': u[2] || (u[2] = (l) => (n.module.options.fields[1] = l)),
                     modelModifiers: { number: !0 },
                   },
                   null,
@@ -155,227 +194,43 @@ function _(l, a, V, C, d, N) {
           }
         ),
         e.createVNode(
-          s,
-          { label: '\u9009\u9879' },
+          d,
+          { label: '\u6570\u636E\u6E90' },
           {
             default: e.withCtx(() => [
+              E,
               e.createVNode(
-                g,
+                h,
                 {
-                  modelValue: l.module.options.remote,
-                  'onUpdate:modelValue': a[2] || (a[2] = (o) => (l.module.options.remote = o)),
+                  codeStyle: { width: '100%', height: '110px', marginTop: '6px' },
+                  modelValue: n.module.options.defaultValue,
+                  'onUpdate:modelValue': u[3] || (u[3] = (l) => (n.module.options.defaultValue = l)),
+                  dark: '',
+                  language: 'json',
                 },
-                {
-                  default: e.withCtx(() => [
-                    e.createVNode(
-                      t,
-                      { value: !1 },
-                      { default: e.withCtx(() => [e.createTextVNode('\u9759\u6001\u6570\u636E')]), _: 1 }
-                    ),
-                    e.createVNode(
-                      t,
-                      { value: !0 },
-                      { default: e.withCtx(() => [e.createTextVNode('\u8FDC\u7AEF\u6570\u636E')]), _: 1 }
-                    ),
-                  ]),
-                  _: 1,
-                },
+                null,
                 8,
                 ['modelValue']
               ),
-              l.module.options.remote
-                ? (e.openBlock(),
-                  e.createElementBlock(
-                    e.Fragment,
-                    { key: 0 },
-                    [
-                      e.createVNode(
-                        v,
-                        { alignment: 'start', direction: 'vertical', style: { 'margin-top': '6px', 'margin-bottom': '6px' } },
-                        {
-                          default: e.withCtx(() => [
-                            e.createVNode(
-                              u,
-                              {
-                                modelValue: l.module.options.remoteFunc,
-                                'onUpdate:modelValue': a[3] || (a[3] = (o) => (l.module.options.remoteFunc = o)),
-                              },
-                              { prepend: e.withCtx(() => [e.createTextVNode(' \u8FDC\u7AEF\u65B9\u6CD5 ')]), _: 1 },
-                              8,
-                              ['modelValue']
-                            ),
-                            e.createVNode(
-                              u,
-                              {
-                                modelValue: l.module.options.props.label,
-                                'onUpdate:modelValue': a[4] || (a[4] = (o) => (l.module.options.props.label = o)),
-                              },
-                              { prepend: e.withCtx(() => [e.createTextVNode(' \u6807\u7B7E ')]), _: 1 },
-                              8,
-                              ['modelValue']
-                            ),
-                            e.createVNode(
-                              u,
-                              {
-                                modelValue: l.module.options.props.value,
-                                'onUpdate:modelValue': a[5] || (a[5] = (o) => (l.module.options.props.value = o)),
-                              },
-                              { prepend: e.withCtx(() => [e.createTextVNode(' \u503C ')]), _: 1 },
-                              8,
-                              ['modelValue']
-                            ),
-                          ]),
-                          _: 1,
-                        }
-                      ),
-                      e.createVNode(
-                        p,
-                        {
-                          tag: 'ul',
-                          'item-key': 'index',
-                          ghostClass: 'ghost',
-                          handle: '.drag-item1',
-                          group: { name: 'params' },
-                          list: l.module.options.requestArgs,
-                        },
-                        {
-                          item: e.withCtx(({ element: o, index: m }) => [
-                            e.createElementVNode('li', y, [
-                              e.createVNode(u, { modelValue: o.value, 'onUpdate:modelValue': (n) => (o.value = n) }, null, 8, [
-                                'modelValue',
-                                'onUpdate:modelValue',
-                              ]),
-                              e.createVNode(u, { modelValue: o.label, 'onUpdate:modelValue': (n) => (o.label = n) }, null, 8, [
-                                'modelValue',
-                                'onUpdate:modelValue',
-                              ]),
-                              e.createVNode(r, {
-                                style: { margin: '0 5px', cursor: 'move' },
-                                iconClass: 'item',
-                                className: 'drag-item1',
-                              }),
-                              e.createVNode(
-                                i,
-                                { type: 'primary', circle: '', onClick: (n) => l.handleInparameterRemove(m) },
-                                { default: e.withCtx(() => [e.createVNode(r, { iconClass: 'delete' })]), _: 2 },
-                                1032,
-                                ['onClick']
-                              ),
-                            ]),
-                          ]),
-                          _: 1,
-                        },
-                        8,
-                        ['list']
-                      ),
-                      e.createVNode(
-                        i,
-                        { type: 'primary', onClick: l.handleInparameterOption },
-                        { default: e.withCtx(() => [e.createTextVNode('\u6DFB\u52A0\u5165\u53C2')]), _: 1 },
-                        8,
-                        ['onClick']
-                      ),
-                      e.createVNode(
-                        s,
-                        { label: '\u641C\u7D22\u5173\u952E\u5B57', style: { width: '100%', 'margin-top': '6px' } },
-                        {
-                          default: e.withCtx(() => [
-                            e.createVNode(
-                              u,
-                              {
-                                modelValue: l.module.options.filterCode,
-                                'onUpdate:modelValue': a[6] || (a[6] = (o) => (l.module.options.filterCode = o)),
-                              },
-                              null,
-                              8,
-                              ['modelValue']
-                            ),
-                          ]),
-                          _: 1,
-                        }
-                      ),
-                    ],
-                    64
-                  ))
-                : (e.openBlock(),
-                  e.createElementBlock(
-                    e.Fragment,
-                    { key: 1 },
-                    [
-                      e.createVNode(
-                        p,
-                        {
-                          tag: 'ul',
-                          'item-key': 'index',
-                          ghostClass: 'ghost',
-                          handle: '.drag-item1',
-                          group: { name: 'options' },
-                          list: l.module.options.options,
-                        },
-                        {
-                          item: e.withCtx(({ element: o, index: m }) => [
-                            e.createElementVNode('li', x, [
-                              e.createVNode(r, {
-                                style: { margin: '0 5px', cursor: 'move' },
-                                iconClass: 'RemoveFilled',
-                                className: 'drag-item1',
-                              }),
-                              e.createVNode(u, { modelValue: o.value, 'onUpdate:modelValue': (n) => (o.value = n) }, null, 8, [
-                                'modelValue',
-                                'onUpdate:modelValue',
-                              ]),
-                              e.createVNode(u, { modelValue: o.label, 'onUpdate:modelValue': (n) => (o.label = n) }, null, 8, [
-                                'modelValue',
-                                'onUpdate:modelValue',
-                              ]),
-                              e.createVNode(r, {
-                                style: { margin: '0 5px', cursor: 'move' },
-                                iconClass: 'item',
-                                className: 'drag-item1',
-                              }),
-                              e.createVNode(
-                                i,
-                                { type: 'primary', circle: '', onClick: (n) => l.handleOptionsRemove(m) },
-                                { default: e.withCtx(() => [e.createVNode(r, { iconClass: 'delete' })]), _: 2 },
-                                1032,
-                                ['onClick']
-                              ),
-                            ]),
-                          ]),
-                          _: 1,
-                        },
-                        8,
-                        ['list']
-                      ),
-                      e.createVNode(
-                        i,
-                        { type: 'primary', onClick: l.handleInsertOption },
-                        { default: e.withCtx(() => [e.createTextVNode('\u6DFB\u52A0\u9009\u9879')]), _: 1 },
-                        8,
-                        ['onClick']
-                      ),
-                    ],
-                    64
-                  )),
             ]),
             _: 1,
           }
         ),
         e.createVNode(
-          s,
+          d,
           { label: '\u662F\u5426\u5206\u9875' },
           {
             default: e.withCtx(() => [
               e.createVNode(
-                g,
+                _,
                 {
-                  modelValue: l.module.options.pagination,
-                  'onUpdate:modelValue': a[7] || (a[7] = (o) => (l.module.options.pagination = o)),
+                  modelValue: n.module.options.pagination,
+                  'onUpdate:modelValue': u[4] || (u[4] = (l) => (n.module.options.pagination = l)),
                 },
                 {
                   default: e.withCtx(() => [
-                    e.createVNode(t, { value: !1 }, { default: e.withCtx(() => [e.createTextVNode('\u5426')]), _: 1 }),
-                    e.createVNode(t, { value: !0 }, { default: e.withCtx(() => [e.createTextVNode('\u662F')]), _: 1 }),
+                    e.createVNode(g, { value: !1 }, { default: e.withCtx(() => [e.createTextVNode('\u5426')]), _: 1 }),
+                    e.createVNode(g, { value: !0 }, { default: e.withCtx(() => [e.createTextVNode('\u662F')]), _: 1 }),
                   ]),
                   _: 1,
                 },
@@ -391,5 +246,5 @@ function _(l, a, V, C, d, N) {
     )
   )
 }
-var w = c._export_sfc(h, [['render', _]])
-exports.default = w
+var F = i._export_sfc(f, [['render', y]])
+exports.default = F

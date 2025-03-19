@@ -1,14 +1,15 @@
 'use strict'
 Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' })
-var require$$0 = require('vue'),
-  index = require('./index.js')
+var require$$0 = require('vue')
+require('./cjs.js')
+var index = require('./index.js')
 require('element-plus')
 require('lodash')
 require('axios')
 require('@element-plus/icons-vue')
 const _sfc_main = require$$0.defineComponent({
   name: 'v_datePicker',
-  props: { module: { type: Object, default: null } },
+  props: { module: { type: Object, default: null }, model: { type: Object } },
   components: {},
   setup(props, context) {
     const { proxy } = require$$0.getCurrentInstance(),
@@ -32,8 +33,8 @@ function _sfc_render(e, o, n, t, u, a) {
     require$$0.createBlock(
       r,
       {
-        modelValue: e.module.options.defaultValue,
-        'onUpdate:modelValue': o[0] || (o[0] = (l) => (e.module.options.defaultValue = l)),
+        modelValue: e.model[e.module.model],
+        'onUpdate:modelValue': o[0] || (o[0] = (l) => (e.model[e.module.model] = l)),
         placeholder: e.module.options.placeholder,
         type: e.module.type,
         readonly: e.module.options.readonly,

@@ -1,19 +1,22 @@
 'use strict'
 Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' })
 var require$$0 = require('vue'),
+  baseComponents = require('./baseComponents.js'),
   index = require('./index.js')
 require('element-plus')
 require('lodash')
 require('axios')
 require('@element-plus/icons-vue')
+var v_input_vue_vue_type_style_index_0_lang = '',
+  v_input_vue_vue_type_style_index_1_scoped_cc3e90e2_lang = ''
 const _sfc_main = require$$0.defineComponent({
   name: 'v_input',
-  props: { module: { type: Object, default: null } },
+  props: { module: { type: Object, default: null }, model: { type: Object } },
   components: {},
   setup(props, context) {
     const { proxy } = require$$0.getCurrentInstance(),
       _this = proxy,
-      model = require$$0.inject('model', {}),
+      { formModel } = baseComponents.getBaseComponent(props.module, props.model),
       focus = () => {
         var o
         const e = (o = _this.module.options.eventList) == null ? void 0 : o.find((n) => n.type === 'focus')
@@ -32,23 +35,27 @@ const _sfc_main = require$$0.defineComponent({
         () =>
           _this.module.options.style &&
           _this.module.options.style.split(';').reduce((o, n) => {
-            const [t, s] = n.split(':').map((r) => r.trim())
-            return t && s && (o[t] = s), o
+            const [s, t] = n.split(':').map((r) => r.trim())
+            return s && t && (o[s] = t), o
           }, {})
       )
-    return { focus, change, blur, styles, model }
+    return { focus, change, blur, styles, formModel }
   },
 })
-function _sfc_render(e, o, n, t, s, r) {
+function _sfc_render(e, o, n, s, t, r) {
   const l = require$$0.resolveComponent('el-input')
   return (
     require$$0.openBlock(),
     require$$0.createBlock(
       l,
       {
+        class: require$$0.normalizeClass([
+          e.module.options.showLine ? 'line-input' : '',
+          e.module.options.noBackground ? 'no-bg-append' : '',
+        ]),
         modelValue: e.model[e.module.model],
-        'onUpdate:modelValue': o[0] || (o[0] = (u) => (e.model[e.module.model] = u)),
-        type: e.module.type,
+        'onUpdate:modelValue': o[0] || (o[0] = (p) => (e.model[e.module.model] = p)),
+        type: e.module.options.type,
         placeholder: e.module.options.placeholder,
         style: require$$0.normalizeStyle({ width: e.module.options.width, ...e.styles }),
         maxlength: parseInt(e.module.options.maxlength),
@@ -81,6 +88,7 @@ function _sfc_render(e, o, n, t, s, r) {
       ]),
       1032,
       [
+        'class',
         'modelValue',
         'type',
         'placeholder',
@@ -100,5 +108,8 @@ function _sfc_render(e, o, n, t, s, r) {
     )
   )
 }
-var v_input = index._export_sfc(_sfc_main, [['render', _sfc_render]])
+var v_input = index._export_sfc(_sfc_main, [
+  ['render', _sfc_render],
+  ['__scopeId', 'data-v-cc3e90e2'],
+])
 exports.default = v_input

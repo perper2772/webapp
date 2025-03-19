@@ -1,13 +1,13 @@
 'use strict'
 Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' })
 var e = require('vue')
-const s = {
+const d = {
   __name: 'v_button',
-  props: { module: { type: Object, default: null } },
+  props: { module: { type: Object, default: null }, model: { type: Object } },
   setup(t) {
     e.ref(!1), e.getCurrentInstance()
     const o = t,
-      l = e.inject('model', {}),
+      l = e.inject('formModel', {}),
       i = e.inject('$api', {}),
       c = () => {
         o.module.options.event.click && new Function('$api', o.module.options.event.click)(i)
@@ -17,7 +17,7 @@ const s = {
         var n
         ;(n = o.module.options.event) != null && n.effect && new Function('model', o.module.options.event.effect)(l.value)
       }),
-      (n, d) => {
+      (n, s) => {
         const u = e.resolveComponent('el-button')
         return (
           e.openBlock(),
@@ -33,4 +33,4 @@ const s = {
     )
   },
 }
-exports.default = s
+exports.default = d
