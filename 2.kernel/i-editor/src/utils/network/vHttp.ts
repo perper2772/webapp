@@ -11,7 +11,7 @@ type FetchParams = {
   /** 请求 URL 路径 */
   url?: string
   /** 请求参数 */
-  params?: Record<string, unknown> | FormData
+  params?: Record<string, unknown>
   /** Axios 请求配置 */
   config?: AxiosRequestConfig
 }
@@ -35,12 +35,12 @@ const Http = new baseHttp({
  * @param params 请求参数对象
  * @returns 包含响应数据的 Promise
  */
-export async function fetch<T = unknown>({
+export const fetch = <T = unknown>({
   method = 'post',
   url = '',
   params = {},
   config = {},
-}: FetchParams): Promise<AxiosResponse<Result<T>>> {
+}: FetchParams): Promise<AxiosResponse<Result<T>>> => {
   // 合并默认配置
   const mergedConfig: AxiosRequestConfig = {
     headers: {
@@ -51,14 +51,8 @@ export async function fetch<T = unknown>({
     ...config,
   }
 
-  // 处理 FormData 类型请求
-  if (params instanceof FormData || mergedConfig.headers?.['Content-Type'] === 'multipart/form-data') {
-    mergedConfig.headers = {
-      ...mergedConfig.headers,
-      'Content-Type': 'multipart/form-data',
-    }
-    delete mergedConfig.transformRequest
-  }
+  // form-data类型 删除序列化
+  if (mergedConfig.headers?.['Content-Type'] === 'multipart/form-data') delete mergedConfig.transformRequest
 
   return Http.request(method, url, params, mergedConfig)
 }
