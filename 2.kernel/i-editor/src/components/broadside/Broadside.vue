@@ -32,6 +32,11 @@
       <el-form-item label="描述值" v-if="props.sideConfig.data.placeholder !== undefined">
         <el-input v-model="props.sideConfig.data.placeholder" clearable />
       </el-form-item>
+      <el-form-item label="事件属性">
+        <el-select v-model="events">
+          <el-option v-for="item in eventOptions" :key="item.value" :label="item.label" :value="item.value" />
+        </el-select>
+      </el-form-item>
       <!-- <el-form-item label="默认值" v-if="props.sideConfig.data.defaultValue !== undefined">
         <el-input v-model="props.sideConfig.data.defaultValue" clearable />
       </el-form-item>-->
@@ -150,6 +155,7 @@
       <el-button type="primary" @click="sideConfirm">确定</el-button>
       <el-button>取消</el-button>
     </div>
+    <div @click="openModal">测试</div>
   </div>
   <DropDownBox
     :modelValue="state.dropDown"
@@ -189,6 +195,7 @@
   import { ElementType, editHandleType } from '../../dataset/enum/ElementType'
   import { CONTROL_TYPE } from '../../dataset/constant/Common'
   import { sideConfirmUp } from '../../core/module/popup'
+  import { eventOptions, eventModal } from '../events/common.ts'
   const DropDownBox = defineAsyncComponent(() => import('../popUpBox/DropDownBox.vue'))
   const props = defineProps({
     sideConfig: {
@@ -210,6 +217,15 @@
       code: '',
     },
   })
+
+  const events = ref<any>(null)
+
+  const openModal = () => {
+    eventModal(events.value, {}).then((res: any) => {
+      console.log(res)
+    })
+  }
+
   watch(
     () => props.sideConfig.data.controlId,
     (newValue, oldValue) => {

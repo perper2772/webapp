@@ -1,0 +1,137 @@
+// 引入 Vue 相关函数和组件
+import { createApp, h, Component, VNode } from 'vue'
+import install from '@/install.ts' // 自定义插件安装函数
+import EventModal from './EventModal.vue' // 模态框容器组件
+import CommonDict from './CommonDict.vue' // 公共字典事件组件
+import BaseDict from './BaseDict.vue' // 基础字典事件组件
+
+/** 选项基础类型 */
+interface Options {
+  value: string
+  label: string
+}
+
+/** 模态框配置参数 */
+interface ModalConfig {
+  title: string
+  width: string | number
+  height: string | number
+}
+
+/** 事件配置项类型 */
+interface EventConfig {
+  /** 使用的 Vue 组件 */
+  component: Component
+  /** 支持的事件类型数组 */
+  sourceType: string | string[]
+  /** 模态框配置 */
+  modal: ModalConfig
+}
+
+/** 模态框创建参数 */
+interface ModalBoxOptions extends ModalConfig {
+  /** 渲染函数：返回要插入模态框的内容 */
+  body: () => VNode
+  /** 关闭模态框的回调函数 */
+  close?: () => void
+}
+
+/**
+ * 事件类型选项列表
+ * 用于前端展示的可选事件类型
+ */
+export const eventOptions: Options[] = [
+  { label: '基础字典', value: 'baseDict' },
+  { label: '人员', value: 'personnel' },
+  { label: '科室', value: 'dept' },
+  { label: '诊断', value: 'diagnosis' },
+  { label: '手术', value: 'operation' },
+]
+
+/**
+ * 事件类型配置表
+ * 定义不同事件类型对应的组件和模态框参数
+ */
+const eventConfig: EventConfig[] = [
+  {
+    component: BaseDict, // 使用基础字典组件
+    sourceType: 'baseDict', // 支持的事件类型
+    modal: { title: '字典录入', width: '700px', height: '500px' },
+  },
+  {
+    component: CommonDict, // 使用公共字典组件
+    sourceType: ['personnel', 'dept', 'diagnosis', 'operation'], // 支持的事件类型
+    modal: { title: '数据录入', width: '700px', height: '500px' },
+  },
+]
+
+/**
+ * 打开事件配置弹窗
+ * @param eventType 事件类型
+ * @returns Promise 返回用户选择的数据
+ */
+export const eventModal = async (eventType: string, eventData: { [key: string]: any }): Promise<any> => {
+  return new Promise<any>((resolve) => {
+    // 查找匹配的事件配置
+    const item = eventConfig.find((i: EventConfig) => {
+      if (typeof i.sourceType === 'string') {
+        return i.sourceType == eventType
+      }
+      return i.sourceType.includes(eventType)
+    })
+
+    if (!item) {
+      throw new Error(`未找到 ${eventType} 对应的事件配置`)
+    }
+
+    // 创建模态框实例
+    const app = eventModalBox({
+      ...item.modal,
+      // 渲染内容区域组件
+      body: () => {
+        return h(item.component, {
+          eventData: eventData,
+          eventType: eventType,
+          // 数据回调函数
+          callback: (data: any) => {
+            resolve(data) // 提交数据
+            app.close() // 关闭模态框
+          },
+        })
+      },
+    })
+  })
+}
+
+/**
+ * 创建自定义模态框
+ * @param options 模态框配置参数
+ * @returns 包含关闭方法的对象
+ */
+const eventModalBox = (options: ModalBoxOptions): { close: () => void } => {
+  // 创建 Vue 应用实例
+  const app = createApp(EventModal, {
+    width: options.width,
+    height: options.height,
+    title: options.title,
+    body: options.body,
+    close: close, // 注入关闭方法
+  })
+
+  install(app) // 安装自定义插件
+
+  // 创建挂载容器
+  const div = document.createElement('div')
+  document.body.appendChild(div)
+  app.mount(div)
+
+  /** 关闭并销毁模态框 */
+  function close() {
+    app.unmount()
+    document.body.removeChild(div)
+  }
+
+  return {
+    close,
+  }
+}
