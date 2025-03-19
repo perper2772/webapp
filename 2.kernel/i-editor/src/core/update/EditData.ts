@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-18 17:26:04
+ * @LastEditTime: 2025-03-18 17:58:37
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -199,13 +199,16 @@ export class EditData {
   }
   public selectModifyData(payload: IElement, elementArr: IElement[]) {
     let node = 0
-    let nodes = 0
     for (let index = 0; index < elementArr.length; index++) {
       if (elementArr[index].controlId && elementArr[index].controlId == payload.controlId) {
         if (payload.type == ElementType.RADIO && elementArr[index].id != payload.id) {
           elementArr[index].isSelect = false
         } else if (elementArr[index].id == payload.id) {
-          elementArr[index].isSelect = true
+          if (payload.type == ElementType.CHECKBOX) {
+            elementArr[index].isSelect = !elementArr[index].isSelect
+          } else {
+            elementArr[index].isSelect = true
+          }
           node = 1
         }
       } else if (node == 1) {
