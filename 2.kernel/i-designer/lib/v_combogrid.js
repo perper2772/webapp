@@ -65,9 +65,9 @@ var _sfc_main = require$$0.defineComponent({
             ((e.item._underlying_vm_.options.top = e.originalEvent.offsetY + 'px'),
             (e.item._underlying_vm_.options.left = e.originalEvent.offsetX + 'px'))
         const { newIndex: t } = e,
-          n = index.guid(),
+          n = index.guid(8),
           l = JSON.parse(JSON.stringify(props.module.options.elements || []))
-        ;(l[t] = { ...l[t], key: n, model: `${l[t].type}_${n}`, rules: [] }),
+        ;(l[t] = { ...l[t], key: n, model: `${l[t].type}_${n}` }),
           console.log('eventt event', e),
           console.log('output->list', n, t),
           (props.module.options.elements = l),

@@ -8,12 +8,12 @@ require('axios')
 require('@element-plus/icons-vue')
 const _sfc_main = require$$0.defineComponent({
   name: 'v_inputNumber',
-  props: { module: { type: Object, default: null } },
+  props: { module: { type: Object, default: null }, model: { type: Object } },
   components: {},
   setup(props, context) {
     const { proxy } = require$$0.getCurrentInstance(),
       _this = proxy
-    require$$0.inject('model', {})
+    require$$0.inject('formModel', {})
     const focus = () => {
         eval(_this.module.options.event.focus)
       },
@@ -26,15 +26,15 @@ const _sfc_main = require$$0.defineComponent({
     return { focus, change, blur }
   },
 })
-function _sfc_render(e, o, u, l, t, s) {
+function _sfc_render(e, o, l, u, i, s) {
   const n = require$$0.resolveComponent('el-input-number')
   return (
     require$$0.openBlock(),
     require$$0.createBlock(
       n,
       {
-        modelValue: e.module.options.defaultValue,
-        'onUpdate:modelValue': o[0] || (o[0] = (r) => (e.module.options.defaultValue = r)),
+        modelValue: e.model[e.module.model],
+        'onUpdate:modelValue': o[0] || (o[0] = (r) => (e.model[e.module.model] = r)),
         placeholder: e.module.options.placeholder,
         readonly: e.module.options.readonly,
         style: require$$0.normalizeStyle({ width: e.module.options.width }),
@@ -42,13 +42,27 @@ function _sfc_render(e, o, u, l, t, s) {
         min: e.module.options.min,
         controls: e.module.options.controls,
         disabled: e.module.options.disabled,
+        precision: e.module.options.precision,
         onFocus: e.focus,
         onChange: e.change,
         onBlur: e.blur,
       },
       null,
       8,
-      ['modelValue', 'placeholder', 'readonly', 'style', 'max', 'min', 'controls', 'disabled', 'onFocus', 'onChange', 'onBlur']
+      [
+        'modelValue',
+        'placeholder',
+        'readonly',
+        'style',
+        'max',
+        'min',
+        'controls',
+        'disabled',
+        'precision',
+        'onFocus',
+        'onChange',
+        'onBlur',
+      ]
     )
   )
 }

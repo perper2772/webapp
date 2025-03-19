@@ -1,53 +1,47 @@
 'use strict'
 Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' })
-var require$$0 = require('vue'),
-  index = require('./index.js')
+var o = require('vue'),
+  m = require('./index.js')
 require('element-plus')
 require('lodash')
 require('axios')
 require('@element-plus/icons-vue')
-const _sfc_main = require$$0.defineComponent({
+const b = o.defineComponent({
   name: 'v_select',
-  props: { module: { type: Object, default: null } },
+  props: { module: { type: Object, default: null }, model: { type: Object } },
   components: {},
-  setup(props, context) {
-    const { proxy } = require$$0.getCurrentInstance(),
-      _this = proxy,
-      focus = () => {
-        eval(_this.module.options.event.focus)
-      },
-      change = () => {
-        eval(_this.module.options.event.change)
-      },
-      blur = () => {
-        eval(_this.module.options.event.blur)
-      },
-      input = () => {
-        eval(_this.module.options.event.input)
-      },
-      aryToObj = (e) => {
-        const o = {}
-        return (
-          e.forEach((l) => {
-            const u = l.value.replace(/\s+/g, '')
-            o[u] = l.label
-          }),
-          o
-        )
+  setup(e, l) {
+    return (
+      o.getCurrentInstance(),
+      {
+        focus: () => {},
+        change: () => {},
+        blur: () => {},
+        input: () => {},
+        aryToObj: (n) => {
+          const r = {}
+          return (
+            n.forEach((s) => {
+              const i = s.value.replace(/\s+/g, '')
+              r[i] = s.label
+            }),
+            r
+          )
+        },
       }
-    return { focus, change, blur, input, aryToObj }
+    )
   },
 })
-function _sfc_render(e, o, l, u, s, t) {
-  const r = require$$0.resolveComponent('v-select')
+function c(e, l, d, a, t, p) {
+  const u = o.resolveComponent('v-select')
   return e.module.options.remoteFunc
-    ? (require$$0.openBlock(),
-      require$$0.createBlock(
-        r,
+    ? (o.openBlock(),
+      o.createBlock(
+        u,
         {
           key: 0,
-          modelValue: e.module.options.defaultValue,
-          'onUpdate:modelValue': o[0] || (o[0] = (n) => (e.module.options.defaultValue = n)),
+          modelValue: e.model[e.module.model],
+          'onUpdate:modelValue': l[0] || (l[0] = (n) => (e.model[e.module.model] = n)),
           remoteOptions: e.module.options.remoteOptions,
           url: e.module.options.remoteFunc,
           params: e.aryToObj(e.module.options.params),
@@ -56,9 +50,9 @@ function _sfc_render(e, o, l, u, s, t) {
           clearable: e.module.options.clearable,
           filterable: e.module.options.filterable,
           disabled: e.module.options.disabled,
-          code: e.module.options.value,
+          code: e.module.options.code,
           label: e.module.options.label,
-          style: require$$0.normalizeStyle({ width: e.module.options.width }),
+          style: o.normalizeStyle({ width: e.module.options.width }),
           onFocus: e.focus,
           onChange: e.change,
           onBlur: e.blur,
@@ -85,22 +79,22 @@ function _sfc_render(e, o, l, u, s, t) {
           'onInput',
         ]
       ))
-    : (require$$0.openBlock(),
-      require$$0.createBlock(
-        r,
+    : (o.openBlock(),
+      o.createBlock(
+        u,
         {
           key: 1,
-          modelValue: e.module.options.defaultValue,
-          'onUpdate:modelValue': o[1] || (o[1] = (n) => (e.module.options.defaultValue = n)),
+          modelValue: e.model[e.module.model],
+          'onUpdate:modelValue': l[1] || (l[1] = (n) => (e.model[e.module.model] = n)),
           options: e.module.options.options,
           placeholder: e.module.options.placeholder,
           multiple: e.module.options.multiple,
-          code: e.module.options.value,
+          code: e.module.options.code,
           label: e.module.options.label,
           clearable: e.module.options.clearable,
           filterable: e.module.options.filterable,
           disabled: e.module.options.disabled,
-          style: require$$0.normalizeStyle({ width: e.module.options.width }),
+          style: o.normalizeStyle({ width: e.module.options.width }),
           onFocus: e.focus,
           onChange: e.change,
           onBlur: e.blur,
@@ -126,5 +120,5 @@ function _sfc_render(e, o, l, u, s, t) {
         ]
       ))
 }
-var v_select = index._export_sfc(_sfc_main, [['render', _sfc_render]])
-exports.default = v_select
+var f = m._export_sfc(b, [['render', c]])
+exports.default = f

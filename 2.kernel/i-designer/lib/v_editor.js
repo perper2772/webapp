@@ -1,12 +1,13 @@
 'use strict'
 Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' })
 var require$$0 = require('vue'),
+  cjs = require('./cjs.js'),
   index = require('./index.js')
 require('element-plus')
 require('lodash')
 require('axios')
 require('@element-plus/icons-vue')
-var v_editor_vue_vue_type_style_index_0_scoped_521ae902_lang = ''
+var v_editor_vue_vue_type_style_index_0_scoped_cbf3d65e_lang = ''
 const _sfc_main = require$$0.defineComponent({
     name: 'v_editor',
     props: { module: { type: Object, default: null } },
@@ -60,7 +61,7 @@ const _sfc_main = require$$0.defineComponent({
             editors.value.txt.html(_this.module.options.defaultValue)
         },
         Initializer = function () {
-          _this.module.options && (_this.module.options = index.cjs(initConfig, _this.module.options))
+          _this.module.options && (_this.module.options = cjs.cjs(initConfig, _this.module.options))
         },
         focus = () => {
           eval(_this.module.options.event.focus)
@@ -91,6 +92,6 @@ function _sfc_render(e, o, t, i, n, r) {
 }
 var v_editor = index._export_sfc(_sfc_main, [
   ['render', _sfc_render],
-  ['__scopeId', 'data-v-521ae902'],
+  ['__scopeId', 'data-v-cbf3d65e'],
 ])
 exports.default = v_editor

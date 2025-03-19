@@ -8,7 +8,7 @@ require('axios')
 require('@element-plus/icons-vue')
 const _sfc_main = require$$0.defineComponent({
   name: 'v_checkboxGroup',
-  props: { module: { type: Object, default: null } },
+  props: { module: { type: Object, default: null }, model: { type: Object } },
   components: {},
   setup(props, context) {
     const { proxy } = require$$0.getCurrentInstance(),
@@ -25,16 +25,16 @@ const _sfc_main = require$$0.defineComponent({
     return { focus, change, blur }
   },
 })
-function _sfc_render(e, r, l, t, s, i) {
+function _sfc_render(e, r, u, t, i, s) {
   const n = require$$0.resolveComponent('el-checkbox'),
-    u = require$$0.resolveComponent('el-checkbox-group')
+    l = require$$0.resolveComponent('el-checkbox-group')
   return (
     require$$0.openBlock(),
     require$$0.createBlock(
-      u,
+      l,
       {
-        modelValue: e.module.options.defaultValue,
-        'onUpdate:modelValue': r[0] || (r[0] = (o) => (e.module.options.defaultValue = o)),
+        modelValue: e.model[e.module.model],
+        'onUpdate:modelValue': r[0] || (r[0] = (o) => (e.model[e.module.model] = o)),
         style: require$$0.normalizeStyle({ width: e.module.options.width }),
         disabled: e.module.options.disabled,
         onFocus: e.focus,
@@ -54,19 +54,12 @@ function _sfc_render(e, r, l, t, s, i) {
                 require$$0.createBlock(
                   n,
                   {
-                    key: o[e.module.options.props.value],
-                    value: o[e.module.options.props.value],
+                    key: o.value,
+                    value: o.value,
                     style: require$$0.normalizeStyle({ display: e.module.options.inline ? 'inline-block' : 'block' }),
                   },
                   {
-                    default: require$$0.withCtx(() => [
-                      require$$0.createTextVNode(
-                        require$$0.toDisplayString(
-                          e.module.options.showLabel ? o[e.module.options.props.label] : o[e.module.options.props.value]
-                        ),
-                        1
-                      ),
-                    ]),
+                    default: require$$0.withCtx(() => [require$$0.createTextVNode(require$$0.toDisplayString(o.label), 1)]),
                     _: 2,
                   },
                   1032,

@@ -350,7 +350,6 @@ export const basicComponents = [
     modulePath: 'v_combogrid.vue',
     options: {
       inputlabel: '',
-      remote: false,
       options: [
         {
           prop1: 'prop1',
@@ -361,7 +360,6 @@ export const basicComponents = [
         value: 'value',
         label: 'label',
       },
-      placeholder: '',
       fields: ['prop1', 'prop2'],
       requestArgs: [
         {
@@ -373,10 +371,6 @@ export const basicComponents = [
         {
           label: '列名1',
           prop: 'prop1',
-        },
-        {
-          label: '列名2',
-          prop: 'prop2',
         },
       ],
       elements: [],
@@ -398,11 +392,8 @@ export const basicComponents = [
         value: 'value',
         label: 'label',
       },
-      pattern: '',
-      placeholder: '',
       width: 420,
       fields: ['value', 'label'],
-      remoteFunc: null,
       requestArgs: [
         {
           label: 'label',
@@ -425,8 +416,6 @@ export const basicComponents = [
       dialogConfig: {
         enable: false,
       },
-      event: {},
-      eventList: [{ type: 'click', params: '' }],
     },
   },
   {
@@ -435,7 +424,7 @@ export const basicComponents = [
     // icon: 'el#FolderOpened',
     modulePath: 'v_tree.vue',
     options: {
-      labelWidth: '0',
+      labelWidth: 0,
       data: [
         //   {labelName:'新标签页',children:[],id:1}
       ],

@@ -8,7 +8,7 @@ require('axios')
 require('@element-plus/icons-vue')
 const _sfc_main = require$$0.defineComponent({
   name: 'v_timePicker',
-  props: { module: { type: Object, default: null } },
+  props: { module: { type: Object, default: null }, model: { type: Object } },
   components: {},
   setup(props, context) {
     const { proxy } = require$$0.getCurrentInstance(),
@@ -32,8 +32,8 @@ function _sfc_render(e, o, n, t, u, i) {
     require$$0.createBlock(
       r,
       {
-        modelValue: e.module.options.defaultValue,
-        'onUpdate:modelValue': o[0] || (o[0] = (l) => (e.module.options.defaultValue = l)),
+        modelValue: e.model[e.module.model],
+        'onUpdate:modelValue': o[0] || (o[0] = (l) => (e.model[e.module.model] = l)),
         placeholder: e.module.options.placeholder,
         readonly: e.module.options.readonly,
         editable: e.module.options.editable,
