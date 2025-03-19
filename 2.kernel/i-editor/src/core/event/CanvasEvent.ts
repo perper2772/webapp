@@ -1,8 +1,8 @@
 /*
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 10:01:51
- * @LastEditors: actor
- * @LastEditTime: 2025-03-18 11:53:09
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-03-19 18:08:50
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\CanvasEvent.ts
  * @Description: Canvas画布事件监听器
  */
@@ -23,6 +23,7 @@ export class CanvasEvent {
   private isMouseDownState: boolean // 鼠标是否按下
   private isCompositing: boolean // 是否正在输入拼音
   private editor: Editor
+  private longPressTimeout: number | null = null // 用于存储长按定时器
   constructor(editor: Editor) {
     this.editor = editor
     this.pageContainer = editor.getContainerParentNode()
@@ -78,7 +79,11 @@ export class CanvasEvent {
    * @param evt MouseEvent - 鼠标事件对象
    */
   public mousemove(evt: MouseEvent) {
-    mousemove(evt, this)
+    if (this.longPressTimeout !== null) return
+    this.longPressTimeout = window.setTimeout(() => {
+      mousemove(evt, this)
+      this.longPressTimeout = null
+    }, 50) // 长按时间阈值为500ms
   }
   /**
    * 处理鼠标点击事件的方法
@@ -114,6 +119,7 @@ export class CanvasEvent {
     this.editor.setMouseDowanStartData({}) // 取消鼠标按下x，y轴的位置以及页码信息
     // 调用名为mouseup的函数处理进一步的逻辑
     mouseup(evt, this)
+    this.handleMouseUp(evt) // 调用handleMouseUp函数处理鼠标释放事件
   }
   /**
    * 处理右键点击事件
@@ -144,5 +150,16 @@ export class CanvasEvent {
 
   public input(data: string) {
     input(data, this)
+  }
+
+  /**
+   * 取消长按事件
+   * @param evt 鼠标释放事件
+   */
+  private handleMouseUp(evt: MouseEvent) {
+    if (this.longPressTimeout !== null) {
+      clearTimeout(this.longPressTimeout)
+      this.longPressTimeout = null
+    }
   }
 }
