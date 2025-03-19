@@ -66,6 +66,10 @@
       type: [Number, String],
       default: () => '',
     },
+    beforeLeave: {
+      type: Function,
+      default: null,
+    },
   })
 
   defineOptions({
@@ -99,8 +103,21 @@
   )
 
   const emit = defineEmits(['tabClick'])
-  const tabClick = (e, tab, index) => {
+  const tabClick = async (e, tab, index) => {
+    // 获取当前激活的tab
+    const oldTab = state.data.find((tab) => tab.name === state.active || tab === state.data[state.activeIndex])
+
+    // 执行beforeLeave钩子
+    if (typeof props.beforeLeave === 'function') {
+      try {
+        const allow = await props.beforeLeave(oldTab, tab)
+        if (allow === false) return
+      } catch {
+        return
+      }
+    }
     state.activeIndex = index
+    state.active = tab.name
     emit('tabClick', index, tab)
     // e.stopPropagation()
   }
