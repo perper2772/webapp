@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-10 11:16:16
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-17 14:22:34
+ * @LastEditTime: 2025-03-18 15:40:45
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\ElasticArea.ts
  * @Description: 弹窗内容区默认数据
  */
@@ -69,7 +69,7 @@ const textdateInput: IElement = {
   borderColor: '', //边框颜色
   editHandleType: '', // 操作的类型
   controlType: CONTROL_TYPE.TYPE1,
-  type: ElementType.DROP_DOWN_BOX,
+  type: ElementType.DATE,
   value: '',
   controlId: '',
 }
@@ -88,6 +88,7 @@ const textcheckInput: IElement = {
   editHandleType: '', // 操作的类型
   controlType: CONTROL_TYPE.TYPE1,
   type: ElementType.CHECKBOX,
+  isSelect: false,
   value: '',
   controlId: '',
 }
@@ -106,6 +107,7 @@ const textRadioInput: IElement = {
   editHandleType: '', // 操作的类型
   controlType: CONTROL_TYPE.TYPE1,
   type: ElementType.RADIO,
+  isSelect: false,
   value: '',
   controlId: '',
 }

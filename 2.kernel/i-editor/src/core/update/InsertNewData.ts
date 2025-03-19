@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-17 16:14:39
+ * @LastEditTime: 2025-03-18 14:49:10
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -24,7 +24,7 @@ export class InsertNewData {
   constructor(editor: Editor) {
     this.editor = editor
   }
-  public insertAfterData(payload: IElement[], evtType?: string) {
+  public insertAfterData(payload: IElement | IElement, evtType?: string) {
     let editor: Editor = this.editor, // 编辑器实例
       elementList: IElementList = editor.getElementList(), // 所有canvas编辑器的配置项
       editorZone: string = editor.getEditorZone(), // 当前可操作编辑的区域
@@ -32,10 +32,11 @@ export class InsertNewData {
       cursorRecordData: ICursorRecordData = editor.getcursorRecordData(), // 获取光标记录数据
       cursorElement: ICursorElement = editor.getCursorElement(),
       tableInsertion: number = 0,
-      newElement: IElement[] = []
+      newElement: IElement[] = [],
+      { defaultFontlineHeight } = this.editor.getSize().getScaleEditorOption()
 
     if (!!evtType && evtType === EventType.INPUT) {
-      for (let item of payload) {
+      for (let item of payload as IElement[]) {
         item = { ...cursorElement.inheritedStyle, ...item }
         item = this.editor.getComputeElment().render(item)
         newElement.push({
@@ -45,7 +46,7 @@ export class InsertNewData {
       }
     }
     if (!!evtType && evtType === EventType.ENTER) {
-      for (let item of payload) {
+      for (let item of payload as IElement[]) {
         item = { ...cursorElement.inheritedStyle, ...item }
         item = this.editor.getComputeElment().render(item)
         newElement.push({
@@ -57,11 +58,40 @@ export class InsertNewData {
     // 插入新的控件元素
     if (!!evtType && evtType === EventType.INSERT_ELMENT) {
       newElement.length = 0
-      newElement = this.newControlElement(newElement, payload, cursorRecordData, cursorElement) // 处理控件元素
-      console.log('插入2：', newElement)
+      let payloads = payload as IElement
+      if (cursorElement.optionsType == CONTROL_TYPE.TYPE2) {
+        if (
+          payloads.type == ElementType.INPUT ||
+          payloads.type == ElementType.DROP_DOWN_BOX ||
+          payloads.type == ElementType.DATE ||
+          payloads.type == ElementType.CHECKBOX ||
+          payloads.type == ElementType.RADIO
+        ) {
+          newElement = this.newControlElement(newElement, payloads, cursorRecordData, cursorElement) // 处理控件元素
+        } else {
+          ElMessage({
+            message: '插入失败，此区域不能插入控件',
+            type: 'warning',
+          })
+        }
+      } else if (cursorElement.optionsType == CONTROL_TYPE.TYPE1) {
+        // 花括号不能插入
+        ElMessage({
+          message: '插入失败，此区域中不能插入！',
+          type: 'warning',
+        })
+      } else {
+        newElement = this.newControlElement(newElement, payloads, cursorRecordData, cursorElement) // 处理控件元素
+      }
       for (let item of newElement) {
         item = this.editor.getComputeElment().render(item)
-        item.metrics!.defaultWidth = item.metrics!.width
+        if (item.type == ElementType.CHECKBOX || item.type == ElementType.RADIO) {
+          if (!CONTROL_SYMBOL.CONTROL_TYPE_1.includes(item.value as string)) {
+            item.metrics!.width = item.metrics!.width! + defaultFontlineHeight!
+          }
+        } else {
+          item.metrics!.defaultWidth = item.metrics!.width
+        }
       }
     }
 
@@ -83,7 +113,12 @@ export class InsertNewData {
       } else {
         elementArr = [...newElement]
       }
-      cursorRecordData.prevEl = newElement[newElement.length - 1]
+      if (payload.type == ElementType.INPUT) {
+        cursorRecordData.prevEl = newElement[0]
+        cursorRecordData.nxetEl = newElement[newElement.length - 1]
+      } else {
+        cursorRecordData.prevEl = newElement[newElement.length - 1]
+      }
       editor.setcursorRecordData(cursorRecordData)
       // 开始渲染
       editor.render({
@@ -109,13 +144,12 @@ export class InsertNewData {
    */
   public newControlElement(
     newElement: IElement[],
-    payload: IElement[],
+    payload: IElement,
     cursorRecordData: ICursorRecordData,
     cursorElement: ICursorElement
   ) {
     // 插入新元素
     let payloads = payload as IElement
-    console.log('插入：', payloads, payload)
     // 获取默认值和占位符的值
     //处理图片、条形码、二维码、签名
     if (
@@ -152,7 +186,6 @@ export class InsertNewData {
         // 循环插入多个元素
         newElement.push({
           ...payloads, // 插入的元素属性
-          ...cursorElement.inheritedStyle!, // 插入的元素继承属性
           controlId, // 控件ID
           controlParentId, // 控件父级控件ID
           value: values[index], // 插入的值
