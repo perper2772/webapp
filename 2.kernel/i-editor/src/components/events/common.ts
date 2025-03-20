@@ -108,7 +108,7 @@ export const eventModal = async (eventType: string, eventData: { [key: string]: 
  * @param options 模态框配置参数
  * @returns 包含关闭方法的对象
  */
-const eventModalBox = (options: ModalBoxOptions): { close: () => void } => {
+const eventModalBox = (options: ModalBoxOptions) => {
   // 创建 Vue 应用实例
   const app = createApp(EventModal, {
     width: options.width,
