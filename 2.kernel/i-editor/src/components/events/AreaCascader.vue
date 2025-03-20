@@ -83,13 +83,5 @@
       flex: 1;
       height: 0;
     }
-    .pageFooter {
-      margin: 15px 10px 10px 10px;
-      display: flex;
-      justify-content: flex-end;
-      :deep(.el-select) {
-        width: 90px;
-      }
-    }
   }
 </style>
