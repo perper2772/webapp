@@ -6,7 +6,6 @@
       </el-form-item>
       <el-form-item>
         <el-button type="primary" @click="getData">查询</el-button>
-        <el-button type="primary" @click="onConfirm">确定</el-button>
       </el-form-item>
     </el-form>
     <el-table :data="tableData" border highlight-current-row v-loading="tableLoading" class="table" @row-dblclick="rowDblclick">
