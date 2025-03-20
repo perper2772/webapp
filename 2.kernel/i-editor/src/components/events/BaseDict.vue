@@ -76,7 +76,7 @@
   ]
 
   //获取表格数据
-  function getData(): void {
+  function getData() {
     tableLoading.value = true
     getDictDataEle({
       ...formData,
@@ -97,12 +97,12 @@
   }
 
   //处理表格行选择事件
-  function currentChange(row: any): void {
+  const currentChange = (row: any) => {
     rowData.value = row
   }
 
   //确认选择并回调
-  function onConfirm(): void {
+  const onConfirm = () => {
     if (!rowData.value) {
       ElMessage({ message: `请选择数据`, type: 'error' })
       return
