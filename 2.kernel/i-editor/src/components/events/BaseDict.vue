@@ -69,7 +69,7 @@
   })
 
   // 表格列配置
-  const columns: Array<{ label: string; prop: string }> = [
+  const columns = [
     { label: '编码', prop: 'key' },
     { label: '名称', prop: 'value' },
   ]
@@ -79,7 +79,7 @@
     tableLoading.value = true
     getDictDataEle({
       ...formData,
-      identifier: '',
+      identifier: 'nation',
       pageNum: pageNum.value,
       pageSize: pageSize.value,
     })
