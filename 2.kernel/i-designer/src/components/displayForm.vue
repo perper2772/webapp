@@ -185,7 +185,7 @@
     // 设置配置的自定义参数，
     if (state.formConfig.config.getDataApiParams) {
       state.formConfig.config.getDataApiParams.forEach((item) => {
-        params[item.label] = item.value
+        params[item.value] = item.label
       })
     }
 

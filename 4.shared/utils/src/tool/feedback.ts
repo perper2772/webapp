@@ -1,5 +1,6 @@
 import { ElMessageBox, ElMessage, ElNotification } from 'element-plus'
 import { VMessage } from '../../../modules/src/message'
+import { VBox } from '../../../modules/src/v-box'
 import { useGlobalStore } from '@e-hit/shared--stores'
 
 export enum MessageType {
@@ -58,6 +59,11 @@ export const message = function (msg: String | Object, type: String = MessageTyp
     })
   }
 }
+
+export const createBox = function (list: string) {
+  return VBox(list)
+}
+
 export const confirm = function (text: string) {
   return ElMessageBox.confirm(text, '提示', {
     confirmButtonText: '确定',
