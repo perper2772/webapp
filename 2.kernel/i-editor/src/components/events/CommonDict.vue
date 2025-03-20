@@ -1,5 +1,5 @@
 <template>
-  <div class="commonDict">
+  <div class="common-dict">
     <el-form :model="formData" inline class="form-data" ref="formDataRef" @submit.prevent>
       <el-form-item label="关键字" prop="keyWord">
         <el-input v-model="formData.keyWord" @keyup.enter="getData" />
@@ -25,7 +25,7 @@
         show-overflow-tooltip
       />
     </el-table>
-    <div class="pageFooter">
+    <div class="page-footer">
       <el-pagination
         v-model:current-page="pageNum"
         v-model:page-size="pageSize"
@@ -125,7 +125,7 @@
 </script>
 
 <style scoped lang="scss">
-  .commonDict {
+  .common-dict {
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -138,7 +138,7 @@
       flex: 1;
       height: 0;
     }
-    .pageFooter {
+    .page-footer {
       margin: 15px 10px 10px 10px;
       display: flex;
       justify-content: flex-end;

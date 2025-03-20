@@ -1,5 +1,5 @@
 <template>
-  <div class="baseDict">
+  <div class="base-dict">
     <el-form :model="formData" inline class="form-data" ref="formDataRef" @submit.prevent>
       <el-form-item label="关键字" prop="keyWord">
         <el-input v-model="formData.keyWord" @keyup.enter="getData" />
@@ -25,7 +25,7 @@
         show-overflow-tooltip
       />
     </el-table>
-    <div class="pageFooter">
+    <div class="page-footer">
       <el-pagination
         v-model:current-page="pageNum"
         v-model:page-size="pageSize"
@@ -70,8 +70,9 @@
 
   // 表格列配置
   const columns = [
-    { label: '编码', prop: 'key' },
-    { label: '名称', prop: 'value' },
+    { label: '编码', prop: 'code' },
+    { label: '名称', prop: 'name' },
+    { label: '标准码', prop: 'standardCode' },
   ]
 
   //获取表格数据
@@ -114,7 +115,7 @@
 </script>
 
 <style scoped lang="scss">
-  .baseDict {
+  .base-dict {
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -127,7 +128,7 @@
       flex: 1;
       height: 0;
     }
-    .pageFooter {
+    .page-footer {
       margin: 15px 10px 10px 10px;
       display: flex;
       justify-content: flex-end;
