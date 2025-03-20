@@ -155,7 +155,17 @@
       <el-button type="primary" @click="sideConfirm">确定</el-button>
       <el-button>取消</el-button>
     </div>
-    <div @click="openModal">测试</div>
+    <br />
+    <div>
+      省级联动测试： <sapn @click="openModal('province')">{{ area.province.name }}</sapn
+      >&nbsp;&nbsp; <sapn @click="openModal('city')">{{ area.city.name }}</sapn
+      >&nbsp;&nbsp; <sapn @click="openModal('area')">{{ area.area.name }}</sapn
+      >&nbsp;&nbsp;
+    </div>
+    <br />
+    <div>
+      通用测试： <sapn @click="conmmOpenModal">{{ commoncs }}</sapn>
+    </div>
   </div>
   <DropDownBox
     :modelValue="state.dropDown"
@@ -219,10 +229,22 @@
   })
 
   const events = ref<any>(null)
+  const area = ref<any>({
+    province: { name: '无', code: '' },
+    city: { name: '无', code: '' },
+    area: { name: '无', code: '' },
+  })
 
-  const openModal = () => {
+  const openModal = (type: string) => {
+    eventModal(type, area.value).then((res: any) => {
+      area.value = res
+    })
+  }
+
+  const commoncs = ref<any>('无')
+  const conmmOpenModal = () => {
     eventModal(events.value, {}).then((res: any) => {
-      console.log(res)
+      commoncs.value = res
     })
   }
 

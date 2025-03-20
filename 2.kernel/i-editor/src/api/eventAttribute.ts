@@ -17,3 +17,12 @@ export function getDictDataEle(params: any): Promise<unknown> {
     params,
   })
 }
+
+// 查询行政区域数据
+export function areaInfoQuery(params: any): Promise<unknown> {
+  return fetch({
+    method: 'post',
+    url: '/origin/emr/area/queryAreaInfo',
+    params,
+  })
+}

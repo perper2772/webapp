@@ -4,6 +4,7 @@ import install from '@/install.ts' // 自定义插件安装函数
 import EventModal from './EventModal.vue' // 模态框容器组件
 import CommonDict from './CommonDict.vue' // 公共字典事件组件
 import BaseDict from './BaseDict.vue' // 基础字典事件组件
+import AreaCascader from './AreaCascader.vue' // 省市区事件组件
 
 /** 选项基础类型 */
 interface Options {
@@ -42,10 +43,13 @@ interface ModalBoxOptions extends ModalConfig {
  */
 export const eventOptions: Options[] = [
   { label: '基础字典', value: 'baseDict' },
-  { label: '人员', value: 'personnel' },
-  { label: '科室', value: 'dept' },
-  { label: '诊断', value: 'diagnosis' },
-  { label: '手术', value: 'operation' },
+  { label: '人员录入', value: 'personnel' },
+  { label: '科室录入', value: 'dept' },
+  { label: '诊断录入', value: 'diagnosis' },
+  { label: '手术录入', value: 'operation' },
+  { label: '省级录入', value: 'province' },
+  { label: '市级录入', value: 'city' },
+  { label: '区、县级录入', value: 'area' },
 ]
 
 /**
@@ -54,12 +58,17 @@ export const eventOptions: Options[] = [
  */
 const eventConfig: EventConfig[] = [
   {
-    component: BaseDict, // 使用基础字典组件
-    sourceType: 'baseDict', // 支持的事件类型
+    component: BaseDict,
+    sourceType: 'baseDict',
     modal: { title: '字典录入', width: '700px', height: '500px' },
   },
   {
-    component: CommonDict, // 使用公共字典组件
+    component: AreaCascader,
+    sourceType: ['province', 'city', 'area'], // 支持的事件类型
+    modal: { title: '地区录入', width: '700px', height: '500px' },
+  },
+  {
+    component: CommonDict,
     sourceType: ['personnel', 'dept', 'diagnosis', 'operation'], // 支持的事件类型
     modal: { title: '数据录入', width: '700px', height: '500px' },
   },
@@ -108,7 +117,7 @@ export const eventModal = async (eventType: string, eventData: { [key: string]: 
  * @param options 模态框配置参数
  * @returns 包含关闭方法的对象
  */
-const eventModalBox = (options: ModalBoxOptions): { close: () => void } => {
+const eventModalBox = (options: ModalBoxOptions) => {
   // 创建 Vue 应用实例
   const app = createApp(EventModal, {
     width: options.width,
