@@ -1,13 +1,6 @@
 <template>
   <div class="area-cascader">
-    <el-table
-      :data="tableData"
-      border
-      highlight-current-row
-      v-loading="tableLoading"
-      class="table"
-      @current-change="currentChange"
-    >
+    <el-table :data="tableData" border highlight-current-row v-loading="tableLoading" class="table" @row-dblclick="rowDblclick">
       <el-table-column
         v-for="column in columns"
         :key="column.prop"
@@ -16,18 +9,13 @@
         show-overflow-tooltip
       />
     </el-table>
-    <div class="btn-group">
-      <el-button type="primary" @click="onConfirm">确定</el-button>
-    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-  import { reactive, ref, PropType } from 'vue'
+  import { ref, PropType } from 'vue'
   import { areaInfoQuery } from '../../api/eventAttribute.ts'
-  import { ElMessage } from 'element-plus'
 
-  // 组件 Props 声明
   const props = defineProps({
     callback: {
       type: Function,
@@ -43,7 +31,6 @@
 
   const tableData = ref<[]>([]) // 表格数据
   const tableLoading = ref<boolean>(false) // 表格加载状态
-  const rowData = ref<any>(null) // 当前选中的行数据
 
   // 表格列配置
   const columns = [
@@ -61,9 +48,7 @@
     }
 
     tableLoading.value = true
-    areaInfoQuery({
-      parentId: parentId,
-    })
+    areaInfoQuery({ parentId: parentId })
       .then((res: any) => {
         const data = res.data
         if (data) {
@@ -75,21 +60,12 @@
       })
   }
 
-  //处理表格行选择事件
-  const currentChange = (row: any) => {
-    rowData.value = row
-  }
-
-  //确认选择并回调
-  const onConfirm = () => {
-    if (!rowData.value) {
-      ElMessage({ message: `请选择数据`, type: 'error' })
-      return
-    }
+  //处理表格双击事件并回调
+  const rowDblclick = (row: any) => {
     let area: any = JSON.parse(JSON.stringify(props.eventData))
     area[props.eventType] = {
-      name: rowData.value.name,
-      code: rowData.value.code,
+      name: row.name,
+      code: row.code,
     }
     props.callback?.(area)
   }
@@ -103,7 +79,6 @@
     display: flex;
     flex-direction: column;
     height: 100%;
-
     .table {
       flex: 1;
       height: 0;
@@ -115,11 +90,6 @@
       :deep(.el-select) {
         width: 90px;
       }
-    }
-    .btn-group {
-      margin-top: 10px;
-      display: flex;
-      justify-content: center;
     }
   }
 </style>
