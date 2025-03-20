@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-18 17:58:37
+ * @LastEditTime: 2025-03-20 17:27:31
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -197,24 +197,94 @@ export class EditData {
       isComputeElment: true,
     })
   }
+  /**
+   * 根据用户选择的操作类型修改元素的选中状态
+   *
+   * 该方法主要用于处理单选框和复选框的选中状态更新逻辑它会在给定的元素数组中
+   * 查找与payload匹配的元素，并根据元素类型更新其选中状态对于单选框，它会取消
+   * 除当前选中项之外的所有项的选中状态对于复选框，它会切换当前项的选中状态
+   *
+   * @param payload 触发修改的元素信息，包含controlId和type等属性
+   * @param elementArr 元素数组，包含多个待更新选中状态的元素
+   */
   public selectModifyData(payload: IElement, elementArr: IElement[]) {
+    // 初始化node变量，用于标记是否已找到并处理了目标元素
     let node = 0
+    // 遍历元素数组，寻找与payload匹配的元素
     for (let index = 0; index < elementArr.length; index++) {
+      // 检查当前元素的controlId是否与payload的controlId匹配
       if (elementArr[index].controlId && elementArr[index].controlId == payload.controlId) {
+        // 如果是单选框且不是当前选中的元素，则取消其选中状态
         if (payload.type == ElementType.RADIO && elementArr[index].id != payload.id) {
           elementArr[index].isSelect = false
         } else if (elementArr[index].id == payload.id) {
+          // 如果是复选框，则切换其选中状态；如果是其他类型，则直接选中
           if (payload.type == ElementType.CHECKBOX) {
             elementArr[index].isSelect = !elementArr[index].isSelect
           } else {
             elementArr[index].isSelect = true
           }
+          // 标记已找到并处理目标元素
           node = 1
         }
       } else if (node == 1) {
         // 找到当前选中的元素之后，后面的元素就不需要再进行判断了
         break
       }
+    }
+  }
+  public tableLineDeal(loc: any, TableLine: any, sightcing: boolean) {
+    let editor: Editor = this.editor,
+      { offsetX } = editor.getPosition().startPosition(),
+      editorZone: string = editor.getEditorZone(),
+      elementList: IElementList = editor.getElementList(),
+      elementArr: IElement[] = elementList[editorZone].elementList!,
+      innerWidth: number = editor.getSize().getInnerWidth(),
+      container: HTMLElement = editor.getContainerParentNode(),
+      editorTableLine: any = container.querySelector('.editor-table-line'),
+      tableInsertion = elementArr.find((item) => item.id === TableLine.tableId),
+      position = 0
+    if (!TableLine.tableId) return
+    if (TableLine.colsIndex) {
+      let surplus = 0
+      if (tableInsertion!.cols.length == TableLine.colsIndex + 1) {
+        position = tableInsertion!.cols.reduce(
+          (acc: any, currVal: any, idx: number) => (idx > TableLine.colsIndex ? acc : acc + currVal),
+          0
+        )
+        // 最小值
+        let positionMin = tableInsertion!.cols.reduce(
+          (acc: any, currVal: any, idx: number) => (idx > TableLine.colsIndex - 1 ? acc : acc + currVal),
+          tableInsertion!.minWidth
+        )
+        surplus = innerWidth - position
+        //offsetX + position 为当前线的x轴位置
+        //surplus 为当前线的x轴位置最大差值
+        console.log(positionMin)
+
+        if (offsetX + positionMin > loc.x) {
+          tableInsertion!.cols[TableLine.colsIndex] = tableInsertion!.minWidth
+          position = positionMin
+        } else if (surplus > loc.x - (offsetX + position)) {
+          tableInsertion!.cols[TableLine.colsIndex] = tableInsertion!.cols[TableLine.colsIndex] + (loc.x - (offsetX + position))
+          position = position + (loc.x - (offsetX + position))
+        }
+      } else {
+        tableInsertion!.cols[TableLine.colsIndex]
+      }
+    } else if (TableLine.rowsIndex) {
+    }
+    if (sightcing) {
+      editorTableLine.style.display = 'block'
+      editorTableLine.style.left = offsetX + position + 'px'
+    } else {
+      editorTableLine.style.display = 'none'
+      // 开始渲染
+      editor.render({
+        isSetCursor: false,
+        isComputeElment: false,
+        isComputeRowAndPage: true,
+      })
     }
   }
 }

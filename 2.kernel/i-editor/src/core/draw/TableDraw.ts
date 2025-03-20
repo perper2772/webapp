@@ -187,6 +187,8 @@ export class TableDraw {
         // 绘制横线
         this.drawSingleLine(startCtx, drawingData.startX, drawingData.startY, drawingData.endX, drawingData.startY)
         // 绘制竖线
+        console.log(11111113333333)
+
         this.drawSingleLine(endCtx, drawingData.startX, drawingData.endY, drawingData.endX, drawingData.endY)
         if (drawingData.endPage > drawingData.startPage) {
           let Page = drawingData.endPage - drawingData.startPage

@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 10:01:51
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-19 18:08:50
+ * @LastEditTime: 2025-03-20 16:55:20
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\CanvasEvent.ts
  * @Description: Canvas画布事件监听器
  */
@@ -21,6 +21,7 @@ import Editor from '../Editor'
 export class CanvasEvent {
   private pageContainer: HTMLElement
   private isMouseDownState: boolean // 鼠标是否按下
+  private selectTableLine: any // 是否选择表格行列
   private isCompositing: boolean // 是否正在输入拼音
   private editor: Editor
   private longPressTimeout: number | null = null // 用于存储长按定时器
@@ -28,6 +29,7 @@ export class CanvasEvent {
     this.editor = editor
     this.pageContainer = editor.getContainerParentNode()
     this.isMouseDownState = false
+    this.selectTableLine = {}
     this.isCompositing = false
   }
   /**
@@ -38,7 +40,6 @@ export class CanvasEvent {
   public register() {
     this.pageContainer.addEventListener('click', this.click.bind(this)) // 点击事件
     this.pageContainer.addEventListener('mousemove', this.mousemove.bind(this)) // 鼠标移动事件
-    this.pageContainer.addEventListener('mouseout', this.mouseout.bind(this)) // 鼠标移动事件
     this.pageContainer.addEventListener('dblclick', this.dblclick.bind(this)) // 双击事件
     this.pageContainer.addEventListener('mousedown', this.mousedown.bind(this)) // 鼠标按下
     this.pageContainer.addEventListener('mouseout', this.mouseout.bind(this)) // 鼠标移开
@@ -56,10 +57,17 @@ export class CanvasEvent {
   public getMouseDownState(): boolean {
     return this.isMouseDownState
   }
+  // 选择表格行列状态
+  public getSelectTableLine(): any {
+    return this.selectTableLine
+  }
   public setMouseDownState(val: boolean) {
     this.isMouseDownState = val
   }
-
+  //选择表格行列状态设置
+  public setSelectTableLine(val: any) {
+    this.selectTableLine = val
+  }
   /**
    * 设置是否正在输入拼音
    */
@@ -115,11 +123,13 @@ export class CanvasEvent {
    * @param evt 鼠标事件对象
    */
   public mouseup(evt: MouseEvent) {
+    if (this.getMouseDownState() && (this.getSelectTableLine().rowsIndex || this.getSelectTableLine().colsIndex)) {
+      this.getEditor().getEditData().tableLineDeal(evt, this.getSelectTableLine(), false)
+    }
     this.isMouseDownState = false // 设置isMouseDownState为false，表示鼠标已经释放
     this.editor.setMouseDowanStartData({}) // 取消鼠标按下x，y轴的位置以及页码信息
     // 调用名为mouseup的函数处理进一步的逻辑
     mouseup(evt, this)
-    this.handleMouseUp(evt) // 调用handleMouseUp函数处理鼠标释放事件
   }
   /**
    * 处理右键点击事件
@@ -150,16 +160,5 @@ export class CanvasEvent {
 
   public input(data: string) {
     input(data, this)
-  }
-
-  /**
-   * 取消长按事件
-   * @param evt 鼠标释放事件
-   */
-  private handleMouseUp(evt: MouseEvent) {
-    if (this.longPressTimeout !== null) {
-      clearTimeout(this.longPressTimeout)
-      this.longPressTimeout = null
-    }
   }
 }

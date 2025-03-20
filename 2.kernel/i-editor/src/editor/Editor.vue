@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-02-25 10:35:37
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-03-20 16:44:19
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -22,6 +22,8 @@
           <!-- 公共组件 -->
           <!-- 光标 -->
           <div class="editor-cursor cursor-animation"></div>
+          <!-- 表格拖动提示线 -->
+          <div class="editor-table-line"></div>
           <textarea class="editor-textarea" autocomplete="off"></textarea>
 
           <!-- 页眉，页脚操作区框 -->
@@ -270,6 +272,14 @@
       animation-iteration-count: infinite;
       animation-name: cursorAnimation;
     }
+  }
+  .editor-table-line {
+    height: 100%;
+    display: none;
+    position: absolute;
+    top: 0px;
+    left: 10px;
+    border-left: 1px dashed var(--black);
   }
   .editor-textarea {
     width: 100px;

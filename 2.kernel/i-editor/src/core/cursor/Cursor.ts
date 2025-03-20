@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-19 17:48:13
+ * @LastEditTime: 2025-03-20 14:38:31
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -668,14 +668,16 @@ export class Cursor {
       pageData: IElement[] = [], //移动在那一页的数据
       dataSetCurrent: IRowList = {}, //移动在那一行数据
       curLoc = {
-        x: offsetX,
-        y: offsetX,
-        h: offsetX,
-        colsIndex: -1,
-        currentElement: null as IElement | null,
-        tableId: null as string | null | undefined,
-        colIndex: 0,
-        rowIndex: 0,
+        x: offsetX, //鼠标x轴位置
+        y: offsetX, //鼠标y轴位置
+        h: offsetX, //鼠标高度
+        colsIndex: -1, //鼠标放置在表格的列线上
+        rowsIndex: -1, //鼠标放置在表格的行线上
+        currentElement: null as IElement | null, //当前光标所在的元素
+        tableId: null as string | null | undefined, //当前表格的id
+        colIndex: 0, //当前表格的列
+        rowIndex: 0, //当前表格的行
+        isMouseDown: false,
       }
 
     //获取点击的本页数据
@@ -693,7 +695,7 @@ export class Cursor {
         break
       }
     }
-
+    if (pageData.length == 0) return curLoc
     //获取点击的行数据
     if (pageData.length == 1) {
       dataSetCurrent = pageData[0]
@@ -715,16 +717,29 @@ export class Cursor {
         }
       }
     }
-    console.log(dataSetCurrent)
     // 判断是否在表格内
     if (dataSetCurrent.elementList![0].type == ElementType.TABLE) {
       // 筛选表格内容
       let tableElement = dataSetCurrent.elementList![0]
       curLoc.tableId = dataSetCurrent.elementList![0].id
-      //第几行
-      curLoc.rowIndex = tableElement.DrawHeight.findIndex(
-        (item: any) => (item.currentPage + 1 == page && item.renderHeight >= y) || item.currentPage + 1 > page
-      )
+      // 第几行
+      for (const key in tableElement.DrawHeight) {
+        if (
+          tableElement.DrawHeight[key].currentPage + 1 == page &&
+          Math.abs(tableElement.DrawHeight[key].renderHeight - y) <= 3
+        ) {
+          curLoc.rowsIndex = Number(key)
+        } else {
+          curLoc.rowsIndex = -1
+        }
+        if (
+          (tableElement.DrawHeight[key].currentPage + 1 == page && tableElement.DrawHeight[key].renderHeight >= y) ||
+          tableElement.DrawHeight[key].currentPage + 1 > page
+        ) {
+          curLoc.rowIndex = Number(key)
+          break
+        }
+      }
 
       //第几列
       let offsetXCol = offsetX
@@ -732,7 +747,7 @@ export class Cursor {
         curLoc.x += tableElement.cols[key]
         offsetXCol += tableElement.cols[key]
         // 判断curLoc.colIndex 与 x 的差值  在5 以内  1002 998   1000
-        if (Math.abs(offsetXCol - x) <= 2) {
+        if (Math.abs(offsetXCol - x) <= 3) {
           curLoc.colsIndex = Number(key)
         } else {
           curLoc.colsIndex = -1
@@ -747,7 +762,6 @@ export class Cursor {
           curLoc.colIndex = Number(key)
         }
       }
-      console.log(curLoc.rowIndex, x)
       //筛选合并单元格 merged 点击位置已被合并，merged为合并单元格显示数据行列索引
       if (tableElement.trArr[curLoc.rowIndex][curLoc.colIndex].merged) {
         let adc = tableElement.trArr[curLoc.rowIndex][curLoc.colIndex].merged.split(',')

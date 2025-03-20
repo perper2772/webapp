@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-03-18 18:02:18
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-03-20 17:36:33
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -341,7 +341,6 @@ export default class Editor {
       nextPageNo = -1
       clearPageNum = 1
     }
-    console.log(333333333333)
 
     // 设置清除画布的坐标,此位置重新渲染画布
     this.drawCoordX = (this.getSize().getHeight() + this.getSize().getScaleEditorOption().pageGap!) * pageNum!
@@ -359,6 +358,7 @@ export default class Editor {
     for (let n: number = 0; n < clearPageNum; n++) {
       let ctx: CanvasRenderingContext2D = this.ctxCanvasList[pageNum + n],
         pageDom: HTMLCanvasElement = this.pageCanvasList[pageNum + n]
+
       if (ctx) ctx.clearRect(0, 0, Math.max(pageDom.width, this.size.getWidth()), Math.max(pageDom.height, this.size.getHeight()))
       this.drawHeadFooter.render(this.ctxCanvasList[pageNum + n], pageNum + n)
     }
