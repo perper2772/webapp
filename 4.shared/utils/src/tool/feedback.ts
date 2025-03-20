@@ -60,16 +60,8 @@ export const message = function (msg: String | Object, type: String = MessageTyp
   }
 }
 
-export const createBox = function (text: string) {
-  return VBox({
-    showClose: true,
-    dangerouslyUseHTMLString: true,
-    type: 'type',
-    grouping: true, // 防止重复提示
-    icon: '',
-    message: `{msg}`,
-    customClass: 'v-message-pop',
-  })
+export const createBox = function (list: string) {
+  return VBox(list)
 }
 
 export const confirm = function (text: string) {
