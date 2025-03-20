@@ -160,13 +160,8 @@ export const messageProps = buildProps({
     type: Boolean,
     default: messageDefaults.draggable,
   },
-  arr: {
+  list: {
     type: Array,
-    default: () => [
-      { label: '医嘱模板', url: 'bdp/scheduleManage/scheduling/scheduling.vue' },
-      { label: '医嘱套', url: 'bdp/orderSettings/orderKitMaintain/orderDetails.vue' },
-      { label: '医嘱套', url: 'bdp/orderSettings/orderKitMaintain/orderDetails.vue' },
-    ],
   },
 } as const)
 export type MessageProps = ExtractPropTypes<typeof messageProps>

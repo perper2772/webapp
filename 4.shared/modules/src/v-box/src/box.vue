@@ -1,27 +1,26 @@
 <template>
   <transition @before-leave="onClose" @after-leave="$emit('destroy')">
-    <v-overlay v-show="visible" :mask="false" custom-mask-event :z-index="customStyle.zIndex">
+    <div ref="dragRef" class="v-box" :style="{ zIndex: customStyle.zIndex }">
       <div v-show="visible" :id="id" ref="messageRef" :class="['v-box', customClass]" :style="customStyle" role="alert">
         <slot>
           <div class="menu">
             <div class="btn"><i class="iconfont icon-jiahao"></i></div>
-            <span :style="{ '--i': index, '--rotate': arr.length }" v-for="(item, index) in arr" @click="selectNode(item)">
+            <span :style="{ '--i': index, '--rotate': list.length }" v-for="(item, index) in list" @click="selectNode(item)">
               <el-tooltip class="box-item" :content="item.label">
-                <v-icon :value="item.icon || 'el#Lock'" color="white"></v-icon>
+                <v-icon :value="'el#Lock'" color="white"></v-icon>
               </el-tooltip>
-              <!-- <i class="iconfont icon-home">{{ item.label }}</i> -->
             </span>
           </div>
         </slot>
       </div>
-    </v-overlay>
+    </div>
   </transition>
 </template>
 
 <script lang="ts" setup>
   import { computed, onMounted, ref, watch } from 'vue'
   import { useEventListener, useResizeObserver, useTimeoutFn } from '@vueuse/core'
-  import { TypeComponents, TypeComponentsMap } from '@e-hit/shared--utils'
+  import { TypeComponents } from '@e-hit/shared--utils'
   import { EVENT_CODE } from '@e-hit/shared--constants'
   import { messageEmits, messageProps } from './box'
   import { getLastOffset, getOffsetOrSpace } from './instance'
@@ -29,8 +28,7 @@
   import '../style/css.scss'
   import { useGlobalComponentSettings } from '../../config-provider'
   import { useDraggable } from '@e-hit/shared--hooks'
-  import { VOverlay } from '../../overlay'
-  import VIcon from '../../v-icon/src/v-icon.vue'
+  import { VIcon } from '../../v-icon'
 
   const { Close } = TypeComponents
 
@@ -61,7 +59,6 @@
 
   const bottom = computed((): number => height.value + offset.value)
   const customStyle = computed<CSSProperties>(() => ({
-    marginTop: `${offset.value}px`,
     zIndex: currentZIndex.value,
   }))
 
@@ -99,8 +96,9 @@
     }
   )
 
-  const selectNode = (node) => {
+  const selectNode = (item) => {
     // emits('click', node)
+    item.fn && item.fn()
   }
 
   useEventListener(document, 'keydown', keydown)
