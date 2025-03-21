@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-18 18:36:05
+ * @LastEditTime: 2025-03-21 17:07:23
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawText.ts
  * @Description: 绘制文字信息
  */
@@ -51,6 +51,7 @@ export class DrawText {
 
     // 绘制选区
     if (selectionELidArr.includes(item.id)) {
+      console.log(88888888888)
       ctx.beginPath()
       ctx.fillStyle = 'rgba(0, 217, 255, 0.5)'
       ctx.fillRect(

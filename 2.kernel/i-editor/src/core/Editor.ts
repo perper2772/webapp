@@ -499,11 +499,9 @@ export default class Editor {
       // }
       // this.createCanvas()
     }
-    console.log(11111111)
 
     // 清除或者删除多余的画布
     if (!isInit) {
-      console.log(22222222)
       this.clearPage()
     }
 
