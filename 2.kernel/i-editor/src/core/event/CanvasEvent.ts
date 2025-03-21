@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 10:01:51
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-20 16:55:20
+ * @LastEditTime: 2025-03-21 14:50:59
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\CanvasEvent.ts
  * @Description: Canvas画布事件监听器
  */
@@ -124,7 +124,9 @@ export class CanvasEvent {
    */
   public mouseup(evt: MouseEvent) {
     if (this.getMouseDownState() && (this.getSelectTableLine().rowsIndex || this.getSelectTableLine().colsIndex)) {
-      this.getEditor().getEditData().tableLineDeal(evt, this.getSelectTableLine(), false)
+      this.getEditor()
+        .getEditData()
+        .tableLineDeal(this.editor.getPosition().toCanvas(evt, evt.target as HTMLCanvasElement), this.getSelectTableLine(), true)
     }
     this.isMouseDownState = false // 设置isMouseDownState为false，表示鼠标已经释放
     this.editor.setMouseDowanStartData({}) // 取消鼠标按下x，y轴的位置以及页码信息

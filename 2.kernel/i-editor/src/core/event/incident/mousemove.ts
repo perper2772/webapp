@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-18 10:50:50
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-20 17:37:25
+ * @LastEditTime: 2025-03-21 17:37:33
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\mousemove.ts
  * @Description: 处理鼠标移动事件
  */
@@ -51,7 +51,7 @@ export function mousemove(evt: MouseEvent, host: CanvasEvent) {
 
   if (host.getMouseDownState() && (host.getSelectTableLine().rowsIndex || host.getSelectTableLine().colsIndex)) {
     editor.setPageNo(page - 1)
-    host.getEditor().getEditData().tableLineDeal(loc, host.getSelectTableLine(), true)
+    host.getEditor().getEditData().tableLineDeal(loc, host.getSelectTableLine(), false)
   } else {
     let currentElement = editor.getCursor().mousePosition({ page, x: loc.x, y: loc.y })
     // 判断鼠标是否在表格的竖线上

@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-20 17:27:31
+ * @LastEditTime: 2025-03-21 18:17:24
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -243,41 +243,58 @@ export class EditData {
       container: HTMLElement = editor.getContainerParentNode(),
       editorTableLine: any = container.querySelector('.editor-table-line'),
       tableInsertion = elementArr.find((item) => item.id === TableLine.tableId),
-      position = 0
-    if (!TableLine.tableId) return
-    if (TableLine.colsIndex) {
-      let surplus = 0
-      if (tableInsertion!.cols.length == TableLine.colsIndex + 1) {
-        position = tableInsertion!.cols.reduce(
-          (acc: any, currVal: any, idx: number) => (idx > TableLine.colsIndex ? acc : acc + currVal),
-          0
-        )
-        // 最小值
-        let positionMin = tableInsertion!.cols.reduce(
-          (acc: any, currVal: any, idx: number) => (idx > TableLine.colsIndex - 1 ? acc : acc + currVal),
-          tableInsertion!.minWidth
-        )
-        surplus = innerWidth - position
-        //offsetX + position 为当前线的x轴位置
-        //surplus 为当前线的x轴位置最大差值
-        console.log(positionMin)
+      position = 0, // 拖动线位置
+      surplus = 0, // 剩余可拖动值
+      positionMin = 0 // 前面可拖动值
 
+    if (!TableLine.tableId) return
+    if (TableLine.colsIndex != -1) {
+      //原始位置
+      let positions =
+        TableLine.colsIndex == 0
+          ? tableInsertion!.cols[TableLine.colsIndex]
+          : tableInsertion!.cols.reduce(
+              (acc: any, currVal: any, idx: number) => (idx > TableLine.colsIndex ? acc : acc + currVal),
+              0
+            )
+      // 最小值 当前位置前单元格宽度
+      positionMin =
+        TableLine.colsIndex == 0
+          ? tableInsertion!.minWidth
+          : tableInsertion!.cols.reduce(
+              (acc: any, currVal: any, idx: number) => (idx > TableLine.colsIndex - 1 ? acc : acc + currVal),
+              tableInsertion!.minWidth
+            )
+      if (tableInsertion!.cols.length == TableLine.colsIndex + 1) {
+        // 剩余值
+        surplus = innerWidth - positions
         if (offsetX + positionMin > loc.x) {
-          tableInsertion!.cols[TableLine.colsIndex] = tableInsertion!.minWidth
           position = positionMin
-        } else if (surplus > loc.x - (offsetX + position)) {
-          tableInsertion!.cols[TableLine.colsIndex] = tableInsertion!.cols[TableLine.colsIndex] + (loc.x - (offsetX + position))
-          position = position + (loc.x - (offsetX + position))
+        } else {
+          position = surplus > loc.x - (offsetX + positions) ? positions + (loc.x - (offsetX + positions)) : positions + surplus
+        }
+        if (sightcing) {
+          tableInsertion!.cols[TableLine.colsIndex] = offsetX + position - (offsetX + positionMin - tableInsertion!.minWidth!)
         }
       } else {
-        tableInsertion!.cols[TableLine.colsIndex]
+        // 剩余值
+        surplus = tableInsertion!.cols[TableLine.colsIndex + 1] - tableInsertion!.minWidth!
+        if (offsetX + positionMin > loc.x) {
+          position = positionMin
+        } else {
+          position = surplus > loc.x - (offsetX + positions) ? positions + (loc.x - (offsetX + positions)) : positions + surplus
+        }
+        if (sightcing) {
+          tableInsertion!.cols[TableLine.colsIndex] = offsetX + position - (offsetX + positionMin - tableInsertion!.minWidth!)
+          tableInsertion!.cols[TableLine.colsIndex + 1] = tableInsertion!.cols[TableLine.colsIndex + 1] - (position - positions)
+        }
       }
-    } else if (TableLine.rowsIndex) {
+    } else if (TableLine.rowsIndex != -1) {
+      //原始位置
+      let positions = tableInsertion!.DrawHeight[TableLine.rowsIndex].renderHeight!
     }
+    //sightcing   是否渲染
     if (sightcing) {
-      editorTableLine.style.display = 'block'
-      editorTableLine.style.left = offsetX + position + 'px'
-    } else {
       editorTableLine.style.display = 'none'
       // 开始渲染
       editor.render({
@@ -285,6 +302,9 @@ export class EditData {
         isComputeElment: false,
         isComputeRowAndPage: true,
       })
+    } else {
+      editorTableLine.style.display = 'block'
+      editorTableLine.style.left = offsetX + position + 'px'
     }
   }
 }
