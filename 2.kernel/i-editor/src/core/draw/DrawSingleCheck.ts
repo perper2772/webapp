@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-18 14:47:23
+ * @LastEditors: actor
+ * @LastEditTime: 2025-03-21 14:21:30
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawSingleCheck.ts
  * @Description: 绘制单选复选框
  */
@@ -96,10 +96,8 @@ export class DrawSingleCheck {
     ctx.strokeStyle = isSelect ? '#409eff' : '#000'
     ctx.lineWidth = 1
     ctx.strokeRect(rectX, rectY, rectSize, rectSize)
-    console.log(11111111)
     // 被选中的状态
     if (isSelect) {
-      console.log(2222222)
       // 绘制矩形填充
       ctx.fillStyle = '#409eff'
       ctx.fillRect(rectX, rectY, rectSize, rectSize)
