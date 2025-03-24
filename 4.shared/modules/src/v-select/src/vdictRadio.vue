@@ -15,7 +15,7 @@
 
   const props = defineProps(baseProps)
 
-  defineOptions({ name: 'v-dictRadio' })
+  defineOptions({ name: 'vDictRadio' })
   const { proxy } = getCurrentInstance()!
 
   const state = reactive<{
