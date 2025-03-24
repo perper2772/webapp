@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-10 11:16:16
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-18 15:40:45
+ * @LastEditTime: 2025-03-24 10:36:33
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\ElasticArea.ts
  * @Description: 弹窗内容区默认数据
  */
@@ -193,8 +193,8 @@ const Signature: ISignature = {
 const TableDefaultData: IElement = {
   placeholder: '表格', // 描述值
   borderType: '', //边框类型
-  minWidth: 10, //边框
-  minHeight: 20, //边框宽度
+  minWidth: 20, //单元格最小宽度
+  minHeight: 20, //单元格最小高度
   borderColor: '', //边框颜色
   cols: [],
   rows: [],

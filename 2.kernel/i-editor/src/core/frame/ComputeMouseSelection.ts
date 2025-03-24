@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-03-21 18:33:51
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-03-24 09:54:29
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeMouseSelection.ts
  * @Description: 计算鼠标选区的内容
  */
@@ -66,7 +66,6 @@ export class ComputeMouseSelection {
       endElId: string = !!currentElement && currentElement!.id! ? currentElement!.id! : ''
 
     // if (!curZoneRowlist.length) return
-    console.log(111111111, this.findElementsBetweenIds(curZoneElmentList, startElId, endElId))
     if (!startElId || !endElId) return
     // this.editor.setSelectionELidArr(this.findElementsBetweenIds(curZoneElmentList, startElId,endElId))
 

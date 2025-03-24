@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-20 16:44:19
+ * @LastEditTime: 2025-03-24 15:50:44
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -275,11 +275,12 @@
   }
   .editor-table-line {
     height: 100%;
-    display: none;
     position: absolute;
     top: 0px;
-    left: 10px;
-    border-left: 1px dashed var(--black);
+    left: 0px;
+    outline: none;
+    user-select: none;
+    pointer-events: none;
   }
   .editor-textarea {
     width: 100px;

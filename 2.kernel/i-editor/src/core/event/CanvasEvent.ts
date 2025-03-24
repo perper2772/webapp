@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 10:01:51
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-21 14:50:59
+ * @LastEditTime: 2025-03-24 15:47:15
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\CanvasEvent.ts
  * @Description: Canvas画布事件监听器
  */
@@ -27,7 +27,7 @@ export class CanvasEvent {
   private longPressTimeout: number | null = null // 用于存储长按定时器
   constructor(editor: Editor) {
     this.editor = editor
-    this.pageContainer = editor.getContainerParentNode()
+    this.pageContainer = editor.getContainer()
     this.isMouseDownState = false
     this.selectTableLine = {}
     this.isCompositing = false
@@ -123,7 +123,15 @@ export class CanvasEvent {
    * @param evt 鼠标事件对象
    */
   public mouseup(evt: MouseEvent) {
+    // evt.preventDefault()
+    // evt.stopPropagation()
     if (this.getMouseDownState() && (this.getSelectTableLine().rowsIndex || this.getSelectTableLine().colsIndex)) {
+      let container: HTMLElement = this.editor.getContainerParentNode(),
+        editorTableLine: any = container.querySelector('.editor-table-line')
+      editorTableLine.style.display = 'none'
+      // this.getEditor()
+      //   .getEditData()
+      //   .tableLineDeal(loc, this.getSelectTableLine(), true)
       this.getEditor()
         .getEditData()
         .tableLineDeal(this.editor.getPosition().toCanvas(evt, evt.target as HTMLCanvasElement), this.getSelectTableLine(), true)

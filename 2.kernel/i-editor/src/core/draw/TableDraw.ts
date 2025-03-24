@@ -77,7 +77,6 @@ export class TableDraw {
           endPage: currentPage + 1,
           endY: renderHeight,
         }
-
         // 根据当前页和坐标页的关系，决定是否进行渲染
         if (coordPage <= currentPage) {
           Draw.render({

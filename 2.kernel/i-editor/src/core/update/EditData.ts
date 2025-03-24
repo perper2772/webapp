@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-21 18:17:24
+ * @LastEditTime: 2025-03-24 16:10:20
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -119,7 +119,6 @@ export class EditData {
     if (value && format) {
       const datePattern = /(?:(\d{4})年)?(?:(\d{2})月)?(?:(\d{2})日)?(?:\s*(?:(\d{2})时)?(?:(\d{2})分)?(?:(\d{2})秒)?)?/
       const match = value.match(datePattern)
-      console.log(match)
       let date = null as Date | null
       if (match[0]) {
         const [_, year = '2025', month = '01', day = '01', hour = '01', minute = '01', second = '01'] = match
@@ -235,7 +234,7 @@ export class EditData {
   }
   public tableLineDeal(loc: any, TableLine: any, sightcing: boolean) {
     let editor: Editor = this.editor,
-      { offsetX } = editor.getPosition().startPosition(),
+      { offsetX, minTopBottomMargin, headerHeight, bodyHeight } = editor.getPosition().startPosition(),
       editorZone: string = editor.getEditorZone(),
       elementList: IElementList = editor.getElementList(),
       elementArr: IElement[] = elementList[editorZone].elementList!,
@@ -245,7 +244,8 @@ export class EditData {
       tableInsertion = elementArr.find((item) => item.id === TableLine.tableId),
       position = 0, // 拖动线位置
       surplus = 0, // 剩余可拖动值
-      positionMin = 0 // 前面可拖动值
+      positionMin = 0, // 前面可拖动值
+      frontPage = 0 // 前面可拖动值
 
     if (!TableLine.tableId) return
     if (TableLine.colsIndex != -1) {
@@ -290,12 +290,51 @@ export class EditData {
         }
       }
     } else if (TableLine.rowsIndex != -1) {
-      //原始位置
-      let positions = tableInsertion!.DrawHeight[TableLine.rowsIndex].renderHeight!
+      let renderHeight: number = minTopBottomMargin + headerHeight, // 每页绘制的高度，包括最小的上下边距和页眉高度
+        { pageGap } = this.editor.getSize().getScaleEditorOption(),
+        pageFeedHeight: number = minTopBottomMargin + headerHeight + bodyHeight, // 一页的可用绘制高度，包括边距、页眉和正文高度
+        PageHeight: number = this.editor.getSize().getHeight() + pageGap!, // 一页的总高度，包括页面间隔
+        //原始位置
+        positions = tableInsertion!.DrawHeight[TableLine.rowsIndex].renderHeight!
+      // 最小值 当前位置前单元格高度
+      if (TableLine.rowsIndex == 0) {
+        // 此表格第一行
+        if (
+          tableInsertion!.trArr[0][0].rowList[0].renderCoordinate.startPage ==
+          tableInsertion!.DrawHeight[TableLine.rowsIndex].currentPage
+        ) {
+          positionMin = tableInsertion!.trArr[0][0].rowList[0].renderCoordinate.startY + tableInsertion!.minHeight!
+        } else {
+          positionMin = renderHeight
+        }
+      } else if (
+        tableInsertion!.DrawHeight[TableLine.rowsIndex - 1].currentPage ==
+        tableInsertion!.DrawHeight[TableLine.rowsIndex].currentPage
+      ) {
+        //前一行与选中行在同一页
+        positionMin = tableInsertion!.DrawHeight[TableLine.rowsIndex - 1].renderHeight + tableInsertion!.minHeight!
+      } else if (
+        tableInsertion!.DrawHeight[TableLine.rowsIndex - 1].currentPage <
+        tableInsertion!.DrawHeight[TableLine.rowsIndex].currentPage
+      ) {
+        positionMin = renderHeight
+      }
+      surplus = pageFeedHeight //最高高度
+      if (loc.y > surplus) {
+        position = surplus
+      } else if (loc.y < positionMin) {
+        position = positionMin
+      } else {
+        position = loc.y
+      }
+      frontPage = PageHeight * tableInsertion!.DrawHeight[TableLine.rowsIndex].currentPage
+      if (sightcing) {
+        tableInsertion!.rows[TableLine.rowsIndex] = tableInsertion!.rows[TableLine.rowsIndex] + (position - positions)
+      }
     }
     //sightcing   是否渲染
     if (sightcing) {
-      editorTableLine.style.display = 'none'
+      // editorTableLine.style.display = 'none'
       // 开始渲染
       editor.render({
         isSetCursor: false,
@@ -304,7 +343,21 @@ export class EditData {
       })
     } else {
       editorTableLine.style.display = 'block'
-      editorTableLine.style.left = offsetX + position + 'px'
+      if (TableLine.colsIndex != -1) {
+        editorTableLine.style.height = '100%'
+        editorTableLine.style.width = '0px'
+        editorTableLine.style.left = offsetX + position + 'px'
+        editorTableLine.style.top = '0px'
+        editorTableLine.style.borderTop = '0px'
+        editorTableLine.style.borderLeft = '1px dashed var(--black)'
+      } else if (TableLine.rowsIndex != -1) {
+        editorTableLine.style.height = '0px'
+        editorTableLine.style.width = '100%'
+        editorTableLine.style.left = '0px'
+        editorTableLine.style.top = frontPage + position + 'px'
+        editorTableLine.style.borderLeft = '0px'
+        editorTableLine.style.borderTop = '1px dashed var(--black)'
+      }
     }
   }
 }
