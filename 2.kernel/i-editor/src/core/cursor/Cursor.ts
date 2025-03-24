@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-20 14:38:31
+ * @LastEditTime: 2025-03-24 17:38:02
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -677,7 +677,9 @@ export class Cursor {
         tableId: null as string | null | undefined, //当前表格的id
         colIndex: 0, //当前表格的列
         rowIndex: 0, //当前表格的行
-        isMouseDown: false,
+        prevEl: null as IElement | null,
+        nxetEl: null as IElement | null,
+        dataSetCurrent: null as IElement | null, //当前行
       }
 
     //获取点击的本页数据
@@ -721,22 +723,22 @@ export class Cursor {
     if (dataSetCurrent.elementList![0].type == ElementType.TABLE) {
       // 筛选表格内容
       let tableElement = dataSetCurrent.elementList![0]
-      curLoc.tableId = dataSetCurrent.elementList![0].id
+      curLoc.tableId = dataSetCurrent.elementList![0].id //点击区域是表格，设置点击表格id
       // 第几行
       for (const key in tableElement.DrawHeight) {
         if (
           tableElement.DrawHeight[key].currentPage + 1 == page &&
           Math.abs(tableElement.DrawHeight[key].renderHeight - y) <= 3
         ) {
-          curLoc.rowsIndex = Number(key)
+          curLoc.rowsIndex = Number(key) //放置在表格那条线上
         } else {
-          curLoc.rowsIndex = -1
+          curLoc.rowsIndex = -1 //为未放置在线上
         }
         if (
           (tableElement.DrawHeight[key].currentPage + 1 == page && tableElement.DrawHeight[key].renderHeight >= y) ||
           tableElement.DrawHeight[key].currentPage + 1 > page
         ) {
-          curLoc.rowIndex = Number(key)
+          curLoc.rowIndex = Number(key) //当前点击的哪一行
           break
         }
       }
@@ -744,31 +746,32 @@ export class Cursor {
       //第几列
       let offsetXCol = offsetX
       for (const key in tableElement.cols) {
-        curLoc.x += tableElement.cols[key]
+        curLoc.x += tableElement.cols[key] //累加当前单元格起始位置
         offsetXCol += tableElement.cols[key]
         // 判断curLoc.colIndex 与 x 的差值  在5 以内  1002 998   1000
         if (Math.abs(offsetXCol - x) <= 3) {
-          curLoc.colsIndex = Number(key)
+          curLoc.colsIndex = Number(key) //放置在表格竖线那条线上
         } else {
           curLoc.colsIndex = -1
         }
         // 判断是否超过表格宽度
         if (offsetXCol > x) {
-          curLoc.x -= tableElement.cols[key]
+          curLoc.x -= tableElement.cols[key] //当前单元格绘画起始位置
           curLoc.colIndex = Number(key)
           break
-        } else if (Number(key) >= tableElement.cols.length) {
-          curLoc.x -= tableElement.cols[key]
+        }
+        if (Number(key) + 1 >= tableElement.cols.length) {
+          curLoc.x -= tableElement.cols[key] //当前单元格绘画起始位置
           curLoc.colIndex = Number(key)
         }
       }
       //筛选合并单元格 merged 点击位置已被合并，merged为合并单元格显示数据行列索引
-      if (tableElement.trArr[curLoc.rowIndex][curLoc.colIndex].merged) {
+      if (!!tableElement.trArr[curLoc.rowIndex][curLoc.colIndex].merged) {
         let adc = tableElement.trArr[curLoc.rowIndex][curLoc.colIndex].merged.split(',')
         curLoc.rowIndex = adc[0]
         curLoc.colIndex = adc[1]
       }
-
+      //当前点击的单元格，有多少行数据
       let length = tableElement.trArr[curLoc.rowIndex][curLoc.colIndex].rowList.length
 
       //判断是否点击了单元格空白区域
@@ -777,6 +780,7 @@ export class Cursor {
         (tableElement.trArr[curLoc.rowIndex][curLoc.colIndex].rowList[length - 1].renderCoordinate.startPage == page &&
           tableElement.trArr[curLoc.rowIndex][curLoc.colIndex].rowList[length - 1].renderCoordinate.endY < y)
       ) {
+        // 判断点击的是不是最后一行或者  空白区域
         dataSetCurrent = {
           ...tableElement.trArr[curLoc.rowIndex][curLoc.colIndex].rowList[length - 1],
           rowI: length - 1,
@@ -798,28 +802,50 @@ export class Cursor {
         }
       }
     }
-    //李开浪计算鼠标坐标
 
+    curLoc.dataSetCurrent = dataSetCurrent!
+    //李开浪计算鼠标坐标
+    //dataSetCurrent  点击的哪一行的数据（如果点击的表格，则是表格中单元格中哪一行）
     for (let index = 0; index < dataSetCurrent!.elementList!.length; index++) {
       if (x > curLoc.x + dataSetCurrent.elementList![index]!.metrics!.width) {
         //累加宽度
         curLoc.x += dataSetCurrent.elementList![index].metrics!.width
+        //如果当前元素为最后一个元素，则当前元素为当前光标所在元素
+        if (index + 1 == dataSetCurrent.elementList!.length) {
+          curLoc.currentElement = dataSetCurrent.elementList![index]
+          if (dataSetCurrent.elementList![index].value == '\n') {
+            curLoc.prevEl = dataSetCurrent.elementList![index - 1]
+            curLoc.nxetEl = dataSetCurrent.elementList![index]
+          } else {
+            curLoc.prevEl = dataSetCurrent.elementList![index]
+          }
+        }
       } else {
         curLoc.currentElement = dataSetCurrent.elementList![index]
-        // if (x > curLoc.x + dataSetCurrent!.elementList![index].metrics!.width! / 2) {
-        //   //累加宽度，需要判断该文字是否超过一半，超过一半，换到文字后面
-        //   curLoc.x += dataSetCurrent.elementList![index].metrics!.width
-        //   curLoc.h = dataSetCurrent!.elementList![index].metrics!.height! + (dataSetCurrent.ascent!)
-        // } else {
-        //   if (index == 0) {
-        //     curLoc.h = dataSetCurrent!.elementList![index].metrics!.height! + (dataSetCurrent.ascent!)
-        //   } else {
-        //     curLoc.h = dataSetCurrent!.elementList![index - 1].metrics!.height! + (dataSetCurrent.ascent!)
-        //   }
-        // }
+        if (x > curLoc.x + dataSetCurrent!.elementList![index].metrics!.width! / 2) {
+          //累加宽度，需要判断该文字是否超过一半，超过一半，换到文字后面
+          curLoc.x += dataSetCurrent.elementList![index].metrics!.width
+          curLoc.h = dataSetCurrent!.elementList![index].metrics!.height! + dataSetCurrent.ascent!
+
+          if (index + 1 == dataSetCurrent.elementList!.length) {
+            //当前元素为最后一个元素，则接下来的元素为空
+            curLoc.prevEl = dataSetCurrent.elementList![index]
+          } else {
+            curLoc.prevEl = dataSetCurrent.elementList![index]
+            curLoc.nxetEl = dataSetCurrent.elementList![index + 1]
+          }
+        } else {
+          if (index == 0) {
+            curLoc.h = dataSetCurrent!.elementList![index].metrics!.height! + dataSetCurrent.ascent!
+          } else {
+            curLoc.h = dataSetCurrent!.elementList![index - 1].metrics!.height! + dataSetCurrent.ascent!
+          }
+        }
         break
       }
     }
+    console.log(dataSetCurrent, curLoc.currentElement)
+
     return curLoc
   }
 }
