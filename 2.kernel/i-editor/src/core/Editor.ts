@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-20 17:36:33
+ * @LastEditors: actor
+ * @LastEditTime: 2025-03-24 11:25:54
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -54,6 +54,7 @@ export default class Editor {
   private cursorElement: ICursorElement
   private mouseDowanStartData: IMouseDowanStartData
   private selectionELidArr: string[]
+  private drawOption: IDrawOption
 
   private drawBody: DrawBody
   private drawHeadFooter: DrawHeadFooter
@@ -100,6 +101,7 @@ export default class Editor {
     this.cursorElement = {} // 鼠标元素继承信息
     this.mouseDowanStartData = {} // 鼠标按下x，y轴的位置以及页码信息
     this.selectionELidArr = [] // 鼠标选取元素的id
+    this.drawOption = {} // 绘制的参数
 
     this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
     this.createCanvas(0) // 创建第一个画布
@@ -259,6 +261,15 @@ export default class Editor {
   public getEditData(): EditData {
     return this.editData
   }
+  // 绘制的参数
+  public getDrawOption(): IDrawOption {
+    return this.drawOption
+  }
+  //本次懒加载的页数
+  public getPageUpdate(val: number) {
+    this.pageUpdate = val
+  }
+
   /**
    * 设置画布的数据和配置
    * */
@@ -282,9 +293,12 @@ export default class Editor {
   public setSelectionELidArr(val: string[]) {
     this.selectionELidArr = val
   }
+  // 保存绘制的参数
+  public setDrawOption(val: IDrawOption) {
+    this.drawOption = val
+  }
   /**
    * 鼠标元素继承信息
-   *
    * @param value - 鼠标元素继承信息，类型为ICursorElement
    */
   public setCursorElement(value: ICursorElement) {
@@ -411,10 +425,6 @@ export default class Editor {
     this.ctxCanvasList!.push(ctx)
     return true
   }
-  //本次懒加载的页数
-  public getPageUpdate(val: number) {
-    this.pageUpdate = val
-  }
   /**
    * 页面绘制
    */
@@ -439,6 +449,7 @@ export default class Editor {
         isFirstRender = false,
         evtType,
         loadPage = initializePage.editPages,
+        isDrawSelection = false,
       } = payload || {},
       { curIndex } = payload || {},
       innerWidth: number = this.size.getInnerWidth()
@@ -456,8 +467,10 @@ export default class Editor {
       isFirstRender,
       curIndex,
       innerWidth,
-      evtType
+      evtType,
+      isDrawSelection
     )
+    this.setDrawOption(payload || {})
 
     // 处理页眉，正文，页脚的数据
     if (isComputeRowAndPage) {

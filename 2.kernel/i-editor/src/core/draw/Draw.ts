@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-18 13:55:32
+ * @LastEditors: actor
+ * @LastEditTime: 2025-03-24 14:29:43
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -12,6 +12,7 @@ import { TableDraw } from './TableDraw'
 import { DrawImage } from './DrawImage'
 import { DrawSeparator } from './DrawSeparator'
 import { DrawText } from './DrawText'
+import { DrawSelection } from './DrawSelection'
 import { DrawTextControl } from './DrawTextControl'
 import { DrawSingleCheck } from './DrawSingleCheck'
 import { ElementType } from '../../dataset/enum/ElementType'
@@ -22,6 +23,7 @@ export class Draw {
   private drawImage: DrawImage
   private drawSeparator: DrawSeparator
   private drawText: DrawText
+  private drawSelection: DrawSelection
   private drawTextControl: DrawTextControl
   private drawSingleCheck: DrawSingleCheck
 
@@ -31,7 +33,8 @@ export class Draw {
     this.drawSeparator = new DrawSeparator() // 绘制分割线
     this.drawSingleCheck = new DrawSingleCheck(this.editor) // 绘制单选复选
     this.drawText = new DrawText(this.editor) // 绘制文字信息
-    this.drawTextControl = new DrawTextControl(this.editor) // 绘制文字信息
+    this.drawSelection = new DrawSelection() // 绘制选区
+    this.drawTextControl = new DrawTextControl(this.editor) // 绘制控件
   }
 
   /**
@@ -44,7 +47,9 @@ export class Draw {
    */
   public render(payload: any) {
     let { ctx, renderHeight, rowList, renderWidth, elementList } = payload,
-      lineSkew: boolean = false // 画线X方向是否居右偏移
+      lineSkew: boolean = false, // 画线X方向是否居右偏移
+      selectionELidArr: string[] = !!this && !!this.editor ? this.editor.getSelectionELidArr() : []
+    // { isDrawSelection }= this.editor.getDrawOption()
 
     // 判断是否有渲染的面板
     if (!ctx) return
@@ -54,7 +59,7 @@ export class Draw {
     //   drawPage: ctx.canvas.getAttribute('page'),
     //   drawY: renderHeight,
     // }
-    rowList.elementLists.forEach((item: any, index: number) => {
+    rowList.elementList.forEach((item: any, index: number) => {
       // 跳过换行符 ElementType.PAGE_BREAK换页符
       // if (item.value === '\n' || item.value === PAGE || !item.metrics) return
       if (!item.metrics) return
@@ -104,6 +109,11 @@ export class Draw {
       if (!!item.type && item.type === ElementType.IMAGE) {
         let { scale } = this.editor.getSize().getScaleEditorOption()
         curElementWidth = curElementWidth * scale!
+      }
+
+      // 绘制选区
+      if (selectionELidArr.includes(item.id)) {
+        this.drawSelection.render({ ctx, renderWidth, renderHeight, item, rowList })
       }
 
       // 更新当前行绘制到的宽度

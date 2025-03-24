@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-21 18:33:51
+ * @LastEditTime: 2025-03-24 14:44:10
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeMouseSelection.ts
  * @Description: 计算鼠标选区的内容
  */
@@ -27,69 +27,36 @@ export class ComputeMouseSelection {
       elementList: IElementList = this.editor.getElementList(),
       zone: string = this.editor.getEditorZone(),
       curZoneElmentList = elementList[zone].elementList,
-      { offsetX, minTopBottomMargin, headerHeight, bodyHeight } = this.editor.getPosition().startPosition(),
-      innerWidth: number = this.editor.getSize().getInnerWidth(),
-      selectionRowlist: IRowList[] = [],
-      selectionELidArr: string[] = [],
-      locCategory: any = {},
-      bol: boolean = true,
-      startY: number = 0, // y轴的起点
-      endY: number = 0, // y轴的结束点
-      startX: number = 0, // x轴的起点
-      endX: number = 0, // x轴的结束的点
-      startPage: number = 0, // 开始页
-      endPage: number = 0, // 结束页
-      pagePeakLoc: any = {
-        topStartLoc: {
-          x: offsetX,
-          y: minTopBottomMargin + headerHeight,
-        },
-        topEndLoc: {
-          x: offsetX + innerWidth,
-          y: minTopBottomMargin + headerHeight,
-        },
-        bottomStartLoc: {
-          x: offsetX,
-          y: minTopBottomMargin + headerHeight + bodyHeight,
-        },
-        bottomEndLoc: {
-          x: offsetX + innerWidth,
-          y: minTopBottomMargin + headerHeight + bodyHeight,
-        },
-      },
       cursorRecordData: ICursorRecordData = this.editor.getcursorRecordData(),
       currentElement = this.editor
         .getCursor()
         .mousePosition({ page: endMouseData.page, x: endMouseData.loc.x, y: endMouseData.loc.y }).currentElement,
-      startElId: string =
-        !!cursorRecordData.prevEl && cursorRecordData.prevEl.id ? cursorRecordData.prevEl.id! : cursorRecordData.nxetEl?.id!,
-      endElId: string = !!currentElement && currentElement!.id! ? currentElement!.id! : ''
+      endElId: string = !!currentElement && currentElement!.id! ? currentElement!.id! : '',
+      startElId: string = ''
 
-    // if (!curZoneRowlist.length) return
-    console.log(111111111, this.findElementsBetweenIds(curZoneElmentList, startElId, endElId))
-    if (!startElId || !endElId) return
-    // this.editor.setSelectionELidArr(this.findElementsBetweenIds(curZoneElmentList, startElId,endElId))
-
-    // console.log(startMouseData.loc, endMouseData.loc)
     // 水平移动‌：deltaX > 0 向右），deltaX < 0 向左）
     // ‌垂直移动‌：deltaY > 0 向下），deltaY < 0 向上）
     // 计算移动差值
-    // const deltaX: number = startMouseData.loc.x - endMouseData.loc.x,
-    //       deltaY: number = endMouseData.loc.y - startMouseData.loc.y
-
-    // if(deltaY>=0){
-    //   if(deltaX>0){
-    //     console.log('左下移动')
-    //   }else{
-    //     console.log('右下移动')
-    //   }
-    // }else{
-    //   if(deltaX>0){
-    //     console.log('左上移动')
-    //   }else{
-    //     console.log('右上移动')
-    //   }
-    // }
+    // const deltaX: number = startMouseData.loc.x - endMouseData.loc.x
+    const deltaY: number = endMouseData.loc.y - startMouseData.loc.y
+    if (deltaY >= 0) {
+      startElId = !!cursorRecordData.nxetEl && cursorRecordData.nxetEl?.id! ? cursorRecordData.nxetEl?.id! : ''
+      // if(deltaX>0){
+      //   console.log('左下移动')
+      // }else{
+      //   console.log('右下移动')
+      // }
+    } else {
+      startElId = !!cursorRecordData.prevEl && cursorRecordData.prevEl?.id! ? cursorRecordData.prevEl?.id! : ''
+      // if(deltaX>0){
+      //   console.log('左上移动')
+      // }else{
+      //   console.log('右上移动')
+      // }
+    }
+    if (!startElId || !endElId) return
+    // console.log(111111111, this.findElementsBetweenIds(curZoneElmentList, startElId, endElId))
+    this.editor.setSelectionELidArr(this.findElementsBetweenIds(curZoneElmentList, startElId, endElId))
 
     // console.log(deltaX, deltaY)
     // 确定y轴的起始点和结束点, x轴的起始点和结束点，以及开始页和结束页
@@ -194,9 +161,10 @@ export class ComputeMouseSelection {
     // }
 
     // 开始渲染
-    // this.editor.render({
-    //   isSetCursor: true,
-    // })
+    this.editor.render({
+      isSetCursor: true,
+      isDrawSelection: true,
+    })
   }
 
   /**
@@ -212,32 +180,30 @@ export class ComputeMouseSelection {
 
   public findElementsBetweenIds(arr: any, id1: string, id2: string) {
     // 查找两个ID对应的索引
-    // const indexA = arr.findIndex((item:any) => item.id === id1);
-    // const indexB = arr.findIndex((item:any) => item.id === id2);
-
-    // // 处理无效ID的情况
-    // if (indexA === -1 || indexB === -1) return [];
-
-    // // 确定索引范围
-    // const [start, end] = [Math.min(indexA, indexB), Math.max(indexA, indexB)];
-
-    // // 返回包含边界且映射的ID数组
-    // return arr
-    //   .slice(start, end + 1)
-    //   .map((item:any) => item.id);
-
-    // 查找两个ID对应的索引
-    const index1 = arr.findIndex((item: any) => item.id === id1)
-    const index2 = arr.findIndex((item: any) => item.id === id2)
+    const indexA = arr.findIndex((item: any) => item.id === id1)
+    const indexB = arr.findIndex((item: any) => item.id === id2)
 
     // 处理无效ID的情况
-    if (index1 === -1 || index2 === -1) return []
+    if (indexA === -1 || indexB === -1) return []
 
     // 确定索引范围
-    const startIndex = Math.min(index1, index2)
-    const endIndex = Math.max(index1, index2)
+    const [start, end] = [Math.min(indexA, indexB), Math.max(indexA, indexB)]
 
-    // 返回包含两个边界及其中间元素的数组
-    return arr.slice(startIndex, endIndex + 1)
+    // 返回包含边界且映射的ID数组
+    return arr.slice(start, end + 1).map((item: any) => item.id)
+
+    // // 查找两个ID对应的索引
+    // const index1 = arr.findIndex((item: any) => item.id === id1)
+    // const index2 = arr.findIndex((item: any) => item.id === id2)
+
+    // // 处理无效ID的情况
+    // if (index1 === -1 || index2 === -1) return []
+
+    // // 确定索引范围
+    // const startIndex = Math.min(index1, index2)
+    // const endIndex = Math.max(index1, index2)
+
+    // // 返回包含两个边界及其中间元素的数组
+    // return arr.slice(startIndex, endIndex + 1)
   }
 }
