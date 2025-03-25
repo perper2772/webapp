@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-03-17 17:02:09
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-03-25 14:45:17
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawBody.ts
  * @Description: 绘制信息
  */
@@ -137,16 +137,17 @@ export class DrawBody {
     // 从payload中解构出所需的数据
 
     let { ctxCanvasList, currentPage, renderHeight, rowList, renderWidth, pageFeedHeight, preloadPage, coordPage } = payload,
+      { minTopBottomMargin, headerHeight, bodyHeight } = this.editor.getPosition().startPosition(),
       tableData: any = rowList.trArr, // 获取表格数据
       page: number = currentPage, //当前页数初始值 0
       height: number = renderHeight, //当前绘画高度初始值0
       iMeasurementData: any = {
-        initialHeight: renderHeight,
-        initialWidth: renderWidth,
-        currentPage: currentPage,
-        sumWidth: rowList.metrics.width,
-        minWidth: rowList.minWidth,
-        minHeight: rowList.minHeight,
+        initialHeight: renderHeight, // 初始高度
+        initialWidth: renderWidth, // 初始宽度
+        currentPage: currentPage, // 当前页数
+        sumWidth: rowList.metrics.width, // 总宽度
+        minWidth: rowList.minWidth, // 最小宽度
+        minHeight: rowList.minHeight, // 最小高度
       }
 
     // 初始化行列表的绘制高度
@@ -215,8 +216,33 @@ export class DrawBody {
           }
         }
       }
+      if (a == 0) {
+        rowList.drawRows = []
+        if (rowList.DrawHeight[a].currentPage == iMeasurementData.currentPage) {
+          rowList.drawRows[a] = rowList.DrawHeight[a].renderHeight - iMeasurementData.initialHeight
+        } else {
+          rowList.drawRows[a] = pageFeedHeight - iMeasurementData.initialHeight + rowList.DrawHeight[a].renderHeight
+          rowList.drawRows[a] -= minTopBottomMargin + headerHeight
+          if (rowList.DrawHeight[a].currentPage - iMeasurementData.currentPage > 1) {
+            for (let index = 1; index < rowList.DrawHeight[a].currentPage - iMeasurementData.currentPage; index++) {
+              rowList.drawRows[a] += bodyHeight
+            }
+          }
+        }
+      } else {
+        if (rowList.DrawHeight[a].currentPage == rowList.DrawHeight[a - 1].currentPage) {
+          rowList.drawRows[a] = rowList.DrawHeight[a].renderHeight - rowList.DrawHeight[a - 1].renderHeight
+        } else {
+          rowList.drawRows[a] = pageFeedHeight - rowList.DrawHeight[a - 1].renderHeight + rowList.DrawHeight[a].renderHeight
+          rowList.drawRows[a] -= minTopBottomMargin + headerHeight
+          if (rowList.DrawHeight[a].currentPage - rowList.DrawHeight[a - 1].currentPage > 1) {
+            for (let index = 1; index < rowList.DrawHeight[a].currentPage - rowList.DrawHeight[a - 1].currentPage; index++) {
+              rowList.drawRows[a] += bodyHeight
+            }
+          }
+        }
+      }
     }
-
     // 绘制表格线
     this.tableDraw.tabularLine({ ctxCanvasList, iMeasurementData, rowList, pageFeedHeight, coordPage })
     currentPage = rowList.DrawHeight[rowList.DrawHeight.length - 1].currentPage

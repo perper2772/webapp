@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-24 17:38:02
+ * @LastEditTime: 2025-03-25 14:02:22
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -389,6 +389,7 @@ export class Cursor {
       this.setCursor(curLoc)
 
       this.setCursorElement(cursorData, innerWidth)
+      console.log('这是什么东西', cursorData, curLoc)
       return curLoc
     } else {
       curLoc.zone = EditorZone.BODY
@@ -401,6 +402,7 @@ export class Cursor {
       curLoc.x = x
       curLoc.y = (pageHeight + pageGap!) * pageNo + y
     }
+
     return curLoc
   }
 
@@ -660,17 +662,20 @@ export class Cursor {
    * @returns 一个对象，包含鼠标的x和y坐标
    */
   public mousePosition(payload: any) {
-    // 此处将实现获取鼠标位置的逻辑
+    // 初始化鼠标位置相关的变量
     let { page = 0, x = 0, y = 0 } = payload,
       { offsetX } = this.editor.getPosition().startPosition(),
+      { pageGap } = this.size.getScaleEditorOption(),
+      PageHeight: number = this.editor.getSize().getHeight() + pageGap!, // 一页的总高度，包括页面间隔
       zone: string = this.editor.getEditorZone(),
       rowList: IRowList[] = this.elementList[zone]!.rowList!,
       pageData: IElement[] = [], //移动在那一页的数据
       dataSetCurrent: IRowList = {}, //移动在那一行数据
+      prevSetCurrent: IRowList = {}, //前一行数据
       curLoc = {
         x: offsetX, //鼠标x轴位置
-        y: offsetX, //鼠标y轴位置
-        h: offsetX, //鼠标高度
+        y: 0, //鼠标y轴位置
+        h: 0, //鼠标高度
         colsIndex: -1, //鼠标放置在表格的列线上
         rowsIndex: -1, //鼠标放置在表格的行线上
         currentElement: null as IElement | null, //当前光标所在的元素
@@ -685,6 +690,11 @@ export class Cursor {
     //获取点击的本页数据
     for (let rowI: number = 0; rowI < rowList.length; rowI++) {
       let element: IRowList = rowList[rowI]
+      // 页眉页脚保存的页数设置为当前点击的页数
+      if (zone == EditorZone.HEADER || zone == EditorZone.FOOTER) {
+        element.renderCoordinate.startPage = page
+        element.renderCoordinate.endPage = page
+      }
       if (
         (element.renderCoordinate.startPage == page && element.height !== 0) ||
         (element.renderCoordinate.endPage >= page && element.renderCoordinate.startPage < page && element.height !== 0)
@@ -707,14 +717,19 @@ export class Cursor {
     ) {
       // 判断点击的是不是最后一行或者  空白区域
       dataSetCurrent = pageData[pageData.length - 1]
+      //获取前一行
+      if (pageData.length > 1) {
+        prevSetCurrent = pageData[pageData.length - 2]
+      }
     } else {
-      for (const element of pageData) {
+      for (const key in pageData) {
         if (
-          (element.renderCoordinate.startPage == page && element.renderCoordinate.endY >= y) ||
-          (element.renderCoordinate.endPage == page && element.renderCoordinate.endY >= y) ||
-          element.renderCoordinate.endPage > page
+          (pageData[key].renderCoordinate.startPage == page && pageData[key].renderCoordinate.endY >= y) ||
+          (pageData[key].renderCoordinate.endPage == page && pageData[key].renderCoordinate.endY >= y) ||
+          pageData[key].renderCoordinate.endPage > page
         ) {
-          dataSetCurrent = element
+          dataSetCurrent = pageData[key]
+          prevSetCurrent = pageData[Number(key) - 1]
           break
         }
       }
@@ -785,6 +800,9 @@ export class Cursor {
           ...tableElement.trArr[curLoc.rowIndex][curLoc.colIndex].rowList[length - 1],
           rowI: length - 1,
         }
+        if (length > 1) {
+          prevSetCurrent = tableElement.trArr[curLoc.rowIndex][curLoc.colIndex].rowList[length - 2]
+        }
       } else {
         for (let tdRowI: number = 0; tdRowI < tableElement.trArr[curLoc.rowIndex][curLoc.colIndex].rowList.length; tdRowI++) {
           let tdElement: IRowList = tableElement.trArr[curLoc.rowIndex][curLoc.colIndex].rowList[tdRowI]
@@ -797,13 +815,15 @@ export class Cursor {
               ...tdElement,
               rowI: tdRowI,
             }
+            prevSetCurrent = tableElement.trArr[curLoc.rowIndex][curLoc.colIndex].rowList[Number(tdRowI) - 1]
             break
           }
         }
       }
     }
-
+    //当前行数据
     curLoc.dataSetCurrent = dataSetCurrent!
+    curLoc.y = PageHeight * dataSetCurrent.renderCoordinate.endPage + dataSetCurrent.renderCoordinate.endY - curLoc.h
     //李开浪计算鼠标坐标
     //dataSetCurrent  点击的哪一行的数据（如果点击的表格，则是表格中单元格中哪一行）
     for (let index = 0; index < dataSetCurrent!.elementList!.length; index++) {
@@ -826,7 +846,6 @@ export class Cursor {
           //累加宽度，需要判断该文字是否超过一半，超过一半，换到文字后面
           curLoc.x += dataSetCurrent.elementList![index].metrics!.width
           curLoc.h = dataSetCurrent!.elementList![index].metrics!.height! + dataSetCurrent.ascent!
-
           if (index + 1 == dataSetCurrent.elementList!.length) {
             //当前元素为最后一个元素，则接下来的元素为空
             curLoc.prevEl = dataSetCurrent.elementList![index]
@@ -837,15 +856,21 @@ export class Cursor {
         } else {
           if (index == 0) {
             curLoc.h = dataSetCurrent!.elementList![index].metrics!.height! + dataSetCurrent.ascent!
+            curLoc.nxetEl = dataSetCurrent.elementList![index]
+            //则前一个元素为上一行最后一个元素
+            if (prevSetCurrent) {
+              curLoc.prevEl = prevSetCurrent.elementList![prevSetCurrent.elementList!.length - 1]
+            }
           } else {
             curLoc.h = dataSetCurrent!.elementList![index - 1].metrics!.height! + dataSetCurrent.ascent!
+            curLoc.prevEl = dataSetCurrent.elementList![index - 1]
+            curLoc.nxetEl = dataSetCurrent.elementList![index]
           }
         }
         break
       }
     }
-    console.log(dataSetCurrent, curLoc.currentElement)
-
+    console.log(curLoc.dataSetCurrent)
     return curLoc
   }
 }

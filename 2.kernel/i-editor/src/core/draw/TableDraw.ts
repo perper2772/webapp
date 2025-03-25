@@ -183,6 +183,7 @@ export class TableDraw {
         endCtx = ctxCanvasList[drawingData.endPage] //终点画布 如换页
         startCtx.setLineDash([])
         endCtx.setLineDash([])
+        tableData[a][b].drawRows = drawingData
         // 绘制横线
         this.drawSingleLine(startCtx, drawingData.startX, drawingData.startY, drawingData.endX, drawingData.startY)
         // 绘制竖线
