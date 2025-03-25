@@ -1,10 +1,13 @@
 import Editor from '../Editor'
 import { ElementType } from '../../dataset/enum/ElementType'
+import { DrawSelection } from './DrawSelection'
 
 export class TableDraw {
   private editor: Editor
+  private drawSelection: DrawSelection
   constructor(editor: Editor) {
     this.editor = editor
+    this.drawSelection = new DrawSelection() // 绘制选区
   }
 
   /**
@@ -83,7 +86,7 @@ export class TableDraw {
             ctx: ctxCanvasList[currentPage],
             renderHeight,
             rowList: rowList[index],
-            renderWidth: renderWidth,
+            renderWidth: renderWidth + 1,
             elementList: tableData.elementList,
           })
         }
@@ -145,7 +148,8 @@ export class TableDraw {
         endX: 0,
         endY: 0,
         endPage: 0,
-      }
+      },
+      selectionELidArr: string[] = !!this && !!this.editor ? this.editor.getSelectionELidArr() : []
 
     for (let a = 0; a < tableData.length; a++) {
       //每行的起始startX坐标,同一行startX坐标相同
@@ -280,6 +284,11 @@ export class TableDraw {
             tableData[a][b].specialLine
           )
         }
+
+        // 绘制表格单元格的选区
+        if (selectionELidArr.includes(rowList.id)) {
+          this.drawSelection.render({ ctx: startCtx, cellTable: tableData[a][b] })
+        }
       }
     }
   }
@@ -341,14 +350,14 @@ export class TableDraw {
   public drawSingleLine(ctx: CanvasRenderingContext2D, moveToX: number, moveToY: number, lineToX: number, lineToY: number) {
     // 调整坐标轴，确保线条绘制在像素的中心
     ctx.translate(0.5, 0.5)
-    ctx.strokeStyle = '#000'
-    ctx.lineWidth = 1
     // 开始一个新的绘制路径
     ctx.beginPath()
+    ctx.strokeStyle = '#000'
+    ctx.lineWidth = 0.5
     // 移动到起始点，减去1个像素以调整位置
-    ctx.moveTo(moveToX - 1, moveToY)
+    ctx.moveTo(moveToX, moveToY)
     // 从起始点到终点绘制一条直线
-    ctx.lineTo(lineToX - 1, lineToY)
+    ctx.lineTo(lineToX, lineToY)
     // 描边，即实际绘制出直线
     ctx.stroke()
     // 恢复坐标轴到原始位置
