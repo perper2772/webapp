@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-06 10:31:44
+ * @LastEditTime: 2025-03-25 16:15:31
  * @FilePath: \webapp\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -105,7 +105,6 @@ export class ConvertToCanvasData {
         }
       }
     }
-    console.log(23232323, newElementList)
     return newElementList
   }
 

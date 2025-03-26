@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-24 11:25:54
+ * @LastEditTime: 2025-03-25 16:20:18
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -147,7 +147,6 @@ export default class Editor {
   }
   // 编辑器父级节点
   public getContainerParentNodeRolling() {
-    console.log('编辑器父级节点', this.container?.parentNode?.parentNode)
     return this.container?.parentNode?.parentNode as HTMLElement
   }
   // 编辑器的配置
@@ -473,7 +472,8 @@ export default class Editor {
     this.setDrawOption(payload || {})
 
     // 处理页眉，正文，页脚的数据
-    if (isComputeRowAndPage) {
+    // isComputeRowAndPage 为false不计算；isDrawSelection为true绘制选区不计算
+    if (isComputeRowAndPage && !isDrawSelection) {
       // 处理数据的时候两种情况:
       //   1、初始化的时候，页眉，正文，页脚的数据都需要处理计算
       //   2、页面操作，插入新的元素等，如果是页眉或者页脚的时候需要从新计算页眉，正文，页脚的数据；如果是正文的时候只需要正文的数据
