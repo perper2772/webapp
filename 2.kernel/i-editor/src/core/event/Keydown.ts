@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-19 09:59:09
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-10 17:37:12
+ * @LastEditTime: 2025-03-25 17:23:01
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\Keydown.ts
  * @Description: 按键监听
  */
@@ -108,6 +108,7 @@ export class Keydown {
   //鼠标移开 滚轮销毁
   public removeEvent(evt: MouseEvent) {
     //销毁键盘
+    document.onkeydown = null
     document.removeEventListener('keydown', this._keydown)
   }
   //滚动节点鼠标移入 滚轮监听

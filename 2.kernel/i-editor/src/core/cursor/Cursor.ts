@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-25 14:02:22
+ * @LastEditTime: 2025-03-25 15:45:06
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -330,7 +330,6 @@ export class Cursor {
         curlocElData = curRowListData.curlocElData
         cursorData = cursorRecordData
         cursorPosStartX += curRowListData.offsetX
-        console.log(333333, curRowListData)
 
         if (!!dataSetCurrent && !!dataSetCurrent.elementList && dataSetCurrent.elementList.length > 0) {
           for (let element of dataSetCurrent.elementList) {
@@ -389,7 +388,6 @@ export class Cursor {
       this.setCursor(curLoc)
 
       this.setCursorElement(cursorData, innerWidth)
-      console.log('这是什么东西', cursorData, curLoc)
       return curLoc
     } else {
       curLoc.zone = EditorZone.BODY
@@ -870,7 +868,6 @@ export class Cursor {
         break
       }
     }
-    console.log(curLoc.dataSetCurrent)
     return curLoc
   }
 }

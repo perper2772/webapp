@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-24 16:10:20
+ * @LastEditTime: 2025-03-25 16:51:00
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -300,7 +300,7 @@ export class EditData {
       if (TableLine.rowsIndex == 0) {
         // 此表格第一行
         if (
-          tableInsertion!.trArr[0][0].rowList[0].renderCoordinate.startPage ==
+          tableInsertion!.trArr[0][0].rowList[0].renderCoordinate.startPage - 1 ==
           tableInsertion!.DrawHeight[TableLine.rowsIndex].currentPage
         ) {
           positionMin = tableInsertion!.trArr[0][0].rowList[0].renderCoordinate.startY + tableInsertion!.minHeight!
