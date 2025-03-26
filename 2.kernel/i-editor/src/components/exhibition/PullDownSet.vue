@@ -99,7 +99,8 @@
 <script setup lang="ts">
   import { Ref, ref, defineAsyncComponent, reactive, defineProps } from 'vue'
   import { ElementType, editHandleType, BorderType } from '../../dataset/enum/ElementType'
-  import { TableDefaultData, TablecellDefaultData } from '../../dataset/constant/ElasticArea'
+  import { TableDefaultData, TablecellDefaultData, initialData } from '../../dataset/constant/ElasticArea'
+  import { generateRandomString } from '../../utils/generateMixed'
   import { alterpopUp, popUpConfirmed, initialization, dataRecovery } from '../../core/module/popup'
   import EditorInstance from '../../editor/Index'
   const DropDownBox = defineAsyncComponent(() => import('../popUpBox/DropDownBox.vue'))
@@ -124,14 +125,22 @@
   // 插入表格确定，表格数据处理
   const insertTable = (item: any, row: number, col: number) => {
     let tableData = JSON.parse(JSON.stringify(TableDefaultData)),
-      tableCols = [], // 一列数据
       cols = Math.floor(EditorInstance().getCursorElement().zoneWidth / (col + 1))
     // 每行 数据
     for (let index = 0; index < col + 1; index++) {
-      tableCols.push(JSON.parse(JSON.stringify(TablecellDefaultData))) // 单元格数据
       tableData.cols.push(cols) //  单元格宽度
     }
     for (let index = 0; index < row + 1; index++) {
+      let tableCols = [] // 一列数据
+      // 每行 数据
+      for (let index = 0; index < col + 1; index++) {
+        TablecellDefaultData.elementList!.push({
+          ...initialData,
+          id: generateRandomString(),
+        })
+        tableCols.push(JSON.parse(JSON.stringify(TablecellDefaultData))) // 单元格数据
+        tableData.cols.push(cols) //  单元格宽度
+      }
       tableData.trArr.push(JSON.parse(JSON.stringify(tableCols))) //列数
       tableData.rows.push(tableData.minHeight) //每列默认高度
     }

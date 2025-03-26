@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-10 11:16:16
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-24 10:36:33
+ * @LastEditTime: 2025-03-26 11:33:43
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\ElasticArea.ts
  * @Description: 弹窗内容区默认数据
  */
@@ -206,8 +206,13 @@ const TablecellDefaultData: ITableCell = {
   borderType: '',
   specialLine: '',
   borderPosition: '',
-  elementList: [{ value: '', metrics: { ascent: 8, height: 16, width: 0 } }],
+  elementList: [],
   merged: '',
+}
+const initialData: IElement = {
+  value: '',
+  style: '16px SimSun',
+  metrics: { ascent: 8, height: 16, width: 0 },
 }
 // 文本格式
 const textFormat: IOptionsType[] = [
@@ -455,4 +460,5 @@ export {
   textSignatureInput,
   TableDefaultData, //表格默认数据
   TablecellDefaultData, //表格单元格默认数据
+  initialData, //初始数据
 }
