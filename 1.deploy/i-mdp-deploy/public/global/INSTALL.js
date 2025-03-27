@@ -22,7 +22,7 @@ APP_GLOBAL.CONFIG = {
   ORG_CODE: 'X00000000000000',
   ORG_NAME: '四川大学华西医院',
   APP_LOGO: './image/logo/kzdz.png',
-  APP_NAME: '医院信息管理系统',
+  APP_NAME: '医院信息集成平台',
   APP_NAME_EN: 'Hospital Information System',
   APP_NAME_ICON: './image/logo/from_title.png',
   AVATAR: './image/avatar/Avatar_02.gif',
@@ -37,7 +37,7 @@ APP_GLOBAL.CONFIG = {
 }
 
 //登录页轮播图,后期做配置
-APP_GLOBAL.CAROUSEL = [{ fit: 'fill', url: './image/carousel/login_bg_01.png' }]
+APP_GLOBAL.CAROUSEL = [{ fit: 'fill', url: './image/carousel/loginBanner.png' }]
 
 APP_GLOBAL.APP_LOGIN_ICON = {
   userIcon: './image/icon/user.png',
@@ -84,7 +84,7 @@ APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
   'basis--i-context': 'http://localhost:3080',
   'demo--i-test': 'http://localhost:3081',
-  'i-mdp': 'http://192.168.124.25:3077',
+  'i-mdp': 'http://192.168.124.5:3078',
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {
