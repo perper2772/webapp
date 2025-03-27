@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-25 16:51:00
+ * @LastEditTime: 2025-03-26 16:46:59
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -30,11 +30,13 @@ export class EditData {
       elementArr: IElement[] = elementList[editorZone].elementList!,
       controlType: number = payload.controlType!,
       indexsss: number = 0,
-      modifyNot: boolean = true
-
+      modifyNot: boolean = true,
+      cursorElement = this.editor.getCursorElement()
+    console.log(99999999999955555555555)
     // 遍历数组，查找是否有相同数据
     for (let index = 0; index < elementArr.length; index++) {
       if (elementArr[index].controlId === payload.controlId) {
+        indexsss = index
         // 判断是否有文本框类型
         if (!!controlType && payload.type === ElementType.INPUT) {
           // 判断是否是同一种文本框类型
@@ -46,43 +48,62 @@ export class EditData {
             //   elementArr[index].value != CONTROL_SYMBOL.CONTROL_TYPE_2[1]
             // ) {
             // 替换匹配到的元素
-            elementArr[index] = { ...payload, value: elementArr[index].value, id: elementArr[index].id }
+            elementArr[index] = {
+              ...payload,
+              value: elementArr[index].value,
+              id: elementArr[index].id,
+              metrics: elementArr[index].metrics,
+            }
             // }
           } else {
             if (controlType == CONTROL_TYPE.TYPE1) {
-              if (indexsss + 1 < index) {
-                modifyNot = false
-                ElMessage({
-                  message: '修改失败，不能改变为花括号！',
-                  type: 'warning',
-                })
-                break
-              } else {
-                indexsss = index
+              for (let a = index; a < elementArr.length; a++) {
+                if (elementArr[a].controlParentId == elementArr[index].controlId) {
+                  modifyNot = false
+                  ElMessage({
+                    message: '修改失败，不能改变为花括号！',
+                    type: 'warning',
+                  })
+                  break
+                } else if (elementArr[a].controlId != elementArr[index].controlId) {
+                  break
+                }
               }
             }
-
+            if (!modifyNot) break
             //改变文本框类型
+            // 判断是否是花括号类型
             if (
               elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_1[0] ||
               elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_2[0]
             ) {
-              elementArr[index].value =
-                elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_1[0]
-                  ? CONTROL_SYMBOL.CONTROL_TYPE_2[0]
-                  : CONTROL_SYMBOL.CONTROL_TYPE_1[0]
-              elementArr[index].controlType = payload.controlType
+              if (elementArr[index].controlType != payload.controlType) {
+                // 替换匹配到的元素
+                elementArr[index].value =
+                  elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_1[0]
+                    ? CONTROL_SYMBOL.CONTROL_TYPE_2[0]
+                    : CONTROL_SYMBOL.CONTROL_TYPE_1[0]
+                elementArr[index].controlType = payload.controlType
+              }
             } else if (
               elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_1[1] ||
               elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_2[1]
             ) {
-              elementArr[index].value =
-                elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_1[1]
-                  ? CONTROL_SYMBOL.CONTROL_TYPE_2[1]
-                  : CONTROL_SYMBOL.CONTROL_TYPE_1[1]
-              elementArr[index].controlType = payload.controlType
+              if (elementArr[index].controlType != payload.controlType) {
+                elementArr[index].value =
+                  elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_1[1]
+                    ? CONTROL_SYMBOL.CONTROL_TYPE_2[1]
+                    : CONTROL_SYMBOL.CONTROL_TYPE_1[1]
+                elementArr[index].controlType = payload.controlType
+              }
             } else {
-              elementArr[index] = { ...payload, value: elementArr[index].value, id: elementArr[index].id }
+              elementArr[index] = {
+                ...payload,
+                value: elementArr[index].value,
+                id: elementArr[index].id,
+                metrics: elementArr[index].metrics,
+              }
+              this.editor.setCursorElement({ ...cursorElement, optionsType: payload.controlType })
             }
           }
         } else {
@@ -101,11 +122,20 @@ export class EditData {
               index = index - 1
             }
           } else {
-            elementArr[index] = { ...payload, value: elementArr[index].value, id: elementArr[index].id }
+            elementArr[index] = {
+              ...payload,
+              value: elementArr[index].value,
+              id: elementArr[index].id,
+              metrics: elementArr[index].metrics,
+            }
+            this.editor.setCursorElement({ ...cursorElement, optionsType: payload.controlType })
           }
         }
+      } else if (indexsss != 0 && payload.controlId != elementArr[index].controlParentId) {
+        break
       }
     }
+    this.editor.setCursorElement({ ...cursorElement, optionsType: payload.controlType })
     // 判断是否重新渲染
     if (modifyNot) {
       editor.render({

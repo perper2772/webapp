@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-03-25 16:20:18
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-03-26 15:37:46
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -301,6 +301,8 @@ export default class Editor {
    * @param value - 鼠标元素继承信息，类型为ICursorElement
    */
   public setCursorElement(value: ICursorElement) {
+    console.log(333333333, value)
+
     this.cursorElement = value
   }
   //主体容器宽度需跟随纸张宽度

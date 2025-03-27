@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-26 09:59:40
+ * @LastEditTime: 2025-03-26 16:22:23
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -578,6 +578,8 @@ export class Cursor {
     if (payload.nxetEl!.id) {
       nxetElIndex = elementArr.findIndex((item: any) => item.id === payload.nxetEl!.id)
     }
+    console.log(2222222, payload)
+
     if (payload.prevEl!.id) {
       cursorElement.elementIndex = prevElIndex + 1
       //判断是否在组件内
@@ -600,11 +602,18 @@ export class Cursor {
       } else if (cursorRecordData.prevEl!.controlType === CONTROL_TYPE.TYPE1) {
         //小括号中
         if (cursorRecordData.prevEl!.value == CONTROL_SYMBOL.CONTROL_TYPE_1[1]) {
-          // 在小括号后面，继承小括号前面的元素属性
-          for (let index = prevElIndex; index >= 0; index--) {
-            if (!elementArr[index].type) {
-              cursorElement.inheritedStyle = elementArr[index]
-              break
+          cursorElement.optionsType = cursorRecordData.nxetEl!.controlType! ? cursorRecordData.nxetEl!.controlType! : 0
+          cursorElement.inComponent = cursorElement.optionsType == 0 ? false : true
+          if (cursorElement.inComponent) {
+            // 在小括号后面，继承小括号前面的元素属性
+            cursorElement.inheritedStyle = cursorRecordData.nxetEl!
+          } else {
+            // 在小括号后面，继承小括号前面的元素属性
+            for (let index = prevElIndex; index >= 0; index--) {
+              if (!elementArr[index].type) {
+                cursorElement.inheritedStyle = elementArr[index]
+                break
+              }
             }
           }
         } else {
@@ -650,6 +659,7 @@ export class Cursor {
         cursorElement.inheritedStyle = cursorRecordData.nxetEl!
       }
     }
+    console.log(cursorElement)
     this.editor.setCursorElement(cursorElement)
   }
   /**

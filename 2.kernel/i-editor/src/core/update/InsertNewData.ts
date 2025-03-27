@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-18 14:49:10
+ * @LastEditTime: 2025-03-26 16:50:32
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -233,6 +233,7 @@ export class InsertNewData {
             newElement.push({
               ...payloads, // 插入的元素属性
               ...cursorElement.inheritedStyle!, // 插入的元素继承属性
+              controlType: payloads.controlType,
               controlId, // 控件ID
               controlParentId, // 控件父级控件ID
               value: values[index], // 插入的值
