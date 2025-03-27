@@ -63,6 +63,7 @@
     () => props.params,
     (n, o) => {
       if (JSON.stringify(n) === JSON.stringify(o) && state.options.length) return
+      if (JSON.stringify(n) === JSON.stringify(o) && props.remote && props.url) return //仅用于远程搜索，避免重复请求
       initData()
     },
     {
@@ -122,7 +123,6 @@
         const { data } = await proxy.$http.requestJSON(props.type, props.url, { ...props.params, [props.remoteName]: query })
         if (data) {
           state.options = Array.isArray(data) ? data : data.records
-          console.log('远程搜索', state.options)
         }
       }
     } else {
