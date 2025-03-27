@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-26 16:22:23
+ * @LastEditTime: 2025-03-27 10:06:21
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -46,7 +46,7 @@ export class Cursor {
     let { x = 0, y = 0, evtType } = payload,
       zone: string = this.editor.getEditorZone(),
       innerWidth: number = this.size.getInnerWidth(),
-      { currentPaper, defaultFontlineHeight, pageGap } = this.size.getScaleEditorOption(),
+      { currentPaper, defaultFontlineHeight, defaultFontlineSpace, pageGap } = this.size.getScaleEditorOption(),
       { offsetX, minTopBottomMargin, headerHeight, bodyHeight } = this.editor.getPosition().startPosition(),
       pageHeight: number = this.size.getHeight(),
       rowList: IRowList[] = this.elementList[zone]!.rowList!,
@@ -369,10 +369,11 @@ export class Cursor {
             itemEL.metrics?.height! > 0 &&
             (!itemEL.type || itemEL.type != ElementType.TABLE)
           ) {
-            curLoc.h = itemEL.metrics?.height! + 8
+            console.log(6666666, itemEL)
+            curLoc.h = itemEL.metrics?.height! + itemEL.metrics?.ascent!
             break
           } else {
-            curLoc.h = defaultFontlineHeight! + 8
+            curLoc.h = defaultFontlineHeight! * defaultFontlineSpace!
           }
         }
         curLoc.y = currentPaper!.height! * pageNumber + pageGap! * pageNumber + dataSetCurrent.renderCoordinate.endY - curLoc.h

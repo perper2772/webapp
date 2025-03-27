@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-18 10:50:50
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-21 18:35:58
+ * @LastEditors: actor
+ * @LastEditTime: 2025-03-26 14:33:16
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\mousemove.ts
  * @Description: 处理鼠标移动事件
  */
@@ -49,9 +49,17 @@ export function mousemove(evt: MouseEvent, host: CanvasEvent) {
     // ; (evt.target as HTMLCanvasElement).style.cursor = 'text'
   }
 
-  if (host.getMouseDownState() && (host.getSelectTableLine().rowsIndex || host.getSelectTableLine().colsIndex)) {
+  let rowsIndex: number = host.getSelectTableLine().rowsIndex,
+    colsIndex: number = host.getSelectTableLine().colsIndex
+
+  // 表格列宽，行高拖动
+  if (host.getMouseDownState() && (rowsIndex >= 0 || colsIndex >= 0)) {
     editor.setPageNo(page - 1)
     host.getEditor().getEditData().tableLineDeal(loc, host.getSelectTableLine(), false)
+  } else if (host.getMouseDownState()) {
+    // 选区移动
+    // console.log('mousemove 鼠标移动的时候', host.getMouseDownState(), loc)
+    editor.getComputeMouseSelection().render({ page, loc })
   } else {
     let currentElement = editor.getCursor().mousePosition({ page, x: loc.x, y: loc.y })
     // 判断鼠标是否在表格的竖线上
@@ -70,12 +78,5 @@ export function mousemove(evt: MouseEvent, host: CanvasEvent) {
       host.setSelectTableLine(currentElement)
       ;(evt.target as HTMLCanvasElement).style.cursor = 'text'
     }
-  }
-
-  //鼠标是否按下
-  // if (host.getMouseDownState() && !(host.getSelectTableLine().rowsIndex || host.getSelectTableLine().colsIndex)) {
-  if (host.getMouseDownState()) {
-    // console.log('mousemove 鼠标移动的时候', host.getMouseDownState(), loc)
-    editor.getComputeMouseSelection().render({ page, loc })
   }
 }
