@@ -238,27 +238,28 @@
       // 设置纸张配置
       let setPaper = (): void => {
         let { pageName, pageOrientation } = checkedPaper as any
+        props.config.styleSize = props.config.styleSize || {}
         switch (pageName) {
           case 'A4':
-            data.value.styleSize.width = pageOrientation == 1 ? 210 + 'mm' : 297 + 'mm'
-            data.value.styleSize.height = pageOrientation == 1 ? 297 + 'mm' : 210 + 'mm'
+            props.config.styleSize.width = pageOrientation == 1 ? 210 + 'mm' : 297 + 'mm'
+            props.config.styleSize.height = pageOrientation == 1 ? 297 + 'mm' : 210 + 'mm'
             break
           case 'A5':
-            data.value.styleSize.width = pageOrientation == 1 ? 148 + 'mm' : 210 + 'mm'
-            data.value.styleSize.height = pageOrientation == 1 ? 210 + 'mm' : 148 + 'mm'
+            props.config.styleSize.width = pageOrientation == 1 ? 148 + 'mm' : 210 + 'mm'
+            props.config.styleSize.height = pageOrientation == 1 ? 210 + 'mm' : 148 + 'mm'
             break
           case 'custom':
-            data.value.styleSize.width = pageOrientation == 1 ? customPaper[0].value + 'mm' : customPaper[1].value + 'mm'
-            data.value.styleSize.height = pageOrientation == 1 ? customPaper[1].value + 'mm' : customPaper[0].value + 'mm'
+            props.config.styleSize.width = pageOrientation == 1 ? customPaper[0].value + 'mm' : customPaper[1].value + 'mm'
+            props.config.styleSize.height = pageOrientation == 1 ? customPaper[1].value + 'mm' : customPaper[0].value + 'mm'
             break
           default:
             checkedPaper.pageName = 'A4'
             checkedPaper.pageOrientation = 1
-            data.value.styleSize.width = 210 + 'mm'
-            data.value.styleSize.height = 297 + 'mm'
+            props.config.styleSize.width = 210 + 'mm'
+            props.config.styleSize.height = 297 + 'mm'
         }
       }
-      // watch(data, () => context.emit('update:config', data))
+      watch(data, () => context.emit('update:config', data))
 
       return {
         data,

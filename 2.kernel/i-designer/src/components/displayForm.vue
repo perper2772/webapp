@@ -1,7 +1,10 @@
 <template>
   <v-main>
     <template v-slot="{ tableHeight }">
-      <div id="displayGenerate" :style="{ flex: 1, height: tableHeight + 'px', overflow: 'auto' }">
+      <div
+        id="displayGenerate"
+        :style="{ flex: 1, height: tableHeight + 'px', 'overflow-y': 'auto', ...state.formConfig.config.styleSize }"
+      >
         <generateForm ref="generateFormRef" v-model="valueForm" :data="state.formConfig" />
       </div>
     </template>
@@ -175,7 +178,7 @@
 
   // userGet Data
   const userCustomGetApi = () => {
-    const url = APP_GLOBAL.CONFIG.BASE_URL + state.formConfig.config.getDataApi
+    const url = 'http://10.8.0.130:8181/api' + state.formConfig.config.getDataApi
 
     // 请求自定义参数，
     const params = {

@@ -1,30 +1,55 @@
 <template>
-  <!-- <designForm ref="designFormRef" /> -->
-  {{ form }}
+  <designForm ref="designFormRef" />
+  <!-- {{ form }} -->
   <el-button type="primary" @click="validate">validate</el-button>
   <el-button type="primary" @click="form.number_4aa467438aa24dc9bb9d59858b115b7b++">form</el-button>
   <el-button type="primary" @click="console.log('form', form)">form</el-button>
   <el-button type="primary" @click="print">clickclickclickclick</el-button>
-  <displayForm ref="designFormRef" v-model="form" :formConfig="json" />
-  <!-- <displayForm ref="designFormRef" v-model="form" formId="88" /> -->
+  <!-- <displayForm ref="designFormRef" v-model="form" :formConfig="json" /> -->
+  <!-- <displayForm ref="designFormRef" v-model="form" formId="112" /> -->
 </template>
 
 <script setup>
   import { designForm, displayForm } from '@e-hit/shared--i-designer'
-  import { ref } from 'vue'
+  import { reactive, ref } from 'vue'
 
   const designFormRef = ref('')
   const form = ref({
     number_4aa467438aa24dc9bb9d59858b115b7b: 66,
     '3MSDLAHJKBe4i4O3ME': true,
     input_07b18639914d4e82a523529ef66ee10e: '39914d4e82a',
+    input_c5782d03a5544b7c9cc7edceb9712b54: 'input_c5782d03a5544b7c9cc7edceb9712b54',
+    v_table_50135d769adf47bdb7c3d3b0c5124df9: [
+      { label: '1', value: '1' },
+      { label: '2', value: '2' },
+    ],
   })
+
+  const state = reactive({
+    form: { aaa: false },
+  })
+
+  console.log(`output->satet.form`, state.form)
+  state.form.aaa = state.form.hasOwnProperty('aaa') ? state.form.aaa : 111111
+
+  console.log(`output->state.form`, state.form)
+
+  setTimeout(() => {
+    form.value.v_table_50135d769adf47bdb7c3d3b0c5124df9 = [
+      { prop: '1', label: '1' },
+      { prop: '2', value: '2' },
+    ]
+  }, 500)
 
   const validate = () => {
     designFormRef.value.validate().then((res) => {
       console.log('validate', res)
     })
   }
+
+  // setTimeout(() => {
+  //   designFormRef.value.setJson(json)
+  // }, 500)
 
   const print = (type) => {
     // const element = document.querySelector('#app')
@@ -84,215 +109,95 @@
       .then((data) => console.log('data', data.data))
   }
 
+  //               event: {
+  // $api.openDialogue('oDjUnx7W6e1WQOMhIz')
   const json = {
     list: [
       {
-        label: '单行文本',
-        type: 'input',
-        modulePath: 'v_input.vue',
+        label: '表格',
+        type: 'v_table',
+        modulePath: 'v_table.vue',
         options: {
-          width: '100%',
           defaultValue: '',
-          placeholder: '',
-          maxlength: null,
-          prefix: '',
-          suffix: '',
-          prepend: '',
-          append: '',
-          disabled: false,
-          clearable: false,
-          hiding: false,
-          readonly: false,
-          required: false,
-          size: 'default',
+          showLabel: false,
+          inputlabel: '',
           labelWidth: '',
+          data: [
+            {
+              label: 'label',
+              value: 'value',
+            },
+          ],
+          props: {
+            value: 'value',
+            label: 'label',
+          },
+          disabled: false,
+          pagination: false,
+          rules: {
+            trigger: 'blur',
+            enum: '',
+            message: '',
+            pattern: '',
+            required: false,
+            type: 'any',
+          },
+          event: {},
+          required: false,
+          pattern: '',
+          placeholder: '',
+          width: 420,
           style: '',
+          fields: ['value', 'label'],
+          remoteFunc: null,
+          requestArgs: [
+            {
+              label: 'label',
+              value: 'value',
+            },
+            {
+              label: 'label 2',
+              value: 'value 2',
+            },
+          ],
+          columns: [
+            {
+              label: 'label',
+              prop: 'prop',
+            },
+            {
+              label: 'label 2',
+              prop: 'prop1',
+            },
+            {
+              label: 'label 3',
+              prop: 'prop2',
+            },
+          ],
           eventList: [
             {
               type: 'focus',
               function: '',
-              params: 'event, api',
             },
             {
               type: 'change',
               function: '',
-              params: '',
             },
             {
               type: 'blur',
               function: '',
-              params: '',
             },
-          ],
-          rules: {
-            trigger: 'blur',
-            enum: '',
-            message: '',
-            pattern: '',
-            required: false,
-            type: 'any',
-          },
-          event: {},
-          eveName: '',
-        },
-        key: '94337f222caa4615b243ff9fdf301f38',
-        model: 'input_94337f222caa4615b243ff9fdf301f38',
-        rules: [],
-      },
-      {
-        label: '多行文本',
-        type: 'textarea',
-        modulePath: 'v_input.vue',
-        options: {
-          width: '100%',
-          labelWidth: '',
-          defaultValue: '',
-          placeholder: '',
-          maxlength: null,
-          rows: 3,
-          autosize: false,
-          showWordLimit: false,
-          disabled: false,
-          clearable: false,
-          readonly: false,
-          rules: {
-            trigger: 'blur',
-            enum: '',
-            message: '',
-            pattern: '',
-            required: false,
-            type: 'any',
-          },
-          event: {},
-          style: '',
-          eveName: '',
-        },
-        key: '48e875ec0ed34b509521cb6ad09249c4',
-        model: 'textarea_48e875ec0ed34b509521cb6ad09249c4',
-        rules: [],
-      },
-      {
-        label: '文字',
-        type: 'text',
-        modulePath: 'v_text.vue',
-        options: {
-          labelWidth: '',
-          defaultValue: 'This is a text',
-          style: '',
-          $behavior: {
-            opendilogue: '3MSDLAHJKBe4i4O3ME',
-          },
-          event: {
-            click: `$api.openDialogue('3MSDLAHJKBe4i4O3ME')`,
-          },
-          eventList: [
             {
-              type: 'effect',
+              type: 'rowDblclick',
               function: '',
-              params: 'model',
             },
           ],
+          remote: false,
+          defaultValue: '[{"prop":1111,"prop2":3333333}]',
         },
-        key: '379a1f8d247b4b48b4db6e886beaf34e',
-        model: 'text_379a1f8d247b4b48b4db6e886beaf34e',
+        key: '9f02392cd5b844e29f0176542dba618c',
+        model: 'v_table_9f02392cd5b844e29f0176542dba618c',
         rules: [],
-      },
-      {
-        type: 'v_dialogue',
-        name: '弹出框',
-        list: [
-          {
-            label: '单行文本',
-            type: 'input',
-            modulePath: 'v_input.vue',
-            options: {
-              width: '100%',
-              defaultValue: '',
-              placeholder: '',
-              maxlength: null,
-              prefix: '',
-              suffix: '',
-              prepend: '',
-              append: '',
-              disabled: false,
-              clearable: false,
-              hiding: false,
-              readonly: false,
-              required: false,
-              size: 'default',
-              labelWidth: '',
-              style: '',
-              eventList: [
-                { type: 'focus', function: '', params: 'event, api' },
-                { type: 'change', function: '', params: '' },
-                { type: 'blur', function: '', params: '' },
-              ],
-              rules: { trigger: 'blur', enum: '', message: '', pattern: '', required: false, type: 'any' },
-              event: {},
-              eveName: '',
-            },
-            key: 'ba38c8c6e3134be4b329282b38f1382d',
-            model: 'input_ba38c8c6e3134be4b329282b38f1382d',
-            rules: [],
-          },
-          {
-            label: '密码框',
-            type: 'password',
-            modulePath: 'v_input.vue',
-            options: {
-              width: '100%',
-              defaultValue: '',
-              labelWidth: '',
-              placeholder: '',
-              maxlength: null,
-              prefix: '',
-              suffix: '',
-              prepend: '',
-              append: '',
-              showPassword: true,
-              disabled: false,
-              clearable: false,
-              readonly: false,
-              rules: { trigger: 'blur', enum: '', message: '', pattern: '', required: false, type: 'any' },
-              event: {},
-              eveName: '',
-            },
-            key: 'c03f7366405e4f9ebbb5d49187da68e5',
-            model: 'password_c03f7366405e4f9ebbb5d49187da68e5',
-            rules: [],
-          },
-          {
-            label: '多行文本',
-            type: 'textarea',
-            modulePath: 'v_input.vue',
-            options: {
-              width: '100%',
-              labelWidth: '',
-              defaultValue: '',
-              placeholder: '',
-              maxlength: null,
-              rows: 3,
-              autosize: false,
-              showWordLimit: false,
-              disabled: false,
-              clearable: false,
-              readonly: false,
-              rules: { trigger: 'blur', enum: '', message: '', pattern: '', required: false, type: 'any' },
-              event: {},
-              style: '',
-              eveName: '',
-            },
-            key: 'aa7baf0dfc46466cb45dfe0ce8cddbc1',
-            model: 'textarea_aa7baf0dfc46466cb45dfe0ce8cddbc1',
-            rules: [],
-          },
-        ],
-        options: {
-          defaultValue: true,
-        },
-        config: {},
-        model: '3MSDLAHJKBe4i4O3ME',
-        default: true,
       },
     ],
     config: {
@@ -303,13 +208,16 @@
         height: '',
         margin: 'auto',
       },
-      event: {},
-      labelWidth: 100,
+      labelWidth: 130,
       labelPosition: 'right',
+      isShowSubmitBtn: true,
+      event: {},
       saveApi: '',
       getDataApi: '',
       setDataFun: '',
       setInitDataFun: '',
+      getDataApiParams: [],
+      bts: [],
     },
   }
 </script>

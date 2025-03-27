@@ -98,15 +98,13 @@
     { deep: true }
   )
 
-  onMounted(() => {
-    if (props.value) {
-      init()
-    }
-  })
+  if (props.value) {
+    init()
+  }
 
   onUnmounted(() => {})
 </script>
-<style scoped rel="stylesheet/scss" lang="scss">
+<style scoped lang="scss">
   .v-icon {
     display: flex;
     display: inline-flex;

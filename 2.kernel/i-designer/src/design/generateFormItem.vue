@@ -2,7 +2,7 @@
   <el-form-item
     :label="element.label"
     :prop="model[element.model]"
-    :labelWidth="element.options?.labelWidth"
+    :labelWidth="element.options?.labelWidth === 0 ? '0' : element.options?.labelWidth"
     v-if="!isHidden"
     :rules="rules"
   >
