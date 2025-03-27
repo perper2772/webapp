@@ -979,6 +979,9 @@ importers:
       handsontable:
         specifier: ^12.1.2
         version: 12.4.0
+      highlight.js:
+        specifier: ^11.7.0
+        version: 11.11.1
       html2canvas:
         specifier: ^1.4.1
         version: 1.4.1
