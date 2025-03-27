@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-27 10:06:21
+ * @LastEditTime: 2025-03-27 17:36:21
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -222,7 +222,7 @@ export class Cursor {
             curPrevEl: IElement = dataSetCurrent.elementList![len - 1],
             curNextEl: IElement = {}
           // 判断当前行结束是不是换行符号,如果是换行符，位置向前移一个位置（以换行符换行的，而不是内容达到宽度换行的）
-          if (!!curPrevEl && len > 0 && curPrevEl.value === WRAP) {
+          if (!!curPrevEl && len > 1 && curPrevEl.value === WRAP) {
             curPrevEl = dataSetCurrent.elementList![len - 2]
             curNextEl = dataSetCurrent.elementList![len - 1]
           } else {
@@ -292,6 +292,8 @@ export class Cursor {
           }
         } else {
           // x轴情况1
+          console.log(2222222)
+
           let curPrevEl: IElement = {},
             curNextEl: IElement = dataSetCurrent.elementList![0]
           // 判断存在上一行不
@@ -579,8 +581,6 @@ export class Cursor {
     if (payload.nxetEl!.id) {
       nxetElIndex = elementArr.findIndex((item: any) => item.id === payload.nxetEl!.id)
     }
-    console.log(2222222, payload)
-
     if (payload.prevEl!.id) {
       cursorElement.elementIndex = prevElIndex + 1
       //判断是否在组件内
@@ -682,6 +682,7 @@ export class Cursor {
       pageData: IElement[] = [], //移动在那一页的数据
       dataSetCurrent: IRowList = {}, //移动在那一行数据
       prevSetCurrent: IRowList = {}, //前一行数据
+      nxetSetCurrent: IRowList = {}, //后一行数据
       curLoc = {
         x: offsetX, //鼠标x轴位置
         y: 0, //鼠标y轴位置
