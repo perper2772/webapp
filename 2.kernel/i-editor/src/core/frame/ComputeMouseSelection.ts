@@ -3,12 +3,12 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-25 15:01:21
+ * @LastEditTime: 2025-03-27 13:57:58
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeMouseSelection.ts
  * @Description: 计算鼠标选区的内容
  */
 import { ICursorRecordData, IMouseDowanStartData } from '../../interface/IEditor'
-import { IElement, IElementList, IRowList } from '../../interface/IElementList'
+import { IElementList } from '../../interface/IElementList'
 import Editor from '../Editor'
 
 export class ComputeMouseSelection {
@@ -36,7 +36,13 @@ export class ComputeMouseSelection {
       endElId: string = !!currentElement && currentElement!.id! ? currentElement!.id! : '',
       startElId: string = '',
       deltaX: number = endMouseData.loc.x - startMouseData.loc.x,
-      deltaY: number = endMouseData.loc.y - startMouseData.loc.y
+      deltaY: number = endMouseData.loc.y - startMouseData.loc.y,
+      selectionELidArr: string[] = !!this && !!this.editor ? this.editor.getSelectionELidArr() : []
+
+    console.log(44, curMousePosition, cursorRecordData, selectionELidArr)
+
+    // 如果鼠标按下不是在表格元素类， 鼠标按下移动经过表格的时候，不清除鼠标经过选中的元素，超过整个表格选中整个表格
+    if (!!curMousePosition.tableId && !!selectionELidArr.length && !cursorRecordData.tableId) return
 
     // 计算移动差值
     // 水平移动‌：deltaX > 0 向右），deltaX < 0 向左）
@@ -48,9 +54,9 @@ export class ComputeMouseSelection {
       // 判断鼠标向上移动的时候，有没有超过当前鼠标位置的整行高度
       startElId = deltaY < curMousePosition.h || deltaX < 0 ? cursorRecordData.prevEl?.id! : cursorRecordData.nxetEl?.id!
     }
-
     if (!startElId || !endElId) return
-    console.log(111111111, this.findElementsBetweenIds(curZoneElmentList, startElId, endElId))
+
+    // 保存鼠标经过的元素的id
     this.editor.setSelectionELidArr(this.findElementsBetweenIds(curZoneElmentList, startElId, endElId))
 
     // 开始渲染
@@ -75,27 +81,21 @@ export class ComputeMouseSelection {
     // 查找两个ID对应的索引
     const indexA = arr.findIndex((item: any) => item.id === id1)
     const indexB = arr.findIndex((item: any) => item.id === id2)
-
     // 处理无效ID的情况
     if (indexA === -1 || indexB === -1) return []
-
     // 确定索引范围
     const [start, end] = [Math.min(indexA, indexB), Math.max(indexA, indexB)]
-
     // 返回包含边界且映射的ID数组
     return arr.slice(start, end + 1).map((item: any) => item.id)
 
     // // 查找两个ID对应的索引
     // const index1 = arr.findIndex((item: any) => item.id === id1)
     // const index2 = arr.findIndex((item: any) => item.id === id2)
-
     // // 处理无效ID的情况
     // if (index1 === -1 || index2 === -1) return []
-
     // // 确定索引范围
     // const startIndex = Math.min(index1, index2)
     // const endIndex = Math.max(index1, index2)
-
     // // 返回包含两个边界及其中间元素的数组
     // return arr.slice(startIndex, endIndex + 1)
   }
