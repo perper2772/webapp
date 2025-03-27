@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 10:01:51
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-24 15:47:15
+ * @LastEditTime: 2025-03-27 15:12:06
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\CanvasEvent.ts
  * @Description: Canvas画布事件监听器
  */
@@ -20,6 +20,7 @@ import Editor from '../Editor'
 // 画布事件监听器
 export class CanvasEvent {
   private pageContainer: HTMLElement
+  private getContainerParentNodeRolling: HTMLElement
   private isMouseDownState: boolean // 鼠标是否按下
   private selectTableLine: any // 是否选择表格行列
   private isCompositing: boolean // 是否正在输入拼音
@@ -28,6 +29,7 @@ export class CanvasEvent {
   constructor(editor: Editor) {
     this.editor = editor
     this.pageContainer = editor.getContainer()
+    this.getContainerParentNodeRolling = editor.getContainerParentNodeRolling()
     this.isMouseDownState = false
     this.selectTableLine = {}
     this.isCompositing = false
@@ -40,6 +42,7 @@ export class CanvasEvent {
   public register() {
     this.pageContainer.addEventListener('click', this.click.bind(this)) // 点击事件
     this.pageContainer.addEventListener('mousemove', this.mousemove.bind(this)) // 鼠标移动事件
+    this.getContainerParentNodeRolling.addEventListener('mousemove', this.ParentNodemousemove.bind(this)) // 鼠标移动事件
     this.pageContainer.addEventListener('dblclick', this.dblclick.bind(this)) // 双击事件
     this.pageContainer.addEventListener('mousedown', this.mousedown.bind(this)) // 鼠标按下
     this.pageContainer.addEventListener('mouseout', this.mouseout.bind(this)) // 鼠标移开
@@ -92,6 +95,20 @@ export class CanvasEvent {
       mousemove(evt, this)
       this.longPressTimeout = null
     }, 50) // 长按时间阈值为500ms
+  }
+  //监听滚动元素上鼠标的坐标
+  public ParentNodemousemove(evt: MouseEvent) {
+    if (this.isMouseDownState) {
+      //鼠标按下监听在最底部或者最顶部时滚动
+      if (this.getContainerParentNodeRolling.scrollTop + this.getContainerParentNodeRolling.clientHeight < evt.layerY + 40) {
+        this.getContainerParentNodeRolling.scrollBy(0, 30)
+      } else if (
+        this.getContainerParentNodeRolling.scrollTop != 0 &&
+        evt.layerY < this.getContainerParentNodeRolling.scrollTop + 40
+      ) {
+        this.getContainerParentNodeRolling.scrollBy(0, -30)
+      }
+    }
   }
   /**
    * 处理鼠标点击事件的方法
