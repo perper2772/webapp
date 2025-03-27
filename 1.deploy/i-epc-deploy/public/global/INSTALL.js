@@ -37,7 +37,7 @@ APP_GLOBAL.CONFIG = {
 }
 
 //登录页轮播图,后期做配置
-APP_GLOBAL.CAROUSEL = [{ fit: 'fill', url: './image/carousel/login_bg_01.png' }]
+APP_GLOBAL.CAROUSEL = [{ fit: 'fill', url: './image/carousel/loginBanner.png' }]
 
 APP_GLOBAL.APP_LOGIN_ICON = {
   userIcon: './image/icon/user.png',
@@ -84,9 +84,9 @@ APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
   'basis--i-context': 'http://localhost:3080',
   'demo--i-test': 'http://localhost:3081',
-  'i-epc': 'http://192.168.124.25:3089',
-  'i-workflow': 'http://192.168.124.25:3098',
-  'i-mdp': 'http://192.168.124.25:3077',
+  'i-epc': 'http://192.168.124.4:3089',
+  'i-workflow': 'http://192.168.124.4:3098',
+  'i-mdp': 'http://192.168.124.4:3077',
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {
