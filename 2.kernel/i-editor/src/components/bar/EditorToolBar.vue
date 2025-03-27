@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-18 10:15:27
+ * @LastEditTime: 2025-03-26 16:36:14
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -181,7 +181,6 @@
     let cursorElement = EditorInstance().getCursorElement()
     // 设置弹出框的元素类型
     state.PopUp.elementType = child.elementType
-
     if (cursorElement.optionsType == CONTROL_TYPE.TYPE1) {
       // 花括号不能插入
       ElMessage({
@@ -190,11 +189,12 @@
       })
       return false
     } else if (cursorElement.optionsType == CONTROL_TYPE.TYPE2) {
+      console.log(child.elementType != ElementType.INPUT)
       if (
-        child.elementType != ElementType.INPUT ||
-        child.elementType != ElementType.DROP_DOWN_BOX ||
-        child.elementType != ElementType.DATE ||
-        child.elementType != ElementType.CHECKBOX ||
+        child.elementType != ElementType.INPUT &&
+        child.elementType != ElementType.DROP_DOWN_BOX &&
+        child.elementType != ElementType.DATE &&
+        child.elementType != ElementType.CHECKBOX &&
         child.elementType != ElementType.RADIO
       ) {
         ElMessage({
