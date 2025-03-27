@@ -111,6 +111,7 @@ APP_GLOBAL.API = {
     'appview-list': APP_GLOBAL.CONFIG.BASE_URL + '/origin/basis/appView/pageList',
   },
   BASE: {
+    'dict-query': APP_GLOBAL.CONFIG.BASE_URL + '/origin/base/basicDictDictionary/getItemList', //字典表查询'dict-query': APP_GLOBAL.CONFIG.BASE_URL + '/origin/base/basicDictDictionary/getItemList', //字典表查询
     'app-store-save': APP_GLOBAL.CONFIG.BASE_URL + '/system/appStore/appStoreSave', //应用保存
 
     'app-module-query': APP_GLOBAL.CONFIG.BASE_URL + '/system/appModule/appModulePageList', //组件列表分页查询
