@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-25 15:21:22
+ * @LastEditTime: 2025-03-27 15:12:06
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -33,7 +33,7 @@ export class Draw {
     this.drawSeparator = new DrawSeparator() // 绘制分割线
     this.drawSingleCheck = new DrawSingleCheck(this.editor) // 绘制单选复选
     this.drawText = new DrawText(this.editor) // 绘制文字信息
-    this.drawSelection = new DrawSelection() // 绘制选区
+    this.drawSelection = new DrawSelection(this.editor) // 绘制选区
     this.drawTextControl = new DrawTextControl(this.editor) // 绘制控件
   }
 

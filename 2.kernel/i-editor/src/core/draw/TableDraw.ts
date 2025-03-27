@@ -7,7 +7,7 @@ export class TableDraw {
   private drawSelection: DrawSelection
   constructor(editor: Editor) {
     this.editor = editor
-    this.drawSelection = new DrawSelection() // 绘制选区
+    this.drawSelection = new DrawSelection(this.editor) // 绘制选区
   }
 
   /**
@@ -187,7 +187,8 @@ export class TableDraw {
         endCtx = ctxCanvasList[drawingData.endPage] //终点画布 如换页
         startCtx.setLineDash([])
         endCtx.setLineDash([])
-        tableData[a][b].drawRows = drawingData
+        tableData[a][b].drawRows = JSON.parse(JSON.stringify(drawingData))
+
         // 绘制横线
         this.drawSingleLine(startCtx, drawingData.startX, drawingData.startY, drawingData.endX, drawingData.startY)
         // 绘制竖线
