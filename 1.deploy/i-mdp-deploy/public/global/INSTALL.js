@@ -90,7 +90,6 @@ APP_GLOBAL.ENV.DEV = {
 APP_GLOBAL.ENV.PRO = {
   'basis--i-context': 'http://localhost:4004',
   'demo--i-test': 'http://localhost:4005',
-  'i-mdp': 'http://192.168.110.90/dev/webapp/i-his-mdp',
   'i-mdp': 'http://192.168.124.101:7000/epc-esb/',
 }
 //注册全局方法
