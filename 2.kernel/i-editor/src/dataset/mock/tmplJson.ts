@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-17 14:09:56
+ * @LastEditors: actor
+ * @LastEditTime: 2025-03-28 15:10:28
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -256,7 +256,7 @@ const elementList = {
     { value: '\n' },
     { value: '既往史：', bold: true },
     {
-      value: '五年前得过脑震荡，经过3个月的治疗，     当时已完全康复 经过半年的观察期也无复发',
+      value: '五年前得过脑震荡，经过3个月的治疗，     当时已完全康复 经过半年的观察期也无复发111',
       bold: true,
       color: 'red',
     },
@@ -274,25 +274,25 @@ const elementList = {
             colIndex: '1',
             borderType: 'solid',
             // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
-            elementList: [{ value: '' }],
+            elementList: [{ value: '\n' }],
           },
           {
             borderType: 'solid',
             borderPosition: '',
             colIndex: '2',
-            elementList: [{ value: '' }],
+            elementList: [{ value: '\n' }],
           },
           {
             borderType: 'solid',
             borderPosition: '',
             colIndex: '3',
-            elementList: [{ value: '' }],
+            elementList: [{ value: '\n' }],
           },
           {
             borderType: 'solid',
             borderPosition: '',
             colIndex: '4',
-            elementList: [{ value: '' }],
+            elementList: [{ value: '\n' }],
           },
         ],
         [
@@ -300,25 +300,25 @@ const elementList = {
             colIndex: '1',
             borderType: 'solid',
             // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
-            elementList: [{ value: '', fontSize: 14, color: '#ac1919' }],
+            elementList: [{ value: '\n', fontSize: 14, color: '#ac1919' }],
           },
           {
             borderType: 'solid',
             borderPosition: '',
             colIndex: '2',
-            elementList: [{ value: '' }],
+            elementList: [{ value: '\n' }],
           },
           {
             borderType: 'solid',
             borderPosition: '',
             colIndex: '3',
-            elementList: [{ value: '' }],
+            elementList: [{ value: '\n' }],
           },
           {
             borderType: 'solid',
             borderPosition: '',
             colIndex: '4',
-            elementList: [{ value: '' }],
+            elementList: [{ value: '\n' }],
           },
         ],
         [
@@ -326,25 +326,25 @@ const elementList = {
             colIndex: '1',
             borderType: 'solid',
             // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
-            elementList: [{ value: '', fontSize: 14, color: '#ac1919' }],
+            elementList: [{ value: '\n', fontSize: 14, color: '#ac1919' }],
           },
           {
             borderType: 'solid',
             borderPosition: '',
             colIndex: '2',
-            elementList: [{ value: '' }],
+            elementList: [{ value: '\n' }],
           },
           {
             borderType: 'solid',
             borderPosition: '',
             colIndex: '3',
-            elementList: [{ value: '' }],
+            elementList: [{ value: '\n' }],
           },
           {
             borderType: 'solid',
             borderPosition: '',
             colIndex: '4',
-            elementList: [{ value: '' }],
+            elementList: [{ value: '\n' }],
           },
         ],
         [
@@ -352,25 +352,25 @@ const elementList = {
             colIndex: '1',
             borderType: 'solid',
             // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
-            elementList: [{ value: '', fontSize: 14, color: '#ac1919' }],
+            elementList: [{ value: '\n', fontSize: 14, color: '#ac1919' }],
           },
           {
             borderType: 'solid',
             borderPosition: '',
             colIndex: '2',
-            elementList: [{ value: '' }],
+            elementList: [{ value: '\n' }],
           },
           {
             borderType: 'solid',
             borderPosition: '',
             colIndex: '3',
-            elementList: [{ value: '' }],
+            elementList: [{ value: '\n' }],
           },
           {
             borderType: 'solid',
             borderPosition: '',
             colIndex: '4',
-            elementList: [{ value: '' }],
+            elementList: [{ value: '\n' }],
           },
         ],
       ],
