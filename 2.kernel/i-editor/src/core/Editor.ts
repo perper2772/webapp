@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-26 15:37:46
+ * @LastEditTime: 2025-03-28 16:32:04
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -184,6 +184,9 @@ export default class Editor {
   // 计算的一些位置信息
   public getPosition(): Position {
     return this.position
+  }
+  public getKeydown(): Keydown {
+    return this.keydown
   }
   /**
    * 返回插入新元素方法

@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-26 14:12:45
+ * @LastEditTime: 2025-03-28 16:02:24
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -240,7 +240,7 @@ export class ComputeRowList {
               width: !!element.metrics! ? element.metrics!.width! : 0,
               height: !!element.metrics! ? curElementHeight : 0,
               surplusWidth: innerWidth - element.metrics!.width!,
-              ascent,
+              ascent: !!element.metrics! ? element.metrics!.ascent! : 0,
               elementList: [element],
               elementLists: [JSON.parse(JSON.stringify(element))],
             })
@@ -253,7 +253,7 @@ export class ComputeRowList {
               width: !!element.metrics! ? curElementWidth : 0,
               height: !!element.metrics! ? curElementHeight : 0,
               surplusWidth: innerWidth - curElementWidth,
-              ascent,
+              ascent: !!element.metrics! ? element.metrics!.ascent! : 0,
               elementList: [element],
               elementLists: [JSON.parse(JSON.stringify(element))],
             })

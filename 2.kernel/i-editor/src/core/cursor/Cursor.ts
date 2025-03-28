@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-28 14:43:18
+ * @LastEditTime: 2025-03-28 15:51:05
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -343,7 +343,14 @@ export class Cursor {
       ) {
         let cursorRecordData: ICursorRecordData = this.editor.getcursorRecordData(),
           curRowListData: any = this.findRowList({ rowList, cursorRecordData })
-
+        console.log('这一排数据：', cursorRecordData, curRowListData)
+        if (curRowListData.curRow.elementList.length == 1) {
+          curLoc.h = curRowListData.curRow.elementList[0].metrics?.height! + curRowListData.curRow.elementList[0].metrics?.ascent!
+        } else if (cursorRecordData.prevEl) {
+          curLoc.h = cursorRecordData.prevEl?.metrics?.height! + cursorRecordData.prevEl?.metrics?.ascent!
+        } else {
+          curLoc.h = cursorRecordData.nxetEl?.metrics?.height! + cursorRecordData.nxetEl?.metrics?.ascent!
+        }
         dataSetCurrent = curRowListData.curRow
         curlocElData = curRowListData.curlocElData
         cursorData = cursorRecordData
@@ -375,26 +382,24 @@ export class Cursor {
       }
 
       // if (!!curlocElData && Object.keys(curlocElData).length > 0) {
-      //   // 保存鼠标元素前后的id
-      //   cursorData.prevEl = !!curlocElData.prevEl && Object.keys(curlocElData.prevEl).length > 0 ? curlocElData.prevEl : {}
-      //   cursorData.nxetEl = !!curlocElData.nxetEl && Object.keys(curlocElData.nxetEl).length > 0 ? curlocElData.nxetEl : {}
-
-      //   for (let ItemKey in curlocElData) {
-      //     let itemEL: IElement = curlocElData[ItemKey]
-      //     // 计算鼠标光标的高度
-      //     if (
-      //       !!itemEL &&
-      //       Object.keys(itemEL).length > 0 &&
-      //       itemEL.metrics?.height! > 0 &&
-      //       (!itemEL.type || itemEL.type != ElementType.TABLE)
-      //     ) {
-      //       console.log(6666666, itemEL)
-      //       curLoc.h = itemEL.metrics?.height! + itemEL.metrics?.ascent!
-      //       break
-      //     } else {
-      //       curLoc.h = defaultFontlineHeight! * defaultFontlineSpace!
-      //     }
+      // 保存鼠标元素前后的id
+      // cursorData.prevEl = !!curlocElData.prevEl && Object.keys(curlocElData.prevEl).length > 0 ? curlocElData.prevEl : {}
+      // cursorData.nxetEl = !!curlocElData.nxetEl && Object.keys(curlocElData.nxetEl).length > 0 ? curlocElData.nxetEl : {}
+      // for (let ItemKey in curlocElData) {
+      //   let itemEL: IElement = curlocElData[ItemKey]
+      //   // 计算鼠标光标的高度
+      //   if (
+      //     !!itemEL &&
+      //     Object.keys(itemEL).length > 0 &&
+      //     itemEL.metrics?.height! > 0 &&
+      //     (!itemEL.type || itemEL.type != ElementType.TABLE)
+      //   ) {
+      //     curLoc.h = itemEL.metrics?.height! + itemEL.metrics?.ascent!
+      //     break
+      //   } else {
+      //     curLoc.h = defaultFontlineHeight! * defaultFontlineSpace!
       //   }
+      // }
       curLoc.y = currentPaper!.height! * pageNumber + pageGap! * pageNumber + dataSetCurrent.renderCoordinate.endY - curLoc.h
       curLoc.x = cursorPosStartX
       // 存放鼠标的数据
@@ -850,21 +855,25 @@ export class Cursor {
     for (let index = 0; index < dataSetCurrent!.elementList!.length; index++) {
       if (x > curLoc.x + dataSetCurrent.elementList![index]!.metrics!.width) {
         //累加宽度
-        console.log(index, dataSetCurrent.elementList![index].metrics!.width)
         curLoc.x += dataSetCurrent.elementList![index].metrics!.width
         //如果当前元素为最后一个元素，则当前元素为当前光标所在元素
         if (index + 1 == dataSetCurrent.elementList!.length) {
           curLoc.currentElement = dataSetCurrent.elementList![index]
           if (dataSetCurrent.elementList![index].value == '\n') {
-            curLoc.prevEl = dataSetCurrent.elementList![index - 1]
             curLoc.nxetEl = dataSetCurrent.elementList![index]
+            if (dataSetCurrent.elementList!.length > 1) {
+              curLoc.h = dataSetCurrent.elementList![index - 1].metrics!.height! + dataSetCurrent.ascent!
+              curLoc.prevEl = dataSetCurrent.elementList![index - 1]
+            } else {
+              curLoc.h = dataSetCurrent.elementList![index].metrics!.height! + dataSetCurrent.ascent!
+            }
           } else {
             curLoc.prevEl = dataSetCurrent.elementList![index]
+            curLoc.h = dataSetCurrent.elementList![index].metrics!.height! + dataSetCurrent.ascent!
           }
         }
       } else {
         curLoc.currentElement = dataSetCurrent.elementList![index]
-        console.log('点的数据：', x, curLoc.x)
         if (x > curLoc.x + dataSetCurrent!.elementList![index].metrics!.width! / 2) {
           //累加宽度，需要判断该文字是否超过一半，超过一半，换到文字后面
           curLoc.x += dataSetCurrent.elementList![index].metrics!.width

@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-18 10:50:50
- * @LastEditors: actor
- * @LastEditTime: 2025-03-27 11:44:18
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-03-28 16:35:16
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\mousemove.ts
  * @Description: 处理鼠标移动事件
  */

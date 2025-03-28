@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-19 09:59:09
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-25 17:23:01
+ * @LastEditTime: 2025-03-28 16:45:17
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\Keydown.ts
  * @Description: 按键监听
  */
@@ -27,9 +27,9 @@ export class Keydown {
    * 当鼠标移开 pageContainer 时，绑定 removeEvent 方法到 mouseout 事件。
    */
   public register() {
-    this.pageContainer.addEventListener('mouseenter', this.addEvent.bind(this)) // 鼠标移入
-    this.pageContainer.addEventListener('mouseout', this.removeEvent.bind(this)) // 鼠标移开
-    this.getContainerParentNodeRolling.addEventListener('mouseenter', this.addEventRolling.bind(this)) // 鼠标移开
+    // this.pageContainer.addEventListener('mouseenter', this.addEvent.bind(this)) // 鼠标移入
+    // this.pageContainer.addEventListener('mouseout', this.removeEvent.bind(this)) // 鼠标移开
+    this.getContainerParentNodeRolling.addEventListener('mouseenter', this.addEventRolling.bind(this)) // 鼠标移入
     this.getContainerParentNodeRolling.addEventListener('mouseout', this.removeEventRolling.bind(this)) // 鼠标移开
     this.getContainerParentNodeRolling.addEventListener('scroll', this.setscroll.bind(this)) // 鼠标移开
   }
@@ -101,12 +101,12 @@ export class Keydown {
   }
 
   //鼠标移入 滚轮监听
-  public addEvent(evt: MouseEvent) {
+  public addEvent() {
     // 绑定键盘事件
     document.onkeydown = debounceFn(this._keydown.bind(this), 0)
   }
   //鼠标移开 滚轮销毁
-  public removeEvent(evt: MouseEvent) {
+  public removeEvent() {
     //销毁键盘
     document.onkeydown = null
     document.removeEventListener('keydown', this._keydown)
