@@ -1,7 +1,10 @@
 <template>
   <v-main>
     <template v-slot="{ tableHeight }">
-      <div id="displayGenerate" :style="{ flex: 1, height: tableHeight + 'px', overflow: 'auto' }">
+      <div
+        id="displayGenerate"
+        :style="{ flex: 1, height: tableHeight + 'px', 'overflow-y': 'auto', ...state.formConfig.config.styleSize }"
+      >
         <generateForm ref="generateFormRef" v-model="valueForm" :data="state.formConfig" />
       </div>
     </template>

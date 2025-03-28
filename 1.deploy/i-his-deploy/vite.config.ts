@@ -1,7 +1,9 @@
 import { resolve } from 'path'
 import { defineConfig, loadEnv, UserConfigExport, ConfigEnv } from 'vite'
 import vue from '@vitejs/plugin-vue'
+import vueJsx from '@vitejs/plugin-vue-jsx'
 import { createVersion } from './builds/version'
+import myVitePlugin from './plugin'
 //import AutoImport from 'unplugin-auto-import/vite'
 //import Components from 'unplugin-vue-components/vite'
 //import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
@@ -45,6 +47,8 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
         },
       },
     }),
+    vueJsx(),
+    // myVitePlugin()
     /*
     AutoImport({
       resolvers: [ElementPlusResolver()],
@@ -108,6 +112,7 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
       assetsDir: 'static',
       assetsInlineLimit: 2048,
       cssCodeSplit: true,
+      manifest: true,
       // Terser 相对较慢，但大多数情况下构建后的文件体积更小。ESbuild 最小化混淆更快但构建后的文件相对更大。
       minify: !isEnvProduction ? 'esbuild' : 'terser',
       chunkSizeWarningLimit: 1500,

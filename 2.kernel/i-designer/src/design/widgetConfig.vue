@@ -16,6 +16,7 @@
       </el-collapse-item>
     </el-collapse>
 
+    <!-- <grid /> -->
     <template v-if="include('time,datetime')">
       <el-form-item label="默认值">
         <el-time-picker
@@ -192,6 +193,8 @@
   import basicConfig from '../components/widgetConfig/basicConfig.vue'
   import advancedConfig from '../components/widgetConfig/advancedConfig.vue'
   import widgetOptionsConfig from '../components/widgetOptionsConfig.vue'
+  // import grid from '../widgetConfig/grid'
+
   export default defineComponent({
     name: 'widgetConfig',
     components: {
@@ -201,6 +204,7 @@
       advancedConfig,
       eventList,
       widgetOptionsConfig,
+      // grid,
     },
     props: {
       select: {

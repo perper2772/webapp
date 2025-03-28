@@ -1,24 +1,30 @@
 <template>
   <transition @before-leave="onClose" @after-leave="$emit('destroy')">
     <div ref="dragRef" class="v-box" :style="{ zIndex: customStyle.zIndex }">
-      <div v-show="visible" :id="id" ref="messageRef" :class="['v-box', customClass]" :style="customStyle" role="alert">
+      <div v-show="visible" :id="id" ref="messageRef" :class="['v-box', customClass]" :style="customStyle">
         <slot>
           <div class="menu">
             <div class="btn"><i class="iconfont icon-jiahao"></i></div>
             <span :style="{ '--i': index, '--rotate': list.length }" v-for="(item, index) in list" @click="selectNode(item)">
               <el-tooltip class="box-item" :content="item.label">
-                <v-icon :value="'el#Lock'" color="white"></v-icon>
+                <v-icon :value="'el#Menu'" color="white"></v-icon>
               </el-tooltip>
             </span>
           </div>
         </slot>
+        <el-dialog v-if="state.dialogueVisible" title="" v-model="state.dialogueVisible"
+          >dialogueVisible
+          {{ state.dialogueVisible }}
+          {{ state.component }}
+          <component :is="state.component" />
+        </el-dialog>
       </div>
     </div>
   </transition>
 </template>
 
 <script lang="ts" setup>
-  import { computed, onMounted, ref, watch } from 'vue'
+  import { computed, onMounted, ref, watch, defineAsyncComponent, markRaw, reactive, getCurrentInstance } from 'vue'
   import { useEventListener, useResizeObserver, useTimeoutFn } from '@vueuse/core'
   import { TypeComponents } from '@e-hit/shared--utils'
   import { EVENT_CODE } from '@e-hit/shared--constants'
@@ -30,12 +36,18 @@
   import { useDraggable } from '@e-hit/shared--hooks'
   import { VIcon } from '../../v-icon'
 
+  // import { VWindow } from '../../v-window'
+
+  // console.log('window', VWindow)
   const { Close } = TypeComponents
 
   defineOptions({
-    name: 'vMessage',
+    name: 'vBox',
   })
 
+  const indextatncs = getCurrentInstance()
+
+  console.log(`output->indextatncs`, indextatncs)
   const props = defineProps(messageProps)
 
   const dragRef = ref()
@@ -46,6 +58,11 @@
   const { ns, zIndex } = useGlobalComponentSettings('vMessage')
   const { currentZIndex, nextZIndex } = zIndex
   // const { nextZIndex } = useZIndex()
+
+  const state = reactive({
+    component: null,
+    dialogueVisible: false,
+  })
 
   const messageRef = ref<HTMLDivElement>()
   const visible = ref(false)
@@ -83,6 +100,12 @@
       // close()
     }
   }
+  import microApp from '@micro-zoe/micro-app'
+
+  import { useViewStore, useAppStore, useDictStore } from '@e-hit/shared--stores'
+  const ViewStore = useViewStore()
+
+  const modules = ViewStore.GET_MODULES()
 
   onMounted(() => {
     nextZIndex()
@@ -99,6 +122,16 @@
   const selectNode = (item) => {
     // emits('click', node)
     item.fn && item.fn()
+
+    if (item.component) {
+      state.dialogueVisible = true
+      state.component = item.component
+      console.log(`output->component`, item.component)
+    }
+    // setGlobalData只接受对象作为参数
+    microApp.setGlobalData({ type: '全局数据' })
+    console.log(`output->ViewStore`, ViewStore)
+    console.log(`output->moduels`, modules)
   }
 
   useEventListener(document, 'keydown', keydown)

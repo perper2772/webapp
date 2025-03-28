@@ -58,6 +58,9 @@
       <view-resolver v-else v-model="route.meta.view" :key="route.name"></view-resolver>
     </template>
   </router-view>
+  <v-window v-model="AppStore.VWindow" :title="AppStore.VWindowTitle" :height="state.VW_H" :width="state.VW_W">
+    fffffffffff
+  </v-window>
 </template>
 
 <script setup lang="ts">
@@ -72,7 +75,6 @@
   import ViewResolver from '../display/view-resolver.vue'
   import { initApp } from './index.ts'
   import Header from './header/header.vue'
-  import toolBox from './tools/toolBox2.vue'
 
   //const route=useRoute();
   const AppStore = useAppStore()
@@ -186,6 +188,15 @@
   onMounted(() => {
     //初始化全局配置
     Initializer()
+  })
+
+  import microApp from '@micro-zoe/micro-app'
+
+  window.microApp?.addDataListener((a) => {
+    console.log('3234fdsfdataListener', a)
+  }, true)
+  microApp.addGlobalDataListener((a) => {
+    console.log('addGlobalDataListener', a)
   })
 </script>
 
