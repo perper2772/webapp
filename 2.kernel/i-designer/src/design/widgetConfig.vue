@@ -193,7 +193,7 @@
   import basicConfig from '../components/widgetConfig/basicConfig.vue'
   import advancedConfig from '../components/widgetConfig/advancedConfig.vue'
   import widgetOptionsConfig from '../components/widgetOptionsConfig.vue'
-  import grid from '../widgetConfig/grid'
+  // import grid from '../widgetConfig/grid'
 
   export default defineComponent({
     name: 'widgetConfig',
@@ -204,7 +204,7 @@
       advancedConfig,
       eventList,
       widgetOptionsConfig,
-      grid,
+      // grid,
     },
     props: {
       select: {
