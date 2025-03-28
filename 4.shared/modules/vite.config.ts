@@ -21,12 +21,7 @@ export default defineConfig({
     rollupOptions: {
       // 排除打包的库
       external: ['vue', 'element-plus', '@element-plus/icons-vue', 'lodash', 'axios'],
-      input: ['./index.ts'],
-      output: {
-        globals: {
-          vue: 'Vue',
-        },
-      },
+      output: {},
     },
   },
 })

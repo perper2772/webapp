@@ -9,7 +9,19 @@ import VModule from '@e-hit/shared--modules'
 //基础路由
 import router from './router/index.js'
 import { http } from '@e-hit/shared--utils'
+import ElementPlus from 'element-plus'
+// console.log('UnivIcon', window)
+// window.AAAAAAAAAAAA = {
+//   VModule,
+//   useElementPlus
+// }
 
+window.__MICRO_APP_SHARED__ = {
+  VModule,
+  ElementPlus,
+}
+
+console.log(`output-> as `, ElementPlus)
 export default (app: any) => {
   //事件总线
   app.use(useEventBus)

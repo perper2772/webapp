@@ -178,7 +178,7 @@
 
   // userGet Data
   const userCustomGetApi = () => {
-    const url = 'http://10.8.0.130:8181/api' + state.formConfig.config.getDataApi
+    const url = APP_GLOBAL.CONFIG.BASE_URL + state.formConfig.config.getDataApi
 
     // 请求自定义参数，
     const params = {

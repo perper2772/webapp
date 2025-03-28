@@ -17,6 +17,7 @@ import { VCalc } from './src/v-calc'
 import { VTabs, VTabsPane } from './src/v-tabs'
 import { VunivForm, VunivFormItem } from './src/vunivForm'
 import { VCodeMirror } from './src/v-codemirror'
+import { vBoxTool } from './src/v-box'
 
 export default [
   VCard,
@@ -42,4 +43,5 @@ export default [
   VDictRadio,
   VDictionary,
   VCodeMirror,
+  vBoxTool,
 ] as Plugin[]
