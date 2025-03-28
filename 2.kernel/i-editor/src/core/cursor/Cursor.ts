@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-28 14:02:08
+ * @LastEditTime: 2025-03-28 14:43:18
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -784,7 +784,6 @@ export class Cursor {
       //第几列
       let offsetXCol = offsetX
       for (const key in tableElement.cols) {
-        curLoc.x += tableElement.cols[key] //累加当前单元格起始位置
         offsetXCol += tableElement.cols[key]
         // 判断curLoc.colIndex 与 x 的差值  在5 以内  1002 998   1000
         if (Math.abs(offsetXCol - x) <= 3) {
@@ -794,12 +793,10 @@ export class Cursor {
         }
         // 判断是否超过表格宽度
         if (offsetXCol > x) {
-          curLoc.x -= tableElement.cols[key] //当前单元格绘画起始位置
           curLoc.colIndex = Number(key)
           break
         }
         if (Number(key) + 1 >= tableElement.cols.length) {
-          curLoc.x -= tableElement.cols[key] //当前单元格绘画起始位置
           curLoc.colIndex = Number(key)
         }
       }
@@ -809,6 +806,7 @@ export class Cursor {
         curLoc.rowIndex = adc[0]
         curLoc.colIndex = adc[1]
       }
+      curLoc.x = tableElement.trArr[curLoc.rowIndex][curLoc.colIndex].drawRows.startX
       //当前点击的单元格，有多少行数据
       let length = tableElement.trArr[curLoc.rowIndex][curLoc.colIndex].rowList.length
 
@@ -852,6 +850,7 @@ export class Cursor {
     for (let index = 0; index < dataSetCurrent!.elementList!.length; index++) {
       if (x > curLoc.x + dataSetCurrent.elementList![index]!.metrics!.width) {
         //累加宽度
+        console.log(index, dataSetCurrent.elementList![index].metrics!.width)
         curLoc.x += dataSetCurrent.elementList![index].metrics!.width
         //如果当前元素为最后一个元素，则当前元素为当前光标所在元素
         if (index + 1 == dataSetCurrent.elementList!.length) {
@@ -865,6 +864,7 @@ export class Cursor {
         }
       } else {
         curLoc.currentElement = dataSetCurrent.elementList![index]
+        console.log('点的数据：', x, curLoc.x)
         if (x > curLoc.x + dataSetCurrent!.elementList![index].metrics!.width! / 2) {
           //累加宽度，需要判断该文字是否超过一半，超过一半，换到文字后面
           curLoc.x += dataSetCurrent.elementList![index].metrics!.width
