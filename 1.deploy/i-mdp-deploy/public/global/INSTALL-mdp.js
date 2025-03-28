@@ -86,13 +86,14 @@ APP_GLOBAL.ENV.DEV = {
   'demo--i-test': 'http://localhost:3081',
   'i-epc': 'http://192.168.124.25:3089',
   'i-workflow': 'http://192.168.124.25:3098',
-  'i-mdp': 'http://192.168.124.25:3077',
+  'i-mdp': 'http://192.168.124.101:8100/epc-esb',
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {
   'basis--i-context': 'http://localhost:4004',
   'demo--i-test': 'http://localhost:4005',
   'i-epc': 'http://192.168.110.90/dev/webapp/i-his-epc',
+  'i-mdp': 'http://192.168.124.101:8100/epc-esb',
 }
 //注册全局方法
 APP_GLOBAL.FUNC = {}
