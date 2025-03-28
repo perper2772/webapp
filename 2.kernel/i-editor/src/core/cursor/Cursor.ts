@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-27 17:36:21
+ * @LastEditTime: 2025-03-28 14:02:08
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -87,232 +87,248 @@ export class Cursor {
        */
       if (evtType == EventType.MOUSE_DOWN || evtType == EventType.CLICK || evtType == EventType.DB_CLICK) {
         //获取点击的本页数据
-        for (let rowI: number = 0; rowI < rowList.length; rowI++) {
-          let element: IRowList = rowList[rowI]
-          // 页眉页脚保存的页数设置为当前点击的页数
-          if (zone == EditorZone.HEADER || zone == EditorZone.FOOTER) {
-            element.renderCoordinate.startPage = pageNo
-            element.renderCoordinate.endPage = pageNo
-          }
-          if (
-            (element.renderCoordinate.startPage == pageNo && element.height !== 0) ||
-            (element.renderCoordinate.endPage >= pageNo && element.renderCoordinate.startPage < pageNo && element.height !== 0)
-          ) {
-            pageData.push({
-              ...element,
-              rowI,
-            })
-          } else if (element.renderCoordinate.startPage > pageNo) {
-            break
-          }
-        }
-
-        //获取点击的行数据
-        if (pageData.length == 1) {
-          dataSetCurrent = pageData[0]
-          cursorData = {}
-        } else if (
-          pageData[pageData.length - 1].renderCoordinate.endPage == pageNo &&
-          pageData[pageData.length - 1].renderCoordinate.endY < y
-        ) {
-          // 判断点击的是不是最后一行或者  空白区域
-          dataSetCurrent = pageData[pageData.length - 1]
-        } else {
-          for (const element of pageData) {
+        /*   for (let rowI: number = 0; rowI < rowList.length; rowI++) {
+            let element: IRowList = rowList[rowI]
+            // 页眉页脚保存的页数设置为当前点击的页数
+            if (zone == EditorZone.HEADER || zone == EditorZone.FOOTER) {
+              element.renderCoordinate.startPage = pageNo
+              element.renderCoordinate.endPage = pageNo
+            }
             if (
-              (element.renderCoordinate.startPage == pageNo && element.renderCoordinate.endY >= y) ||
-              (element.renderCoordinate.endPage == pageNo && element.renderCoordinate.endY >= y) ||
-              element.renderCoordinate.endPage > pageNo
+              (element.renderCoordinate.startPage == pageNo && element.height !== 0) ||
+              (element.renderCoordinate.endPage >= pageNo && element.renderCoordinate.startPage < pageNo && element.height !== 0)
             ) {
-              dataSetCurrent = element
-              cursorData = {}
+              pageData.push({
+                ...element,
+                rowI,
+              })
+            } else if (element.renderCoordinate.startPage > pageNo) {
               break
             }
           }
-        }
-
-        // 判断是否在表格内
-        if (dataSetCurrent.elementList![0].type == ElementType.TABLE) {
-          // 筛选表格内容
-          let tableElement = dataSetCurrent.elementList![0]
-
-          //第几行
-          let indexY = tableElement.DrawHeight.findIndex(
-            (item: any) => (item.currentPage + 1 == pageNo && item.renderHeight >= y) || item.currentPage + 1 > pageNo
-          )
-
-          //第几列
-          let indexX = cursorPosStartX
-          for (const key in tableElement.cols) {
-            indexX += tableElement.cols[key]
-            if (indexX > x) {
-              indexX = Number(key)
-              break
-            }
-          }
-          // 如果不存在，直接返回
-          if (!tableElement.trArr[indexY][indexX]) return
-
-          //筛选合并单元格 merged 点击位置已被合并，merged为合并单元格显示数据行列索引
-          if (tableElement.trArr[indexY][indexX].merged) {
-            let adc = tableElement.trArr[indexY][indexX].merged.split(',')
-            indexY = adc[0]
-            indexX = adc[1]
-          }
-
-          let length = tableElement.trArr[indexY][indexX].rowList.length
-
-          curRowList = tableElement.trArr[indexY][indexX].rowList
-          //判断是否点击了单元格空白区域
-          if (
-            tableElement.trArr[indexY][indexX].rowList[length - 1].renderCoordinate.startPage < pageNo ||
-            (tableElement.trArr[indexY][indexX].rowList[length - 1].renderCoordinate.startPage == pageNo &&
-              tableElement.trArr[indexY][indexX].rowList[length - 1].renderCoordinate.endY < y)
+  
+          //获取点击的行数据
+          if (pageData.length == 1) {
+            dataSetCurrent = pageData[0]
+            cursorData = {}
+          } else if (
+            pageData[pageData.length - 1].renderCoordinate.endPage == pageNo &&
+            pageData[pageData.length - 1].renderCoordinate.endY < y
           ) {
-            dataSetCurrent = {
-              ...tableElement.trArr[indexY][indexX].rowList[length - 1],
-              rowI: length - 1,
-            }
+            // 判断点击的是不是最后一行或者  空白区域
+            dataSetCurrent = pageData[pageData.length - 1]
           } else {
-            for (let tdRowI: number = 0; tdRowI < tableElement.trArr[indexY][indexX].rowList.length; tdRowI++) {
-              let tdElement: IRowList = tableElement.trArr[indexY][indexX].rowList[tdRowI]
+            for (const element of pageData) {
               if (
-                (tdElement.renderCoordinate.startPage == pageNo && tdElement.renderCoordinate.endY >= y) ||
-                (tdElement.renderCoordinate.endPage == pageNo && tdElement.renderCoordinate.endY >= y) ||
-                tdElement.renderCoordinate.endPage > pageNo
+                (element.renderCoordinate.startPage == pageNo && element.renderCoordinate.endY >= y) ||
+                (element.renderCoordinate.endPage == pageNo && element.renderCoordinate.endY >= y) ||
+                element.renderCoordinate.endPage > pageNo
               ) {
-                dataSetCurrent = {
-                  ...tdElement,
-                  rowI: tdRowI,
-                }
+                dataSetCurrent = element
+                cursorData = {}
                 break
               }
             }
           }
-
-          // 存放当前光标触发的相关信息
-          cursorData = {
-            tableId: tableElement.id,
-            colIndex: indexX,
-            rowIndex: indexY,
-          }
-
-          // 计算触发在表格内X轴的光标起点的位置（那一个td）
-          for (let c: number = 0; c < indexX; c++) {
-            cursorPosStartX += tableElement.cols[c]
-          }
-        }
-
-        // 鼠标按下的位置的情况：
-        //    X轴分为四种情况：
-        //       1、鼠标按下X轴的位置小于左侧的边界(默认的时候即为最左侧)
-        //       2、鼠标按下X轴的位置介于绘制数据宽度的范围内
-        //       3、鼠标按下X轴的位置大于绘制数据宽度，即:左侧边界值+绘制数据的宽度（右侧边界）
-        //       4、鼠标按下X轴的位置大于了当地绘制数据的总宽度(数据未占满一行)，但小于整个纸张绘制的宽度
-        //    Y轴分为三种情况
-        //       1、当前页的第一行
-        //       2、当前页的最后一行
-        //       3、处于当前页的中间某一行
-        // 注意：
-        //    需要根据鼠标按下的位置情况，在根据以上X，Y轴不同的情况，定位找鼠标光标前后的元素
-        if (x > cursorPosStartX + innerWidth || x >= cursorPosStartX + dataSetCurrent.width!) {
-          // x轴情况3 和 X轴情况4
-          cursorPosStartX += dataSetCurrent.width!
-          let len: number = dataSetCurrent.elementList!.length,
-            curPrevEl: IElement = dataSetCurrent.elementList![len - 1],
-            curNextEl: IElement = {}
-          // 判断当前行结束是不是换行符号,如果是换行符，位置向前移一个位置（以换行符换行的，而不是内容达到宽度换行的）
-          if (!!curPrevEl && len > 1 && curPrevEl.value === WRAP) {
-            curPrevEl = dataSetCurrent.elementList![len - 2]
-            curNextEl = dataSetCurrent.elementList![len - 1]
-          } else {
-            // 判断存在下一行不
-            if (curRowList.length - 1 > dataSetCurrent.rowI!) {
-              curNextEl = curRowList[dataSetCurrent.rowI! + 1].elementList![0]
+  
+          // 判断是否在表格内
+          if (dataSetCurrent.elementList![0].type == ElementType.TABLE) {
+            // 筛选表格内容
+            let tableElement = dataSetCurrent.elementList![0]
+  
+            //第几行
+            let indexY = tableElement.DrawHeight.findIndex(
+              (item: any) => (item.currentPage + 1 == pageNo && item.renderHeight >= y) || item.currentPage + 1 > pageNo
+            )
+  
+            //第几列
+            let indexX = cursorPosStartX
+            for (const key in tableElement.cols) {
+              indexX += tableElement.cols[key]
+              if (indexX > x) {
+                indexX = Number(key)
+                break
+              }
+            }
+            // 如果不存在，直接返回
+            if (!tableElement.trArr[indexY][indexX]) return
+  
+            //筛选合并单元格 merged 点击位置已被合并，merged为合并单元格显示数据行列索引
+            if (tableElement.trArr[indexY][indexX].merged) {
+              let adc = tableElement.trArr[indexY][indexX].merged.split(',')
+              indexY = adc[0]
+              indexX = adc[1]
+            }
+  
+            let length = tableElement.trArr[indexY][indexX].rowList.length
+  
+            curRowList = tableElement.trArr[indexY][indexX].rowList
+            //判断是否点击了单元格空白区域
+            if (
+              tableElement.trArr[indexY][indexX].rowList[length - 1].renderCoordinate.startPage < pageNo ||
+              (tableElement.trArr[indexY][indexX].rowList[length - 1].renderCoordinate.startPage == pageNo &&
+                tableElement.trArr[indexY][indexX].rowList[length - 1].renderCoordinate.endY < y)
+            ) {
+              dataSetCurrent = {
+                ...tableElement.trArr[indexY][indexX].rowList[length - 1],
+                rowI: length - 1,
+              }
+            } else {
+              for (let tdRowI: number = 0; tdRowI < tableElement.trArr[indexY][indexX].rowList.length; tdRowI++) {
+                let tdElement: IRowList = tableElement.trArr[indexY][indexX].rowList[tdRowI]
+                if (
+                  (tdElement.renderCoordinate.startPage == pageNo && tdElement.renderCoordinate.endY >= y) ||
+                  (tdElement.renderCoordinate.endPage == pageNo && tdElement.renderCoordinate.endY >= y) ||
+                  tdElement.renderCoordinate.endPage > pageNo
+                ) {
+                  dataSetCurrent = {
+                    ...tdElement,
+                    rowI: tdRowI,
+                  }
+                  break
+                }
+              }
+            }
+  
+            // 存放当前光标触发的相关信息
+            cursorData = {
+              tableId: tableElement.id,
+              colIndex: indexX,
+              rowIndex: indexY,
+            }
+  
+            // 计算触发在表格内X轴的光标起点的位置（那一个td）
+            for (let c: number = 0; c < indexX; c++) {
+              cursorPosStartX += tableElement.cols[c]
             }
           }
-          // 临时保存鼠标前后的元素
-          curlocElData = {
-            prevEl: !!curPrevEl && Object.keys(curPrevEl).length > 0 && !!curPrevEl.id ? curPrevEl : {},
-            nxetEl: !!curNextEl && Object.keys(curNextEl).length > 0 && !!curNextEl.id ? curNextEl : {},
-          }
-        } else if (x > cursorPosStartX && x <= cursorPosStartX + innerWidth) {
-          // x轴情况2
-          for (let j: number = 0; j < dataSetCurrent.elementList!.length; j++) {
-            let itemEl: IElement = dataSetCurrent.elementList![j],
-              itemElWidth: number = itemEl!.metrics?.width!
-            // 计算光标的位置
-            cursorPosStartX += itemElWidth
-            if (x <= cursorPosStartX) {
-              if (cursorPosStartX - x > itemElWidth / 2) {
-                cursorPosStartX -= itemElWidth
-                let itemPrevEl: IElement = dataSetCurrent.elementList![j - 1]
-                // 判断上一个元素存不存在
-                if (!itemPrevEl || Object.keys(itemPrevEl).length == 0) {
-                  // 判断存在上一行不
-                  if (dataSetCurrent.rowI! > 0) {
-                    itemPrevEl =
-                      curRowList[dataSetCurrent.rowI! - 1].elementList![
+  
+          // 鼠标按下的位置的情况：
+          //    X轴分为四种情况：
+          //       1、鼠标按下X轴的位置小于左侧的边界(默认的时候即为最左侧)
+          //       2、鼠标按下X轴的位置介于绘制数据宽度的范围内
+          //       3、鼠标按下X轴的位置大于绘制数据宽度，即:左侧边界值+绘制数据的宽度（右侧边界）
+          //       4、鼠标按下X轴的位置大于了当地绘制数据的总宽度(数据未占满一行)，但小于整个纸张绘制的宽度
+          //    Y轴分为三种情况
+          //       1、当前页的第一行
+          //       2、当前页的最后一行
+          //       3、处于当前页的中间某一行
+          // 注意：
+          //    需要根据鼠标按下的位置情况，在根据以上X，Y轴不同的情况，定位找鼠标光标前后的元素
+          if (x > cursorPosStartX + innerWidth || x >= cursorPosStartX + dataSetCurrent.width!) {
+            // x轴情况3 和 X轴情况4
+            cursorPosStartX += dataSetCurrent.width!
+            let len: number = dataSetCurrent.elementList!.length,
+              curPrevEl: IElement = dataSetCurrent.elementList![len - 1],
+              curNextEl: IElement = {}
+            // 判断当前行结束是不是换行符号,如果是换行符，位置向前移一个位置（以换行符换行的，而不是内容达到宽度换行的）
+            if (!!curPrevEl && len > 1 && curPrevEl.value === WRAP) {
+              curPrevEl = dataSetCurrent.elementList![len - 2]
+              curNextEl = dataSetCurrent.elementList![len - 1]
+            } else {
+              // 判断存在下一行不
+              if (curRowList.length - 1 > dataSetCurrent.rowI!) {
+                curNextEl = curRowList[dataSetCurrent.rowI! + 1].elementList![0]
+              }
+            }
+            // 临时保存鼠标前后的元素
+            curlocElData = {
+              prevEl: !!curPrevEl && Object.keys(curPrevEl).length > 0 && !!curPrevEl.id ? curPrevEl : {},
+              nxetEl: !!curNextEl && Object.keys(curNextEl).length > 0 && !!curNextEl.id ? curNextEl : {},
+            }
+          } else if (x > cursorPosStartX && x <= cursorPosStartX + innerWidth) {
+            // x轴情况2
+            for (let j: number = 0; j < dataSetCurrent.elementList!.length; j++) {
+              let itemEl: IElement = dataSetCurrent.elementList![j],
+                itemElWidth: number = itemEl!.metrics?.width!
+              // 计算光标的位置
+              cursorPosStartX += itemElWidth
+              if (x <= cursorPosStartX) {
+                if (cursorPosStartX - x > itemElWidth / 2) {
+                  cursorPosStartX -= itemElWidth
+                  let itemPrevEl: IElement = dataSetCurrent.elementList![j - 1]
+                  // 判断上一个元素存不存在
+                  if (!itemPrevEl || Object.keys(itemPrevEl).length == 0) {
+                    // 判断存在上一行不
+                    if (dataSetCurrent.rowI! > 0) {
+                      itemPrevEl =
+                        curRowList[dataSetCurrent.rowI! - 1].elementList![
                         curRowList[dataSetCurrent.rowI! - 1].elementList!.length - 1
-                      ]
+                        ]
+                    }
+                  }
+                  // 临时保存鼠标前后的元素
+                  curlocElData = {
+                    prevEl: !!itemPrevEl && Object.keys(itemPrevEl).length > 0 && !!itemPrevEl.id ? itemPrevEl : {},
+                    nxetEl: !!itemEl && Object.keys(itemEl).length > 0 && !!itemEl.id ? itemEl : {},
+                  }
+                } else {
+                  let itemNextEl: IElement = dataSetCurrent.elementList![j + 1]
+                  // 判断下一个元素存不存在
+                  if (!itemNextEl || Object.keys(itemNextEl).length == 0) {
+                    // 判断存在下一行不
+                    if (curRowList.length - 1 > dataSetCurrent.rowI!) {
+                      itemNextEl = curRowList[dataSetCurrent.rowI! + 1].elementList![0]
+                    }
+                  }
+                  // 临时保存鼠标前后的元素
+                  curlocElData = {
+                    prevEl: !!itemEl && Object.keys(itemEl).length > 0 && !!itemEl.id ? itemEl : {},
+                    nxetEl: !!itemNextEl && Object.keys(itemNextEl).length > 0 && !!itemNextEl.id ? itemNextEl : {},
                   }
                 }
-                // 临时保存鼠标前后的元素
-                curlocElData = {
-                  prevEl: !!itemPrevEl && Object.keys(itemPrevEl).length > 0 && !!itemPrevEl.id ? itemPrevEl : {},
-                  nxetEl: !!itemEl && Object.keys(itemEl).length > 0 && !!itemEl.id ? itemEl : {},
+                //点击复选框及选择框
+                if (
+                  (itemEl.type == ElementType.CHECKBOX || itemEl.type == ElementType.RADIO) &&
+                  !CONTROL_SYMBOL.CONTROL_TYPE_1.includes(itemEl.value as string) &&
+                  !CONTROL_SYMBOL.CONTROL_TYPE_2.includes(itemEl.value as string)
+                ) {
+                  //选项勾选
+                  this.editor.setPageNo(dataSetCurrent.renderCoordinate.startPage - 1)
+                  this.editor.getEditData().selectEdit(itemEl, cursorData)
                 }
-              } else {
-                let itemNextEl: IElement = dataSetCurrent.elementList![j + 1]
-                // 判断下一个元素存不存在
-                if (!itemNextEl || Object.keys(itemNextEl).length == 0) {
-                  // 判断存在下一行不
-                  if (curRowList.length - 1 > dataSetCurrent.rowI!) {
-                    itemNextEl = curRowList[dataSetCurrent.rowI! + 1].elementList![0]
-                  }
-                }
-                // 临时保存鼠标前后的元素
-                curlocElData = {
-                  prevEl: !!itemEl && Object.keys(itemEl).length > 0 && !!itemEl.id ? itemEl : {},
-                  nxetEl: !!itemNextEl && Object.keys(itemNextEl).length > 0 && !!itemNextEl.id ? itemNextEl : {},
-                }
+                break
               }
-              //点击复选框及选择框
-              if (
-                (itemEl.type == ElementType.CHECKBOX || itemEl.type == ElementType.RADIO) &&
-                !CONTROL_SYMBOL.CONTROL_TYPE_1.includes(itemEl.value as string) &&
-                !CONTROL_SYMBOL.CONTROL_TYPE_2.includes(itemEl.value as string)
-              ) {
-                //选项勾选
-                this.editor.setPageNo(dataSetCurrent.renderCoordinate.startPage - 1)
-                this.editor.getEditData().selectEdit(itemEl, cursorData)
-              }
-              break
             }
-          }
-        } else {
-          // x轴情况1
-          console.log(2222222)
-
-          let curPrevEl: IElement = {},
-            curNextEl: IElement = dataSetCurrent.elementList![0]
-          // 判断存在上一行不
-          if (dataSetCurrent.rowI! > 0) {
-            let len: number = curRowList[dataSetCurrent.rowI! - 1].elementList!.length
-            curPrevEl = curRowList[dataSetCurrent.rowI! - 1].elementList![len - 1]
-          }
-          // 临时保存鼠标前后的元素
-          curlocElData = {
-            prevEl: !!curPrevEl && Object.keys(curPrevEl).length > 0 && curPrevEl.id ? curPrevEl : {},
-            nxetEl: !!curNextEl && Object.keys(curNextEl).length > 0 && curNextEl.id ? curNextEl : {},
-          }
+          } else {
+            // x轴情况1
+            console.log(2222222)
+  
+            let curPrevEl: IElement = {},
+              curNextEl: IElement = dataSetCurrent.elementList![0]
+            // 判断存在上一行不
+            if (dataSetCurrent.rowI! > 0) {
+              let len: number = curRowList[dataSetCurrent.rowI! - 1].elementList!.length
+              curPrevEl = curRowList[dataSetCurrent.rowI! - 1].elementList![len - 1]
+            }
+            // 临时保存鼠标前后的元素
+            curlocElData = {
+              prevEl: !!curPrevEl && Object.keys(curPrevEl).length > 0 && curPrevEl.id ? curPrevEl : {},
+              nxetEl: !!curNextEl && Object.keys(curNextEl).length > 0 && curNextEl.id ? curNextEl : {},
+            }
+          } */
+        let curLocs = JSON.parse(JSON.stringify(this.mousePosition({ x, y, page: pageNo })))
+        // 计算当前鼠标位置
+        curLoc.h = curLocs.h
+        cursorPosStartX = curLocs.x
+        // 获取当前鼠标位置的元素信息
+        curlocElData = {
+          prevEl: curLocs.prevEl,
+          nxetEl: curLocs.nxetEl,
+        }
+        // 获取当前鼠标位置的表格信息
+        cursorData = {
+          tableId: curLocs.tableId,
+          colIndex: curLocs.colIndex,
+          rowIndex: curLocs.rowIndex,
+          prevEl: curLocs.prevEl,
+          nxetEl: curLocs.nxetEl,
         }
 
+        dataSetCurrent = curLocs.dataSetCurrent
         // 设置鼠标的位置
-        pageNumber =
-          dataSetCurrent.renderCoordinate.startPage > 0
-            ? dataSetCurrent.renderCoordinate.startPage - 1
-            : dataSetCurrent.renderCoordinate.startPage
+        pageNumber = dataSetCurrent.renderCoordinate.startPage - 1
+        console.log('点击的什么：', curLocs)
       }
 
       /**
@@ -352,46 +368,43 @@ export class Cursor {
           dataSetCurrent.renderCoordinate.startPage > 0
             ? dataSetCurrent.renderCoordinate.startPage - 1
             : dataSetCurrent.renderCoordinate.startPage
+
         if (zone == EditorZone.HEADER || zone == EditorZone.FOOTER) {
           pageNumber = pageNo
         }
       }
 
-      if (!!curlocElData && Object.keys(curlocElData).length > 0) {
-        // 保存鼠标元素前后的id
-        cursorData.prevEl = !!curlocElData.prevEl && Object.keys(curlocElData.prevEl).length > 0 ? curlocElData.prevEl : {}
-        cursorData.nxetEl = !!curlocElData.nxetEl && Object.keys(curlocElData.nxetEl).length > 0 ? curlocElData.nxetEl : {}
+      // if (!!curlocElData && Object.keys(curlocElData).length > 0) {
+      //   // 保存鼠标元素前后的id
+      //   cursorData.prevEl = !!curlocElData.prevEl && Object.keys(curlocElData.prevEl).length > 0 ? curlocElData.prevEl : {}
+      //   cursorData.nxetEl = !!curlocElData.nxetEl && Object.keys(curlocElData.nxetEl).length > 0 ? curlocElData.nxetEl : {}
 
-        for (let ItemKey in curlocElData) {
-          let itemEL: IElement = curlocElData[ItemKey]
-          // 计算鼠标光标的高度
-          if (
-            !!itemEL &&
-            Object.keys(itemEL).length > 0 &&
-            itemEL.metrics?.height! > 0 &&
-            (!itemEL.type || itemEL.type != ElementType.TABLE)
-          ) {
-            console.log(6666666, itemEL)
-            curLoc.h = itemEL.metrics?.height! + itemEL.metrics?.ascent!
-            break
-          } else {
-            curLoc.h = defaultFontlineHeight! * defaultFontlineSpace!
-          }
-        }
-        curLoc.y = currentPaper!.height! * pageNumber + pageGap! * pageNumber + dataSetCurrent.renderCoordinate.endY - curLoc.h
-        curLoc.x = cursorPosStartX
+      //   for (let ItemKey in curlocElData) {
+      //     let itemEL: IElement = curlocElData[ItemKey]
+      //     // 计算鼠标光标的高度
+      //     if (
+      //       !!itemEL &&
+      //       Object.keys(itemEL).length > 0 &&
+      //       itemEL.metrics?.height! > 0 &&
+      //       (!itemEL.type || itemEL.type != ElementType.TABLE)
+      //     ) {
+      //       console.log(6666666, itemEL)
+      //       curLoc.h = itemEL.metrics?.height! + itemEL.metrics?.ascent!
+      //       break
+      //     } else {
+      //       curLoc.h = defaultFontlineHeight! * defaultFontlineSpace!
+      //     }
+      //   }
+      curLoc.y = currentPaper!.height! * pageNumber + pageGap! * pageNumber + dataSetCurrent.renderCoordinate.endY - curLoc.h
+      curLoc.x = cursorPosStartX
+      // 存放鼠标的数据
+      this.editor.setcursorRecordData(cursorData) //
+      // 存放当前触发的页数
 
-        // 存放鼠标的数据
-        this.editor.setcursorRecordData(cursorData)
-
-        // 存放当前触发的页数
-        this.editor.setPageNo(pageNumber)
-      }
-
+      this.editor.setPageNo(pageNumber)
+      // }
       this.setCursor(curLoc)
-
       this.setCursorElement(cursorData, innerWidth)
-      console.log('点的什么：', cursorData)
       return curLoc
     } else {
       curLoc.zone = EditorZone.BODY
@@ -571,17 +584,17 @@ export class Cursor {
       elementArr = elementArr[tableInsertion].trArr[Number(payload.rowIndex)][Number(payload.colIndex)].elementList!
     }
     // 判断鼠标前元素id是否存在
-    if (payload.prevEl!.id) {
+    if (payload.prevEl && payload.prevEl!.id!) {
       prevElIndex = elementArr.findIndex((item: any) => item.id === payload.prevEl!.id)
       if (!payload.prevEl!.type) {
         cursorElement.inheritedStyle = cursorRecordData.prevEl
       }
     }
     // 判断鼠标后元素id是否存在
-    if (payload.nxetEl!.id) {
+    if (payload.nxetEl && payload.nxetEl!.id!) {
       nxetElIndex = elementArr.findIndex((item: any) => item.id === payload.nxetEl!.id)
     }
-    if (payload.prevEl!.id) {
+    if (payload.prevEl && payload.prevEl!.id!) {
       cursorElement.elementIndex = prevElIndex + 1
       //判断是否在组件内
       if (cursorRecordData.prevEl!.controlType === CONTROL_TYPE.TYPE2) {
@@ -624,7 +637,7 @@ export class Cursor {
         }
       } else if (cursorRecordData.prevEl!.value == WRAP && cursorRecordData.nxetEl!.value != WRAP) {
         // 换行符，继承后一个元素
-        if (payload.nxetEl!.id) {
+        if (payload.nxetEl && payload.nxetEl!.id) {
           let nxetElIndex = elementArr.findIndex((item: any) => item.id === payload.nxetEl!.id)
           cursorElement.elementIndex = nxetElIndex
           cursorRecordData.nxetEl! = elementArr[nxetElIndex]
@@ -660,7 +673,6 @@ export class Cursor {
         cursorElement.inheritedStyle = cursorRecordData.nxetEl!
       }
     }
-    console.log(cursorElement)
     this.editor.setCursorElement(cursorElement)
   }
   /**
@@ -686,16 +698,16 @@ export class Cursor {
       curLoc = {
         x: offsetX, //鼠标x轴位置
         y: 0, //鼠标y轴位置
-        h: 0, //鼠标高度
+        h: 20, // 光标的高度
         colsIndex: -1, //鼠标放置在表格的列线上
         rowsIndex: -1, //鼠标放置在表格的行线上
-        currentElement: null as IElement | null, //当前光标所在的元素
+        currentElement: {} as IElement, //当前光标所在的元素
         tableId: null as string | null | undefined, //当前表格的id
         colIndex: 0, //当前表格的列
         rowIndex: 0, //当前表格的行
-        prevEl: null as IElement | null,
-        nxetEl: null as IElement | null,
-        dataSetCurrent: null as IElement | null, //当前行
+        prevEl: {} as IElement,
+        nxetEl: {} as IElement,
+        dataSetCurrent: {} as IRowList, //当前行
       }
 
     //获取点击的本页数据
@@ -834,7 +846,7 @@ export class Cursor {
     }
     //当前行数据
     curLoc.dataSetCurrent = dataSetCurrent!
-    curLoc.y = PageHeight * dataSetCurrent.renderCoordinate.endPage + dataSetCurrent.renderCoordinate.endY - curLoc.h
+    curLoc.y = PageHeight * (dataSetCurrent.renderCoordinate.endPage - 1) + dataSetCurrent.renderCoordinate.endY - curLoc.h
     //李开浪计算鼠标坐标
     //dataSetCurrent  点击的哪一行的数据（如果点击的表格，则是表格中单元格中哪一行）
     for (let index = 0; index < dataSetCurrent!.elementList!.length; index++) {
@@ -881,6 +893,7 @@ export class Cursor {
         break
       }
     }
+    // console.log(curLoc);
     return curLoc
   }
 }

@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 10:01:51
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-27 15:12:06
+ * @LastEditTime: 2025-03-28 10:25:53
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\CanvasEvent.ts
  * @Description: Canvas画布事件监听器
  */
@@ -100,11 +100,11 @@ export class CanvasEvent {
   public ParentNodemousemove(evt: MouseEvent) {
     if (this.isMouseDownState) {
       //鼠标按下监听在最底部或者最顶部时滚动
-      if (this.getContainerParentNodeRolling.scrollTop + this.getContainerParentNodeRolling.clientHeight < evt.layerY + 40) {
+      if (this.getContainerParentNodeRolling.scrollTop + this.getContainerParentNodeRolling.clientHeight < evt.layerY + 100) {
         this.getContainerParentNodeRolling.scrollBy(0, 30)
       } else if (
         this.getContainerParentNodeRolling.scrollTop != 0 &&
-        evt.layerY < this.getContainerParentNodeRolling.scrollTop + 40
+        evt.layerY < this.getContainerParentNodeRolling.scrollTop + 100
       ) {
         this.getContainerParentNodeRolling.scrollBy(0, -30)
       }
