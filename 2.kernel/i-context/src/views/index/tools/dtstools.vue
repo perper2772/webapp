@@ -13,8 +13,6 @@
 
 <script setup>
   import { reactive, ref, onMounted, getCurrentInstance } from 'vue'
-  import toolBox from '@/views/dts/components/dtstools/toolBox.vue'
-  import toolBox2 from '@/views/dts/components/dtstools/toolBox2.vue'
   const { proxy } = getCurrentInstance()
   const emits = defineEmits(['update:modelValue', 'update:inputlabel', 'getTemplate'])
   const state = reactive({
