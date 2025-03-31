@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-28 15:51:05
+ * @LastEditTime: 2025-03-31 14:09:07
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -890,7 +890,7 @@ export class Cursor {
             curLoc.h = dataSetCurrent!.elementList![index].metrics!.height! + dataSetCurrent.ascent!
             curLoc.nxetEl = dataSetCurrent.elementList![index]
             //则前一个元素为上一行最后一个元素
-            if (prevSetCurrent) {
+            if (prevSetCurrent && prevSetCurrent.elementList) {
               curLoc.prevEl = prevSetCurrent.elementList![prevSetCurrent.elementList!.length - 1]
             }
           } else {
