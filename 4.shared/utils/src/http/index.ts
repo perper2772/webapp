@@ -135,9 +135,9 @@ export class baseHttp {
 
   private processGatewayUrl(url: string, config: AxiosRequestConfig<any>) {
     if (gateway != undefined) {
-      if (url?.includes('/api/hos-emr')) {
+      if (url?.includes('/api/hos-emr') || url?.includes('/hos-emr')) {
         url = hos_emr + url
-      } else if (url?.includes('/api/his-basis')) {
+      } else if (url?.includes('/api/hit-basis') || url?.includes('/hit-basis')) {
         url = hit_basis + url
       }
       if (project_env != undefined && project_env != '') {

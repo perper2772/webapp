@@ -103,7 +103,7 @@
       }
     }
 
-    proxy.$http.requestJSON(props.type,  url, props.params).then((res) => {
+    proxy.$http.requestJSON(props.type, url, props.params).then((res) => {
       if (res.data) {
         state.options = Array.isArray(res.data) ? res.data : res.data.records
 

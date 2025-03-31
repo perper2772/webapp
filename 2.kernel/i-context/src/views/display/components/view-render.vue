@@ -41,6 +41,7 @@
             @unmount="handleUnmount"
             @error="handleError"
             :data="state.microData"
+            @datachange="handleDataChange"
           ></micro-app>
         </template>
 
@@ -50,6 +51,7 @@
         </template>
       </div>
     </template>
+    <boxDialogue v-model="state.boxVisbile" />
   </div>
 </template>
 <script setup>
@@ -73,6 +75,7 @@
   import { useRoute, useRouter } from 'vue-router'
   import { routeJump } from '../../../router'
   import { computedLayout } from '../computedLayout.js'
+  import boxDialogue from './boxDialogue.vue'
 
   //根据路由获取 keep-alive
   const route = useRoute()
@@ -112,6 +115,7 @@
       dict: [],
       BASEURL: window.APP_GLOBAL.CONFIG.BASE_URL,
     },
+    boxVisbile: false,
   })
 
   watch(
@@ -144,6 +148,7 @@
 
   function renderComponent() {
     state.path = state.data.modPath
+    console.log(`打开应用`, state.data.appCode, state.path)
     state.form = {}
     //基础应用
     if (!state.data.appCode || state.data.appCode.indexOf('kernel--') != '-1') {
@@ -229,6 +234,10 @@
     if (data.type === 'ROUTEJUMP') {
       routeJump(data.value, data.query)
     }
+
+    if (data.type === 'BOX') {
+      // state.boxVisbile = true
+    }
   }
 
   const handleUnmount = function () {
@@ -246,6 +255,10 @@
   const handleError = function (err) {
     console.log(`handleError->err`, err)
     ElMessage.warning(`加载子应用${state.data.appCode}失败，请检查${state.data.appCode}服务是否启动！！！`)
+  }
+
+  const handleDataChange = () => {
+    console.log(`output->handleDataChange`)
   }
 
   renderComponent()
