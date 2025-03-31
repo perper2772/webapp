@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-28 16:02:24
+ * @LastEditors: actor
+ * @LastEditTime: 2025-03-31 14:53:07
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -308,7 +308,7 @@ export class ComputeRowList {
     // 检查前一个元素和当前元素的值，以确定是否需要调整占位符宽度
     if (preceding && element.value == CONTROL_SYMBOL.CONTROL_TYPE_2[1] && preceding.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0]) {
       // 如果当前元素的度量信息中包含宽度和占位符宽度，且占位符宽度小于实际宽度，则返回占位符宽度
-      if (element.metrics) {
+      if (element.metrics && element.metrics!.defaultWidth) {
         return element.metrics!.defaultWidth
       }
     } else if (
@@ -317,7 +317,7 @@ export class ComputeRowList {
       preceding.value != CONTROL_SYMBOL.CONTROL_TYPE_1[0]
     ) {
       // 如果当前元素的度量信息中包含宽度和占位符宽度，且占位符宽度小于实际宽度，则返回占位符宽度
-      if (element.metrics) {
+      if (element.metrics && element.metrics!.defaultWidth) {
         return element.metrics!.defaultWidth
       }
     } else if (
@@ -325,7 +325,7 @@ export class ComputeRowList {
       (preceding.value === CONTROL_SYMBOL.CONTROL_TYPE_1[0] || preceding.value === CONTROL_SYMBOL.CONTROL_TYPE_2[0])
     ) {
       // 如果前一个元素是控制符号，而当前元素是与其相关的控制符号，则根据当前元素的度量信息和默认值来计算宽度
-      if (element.metrics) {
+      if (element.metrics && element.metrics!.defaultWidth) {
         // 初始化默认值字符串和渲染宽度，并获取度量信息
         let defaultValue: string = !!element.defaultValue ? element.defaultValue! : element.placeholder!,
           renderWidth: any = element.metrics.defaultWidth,
@@ -341,8 +341,7 @@ export class ComputeRowList {
         // 返回计算出的总宽度
         return renderWidth
       }
-    } else {
-      return width
     }
+    return width
   }
 }

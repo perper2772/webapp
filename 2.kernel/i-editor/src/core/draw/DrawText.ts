@@ -3,12 +3,12 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-25 16:12:31
+ * @LastEditTime: 2025-03-31 14:04:15
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawText.ts
  * @Description: 绘制文字信息
  */
 import Editor from '../Editor'
-import { CONTROL_SYMBOL } from '../../dataset/constant/Common'
+import { CONTROL_SYMBOL, WRAP } from '../../dataset/constant/Common'
 
 export class DrawText {
   private editor: Editor
@@ -84,6 +84,8 @@ export class DrawText {
       if (item.super) {
         ctx.fillText(item.value, renderWidth, renderHeight - prevValue.metrics.height / 2)
       }
+    } else if (item.value == WRAP) {
+      ctx.fillText('↵', renderWidth, renderHeight)
     } else {
       ctx.fillText(item.value, renderWidth, renderHeight)
     }
