@@ -22,7 +22,7 @@ APP_GLOBAL.CONFIG = {
   ORG_CODE: 'X00000000000000',
   ORG_NAME: '四川大学华西医院',
   APP_LOGO: './image/logo/kzdz.png',
-  APP_NAME: '医院信息管理系统',
+  APP_NAME: '处方服务流转平台',
   APP_NAME_EN: 'Hospital Information System',
   APP_NAME_ICON: './image/logo/from_title.png',
   AVATAR: './image/avatar/Avatar_02.gif',
@@ -37,7 +37,7 @@ APP_GLOBAL.CONFIG = {
 }
 
 //登录页轮播图,后期做配置
-APP_GLOBAL.CAROUSEL = [{ fit: 'fill', url: './image/carousel/loginBanner.png' }]
+APP_GLOBAL.CAROUSEL = [{ fit: 'fill', url: './image/carousel/epc.png' }]
 
 APP_GLOBAL.APP_LOGIN_ICON = {
   userIcon: './image/icon/user.png',
@@ -84,15 +84,13 @@ APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
   'basis--i-context': 'http://localhost:3080',
   'demo--i-test': 'http://localhost:3081',
-  'i-epc': 'http://192.168.124.4:3089',
-  'i-workflow': 'http://192.168.124.4:3098',
-  'i-mdp': 'http://192.168.124.4:3077',
+  'i-epc': 'http://192.168.124.5:3089',
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {
   'basis--i-context': 'http://localhost:4004',
   'demo--i-test': 'http://localhost:4005',
-  'i-epc': 'http://192.168.110.90/dev/webapp/i-his-epc',
+  'i-epc': 'http://192.168.124.101:7001/epc/',
 }
 //注册全局方法
 APP_GLOBAL.FUNC = {}
