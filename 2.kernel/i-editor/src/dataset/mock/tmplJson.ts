@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-03-28 15:10:28
+ * @LastEditTime: 2025-03-31 15:04:38
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -300,7 +300,7 @@ const elementList = {
             colIndex: '1',
             borderType: 'solid',
             // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
-            elementList: [{ value: '\n', fontSize: 14, color: '#ac1919' }],
+            elementList: [{ value: '\n' }],
           },
           {
             borderType: 'solid',
@@ -326,7 +326,7 @@ const elementList = {
             colIndex: '1',
             borderType: 'solid',
             // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
-            elementList: [{ value: '\n', fontSize: 14, color: '#ac1919' }],
+            elementList: [{ value: '\n' }],
           },
           {
             borderType: 'solid',
@@ -352,7 +352,7 @@ const elementList = {
             colIndex: '1',
             borderType: 'solid',
             // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
-            elementList: [{ value: '\n', fontSize: 14, color: '#ac1919' }],
+            elementList: [{ value: '\n' }],
           },
           {
             borderType: 'solid',
@@ -475,6 +475,7 @@ const elementList = {
               { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
               { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
               { value: '表格的测试文字', fontSize: 12, fontFamily: '黑体' },
+              { value: '\n' },
             ],
           },
           {
@@ -482,19 +483,19 @@ const elementList = {
             borderPosition: '',
             colIndex: '2',
             merged: '0,0',
-            elementList: [{ value: '已合并' }],
+            elementList: [{ value: '已合并' }, { value: '\n' }],
           },
           {
             borderType: 'solid',
             borderPosition: '',
             colIndex: '3',
-            elementList: [{ value: '表格的测试文字' }],
+            elementList: [{ value: '表格的测试文字' }, { value: '\n' }],
           },
           {
             borderType: 'solid',
             borderPosition: '',
             colIndex: '4',
-            elementList: [{ value: '表格的测试文字' }],
+            elementList: [{ value: '表格的测试文字' }, { value: '\n' }],
           },
         ],
         [
@@ -503,26 +504,26 @@ const elementList = {
             borderPosition: '',
             colIndex: '1',
             merged: '0,0',
-            elementList: [{ value: '已合并' }],
+            elementList: [{ value: '已合并' }, { value: '\n' }],
           },
           {
             borderType: 'solid',
             borderPosition: '',
             colIndex: '2',
             merged: '0,0',
-            elementList: [{ value: '已合并' }],
+            elementList: [{ value: '已合并' }, { value: '\n' }],
           },
           {
             colIndex: '3',
             borderType: 'solid',
             borderPosition: '',
-            elementList: [{ value: '表格的测试文字2' }],
+            elementList: [{ value: '表格的测试文字2' }, { value: '\n' }],
           },
           {
             colIndex: '4',
             borderType: 'solid',
             borderPosition: '',
-            elementList: [{ value: '表格的测试文字2' }],
+            elementList: [{ value: '表格的测试文字2' }, { value: '\n' }],
           },
         ],
         [
@@ -531,26 +532,26 @@ const elementList = {
             borderPosition: '',
             colIndex: '1',
             merged: '0,0',
-            elementList: [{ value: '已合并' }],
+            elementList: [{ value: '已合并' }, { value: '\n' }],
           },
           {
             borderType: 'solid',
             borderPosition: '',
             colIndex: '2',
             merged: '0,0',
-            elementList: [{ value: '已合并' }],
+            elementList: [{ value: '已合并' }, { value: '\n' }],
           },
           {
             borderType: 'solid',
             borderPosition: '',
             colIndex: '3',
-            elementList: [{ value: '表格的测试文字3' }],
+            elementList: [{ value: '表格的测试文字3' }, { value: '\n' }],
           },
           {
             borderType: 'solid',
             borderPosition: '',
             colIndex: '4',
-            elementList: [{ value: '表格的测试文字3' }],
+            elementList: [{ value: '表格的测试文字3' }, { value: '\n' }],
           },
         ],
         [
@@ -558,25 +559,25 @@ const elementList = {
             borderType: 'solid',
             borderPosition: '',
             colIndex: '1',
-            elementList: [{ value: '表格的测试文字4' }],
+            elementList: [{ value: '表格的测试文字4' }, { value: '\n' }],
           },
           {
             borderType: 'solid',
             borderPosition: '',
             colIndex: '2',
-            elementList: [{ value: 'qwrqwrwv啊沙发沙发沙发上分隔符v但是v吧333' }],
+            elementList: [{ value: 'qwrqwrwv啊沙发沙发沙发上分隔符v但是v吧333' }, { value: '\n' }],
           },
           {
             borderType: 'solid',
             borderPosition: '',
             colIndex: '3',
-            elementList: [{ value: '表格的测试文字4' }],
+            elementList: [{ value: '表格的测试文字4' }, { value: '\n' }],
           },
           {
             borderType: 'solid',
             borderPosition: '',
             colIndex: '4',
-            elementList: [{ value: '表格的测试文字4' }],
+            elementList: [{ value: '表格的测试文字4' }, { value: '\n' }],
           },
         ],
       ],
@@ -761,6 +762,7 @@ const elementList = {
       value:
         '1. 患者基本信息：包括姓名、性别、出生日期、身份证号、联系方式等。\n2. 诊疗信息：包括病史、症状、体格检查、诊断、治疗方案、用药情况、手术记录等。\n3. 医嘱信息：医生的医嘱内容，如药物用法、饮食指导等。\n4. 检验检查结果：包括各类实验室检验报告、影像学检查报告等。\n5. 医学影像资料：如X光、CT、MRI等影像资料，通常以数字化形式存储。\n6. 住院信息：住院日期、手术日期及详细信息。\n7. 医嘱执行与响应：包括药品发放记录、治疗过程记录等。\n8. 随访与健康宣教：包括出院后的随访计划、健康宣教资料等。\n    电子病历是医疗信息化的一种表现形式，其内容包括了患者的所有医疗相关信息。这些信息被数字化后存储在数据库中，方便医生查询和调用，从而提高医疗效率和质量。电子病历不仅包括了患者的静态基本信息，更重要的是包含了患者的动态诊疗信息，如病情发展、治疗过程和效果等。此外，电子病历还具备查询统计功能，能够帮助医疗机构进行医疗质量评估和流行病学调查等。电子病历的规范化管理和使用对医疗行业的现代化有着重要的推动作用。',
     },
+    { value: '\n' },
   ],
   footer: [
     {
@@ -927,6 +929,7 @@ export const tmplJson = [
           backgroundColor: '#f1f7ff',
           underLine: true,
         },
+        { value: '\n' },
       ],
       footer: elementList.footer,
     },
@@ -1003,6 +1006,7 @@ export const tmplJson = [
           backgroundColor: '#f1f7ff',
           underLine: true,
         },
+        { value: '\n' },
       ],
       footer: elementList.footer,
     },
