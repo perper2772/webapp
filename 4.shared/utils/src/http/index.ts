@@ -130,7 +130,6 @@ export class baseHttp {
 
   public post<T = any>(url: string, data?: any, config?: AxiosRequestConfig): Promise<AxiosResponse<Result<T>>> {
     url = this.processGatewayUrl(url, config)
-    console.log(url)
     return this.instance.post(url, data, config)
   }
 
