@@ -37,7 +37,7 @@ APP_GLOBAL.CONFIG = {
 }
 
 //登录页轮播图,后期做配置
-APP_GLOBAL.CAROUSEL = [{ fit: 'fill', url: './image/carousel/epc.png' }]
+APP_GLOBAL.CAROUSEL = [{ fit: 'fill', url: './image/carousel/loginBanner.png' }]
 
 APP_GLOBAL.APP_LOGIN_ICON = {
   userIcon: './image/icon/user.png',
@@ -93,7 +93,7 @@ APP_GLOBAL.ENV.PRO = {
   'basis--i-context': 'http://localhost:4004',
   'demo--i-test': 'http://localhost:4005',
   'i-epc': 'http://192.168.110.90/dev/webapp/i-his-epc',
-  'i-epc': 'http://192.168.124.101:7000/epc-esb',
+  'i-epc': 'http://10.8.0.110:7000/epc-esb',
 }
 //注册全局方法
 APP_GLOBAL.FUNC = {}
