@@ -32,7 +32,6 @@ export class EditData {
       indexsss: number = 0,
       modifyNot: boolean = true,
       cursorElement = this.editor.getCursorElement()
-    console.log(99999999999955555555555)
     // 遍历数组，查找是否有相同数据
     for (let index = 0; index < elementArr.length; index++) {
       if (elementArr[index].controlId === payload.controlId) {
@@ -364,6 +363,7 @@ export class EditData {
     }
     //sightcing   是否渲染
     if (sightcing) {
+      this.editor.setPageNo(tableInsertion!.DrawHeight[0].startCurrentPage)
       // editorTableLine.style.display = 'none'
       // 开始渲染
       editor.render({

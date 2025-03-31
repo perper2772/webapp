@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-03-25 16:16:20
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-03-31 17:25:48
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawBody.ts
  * @Description: 绘制信息
  */
@@ -152,11 +152,16 @@ export class DrawBody {
     // 初始化行列表的绘制高度
     rowList.DrawHeight = []
     rowList.rows.forEach(() => {
-      rowList.DrawHeight.push({ currentPage: 0, renderHeight: 0 })
+      rowList.DrawHeight.push({ currentPage: 0, startCurrentPage: 0, startRenderHeight: 0, renderHeight: 0 })
     })
 
     // 打印Canvas上下文列表，用于调试目的
     for (let a = 0; a < tableData.length; a++) {
+      // 保存当前行的绘制页数
+      rowList.DrawHeight[a].startCurrentPage = a == 0 ? page : rowList.DrawHeight[a - 1].currentPage
+      //保存当前行的起始高度
+      rowList.DrawHeight[a].startRenderHeight = a == 0 ? height : rowList.DrawHeight[a - 1].renderHeight
+      // 保存当前行的绘制页数
       page = a == 0 ? page : rowList.DrawHeight[a - 1].currentPage //上一行结束的页数   第一页时 为初始化的页码
       height = a == 0 ? height : rowList.DrawHeight[a - 1].renderHeight //上一行结束的高度  第一页时 为初始化的高度
       for (let b = 0; b < tableData[a].length; b++) {
