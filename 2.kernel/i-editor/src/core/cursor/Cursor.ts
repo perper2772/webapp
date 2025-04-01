@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-31 14:09:07
+ * @LastEditTime: 2025-04-01 14:28:16
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -713,6 +713,8 @@ export class Cursor {
         prevEl: {} as IElement,
         nxetEl: {} as IElement,
         dataSetCurrent: {} as IRowList, //当前行
+        // prevSetCurrent: {} as IRowList, //上一行
+        // nxetSetCurrent: {} as IRowList, //下一行
       }
 
     //获取点击的本页数据
@@ -731,7 +733,13 @@ export class Cursor {
           ...element,
           rowI,
         })
-      } else if (element.renderCoordinate.startPage > page) {
+      } else if (rowI != 0 && rowList.length > rowI + 2 && rowList[rowI + 1].renderCoordinate.endPage >= page) {
+        // 上一页最后一条数据
+        prevSetCurrent = element
+      }
+      if (element.renderCoordinate.startPage > page) {
+        //下一页第一条数据
+        nxetSetCurrent = element
         break
       }
     }
@@ -757,13 +765,26 @@ export class Cursor {
           pageData[key].renderCoordinate.endPage > page
         ) {
           dataSetCurrent = pageData[key]
-          prevSetCurrent = pageData[Number(key) - 1]
+          if (pageData.length > Number(key) + 2) {
+            //当前元素不是本页最后一行
+            //设置下一行
+            nxetSetCurrent = pageData[Number(key) + 1]
+          }
+          if (Number(key) > 0) {
+            //当前元素不是本页第一行
+            //设置前一行
+            prevSetCurrent = pageData[Number(key) - 1]
+          }
           break
         }
       }
     }
     // 判断是否在表格内
     if (dataSetCurrent.elementList![0].type == ElementType.TABLE) {
+      //如果当前是表格，则设置前一行，后一行为默认为空
+      prevSetCurrent = {}
+      nxetSetCurrent = {}
+
       // 筛选表格内容
       let tableElement = dataSetCurrent.elementList![0]
       curLoc.tableId = dataSetCurrent.elementList![0].id //点击区域是表格，设置点击表格id
@@ -841,7 +862,12 @@ export class Cursor {
               ...tdElement,
               rowI: tdRowI,
             }
-            prevSetCurrent = tableElement.trArr[curLoc.rowIndex][curLoc.colIndex].rowList[Number(tdRowI) - 1]
+            if (tdRowI > 0) {
+              prevSetCurrent = tableElement.trArr[curLoc.rowIndex][curLoc.colIndex].rowList[Number(tdRowI) - 1]
+            }
+            if (tdRowI < tableElement.trArr[curLoc.rowIndex][curLoc.colIndex].rowList.length - 1) {
+              nxetSetCurrent = tableElement.trArr[curLoc.rowIndex][curLoc.colIndex].rowList[Number(tdRowI) + 1]
+            }
             break
           }
         }
@@ -849,8 +875,9 @@ export class Cursor {
     }
     //当前行数据
     curLoc.dataSetCurrent = dataSetCurrent!
+    // curLoc.prevSetCurrent = prevSetCurrent!
+    // curLoc.nxetSetCurrent = nxetSetCurrent!
     curLoc.y = PageHeight * (dataSetCurrent.renderCoordinate.endPage - 1) + dataSetCurrent.renderCoordinate.endY - curLoc.h
-    //李开浪计算鼠标坐标
     //dataSetCurrent  点击的哪一行的数据（如果点击的表格，则是表格中单元格中哪一行）
     for (let index = 0; index < dataSetCurrent!.elementList!.length; index++) {
       if (x > curLoc.x + dataSetCurrent.elementList![index]!.metrics!.width) {
@@ -866,9 +893,15 @@ export class Cursor {
               curLoc.prevEl = dataSetCurrent.elementList![index - 1]
             } else {
               curLoc.h = dataSetCurrent.elementList![index].metrics!.height! + dataSetCurrent.ascent!
+              if (Object.keys(prevSetCurrent).length > 0 && prevSetCurrent.elementList!.length > 0) {
+                curLoc.prevEl = prevSetCurrent.elementList![prevSetCurrent.elementList!.length - 1]
+              }
             }
           } else {
             curLoc.prevEl = dataSetCurrent.elementList![index]
+            if (Object.keys(nxetSetCurrent).length > 0 && nxetSetCurrent.elementList!.length > 0) {
+              curLoc.nxetEl = nxetSetCurrent.elementList![0]
+            }
             curLoc.h = dataSetCurrent.elementList![index].metrics!.height! + dataSetCurrent.ascent!
           }
         }
@@ -881,6 +914,9 @@ export class Cursor {
           if (index + 1 == dataSetCurrent.elementList!.length) {
             //当前元素为最后一个元素，则接下来的元素为空
             curLoc.prevEl = dataSetCurrent.elementList![index]
+            if (Object.keys(nxetSetCurrent).length > 0 && nxetSetCurrent.elementList!.length > 0) {
+              curLoc.nxetEl = nxetSetCurrent.elementList![0]
+            }
           } else {
             curLoc.prevEl = dataSetCurrent.elementList![index]
             curLoc.nxetEl = dataSetCurrent.elementList![index + 1]
@@ -890,8 +926,8 @@ export class Cursor {
             curLoc.h = dataSetCurrent!.elementList![index].metrics!.height! + dataSetCurrent.ascent!
             curLoc.nxetEl = dataSetCurrent.elementList![index]
             //则前一个元素为上一行最后一个元素
-            if (prevSetCurrent && prevSetCurrent.elementList) {
-              curLoc.prevEl = prevSetCurrent.elementList![prevSetCurrent.elementList!.length - 1]
+            if (Object.keys(prevSetCurrent).length > 0 && prevSetCurrent.elementList) {
+              curLoc.prevEl = prevSetCurrent.elementList![0]
             }
           } else {
             curLoc.h = dataSetCurrent!.elementList![index - 1].metrics!.height! + dataSetCurrent.ascent!
