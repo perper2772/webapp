@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-03-27 13:57:58
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-04-01 16:22:46
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeMouseSelection.ts
  * @Description: 计算鼠标选区的内容
  */
@@ -22,15 +22,15 @@ export class ComputeMouseSelection {
    * 计算鼠标移动选区的元素
    */
   public render(payload: any): any {
-    let startMouseData: IMouseDowanStartData = this.editor.getMouseDowanStartData(),
-      endMouseData: IMouseDowanStartData = payload,
-      elementList: IElementList = this.editor.getElementList(),
-      zone: string = this.editor.getEditorZone(),
-      curZoneElmentList = elementList[zone].elementList,
-      cursorRecordData: ICursorRecordData = this.editor.getcursorRecordData(),
+    let startMouseData: IMouseDowanStartData = this.editor.getMouseDowanStartData(), // 鼠标按下的x，y轴位置
+      endMouseData: IMouseDowanStartData = payload, // 鼠标按下的x，y轴位置
+      elementList: IElementList = this.editor.getElementList(), // 获取所有元素的集合
+      zone: string = this.editor.getEditorZone(), // 获取当前编辑区域
+      curZoneElmentList = elementList[zone].elementList, // 获取当前编辑区域所有元素的集合
+      cursorRecordData: ICursorRecordData = this.editor.getcursorRecordData(), // 获取光标记录数据
       curMousePosition: any = this.editor
         .getCursor()
-        .mousePosition({ page: endMouseData.page, x: endMouseData.loc.x, y: endMouseData.loc.y }),
+        .mousePosition({ page: endMouseData.page, x: endMouseData.loc.x, y: endMouseData.loc.y }), // 获取鼠标移动选区的元素
       currentElement = curMousePosition.currentElement,
       // curRowCoordinate: any = curMousePosition.dataSetCurrent.renderCoordinate,
       endElId: string = !!currentElement && currentElement!.id! ? currentElement!.id! : '',
@@ -40,30 +40,58 @@ export class ComputeMouseSelection {
       selectionELidArr: string[] = !!this && !!this.editor ? this.editor.getSelectionELidArr() : []
 
     console.log(44, curMousePosition, cursorRecordData, selectionELidArr)
+    if (cursorRecordData!.prevEl!.id == curMousePosition.prevEl.id) return
+    if (cursorRecordData.tableId) {
+      let tableIndex = curZoneElmentList.findIndex((item: any) => item.id == cursorRecordData.tableId)
+      if (cursorRecordData.colIndex == curMousePosition.colIndex && cursorRecordData.rowIndex == curMousePosition.rowIndex) {
+        if (deltaY > 0) {
+          // 判断鼠标向下移动的时候，有没有超过当前鼠标位置的整行高度
+          startElId = deltaY > curMousePosition.h || deltaX > 0 ? cursorRecordData.nxetEl?.id! : cursorRecordData.prevEl?.id!
+        } else {
+          // 判断鼠标向上移动的时候，有没有超过当前鼠标位置的整行高度
+          startElId = deltaY < curMousePosition.h || deltaX < 0 ? cursorRecordData.prevEl?.id! : cursorRecordData.nxetEl?.id!
+        }
+        if (!startElId || !endElId) return
 
-    // 如果鼠标按下不是在表格元素类， 鼠标按下移动经过表格的时候，不清除鼠标经过选中的元素，超过整个表格选中整个表格
-    if (!!curMousePosition.tableId && !!selectionELidArr.length && !cursorRecordData.tableId) return
+        // 表格的元素集合
+        curZoneElmentList =
+          curZoneElmentList[tableIndex].trArr[cursorRecordData!.rowIndex!][cursorRecordData.colIndex!].elementList
 
-    // 计算移动差值
-    // 水平移动‌：deltaX > 0 向右），deltaX < 0 向左）
-    // ‌垂直移动‌：deltaY > 0 向下），deltaY < 0 向上）
-    if (deltaY > 0) {
-      // 判断鼠标向下移动的时候，有没有超过当前鼠标位置的整行高度
-      startElId = deltaY > curMousePosition.h || deltaX > 0 ? cursorRecordData.nxetEl?.id! : cursorRecordData.prevEl?.id!
+        // 保存鼠标经过的元素的id
+        this.editor.setSelectionELidArr(this.findElementsBetweenIds(curZoneElmentList, startElId, endElId))
+
+        // 开始渲染
+        this.editor.render({
+          isSetCursor: true,
+          isDrawSelection: true,
+        })
+      } else {
+      }
     } else {
-      // 判断鼠标向上移动的时候，有没有超过当前鼠标位置的整行高度
-      startElId = deltaY < curMousePosition.h || deltaX < 0 ? cursorRecordData.prevEl?.id! : cursorRecordData.nxetEl?.id!
+      // 如果鼠标按下不是在表格元素类， 鼠标按下移动经过表格的时候，不清除鼠标经过选中的元素，超过整个表格选中整个表格
+      if (!!curMousePosition.tableId && !!selectionELidArr.length && !cursorRecordData.tableId) return
+
+      // 计算移动差值
+      // 水平移动‌：deltaX > 0 向右），deltaX < 0 向左）
+      // ‌垂直移动‌：deltaY > 0 向下），deltaY < 0 向上）
+      if (deltaY > 0) {
+        // 判断鼠标向下移动的时候，有没有超过当前鼠标位置的整行高度
+        startElId = deltaY > curMousePosition.h || deltaX > 0 ? cursorRecordData.nxetEl?.id! : cursorRecordData.prevEl?.id!
+      } else {
+        // 判断鼠标向上移动的时候，有没有超过当前鼠标位置的整行高度
+        startElId = deltaY < curMousePosition.h || deltaX < 0 ? cursorRecordData.prevEl?.id! : cursorRecordData.nxetEl?.id!
+      }
+      if (!startElId || !endElId) return
+
+      // 保存鼠标经过的元素的id
+      this.editor.setSelectionELidArr(this.findElementsBetweenIds(curZoneElmentList, startElId, endElId))
+
+      // 开始渲染
+      this.editor.render({
+        isSetCursor: true,
+        isDrawSelection: true,
+      })
     }
-    if (!startElId || !endElId) return
-
-    // 保存鼠标经过的元素的id
-    this.editor.setSelectionELidArr(this.findElementsBetweenIds(curZoneElmentList, startElId, endElId))
-
-    // 开始渲染
-    this.editor.render({
-      isSetCursor: true,
-      isDrawSelection: true,
-    })
   }
 
   /**

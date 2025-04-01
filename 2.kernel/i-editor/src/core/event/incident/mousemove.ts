@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-18 10:50:50
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-28 16:35:16
+ * @LastEditTime: 2025-04-01 15:08:01
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\mousemove.ts
  * @Description: 处理鼠标移动事件
  */
@@ -31,20 +31,17 @@ export function mousemove(evt: MouseEvent, host: CanvasEvent) {
   } else {
     // ------ 鼠标移动判断在不在表格上
     let currentElement = editor.getCursor().mousePosition({ page, x: loc.x, y: loc.y })
+    host.setSelectTableLine(currentElement)
     // 判断鼠标是否在表格的竖线上
     if (currentElement.colsIndex != -1) {
-      host.setSelectTableLine(currentElement)
       ;(evt.target as HTMLCanvasElement).style.cursor = 'col-resize'
     } else if (currentElement.rowsIndex == -1) {
-      host.setSelectTableLine(currentElement)
       ;(evt.target as HTMLCanvasElement).style.cursor = 'text'
     }
     // 判断鼠标是否在表格的横线上
     if (currentElement.rowsIndex != -1) {
-      host.setSelectTableLine(currentElement)
       ;(evt.target as HTMLCanvasElement).style.cursor = 'row-resize'
     } else if (currentElement.colsIndex == -1) {
-      host.setSelectTableLine(currentElement)
       ;(evt.target as HTMLCanvasElement).style.cursor = 'text'
     }
 
