@@ -26,7 +26,6 @@ export class DrawSelection {
    * @param rowList 行的数据
    */
   public render(flag: any) {
-    console.log(9999, flag)
     // 初始化数据
     let { ctx, renderWidth, renderHeight, item, rowList, cellTable } = flag,
       selectionCorlor = 'rgba(0, 217, 255, 0.5)'

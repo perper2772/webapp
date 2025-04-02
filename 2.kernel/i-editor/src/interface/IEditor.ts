@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-03-18 11:37:57
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-04-02 14:24:32
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IEditor.ts
  * @Description: editor 相关的配置约束
  */
@@ -52,9 +52,17 @@ export interface IEditorConfig extends IEditorOption {
 }
 
 export interface ICursorRecordData {
+  x?: number
+  y?: number
+  h?: number
+  page?: number
+  colsIndex?: number
+  rowsIndex?: number
+  currentElement?: IElement
+  dataSetCurrent?: IElement
   prevEl?: IElement // 光标前元素
   nxetEl?: IElement // 光标后元素
-  tableId?: string // 光标触发的那一个表格id
+  tableId?: string | null // 光标触发的那一个表格id
   colIndex?: string | number // 光标触发的表格的列数索引(tr中td的索引)
   rowIndex?: string | number // 光标触发的表格的行数索引(tr的索引)
 }

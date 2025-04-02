@@ -3,11 +3,11 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-02 10:15:12
+ * @LastEditTime: 2025-04-02 17:18:09
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeMouseSelection.ts
  * @Description: 计算鼠标选区的内容
  */
-import { ICursorRecordData, IMouseDowanStartData } from '../../interface/IEditor'
+import { IMouseDowanStartData, ICursorRecordData } from '../../interface/IEditor'
 import { IElementList } from '../../interface/IElementList'
 import Editor from '../Editor'
 
@@ -28,7 +28,7 @@ export class ComputeMouseSelection {
       zone: string = this.editor.getEditorZone(), // 获取当前编辑区域
       curZoneElmentList = elementList[zone].elementList, // 获取当前编辑区域所有元素的集合
       cursorRecordData: ICursorRecordData = this.editor.getcursorRecordData(), // 获取光标记录数据
-      curMousePosition: any = this.editor
+      curMousePosition: ICursorRecordData = this.editor
         .getCursor()
         .mousePosition({ page: endMouseData.page, x: endMouseData.loc.x, y: endMouseData.loc.y }), // 获取鼠标移动选区的元素
       currentElement = curMousePosition.currentElement,
@@ -39,17 +39,17 @@ export class ComputeMouseSelection {
       deltaY: number = endMouseData.loc.y - startMouseData.loc.y,
       selectionELidArr: string[] = !!this && !!this.editor ? this.editor.getSelectionELidArr() : []
 
-    console.log(44, curMousePosition, cursorRecordData, selectionELidArr)
-    if (cursorRecordData!.prevEl!.id == curMousePosition.prevEl.id) return
+    this.editor.setTableSelection({})
+    if (Object.keys(cursorRecordData!.prevEl!).length > 0 && cursorRecordData!.prevEl!.id == curMousePosition.prevEl!.id) return
     if (cursorRecordData.tableId) {
       let tableIndex = curZoneElmentList.findIndex((item: any) => item.id == cursorRecordData.tableId)
       if (cursorRecordData.colIndex == curMousePosition.colIndex && cursorRecordData.rowIndex == curMousePosition.rowIndex) {
         if (deltaY > 0) {
           // 判断鼠标向下移动的时候，有没有超过当前鼠标位置的整行高度
-          startElId = deltaY > curMousePosition.h || deltaX > 0 ? cursorRecordData.nxetEl?.id! : cursorRecordData.prevEl?.id!
+          startElId = deltaY > curMousePosition.h! || deltaX > 0 ? cursorRecordData.nxetEl?.id! : cursorRecordData.prevEl?.id!
         } else {
           // 判断鼠标向上移动的时候，有没有超过当前鼠标位置的整行高度
-          startElId = deltaY < curMousePosition.h || deltaX < 0 ? cursorRecordData.prevEl?.id! : cursorRecordData.nxetEl?.id!
+          startElId = deltaY < curMousePosition.h! || deltaX < 0 ? cursorRecordData.prevEl?.id! : cursorRecordData.nxetEl?.id!
         }
         if (!startElId || !endElId) return
 
@@ -66,6 +66,36 @@ export class ComputeMouseSelection {
           isDrawSelection: true,
         })
       } else {
+        let tableSelection = {
+          tableId: '0',
+          startEl: { colIndex: 0, rowIndex: 0 },
+          endEl: { colIndex: 0, rowIndex: 0 },
+        }
+        tableSelection.tableId = cursorRecordData.tableId
+        if (cursorRecordData.page == curMousePosition.page) {
+          // 判断行索引
+          if (cursorRecordData.rowIndex! >= curMousePosition.rowIndex!) {
+            tableSelection.startEl.rowIndex! = Number(curMousePosition.rowIndex!)
+            tableSelection.endEl.rowIndex! = Number(cursorRecordData.rowIndex!)
+          } else {
+            tableSelection.startEl.rowIndex! = Number(cursorRecordData.rowIndex!)
+            tableSelection.endEl.rowIndex! = Number(curMousePosition.rowIndex!)
+          }
+          // 判断列索引
+          if (cursorRecordData.colIndex! >= curMousePosition.colIndex!) {
+            tableSelection.startEl.colIndex! = Number(curMousePosition.colIndex!)
+            tableSelection.endEl.colIndex! = Number(cursorRecordData.colIndex!)
+          } else {
+            tableSelection.startEl.colIndex! = Number(cursorRecordData.colIndex!)
+            tableSelection.endEl.colIndex! = Number(curMousePosition.colIndex!)
+          }
+        }
+        this.editor.setTableSelection(tableSelection)
+        // 开始渲染
+        this.editor.render({
+          isSetCursor: true,
+          isDrawSelection: true,
+        })
       }
     } else {
       // 如果鼠标按下不是在表格元素类， 鼠标按下移动经过表格的时候，不清除鼠标经过选中的元素，超过整个表格选中整个表格
@@ -76,10 +106,10 @@ export class ComputeMouseSelection {
       // ‌垂直移动‌：deltaY > 0 向下），deltaY < 0 向上）
       if (deltaY > 0) {
         // 判断鼠标向下移动的时候，有没有超过当前鼠标位置的整行高度
-        startElId = deltaY > curMousePosition.h || deltaX > 0 ? cursorRecordData.nxetEl?.id! : cursorRecordData.prevEl?.id!
+        startElId = deltaY > curMousePosition.h! || deltaX > 0 ? cursorRecordData.nxetEl?.id! : cursorRecordData.prevEl?.id!
       } else {
         // 判断鼠标向上移动的时候，有没有超过当前鼠标位置的整行高度
-        startElId = deltaY < curMousePosition.h || deltaX < 0 ? cursorRecordData.prevEl?.id! : cursorRecordData.nxetEl?.id!
+        startElId = deltaY < curMousePosition.h! || deltaX < 0 ? cursorRecordData.prevEl?.id! : cursorRecordData.nxetEl?.id!
       }
       if (!startElId || !endElId) return
 

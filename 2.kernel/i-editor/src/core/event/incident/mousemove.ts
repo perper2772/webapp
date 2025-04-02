@@ -1,12 +1,13 @@
 /*
  * @Date: 2024-12-18 10:50:50
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-01 15:08:01
+ * @LastEditTime: 2025-04-02 14:14:58
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\mousemove.ts
  * @Description: 处理鼠标移动事件
  */
 import { EditorZone } from '../../../dataset/enum/Editor'
 import { CanvasEvent } from '../CanvasEvent'
+import { ICursorRecordData } from '../../../interface/IEditor'
 /**
  * 处理鼠标移动事件
  *
@@ -30,7 +31,7 @@ export function mousemove(evt: MouseEvent, host: CanvasEvent) {
     editor.getComputeMouseSelection().render({ page, loc })
   } else {
     // ------ 鼠标移动判断在不在表格上
-    let currentElement = editor.getCursor().mousePosition({ page, x: loc.x, y: loc.y })
+    let currentElement: ICursorRecordData = editor.getCursor().mousePosition({ page, x: loc.x, y: loc.y })
     host.setSelectTableLine(currentElement)
     // 判断鼠标是否在表格的竖线上
     if (currentElement.colsIndex != -1) {

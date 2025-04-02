@@ -1,6 +1,7 @@
 import Editor from '../Editor'
 import { ElementType } from '../../dataset/enum/ElementType'
 import { DrawSelection } from './DrawSelection'
+import { log } from 'console'
 
 export class TableDraw {
   private editor: Editor
@@ -149,7 +150,8 @@ export class TableDraw {
         endY: 0,
         endPage: 0,
       },
-      selectionELidArr: string[] = !!this && !!this.editor ? this.editor.getSelectionELidArr() : []
+      selectionELidArr: string[] = !!this && !!this.editor ? this.editor.getSelectionELidArr() : [],
+      tableSelection: any = this.editor.getTableSelection()
 
     for (let a = 0; a < tableData.length; a++) {
       //每行的起始startX坐标,同一行startX坐标相同
@@ -290,10 +292,32 @@ export class TableDraw {
         if (selectionELidArr.includes(rowList.id)) {
           this.drawSelection.render({ ctx: startCtx, cellTable: tableData[a][b] })
         }
+
+        if (Object.keys(tableSelection).length > 0 && rowList.id == tableSelection.tableId) {
+          let start = {
+            colIndex: tableSelection.startEl.colIndex,
+            rowIndex: tableSelection.startEl.rowIndex,
+          }
+          let end = {
+            colIndex: tableSelection.endEl.colIndex,
+            rowIndex: tableSelection.endEl.rowIndex,
+          }
+          if (this.inTheRange(start, end, { rowIndex: a, colIndex: b })) {
+            this.drawSelection.render({ ctx: startCtx, cellTable: tableData[a][b] })
+          }
+        }
       }
     }
   }
-
+  public inTheRange(start: any, end: any, present: any) {
+    //  判断present当前单元格是否在start，end坐标中
+    return (
+      present.rowIndex >= start.rowIndex &&
+      present.rowIndex <= end.rowIndex &&
+      present.colIndex >= start.colIndex &&
+      present.colIndex <= end.colIndex
+    )
+  }
   /**
    * 绘制表格线条
    *

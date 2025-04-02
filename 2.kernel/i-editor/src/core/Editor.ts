@@ -3,11 +3,11 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-28 16:32:04
+ * @LastEditTime: 2025-04-02 14:38:03
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
-import { IEditorConfig, IEditorOption, ICursorRecordData, IMouseDowanStartData } from '../interface/IEditor'
+import { IEditorConfig, IEditorOption, IMouseDowanStartData, ICursorRecordData } from '../interface/IEditor'
 import { IElement, IElementList, ICursorElement } from '../interface/IElementList'
 import { IDrawOption } from '../interface/IDraw'
 
@@ -54,6 +54,7 @@ export default class Editor {
   private cursorElement: ICursorElement
   private mouseDowanStartData: IMouseDowanStartData
   private selectionELidArr: string[]
+  private tableSelection: any //表格选区数据
   private drawOption: IDrawOption
 
   private drawBody: DrawBody
@@ -101,6 +102,7 @@ export default class Editor {
     this.cursorElement = {} // 鼠标元素继承信息
     this.mouseDowanStartData = {} // 鼠标按下x，y轴的位置以及页码信息
     this.selectionELidArr = [] // 鼠标选取元素的id
+    this.tableSelection = {} // 表格选区数据
     this.drawOption = {} // 绘制的参数
 
     this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
@@ -249,7 +251,12 @@ export default class Editor {
   public getSelectionELidArr(): string[] {
     return this.selectionELidArr
   }
-
+  /**
+   * 获取当前表格的选区
+   */
+  public getTableSelection(): any {
+    return this.tableSelection
+  }
   // 当前可操作编辑的区域
   public getEditorZone(): string {
     return this.editorZone
@@ -304,10 +311,12 @@ export default class Editor {
    * @param value - 鼠标元素继承信息，类型为ICursorElement
    */
   public setCursorElement(value: ICursorElement) {
-    console.log(333333333, value)
-
     this.cursorElement = value
   }
+  public setTableSelection(value: any) {
+    this.tableSelection = value
+  }
+
   //主体容器宽度需跟随纸张宽度
   public setEdtiorParentNodeStyle() {
     let width: number = this.getSize().getWidth(),

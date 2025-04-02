@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-03-12 19:25:31
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-04-02 14:11:24
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\DeleteData.ts
  * @Description: 删除旧的元素
  */
@@ -34,7 +34,6 @@ export class DeleteData {
         !!elementListData && elementListData.length > 0 ? elementListData : elementList[editorZone].elementList!,
       cursorElement: ICursorRecordData = editor.getcursorRecordData(),
       isBreak: boolean = false,
-      cursorStagElement: ICursorRecordData = {},
       spliceIndex: number = -1,
       spliceNum: number = 0
 
@@ -147,8 +146,7 @@ export class DeleteData {
     let editor: Editor = this.editor, // 编辑器实例
       editorZone: string = editor.getEditorZone(), // 当前可操作编辑的区域
       elementList: IElementList = editor.getElementList(), // 所有canvas编辑器的配置项
-      elementArr: IElement[] = elementList[editorZone].elementList!, // 所有canvas画布元素列表
-      cursorElement: IElement[] = editor.getCursorElement() // 存放光标位置前后元素
+      elementArr: IElement[] = elementList[editorZone].elementList! // 所有canvas画布元素列表
 
     for (let i = elementArr.length - 1; i >= 0; i--) {
       if (elementArr[i].id === deleteElement.id) {
