@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-01 14:28:16
+ * @LastEditTime: 2025-04-02 10:18:14
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -328,6 +328,17 @@ export class Cursor {
         dataSetCurrent = curLocs.dataSetCurrent
         // 设置鼠标的位置
         pageNumber = dataSetCurrent.renderCoordinate.startPage - 1
+
+        //点击复选框及选择框
+        if (
+          (curLocs.currentElement.type == ElementType.CHECKBOX || curLocs.currentElement.type == ElementType.RADIO) &&
+          !CONTROL_SYMBOL.CONTROL_TYPE_1.includes(curLocs.currentElement.value as string) &&
+          !CONTROL_SYMBOL.CONTROL_TYPE_2.includes(curLocs.currentElement.value as string)
+        ) {
+          //选项勾选
+          this.editor.setPageNo(dataSetCurrent.renderCoordinate.startPage - 1)
+          this.editor.getEditData().selectEdit(curLocs.currentElement, cursorData)
+        }
         console.log('点击的什么：', curLocs)
       }
 
