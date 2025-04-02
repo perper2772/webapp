@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-02 17:18:09
+ * @LastEditTime: 2025-04-02 17:25:26
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeMouseSelection.ts
  * @Description: 计算鼠标选区的内容
  */
@@ -71,24 +71,24 @@ export class ComputeMouseSelection {
           startEl: { colIndex: 0, rowIndex: 0 },
           endEl: { colIndex: 0, rowIndex: 0 },
         }
+        console.log(2222222222, curMousePosition)
+
         tableSelection.tableId = cursorRecordData.tableId
-        if (cursorRecordData.page == curMousePosition.page) {
-          // 判断行索引
-          if (cursorRecordData.rowIndex! >= curMousePosition.rowIndex!) {
-            tableSelection.startEl.rowIndex! = Number(curMousePosition.rowIndex!)
-            tableSelection.endEl.rowIndex! = Number(cursorRecordData.rowIndex!)
-          } else {
-            tableSelection.startEl.rowIndex! = Number(cursorRecordData.rowIndex!)
-            tableSelection.endEl.rowIndex! = Number(curMousePosition.rowIndex!)
-          }
-          // 判断列索引
-          if (cursorRecordData.colIndex! >= curMousePosition.colIndex!) {
-            tableSelection.startEl.colIndex! = Number(curMousePosition.colIndex!)
-            tableSelection.endEl.colIndex! = Number(cursorRecordData.colIndex!)
-          } else {
-            tableSelection.startEl.colIndex! = Number(cursorRecordData.colIndex!)
-            tableSelection.endEl.colIndex! = Number(curMousePosition.colIndex!)
-          }
+        // 判断行索引
+        if (cursorRecordData.rowIndex! >= curMousePosition.rowIndex!) {
+          tableSelection.startEl.rowIndex! = Number(curMousePosition.rowIndex!)
+          tableSelection.endEl.rowIndex! = Number(cursorRecordData.rowIndex!)
+        } else {
+          tableSelection.startEl.rowIndex! = Number(cursorRecordData.rowIndex!)
+          tableSelection.endEl.rowIndex! = Number(curMousePosition.rowIndex!)
+        }
+        // 判断列索引
+        if (cursorRecordData.colIndex! >= curMousePosition.colIndex!) {
+          tableSelection.startEl.colIndex! = Number(curMousePosition.colIndex!)
+          tableSelection.endEl.colIndex! = Number(cursorRecordData.colIndex!)
+        } else {
+          tableSelection.startEl.colIndex! = Number(cursorRecordData.colIndex!)
+          tableSelection.endEl.colIndex! = Number(curMousePosition.colIndex!)
         }
         this.editor.setTableSelection(tableSelection)
         // 开始渲染

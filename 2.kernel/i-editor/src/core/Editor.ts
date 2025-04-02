@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-02 14:38:03
+ * @LastEditTime: 2025-04-02 17:19:39
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -252,7 +252,7 @@ export default class Editor {
     return this.selectionELidArr
   }
   /**
-   * 获取当前表格的选区
+   * 设置当前表格的选区
    */
   public getTableSelection(): any {
     return this.tableSelection
@@ -313,6 +313,7 @@ export default class Editor {
   public setCursorElement(value: ICursorElement) {
     this.cursorElement = value
   }
+  // 获取当前表格的选区
   public setTableSelection(value: any) {
     this.tableSelection = value
   }
