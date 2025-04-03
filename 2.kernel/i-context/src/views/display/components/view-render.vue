@@ -196,7 +196,20 @@
 
   const handleCreate = function () {
     //console.log(state.data.appCode+'创建了')
+  }
 
+  const handleBeforeMount = function () {
+    //console.log(state.data.appCode+'即将被渲染')
+    //初始化
+    MA_INIT_ACTION(state.microAppId)
+  }
+
+  import NProgress from 'nprogress'
+  import 'nprogress/nprogress.css'
+  let subscribeAry = []
+
+  const handleMount = function () {
+    console.log(state.data.appCode + '已经渲染完成')
     NProgress.done()
     Promise.resolve()
       .then((res) => {
@@ -213,20 +226,6 @@
         //监听来自子应用的数据
         MA_WACTH_DATA(state.microAppId, dataListener)
       })
-  }
-
-  const handleBeforeMount = function () {
-    //console.log(state.data.appCode+'即将被渲染')
-    //初始化
-    MA_INIT_ACTION(state.microAppId)
-  }
-
-  import NProgress from 'nprogress'
-  import 'nprogress/nprogress.css'
-  let subscribeAry = []
-
-  const handleMount = function () {
-    console.log(state.data.appCode + '已经渲染完成')
   }
   //监听子应用发送的数据
   const dataListener = function (data) {
