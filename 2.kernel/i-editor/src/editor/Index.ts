@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-02-28 11:06:11
+ * @LastEditTime: 2025-02-20 19:05:25
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -27,16 +27,7 @@ const setJsonToElment = (tmplData: any): any => {
 
   // 循环处理文书模板
   for (let iTmpl of data) {
-    if (!!iTmpl.json && Object.keys(iTmpl.json).length > 0) {
-      let jsonData = []
-      for (let key in iTmpl.json) {
-        jsonData.push({
-          key,
-          value: iTmpl.json[key],
-        })
-      }
-      iTmpl.json = jsonData
-
+    if (!!iTmpl.json && iTmpl.json.length > 0) {
       // 获取多模版对应的json数据
       let json: any = splitWithPlaceholdersArr({ json: JSON.parse(JSON.stringify(iTmpl.json)) }),
         elementList: IElementList = iTmpl.elementList
@@ -155,8 +146,6 @@ export default function EditorInstance(container?: HTMLElement, tmplData?: any) 
           header: initialData[0].elementList.header,
           body: {
             elementList: bodyElementList,
-            rowList: [],
-            pageElmentList: [],
           },
           footer: initialData[0].elementList.footer,
         },
@@ -167,12 +156,14 @@ export default function EditorInstance(container?: HTMLElement, tmplData?: any) 
       instData = initialData
     }
 
-    console.log('编辑器绘制的数据：', instData, '原始数据：', initialData)
+    // 清空容器
     container.innerHTML = ''
+
     // 初始化编辑器实例
+    console.log('编辑器绘制的数据：', instData, '原始数据：', initialData)
     inst = new Editor(container, instData, initialData)
+    console.log('编辑器实例:', inst)
   }
 
-  console.log('编辑器实例:', inst)
   return inst
 }

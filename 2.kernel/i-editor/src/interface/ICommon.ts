@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-14 16:45:31
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2024-12-09 16:21:15
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-03-14 16:30:01
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\ICommon.ts
  * @Description: 公共常量的配置约束
  */
@@ -13,9 +13,10 @@ export interface ILabelValue {
 }
 
 export interface IWidthHeight {
-  placeholderWidth?: number // 占位宽度(PX)
+  defaultWidth?: number // 默认宽度(PX)
   width?: number // 宽度(PX)
   height?: number // 高度(PX)
+  surplusWidth?: number // 剩余宽度(PX)
 }
 
 export interface IConstant extends IWidthHeight {

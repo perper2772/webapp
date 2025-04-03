@@ -1,8 +1,8 @@
 /*
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 10:01:51
- * @LastEditors: actor
- * @LastEditTime: 2025-01-15 16:09:34
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-03-28 16:45:21
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\CanvasEvent.ts
  * @Description: Canvas画布事件监听器
  */
@@ -20,13 +20,18 @@ import Editor from '../Editor'
 // 画布事件监听器
 export class CanvasEvent {
   private pageContainer: HTMLElement
-  private pressedState: boolean // 鼠标是否按下
+  private getContainerParentNodeRolling: HTMLElement
+  private isMouseDownState: boolean // 鼠标是否按下
+  private selectTableLine: any // 是否选择表格行列
   private isCompositing: boolean // 是否正在输入拼音
   private editor: Editor
+  private longPressTimeout: number | null = null // 用于存储长按定时器
   constructor(editor: Editor) {
     this.editor = editor
-    this.pageContainer = editor.getContainerParentNode()
-    this.pressedState = false
+    this.pageContainer = editor.getContainer()
+    this.getContainerParentNodeRolling = editor.getContainerParentNodeRolling()
+    this.isMouseDownState = false
+    this.selectTableLine = {}
     this.isCompositing = false
   }
   /**
@@ -37,25 +42,35 @@ export class CanvasEvent {
   public register() {
     this.pageContainer.addEventListener('click', this.click.bind(this)) // 点击事件
     this.pageContainer.addEventListener('mousemove', this.mousemove.bind(this)) // 鼠标移动事件
-    this.pageContainer.addEventListener('mouseout', this.mouseout.bind(this)) // 鼠标移动事件
+    this.getContainerParentNodeRolling.addEventListener('mousemove', this.ParentNodemousemove.bind(this)) // 鼠标移动事件
     this.pageContainer.addEventListener('dblclick', this.dblclick.bind(this)) // 双击事件
     this.pageContainer.addEventListener('mousedown', this.mousedown.bind(this)) // 鼠标按下
-    this.pageContainer.addEventListener('mouseout', this.mouseout.bind(this)) // 鼠标移开
     this.pageContainer.addEventListener('mouseenter', this.mouseenter.bind(this)) // 鼠标移入
+    this.pageContainer.addEventListener('mouseout', this.mouseout.bind(this)) // 鼠标移开
     this.pageContainer.addEventListener('contextmenu', this.contextmenu.bind(this)) // 右键点击
     this.pageContainer.addEventListener('mouseup', this.mouseup.bind(this)) // 右键点击
 
     // this.addEvent() //
   }
 
-  public isPressed(): boolean {
-    return this.pressedState
-  }
-
   public getEditor(): Editor {
     return this.editor
   }
-
+  // 鼠标是否被按下
+  public getMouseDownState(): boolean {
+    return this.isMouseDownState
+  }
+  // 选择表格行列状态
+  public getSelectTableLine(): any {
+    return this.selectTableLine
+  }
+  public setMouseDownState(val: boolean) {
+    this.isMouseDownState = val
+  }
+  //选择表格行列状态设置
+  public setSelectTableLine(val: any) {
+    this.selectTableLine = val
+  }
   /**
    * 设置是否正在输入拼音
    */
@@ -75,7 +90,25 @@ export class CanvasEvent {
    * @param evt MouseEvent - 鼠标事件对象
    */
   public mousemove(evt: MouseEvent) {
-    mousemove(evt, this)
+    if (this.longPressTimeout !== null) return
+    this.longPressTimeout = window.setTimeout(() => {
+      mousemove(evt, this)
+      this.longPressTimeout = null
+    }, 50) // 长按时间阈值为500ms
+  }
+  //监听滚动元素上鼠标的坐标
+  public ParentNodemousemove(evt: MouseEvent) {
+    if (this.isMouseDownState) {
+      //鼠标按下监听在最底部或者最顶部时滚动
+      if (this.getContainerParentNodeRolling.scrollTop + this.getContainerParentNodeRolling.clientHeight < evt.layerY + 100) {
+        this.getContainerParentNodeRolling.scrollBy(0, 30)
+      } else if (
+        this.getContainerParentNodeRolling.scrollTop != 0 &&
+        evt.layerY < this.getContainerParentNodeRolling.scrollTop + 100
+      ) {
+        this.getContainerParentNodeRolling.scrollBy(0, -30)
+      }
+    }
   }
   /**
    * 处理鼠标点击事件的方法
@@ -99,7 +132,7 @@ export class CanvasEvent {
    * @param evt MouseEvent - 鼠标事件对象
    */
   public mousedown(evt: MouseEvent) {
-    this.pressedState = true // 设置pressedState为true，表示鼠标已按下
+    // this.isMouseDownState = true // 设置isMouseDownState为true，表示鼠标已按下
     mousedown(evt, this)
   }
   /**
@@ -107,7 +140,21 @@ export class CanvasEvent {
    * @param evt 鼠标事件对象
    */
   public mouseup(evt: MouseEvent) {
-    this.pressedState = false // 设置pressedState为false，表示鼠标已经释放
+    // evt.preventDefault()
+    // evt.stopPropagation()
+    if (this.getMouseDownState() && (this.getSelectTableLine().rowsIndex || this.getSelectTableLine().colsIndex)) {
+      let container: HTMLElement = this.editor.getContainerParentNode(),
+        editorTableLine: any = container.querySelector('.editor-table-line')
+      editorTableLine.style.display = 'none'
+      // this.getEditor()
+      //   .getEditData()
+      //   .tableLineDeal(loc, this.getSelectTableLine(), true)
+      this.getEditor()
+        .getEditData()
+        .tableLineDeal(this.editor.getPosition().toCanvas(evt, evt.target as HTMLCanvasElement), this.getSelectTableLine(), true)
+    }
+    this.isMouseDownState = false // 设置isMouseDownState为false，表示鼠标已经释放
+    this.editor.setMouseDowanStartData({}) // 取消鼠标按下x，y轴的位置以及页码信息
     // 调用名为mouseup的函数处理进一步的逻辑
     mouseup(evt, this)
   }
@@ -127,6 +174,7 @@ export class CanvasEvent {
    */
   public mouseenter(evt: MouseEvent) {
     console.log('鼠标移入')
+    this.editor.getKeydown().addEvent()
   }
   /**
    * 鼠标移出事件处理函数
@@ -135,6 +183,7 @@ export class CanvasEvent {
    */
   public mouseout(evt: MouseEvent) {
     console.log('鼠标移出')
+    this.editor.getKeydown().removeEvent()
     mouseout(evt, this)
   }
 

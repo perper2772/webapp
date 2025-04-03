@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-13 15:40:25
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-10 14:34:45
+ * @LastEditTime: 2025-03-26 16:37:11
  * @FilePath: \webapp\2.kernel\i-editor\src\components\broadside\broadside.vue
  * @Description: 侧边编辑栏
 -->
@@ -31,6 +31,11 @@
       </el-form-item>
       <el-form-item label="描述值" v-if="props.sideConfig.data.placeholder !== undefined">
         <el-input v-model="props.sideConfig.data.placeholder" clearable />
+      </el-form-item>
+      <el-form-item label="事件属性">
+        <el-select v-model="events">
+          <el-option v-for="item in eventOptions" :key="item.value" :label="item.label" :value="item.value" />
+        </el-select>
       </el-form-item>
       <!-- <el-form-item label="默认值" v-if="props.sideConfig.data.defaultValue !== undefined">
         <el-input v-model="props.sideConfig.data.defaultValue" clearable />
@@ -150,6 +155,17 @@
       <el-button type="primary" @click="sideConfirm">确定</el-button>
       <el-button>取消</el-button>
     </div>
+    <br />
+    <div>
+      省级联动测试： <sapn @click="openModal('province')">{{ area.province.name }}</sapn
+      >&nbsp;&nbsp; <sapn @click="openModal('city')">{{ area.city.name }}</sapn
+      >&nbsp;&nbsp; <sapn @click="openModal('area')">{{ area.area.name }}</sapn
+      >&nbsp;&nbsp;
+    </div>
+    <br />
+    <div>
+      通用测试： <sapn @click="conmmOpenModal">{{ commoncs }}</sapn>
+    </div>
   </div>
   <DropDownBox
     :modelValue="state.dropDown"
@@ -189,6 +205,7 @@
   import { ElementType, editHandleType } from '../../dataset/enum/ElementType'
   import { CONTROL_TYPE } from '../../dataset/constant/Common'
   import { sideConfirmUp } from '../../core/module/popup'
+  import { eventOptions, eventModal } from '../events/common.ts'
   const DropDownBox = defineAsyncComponent(() => import('../popUpBox/DropDownBox.vue'))
   const props = defineProps({
     sideConfig: {
@@ -210,6 +227,27 @@
       code: '',
     },
   })
+
+  const events = ref<any>(null)
+  const area = ref<any>({
+    province: { name: '无', code: '' },
+    city: { name: '无', code: '' },
+    area: { name: '无', code: '' },
+  })
+
+  const openModal = (type: string) => {
+    eventModal(type, area.value).then((res: any) => {
+      area.value = res
+    })
+  }
+
+  const commoncs = ref<any>('无')
+  const conmmOpenModal = () => {
+    eventModal(events.value, {}).then((res: any) => {
+      commoncs.value = res
+    })
+  }
+
   watch(
     () => props.sideConfig.data.controlId,
     (newValue, oldValue) => {
@@ -297,7 +335,8 @@
     cursor: pointer;
   }
   .colorSelects {
-    background-image: linear-gradient(45deg, #ccc 25%, transparent 0), linear-gradient(45deg, transparent 75%, #ccc 0),
+    background-image:
+      linear-gradient(45deg, #ccc 25%, transparent 0), linear-gradient(45deg, transparent 75%, #ccc 0),
       linear-gradient(45deg, #ccc 25%, transparent 0), linear-gradient(45deg, transparent 75%, #ccc 0);
     background-position:
       0 0,

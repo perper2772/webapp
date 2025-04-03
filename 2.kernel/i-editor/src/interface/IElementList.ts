@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-01-20 10:04:52
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-03-17 10:57:38
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IElementList.ts
  * @Description: 编辑画图的数据(canvas的页面内容)
  */
@@ -64,14 +64,12 @@ export interface IElement extends IWidthHeight, IAscentAndDescent {
   type?: string // element类型
   url?: Base64Image // 图片地址、超链接地址等等
   controlType?: number // 文本框类型， 1花括号， 2中括号
+  isSelect?: boolean // 单选框 和 复选框 是否被选中（true被选中，false未选中）
 
   component?: string // 组件种类(比如有序列表，无序列表，签名图片，牙位图片...)
 
   colgroup?: IWidthHeight[] // 表格的宽度
   trArr?: any // 表格的行内容
-  columnHeights?: any
-  columnWidths?: any
-  mergedCells?: any
 
   tempIndex?: number // 文书索引号（主要来区分多个文书的数据合并到body，来区分那一块的数据是哪一个文书的）
   option?: any // 选项值
@@ -82,29 +80,37 @@ export interface IRowList extends IWidthHeight, IAscentAndDescent {
   elementList?: IElement[] // elment数据
   elementLists?: IElement[] // elment数据
   textAlign?: string // 当前行对齐方式
-  // originHeight?: number // 应用行高的原始高度
-  // descent?: number // 以字体的大小计算当前行高文本顶部到行框顶部的距离和文本底部部到行框底部的距离
-  // startOffsetX?: number // X轴开始绘制的位置(以绘制元素的基线为标准)
-  // startOffsetY?: number // Y轴开始绘制的位置(以绘制元素的基线为标准)
+  renderCoordinate?: any // 保存当前行数据的页数和y轴位置
+  rowI?: number // 行的索引
 }
 
-export interface IHeaderFooterOption extends IRowList {
+export interface IHeaderBodyFooterOption extends IRowList {
   rowList?: IRowList[] // 每一行的数据
-}
-
-export interface IBodyOption extends IRowList {
-  rowList?: IRowList[] // 每一行的数据
-  pageElmentList?: IRowList[][] // 每一页的element数据
 }
 
 export interface IElementList {
-  header?: IHeaderFooterOption // 页眉数据
-  body?: IBodyOption // 正文数据
-  footer?: IHeaderFooterOption // 页脚数据
+  header?: IHeaderBodyFooterOption // 页眉数据
+  body?: IHeaderBodyFooterOption // 正文数据
+  footer?: IHeaderBodyFooterOption // 页脚数据
   [key: string]: any
 }
 
 export interface IDrawPagePayload {
   elementList?: IElement[] // elment数据
   pageNo?: number // 绘制的页数
+}
+export interface ICursorElement {
+  inComponent?: boolean //是否组件内
+  optionsType?: number // 1:小括号 2: 大括号,0正文区域
+  inheritedStyle?: IElement //继承的样式
+  elementIndex?: number //索引
+  zoneWidth?: number //宽度
+}
+//表格单元格数据配置
+export interface ITableCell {
+  borderType?: string //边框类型
+  specialLine?: string //单元格内特殊线条
+  borderPosition?: string //边框位置如：上边框等
+  merged?: string //边框位置如：上边框等
+  elementList?: IElement[] //边框位置如：上边框等
 }

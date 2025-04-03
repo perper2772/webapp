@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-18 10:50:50
  * @LastEditors: actor
- * @LastEditTime: 2025-01-13 18:50:09
+ * @LastEditTime: 2025-03-17 15:59:55
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\mouseout.ts
  * @Description: 处理鼠标移动事件
  */
@@ -23,7 +23,7 @@ export function mouseout(evt: MouseEvent, host: CanvasEvent) {
   }
 
   //鼠标是否按下
-  if (host.isPressed()) {
+  if (host.getMouseDownState()) {
     console.log('mousemove', evt)
   }
 }

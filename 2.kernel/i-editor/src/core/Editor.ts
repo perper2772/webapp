@@ -3,60 +3,72 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-13 11:33:30
+ * @LastEditTime: 2025-04-02 17:19:39
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
-import { IEditorConfig, IEditorOption } from '../interface/IEditor'
-import { IElement, IElementList, IRowList } from '../interface/IElementList'
+import { IEditorConfig, IEditorOption, IMouseDowanStartData, ICursorRecordData } from '../interface/IEditor'
+import { IElement, IElementList, ICursorElement } from '../interface/IElementList'
 import { IDrawOption } from '../interface/IDraw'
-import { MarginLine } from './frame/MarginLine'
-import { PageNumber } from './frame/PageNumber'
-import { CanvasEvent } from './event/CanvasEvent'
-import { Keydown } from './event/Keydown'
+
 import { Size } from './frame/Size'
-import { Position } from './position/Position'
-import { Cursor } from './cursor/Cursor'
 import { ComputeElment } from './frame/ComputeElment'
 import { ComputeRowList } from './frame/ComputeRowList'
-import { ComputePageElmentList } from './frame/ComputePageElmentList'
-import { ConvertToCanvasData } from './convert/ConvertToCanvasData'
-import { FindBoundaryAttr } from './range/FindBoundaryAttr'
-import { InsertNewData } from './update/InsertNewData'
+import { Position } from './position/Position'
+import { ComputePage } from './frame/ComputePage'
+import { ComputeMouseSelection } from './frame/ComputeMouseSelection'
+
+import { DrawBody } from './draw/DrawBody'
+import { DrawHeadFooter } from './draw/DrawHeadFooter'
+
+import { Cursor } from './cursor/Cursor'
 import { DeleteData } from './update/DeleteData'
+import { InsertNewData } from './update/InsertNewData'
 import { EditData } from './update/EditData'
-import { Mask } from './mask/Mask'
-import { Draw } from './draw/Draw'
+
+import { ConvertToCanvasData } from './convert/ConvertToCanvasData'
+import { CanvasEvent } from './event/CanvasEvent'
+import { Keydown } from './event/Keydown'
+import { initializePage } from '../dataset/enum/Editor'
 import { EditorZone } from '../dataset/enum/Editor'
-import { IPosition } from '../interface/IPosition'
 
 export default class Editor {
   private initialData: any
   private container: HTMLElement
   private editorZone: string
-  private elementList: IElementList
   private editorOption: IEditorOption
+  // private pageCanvas: HTMLCanvasElement | null
+  // private ctxCanvas: CanvasRenderingContext2D | null
   private pageCanvasList: HTMLCanvasElement[]
   private ctxCanvasList: CanvasRenderingContext2D[]
-  private cursorElement: IElement[]
-  private pageElmentListLastTime: IRowList[][]
+  private totalPageNumber: number
+  private pageNo: number
   private size: Size
-  private marginLine: MarginLine
-  private pageNumber: PageNumber
-  private mask: Mask
+  private elementList: IElementList
   private computeElment: ComputeElment
   private computedRowList: ComputeRowList
   private position: Position
+  private computePage: ComputePage
+  private computeMouseSelection: ComputeMouseSelection
+  private cursorRecordData: ICursorRecordData
+  private cursorElement: ICursorElement
+  private mouseDowanStartData: IMouseDowanStartData
+  private selectionELidArr: string[]
+  private tableSelection: any //表格选区数据
+  private drawOption: IDrawOption
+
+  private drawBody: DrawBody
+  private drawHeadFooter: DrawHeadFooter
+
   private cursor: Cursor
-  private computePageElmentList: ComputePageElmentList
-  private pageNo: number
-  private findBoundaryAttr: FindBoundaryAttr
-  private insertNewData: InsertNewData
   private deleteData: DeleteData
-  private editData: EditData
-  private draw: Draw
+  private insertNewData: InsertNewData
+  private editData: EditData //编辑控件属性数据
+
   private keydown: Keydown
   private canvasEvent: CanvasEvent
+  private drawCoordX: number
+  private pageUpdate: number
 
   /**
    * 构造创建编辑器
@@ -64,161 +76,119 @@ export default class Editor {
   constructor(container: HTMLElement, data: IEditorConfig, initialData: any) {
     /**
      * @param  container 编辑器渲染加载的节点
-     * @param  data 编辑器绘制的数据以及配置(存在多文书的情况，已合并处理的数据)
-     * @param  initialData 编辑器绘制的数据以及配置(存在多文书的情况，未合并处理的的初始数据)
+     * @param  data 编辑器绘制的数据以及配置
+     * @param  initialData 初始数据
      */
 
     /**
      * 注意：在注册属性和事件的时候，一定要注意使用的先后顺序！！！
      * */
-    this.initialData = initialData
+    this.initialData = initialData // 初始数据
     this.container = container // 加载canvas画布的容器
     this.editorZone = EditorZone.BODY // 当前可操作编辑的区域
-    this.elementList = new ConvertToCanvasData(this).toCanvasData(data.elementList!) // 把传入的数据处理成绘图的数据格式
-    this.editorOption = data.editorOption! // 所有canvas编辑器的配置项
+    this.editorOption = data.editorOption! // canvas编辑器的配置项
     this.pageCanvasList = [] // 所有canvas画布元素列表
     this.ctxCanvasList = [] // canvas画布上下文对象列表
-    this.cursorElement = [] // 存放光标位置前后元素
+    this.totalPageNumber = 0 // 总页数
     this.pageNo = 0 // 页码
-    this.pageElmentListLastTime = []
     this.size = new Size(this) // 获取设置配置的所有大小对应的数值
-    this.position = new Position(this) // 获取相关绘制的位置信息
-    this.marginLine = new MarginLine(this) // 设置纸张边界的辅助线
-    this.pageNumber = new PageNumber(this) // 设置页码
     this.computeElment = new ComputeElment(this) // 计算测量的元素
+    this.elementList = new ConvertToCanvasData(this).toCanvasData(data.elementList!) // 把传入的数据处理成绘图的数据格式
     this.computedRowList = new ComputeRowList(this) // 计算每一行的数据
-    this.mask = new Mask(this) // 设置不可编辑区域的遮罩层
-    this.computePageElmentList = new ComputePageElmentList(this) // 计算正文中分页情况每一页的绘制数据
-    this.findBoundaryAttr = new FindBoundaryAttr(this) // 返回需要继承的属性
-    this.insertNewData = new InsertNewData(this) // 插入新的元素
-    this.deleteData = new DeleteData(this) // 插入新的元素
-    this.editData = new EditData(this) // 插入编辑数据
+    this.position = new Position(this) // 获取相关绘制的位置信息
+    this.computePage = new ComputePage(this) // 计算有多少页
+    this.computeMouseSelection = new ComputeMouseSelection(this) // 计算有多少页
+    this.cursorRecordData = {} // 鼠标光标前后的元素
+    this.cursorElement = {} // 鼠标元素继承信息
+    this.mouseDowanStartData = {} // 鼠标按下x，y轴的位置以及页码信息
+    this.selectionELidArr = [] // 鼠标选取元素的id
+    this.tableSelection = {} // 表格选区数据
+    this.drawOption = {} // 绘制的参数
 
     this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
-    this.createCanvas(0) // 创建第一个canvas画布
+    this.createCanvas(0) // 创建第一个画布
 
-    this.draw = new Draw(this) // 绘制页面元素
+    this.drawBody = new DrawBody(this) // 绘制正文
+    this.drawHeadFooter = new DrawHeadFooter(this) // 绘制页眉页脚
+
     this.canvasEvent = new CanvasEvent(this) // 初始化canvas画布事件
     this.keydown = new Keydown(this) // 初始化keydown按键监听事件
     this.cursor = new Cursor(this, this.canvasEvent) // 光标位置以及事件
+    this.deleteData = new DeleteData(this) // 删除的元素
+    this.insertNewData = new InsertNewData(this) // 插入新的元素
+    this.editData = new EditData(this) // 编辑控件属性数据
+
     this.canvasEvent.register() // 注册canvas画布事件
     this.keydown.register() // 注册键盘事件
+    this.drawCoordX = 0 // 绘制坐标
+    this.pageUpdate = 0
 
     // 开始渲染
     this.render({
       isInit: true,
       isSetCursor: false,
       isComputeElment: true,
+      loadPage: initializePage.initializePages, //初始化时加载
     })
-
-    // 保存的数据格式
-    // this.saveData = new ConvertToCanvasData(this).saveData()
   }
 
   /**
-   * @param 获取当前编辑器所有的属性或者方法
-   */
-  /**
-   * 返回编辑器未处理的原始数据
-   */
+   * 返回画布的数据和配置
+   * */
+  // 初始数据
   public getInitialData(): any {
     return this.initialData
   }
-  /**
-   * 返回容纳编辑器canvas节点
-   */
+  // 编辑器canvas容器节点
   public getContainer(): HTMLElement {
     return this.container
   }
-  /**
-   * 返回容纳编辑器canvas节点的父级dom节点
-   */
+  // 编辑器canvas节点的父级dom节点
   public getContainerParentNode(): HTMLElement {
     return this.container?.parentNode as HTMLElement
   }
-  /**
-   * 返回当前可操作编辑的区域
-   */
-  public getEditorZone(): string {
-    return this.editorZone
+  // 编辑器父级节点
+  public getContainerParentNodeRolling() {
+    return this.container?.parentNode?.parentNode as HTMLElement
   }
-  /**
-   * 返回绘制元素信息
-   */
-  public getElementList(): IElementList {
-    return this.elementList
-  }
-  /**
-   * 返回编辑器的配置(初始为放大或者缩小的)
-   */
-  public getEditorOption(): IElementList {
+  // 编辑器的配置
+  public getEditorOption(): IEditorOption {
     return this.editorOption
   }
-  /**
-   * 返回canvas页面列表
-   * */
-  public getPageCanvasList(): HTMLCanvasElement[] {
-    return this.pageCanvasList
-  }
-  /**
-   * 返回canvas的getContext('2d')列表
-   * */
-  public getCtxCanvasList(): CanvasRenderingContext2D[] {
-    return this.ctxCanvasList
-  }
-  /**
-   * 返回canvas的getContext('2d')列表
-   * */
-  public getCursorElement(): IElement[] | [] {
-    return this.cursorElement
-  }
-  /**
-   * 返回设置配置的所有大小对应的数值
-   */
+  // 在放大或者缩小下的相关编辑器的配置
   public getSize(): Size {
     return this.size
   }
-  /**
-   * 返回纸张边界辅助线
-   */
-  public getMarginLine(): MarginLine {
-    return this.marginLine
+  // canvas页面
+  public getPageCanvas(): HTMLCanvasElement[] {
+    return this.pageCanvasList
   }
-  /**
-   * 返回纸张边界辅助线
-   */
-  public getPageNumber(): PageNumber {
-    return this.pageNumber
+  // canvas的getContext('2d')
+  public getCtxCanvas(): CanvasRenderingContext2D[] {
+    return this.ctxCanvasList
   }
-  /**
-   * 返回不可编辑的遮罩
-   */
-  public getMask(): Mask {
-    return this.mask
-  }
-  /**
-   * 返回计算好每行的数据
-   */
-  public getComputedRowList(): ComputeRowList {
-    return this.computedRowList
-  }
-  /**
-   * 返回计算好每行的数据
-   */
+  // 计算测量元素
   public getComputeElment(): ComputeElment {
     return this.computeElment
   }
-  /**
-   * 返回计算好每页的数据
-   */
-  public getComputePageElmentList(): ComputePageElmentList {
-    return this.computePageElmentList
+  // 编辑器的绘制数据
+  public getElementList(): IElementList {
+    return this.elementList
   }
-  /**
-   * 返回需要的属性
-   */
-  public getFindBoundaryAttr(): FindBoundaryAttr {
-    return this.findBoundaryAttr
+  // 计算每行的数据
+  public getComputedRowList(): ComputeRowList {
+    return this.computedRowList
+  }
+  // 计算每行的数据
+  public getComputeMouseSelection(): ComputeMouseSelection {
+    return this.computeMouseSelection
+  }
+  // 计算的一些位置信息
+  public getPosition(): Position {
+    return this.position
+  }
+  public getKeydown(): Keydown {
+    return this.keydown
   }
   /**
    * 返回插入新元素方法
@@ -226,150 +196,221 @@ export default class Editor {
   public getInsertNewData(): InsertNewData {
     return this.insertNewData
   }
-  public getEditData(): EditData {
-    return this.editData
+  // 计算页
+  public getComputePage(): ComputePage {
+    return this.computePage
   }
-  /**
-   * 返回撒谎才能胡旧元素方法
-   */
-  public getDeleteData(): DeleteData {
-    return this.deleteData
+  // 总页数
+  public getTotalPageNumber(): number {
+    return this.totalPageNumber
   }
-  /**
-   * 返回计算的一些位置信息
-   */
-  public getPosition(): Position {
-    return this.position
-  }
-  /**
-   * 返回是否分页模式，还是连页模式
-   */
-  // public getIsPagingMode(): boolean {
-  //   return this.editorOption.pageMode === PageMode.PAGING
-  // }
-  /**
-   * 返回页码
-   */
+  // 返回页码
   public getPageNo(): number {
     return this.pageNo
   }
-  /**
-   * 返回当前哪一个canvas页面
-   * @param pageNo 页码
-   */
-  public getPage(pageNo = -1): HTMLCanvasElement {
-    return this.getPageCanvasList()[~pageNo ? pageNo : this.getEditorOption().pageNo!]
+
+  //绘制坐标更新
+  public getDrawCoordX(drawCoordX: number, clientHeight: number) {
+    const size: Size = this.getSize(),
+      height: number = size.getHeight()
+    //判断是否在画布底部
+    if (this.drawCoordX + height * this.pageUpdate < drawCoordX + clientHeight) {
+      this.drawCoordX = drawCoordX + clientHeight
+      this.drawBody.render({
+        rowList: this.elementList.body!.rowList,
+        drawCoordX: this.drawCoordX,
+        loadPage: initializePage.initializePages,
+      })
+    }
   }
-  /**
-   * 返回指定页canvas的宽度
-   * @param pageNo 页码
-   */
-  public getCanvasWidth(pageNo = -1): number {
-    const page = this.getPage(pageNo)
-    return page.width
-  }
-  /**
-   * 返回指定页canvas的高度
-   * @param pageNo 页码
-   */
-  public getCanvasHeight(pageNo = -1): number {
-    const page = this.getPage(pageNo)
-    return page.height
-  }
-  /**
-   *  返回canvas事件
-   */
-  public getCanvasEvent(): CanvasEvent {
-    return this.canvasEvent
-  }
-  /**
-   *  返回canvas键盘事件
-   */
-  public getKeydown(): Keydown {
-    return this.keydown
-  }
-  /**
-   * 返回光标的位置
-   */
-  public getCursor(): Cursor {
-    return this.cursor
-  }
-  /**
-   *  返回canvas保存的数据和配置
-   */
-  public getCanvasData(): any {
-    return new ConvertToCanvasData(this).saveData()
-  }
-  /**
-   * 返回对应节点的样式字符串
-   * @param el 哪一个元素
-   */
+  // 对应节点的样式字符串
   public getFontStr(el: IElement): string {
     const { defaultFontSize, defaultFontFamily, scale } = this.size.getScaleEditorOption(),
       font: string = el.fontFamily || defaultFontFamily!,
       size: number = el.actualSize! * scale! || el.fontSize! * scale! || defaultFontSize!
     return `${el.italic ? 'italic ' : ''}${el.bold ? 'bold ' : ''}${size}px ${font}`
   }
+  // 标的位置
+  public getCursor(): Cursor {
+    return this.cursor
+  }
+  // 触发光标位置的信息
+  public getcursorRecordData(): ICursorRecordData {
+    return this.cursorRecordData
+  }
+
+  //鼠标元素继承信息
+  public getCursorElement(): ICursorElement {
+    return this.cursorElement
+  }
+  //鼠标按下x，y轴的位置以及页码信息
+  public getMouseDowanStartData(): IMouseDowanStartData {
+    return this.mouseDowanStartData
+  }
+  //鼠标选取元素的id
+  public getSelectionELidArr(): string[] {
+    return this.selectionELidArr
+  }
+  /**
+   * 设置当前表格的选区
+   */
+  public getTableSelection(): any {
+    return this.tableSelection
+  }
+  // 当前可操作编辑的区域
+  public getEditorZone(): string {
+    return this.editorZone
+  }
+
+  // 删除元素方法
+  public getDeleteData(): DeleteData {
+    return this.deleteData
+  }
+  //编辑控件属性
+  public getEditData(): EditData {
+    return this.editData
+  }
+  // 绘制的参数
+  public getDrawOption(): IDrawOption {
+    return this.drawOption
+  }
+  //本次懒加载的页数
+  public getPageUpdate(val: number) {
+    this.pageUpdate = val
+  }
 
   /**
-   * @param 设置当前编辑器所有的属性或者方法
-   */
-  /**
-   * 设置编辑器未处理的原始数据（修改后重新设置，便于保存）
-   */
-  public setInitialData(val: any) {
-    this.initialData = val
-  }
-  /**
-   * 设置鼠标光标前后的元素
+   * 设置画布的数据和配置
    * */
-  public setCursorElement(val: IElement[]) {
-    this.cursorElement = val
-  }
-  /**
-   * 设置当前操作编辑的区域
-   */
-  public setEditorZone(val: string) {
-    this.editorZone = val
-  }
-  /**
-   * 返回页码
-   */
+  // 设置页码
   public setPageNo(val: number) {
     this.pageNo = val
   }
+  // 当前可操作编辑的区域
+  public setEditorZone(val: string) {
+    this.editorZone = val
+  }
+  //设置光标定位的元素相关信息
+  public setcursorRecordData(val: ICursorRecordData) {
+    this.cursorRecordData = val
+  }
+  //设置鼠标按下x，y轴的位置以及页码信息
+  public setMouseDowanStartData(val: IMouseDowanStartData) {
+    this.mouseDowanStartData = val
+  }
+  // 设置鼠标选取元素的id
+  public setSelectionELidArr(val: string[]) {
+    this.selectionELidArr = val
+  }
+  // 保存绘制的参数
+  public setDrawOption(val: IDrawOption) {
+    this.drawOption = val
+  }
   /**
-   * 主体容器宽度需跟随纸张宽度
+   * 鼠标元素继承信息
+   * @param value - 鼠标元素继承信息，类型为ICursorElement
    */
+  public setCursorElement(value: ICursorElement) {
+    this.cursorElement = value
+  }
+  // 获取当前表格的选区
+  public setTableSelection(value: any) {
+    this.tableSelection = value
+  }
+
+  //主体容器宽度需跟随纸张宽度
   public setEdtiorParentNodeStyle() {
-    let width: number = this.size.getWidth(),
+    let width: number = this.getSize().getWidth(),
       mainEdtiorContainer = this.container?.parentNode as HTMLDivElement
     mainEdtiorContainer!.style.position = 'relative'
     mainEdtiorContainer!.style.width = `${width}px`
-    mainEdtiorContainer!.style.margin = '0 auto'
+    mainEdtiorContainer!.style.margin = '15px auto 0'
   }
   /**
    * 初始化上下文配置
    * @param ctx 哪一个画布
    */
   public setInitPageContext(ctx: CanvasRenderingContext2D) {
-    const dpr = this.size.getPagePixelRatio()
+    const dpr = this.getSize().getPagePixelRatio()
     ctx.scale(dpr, dpr)
     // 重置以下属性是因部分浏览器(chrome)会应用css样式
     ctx.letterSpacing = '0px'
     ctx.wordSpacing = '0px'
     ctx.direction = 'ltr'
   }
+  /**
+   * 创建指定页面的画布
+   * 如果当前页面的画布尚未存在，则创建一个新的画布并渲染页眉和页脚
+   *
+   * @param currentPage 当前页面的编号，用于确定画布列表中的索引
+   */
+  public createCanvass(currentPage: number) {
+    // 创建新的画布
+    if (!this.ctxCanvasList[currentPage]) {
+      // 调用创建画布的方法，为指定页面生成画布
+      this.createCanvas(currentPage)
+      //createCanvas 执行完成在执行 渲染页眉和页脚到新创建的画布上
+      this.drawHeadFooter.render(this.ctxCanvasList[currentPage], currentPage)
+    }
+  }
+  /**
+   * 清空画布内容
+   * @param pageNo 页码
+   * */
+  public clearPage(pageNo?: number) {
+    let canvasPage: NodeListOf<HTMLCanvasElement> = this.getContainer().querySelectorAll('canvas'),
+      pageNum: number = !!pageNo ? pageNo : this.getPageNo(),
+      nextPageNo: number = pageNum + 1,
+      clearPageNum: number = 2,
+      zone: string = this.getEditorZone()
 
+    // 判断下一个存不存在, 默认是存在的， 不存在设置为-1
+    if (!(!!canvasPage && !!canvasPage.length && canvasPage.length > nextPageNo)) {
+      nextPageNo = -1
+      clearPageNum = 1
+    }
+
+    // 设置清除画布的坐标,此位置重新渲染画布
+    this.drawCoordX = (this.getSize().getHeight() + this.getSize().getScaleEditorOption().pageGap!) * pageNum!
+    // 清除需要清除的画布
+    if (zone == EditorZone.HEADER || zone == EditorZone.FOOTER) {
+      this.drawCoordX = 0
+      for (let j: number = 0; j < pageNum; j++) {
+        let ctx: CanvasRenderingContext2D = this.ctxCanvasList[j],
+          pageDom: HTMLCanvasElement = this.pageCanvasList[j]
+        if (ctx)
+          ctx.clearRect(0, 0, Math.max(pageDom.width, this.size.getWidth()), Math.max(pageDom.height, this.size.getHeight()))
+        this.drawHeadFooter.render(this.ctxCanvasList[j], j)
+      }
+    }
+    for (let n: number = 0; n < clearPageNum; n++) {
+      let ctx: CanvasRenderingContext2D = this.ctxCanvasList[pageNum + n],
+        pageDom: HTMLCanvasElement = this.pageCanvasList[pageNum + n]
+
+      if (ctx) ctx.clearRect(0, 0, Math.max(pageDom.width, this.size.getWidth()), Math.max(pageDom.height, this.size.getHeight()))
+      this.drawHeadFooter.render(this.ctxCanvasList[pageNum + n], pageNum + n)
+    }
+    // 移除多余页面
+    if (canvasPage.length > nextPageNo && nextPageNo != -1) {
+      for (let p: number = nextPageNo + 1; p < canvasPage.length; p++) {
+        canvasPage[p].remove()
+      }
+    }
+    // 更新画布列表
+    this.pageCanvasList!.length = pageNum + clearPageNum
+    this.ctxCanvasList!.length = pageNum + clearPageNum
+  }
   /**
    * 创建cnavas画布
    * @param pageNo 页码
    */
   public createCanvas(pageNo: number) {
-    const size: Size = this.size,
+    const size: Size = this.getSize(),
       width: number = size.getWidth(),
       height: number = size.getHeight(),
       pageGap: number = size.getScaleEditorOption().pageGap!,
+      // totalPageNumber: number = this.getTotalPageNumber(),
+      // canvasHeight: number = (height + pageGap),
       canvas: HTMLCanvasElement = document.createElement('canvas')
 
     // 设置canvas相关属性
@@ -379,7 +420,7 @@ export default class Editor {
     canvas.style.backgroundColor = '#fff'
     canvas.style.cursor = 'text'
     canvas.style.display = 'block'
-    canvas.setAttribute('page', String(pageNo))
+    canvas.setAttribute('page', String(pageNo + 1))
     this.container!.appendChild(canvas)
 
     // 设置调整分辨率下canvas的宽度
@@ -392,107 +433,25 @@ export default class Editor {
     this.setInitPageContext(ctx)
 
     // 缓存上下文
+    // this.pageCanvas = canvas
+    // this.ctxCanvas = ctx
     this.pageCanvasList!.push(canvas)
     this.ctxCanvasList!.push(ctx)
+    return true
   }
-
   /**
-   * 清空画布内容
-   * @param pageNo 页码
-   * */
-  public clearPage(pageNo: number) {
-    const ctx = this.ctxCanvasList[pageNo]
-    const pageDom = this.pageCanvasList[pageNo]
-    ctx.clearRect(0, 0, Math.max(pageDom.width, this.size.getWidth()), Math.max(pageDom.height, this.size.getHeight()))
-  }
-
-  /**
-   * 绘制元素
+   * 页面绘制
    */
-  public drawPage() {
-    let pageNo: number = 0, // 从第一页开始绘制
-      ctx: CanvasRenderingContext2D = this.ctxCanvasList[pageNo!], // 当前绘制的canvas
-      renderHeight: number = 0, // 开始绘制的高度位置
-      elementList: IElementList = this.getElementList(), // 获取绘制的文本信息
-      pageElmentList: IRowList[][] = elementList.body?.pageElmentList!, // 正文绘制的文本信息
-      headerElement: IRowList[] = elementList.header!.rowList!, // 页眉绘制的文本信息
-      footerElement: IRowList[] = elementList.footer!.rowList!, // 页脚绘制的文本信息
-      startPosition: IPosition = this.position.startPosition() // 获取计算的起点位置
-
-    // 判断是否有绘制的元素
-    if (!pageElmentList || pageElmentList.length <= 0) return
-
-    // 循环绘制每一页的数据（分页和连页都一样，在绘制之前已处理好了每页的数据）
-    pageElmentList.forEach((pageElement: IRowList[], index: number) => {
-      if (!this.areArraysEqual(this.pageElmentListLastTime[index], pageElement)) {
-        pageNo = index
-        if (!this.pageCanvasList[pageNo!]) {
-          this.createCanvas(pageNo!)
-          renderHeight = 0
-        }
-        ctx = this.ctxCanvasList[pageNo!]
-
-        // 清空画布内容
-        this.clearPage(pageNo)
-
-        // 绘制页面元素
-        let params: any = { ctx, startPosition }
-        // 循环三次是因为每一页分三部分：页眉，正文，页脚
-        for (let n: number = 1; n <= 3; n++) {
-          renderHeight = 0
-          let zone: string = '',
-            elementList: IRowList[] = []
-
-          if (n === 1) {
-            // 页眉
-            zone = EditorZone.HEADER
-            elementList = headerElement
-          } else if (n === 2) {
-            // 正文
-            zone = EditorZone.BODY
-            elementList = pageElement
-          } else if (n === 3) {
-            // 页脚
-            zone = EditorZone.FOOTER
-            elementList = footerElement
-          }
-
-          // 开始绘制
-          for (let i: number = 0; i < elementList.length; i++) {
-            let rowList: IRowList = elementList[i]
-
-            // 当前行高度为0，代表是不占位置的换行符，则不进行绘制
-            if (rowList.height! > 0) {
-              // 当前行的信息自身占的高度 和 上升距离
-              renderHeight += rowList.height! + rowList.ascent!
-              this.draw.render({ ...params, renderHeight, rowList, zone })
-            }
-          }
-        }
-        // 绘制每一页边界辅助线
-        this.marginLine.setMarginLine(ctx, pageNo)
-
-        // 绘制页码
-        this.pageNumber.setPageNumber(ctx, pageNo, pageElmentList.length)
-
-        // 绘制不可编辑的遮罩层
-        this.mask.setMask(ctx)
-        //本页绘制完成，加载本页内容
-      }
-    })
-    this.pageElmentListLastTime = pageElmentList
-    // 移除多余页面
-    let canvasPage: NodeListOf<HTMLCanvasElement> = this.getContainer().querySelectorAll('canvas')
-    for (let i: number = canvasPage.length - 1; i >= pageElmentList.length; i--) {
-      canvasPage[i].remove()
-    }
+  public drawPage(loadPage: number) {
+    // this.drawHeadFooter.render()
+    this.drawBody.render({ rowList: this.elementList.body!.rowList, drawCoordX: this.drawCoordX, loadPage })
   }
 
   /**
-   * 创建cnavas画布
+   * 渲染页面
    */
   public render(payload?: IDrawOption) {
-    let { header, body, footer } = this.elementList, // 渲染的文本信息
+    let { header, body, footer } = this.getElementList(),
       {
         isSubmitHistory = true,
         isSetCursor = false,
@@ -503,14 +462,17 @@ export default class Editor {
         isSourceHistory = false,
         isFirstRender = false,
         evtType,
-      } = payload || {}, // 渲染的参数条件
+        loadPage = initializePage.editPages,
+        isDrawSelection = false,
+      } = payload || {},
       { curIndex } = payload || {},
-      innerWidth: number = this.size.getInnerWidth() // 可以绘制文本信息的宽度
-    // isPagingMode: boolean = this.getIsPagingMode() // 是否为分页模式
+      innerWidth: number = this.size.getInnerWidth()
+
     console.log(
       header,
       body,
       footer,
+      isComputeElment,
       isSubmitHistory,
       isSetCursor,
       isLazy,
@@ -519,58 +481,64 @@ export default class Editor {
       isFirstRender,
       curIndex,
       innerWidth,
-      evtType
-      // isPagingMode
+      evtType,
+      isDrawSelection
     )
+    this.setDrawOption(payload || {})
 
     // 处理页眉，正文，页脚的数据
-    if (isComputeElment || isComputeRowAndPage) {
+    // isComputeRowAndPage 为false不计算；isDrawSelection为true绘制选区不计算
+    if (isComputeRowAndPage && !isDrawSelection) {
       // 处理数据的时候两种情况:
       //   1、初始化的时候，页眉，正文，页脚的数据都需要处理计算
-      //   2、页面操作，插入新的元素，只是更新处理计算当前编辑区域的数据
+      //   2、页面操作，插入新的元素等，如果是页眉或者页脚的时候需要从新计算页眉，正文，页脚的数据；如果是正文的时候只需要正文的数据
       //  注意: 只有初始化的时候，才全面测量文本信息， 操作，插入新的元素的时候只是测量新的元素
+      // for (let key in this.elementList) {
+      //   // 计算行数据
+      //   this.elementList[key].rowList = []
+      //   this.getComputedRowList().render({
+      //     innerWidth,
+      //     ...this.elementList[key],
+      //   })
+      // }
       let zone: string = this.getEditorZone()
-
-      for (let key in this.elementList) {
-        if (isInit || zone === key) {
-          // 测量文本信息
-          if (isComputeElment) {
-            this.elementList[key]!.elementList = this.getComputeElment().render(this.elementList[key].elementList)
-          }
-
-          // 计算行数据; 每次再计算的时候， 先把之前计算的清空掉
+      if (!!isInit || zone == EditorZone.HEADER || zone == EditorZone.FOOTER) {
+        console.log('-----------------初始化，行与页的计算')
+        for (let key in this.elementList) {
+          // 计算行数据
           this.elementList[key].rowList = []
-          if (key == EditorZone.BODY) this.elementList[key]!.pageElmentList = []
-
-          if (isComputeRowAndPage) {
-            console.log('-----------------行与页的计算')
-            // 计算每一行的数据
-            this.getComputedRowList().render({
-              innerWidth,
-              ...this.elementList[key],
-            })
-
-            // 计算每一页正文的绘制数据
-            if (key == EditorZone.BODY) {
-              this.computePageElmentList.computedPageData()
-            }
-          }
+          this.getComputedRowList().render({
+            innerWidth,
+            ...this.elementList[key],
+          })
         }
+      } else {
+        console.log('-----------------操作正文区域，行与页的计算')
+        let key: string = 'body'
+        this.elementList[key].rowList = []
+        this.getComputedRowList().render({
+          innerWidth,
+          ...this.elementList[key],
+        })
       }
+      // 计算每一页正文的绘制数据
+      // if (isComputeRowAndPage) {
+      //   this.totalPageNumber = this.getComputePage().computedPageNumber()
+      // }
+      // this.createCanvas()
     }
 
-    // 绘制元素
-    this.drawPage()
-
-    // 计算定位鼠标光标
-    if (!!isSetCursor) {
-      this.getCursor().setCursor(this.getCursor().getCursorPosition({ evtType }))
+    // 清除或者删除多余的画布
+    if (!isInit) {
+      this.clearPage()
     }
 
-    console.log('绘制的元素', this)
-  }
-  // 比较两个数组数据是否一致
-  public areArraysEqual(arr1: IRowList[], arr2: IRowList[]) {
-    return JSON.stringify(arr1) === JSON.stringify(arr2)
+    // 绘制页面
+    this.drawPage(loadPage)
+
+    // 定位光标
+    if (isSetCursor) {
+      this.getCursor().getCursorPosition({ evtType })
+    }
   }
 }
