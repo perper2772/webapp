@@ -51,7 +51,7 @@
         </template>
       </div>
     </template>
-    <boxDialogue v-model="state.boxVisbile" />
+    <boxDialogue v-if="state.boxVisbile" v-model="state.boxVisbile" :item="state.boxItem" />
   </div>
 </template>
 <script setup>
@@ -116,6 +116,7 @@
       BASEURL: window.APP_GLOBAL.CONFIG.BASE_URL,
     },
     boxVisbile: false,
+    boxItem: null,
   })
 
   watch(
@@ -125,7 +126,6 @@
       renderComponent()
     }
   )
-
   watch(
     () => route.path,
     (n, b) => {
@@ -189,27 +189,14 @@
       state.microAppId = `${microAppId}${new Date().getTime()}`
       if (!microAppId) ElMessage.warning(`请先配置子应用的 appCode`)
     }
-    nextTick(function () {
-      // state.zIndex = dom.getMaxZIndex()
-    })
+    // nextTick(function () {
+    // state.zIndex = dom.getMaxZIndex()
+    // })
   }
 
   const handleCreate = function () {
     //console.log(state.data.appCode+'创建了')
-  }
 
-  const handleBeforeMount = function () {
-    //console.log(state.data.appCode+'即将被渲染')
-    //初始化
-    MA_INIT_ACTION(state.microAppId)
-  }
-
-  import NProgress from 'nprogress'
-  import 'nprogress/nprogress.css'
-  let subscribeAry = []
-
-  const handleMount = function () {
-    console.log(state.data.appCode + '已经渲染完成')
     NProgress.done()
     Promise.resolve()
       .then((res) => {
@@ -227,6 +214,20 @@
         MA_WACTH_DATA(state.microAppId, dataListener)
       })
   }
+
+  const handleBeforeMount = function () {
+    //console.log(state.data.appCode+'即将被渲染')
+    //初始化
+    MA_INIT_ACTION(state.microAppId)
+  }
+
+  import NProgress from 'nprogress'
+  import 'nprogress/nprogress.css'
+  let subscribeAry = []
+
+  const handleMount = function () {
+    console.log(state.data.appCode + '已经渲染完成')
+  }
   //监听子应用发送的数据
   const dataListener = function (data) {
     console.log('来自' + state.data.appCode + '的数据', data)
@@ -235,8 +236,11 @@
       routeJump(data.value, data.query)
     }
 
+    // 打开系统弹框
     if (data.type === 'BOX') {
-      // state.boxVisbile = true
+      state.boxVisbile = true
+      state.boxItem = data.item
+      state.boxItem.appCode = state.data.appCode
     }
   }
 
