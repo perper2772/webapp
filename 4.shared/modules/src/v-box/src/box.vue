@@ -7,17 +7,17 @@
             <div class="btn"><i class="iconfont icon-jiahao"></i></div>
             <span :style="{ '--i': index, '--rotate': list.length }" v-for="(item, index) in list" @click="selectNode(item)">
               <el-tooltip class="box-item" :content="item.label">
-                <v-icon :value="'el#Menu'" color="white"></v-icon>
+                <img class="d-icon" />
               </el-tooltip>
             </span>
           </div>
         </slot>
-        <el-dialog v-if="state.dialogueVisible" title="" v-model="state.dialogueVisible"
-          >dialogueVisible
+        <!-- <el-dialog v-if="state.dialogueVisible" title="" v-model="state.dialogueVisible">
+          dialogueVisible
           {{ state.dialogueVisible }}
           {{ state.component }}
           <component :is="state.component" />
-        </el-dialog>
+        </el-dialog> -->
       </div>
     </div>
   </transition>
@@ -101,6 +101,14 @@
     }
   }
   import microApp from '@micro-zoe/micro-app'
+  import {
+    MA_SET_DATA,
+    MA_SET_NAV,
+    MA_WACTH_DATA,
+    MA_SYNC_DATA,
+    MA_INIT_ACTION,
+    MA_WACTH_GLOBALSTORE,
+  } from '@e-hit/shared--hooks/src/use-microapp'
 
   import { useViewStore, useAppStore, useDictStore } from '@e-hit/shared--stores'
   const ViewStore = useViewStore()
@@ -123,15 +131,14 @@
     // emits('click', node)
     item.fn && item.fn()
 
-    if (item.component) {
+    if (item.path) {
       state.dialogueVisible = true
-      state.component = item.component
-      console.log(`output->component`, item.component)
+
+      window.microApp?.dispatch({ type: 'BOX', timep: new Date(), item })
     }
+
     // setGlobalData只接受对象作为参数
     microApp.setGlobalData({ type: '全局数据' })
-    console.log(`output->ViewStore`, ViewStore)
-    console.log(`output->moduels`, modules)
   }
 
   useEventListener(document, 'keydown', keydown)
