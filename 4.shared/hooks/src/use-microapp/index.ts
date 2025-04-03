@@ -125,6 +125,12 @@ export const routeJump = (value: string, query: any = {}) => {
   }
 }
 
+export const disPatchData = (data) => {
+  if (window) {
+    window?.microApp.forceDispatch(data)
+  }
+}
+
 export default {
   MA_INIT_MAIN,
   MA_SYNC_DATA,
@@ -134,4 +140,5 @@ export default {
   MA_INIT_ACTION,
   MA_WACTH_GLOBALSTORE,
   routeJump,
+  disPatchData,
 }
