@@ -7,6 +7,7 @@
       router-mode="pure"
       @created="handleMount"
       :data="state.microData"
+      @datachange="handleDataChange"
     ></micro-app>
   </v-window>
 </template>
@@ -139,6 +140,11 @@
         MA_WACTH_DATA(state.microAppId, dataListener)
       })
   }
-</script>
 
-<style lang="scss" scoped></style>
+  const handleDataChange = (data) => {
+    console.log(`handleDataChange->data`, data)
+
+    // 发送数据给子应用 my-app，setData第二个参数只接受对象类型
+    microApp.setData(state.microAppId, { type: '新的数据 box-msg', data })
+  }
+</script>
