@@ -273,6 +273,12 @@ export default class Editor {
   public getDrawOption(): IDrawOption {
     return this.drawOption
   }
+  /**
+   *  返回canvas保存的数据和配置
+   */
+  public getCanvasData(): any {
+    return new ConvertToCanvasData(this).saveData()
+  }
   //本次懒加载的页数
   public getPageUpdate(val: number) {
     this.pageUpdate = val

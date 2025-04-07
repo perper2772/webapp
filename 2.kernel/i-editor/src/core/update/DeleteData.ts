@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-02 14:11:24
+ * @LastEditTime: 2025-04-07 14:51:49
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\DeleteData.ts
  * @Description: 删除旧的元素
  */
@@ -96,6 +96,10 @@ export class DeleteData {
             })
           }
         } else if (elementArr[i].id === deleteEl!.id) {
+          if (elementArr.length == i + 1) {
+            isBreak = false
+            return
+          }
           // 删除单个元素
           if (evtType == EventType.BACK_SPACE) {
             editor.setcursorRecordData({
