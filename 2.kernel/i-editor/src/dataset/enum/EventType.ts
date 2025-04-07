@@ -14,7 +14,7 @@ export enum EventType {
   MOUSE_MOVE = 'mousemove',
   CONTEXTMENU = 'contextmenu',
   MOUSE_ENTER = 'mouseenter',
-  MOUSE_OUT = 'mouseout',
+  MOUSE_OUT = 'mouseleave',
   BACK_SPACE = 'Backspace',
   DELETE = 'Delete',
   ENTER = 'Enter',
