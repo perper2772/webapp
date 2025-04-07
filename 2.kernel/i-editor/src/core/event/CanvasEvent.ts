@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 10:01:51
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-07 11:09:34
+ * @LastEditTime: 2025-04-07 11:30:10
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\CanvasEvent.ts
  * @Description: Canvas画布事件监听器
  */
@@ -182,6 +182,16 @@ export class CanvasEvent {
    * @param evt 鼠标事件对象
    */
   public mouseleave(evt: MouseEvent) {
+    // 如果正在输入拼音，忽略mouseleave
+    // 获取鼠标相对于页面的坐标
+    const { clientX, clientY } = evt
+    // 获取目标元素的位置和尺寸
+    const rect = this.pageContainer.getBoundingClientRect()
+    // 判断鼠标是否仍在目标元素范围内
+    if (clientX >= rect.left && clientX <= rect.right && clientY >= rect.top && clientY <= rect.bottom) {
+      console.log('鼠标仍在目标范围内，忽略mouseleave')
+      return // 忽略事件
+    }
     console.log('鼠标移出', evt, this.pageContainer)
     this.editor.getKeydown().removeEvent()
     mouseleave(evt, this)
