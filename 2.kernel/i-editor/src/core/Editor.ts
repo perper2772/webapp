@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-02 17:19:39
+ * @LastEditTime: 2025-04-07 14:28:23
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -106,7 +106,6 @@ export default class Editor {
     this.drawOption = {} // 绘制的参数
 
     this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
-    this.createCanvas(0) // 创建第一个画布
 
     this.drawBody = new DrawBody(this) // 绘制正文
     this.drawHeadFooter = new DrawHeadFooter(this) // 绘制页眉页脚
@@ -350,6 +349,7 @@ export default class Editor {
       // 调用创建画布的方法，为指定页面生成画布
       this.createCanvas(currentPage)
       //createCanvas 执行完成在执行 渲染页眉和页脚到新创建的画布上
+      //创建画布是绘制页眉页尾
       this.drawHeadFooter.render(this.ctxCanvasList[currentPage], currentPage)
     }
   }
@@ -383,6 +383,7 @@ export default class Editor {
         this.drawHeadFooter.render(this.ctxCanvasList[j], j)
       }
     }
+    // 清除画布
     for (let n: number = 0; n < clearPageNum; n++) {
       let ctx: CanvasRenderingContext2D = this.ctxCanvasList[pageNum + n],
         pageDom: HTMLCanvasElement = this.pageCanvasList[pageNum + n]
@@ -437,6 +438,7 @@ export default class Editor {
     // this.ctxCanvas = ctx
     this.pageCanvasList!.push(canvas)
     this.ctxCanvasList!.push(ctx)
+
     return true
   }
   /**

@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-31 17:25:48
+ * @LastEditTime: 2025-04-07 14:30:40
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawBody.ts
  * @Description: 绘制信息
  */
@@ -43,10 +43,13 @@ export class DrawBody {
       coordPage: number = Math.ceil(drawCoordX / PageHeight) ? Math.ceil(drawCoordX / PageHeight) : 0, // 根据绘制坐标计算应该从第几页开始绘制
       preloadPage: number = coordPage + loadPage // 预加载的总页数
     this.editor.getPageUpdate(loadPage)
-
-    // 初始化绘制页眉和页脚，判断当前是否是第一页，当前画布只有一页。
-    if (coordPage == 0 && ctxCanvasList.length == 1) this.drawHeadFooter.render(ctx, currentPage)
-
+    //初始化创建画布时  是否存在当前画布
+    if (ctxCanvasList[currentPage]) {
+      ctx = ctxCanvasList[currentPage] // 更新当前画布上下文
+    } else {
+      this.editor.createCanvass(currentPage) // 创建新的画布
+      ctx = ctxCanvasList[currentPage] // 更新当前画布上下文
+    }
     // 循环遍历每一行数据进行绘制
     for (let index = 0; index < rowList.length; index++) {
       let rowHeight = rowList[index].height > 0 ? rowList[index].height + rowList[index].ascent : 0 // 计算当前行的高度
