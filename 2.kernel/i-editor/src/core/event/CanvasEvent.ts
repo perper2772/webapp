@@ -173,7 +173,6 @@ export class CanvasEvent {
    * @param evt MouseEvent 鼠标事件对象
    */
   public mouseenter(evt: MouseEvent) {
-    console.log('鼠标移入', evt)
     this.editor.getKeydown().addEvent()
   }
   /**
@@ -189,10 +188,8 @@ export class CanvasEvent {
     const rect = this.pageContainer.getBoundingClientRect()
     // 判断鼠标是否仍在目标元素范围内
     if (clientX >= rect.left && clientX <= rect.right && clientY >= rect.top && clientY <= rect.bottom) {
-      console.log('鼠标仍在目标范围内，忽略mouseleave')
       return // 忽略事件
     }
-    console.log('鼠标移出', evt, this.pageContainer)
     this.editor.getKeydown().removeEvent()
     mouseleave(evt, this)
   }

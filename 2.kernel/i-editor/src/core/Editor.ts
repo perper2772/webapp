@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-07 14:28:23
+ * @LastEditTime: 2025-04-07 16:13:09
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -307,6 +307,10 @@ export default class Editor {
   public setSelectionELidArr(val: string[]) {
     this.selectionELidArr = val
   }
+  // 获取当前表格的选区
+  public setTableSelection(value: any) {
+    this.tableSelection = value
+  }
   // 保存绘制的参数
   public setDrawOption(val: IDrawOption) {
     this.drawOption = val
@@ -317,10 +321,6 @@ export default class Editor {
    */
   public setCursorElement(value: ICursorElement) {
     this.cursorElement = value
-  }
-  // 获取当前表格的选区
-  public setTableSelection(value: any) {
-    this.tableSelection = value
   }
 
   //主体容器宽度需跟随纸张宽度

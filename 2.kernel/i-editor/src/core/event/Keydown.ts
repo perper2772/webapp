@@ -144,7 +144,6 @@ export class Keydown {
   public setPageScale = (evt: WheelEvent) => {
     if (evt.ctrlKey) {
       //ctrl+滚轮
-      console.log('ctrl+滚轮事件')
       evt.preventDefault() // 阻止滚轮默认行为
     } else {
     }
