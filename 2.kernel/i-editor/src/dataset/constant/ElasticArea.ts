@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-10 11:16:16
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-28 10:53:56
+ * @LastEditTime: 2025-04-08 16:38:21
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\ElasticArea.ts
  * @Description: 弹窗内容区默认数据
  */
@@ -11,6 +11,7 @@ import { IElement, ITableCell } from '../../interface/IElementList'
 import { ElementType, BorderType } from '../../dataset/enum/ElementType'
 import { CONTROL_TYPE } from './Common'
 
+import { reactive } from 'vue'
 //文本框初始化数据,
 const textInput: IElement = {
   code: '', // 公共标识、自定义标识。//公共标识大约自定义标识
@@ -370,72 +371,8 @@ const borderTypeOptions: IOptionsType[] = [
   { value: BorderType.DOTTED, label: '点线' },
   { value: BorderType.DOUBLE, label: '双线' },
 ]
-const Metadata: IMetadata[] = [
-  {
-    id: 299,
-    parentId: 298,
-    parentName: '',
-    en: 'orgId',
-    code: 'META01812',
-    name: '机构ID',
-    childList: [
-      {
-        id: 500,
-        parentId: 299,
-        parentName: '',
-        en: 'orgId1',
-        code: 'META05555',
-        name: '机构32',
-        childList: [],
-      },
-    ],
-  },
-  {
-    id: 300,
-    parentId: 298,
-    parentName: '',
-    en: 'orgName',
-    code: 'META01813',
-    name: '机构名称',
-    childList: [],
-  },
-  {
-    id: 393,
-    parentId: 298,
-    parentName: '',
-    en: 'orgCode',
-    code: 'META04035',
-    name: '组织机构代码',
-    childList: [],
-  },
-  {
-    id: 575,
-    parentId: 298,
-    parentName: '',
-    en: 'referralInstitution',
-    code: 'META04347',
-    name: '转诊机构',
-    childList: [],
-  },
-  {
-    id: 607,
-    parentId: 298,
-    parentName: '',
-    en: 'institutionalLeader',
-    code: 'META04452',
-    name: '机构负责人',
-    childList: [],
-  },
-  {
-    id: 776,
-    parentId: 298,
-    parentName: '',
-    en: 'orgNameTwo',
-    code: 'META10254',
-    name: '机构名称2',
-    childList: [],
-  },
-]
+
+const Metadata: IMetadata[] = reactive([])
 
 export {
   textInput,

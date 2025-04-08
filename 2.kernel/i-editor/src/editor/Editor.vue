@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-07 11:14:09
+ * @LastEditTime: 2025-04-08 16:13:26
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -76,6 +76,7 @@
   import { popUp, dropDownBoxs, sideConfigForm } from '../dataset/constant/PopupData'
   // import { IEditorConfig } from '../interface/IEditor'
   import { IconClass } from '../dataset/enum/IconClass'
+  import { getInterfaceData } from '../utils/callingInterface'
   import EditorInstance from './Index'
 
   //模拟后端返回来传到当前组件的文书数据(即为调用该组件父组件穿过的props值)
@@ -142,7 +143,7 @@
       immediate: true,
     }
   )
-
+  getInterfaceData()
   /**
    * 函数方法
    */
