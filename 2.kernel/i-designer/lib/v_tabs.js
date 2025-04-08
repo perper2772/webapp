@@ -22,31 +22,31 @@ const D = { class: 'border-container' },
         p = (i) => {
           _(i)
         },
-        k = (i, s) => {
-          console.log('output->index, list', i, s), s.splice(i, 1)
+        k = (i, a) => {
+          console.log('output->index, list', i, a), a.splice(i, 1)
         },
         B = () => {
           n.module.options.columns && n.module.options.columns.length > 0 && (d.value = n.module.options.columns[0].name)
         },
-        x = (i, s) => {
-          if (s === 'add') {
-            const a = `tab-${Date.now()}`
+        x = (i, a) => {
+          if (a === 'add') {
+            const s = `tab-${Date.now()}`
             n.module.options.columns.push({
-              name: a,
+              name: s,
               title: `\u65B0\u6807\u7B7E\u9875 ${n.module.options.columns.length + 1}`,
               list: [],
             }),
-              (d.value = a)
-          } else if (s === 'remove') {
-            const a = n.module.options.columns,
-              c = a.findIndex((t) => t.name === i)
+              (d.value = s)
+          } else if (a === 'remove') {
+            const s = n.module.options.columns,
+              c = s.findIndex((t) => t.name === i)
             if (c === -1) return
             if (d.value === i) {
-              const t = a[c + 1] || a[c - 1]
+              const t = s[c + 1] || s[c - 1]
               d.value = (t == null ? void 0 : t.name) || ''
             }
-            a.splice(c, 1),
-              a.length === 0 &&
+            s.splice(c, 1),
+              s.length === 0 &&
                 (n.module.options.columns.push({ name: 'default-tab', title: '\u9ED8\u8BA4\u6807\u7B7E', list: [] }),
                 (d.value = 'default-tab'))
           }
@@ -62,8 +62,8 @@ const D = { class: 'border-container' },
         e.watch(d, (i) => {
           !i && n.module.options.columns.length > 0 && (d.value = n.module.options.columns[0].name)
         }),
-        (i, s) => {
-          const a = e.resolveComponent('el-col'),
+        (i, a) => {
+          const s = e.resolveComponent('el-col'),
             c = e.resolveComponent('el-row')
           return (
             e.openBlock(),
@@ -72,7 +72,7 @@ const D = { class: 'border-container' },
                 e.unref(b.ElTabs),
                 {
                   modelValue: l.module.options.activeName,
-                  'onUpdate:modelValue': s[0] || (s[0] = (t) => (l.module.options.activeName = t)),
+                  'onUpdate:modelValue': a[0] || (a[0] = (t) => (l.module.options.activeName = t)),
                   type: l.module.options.type,
                   style: e.normalizeStyle({ width: l.module.options.width, height: l.module.options.height }),
                   editable: l.module.options.editable,
@@ -137,7 +137,7 @@ const D = { class: 'border-container' },
                                                         return (
                                                           e.openBlock(),
                                                           e.createBlock(
-                                                            a,
+                                                            s,
                                                             { key: N, span: (w = g.span) != null ? w : 0 },
                                                             {
                                                               default: e.withCtx(() => [
@@ -277,5 +277,5 @@ const D = { class: 'border-container' },
       )
     },
   }
-var q = u._export_sfc($, [['__scopeId', 'data-v-a3a7e396']])
+var q = u._export_sfc($, [['__scopeId', 'data-v-44dc829d']])
 exports.default = q
