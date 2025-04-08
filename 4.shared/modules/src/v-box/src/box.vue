@@ -92,11 +92,6 @@
     MA_WACTH_GLOBALSTORE,
   } from '@e-hit/shared--hooks/src/use-microapp'
 
-  import { useViewStore, useAppStore, useDictStore } from '@e-hit/shared--stores'
-  const ViewStore = useViewStore()
-
-  const modules = ViewStore.GET_MODULES()
-
   onMounted(() => {
     nextZIndex()
     visible.value = true
@@ -132,7 +127,11 @@
    * 如果在子应用渲染结束前基座应用发送数据，则在绑定监听函数前数据已经发送，在初始化后不会触发绑定函数，
    * 但这个数据会放入缓存中，此时可以设置autoTrigger为true主动触发一次监听函数来获取数据。
    */
-  window.microApp.addDataListener(dataListener)
+  // window.microApp.addDataListener(dataListener)
+
+  window.microApp.addGlobalDataListener((data) => {
+    state.item?.fn && state.item?.fn(data)
+  })
 
   useEventListener(document, 'keydown', keydown)
 

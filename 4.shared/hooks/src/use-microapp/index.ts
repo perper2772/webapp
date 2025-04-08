@@ -126,7 +126,7 @@ export const routeJump = (value: string, query: any = {}) => {
 }
 
 export const disPatchData = (data) => {
-  if (window) {
+  if (window.microApp) {
     window?.microApp.forceDispatch(data)
   }
 }

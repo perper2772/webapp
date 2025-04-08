@@ -142,9 +142,7 @@
   }
 
   const handleDataChange = (data) => {
-    console.log(`handleDataChange->data`, data)
-
     // 发送数据给子应用 my-app，setData第二个参数只接受对象类型
-    microApp.setData(state.microAppId, { type: '新的数据 box-msg', data })
+    microApp.setGlobalData({ key: 'box-msg', type: 'box-msg', ...data.detail })
   }
 </script>
