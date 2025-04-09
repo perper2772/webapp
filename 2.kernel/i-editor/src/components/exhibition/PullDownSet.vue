@@ -126,6 +126,7 @@
   const insertTable = (item: any, row: number, col: number) => {
     let tableData = JSON.parse(JSON.stringify(TableDefaultData)),
       cols = Math.floor(EditorInstance().getCursorElement().zoneWidth / (col + 1))
+    let initialDatas = EditorInstance().getComputeElment().render(initialData) // 返回的是scale放大或者缩小下行间距为1测量的文本信息
     // 每行 数据
     for (let index = 0; index < col + 1; index++) {
       tableData.cols.push(cols) //  单元格宽度
@@ -134,18 +135,20 @@
       let tableCols = [] // 一列数据
       // 每行 数据
       for (let index = 0; index < col + 1; index++) {
-        TablecellDefaultData.elementList!.push({
-          ...initialData,
-          id: generateRandomString(),
-        })
+        TablecellDefaultData.elementList = [
+          {
+            ...initialDatas,
+            id: generateRandomString(),
+          },
+        ]
         tableCols.push(JSON.parse(JSON.stringify(TablecellDefaultData))) // 单元格数据
-        tableData.cols.push(cols) //  单元格宽度
       }
       tableData.trArr.push(JSON.parse(JSON.stringify(tableCols))) //列数
       tableData.rows.push(tableData.minHeight) //每列默认高度
     }
     state.insertTables[0] = row
     state.insertTables[1] = col
+    console.log('表格：', tableData)
     initialization({
       modelValue: true,
       data: tableData,

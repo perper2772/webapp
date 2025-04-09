@@ -560,11 +560,11 @@ importers:
         specifier: ^2.29.4
         version: 2.29.4
       pinia:
-        specifier: 2.0.0-rc.10
-        version: 2.0.0-rc.10(typescript@5.4.5)(vue@3.4.38)
+        specifier: 2.1.7
+        version: 2.1.7(typescript@5.4.5)(vue@3.4.38)
       pinia-plugin-persist:
         specifier: ^1.0.0
-        version: 1.0.0(pinia@2.0.0-rc.10)(vue@3.4.38)
+        version: 1.0.0(pinia@2.1.7)(vue@3.4.38)
       print-js:
         specifier: ^1.6.0
         version: 1.6.0
@@ -10929,21 +10929,6 @@ packages:
     engines: {node: '>=4'}
     dev: false
 
-  /pinia-plugin-persist@1.0.0(pinia@2.0.0-rc.10)(vue@3.4.38):
-    resolution: {integrity: sha512-M4hBBd8fz/GgNmUPaaUsC29y1M09lqbXrMAHcusVoU8xlQi1TqgkWnnhvMikZwr7Le/hVyMx8KUcumGGrR6GVw==}
-    peerDependencies:
-      '@vue/composition-api': ^1.0.0
-      pinia: ^2.0.0
-      vue: ^2.0.0 || >=3.0.0
-    peerDependenciesMeta:
-      '@vue/composition-api':
-        optional: true
-    dependencies:
-      pinia: 2.0.0-rc.10(typescript@5.4.5)(vue@3.4.38)
-      vue: 3.4.38(typescript@5.4.5)
-      vue-demi: 0.12.5(vue@3.4.38)
-    dev: true
-
   /pinia-plugin-persist@1.0.0(pinia@2.1.7)(vue@3.4.38):
     resolution: {integrity: sha512-M4hBBd8fz/GgNmUPaaUsC29y1M09lqbXrMAHcusVoU8xlQi1TqgkWnnhvMikZwr7Le/hVyMx8KUcumGGrR6GVw==}
     peerDependencies:
@@ -10957,14 +10942,13 @@ packages:
       pinia: 2.1.7(typescript@5.8.2)(vue@3.4.38)
       vue: 3.4.38(typescript@5.8.2)
       vue-demi: 0.12.5(vue@3.4.38)
-    dev: false
 
-  /pinia@2.0.0-rc.10(typescript@5.4.5)(vue@3.4.38):
-    resolution: {integrity: sha512-WY0KQoHxSBylhGc6aBQKPFfAupYHWpI1QBQKJSyK9btwwMTVQpwCdePgPho+ZoEMl832jb7RwfI5TN1srV5VEA==}
+  /pinia@2.1.7(typescript@5.4.5)(vue@3.4.38):
+    resolution: {integrity: sha512-+C2AHFtcFqjPih0zpYuvof37SFxMQ7OEG2zV9jRI12i9BOy3YQVAHwdKtyyc8pDcDyIc33WCIsZaCFWU7WWxGQ==}
     peerDependencies:
-      '@vue/composition-api': ^1.2.2
-      typescript: ^4.4.3
-      vue: ^2.6.14 || ^3.2.0
+      '@vue/composition-api': ^1.4.0
+      typescript: '>=4.4.4'
+      vue: ^2.6.14 || ^3.3.0
     peerDependenciesMeta:
       '@vue/composition-api':
         optional: true
@@ -10993,7 +10977,6 @@ packages:
       typescript: 5.8.2
       vue: 3.4.38(typescript@5.8.2)
       vue-demi: 0.14.10(vue@3.4.38)
-    dev: false
 
   /pinyin-pro@3.26.0:
     resolution: {integrity: sha512-HcBZZb0pvm0/JkPhZHWA5Hqp2cWHXrrW/WrV+OtaYYM+kf35ffvZppIUuGmyuQ7gDr1JDJKMkbEE+GN0wfMoGg==}

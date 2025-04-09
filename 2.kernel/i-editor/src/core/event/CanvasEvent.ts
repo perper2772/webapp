@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 10:01:51
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-07 11:30:10
+ * @LastEditTime: 2025-04-09 10:00:12
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\CanvasEvent.ts
  * @Description: Canvas画布事件监听器
  */
@@ -48,7 +48,7 @@ export class CanvasEvent {
     this.pageContainer.addEventListener('mouseenter', this.mouseenter.bind(this)) // 鼠标移入
     this.pageContainer.addEventListener('mouseleave', this.mouseleave.bind(this)) // 鼠标移开
     this.pageContainer.addEventListener('contextmenu', this.contextmenu.bind(this)) // 右键点击
-    this.pageContainer.addEventListener('mouseup', this.mouseup.bind(this)) // 右键点击
+    this.pageContainer.addEventListener('mouseup', this.mouseup.bind(this)) // 鼠标释放事件
 
     // this.addEvent() //
   }
