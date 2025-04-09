@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 14:39:07
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-07 16:16:31
+ * @LastEditTime: 2025-04-09 10:03:58
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\mousedown.ts
  * @Description: 鼠标按下事件，用于鼠标按下时触发
  */
@@ -91,7 +91,5 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
     }
   } else if (evt.button === 1) {
     console.log('鼠标中键按下')
-  } else if (evt.button === 2) {
-    console.log('鼠标右键按下')
   }
 }

@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-27 17:36:58
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-18 09:57:41
+ * @LastEditTime: 2025-04-09 14:18:07
  * @FilePath: \webapp\2.kernel\i-editor\src\components\popUpBox\DropDownBox.vue
  * @Description: 下拉框封装
 -->
@@ -24,7 +24,6 @@
       >
         <slot name="footer" :item="item" :index="index">
           <!-- 默认显示内容 -->
-
           <p>
             <svg class="icon svg-icon" aria-hidden="true" v-if="item.icon" style="width: 14px; height: 14px">
               <use :xlink:href="'#icon-edit-' + item.icon"></use>
@@ -40,6 +39,9 @@
 
 <script setup lang="ts">
   import { defineProps, reactive, computed, watch, defineEmits } from 'vue'
+  import { EventType } from '../../dataset/enum/EventType'
+  import EditorInstance from '../../editor/Index'
+
   const emit = defineEmits<{
     (e: 'DropDownBox', flag?: any): void
     (e: 'click', flag?: any): void
@@ -162,9 +164,12 @@
     }
   )
   const handleClick = (item: any) => {
-    console.log(333333333, item)
-
-    emit('click', item) //鼠标移入
+    // 右键菜单
+    if (props.mousePosition.type == EventType.CONTEXTMENU) {
+      EditorInstance().getRightOperation().rightMenuOperation(item)
+    } else {
+      emit('click', item) //顶部菜单点击
+    }
   }
 </script>
 

@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-07 16:13:09
+ * @LastEditTime: 2025-04-09 14:18:35
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -25,6 +25,7 @@ import { Cursor } from './cursor/Cursor'
 import { DeleteData } from './update/DeleteData'
 import { InsertNewData } from './update/InsertNewData'
 import { EditData } from './update/EditData'
+import { RightOperation } from './update/RightOperation'
 
 import { ConvertToCanvasData } from './convert/ConvertToCanvasData'
 import { CanvasEvent } from './event/CanvasEvent'
@@ -64,6 +65,7 @@ export default class Editor {
   private deleteData: DeleteData
   private insertNewData: InsertNewData
   private editData: EditData //编辑控件属性数据
+  private rightOperation: RightOperation //右键菜单操作
 
   private keydown: Keydown
   private canvasEvent: CanvasEvent
@@ -116,6 +118,7 @@ export default class Editor {
     this.deleteData = new DeleteData(this) // 删除的元素
     this.insertNewData = new InsertNewData(this) // 插入新的元素
     this.editData = new EditData(this) // 编辑控件属性数据
+    this.rightOperation = new RightOperation(this) //右键菜单操作
 
     this.canvasEvent.register() // 注册canvas画布事件
     this.keydown.register() // 注册键盘事件
@@ -194,6 +197,10 @@ export default class Editor {
    */
   public getInsertNewData(): InsertNewData {
     return this.insertNewData
+  }
+  //右键菜单操作
+  public getRightOperation(): RightOperation {
+    return this.rightOperation
   }
   // 计算页
   public getComputePage(): ComputePage {
