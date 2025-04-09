@@ -126,6 +126,8 @@ export const routeJump = (value: string, query: any = {}) => {
 }
 
 export const disPatchData = (data) => {
+  if (typeof data !== 'object') return console.warn('data must be object')
+  if (Array.isArray(data)) return console.warn('data must be object, But get array')
   if (window.microApp) {
     window?.microApp.forceDispatch(data)
   }
