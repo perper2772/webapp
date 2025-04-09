@@ -11,18 +11,23 @@ export interface Rules {
 }
 
 export interface WidgetForm {
+  label?: string
+  type?: string
   list: any[]
   config: {
     size: string
     hideRequiredAsterisk: boolean
     styleSize: any
     event: any
-    labelWidth: number
+    labelWidth?: number
     labelPosition: string
     saveApi: string
     setDataFun: string
     getDataApi: string
     setInitDataFun: string
+    isShowSubmitBtn: boolean
+    getDataApiParams: Array<{ label: string; value: string }>
+    bts?: Array<{ label: string; value: string }>
   }
 }
 
@@ -34,8 +39,8 @@ export interface SiderBar {
 }
 
 export const siderBar: SiderBar[] = [
-  {type: 'components', name: '组件列表', icon: 'el#Menu' },
-  {type: 'module', name: '模块管理', icon: 'el#CopyDocument' },
+  { type: 'components', name: '组件列表', icon: 'el#Menu' },
+  { type: 'module', name: '模块管理', icon: 'el#CopyDocument' },
 ]
 
 const rules: Rules = {
@@ -111,184 +116,132 @@ export type Control = Array<
     }
 >
 
+export const basicFormConfig = {
+  size: 'default',
+  hideRequiredAsterisk: false,
+  styleSize: {
+    width: '',
+    height: '',
+    margin: 'auto',
+  },
+  labelWidth: 110,
+  labelPosition: 'right',
+  isShowSubmitBtn: true,
+}
+
 export const widgetForm: WidgetForm = {
   list: [],
   config: {
-    size: 'default',
-    hideRequiredAsterisk: false,
+    ...basicFormConfig,
     styleSize: {
       width: '',
       height: '',
       margin: 'auto',
     },
     event: {},
-    labelWidth: 100,
-    labelPosition: 'right',
     saveApi: '',
     getDataApi: '',
     setDataFun: '',
     setInitDataFun: '',
+    getDataApiParams: [],
+    bts: [],
   },
+}
+
+// 基础弹框数据
+export const basicDialogue = () => {
+  return {
+    type: 'v_dialogue',
+    form: {},
+    label: '弹出框',
+    list: [],
+    options: {
+      floatWidth: '50%',
+      isShowSubmitBtn: true,
+      eventList: [],
+    },
+  }
+}
+
+// 组件默认事件配置
+export const eventList = {
+  v_input: [
+    { type: 'focus', function: '', params: 'event, api' },
+    { type: 'change', function: '', params: '' },
+    { type: 'blur', function: '', params: '' },
+  ],
+  v_radioGroup: [
+    { type: 'change', function: '', params: 'model' },
+    { type: 'effect', function: '', params: 'model' },
+  ],
+  v_rate: [{ type: 'change', function: '', params: 'model' }],
+  v_text: [{ type: 'effect', function: '', params: 'model' }],
+  v_combogrid: [
+    { type: 'focus', function: '' },
+    { type: 'change', function: '' },
+    { type: 'blur', function: '' },
+    { type: 'rowDblclick', function: '' },
+  ],
+  v_table: [
+    { type: 'focus', function: '' },
+    { type: 'change', function: '' },
+    { type: 'blur', function: '' },
+    { type: 'rowDblclick', function: '' },
+  ],
+  v_button: [{ type: 'click', params: '' }],
+  v_dialogue: [
+    { type: 'beforeClose', function: '', params: 'formModel, model', description: '关闭弹框前触发' },
+    { type: 'beforeOpen', function: '', params: 'formModel, model', description: '打开弹框前触发' },
+    { type: 'onsubmit', function: '', params: 'formModel, model', description: '点击确定按钮触发' },
+  ],
 }
 
 export const basicComponents = [
   {
     label: '单行文本',
-    type: 'input',
-    modulePath: 'v_input.vue',
-    options: {
-      width: '100%',
-      defaultValue: '',
-      placeholder: '',
-      maxlength: null,
-      prefix: '',
-      suffix: '',
-      prepend: '',
-      append: '',
-      disabled: false,
-      clearable: false,
-      hiding: false,
-      readonly: false,
-      //需要保存的配置项,初始化时将这部分挂载到module.options
-      required: false,
-      size: 'default',
-      labelWidth: '',
-      style: '',
-      eventList: [
-        { type: 'focus', function: '', params: 'event, api' },
-        { type: 'change', function: '', params: '' },
-        { type: 'blur', function: '', params: '' },
-      ],
-      rules,
-      event: {},
-    },
-  },
-  {
-    label: '密码框',
-    type: 'password',
-    modulePath: 'v_input.vue',
-    options: {
-      width: '100%',
-      defaultValue: '',
-      labelWidth: '',
-      placeholder: '',
-      maxlength: null,
-      prefix: '',
-      suffix: '',
-      prepend: '',
-      append: '',
-      showPassword: true,
-      disabled: false,
-      clearable: false,
-      readonly: false,
-      rules,
-      event: {},
-    },
-  },
-  {
-    label: '多行文本',
-    type: 'textarea',
-    modulePath: 'v_input.vue',
-    options: {
-      width: '100%',
-      labelWidth: '',
-      defaultValue: '',
-      placeholder: '',
-      maxlength: null,
-      rows: 3,
-      autosize: false,
-      showWordLimit: false,
-      disabled: false,
-      clearable: false,
-      readonly: false,
-      rules,
-      event: {},
-      style: '',
-    },
+    type: 'v_input',
+    options: {},
   },
   {
     label: '计数器',
-    type: 'number',
+    type: 'v_inputNumber',
     modulePath: 'v_inputNumber.vue',
-    options: {
-      width: '100%',
-      defaultValue: 0,
-      placeholder: '',
-      min: 0,
-      max: 100,
-      step: 1,
-      controls: true,
-      disabled: false,
-      readonly: false,
-      required: false,
-      size: 'default',
-      labelWidth: '',
-      style: '',
-      options: [],
-      rules,
-      event: {},
-    },
+    options: {},
   },
   {
     label: '单选框组',
-    type: 'radio',
+    type: 'v_radioGroup',
     modulePath: 'v_radioGroup.vue',
     options: {
-      defaultValue: '',
-      width: '',
-      inline: true,
+      layoutDirection: 'horizontal',
+      // inline: true,
       remote: false,
-      showLabel: false,
       remoteFunc: null,
       options: [
         {
           value: 'value 1',
           label: 'label 1',
         },
-        {
-          value: 'value 2',
-          label: 'label 2',
-        },
       ],
-      required: false,
       placeholder: '',
-      disabled: false,
-      size: 'default',
-      labelWidth: '',
-      style: '',
       props: {
         value: 'value',
         label: 'label',
       },
-      rules,
-      event: {},
-      eventList: [{ type: 'change', function: '' }],
     },
   },
   {
     label: '多选框组',
-    type: 'checkbox',
+    type: 'v_checkboxGroup',
     modulePath: 'v_checkboxGroup.vue',
     options: {
       defaultValue: [],
-      width: '',
-      inline: true,
       remote: false,
-      showLabel: false,
       remoteFunc: '',
-      labelWidth: '',
       options: [
         {
           label: 'label 1',
           value: 'value 1',
-        },
-        {
-          label: 'label 2',
-          value: 'value 2',
-        },
-        {
-          label: 'label 3',
-          value: 'value 3',
         },
       ],
       remoteOptions: [],
@@ -296,20 +249,15 @@ export const basicComponents = [
         value: 'value',
         label: 'label',
       },
-      disabled: false,
       //需要保存的配置项,初始化时将这部分挂载到module.options
-      required: false,
       placeholder: '',
       size: 'default',
-      style: '',
       controls: false,
-      rules,
-      event: {},
     },
   },
   {
     label: '时间选择器',
-    type: 'time',
+    type: 'v_timePicker',
     modulePath: 'v_timePicker.vue',
     options: {
       defaultValue: '',
@@ -320,21 +268,15 @@ export const basicComponents = [
       readonly: false,
       editable: true,
       clearable: true,
-      disabled: false,
-      required: false,
       dataType: 'string',
       pattern: '',
       size: 'default',
-      labelWidth: '',
-      style: '',
       controls: false,
-      rules,
-      event: {},
     },
   },
   {
     label: '日期选择器',
-    type: 'date',
+    type: 'v_datePicker',
     modulePath: 'v_datePicker.vue',
     options: {
       defaultValue: '',
@@ -346,25 +288,18 @@ export const basicComponents = [
       readonly: false,
       editable: true,
       clearable: true,
-      disabled: false,
-      required: false,
       dataType: 'string',
       pattern: '',
       size: 'default',
-      labelWidth: '',
-      style: '',
-      rules,
-      event: {},
     },
   },
   {
     label: '日期时间',
-    type: 'datetime',
+    type: 'v_datePicker',
     modulePath: 'v_datePicker.vue',
     options: {
       defaultValue: '',
       width: '',
-      labelWidth: '',
       type: 'datetime',
       placeholder: '请选择时间',
       format: 'YYYY-MM-DD HH:mm:ss',
@@ -372,108 +307,49 @@ export const basicComponents = [
       readonly: false,
       editable: true,
       clearable: true,
-      disabled: false,
-      rules,
-      style: '',
-      event: {},
     },
   },
   {
     label: '评分',
-    type: 'rate',
+    type: 'v_rate',
     modulePath: 'v_rate.vue',
     options: {
-      defaultValue: 0,
-      labelWidth: '',
-      max: 5,
       allowHalf: false,
-      disabled: false,
-      rules,
-      style: '',
-      event: {},
+      clearable: true,
     },
   },
   {
     label: '下拉选择框',
-    type: 'select',
+    type: 'v_select',
     modulePath: 'v_select.vue',
-    options: {
-      defaultValue: '',
-      width: '200px',
-      labelWidth: '',
-      multiple: false,
-      placeholder: '',
-      remote: false,
-      showLabel: false,
-      filterable: false,
-      clearable: false,
-      disabled: false,
-      props: {
-        label: 'label',
-        value: 'value',
-      },
-      options: [{ label: 'lable 1', value: 'value 1' }],
-      params: [{ label: 'label1', value: 'value1' }],
-      remoteOptions: [],
-      remoteFunc: null,
-      rules,
-      style: '',
-      event: {},
-    },
+    options: {},
   },
   {
     label: '开关',
-    type: 'switch',
+    type: 'v_switch',
     modulePath: 'v_switch.vue',
-    options: {
-      defaultValue: false,
-      labelWidth: '',
-      disabled: false,
-      activeText: '',
-      inactiveText: '',
-      rules,
-      style: '',
-      event: {},
-    },
+    options: {},
   },
   {
     label: '滑块',
-    type: 'slider',
+    type: 'v_slider',
     modulePath: 'v_slider.vue',
     options: {
-      defaultValue: 0,
-      width: '',
-      labelWidth: '',
-      min: 0,
-      max: 100,
-      step: 1,
-      disabled: false,
       range: false,
-      rules,
-      style: '',
-      event: {},
     },
   },
   {
     label: '文字',
-    type: 'text',
+    type: 'v_text',
     modulePath: 'v_text.vue',
-    options: {
-      labelWidth: '',
-      defaultValue: 'This is a text',
-      style: '',
-    },
+    options: {},
   },
   {
     label: '输入表格',
     type: 'v_combogrid',
     modulePath: 'v_combogrid.vue',
     options: {
-      defaultValue: '',
-      labelWidth: '',
-      showLabel: false,
       inputlabel: '',
-      remote: false,
       options: [
         {
           prop1: 'prop1',
@@ -484,18 +360,7 @@ export const basicComponents = [
         value: 'value',
         label: 'label',
       },
-      disabled: false,
-      pagination: false,
-      rules,
-      event: {},
-      required: false,
-      placeholder: '',
-      style: '',
       fields: ['prop1', 'prop2'],
-      remoteFunc: null,
-      slotHeader: false,
-      width: '',
-      floatWidth: '450px',
       requestArgs: [
         {
           label: 'label',
@@ -507,16 +372,6 @@ export const basicComponents = [
           label: '列名1',
           prop: 'prop1',
         },
-        {
-          label: '列名2',
-          prop: 'prop2',
-        },
-      ],
-      eventList: [
-        { type: 'focus', function: '' },
-        { type: 'change', function: '' },
-        { type: 'blur', function: '' },
-        { type: 'rowDblclick', function: '' },
       ],
       elements: [],
     },
@@ -526,10 +381,7 @@ export const basicComponents = [
     type: 'v_table',
     modulePath: 'v_table.vue',
     options: {
-      defaultValue: '',
-      showLabel: false,
       inputlabel: '',
-      labelWidth: '',
       data: [
         {
           label: 'label',
@@ -540,17 +392,8 @@ export const basicComponents = [
         value: 'value',
         label: 'label',
       },
-      disabled: false,
-      pagination: false,
-      rules,
-      event: {},
-      required: false,
-      pattern: '',
-      placeholder: '',
       width: 420,
-      style: '',
       fields: ['value', 'label'],
-      remoteFunc: null,
       requestArgs: [
         {
           label: 'label',
@@ -563,12 +406,49 @@ export const basicComponents = [
           prop: 'prop',
         },
       ],
-      eventList: [
-        { type: 'focus', function: '' },
-        { type: 'change', function: '' },
-        { type: 'blur', function: '' },
-        { type: 'rowDblclick', function: '' },
+    },
+  },
+  {
+    label: '按钮',
+    type: 'v_button',
+    modulePath: 'v_button.vue',
+    options: {
+      dialogConfig: {
+        enable: false,
+      },
+    },
+  },
+  {
+    label: '树形组件',
+    type: 'v_tree',
+    // icon: 'el#FolderOpened',
+    modulePath: 'v_tree.vue',
+    options: {
+      labelWidth: 0,
+      data: [
+        //   {labelName:'新标签页',children:[],id:1}
       ],
+      defaultProps: {
+        children: 'children',
+        label: 'labelName',
+      },
+      defaultExpandAll: false,
+      checkStrictly: false,
+      nodeKey: 'id',
+      exkeys: [],
+      ckkeys: [],
+      height: '400px',
+      width: '200px',
+      hideExpandIcon: false,
+      // horizontalLayout: false, // 新增横向布局
+      // style: {
+      //   height: '400px',
+      //   width: '200px',
+      // },
+      // treeStyle:{
+      //   height: '100px',
+      //   width: '50px',
+      // }
     },
   },
 ]
@@ -576,27 +456,33 @@ export const basicComponents = [
 export const advanceComponents = [
   {
     label: '上传',
-    type: 'img-upload',
+    type: 'v_upload',
     modulePath: 'v_upload.vue',
-    options: {
-      defaultValue: [],
-      name: 'file',
-      action: 'http://example.com/upload',
-      method: 'post',
-      listType: 'text',
-      accept: 'image/*',
-      limit: 3,
-      multiple: false,
-      disabled: false,
-      rules,
-    },
+    options: {},
   },
   {
     label: '文字',
-    type: 'text',
+    type: 'v_text',
     modulePath: 'v_text.vue',
+    options: {},
+  },
+  {
+    label: '标签页',
+    type: 'v_tabs',
+    modulePath: 'v_tabs.vue',
     options: {
-      defaultValue: 'This is a text',
+      height: '320px',
+      type: 'card',
+      // editable: false,
+      // tabPosition: 'top',
+      activeName: 'name',
+      columns: [
+        {
+          name: 'name',
+          title: '新标签页',
+          list: [],
+        },
+      ],
     },
   },
   // {
@@ -610,7 +496,7 @@ export const advanceComponents = [
   // },
   {
     label: '级联选择器',
-    type: 'cascader',
+    type: 'v_cascader',
     modulePath: 'v_cascader.vue',
     options: {
       defaultValue: [],
@@ -618,7 +504,6 @@ export const advanceComponents = [
       placeholder: '',
       disabled: false,
       clearable: false,
-      filterable: false,
       remote: false,
       remoteOptions: [],
       props: {
@@ -627,16 +512,13 @@ export const advanceComponents = [
         children: 'children',
       },
       remoteFunc: '',
-      rules,
     },
   },
   {
     label: '富文本编辑器',
-    type: 'editor',
+    type: 'v_editor',
     modulePath: 'v_editor.vue',
-    options: {
-      defaultValue: 'This is a editor',
-    },
+    options: {},
   },
 ]
 
@@ -658,6 +540,7 @@ export const layoutComponents = [
       gutter: 0,
       justify: 'start',
       align: 'top',
+      style: '',
     },
   },
   {

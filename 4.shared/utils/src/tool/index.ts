@@ -17,7 +17,7 @@ import {
   birthdayToAge,
   IsIdCard,
 } from './base'
-import { message, confirm, notify } from './feedback'
+import { message, confirm, notify, createBox } from './feedback'
 
 export {
   md5,
@@ -57,4 +57,5 @@ export {
   pointer,
   numberToFixed,
   dictName,
+  createBox,
 }

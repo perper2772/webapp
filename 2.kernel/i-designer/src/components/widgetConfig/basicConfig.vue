@@ -1,51 +1,38 @@
 <template>
-  <!-- <CodeEditor :modelValue="module.options.event[item]" language="json"  style='height: 150px'/> -->
-  <el-form-item label="字段标识" v-if="module.type !== 'grid' && module.type !== 'position'">
+  <el-form-item label="字段标识" v-if="exclude('grid,position')">
     <el-input v-model="module.model" />
   </el-form-item>
 
-  <el-form-item label="标题" v-if="module.type !== 'grid' && module.type !== 'position'">
+  <el-form-item label="标题" v-if="exclude('grid,position')">
     <el-input v-model="module.label" />
   </el-form-item>
 
-  <el-form-item label="标题宽度" v-if="hasKey('labelWidth')">
-    <el-input v-model="module.options.labelWidth" />
+  <el-form-item label="标题宽度" v-if="exclude('grid,position')">
+    <el-input-number v-model="module.options.labelWidth" :min="0" :precision="0" />
   </el-form-item>
 
-  <el-form-item label="宽度" v-if="hasKey('width')">
+  <el-form-item label="宽度" v-if="exclude('grid,position')">
     <el-input v-model="module.options.width" />
   </el-form-item>
 
-  <el-form-item label="占位内容" v-if="hasKey('placeholder')">
+  <el-form-item label="占位内容" v-if="include('v_input,v_text,v_radioGroup,v_checkboxGroup,v_select,v_rate,v_switch,v_slider')">
     <el-input v-model="module.options.placeholder" />
   </el-form-item>
+  <el-form-item label="范围选择" v-if="include('v_slider')">
+    <el-switch v-model="module.options.range" @change="handleSliderModeChange" />
+  </el-form-item>
+  <el-form-item label="默认内容" v-if="include('v_text')">
+    <el-input type="textarea" v-if="include('v_input,v_text')" v-model="module.options.defaultValue" />
 
-  <el-form-item
-    label="默认内容"
-    v-if="
-      hasKey('defaultValue') &&
-      (module.type === 'input' ||
-        module.type === 'password' ||
-        module.type === 'textarea' ||
-        module.type === 'text' ||
-        module.type === 'rate' ||
-        module.type === 'switch' ||
-        module.type === 'slider')
-    "
-  >
-    <el-input
-      v-if="module.type === 'input' || module.type === 'password' || module.type === 'text'"
-      v-model="module.options.defaultValue"
-    />
-    <el-input type="textarea" v-if="module.type === 'textarea'" v-model="module.options.defaultValue" />
     <el-rate
-      v-if="module.type === 'rate'"
+      v-if="module.type === 'v_rate'"
       v-model="module.options.defaultValue"
       :max="module.options.max"
       :allowHalf="module.options.allowHalf"
     />
-    <el-switch v-if="module.type === 'switch'" v-model="module.options.defaultValue" />
-    <template v-if="module.type === 'slider'">
+    <el-switch v-if="module.type === 'v_switch'" v-model="module.options.defaultValue" />
+    <template v-if="module.type === 'v_slider'"
+      >{{ module.options }}
       <el-input-number v-if="!module.options.range" v-model.number="module.options.defaultValue" />
       <template v-if="module.options.range">
         <el-input-number v-model.number="module.options.defaultValue[0]" :max="module.options.max" />
@@ -54,20 +41,23 @@
     </template>
   </el-form-item>
 
-  <el-form-item label="最大长度" v-if="hasKey('maxlength')">
+  <el-form-item label="最大长度" v-if="include('v_input,textarea,password')">
     <el-input v-model.number="module.options.maxlength" />
   </el-form-item>
 
-  <el-form-item label="最大值" v-if="hasKey('max')">
+  <el-form-item label="最大值" v-if="include('v_inputNumber,v_slider,v_rate')">
     <el-input-number v-model.number="module.options.max" />
   </el-form-item>
 
-  <el-form-item label="最小值" v-if="hasKey('min')">
+  <el-form-item label="最小值" v-if="include('v_inputNumber,v_slider')">
     <el-input-number v-model.number="module.options.min" />
   </el-form-item>
 
-  <el-form-item label="步长" v-if="hasKey('step')">
+  <el-form-item label="步长" v-if="include('v_inputNumber,v_slider')">
     <el-input-number v-model.number="module.options.step" :min="0" />
+  </el-form-item>
+  <el-form-item label="精度" v-if="include('v_inputNumber')">
+    <el-input-number v-model.number="module.options.precision" :min="0" />
   </el-form-item>
 
   <!-- <el-form-item label="前缀" v-if="hasKey('prefix')">
@@ -78,32 +68,24 @@
     <el-input v-model="module.options.suffix" />
   </el-form-item> -->
 
-  <el-form-item label="前置标签" v-if="hasKey('prepend')">
+  <el-form-item label="前置标签" v-if="include('v_input')">
     <el-input v-model="module.options.prepend" />
   </el-form-item>
 
-  <el-form-item label="后置标签" v-if="hasKey('append')">
+  <el-form-item label="后置标签" v-if="include('v_input')">
     <el-input v-model="module.options.append" />
   </el-form-item>
 
-  <el-form-item label="选中时的内容" v-if="hasKey('activeText')">
+  <el-form-item label="选中时的内容" v-if="include('v_switch')">
     <el-input v-model="module.options.activeText" />
   </el-form-item>
 
-  <el-form-item label="非选中时的内容" v-if="hasKey('inactiveText')">
+  <el-form-item label="非选中时的内容" v-if="include('v_switch')">
     <el-input v-model="module.options.inactiveText" />
   </el-form-item>
 
   <el-form-item label="文本框可输入" v-if="hasKey('editable')">
     <el-switch v-model="module.options.editable" />
-  </el-form-item>
-
-  <el-form-item label="范围选择" v-if="hasKey('range')">
-    <el-switch v-model="module.options.range" @change="handleSliderModeChange" />
-  </el-form-item>
-
-  <el-form-item label="是否显示切换按钮" v-if="hasKey('showPassword')">
-    <el-switch v-model="module.options.showPassword" />
   </el-form-item>
 
   <el-form-item label="是否显示字数" v-if="hasKey('showWordLimit')">
@@ -122,32 +104,39 @@
     <el-switch v-model="module.options.allowHalf" />
   </el-form-item>
 
-  <el-form-item label="布局方式" v-if="hasKey('inline')">
+  <el-form-item label="布局方式" v-if="include('v_checkboxGroup')">
     <el-radio-group v-model="module.options.inline">
       <el-radio-button :value="true">行内</el-radio-button>
       <el-radio-button :value="false">块级</el-radio-button>
     </el-radio-group>
   </el-form-item>
 
-  <el-form-item label="是否多选" v-if="hasKey('multiple')">
+  <el-form-item label="单选框选项排列方向" v-if="include('v_radioGroup')">
+    <el-radio-group v-model="module.options.layoutDirection">
+      <el-radio label="horizontal">横向排列</el-radio>
+      <el-radio label="vertical">纵向排列</el-radio>
+    </el-radio-group>
+  </el-form-item>
+
+  <el-form-item label="是否多选" v-if="include('v_select,v_upload')">
     <el-switch v-model="module.options.multiple" @change="handleSelectModeChange" />
   </el-form-item>
 
-  <el-form-item label="是否可搜索" v-if="hasKey('filterable')">
+  <el-form-item label="是否可搜索" v-if="include('v_select,v_cascader')">
     <el-switch v-model="module.options.filterable" />
   </el-form-item>
 
-  <el-form-item label="是否显示标签" v-if="hasKey('showLabel')">
+  <el-form-item label="是否显示标签" v-if="include('v_radioGroup, v_checkboxGroup, v_select')">
     <el-switch v-model="module.options.showLabel" />
   </el-form-item>
 
-  <el-form-item label="自定义样式" v-if="hasKey('style')">
+  <el-form-item label="自定义样式" v-if="exclude('')">
     <div style="width: 100%; height: 110px">
       <v-codemirror :codeStyle="{ height: '110px' }" v-model="module.options.style" dark language="json" />
     </div>
   </el-form-item>
 
-  <el-form-item label="是否隐藏组件" v-if="hasKey('hiding')">
+  <el-form-item label="是否隐藏组件" v-if="exclude('grid,v_dialogue')">
     <el-switch v-model="module.options.hiding" />
   </el-form-item>
 </template>
@@ -176,22 +165,6 @@
       })
       const clickLine = (row) => {
         state.eventName = row.type
-      }
-      const haveBeenUsed = computed(() => {
-        let adc: Record<string, any>[] = []
-        if (_this.module.options.eventList) {
-          Object.keys(_this.module.options.event).forEach((item) => {
-            adc.push({ type: item, function: _this.module.options.event[item] })
-          })
-        }
-        return adc
-      })
-      const addEvent = (name) => {
-        if (_this.module.options.eventList) {
-          if (!_this.module.options.event[name]) {
-            _this.module.options.event[name] = ''
-          }
-        }
       }
 
       const customStyle = computed({
@@ -229,15 +202,25 @@
         checked ? (_this.module.options.defaultValue = [10, 90]) : (_this.module.options.defaultValue = 0)
       }
 
+      const include = (str: string) => {
+        const arr = str && str.split(',')
+        return arr.includes(_this.module.type)
+      }
+
+      function exclude(str: string): Boolean {
+        const arr = str && str.split(',')
+        return !arr.includes(_this.module.type)
+      }
+
       return {
-        haveBeenUsed,
         clickLine,
-        addEvent,
         hasKey,
         handleSelectModeChange,
         handleSliderModeChange,
         ...toRefs(state),
         customStyle,
+        include,
+        exclude,
       }
     },
   })

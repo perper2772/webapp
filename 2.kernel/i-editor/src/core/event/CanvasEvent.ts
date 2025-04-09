@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 10:01:51
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-28 16:45:21
+ * @LastEditTime: 2025-04-09 10:00:12
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\CanvasEvent.ts
  * @Description: Canvas画布事件监听器
  */
@@ -10,7 +10,7 @@ import { mousemove } from './incident/mousemove'
 import { click } from './incident/click'
 import { dblclick } from './incident/dblclick'
 import { mousedown } from './incident/mousedown'
-import { mouseout } from './incident/mouseout'
+import { mouseleave } from './incident/mouseleave'
 import { contextmenu } from './incident/contextmenu'
 import { mouseup } from './incident/mouseup'
 import { input } from './incident/input'
@@ -46,9 +46,9 @@ export class CanvasEvent {
     this.pageContainer.addEventListener('dblclick', this.dblclick.bind(this)) // 双击事件
     this.pageContainer.addEventListener('mousedown', this.mousedown.bind(this)) // 鼠标按下
     this.pageContainer.addEventListener('mouseenter', this.mouseenter.bind(this)) // 鼠标移入
-    this.pageContainer.addEventListener('mouseout', this.mouseout.bind(this)) // 鼠标移开
+    this.pageContainer.addEventListener('mouseleave', this.mouseleave.bind(this)) // 鼠标移开
     this.pageContainer.addEventListener('contextmenu', this.contextmenu.bind(this)) // 右键点击
-    this.pageContainer.addEventListener('mouseup', this.mouseup.bind(this)) // 右键点击
+    this.pageContainer.addEventListener('mouseup', this.mouseup.bind(this)) // 鼠标释放事件
 
     // this.addEvent() //
   }
@@ -173,7 +173,6 @@ export class CanvasEvent {
    * @param evt MouseEvent 鼠标事件对象
    */
   public mouseenter(evt: MouseEvent) {
-    console.log('鼠标移入')
     this.editor.getKeydown().addEvent()
   }
   /**
@@ -181,10 +180,18 @@ export class CanvasEvent {
    *
    * @param evt 鼠标事件对象
    */
-  public mouseout(evt: MouseEvent) {
-    console.log('鼠标移出')
+  public mouseleave(evt: MouseEvent) {
+    // 如果正在输入拼音，忽略mouseleave
+    // 获取鼠标相对于页面的坐标
+    const { clientX, clientY } = evt
+    // 获取目标元素的位置和尺寸
+    const rect = this.pageContainer.getBoundingClientRect()
+    // 判断鼠标是否仍在目标元素范围内
+    if (clientX >= rect.left && clientX <= rect.right && clientY >= rect.top && clientY <= rect.bottom) {
+      return // 忽略事件
+    }
     this.editor.getKeydown().removeEvent()
-    mouseout(evt, this)
+    mouseleave(evt, this)
   }
 
   public input(data: string) {

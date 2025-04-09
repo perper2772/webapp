@@ -59,10 +59,16 @@
     },
   })
 
+  const gateway = import.meta.env.VITE_GATEWAY
+  const hos_emr = import.meta.env.VITE_BASE_URL
+  const hit_basis = import.meta.env.VITE_HIT_BASIS_URL
+  const project_env = import.meta.env.VITE_PROJECT_ENV
+
   watch(
     () => props.params,
     (n, o) => {
       if (JSON.stringify(n) === JSON.stringify(o) && state.options.length) return
+      if (JSON.stringify(n) === JSON.stringify(o) && props.remote && props.url) return //仅用于远程搜索，避免重复请求
       initData()
     },
     {
@@ -88,7 +94,16 @@
       console.warn(`dictSelect组件只需传一种数据展示的方法,  url: ${props.url} 和 options 只有一种可以使用`)
     if (!props.url || state.options.length) return
 
-    proxy.$http.requestJSON(props.type, props.url, props.params).then((res) => {
+    let url = props.url
+    if (gateway != undefined) {
+      if (url?.includes('/hos-emr')) {
+        url = hos_emr + url
+      } else if (url?.includes('/hit-basis')) {
+        url = hit_basis + url
+      }
+    }
+
+    proxy.$http.requestJSON(props.type, url, props.params).then((res) => {
       if (res.data) {
         state.options = Array.isArray(res.data) ? res.data : res.data.records
 
@@ -111,18 +126,18 @@
   if (props.initFetch) initData()
 
   // 远程搜索
-  function remoteMethod(query: string) {
+  async function remoteMethod(query: string) {
     // 值为空，返回所有选项，只用filterable
     // if (!props.remote && !query) return
     if (props.remote) {
       emits('update:remoteQuery', query)
       if (props.url) {
+        state.options = []
         //用于远程搜索
-        proxy.$http.requestJSON(props.type, props.url, { ...props.params, keyword: query }).then((res: any) => {
-          if (res.data) {
-            state.options = Array.isArray(res.data) ? res.data : res.data.records
-          }
-        })
+        const { data } = await proxy.$http.requestJSON(props.type, props.url, { ...props.params, [props.remoteName]: query })
+        if (data) {
+          state.options = Array.isArray(data) ? data : data.records
+        }
       }
     } else {
       // const list = state.options.filter((item) => {
@@ -149,6 +164,17 @@
     props.label && emits('update:inputlabel', item[props.label])
     emits('change', oldvalue, item)
   }
+  watch(
+    () => props.modelValue,
+    (newVal) => {
+      if (!newVal) return
+      const item = state.options.find((it) => it[props.code] === newVal)
+      if (item) {
+        emits('update:inputlabel', item[props.label])
+      }
+    },
+    { immediate: true }
+  )
 </script>
 
 <style lang="scss" scoped></style>

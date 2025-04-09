@@ -1,5 +1,5 @@
 <template>
-  <div calss="previewCase">
+  <div>
     <el-form
       ref="generateFormRef"
       label-suffix=":"
@@ -10,51 +10,34 @@
       :label-width="`${widgetForm.config.labelWidth}px`"
       :hide-required-asterisk="widgetForm.config.hideRequiredAsterisk"
     >
-      <template v-for="(element, index) of widgetForm.list" :key="element.model">
-        <template v-if="element.type === 'grid'">
-          <el-row
-            type="flex"
-            v-if="element.key"
-            :key="element.key"
-            :gutter="element.options.gutter ?? 0"
-            :justify="element.options.justify"
-            :align="element.options.align"
-          >
-            <el-col v-for="(col, colIndex) of element.columns" :key="colIndex" :span="col.span ?? 0">
-              <generateFormItem
-                :model="formModel"
-                :element="colItem"
-                :config="widgetForm.config"
-                v-for="colItem of col.list"
-                :key="colItem.key"
-                :disabled="disabled"
-              />
-            </el-col>
-          </el-row>
-        </template>
-        <template v-if="element.type === 'position'">
-          <div class="locationAttribute" :style="locationAttribute(element.options)">
-            <template v-for="(col, colIndex) of element.columns" :key="colIndex">
-              <generateFormItem
-                :model="formModel"
-                :element="colItem"
-                :config="widgetForm.config"
-                v-for="colItem of col.list"
-                :key="colItem.key"
-                :disabled="disabled"
-              />
-            </template>
-          </div>
-        </template>
-        <generateFormItem
-          v-if="element.type !== 'grid' && element.type !== 'position' && !element.hidden"
-          :element="element"
-          :model="formModel"
-          :config="widgetForm.config"
-          :disabled="disabled"
-        />
-      </template>
+      <renderForm :widgetForm="widgetForm" :model="formModel" />
     </el-form>
+
+    <v-window
+      v-if="dialogueConfig.visible"
+      v-model="dialogueConfig.visible"
+      :title="dialogueConfig.label"
+      @opened="beforeOpen"
+      @close="beforeClose"
+      :width="dialogueConfig.config?.floatWidth || 800"
+    >
+      <el-form
+        ref="generateFormRef"
+        label-suffix=":"
+        :model="formModel"
+        :rules="rules"
+        :size="dialogueConfig.config?.size"
+        :label-position="dialogueConfig.config?.labelPosition || 'right'"
+        :label-width="`${dialogueConfig.config?.labelWidth}px`"
+        :hide-required-asterisk="dialogueConfig.config?.hideRequiredAsterisk"
+      >
+        <renderForm :widgetForm="dialogueConfig" :model="dialogueConfig.form" />
+      </el-form>
+      <template #footer v-if="dialogueConfig.config?.isShowSubmitBtn">
+        <el-button type="primary" :size="dialogueConfig.config.size" @click="onsubmit">确定</el-button>
+        <el-button :size="dialogueConfig.config.size" @click="dialogueConfig.visible = false">取消</el-button>
+      </template>
+    </v-window>
   </div>
 </template>
 
@@ -65,11 +48,15 @@
   import widgetFormItem from './generateFormItem.vue'
   import * as element from '../config'
   import '../styles/index.scss'
+  import renderForm from './renderForm.vue'
+  import { generateDialogue } from './components/generateDialogue'
+
   export default defineComponent({
     name: 'generateForm',
     components: {
       generateFormItem,
       widgetFormItem,
+      renderForm,
     },
     props: {
       data: {
@@ -94,6 +81,7 @@
         model: {} as any,
         rules: {} as any,
         widgetForm: (props.data && props.data) ?? element.widgetForm,
+        dialogueConfig: { visible: false, list: [], options: { title: '' } } as any,
       })
 
       const formModel = computed({
@@ -103,18 +91,45 @@
         },
       })
 
-      const generateModel = (list: any[]) => {
+      const formatModel = (list: any[]) => {
+        const baseModel = {} as any
+
         for (let index = 0; index < list.length; index++) {
           const model = list[index].model
           if (!model) return
 
           if (list[index].type === 'grid') {
+            baseModel[model] = formatModel(list[index].columns)
+          } else if (list[index].type === 'v_dialogue') {
+            baseModel[model] = formatModel(list[index].list)
+          } else {
+            baseModel[model] = list[index].options?.defaultValue || ''
+          }
+        }
+
+        return baseModel
+      }
+
+      const generateModel = (list: any[]) => {
+        for (let index = 0; index < list.length; index++) {
+          const model = list[index].model
+          if (!model) return
+
+          if (['grid'].includes(list[index].type)) {
             list[index].columns.forEach((col: any) => generateModel(col.list))
+          } else if (list[index].type === 'v_dialogue') {
+            list[index].form = formatModel(list[index].list)
+          } else if (list[index].type === 'v_tabs') {
+            list[index].options.columns.forEach((col: any) => {
+              generateModel(col.list)
+            })
           } else {
             //   // 将默认值赋给formModel
-            //   // 将默认值赋给配置对象
-            list[index].options.defaultValue = formModel.value[model] || list[index].options.defaultValue
-            // formModel.value[model] = list[index].options.defaultValue
+            //   // 将默认值赋给配置对象      优先使用表单传入的数据，如果没有则使用配置对象中的默认值
+
+            if (!formModel.value.hasOwnProperty(model)) {
+              formModel.value[model] = list[index].options.defaultValue || null
+            }
 
             if (list[index].options.rules) {
               state.rules[model] = [] as any
@@ -137,8 +152,9 @@
         list.forEach((item) => {
           if (item.type === 'grid') {
             item.columns.forEach((col: any) => generateOptions(col.list))
+          } else if (item.type === 'tabs') {
           } else {
-            if (item.options.remote && item.options.remoteFunc) {
+            if (item.options?.remote && item.options?.remoteFunc) {
               fetch(item.options.remoteFunc)
                 .then((resp) => resp.json())
                 .then((json) => {
@@ -212,9 +228,27 @@
         })
       }
 
+      // 弹框配置
+      const { beforeOpen, beforeClose, onsubmit } = generateDialogue(state, formModel)
+
+      const openDialogue = (model: any) => {
+        const item = state.widgetForm?.list.find((item: any) => item.model === model)
+        console.log(`output->dialogueConfig`, item)
+        if (item) {
+          state.dialogueConfig = item
+          state.dialogueConfig.visible = true
+        }
+      }
+
       // 组件
       const Modules = import.meta.glob('../v_modules/**/**.vue')
+      const $api = computed(() => ({
+        openDialogue,
+      }))
+
       provide('Modules', Modules)
+      provide('formModel', formModel)
+      provide('$api', $api.value)
 
       const patchValue = (model: any, value: any) => {
         formModel.value[model] = value
@@ -234,6 +268,9 @@
         getData,
         reset,
         locationAttribute,
+        beforeOpen,
+        beforeClose,
+        onsubmit,
       }
     },
   })

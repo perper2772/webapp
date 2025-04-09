@@ -66,6 +66,13 @@
           >
         </el-button-group>
       </el-form-item>
+      <el-form-item label="按钮显示">
+        <el-checkbox-group v-model="config.bts">
+          <el-checkbox label="保存" value="saveBtn">保存</el-checkbox>
+          <el-checkbox label="打印" value="printBtn">打印</el-checkbox>
+          <el-checkbox label="导出PDF" value="printPdfBtn"></el-checkbox>
+        </el-checkbox-group>
+      </el-form-item>
       <el-form-item label="事件">
         <el-select v-model="eveName" @change="scriptVisible = true">
           <el-option v-for="item in eventList" :value="item.type">{{ item.type }}</el-option>
@@ -79,9 +86,12 @@
       <el-form-item label="获取数据接口">
         <el-input v-model="config.getDataApi" />
       </el-form-item>
-      <el-form-item label="获取数据处理">
+      <el-form-item label="获取数据参数">
+        <optionsCustom v-model="config.getDataApiParams" />
+      </el-form-item>
+      <el-form-item label="获取数据后处理">
         <div class="code-function-editor">
-          function (formValue, list, data) {
+          function (formValue, data) {
           <el-popover
             :width="300"
             popper-style="box-shadow: rgb(14 18 22 / 35%) 0px 10px 38px -10px, rgb(14 18 22 / 20%) 0px 10px 20px -15px; padding: 2px;"
@@ -93,7 +103,6 @@
               <el-table
                 :data="[
                   { type: 'formValue', date: '表单初始数据' },
-                  { type: 'list', date: '表单组件配置JSON数据' },
                   { type: 'data', date: '返回的表单保存数据' },
                 ]"
               >
@@ -150,6 +159,7 @@
 <script lang="ts">
   import { WidgetForm } from '../config'
   import { defineComponent, PropType, ref, watch, reactive, computed } from 'vue'
+  import optionsCustom from '../components/optionsCustom.vue'
 
   export default defineComponent({
     name: 'formConfig',
@@ -158,6 +168,9 @@
         type: Object as PropType<WidgetForm['config']>,
         required: true,
       },
+    },
+    components: {
+      optionsCustom,
     },
     emits: ['update:config'],
     setup(props, context) {
@@ -225,27 +238,28 @@
       // 设置纸张配置
       let setPaper = (): void => {
         let { pageName, pageOrientation } = checkedPaper as any
+        props.config.styleSize = props.config.styleSize || {}
         switch (pageName) {
           case 'A4':
-            data.value.styleSize.width = pageOrientation == 1 ? 210 + 'mm' : 297 + 'mm'
-            data.value.styleSize.height = pageOrientation == 1 ? 297 + 'mm' : 210 + 'mm'
+            props.config.styleSize.width = pageOrientation == 1 ? 210 + 'mm' : 297 + 'mm'
+            props.config.styleSize.height = pageOrientation == 1 ? 297 + 'mm' : 210 + 'mm'
             break
           case 'A5':
-            data.value.styleSize.width = pageOrientation == 1 ? 148 + 'mm' : 210 + 'mm'
-            data.value.styleSize.height = pageOrientation == 1 ? 210 + 'mm' : 148 + 'mm'
+            props.config.styleSize.width = pageOrientation == 1 ? 148 + 'mm' : 210 + 'mm'
+            props.config.styleSize.height = pageOrientation == 1 ? 210 + 'mm' : 148 + 'mm'
             break
           case 'custom':
-            data.value.styleSize.width = pageOrientation == 1 ? customPaper[0].value + 'mm' : customPaper[1].value + 'mm'
-            data.value.styleSize.height = pageOrientation == 1 ? customPaper[1].value + 'mm' : customPaper[0].value + 'mm'
+            props.config.styleSize.width = pageOrientation == 1 ? customPaper[0].value + 'mm' : customPaper[1].value + 'mm'
+            props.config.styleSize.height = pageOrientation == 1 ? customPaper[1].value + 'mm' : customPaper[0].value + 'mm'
             break
           default:
             checkedPaper.pageName = 'A4'
             checkedPaper.pageOrientation = 1
-            data.value.styleSize.width = 210 + 'mm'
-            data.value.styleSize.height = 297 + 'mm'
+            props.config.styleSize.width = 210 + 'mm'
+            props.config.styleSize.height = 297 + 'mm'
         }
       }
-      // watch(data, () => context.emit('update:config', data))
+      watch(data, () => context.emit('update:config', data))
 
       return {
         data,

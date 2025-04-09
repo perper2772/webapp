@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-02 15:47:27
+ * @LastEditTime: 2025-04-07 16:16:45
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -331,7 +331,6 @@ export class Cursor {
           this.editor.setPageNo(dataSetCurrent.renderCoordinate.startPage - 1)
           this.editor.getEditData().selectEdit(cursorData.currentElement!, cursorData)
         }
-        console.log('点击的什么：', cursorData)
       }
 
       /**
@@ -406,9 +405,9 @@ export class Cursor {
       curLoc.y = currentPaper!.height! * pageNumber + pageGap! * pageNumber + dataSetCurrent.renderCoordinate.endY - curLoc.h
       curLoc.x = cursorPosStartX
       // 存放鼠标的数据
+      console.log('光标的位置：', cursorData)
       this.editor.setcursorRecordData(cursorData) //
       // 存放当前触发的页数
-
       this.editor.setPageNo(pageNumber)
       // }
       this.setCursor(curLoc)
@@ -927,7 +926,7 @@ export class Cursor {
             curLoc.nxetEl = dataSetCurrent.elementList![index]
             //则前一个元素为上一行最后一个元素
             if (Object.keys(prevSetCurrent).length > 0 && prevSetCurrent.elementList) {
-              curLoc.prevEl = prevSetCurrent.elementList![0]
+              curLoc.prevEl = prevSetCurrent.elementList![prevSetCurrent.elementList.length - 1]
             }
           } else {
             curLoc.h = dataSetCurrent!.elementList![index - 1].metrics!.height! + dataSetCurrent.ascent!

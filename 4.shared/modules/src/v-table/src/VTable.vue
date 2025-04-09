@@ -13,6 +13,7 @@
     @select-all="selectAll"
     @selection-change="handleSelectionChange"
     @row-click="rowClick"
+    @row-dblclick="rowDblclick"
     :row-class-name="rowClassName"
   >
     <el-table-column
@@ -87,6 +88,7 @@
         <slot name="operate" v-bind="scope"></slot>
       </template>
     </el-table-column>
+    <slot></slot>
   </el-table>
 </template>
 
@@ -112,7 +114,7 @@
   const cachSource: Ref<{ [k: string]: string }> = ref({})
 
   const Tableref = ref<VTableRef>()!
-  const emits = defineEmits(['modify', 'save', 'remove', 'select', 'selection-change', 'row-click'])
+  const emits = defineEmits(['modify', 'save', 'remove', 'select', 'selection-change', 'row-click', 'row-dblclick'])
 
   const props = defineProps(vtableProps)
 
@@ -252,7 +254,9 @@
     }
     emits('row-click', row, column, event)
   }
-
+  const rowDblclick = (row: any, column: any, event: any) => {
+    emits('row-dblclick', row, column, event)
+  }
   defineExpose({ validate, Tableref, toggleRowSelection, getSelectionRows, setCurrentRow, toggleAllSelection, setScrollTop })
 </script>
 

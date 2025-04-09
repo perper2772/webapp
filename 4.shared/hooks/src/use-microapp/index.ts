@@ -24,6 +24,20 @@ export function MA_INIT_MAIN() {
       //忽略 document.title 执行
       ['title', (value) => {}],
     ]),
+    globalAssets: {
+      js: [
+        // 如果 Element Plus 通过 CDN 引入，直接填写 CDN 地址
+        // 'https://unpkg.com/element-plus@2.x.x/dist/index.full.js'
+        '../../../../node_modules/element-plus',
+        './aaaa.js',
+        '/node_modules/element-plus',
+      ],
+      css: [
+        // Element Plus 的 CSS 文件
+        '/node_modules/element-plus/dist/index.css',
+        '@e-hit/kernel--i-context/styles/index.scss',
+      ],
+    },
   })
 }
 //初始化子应用数据
@@ -111,6 +125,12 @@ export const routeJump = (value: string, query: any = {}) => {
   }
 }
 
+export const disPatchData = (data) => {
+  if (window.microApp) {
+    window?.microApp.forceDispatch(data)
+  }
+}
+
 export default {
   MA_INIT_MAIN,
   MA_SYNC_DATA,
@@ -120,4 +140,5 @@ export default {
   MA_INIT_ACTION,
   MA_WACTH_GLOBALSTORE,
   routeJump,
+  disPatchData,
 }

@@ -1,2 +1,6 @@
-import { i as r, d as s, c as o, b as d } from './index-EEmAF30X.js'
-export { r as default, s as designForm, o as displayForm, d as generateForm }
+export { a as designForm, f as displayForm, c as generateForm } from './index.js'
+import 'vue'
+import 'element-plus'
+import 'lodash'
+import 'axios'
+import '@element-plus/icons-vue'

@@ -24,13 +24,13 @@ export class Keydown {
    * 注册事件监听器。
    *
    * 当鼠标移入 pageContainer 时，绑定 addEvent 方法到 mouseenter 事件；
-   * 当鼠标移开 pageContainer 时，绑定 removeEvent 方法到 mouseout 事件。
+   * 当鼠标移开 pageContainer 时，绑定 removeEvent 方法到 mouseleave 事件。
    */
   public register() {
     // this.pageContainer.addEventListener('mouseenter', this.addEvent.bind(this)) // 鼠标移入
-    // this.pageContainer.addEventListener('mouseout', this.removeEvent.bind(this)) // 鼠标移开
+    // this.pageContainer.addEventListener('mouseleave', this.removeEvent.bind(this)) // 鼠标移开
     this.getContainerParentNodeRolling.addEventListener('mouseenter', this.addEventRolling.bind(this)) // 鼠标移入
-    this.getContainerParentNodeRolling.addEventListener('mouseout', this.removeEventRolling.bind(this)) // 鼠标移开
+    this.getContainerParentNodeRolling.addEventListener('mouseleave', this.removeEventRolling.bind(this)) // 鼠标移开
     this.getContainerParentNodeRolling.addEventListener('scroll', this.setscroll.bind(this)) // 鼠标移开
   }
   /**
@@ -144,7 +144,6 @@ export class Keydown {
   public setPageScale = (evt: WheelEvent) => {
     if (evt.ctrlKey) {
       //ctrl+滚轮
-      console.log('ctrl+滚轮事件')
       evt.preventDefault() // 阻止滚轮默认行为
     } else {
     }

@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 14:39:07
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-20 17:38:59
+ * @LastEditTime: 2025-04-09 10:03:58
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\mousedown.ts
  * @Description: 鼠标按下事件，用于鼠标按下时触发
  */
@@ -29,6 +29,16 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
       page: number = Number((evt.target as HTMLCanvasElement).getAttribute('page') as string),
       curLoc: any
 
+    //判断  点击鼠标前是否存在选区，存在选区，清除选区
+    if (editor.getSelectionELidArr().length > 0 || Object.keys(editor.getTableSelection()).length > 0) {
+      editor.setSelectionELidArr([])
+      editor.setTableSelection({})
+      // 开始渲染
+      editor.render({
+        isSetCursor: true,
+        isDrawSelection: true,
+      })
+    }
     // 判断鼠标按下的位置，是不是属于当前可编辑的区域
     if (
       (zone == EditorZone.BODY &&
@@ -81,7 +91,5 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
     }
   } else if (evt.button === 1) {
     console.log('鼠标中键按下')
-  } else if (evt.button === 2) {
-    console.log('鼠标右键按下')
   }
 }

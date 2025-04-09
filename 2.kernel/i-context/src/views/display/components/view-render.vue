@@ -9,7 +9,11 @@
         <span>{{ state.data.label }}</span>
       </div>
       <div class="cover-all">
-        <displayForm v-if="state.data.modType === 'vform' || !/\.vue$/.test(state.path)" :formId="state.path" />
+        <displayForm
+          v-if="state.data.modType === 'vform' || !/\.vue$/.test(state.path)"
+          v-model="state.form"
+          :formId="state.path"
+        />
         <template v-else-if="state.data.appCode && state.data.appCode.indexOf('kernel--') !== -1">
           <component v-if="state.component" :is="state.component"></component>
           <iframe v-else style="border: none" width="100%" height="100%" v-bind:src="state.path"></iframe>
@@ -37,6 +41,7 @@
             @unmount="handleUnmount"
             @error="handleError"
             :data="state.microData"
+            @datachange="handleDataChange"
           ></micro-app>
         </template>
 
@@ -46,6 +51,7 @@
         </template>
       </div>
     </template>
+    <boxDialogue v-if="state.boxVisbile" v-model="state.boxVisbile" :item="state.boxItem" />
   </div>
 </template>
 <script setup>
@@ -69,6 +75,7 @@
   import { useRoute, useRouter } from 'vue-router'
   import { routeJump } from '../../../router'
   import { computedLayout } from '../computedLayout.js'
+  import boxDialogue from './boxDialogue.vue'
 
   //根据路由获取 keep-alive
   const route = useRoute()
@@ -94,6 +101,7 @@
   // 定义初始组件
   let state = reactive({
     data: props.modelValue,
+    form: {},
     path: null,
     appUrl: null,
     component: null,
@@ -105,7 +113,10 @@
       router: '',
       menuKV: [],
       dict: [],
+      BASEURL: window.APP_GLOBAL.CONFIG.BASE_URL,
     },
+    boxVisbile: false,
+    boxItem: null,
   })
 
   watch(
@@ -115,7 +126,6 @@
       renderComponent()
     }
   )
-
   watch(
     () => route.path,
     (n, b) => {
@@ -133,10 +143,13 @@
     state.microData.menuKV = useViewStore().GET_KV()
     state.microData.routeJump = routeJump
     state.microData.dict = useDictStore().GET_DICTS() // 字典
+    state.microData.BASEURL = window.APP_GLOBAL.CONFIG.BASE_URL
   }
 
   function renderComponent() {
     state.path = state.data.modPath
+    console.log(`打开应用`, state.data.appCode, state.path)
+    state.form = {}
     //基础应用
     if (!state.data.appCode || state.data.appCode.indexOf('kernel--') != '-1') {
       //判断是否已导入的vue组件
@@ -176,9 +189,9 @@
       state.microAppId = `${microAppId}${new Date().getTime()}`
       if (!microAppId) ElMessage.warning(`请先配置子应用的 appCode`)
     }
-    nextTick(function () {
-      // state.zIndex = dom.getMaxZIndex()
-    })
+    // nextTick(function () {
+    // state.zIndex = dom.getMaxZIndex()
+    // })
   }
 
   const handleCreate = function () {
@@ -221,6 +234,13 @@
     if (data.type === 'ROUTEJUMP') {
       routeJump(data.value, data.query)
     }
+
+    // 打开系统弹框
+    if (data.type === 'BOX') {
+      state.boxVisbile = true
+      state.boxItem = data.item
+      state.boxItem.appCode = state.data.appCode
+    }
   }
 
   const handleUnmount = function () {
@@ -238,6 +258,10 @@
   const handleError = function (err) {
     console.log(`handleError->err`, err)
     ElMessage.warning(`加载子应用${state.data.appCode}失败，请检查${state.data.appCode}服务是否启动！！！`)
+  }
+
+  const handleDataChange = () => {
+    console.log(`output->handleDataChange`)
   }
 
   renderComponent()

@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-13 15:40:25
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-26 16:37:11
+ * @LastEditTime: 2025-04-08 16:43:58
  * @FilePath: \webapp\2.kernel\i-editor\src\components\broadside\broadside.vue
  * @Description: 侧边编辑栏
 -->
@@ -21,9 +21,10 @@
           "
           v-model="state.special.code"
           :data="state.Metadata"
+          filterable
           @change="codeChange"
           :render-after-expand="false"
-          :props="{ label: 'name', value: 'en', children: 'childList' }"
+          :props="{ label: 'name', value: 'identifier', children: 'children' }"
         />
       </el-form-item>
       <el-form-item label="关联标识" v-if="props.sideConfig.data.code !== undefined">
@@ -335,7 +336,8 @@
     cursor: pointer;
   }
   .colorSelects {
-    background-image: linear-gradient(45deg, #ccc 25%, transparent 0), linear-gradient(45deg, transparent 75%, #ccc 0),
+    background-image:
+      linear-gradient(45deg, #ccc 25%, transparent 0), linear-gradient(45deg, transparent 75%, #ccc 0),
       linear-gradient(45deg, #ccc 25%, transparent 0), linear-gradient(45deg, transparent 75%, #ccc 0);
     background-position:
       0 0,

@@ -22,7 +22,7 @@
           <!-- component 页面 -->
           <div class="main-container-views">
             <router-view v-slot="{ Component, route }">
-              <view-resolver :is="component" v-model="route.meta.view" :key="route.name"></view-resolver>
+              <view-resolver v-model="route.meta.view" :key="route.name"></view-resolver>
             </router-view>
           </div>
           <!-- 内部弹窗 -->
@@ -186,6 +186,15 @@
     //初始化全局配置
     Initializer()
   })
+
+  import microApp from '@micro-zoe/micro-app'
+
+  window.microApp?.addDataListener((a) => {
+    console.log('3234fdsfdataListener', a)
+  }, true)
+  microApp.addGlobalDataListener((a) => {
+    console.log('addGlobalDataListener', a)
+  })
 </script>
 
 <style lang="scss" scoped>
@@ -197,6 +206,7 @@
     transform: scale(v-bind('zoom'));
     height: v-bind('scaleHeight');
     width: v-bind('scaleWidth');
+    position: relative;
   }
 
   .app-box {

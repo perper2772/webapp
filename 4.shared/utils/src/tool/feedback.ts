@@ -1,5 +1,6 @@
 import { ElMessageBox, ElMessage, ElNotification } from 'element-plus'
 import { VMessage } from '../../../modules/src/message'
+import { VBox } from '../../../modules/src/v-box'
 import { useGlobalStore } from '@e-hit/shared--stores'
 
 export enum MessageType {
@@ -14,9 +15,13 @@ interface MessageParams {
   type?: MessageType
 }
 
-export const message = function (msg: String, type: String = MessageType.success, errorInfo: any = {}) {
+export const message = function (msg: String | Object, type: String = MessageType.success, errorInfo: any = {}) {
   // 成功时默认显示3秒，失败时手动关闭
   const duration = type === MessageType.success ? 3000 : 0
+
+  if (typeof msg === 'object') {
+    return ElMessage(msg)
+  }
 
   if (type === MessageType.success || type === MessageType.info) {
     return ElMessage({
@@ -54,6 +59,11 @@ export const message = function (msg: String, type: String = MessageType.success
     })
   }
 }
+
+export const createBox = function (list: string) {
+  return VBox(list)
+}
+
 export const confirm = function (text: string) {
   return ElMessageBox.confirm(text, '提示', {
     confirmButtonText: '确定',

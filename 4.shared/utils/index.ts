@@ -18,6 +18,8 @@ export * from './src/func'
 /*------------------http-----------------*/
 import http from './src/http'
 export * from './src/http'
+import _request from './src/http/request'
+export const request = _request
 
 /*------------------vue-----------------*/
 import { withInstall } from './src/vue/install'

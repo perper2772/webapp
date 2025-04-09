@@ -1,22 +1,35 @@
 <template>
   <v-main>
     <template v-slot="{ tableHeight }">
-      <div id="displayGenerate">
-        <generateForm ref="generateFormRef" v-model="valueForm" :data="state.formConfig" style="flex: 1" />
+      <div
+        id="displayGenerate"
+        :style="{ flex: 1, height: tableHeight + 'px', 'overflow-y': 'auto', ...state.formConfig.config.styleSize }"
+      >
+        <generateForm ref="generateFormRef" v-model="valueForm" :data="state.formConfig" />
       </div>
     </template>
-    <template #pageFooter>
+    <template #pageFooter v-if="saveBtn || printBtn || printPdfBtn || state.formConfig.config.bts?.length > 0">
       <div style="margin: 12px 0; text-align: center; width: 100%">
-        <el-button type="primary" :loading="state.loading" @click="saveData">保存</el-button>
-        <el-button type="primary" @click="print">打印</el-button>
-        <el-button type="primary" @click="print('pdf')">导出PDF</el-button>
+        <el-button
+          v-if="saveBtn || state.formConfig.config.bts.includes('saveBtn')"
+          type="primary"
+          :loading="state.loading"
+          @click="saveData"
+          >保存</el-button
+        >
+        <el-button v-if="printBtn || state.formConfig.config.bts.includes('printBtn')" type="primary" @click="print"
+          >打印</el-button
+        >
+        <el-button v-if="printPdfBtn || state.formConfig.config.bts.includes('printPdfBtn')" type="primary" @click="print('pdf')"
+          >导出PDF</el-button
+        >
       </div>
     </template>
   </v-main>
 </template>
 
 <script setup>
-  import { reactive, ref, getCurrentInstance, onMounted, computed } from 'vue'
+  import { reactive, ref, getCurrentInstance, computed, watch } from 'vue'
   import generateForm from '../design/generateForm.vue'
   import { VMain } from '@e-hit/shared--modules'
 
@@ -63,9 +76,24 @@
       type: Object,
       default: () => ({}),
     },
+    saveBtn: {
+      type: Boolean,
+      default: () => false,
+    },
+    printBtn: {
+      type: Boolean,
+      default: () => false,
+    },
+    printPdfBtn: {
+      type: Boolean,
+      default: () => false,
+    },
+    getDataApiParams: {
+      type: Object,
+    },
   })
 
-  const emits = defineEmits(['back'])
+  const emits = defineEmits(['back', 'update:modelValue', 'save'])
 
   const state = reactive({
     formConfig: {
@@ -83,7 +111,7 @@
     },
   })
 
-  const queryById = () => {
+  const fecthFormConfig = () => {
     if (!props.formId) {
       state.formConfig = props.formConfig
       return
@@ -95,7 +123,12 @@
       pageSize: 10000,
       pageNum: 1,
     }
-    const url = APP_GLOBAL.API['FORM_URL']['dynamicMetadataGetDynamicComponentsMetadataPage']
+
+    // 在子应用使用主应用的接口地址
+    let url = APP_GLOBAL.API['FORM_URL']['dynamicMetadataGetDynamicComponentsMetadataPage']
+    if (window.rawWindow) {
+      url = window.rawWindow.APP_GLOBAL.API['FORM_URL']['dynamicMetadataGetDynamicComponentsMetadataPage']
+    }
     proxy.$http
       .requestJSON('post', url, dynamicFormsMetaDataParam)
       .then((res) => {
@@ -108,8 +141,13 @@
         state.viewRemoveLoading = false
       })
   }
-
-  queryById()
+  watch(
+    () => props.formId,
+    (val) => {
+      fecthFormConfig()
+    }
+  )
+  fecthFormConfig()
 
   const generateFormConfig = (data) => {
     const list = {
@@ -125,6 +163,8 @@
     })
     state.formConfig = list
 
+    state.formConfig.config.bts = state.formConfig.config.bts || []
+
     // 自定义获取数据的方法
     if (state.formConfig.config.getDataApi) {
       userCustomGetApi()
@@ -139,17 +179,30 @@
   // userGet Data
   const userCustomGetApi = () => {
     const url = APP_GLOBAL.CONFIG.BASE_URL + state.formConfig.config.getDataApi
+
+    // 请求自定义参数，
+    const params = {
+      ...props.getDataApiParams, // 通过组件的形式传入参数
+    }
+
+    // 设置配置的自定义参数，
+    if (state.formConfig.config.getDataApiParams) {
+      state.formConfig.config.getDataApiParams.forEach((item) => {
+        params[item.value] = item.label
+      })
+    }
+
     proxy.$http
-      .requestJSON('post', url, {})
+      .requestJSON('post', url, params)
       .then((res) => {
         if (res.code == 'KZ0000') {
           if (state.formConfig.config.setInitDataFun) {
-            const code = `${state.formConfig.config.setInitDataFun} ;return list`
-            const dynamicFun = new Function('formValue', 'list', 'data', code)
-            const result = dynamicFun(valueForm.value, state.formConfig.list, res.data)
-            state.formConfig.list = result
+            const code = `${state.formConfig.config.setInitDataFun}`
+            const dynamicFun = new Function('formValue', 'data', code)
+            const dataV = dynamicFun(valueForm.value, res.data || {})
+            valueForm.value = Object.assign(valueForm.value, dataV)
           } else {
-            valueForm.value = res.data
+            Object.assign(valueForm.value, res.data)
           }
         }
       })
@@ -159,22 +212,21 @@
   }
 
   const saveData = () => {
-    state.loading = true
+    // state.loading = true
     const url = APP_GLOBAL.CONFIG.BASE_URL + state.formConfig.config.saveApi
     let params = { ...valueForm.value }
 
     if (state.formConfig.config.setDataFun) {
-      const code = `${state.formConfig.config.setDataFun} ;return params`
-
+      const code = `${state.formConfig.config.setDataFun}`
       const dynamicFun = new Function('params', 'list', code)
-      params = dynamicFun(params, state.formConfig.list)
+      params = dynamicFun(params, state.formConfig.list) || params
     }
-
     proxy.$http
       .requestJSON('post', url, params)
       .then((res) => {
         if (res.code == 'KZ0000') {
           proxy.$message.success(res.message)
+          emits('save', res)
         } else {
           proxy.$message.error(res.message)
         }
@@ -185,6 +237,7 @@
   }
 
   defineExpose({
+    fecthFormConfig,
     validate,
   })
 </script>

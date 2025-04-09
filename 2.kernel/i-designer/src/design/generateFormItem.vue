@@ -1,12 +1,12 @@
 <template>
   <el-form-item
     :label="element.label"
-    :prop="element.model"
-    :labelWidth="element.options?.labelWidth"
+    :prop="model[element.model]"
+    :labelWidth="element.options?.labelWidth === 0 ? '0' : element.options?.labelWidth"
     v-if="!isHidden"
     :rules="rules"
   >
-    <component :is="component" :module="element"></component>
+    <component :is="component" :module="element" :model="model"></component>
   </el-form-item>
 </template>
 
@@ -25,7 +25,6 @@
     props: {
       config: {
         type: Object as PropType<WidgetForm['config']>,
-        required: true,
       },
       element: {
         type: Object,
@@ -48,8 +47,8 @@
       const Modules: any = inject('Modules')
       const component = ref()
 
-      if (typeof props.element.modulePath === 'string') {
-        const path = `../v_modules/${props.element.modulePath}`
+      if (typeof props.element.type === 'string') {
+        const path = `../v_modules/${props.element.type}.vue`
         // 开发环境直接本地动态引入
         if (import.meta.env.DEV) {
           component.value = markRaw(defineAsyncComponent(() => import(path)))
@@ -63,15 +62,15 @@
       }
 
       // 设置数据绑定
-      watch(
-        () => props.element.options.defaultValue,
-        (val) => {
-          props.model[props.element.model] = props.element.options.defaultValue
-        },
-        {
-          immediate: true,
-        }
-      )
+      // watch(
+      //   () => props.element.options.defaultValue,
+      //   (val) => {
+      //     props.model[props.element.model] = props.element.options.defaultValue
+      //   },
+      //   {
+      //     immediate: true,
+      //   }
+      // )
 
       // 根据条件控制隐藏
       const generateRule = (element: any) => {
@@ -99,17 +98,17 @@
       }
 
       const isHidden = computed(() => {
-        if (props.element.options.hidden) {
+        if (props.element.options?.hidden) {
           return generateRule(props.element)
         }
-        return props.element.options.hiding
+        return props.element.options?.hiding
       })
 
       // 根据条件控制必填
       const rules = computed(() => {
         const ruleArr = []
         let flag = true
-        if (props.element.options.$required) {
+        if (props.element.options?.$required) {
           const requireds = props.element.options.$required.group
           const mode = props.element.options.$required.mode
 

@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-02 17:19:39
+ * @LastEditTime: 2025-04-09 14:18:35
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -25,6 +25,7 @@ import { Cursor } from './cursor/Cursor'
 import { DeleteData } from './update/DeleteData'
 import { InsertNewData } from './update/InsertNewData'
 import { EditData } from './update/EditData'
+import { RightOperation } from './update/RightOperation'
 
 import { ConvertToCanvasData } from './convert/ConvertToCanvasData'
 import { CanvasEvent } from './event/CanvasEvent'
@@ -64,6 +65,7 @@ export default class Editor {
   private deleteData: DeleteData
   private insertNewData: InsertNewData
   private editData: EditData //编辑控件属性数据
+  private rightOperation: RightOperation //右键菜单操作
 
   private keydown: Keydown
   private canvasEvent: CanvasEvent
@@ -106,7 +108,6 @@ export default class Editor {
     this.drawOption = {} // 绘制的参数
 
     this.setEdtiorParentNodeStyle() // 设置canvas画布节点父级元素的样式
-    this.createCanvas(0) // 创建第一个画布
 
     this.drawBody = new DrawBody(this) // 绘制正文
     this.drawHeadFooter = new DrawHeadFooter(this) // 绘制页眉页脚
@@ -117,6 +118,7 @@ export default class Editor {
     this.deleteData = new DeleteData(this) // 删除的元素
     this.insertNewData = new InsertNewData(this) // 插入新的元素
     this.editData = new EditData(this) // 编辑控件属性数据
+    this.rightOperation = new RightOperation(this) //右键菜单操作
 
     this.canvasEvent.register() // 注册canvas画布事件
     this.keydown.register() // 注册键盘事件
@@ -196,6 +198,10 @@ export default class Editor {
   public getInsertNewData(): InsertNewData {
     return this.insertNewData
   }
+  //右键菜单操作
+  public getRightOperation(): RightOperation {
+    return this.rightOperation
+  }
   // 计算页
   public getComputePage(): ComputePage {
     return this.computePage
@@ -274,6 +280,12 @@ export default class Editor {
   public getDrawOption(): IDrawOption {
     return this.drawOption
   }
+  /**
+   *  返回canvas保存的数据和配置
+   */
+  public getCanvasData(): any {
+    return new ConvertToCanvasData(this).saveData()
+  }
   //本次懒加载的页数
   public getPageUpdate(val: number) {
     this.pageUpdate = val
@@ -302,6 +314,10 @@ export default class Editor {
   public setSelectionELidArr(val: string[]) {
     this.selectionELidArr = val
   }
+  // 获取当前表格的选区
+  public setTableSelection(value: any) {
+    this.tableSelection = value
+  }
   // 保存绘制的参数
   public setDrawOption(val: IDrawOption) {
     this.drawOption = val
@@ -312,10 +328,6 @@ export default class Editor {
    */
   public setCursorElement(value: ICursorElement) {
     this.cursorElement = value
-  }
-  // 获取当前表格的选区
-  public setTableSelection(value: any) {
-    this.tableSelection = value
   }
 
   //主体容器宽度需跟随纸张宽度
@@ -350,6 +362,7 @@ export default class Editor {
       // 调用创建画布的方法，为指定页面生成画布
       this.createCanvas(currentPage)
       //createCanvas 执行完成在执行 渲染页眉和页脚到新创建的画布上
+      //创建画布是绘制页眉页尾
       this.drawHeadFooter.render(this.ctxCanvasList[currentPage], currentPage)
     }
   }
@@ -383,6 +396,7 @@ export default class Editor {
         this.drawHeadFooter.render(this.ctxCanvasList[j], j)
       }
     }
+    // 清除画布
     for (let n: number = 0; n < clearPageNum; n++) {
       let ctx: CanvasRenderingContext2D = this.ctxCanvasList[pageNum + n],
         pageDom: HTMLCanvasElement = this.pageCanvasList[pageNum + n]
@@ -437,6 +451,7 @@ export default class Editor {
     // this.ctxCanvas = ctx
     this.pageCanvasList!.push(canvas)
     this.ctxCanvasList!.push(ctx)
+
     return true
   }
   /**

@@ -11,7 +11,7 @@
         <template #dropdown>
           <el-dropdown-menu>
             <el-dropdown-item
-              v-for="item in module.options.eventList"
+              v-for="item in eventlists"
               :key="item.type"
               :command="item"
               :disabled="state.settconfig.filter((it) => it.type === item.type).length > 0"
@@ -44,16 +44,23 @@
             <div> {{ item.description }} </div>
           </div>
 
-          <div>
-            <SvgIcon v-if="item.cached" iconClass="Select" @click.stop="saveEvent(item)" style="margin-right: 12px" />
-            <SvgIcon iconClass="delete" @click.stop="clearEvent(item.type)" />
+          <div style="display: flex">
+            <v-icon v-if="item.cached" @click.stop="saveEvent(item)" style="margin-right: 8px" value="el#Select"></v-icon>
+
+            <el-tooltip content="添加动作" placement="top">
+              <v-icon v-if="!item.cached" value="el#Plus" style="margin-right: 8px"></v-icon>
+            </el-tooltip>
+            <v-icon value="el#delete" @click.stop="clearEvent(item.type)"></v-icon>
           </div>
         </div>
       </div>
       <div class="code-function-editor" v-show="state.settconfig.length">
+        <!-- <template v-if=""> -->
         function ({{ state.activeIndex !== null ? state.settconfig[state.activeIndex].params : '' }}) {
         <v-codemirror :codeStyle="{ width: '100%', height: '310px' }" v-model="editEventFunction" dark language="json" />
         }
+        <!-- </template> -->
+        <template> </template>
       </div>
     </div>
     <template #footer>
@@ -66,6 +73,7 @@
 <script setup>
   import { reactive, computed, getCurrentInstance } from 'vue'
   import SvgIcon from './SvgIcon.vue'
+  import { eventList } from '../config'
 
   const { proxy } = getCurrentInstance()
   const _this = proxy
@@ -101,6 +109,9 @@
     loading: false,
     settconfig: [],
   })
+
+  // 配置的组件对应事件
+  const eventlists = eventList[props.module.type] || []
 
   // 业务操作
   const onSaveM = function (data) {
@@ -155,9 +166,11 @@
   }
 
   const eventInt = () => {
-    Object.keys(props.module.options.event).forEach((item) => {
-      state.settconfig.push({ function: props.module.options.event[item], type: item })
-    })
+    props.module.options.event &&
+      Object.keys(props.module.options.event).forEach((item) => {
+        const ite = eventlists.find((i) => i.type == item)
+        state.settconfig.push({ ...ite, function: props.module.options.event[item] })
+      })
 
     if (state.settconfig.length > 0) {
       state.activeIndex = 0
