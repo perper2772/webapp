@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-27 17:36:58
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-09 14:18:07
+ * @LastEditTime: 2025-04-11 09:47:57
  * @FilePath: \webapp\2.kernel\i-editor\src\components\popUpBox\DropDownBox.vue
  * @Description: 下拉框封装
 -->
@@ -20,7 +20,7 @@
         :key="index"
         @click="handleClick(item)"
         :style="labelStyle(item)"
-        :class="{ options: item.children == null }"
+        :class="{ options: item.children == null, forbidden: item.forbidden }"
       >
         <slot name="footer" :item="item" :index="index">
           <!-- 默认显示内容 -->
@@ -110,7 +110,7 @@
     return {
       'min-width': '100px',
       width: props.width,
-      'max-height': '320px',
+      'max-height': '400px',
       position: 'fixed',
       'z-index': 999,
       display: props.columnNumber == 1 ? 'block' : 'flex',
@@ -133,7 +133,7 @@
       }
     }
     return {
-      cursor: 'pointer',
+      cursor: item.forbidden ? 'not-allowed' : 'pointer',
       'line-height': '30px',
       width: `${100 / props.columnNumber}%`,
       ...border,
@@ -187,9 +187,14 @@
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
     }
     .options {
+      padding: 0 2px;
       &:hover {
         background-color: #f0f0f0;
       }
     }
+  }
+  .forbidden {
+    pointer-events: none; /* 禁用鼠标事件 */
+    color: #9e9494;
   }
 </style>
