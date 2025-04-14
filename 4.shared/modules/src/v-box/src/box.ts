@@ -37,8 +37,12 @@ export const messageDefaults = mutable({
   grouping: false,
   repeatNum: 1,
   appendTo: isClient ? document.body : (undefined as never),
-  messageList: [] as messageList[],
+  list: [] as messageList[],
   draggable: true,
+  top: undefined,
+  left: undefined,
+  right: undefined,
+  bottom: undefined,
 } as const)
 
 export const messageProps = buildProps({
@@ -48,6 +52,34 @@ export const messageProps = buildProps({
   customClass: {
     type: String,
     default: messageDefaults.customClass,
+  },
+  /**
+   * @description The position of the message
+   */
+  top: {
+    type: Number,
+    default: messageDefaults.top,
+  },
+  /**
+   * @description The position of the message
+   */
+  left: {
+    type: Number,
+    default: messageDefaults.left,
+  },
+  /**
+   * @description The position of the message
+   */
+  right: {
+    type: Number,
+    default: messageDefaults.right,
+  },
+  /**
+   * @description The position of the message
+   */
+  bottom: {
+    type: Number,
+    default: messageDefaults.bottom,
   },
   /**
    * @description whether to center the text
@@ -152,16 +184,13 @@ export const messageProps = buildProps({
     type: Number,
     default: messageDefaults.repeatNum,
   },
-  messageList: {
+  list: {
     type: Array<messageList>,
-    default: messageDefaults.messageList,
+    default: messageDefaults.list,
   },
   draggable: {
     type: Boolean,
     default: messageDefaults.draggable,
-  },
-  list: {
-    type: Array,
   },
 } as const)
 export type MessageProps = ExtractPropTypes<typeof messageProps>

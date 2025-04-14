@@ -3,12 +3,16 @@
     <div ref="dragRef" class="v-box" :style="{ zIndex: customStyle.zIndex }">
       <div v-show="visible" :id="id" ref="messageRef" :class="['v-box', customClass]" :style="customStyle">
         <slot>
-          <div class="menu">
-            <div class="btn"><i class="iconfont icon-jiahao"></i></div>
+          <div class="menu" :class="{ menuMore: list.length > 1 }">
+            <div class="btn">
+              <v-icon :value="'iconfont#icon-yingyongguanli'" color="white" v-if="list.length > 1"></v-icon>
+              <template v-else v-for="(item, index) in list">
+                <v-icon :value="item.icon || 'iconfont#icon-yingyongguanli'" color="white" @click="selectNode(item)"></v-icon>
+              </template>
+            </div>
             <span :style="{ '--i': index, '--rotate': list.length }" v-for="(item, index) in list" @click="selectNode(item)">
               <el-tooltip class="box-item" :content="item.label">
-                <!-- <v-icon :value="'el#Menu'" color="white"></v-icon> -->
-                <img src="../style/slider.svg" alt="" />
+                <v-icon :value="item.icon || 'iconfont#icon-yingyongguanli'" color="white"></v-icon>
               </el-tooltip>
             </span>
           </div>
@@ -33,7 +37,6 @@
 
   // import { VWindow } from '../../v-window'
 
-  // console.log('window', VWindow)
   const { Close } = TypeComponents
 
   defineOptions({
@@ -42,7 +45,6 @@
 
   const indextatncs = getCurrentInstance()
 
-  console.log(`output->indextatncs`, indextatncs)
   const props = defineProps(messageProps)
 
   const dragRef = ref()
@@ -71,6 +73,10 @@
   const bottom = computed((): number => height.value + offset.value)
   const customStyle = computed<CSSProperties>(() => ({
     zIndex: currentZIndex.value,
+    top: `${props.top}px`,
+    right: `${props.right}px`,
+    bottom: `${props.bottom}px`,
+    left: `${props.left}px`,
   }))
 
   function close() {
@@ -84,6 +90,7 @@
     }
   }
   import microApp from '@micro-zoe/micro-app'
+  import { color } from 'echarts'
   import {
     MA_SET_DATA,
     MA_SET_NAV,
@@ -107,7 +114,6 @@
     }
 
     state.item = item
-    console.log(`output->state.item`, state.item)
     // setGlobalData只接受对象作为参数
   }
 

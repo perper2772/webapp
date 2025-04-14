@@ -1,5 +1,5 @@
 <template>
-  <v-window v-if="dialogueVisible" title="fffffffff" v-model="dialogueVisible" width="80%" height="380px">
+  <v-window v-if="dialogueVisible" :title="item.label" v-model="dialogueVisible" width="80%" height="380px">
     <micro-app
       :name="state.microAppId"
       :url="state.appUrl"
