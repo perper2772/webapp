@@ -7,7 +7,8 @@
             <div class="btn"><i class="iconfont icon-jiahao"></i></div>
             <span :style="{ '--i': index, '--rotate': list.length }" v-for="(item, index) in list" @click="selectNode(item)">
               <el-tooltip class="box-item" :content="item.label">
-                <img class="d-icon" />
+                <!-- <v-icon :value="'el#Menu'" color="white"></v-icon> -->
+                <img src="../style/slider.svg" alt="" />
               </el-tooltip>
             </span>
           </div>
@@ -99,8 +100,6 @@
 
   const selectNode = (item) => {
     // emits('click', node)
-    item.fn && item.fn()
-
     if (item.path) {
       state.dialogueVisible = true
 
@@ -113,9 +112,6 @@
   }
 
   function dataListener(data) {
-    console.log('box 来自基座应用的数据', data)
-    console.log('box state.item', state.item)
-
     state.item?.fn && state.item?.fn(data)
   }
 
@@ -129,7 +125,7 @@
    */
   // window.microApp.addDataListener(dataListener)
 
-  window.microApp.addGlobalDataListener((data) => {
+  window?.microApp?.addGlobalDataListener((data) => {
     state.item?.fn && state.item?.fn(data)
   })
 
