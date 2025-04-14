@@ -7,7 +7,9 @@
             <div class="btn">
               <v-icon :value="'iconfont#icon-yingyongguanli'" color="white" v-if="list.length > 1"></v-icon>
               <template v-else v-for="(item, index) in list">
-                <v-icon :value="item.icon || 'iconfont#icon-yingyongguanli'" color="white" @click="selectNode(item)"></v-icon>
+                <el-tooltip class="box-item" :content="item.label">
+                  <v-icon :value="item.icon || 'iconfont#icon-yingyongguanli'" color="white" @click="selectNode(item)"></v-icon>
+                </el-tooltip>
               </template>
             </div>
             <span :style="{ '--i': index, '--rotate': list.length }" v-for="(item, index) in list" @click="selectNode(item)">
