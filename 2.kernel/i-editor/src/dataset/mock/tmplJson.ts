@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-03-31 15:04:38
+ * @LastEditTime: 2025-04-14 16:54:51
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -798,23 +798,14 @@ const elementList = {
 //       },
 //     },
 //   },
-//   json: [
-//     { key: 'name', value: '张三' },
-//     { key: 'age', value: '18' },
-//     { key: 'sex', value: '男' },
-//     {
-//       key: 'chiefComplaint',
-//       value: '经过${chief}治疗, 康复情况：${chief2}, 和正常人无差别',
-//     },
-//     {
-//       key: 'chief',
-//       value: '3个月',
-//     },
-//     {
-//       key: 'chief2',
-//       value: '完全康复',
-//     },
-//   ],
+// json:{
+//   name: '张一',
+//   age: '12',
+//   sex: '男',
+//   chiefComplaint: '经过${chief}治疗,康复情况：${chief2}, 和正常人无差别。',
+//   chief:'1个月',
+//   chief2: '完全康复'
+// },
 // }
 // 多文书
 export const tmplJson = [
@@ -842,23 +833,32 @@ export const tmplJson = [
         },
       },
     },
-    json: [
-      { key: 'name', value: '张一' },
-      { key: 'age', value: '1' },
-      { key: 'sex', value: '男' },
-      {
-        key: 'chiefComplaint',
-        value: '经过${chief}治疗,康复情况：${chief2}, 和正常人无差别。',
-      },
-      {
-        key: 'chief',
-        value: '1个月',
-      },
-      {
-        key: 'chief2',
-        value: '完全康复',
-      },
-    ],
+    json: {
+      name: '张一',
+      age: '12',
+      sex: '男',
+      chiefComplaint: '经过${chief}治疗,康复情况：${chief2}, 和正常人无差别。',
+      chief: '1个月',
+      chief2: '完全康复',
+    },
+
+    // [
+    //   { key: 'name', value: '张一' },
+    //   { key: 'age', value: '1' },
+    //   { key: 'sex', value: '男' },
+    //   {
+    //     key: 'chiefComplaint',
+    //     value: '经过${chief}治疗,康复情况：${chief2}, 和正常人无差别。',
+    //   },
+    //   {
+    //     key: 'chief',
+    //     value: '1个月',
+    //   },
+    //   {
+    //     key: 'chief2',
+    //     value: '完全康复',
+    //   },
+    // ],
   },
   {
     elementList: {
@@ -933,10 +933,14 @@ export const tmplJson = [
       ],
       footer: elementList.footer,
     },
-    json: [
-      { key: 'name', value: '张二' },
-      { key: 'age', value: '2' },
-    ],
+    json: {
+      name: '张二',
+      age: 2,
+    },
+    // json: [
+    //   { key: 'name', value: '张二' },
+    //   { key: 'age', value: '2' },
+    // ],
   },
   {
     elementList: {
@@ -1010,10 +1014,14 @@ export const tmplJson = [
       ],
       footer: elementList.footer,
     },
-    json: [
-      { key: 'name', value: '张三' },
-      { key: 'age', value: '3' },
-    ],
+    json: {
+      name: '张三',
+      age: 3,
+    },
+    // json: [
+    //   { key: 'name', value: '张三' },
+    //   { key: 'age', value: '3' },
+    // ],
   },
 ]
 // export const tmplJson = {}
