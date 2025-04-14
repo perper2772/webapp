@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-08 16:13:26
+ * @LastEditors: actor
+ * @LastEditTime: 2025-04-14 16:48:46
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -126,6 +126,7 @@
       // 2、对象 ———— 单个文书
       // 3、空对象或者字符串 ———— 新增的文书
       tmplData.value = JSON.parse(props.tmplData)
+      // console.log(22222222, tmplData.value)
       // 模拟数据
       // tmplData.value = tmplJson
       nextTick(() => {

@@ -19,6 +19,7 @@ export interface IToolBar extends ILabelValue {
   isBottomPartLine?: boolean // 下侧分割线
   width?: string // 宽度
   columnNumber?: number // 列数
+  forbidden?: boolean //禁用 默认false
 }
 
 export interface IEditorToolBar extends IToolBar {
