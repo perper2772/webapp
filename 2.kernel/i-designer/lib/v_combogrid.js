@@ -4,9 +4,9 @@ var require$$0 = require('vue'),
   nestedDraggable = require('./nestedDraggable.js'),
   index = require('./index.js')
 require('element-plus')
+require('axios')
 require('@element-plus/icons-vue')
 require('lodash')
-require('axios')
 var _sfc_main = require$$0.defineComponent({
   name: 'v_combogrid',
   props: { module: { type: Object, default: null } },

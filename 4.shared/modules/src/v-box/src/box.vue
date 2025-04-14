@@ -12,12 +12,6 @@
             </span>
           </div>
         </slot>
-        <!-- <el-dialog v-if="state.dialogueVisible" title="" v-model="state.dialogueVisible">
-          dialogueVisible
-          {{ state.dialogueVisible }}
-          {{ state.component }}
-          <component :is="state.component" />
-        </el-dialog> -->
       </div>
     </div>
   </transition>
@@ -62,14 +56,13 @@
   const state = reactive({
     component: null,
     dialogueVisible: false,
+    item: null,
   })
 
   const messageRef = ref<HTMLDivElement>()
   const visible = ref(false)
   const height = ref(0)
   useDraggable(messageRef, dragRef, draggable)
-
-  let stopTimer: (() => void) | undefined = undefined
 
   const lastOffset = computed(() => getLastOffset(props.id))
   const offset = computed(() => getOffsetOrSpace(props.id, props.offset) + lastOffset.value)
@@ -78,17 +71,6 @@
   const customStyle = computed<CSSProperties>(() => ({
     zIndex: currentZIndex.value,
   }))
-
-  function startTimer() {
-    if (props.duration === 0) return
-    ;({ stop: stopTimer } = useTimeoutFn(() => {
-      close()
-    }, props.duration))
-  }
-
-  function clearTimer() {
-    // stopTimer?.()
-  }
 
   function close() {
     visible.value = false
@@ -110,22 +92,10 @@
     MA_WACTH_GLOBALSTORE,
   } from '@e-hit/shared--hooks/src/use-microapp'
 
-  import { useViewStore, useAppStore, useDictStore } from '@e-hit/shared--stores'
-  const ViewStore = useViewStore()
-
-  const modules = ViewStore.GET_MODULES()
-
   onMounted(() => {
     nextZIndex()
     visible.value = true
   })
-
-  watch(
-    () => props.repeatNum,
-    () => {
-      // clearTimer()
-    }
-  )
 
   const selectNode = (item) => {
     // emits('click', node)
@@ -137,9 +107,31 @@
       window.microApp?.dispatch({ type: 'BOX', timep: new Date(), item })
     }
 
+    state.item = item
+    console.log(`output->state.item`, state.item)
     // setGlobalData只接受对象作为参数
-    microApp.setGlobalData({ type: '全局数据' })
   }
+
+  function dataListener(data) {
+    console.log('box 来自基座应用的数据', data)
+    console.log('box state.item', state.item)
+
+    state.item?.fn && state.item?.fn(data)
+  }
+
+  /**
+   * 绑定监听函数，监听函数只有在数据变化时才会触发
+   * dataListener: 绑定函数
+   * autoTrigger: 在初次绑定监听函数时如果有缓存数据，是否需要主动触发一次，默认为false
+   * !!!重要说明: 因为子应用是异步渲染的，而基座发送数据是同步的，
+   * 如果在子应用渲染结束前基座应用发送数据，则在绑定监听函数前数据已经发送，在初始化后不会触发绑定函数，
+   * 但这个数据会放入缓存中，此时可以设置autoTrigger为true主动触发一次监听函数来获取数据。
+   */
+  // window.microApp.addDataListener(dataListener)
+
+  window.microApp.addGlobalDataListener((data) => {
+    state.item?.fn && state.item?.fn(data)
+  })
 
   useEventListener(document, 'keydown', keydown)
 

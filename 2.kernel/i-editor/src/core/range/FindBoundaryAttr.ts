@@ -10,7 +10,6 @@
 import Editor from '../Editor'
 import { IElement } from '../../interface/IElementList'
 import { CONTROL_SYMBOL } from '../../dataset/constant/Common'
-import { json } from 'stream/consumers'
 // import { EXTENTS_ATTR } from '../../dataset/constant/Attr'
 
 export class FindBoundaryAttr {

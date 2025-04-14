@@ -2,7 +2,7 @@ import Editor from '../Editor'
 import { Size } from '../frame/Size'
 import { CONTROL_SYMBOL } from '../../dataset/constant/Common'
 
-export class DrawTextDropDown {
+export class DrawTextControl {
   private editor: Editor
   private size: Size
   constructor(editor: Editor) {
@@ -23,16 +23,15 @@ export class DrawTextDropDown {
    * @param lineSkew 画线X方向是否居右偏移（主要是下画线或者删除线）
    */
   public render(flag: any) {
-    let elementList = this.editor.getElementList().body?.elementList,
-      width = this.size.getWidth(),
-      margins = this.size.getScaleEditorOption().currentPaper?.margin!,
-      innerWidth = width - margins.marginRight!
     // 初始化数据
-    let { defaultFontColor, controlBackGroundColor, controlColor } = this.editor.getSize().getScaleEditorOption(),
-      { ctx, renderWidth, renderHeight, item, rowList, index, lineSkew = false } = flag,
+    let { defaultFontColor, controlBackGroundColor, controlColor, controlDescriptorColor } = this.editor
+        .getSize()
+        .getScaleEditorOption(),
+      { ctx, renderWidth, renderHeight, item, rowList, index, lineSkew = false, elementList } = flag,
       isControlSymbol: boolean =
         item.controlId &&
         (CONTROL_SYMBOL.CONTROL_TYPE_1.includes(item.value) || CONTROL_SYMBOL.CONTROL_TYPE_2.includes(item.value))
+    elementList = elementList ? elementList : this.editor.getElementList().body?.elementList
     ctx.save()
     // 渲染背景色 和 控件标记背景色
     if (item.controlId) {
@@ -52,10 +51,12 @@ export class DrawTextDropDown {
       )
       // ctx.restore()
     }
-
     // 渲染文字
-    if (isControlSymbol) item.style += ' bold'
-    ctx.font = item.style + (isControlSymbol ? ' bold' : '')
+    if (isControlSymbol) {
+      item.style = this.editor.getFontStr({ ...item, bold: true })
+    }
+    ctx.font = item.style
+
     ctx.fillStyle = isControlSymbol ? controlColor : item.color || defaultFontColor
     ctx.textBaseline = 'bottom'
     // 判断当前的文本信息是上标还是小标
@@ -86,23 +87,28 @@ export class DrawTextDropDown {
           //占位字符
           let defaultValue: string = !!item.defaultValue ? item.defaultValue! : item.placeholder!
           //获取占位字符的度量信息
-          let newItem: any = {}
+          let newItem: any = {},
+            surplusWidth = rowList.surplusWidth // 剩余宽度
           //渲染{[
           ctx.fillText(item.value, renderWidth, renderHeight)
           renderWidth += item.metrics.width
-          ctx.fillStyle = '#ccc'
           //innerWidth 画布宽度，如果当前绘制的宽度大于画布宽度，则不绘制
-          if (innerWidth < renderWidth + elementList![indexsss + 1].metrics!.width) {
-            // 绘制占位符
-            for (let row of defaultValue) {
-              // 判断是否超出画布
-              if (innerWidth >= renderWidth + ctx.measureText(row as any).width) {
-                newItem = { ...item, value: row }
-                ctx.fillText(newItem.value, renderWidth, renderHeight)
-                renderWidth += ctx.measureText(row as any).width
-              } else {
-                break
-              }
+          // 绘制占位符
+          for (let row of defaultValue) {
+            // 判断是否超出画布
+            newItem = { ...item, value: row }
+            newItem.bold = true
+            let measureTexts = this.editor.getComputeElment().render(newItem)
+            ctx.font = this.editor.getFontStr({ ...item, bold: false })
+            if (surplusWidth > measureTexts!.metrics!.width!) {
+              ctx.fillStyle = controlBackGroundColor
+              ctx.fillRect(renderWidth, renderHeight - rowList.height, measureTexts.metrics!.width, rowList.height)
+              ctx.fillStyle = controlDescriptorColor
+              ctx.fillText(newItem.value, renderWidth, renderHeight)
+              renderWidth += measureTexts.metrics!.width
+              surplusWidth -= measureTexts!.metrics!.width!
+            } else {
+              break
             }
           }
         } else {
@@ -124,18 +130,20 @@ export class DrawTextDropDown {
           let newItem: any = {}
           let grandTotal: number = 0
           // renderWidth 绘画起点、从默认开始绘画 增加 本数据的宽度，绘画位置转换为末尾
-          renderWidth = renderWidth + item.metrics.width - item.metrics.placeholderWidth
-          ctx.fillStyle = isControlSymbol ? controlColor : item.color || defaultFontColor
+          renderWidth = renderWidth + item.metrics.width - item.metrics.defaultWidth
           ctx.fillText(item.value, renderWidth, renderHeight)
-          grandTotal += item.metrics.placeholderWidth
-          ctx.fillStyle = '#ccc'
+          grandTotal += item.metrics.defaultWidth
+          ctx.font = this.editor.getFontStr({ ...item, bold: false })
+          ctx.fillStyle = controlDescriptorColor
           // 如在下一行倒序绘制占位符，
           for (let i = defaultValue.length - 1; i >= 0; i--) {
             // 判断是否超出边界，从后面开始绘制，前面放不下，则不绘制
-            renderWidth -= ctx.measureText(defaultValue[i] as any).width
-            grandTotal += ctx.measureText(defaultValue[i] as any).width
+            newItem = { ...item, value: defaultValue[i] }
+            newItem.bold = true
+            let measureTexts = this.editor.getComputeElment().render(newItem)
+            renderWidth -= measureTexts.metrics!.width!
+            grandTotal += measureTexts.metrics!.width!
             if (grandTotal <= item.metrics.width) {
-              newItem = { ...item, value: defaultValue[i] }
               ctx.fillText(newItem.value, renderWidth, renderHeight)
             } else {
               break

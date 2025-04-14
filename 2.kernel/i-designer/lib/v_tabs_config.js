@@ -3,9 +3,9 @@ Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' })
 var e = require('vue'),
   m = require('./index.js')
 require('element-plus')
+require('axios')
 require('@element-plus/icons-vue')
 require('lodash')
-require('axios')
 var _ = e.defineComponent({
   name: 'v_tabs_config',
   props: { module: { type: Object, default: null } },

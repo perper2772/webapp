@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-02-28 17:21:54
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-04-08 16:13:26
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -14,7 +14,7 @@
       <EditorToolBar />
 
       <!-- 编辑器主体 -->
-      <div class="editor-main w-pct-100 fx-col-c fx-1 pt-15">
+      <div class="editor-main w-pct-100 fx-col-c fx-1">
         <div class="editor-container">
           <!-- 编辑器加载创建的元素节点 -->
           <div ref="refCanvasContainer" class="canvas-container"></div>
@@ -22,6 +22,8 @@
           <!-- 公共组件 -->
           <!-- 光标 -->
           <div class="editor-cursor cursor-animation"></div>
+          <!-- 表格拖动提示线 -->
+          <div class="editor-table-line"></div>
           <textarea class="editor-textarea" autocomplete="off"></textarea>
 
           <!-- 页眉，页脚操作区框 -->
@@ -74,6 +76,7 @@
   import { popUp, dropDownBoxs, sideConfigForm } from '../dataset/constant/PopupData'
   // import { IEditorConfig } from '../interface/IEditor'
   import { IconClass } from '../dataset/enum/IconClass'
+  import { getInterfaceData } from '../utils/callingInterface'
   import EditorInstance from './Index'
 
   //模拟后端返回来传到当前组件的文书数据(即为调用该组件父组件穿过的props值)
@@ -130,9 +133,9 @@
         EditorInstance(container, tmplData.value)
 
         // 获取编辑器的数据
-        setTimeout(() => {
-          console.log('保存的数据:', EditorInstance().getCanvasData())
-        }, 3000)
+        // setTimeout(() => {
+        //   console.log('保存的数据:', EditorInstance().getCanvasData())
+        // }, 3000)
       })
     },
     {
@@ -140,7 +143,7 @@
       immediate: true,
     }
   )
-
+  getInterfaceData()
   /**
    * 函数方法
    */
@@ -258,7 +261,7 @@
     animation: zoomOut 0.2s ease-out;
   }
   .editor-cursor {
-    width: 1px;
+    width: 2px;
     display: none;
     height: 20px;
     position: absolute;
@@ -270,6 +273,15 @@
       animation-iteration-count: infinite;
       animation-name: cursorAnimation;
     }
+  }
+  .editor-table-line {
+    height: 100%;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    outline: none;
+    user-select: none;
+    pointer-events: none;
   }
   .editor-textarea {
     width: 100px;

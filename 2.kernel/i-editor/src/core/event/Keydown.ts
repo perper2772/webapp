@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-19 09:59:09
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-11 15:37:06
+ * @LastEditTime: 2025-03-28 16:45:17
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\Keydown.ts
  * @Description: 按键监听
  */
@@ -14,19 +14,24 @@ import { debounceFn } from '../../utils'
 export class Keydown {
   private editor: Editor
   private pageContainer: HTMLElement
+  private getContainerParentNodeRolling: HTMLElement //滚动节点
   constructor(editor: Editor) {
     this.editor = editor
     this.pageContainer = editor.getContainerParentNode()
+    this.getContainerParentNodeRolling = editor.getContainerParentNodeRolling()
   }
   /**
    * 注册事件监听器。
    *
    * 当鼠标移入 pageContainer 时，绑定 addEvent 方法到 mouseenter 事件；
-   * 当鼠标移开 pageContainer 时，绑定 removeEvent 方法到 mouseout 事件。
+   * 当鼠标移开 pageContainer 时，绑定 removeEvent 方法到 mouseleave 事件。
    */
   public register() {
-    this.pageContainer.addEventListener('mouseenter', this.addEvent.bind(this)) // 鼠标移入
-    this.pageContainer.addEventListener('mouseout', this.removeEvent.bind(this)) // 鼠标移开
+    // this.pageContainer.addEventListener('mouseenter', this.addEvent.bind(this)) // 鼠标移入
+    // this.pageContainer.addEventListener('mouseleave', this.removeEvent.bind(this)) // 鼠标移开
+    this.getContainerParentNodeRolling.addEventListener('mouseenter', this.addEventRolling.bind(this)) // 鼠标移入
+    this.getContainerParentNodeRolling.addEventListener('mouseleave', this.removeEventRolling.bind(this)) // 鼠标移开
+    this.getContainerParentNodeRolling.addEventListener('scroll', this.setscroll.bind(this)) // 鼠标移开
   }
   /**
    * 判断事件是否为修饰键事件
@@ -96,23 +101,51 @@ export class Keydown {
   }
 
   //鼠标移入 滚轮监听
-  public addEvent(evt: MouseEvent) {
-    //监听滚轮
-    document.addEventListener('wheel', this.setPageScale, { passive: false })
+  public addEvent() {
     // 绑定键盘事件
     document.onkeydown = debounceFn(this._keydown.bind(this), 0)
   }
   //鼠标移开 滚轮销毁
-  public removeEvent(evt: MouseEvent) {
+  public removeEvent() {
+    //销毁键盘
+    document.onkeydown = null
+    document.removeEventListener('keydown', this._keydown)
+  }
+  //滚动节点鼠标移入 滚轮监听
+  public addEventRolling(evt: MouseEvent) {
+    //监听滚轮
+    document.addEventListener('wheel', this.setPageScale, { passive: false })
+  }
+  //滚动节点鼠标移开 滚轮销毁
+  public removeEventRolling(evt: MouseEvent) {
     //销毁滚轮
     document.removeEventListener('wheel', this.setPageScale)
-    //销毁键盘
-    document.removeEventListener('keydown', this._keydown)
+  }
+  //滚动条监听
+  public setscroll = (evt: Event) => {
+    //获取滚动条当前的位置
+    // 确保 evt.target 是 HTMLElement 类型
+    const target = evt.target as HTMLElement
+    if (!target) return
+    let scrollTop = target.scrollTop,
+      clientHeight = target.clientHeight //滚动条总高度
+    this.editor.getDrawCoordX(scrollTop, clientHeight)
+    //
+
+    //怎么知道滚动条在最底部
+    // if (clientHeight >= target.scrollHeight) {
+    //   // 滚动条在最底部
+    // } else {
+
+    //   console.log('可视化位置', clientHeight)
+    // }
   }
   // Ctrl+鼠标滚轮滑动
   public setPageScale = (evt: WheelEvent) => {
-    console.log('滚轮事件')
-    if (!evt.ctrlKey) return
-    evt.preventDefault() // 阻止滚轮默认行为
+    if (evt.ctrlKey) {
+      //ctrl+滚轮
+      evt.preventDefault() // 阻止滚轮默认行为
+    } else {
+    }
   }
 }
