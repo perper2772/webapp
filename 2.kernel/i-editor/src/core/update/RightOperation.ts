@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-04-09 11:20:59
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-15 15:10:10
+ * @LastEditTime: 2025-04-15 16:54:43
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\rightClickOperation.ts
  * @Description: 右键操作
  */
@@ -23,7 +23,7 @@ export class RightOperation {
   public rightMenuOperation(item: IToolBar) {
     if (item.value == TableInsertion.INSERT_TOP_ROW || item.value == TableInsertion.INSERT_TOP_MORE_ROW) {
       this.tableInsertion({ direction: 'top', quantity: item.num ? item.num : 1, rowcol: 'row' })
-    } else if (item.value == TableInsertion.INSERT_BOTTOM_ROW) {
+    } else if (item.value == TableInsertion.INSERT_BOTTOM_ROW || item.value == TableInsertion.INSERT_BOTTOM_MORE_ROW) {
       this.tableInsertion({ direction: 'bottom', quantity: item.num ? item.num : 1, rowcol: 'row' })
     }
   }
@@ -47,39 +47,79 @@ export class RightOperation {
       //上方插入
       if (payload.direction == 'top') {
         for (let a = 0; a < payload.quantity; a++) {
+          let merge: string[] = [], //不需要处理的合并单元格
+            merges: string[] = [] //需要处理的合并单元格
+
+          perRowData.length = 0
           for (let b = 0; b < currentLine.length; b++) {
-            currentLine[b].elementList = [
+            let newRowData: any = JSON.parse(JSON.stringify(TablecellDefaultData))
+            newRowData.elementList = [
               {
                 ...initialDatas,
                 id: generateRandomString(),
               },
             ]
+            //当前拷贝单元格是否是合并单元格 第一个点
             if (currentLine[b].col && currentLine[b].row) {
-              currentLine.merged = `${insertrows},${b}`
-              currentLine[b].col = null
-              currentLine[b].row = null
+              merge.push(`${insertrows},${b}`)
             }
+            let exist = 0
+            let exists = 0
+            if (currentLine[b].merged) {
+              //当前单元格是合并单元格  第一行，往上插入，侧不需要合并属性
+              exist = merge.findIndex((item) => item == currentLine[b].merged)
+              if (exist == -1) {
+                newRowData.merged = currentLine[b].merged
+                //保存本行有合并的数据
+                exists = merges.findIndex((item) => item == currentLine[b].merged)
+                //如果不存在，则保存
+                if (exists == -1) {
+                  //找到当前合并单元格数据，给合并第一坐标  增加合并row + 1
+                  let coordinates = currentLine[b].merged.split(',')
+                  elementArr[tableInsertion].trArr[coordinates[0]][coordinates[1]].row += 1
+                  //保存合并单元格数据
+                  merges.push(currentLine[b].merged)
+                }
+              }
+            }
+            perRowData.push(JSON.parse(JSON.stringify(newRowData))) // 单元格数据
           }
-          elementArr[tableInsertion].trArr.splice(insertrows, 0, JSON.parse(JSON.stringify(currentLine)))
+          elementArr[tableInsertion].trArr.splice(insertrows, 0, JSON.parse(JSON.stringify(perRowData)))
           elementArr[tableInsertion].rows.splice(insertrows, 0, elementArr[tableInsertion].minHeight)
         }
         cursorRecordData.rowIndex += payload.quantity
       } else if (payload.direction == 'bottom') {
         for (let a = 0; a < payload.quantity; a++) {
+          let merges: string[] = [] //需要处理的合并单元格
           for (let b = 0; b < currentLine.length; b++) {
-            currentLine[b].elementList = [
+            let newRowData: any = JSON.parse(JSON.stringify(TablecellDefaultData))
+            newRowData.elementList = [
               {
                 ...initialDatas,
                 id: generateRandomString(),
               },
             ]
             if (currentLine[b].col && currentLine[b].row) {
-              currentLine.merged = `${insertrows},${b}`
-              currentLine[b].col = null
-              currentLine[b].row = null
+              newRowData.merged = `${insertrows},${b}`
+              elementArr[tableInsertion].trArr[insertrows][b].row += 1
+              merges.push(currentLine[b].merged)
             }
+            if (currentLine[b].merged) {
+              newRowData.merged = currentLine[b].merged
+              //保存本行有合并的数据
+              let exists = merges.findIndex((item) => item == currentLine[b].merged)
+              //如果不存在，则保存
+              if (exists == -1) {
+                //找到当前合并单元格数据，给合并第一坐标  增加合并row + 1
+                let coordinates = currentLine[b].merged.split(',')
+                elementArr[tableInsertion].trArr[coordinates[0]][coordinates[1]].row += 1
+                //保存合并单元格数据
+                merges.push(currentLine[b].merged)
+              }
+            }
+            perRowData.push(JSON.parse(JSON.stringify(newRowData))) // 单元格数据
           }
-          insertrows += a + 1
+          insertrows += 1
           elementArr[tableInsertion].trArr.splice(insertrows, 0, JSON.parse(JSON.stringify(perRowData)))
           elementArr[tableInsertion].rows.splice(insertrows, 0, elementArr[tableInsertion].minHeight)
         }
