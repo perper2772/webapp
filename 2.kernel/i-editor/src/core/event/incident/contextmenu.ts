@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-19 16:44:43
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-11 10:28:55
+ * @LastEditTime: 2025-04-14 14:45:47
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\contextmenu.ts
  * @Description: 右键点击事件
  */
@@ -12,6 +12,15 @@ import { alterDropDownBoxs } from '../../../core/module/popup'
 import { general, unselectedTable } from '../../../dataset/mock/rightMenuData'
 import { IconClass } from '../../../dataset/enum/IconClass'
 import { IEditorToolBar } from '../../../interface/IToolBar'
+import {
+  RightClickOperation,
+  TableInsertion,
+  FormMerging,
+  TableBorders,
+  TableLine,
+  TableDeletion,
+} from '../../../dataset/enum/ElementType'
+
 /**
  * 右键事件
  * @param evt MouseEvent - 鼠标事件对象
@@ -33,9 +42,9 @@ export function contextmenu(evt: MouseEvent, host: CanvasEvent) {
   // 判断是否选中 ,没有选中值时，禁用复制、剪切
   if (editor.getSelectionELidArr() && editor.getSelectionELidArr().length < 1) {
     //获取复制的索引
-    let copy = dropDownShow.data.findIndex((item: any) => item.value == IconClass.COPY)
+    let copy = dropDownShow.data.findIndex((item: any) => item.value == RightClickOperation.COPY)
     //获取剪切的索引
-    let shear = dropDownShow.data.findIndex((item: any) => item.value == IconClass.SHEAR)
+    let shear = dropDownShow.data.findIndex((item: any) => item.value == RightClickOperation.SHEAR)
     // 禁用复制
     if (copy != -1) {
       dropDownShow.data[copy].forbidden = true

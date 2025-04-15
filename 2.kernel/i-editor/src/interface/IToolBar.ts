@@ -20,6 +20,7 @@ export interface IToolBar extends ILabelValue {
   width?: string // 宽度
   columnNumber?: number // 列数
   forbidden?: boolean //禁用 默认false
+  num?: number // 数目，例如 插入多行时  表示
 }
 
 export interface IEditorToolBar extends IToolBar {
