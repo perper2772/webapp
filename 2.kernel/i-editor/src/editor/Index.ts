@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-02-20 19:05:25
+ * @LastEditTime: 2025-04-14 17:36:56
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -27,7 +27,7 @@ const setJsonToElment = (tmplData: any): any => {
 
   // 循环处理文书模板
   for (let iTmpl of data) {
-    if (!!iTmpl.json && iTmpl.json.length > 0) {
+    if (!!iTmpl.json && Object.keys(iTmpl.json).length > 0) {
       // 获取多模版对应的json数据
       let json: any = splitWithPlaceholdersArr({ json: JSON.parse(JSON.stringify(iTmpl.json)) }),
         elementList: IElementList = iTmpl.elementList
@@ -40,12 +40,18 @@ const setJsonToElment = (tmplData: any): any => {
           for (let element of elementArr) {
             // 不是控件，不存在code， 不进行赋值
             if (!!element.controlId && element.code) {
-              const obj: any = json.find((obj: any) => obj.key === element.code)
+              // const obj: any = json.find((obj: any) => obj.key === element.code)
+              const obj: any = {
+                key: element.code,
+                value: json[element.code],
+              }
 
               if (!!obj && !!Object.keys(obj).length && !!obj.value) {
+                // 小括号赋值
                 if (element.controlType == 1) {
                   element.value = '{' + obj.value[0] + '}'
                 }
+                // 大括号赋值
                 if (element.controlType == 2) {
                   bracketCondeIndex++
                   bracketCode = obj.key
