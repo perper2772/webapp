@@ -1,5 +1,5 @@
 <template>
-  <v-window v-if="dialogueVisible" title="fffffffff" v-model="dialogueVisible" width="80%" height="380px">
+  <v-window v-if="dialogueVisible" :title="item.label" v-model="dialogueVisible" width="80%" height="380px">
     <micro-app
       :name="state.microAppId"
       :url="state.appUrl"
@@ -143,6 +143,6 @@
 
   const handleDataChange = (data) => {
     // 发送数据给子应用 my-app，setData第二个参数只接受对象类型
-    microApp.setGlobalData({ key: 'box-msg', type: 'box-msg', ...data.detail })
+    microApp.setGlobalData({ key: 'box-msg', type: 'box-msg', ...data.detail.data })
   }
 </script>
