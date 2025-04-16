@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-09 14:18:35
+ * @LastEditors: actor
+ * @LastEditTime: 2025-04-16 17:25:24
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -328,6 +328,14 @@ export default class Editor {
    */
   public setCursorElement(value: ICursorElement) {
     this.cursorElement = value
+  }
+
+  /**
+   * 外操作设置编辑器的内容
+   * @param payload 对象
+   */
+  public setEditorEditHandle(payload: any) {
+    console.log('111111111111111进入到编辑器操作', payload)
   }
 
   //主体容器宽度需跟随纸张宽度

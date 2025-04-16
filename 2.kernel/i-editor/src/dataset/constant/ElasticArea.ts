@@ -1,14 +1,15 @@
 /*
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-10 11:16:16
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-08 16:38:21
+ * @LastEditors: actor
+ * @LastEditTime: 2025-04-16 17:09:20
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\ElasticArea.ts
  * @Description: 弹窗内容区默认数据
  */
 import { IOptionsType, IdateInput, ISignature, IMetadata } from '../../interface/IPopupData'
 import { IElement, ITableCell } from '../../interface/IElementList'
 import { ElementType, BorderType } from '../../dataset/enum/ElementType'
+import { ActionType } from '../enum/EventType'
 import { CONTROL_TYPE } from './Common'
 
 import { reactive } from 'vue'
@@ -247,6 +248,7 @@ const colorOptions: IOptionsType[] = [
   {
     label: '黑色',
     value: '#000000',
+    action: ActionType.EDIT,
     children: [
       { label: '黑色1', value: '#000000' },
       { label: '黑色2', value: '#222' },
@@ -261,6 +263,7 @@ const colorOptions: IOptionsType[] = [
   {
     label: '红色',
     value: '#FF0000',
+    action: ActionType.EDIT,
     children: [
       { label: '红色1', value: '#FF0000' },
       { label: '红色2', value: '#FF1E1E' },
@@ -275,6 +278,7 @@ const colorOptions: IOptionsType[] = [
   {
     label: '绿色',
     value: '#027E08',
+    action: ActionType.EDIT,
     children: [
       { label: '绿色1', value: '#027E08' },
       { label: '绿色2', value: '#118817' },
@@ -289,6 +293,7 @@ const colorOptions: IOptionsType[] = [
   {
     label: '蓝色',
     value: '#007DFE',
+    action: ActionType.EDIT,
     children: [
       { label: '蓝色1', value: '#007DFE' },
       { label: '蓝色2', value: '#409EFF' },
@@ -303,6 +308,7 @@ const colorOptions: IOptionsType[] = [
   {
     label: '黄色',
     value: '#FFD700',
+    action: ActionType.EDIT,
     children: [
       { label: '黄色1', value: '#FFD700' },
       { label: '黄色2', value: '#FCEE21' },
@@ -317,6 +323,7 @@ const colorOptions: IOptionsType[] = [
   {
     label: '青色',
     value: '#00FFFF',
+    action: ActionType.EDIT,
     children: [
       { label: '青色1', value: '#00FFFF' },
       { label: '青色2', value: '#33FFFF' },
@@ -331,6 +338,7 @@ const colorOptions: IOptionsType[] = [
   {
     label: '紫色',
     value: '#8A0396',
+    action: ActionType.EDIT,
     children: [
       { label: '紫色1', value: '#8A0396' },
       { label: '紫色2', value: '#A51BB1' },
@@ -345,6 +353,7 @@ const colorOptions: IOptionsType[] = [
   {
     label: '粉色',
     value: '#FF69B4',
+    action: ActionType.EDIT,
     children: [
       { label: '粉色1', value: '#FF69B4' },
       { label: '粉色2', value: '#FCA3C5' },

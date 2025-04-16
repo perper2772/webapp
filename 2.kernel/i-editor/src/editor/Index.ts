@@ -126,6 +126,7 @@ export default function EditorInstance(container?: HTMLElement, tmplData?: any) 
 
   let initialData: any | null = null,
     instData: any | null = null
+
   if (!!container) {
     let isMultTmpl = typeof tmplData === 'object' && Array.isArray(tmplData)
     let data: any = setJsonToElment(isMultTmpl ? tmplData : [tmplData])

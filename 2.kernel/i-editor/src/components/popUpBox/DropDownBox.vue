@@ -1,8 +1,8 @@
 <!--
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-27 17:36:58
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-15 11:02:30
+ * @LastEditors: actor
+ * @LastEditTime: 2025-04-16 17:30:43
  * @FilePath: \webapp\2.kernel\i-editor\src\components\popUpBox\DropDownBox.vue
  * @Description: 下拉框封装
 -->
@@ -81,6 +81,7 @@
 <script setup lang="ts">
   import { defineProps, reactive, computed, watch, defineEmits } from 'vue'
   import { EventType } from '../../dataset/enum/EventType'
+  import { ActionType } from '../../dataset/enum/EventType'
   import EditorInstance from '../../editor/Index'
 
   const emit = defineEmits<{
@@ -248,6 +249,9 @@
       EditorInstance().getRightOperation().rightMenuOperation(item)
     } else {
       emit('click', item) //顶部菜单点击
+      if (item.action == ActionType.EDIT) {
+        EditorInstance().setEditorEditHandle(item)
+      }
     }
   }
 </script>

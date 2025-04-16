@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-05 17:03:28
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-23 18:09:33
+ * @LastEditors: actor
+ * @LastEditTime: 2025-04-16 17:02:13
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\editorToolBarJson.ts
  * @Description:
  */
@@ -11,6 +11,7 @@
 import { IEditorToolBar } from '../../interface/IToolBar'
 import { IconClass } from '../enum/IconClass'
 import { ElementType, editHandleType, BorderType } from '../enum/ElementType'
+import { ActionType } from '../enum/EventType'
 import { colorOptions } from '../constant/ElasticArea'
 
 // 文件部分对应的数据结构
@@ -91,11 +92,13 @@ const edit: IEditorToolBar[] = [
   {
     label: '撤销',
     icon: IconClass.UNDO,
+    action: ActionType.EDIT,
   },
   {
     label: '重做',
     icon: IconClass.REDO,
     isRightPartLine: true,
+    action: ActionType.EDIT,
   },
   // {
   //   label: '正文',
@@ -107,26 +110,26 @@ const edit: IEditorToolBar[] = [
     icon: IconClass.FONT,
     type: editHandleType.DROP_DOWN,
     children: [
-      { label: '宋体' },
-      { label: '新宋体' },
-      { label: '仿宋' },
-      { label: '微软雅黑' },
-      { label: '黑体' },
-      { label: '等线' },
-      { label: '等线 Light' },
-      { label: '楷体' },
-      { label: '幼圆' },
-      { label: '隶书' },
-      { label: '华文琥珀' },
-      { label: '华文细黑' },
-      { label: '华文楷体' },
-      { label: '华文彩云' },
-      { label: '华文行楷', isBottomPartLine: true },
-      { label: 'Arial' },
-      { label: 'STSong' },
-      { label: 'Ink Free' },
-      { label: 'Impact' },
-      { label: 'PingFang SC' },
+      { label: '宋体', action: ActionType.EDIT },
+      { label: '新宋体', action: ActionType.EDIT },
+      { label: '仿宋', action: ActionType.EDIT },
+      { label: '微软雅黑', action: ActionType.EDIT },
+      { label: '黑体', action: ActionType.EDIT },
+      { label: '等线', action: ActionType.EDIT },
+      { label: '等线 Light', action: ActionType.EDIT },
+      { label: '楷体', action: ActionType.EDIT },
+      { label: '幼圆', action: ActionType.EDIT },
+      { label: '隶书', action: ActionType.EDIT },
+      { label: '华文琥珀', action: ActionType.EDIT },
+      { label: '华文细黑', action: ActionType.EDIT },
+      { label: '华文楷体', action: ActionType.EDIT },
+      { label: '华文彩云', action: ActionType.EDIT },
+      { label: '华文行楷', action: ActionType.EDIT, isBottomPartLine: true },
+      { label: 'Arial', action: ActionType.EDIT },
+      { label: 'STSong', action: ActionType.EDIT },
+      { label: 'Ink Free', action: ActionType.EDIT },
+      { label: 'Impact', action: ActionType.EDIT },
+      { label: 'PingFang SC', action: ActionType.EDIT },
     ],
   },
   {
@@ -134,55 +137,58 @@ const edit: IEditorToolBar[] = [
     icon: IconClass.FONT_SIZE,
     type: editHandleType.DROP_DOWN,
     children: [
-      { label: '初号', value: '56' },
-      { label: '一号', value: '34' },
-      { label: '二号', value: '29' },
-      { label: '小二号', value: '24' },
-      { label: '三号', value: '21' },
-      { label: '四号', value: '18' },
-      { label: '小四号', value: '16' },
-      { label: '五号', value: '14' },
-      { label: '小五号', value: '12' },
-      { label: '六号', value: '7.5' },
-      { label: '小六号', value: '6' },
-      { label: '七号', value: '5.5' },
-      { label: '八号', value: '5.5' },
-      { label: '8' },
-      { label: '9' },
-      { label: '10' },
-      { label: '11' },
-      { label: '12' },
-      { label: '14' },
-      { label: '16' },
-      { label: '18' },
-      { label: '20' },
-      { label: '22' },
-      { label: '24' },
-      { label: '26' },
-      { label: '28' },
-      { label: '30' },
-      { label: '34' },
-      { label: '38' },
-      { label: '42' },
-      { label: '46' },
-      { label: '50' },
-      { label: '72' },
+      { label: '初号', action: ActionType.EDIT, value: '56' },
+      { label: '一号', action: ActionType.EDIT, value: '34' },
+      { label: '二号', action: ActionType.EDIT, value: '29' },
+      { label: '小二号', action: ActionType.EDIT, value: '24' },
+      { label: '三号', action: ActionType.EDIT, value: '21' },
+      { label: '四号', action: ActionType.EDIT, value: '18' },
+      { label: '小四号', action: ActionType.EDIT, value: '16' },
+      { label: '五号', action: ActionType.EDIT, value: '14' },
+      { label: '小五号', action: ActionType.EDIT, value: '12' },
+      { label: '六号', action: ActionType.EDIT, value: '7.5' },
+      { label: '小六号', action: ActionType.EDIT, value: '6' },
+      { label: '七号', action: ActionType.EDIT, value: '5.5' },
+      { label: '八号', action: ActionType.EDIT, value: '5.5' },
+      { label: '8', action: ActionType.EDIT },
+      { label: '9', action: ActionType.EDIT },
+      { label: '10', action: ActionType.EDIT },
+      { label: '11', action: ActionType.EDIT },
+      { label: '12', action: ActionType.EDIT },
+      { label: '14', action: ActionType.EDIT },
+      { label: '16', action: ActionType.EDIT },
+      { label: '18', action: ActionType.EDIT },
+      { label: '20', action: ActionType.EDIT },
+      { label: '22', action: ActionType.EDIT },
+      { label: '24', action: ActionType.EDIT },
+      { label: '26', action: ActionType.EDIT },
+      { label: '28', action: ActionType.EDIT },
+      { label: '30', action: ActionType.EDIT },
+      { label: '34', action: ActionType.EDIT },
+      { label: '38', action: ActionType.EDIT },
+      { label: '42', action: ActionType.EDIT },
+      { label: '46', action: ActionType.EDIT },
+      { label: '50', action: ActionType.EDIT },
+      { label: '72', action: ActionType.EDIT },
     ],
   },
-  {
-    label: '字体增大',
-    icon: IconClass.FONT_ADD,
-  },
-  {
-    label: '字体减小',
-    icon: IconClass.FONT_MIN,
-  },
+  // {
+  //   label: '字体增大',
+  //   icon: IconClass.FONT_ADD,
+  //   action: ActionType.EDIT
+  // },
+  // {
+  //   label: '字体减小',
+  //   icon: IconClass.FONT_MIN,
+  //   action: ActionType.EDIT
+  // },
   {
     label: '字体颜色',
     icon: IconClass.FONT_COLOR,
     type: editHandleType.DROP_DOWN,
     elementType: ElementType.FONT_COLOR,
     children: colorOptions,
+    action: ActionType.EDIT,
   },
   {
     label: '背景色',
@@ -190,6 +196,7 @@ const edit: IEditorToolBar[] = [
     type: editHandleType.DROP_DOWN,
     elementType: ElementType.BACK_COLOR,
     children: colorOptions,
+    action: ActionType.EDIT,
   },
   {
     label: '行距',
@@ -197,77 +204,92 @@ const edit: IEditorToolBar[] = [
     isRightPartLine: true,
     type: editHandleType.DROP_DOWN,
     children: [
-      { label: '1' },
-      { label: '1.15' },
-      { label: '1.5' },
-      { label: '1.75' },
-      { label: '2' },
-      { label: '2.5' },
-      { label: '3' },
+      { label: '1', action: ActionType.EDIT },
+      { label: '1.15', action: ActionType.EDIT },
+      { label: '1.5', action: ActionType.EDIT },
+      { label: '1.75', action: ActionType.EDIT },
+      { label: '2', action: ActionType.EDIT },
+      { label: '2.5', action: ActionType.EDIT },
+      { label: '3', action: ActionType.EDIT },
     ],
   },
   {
     label: '加粗',
     icon: IconClass.FONT_BOLD,
+    action: ActionType.EDIT,
   },
   {
     label: '斜体',
     icon: IconClass.FONT_ITALIC,
+    action: ActionType.EDIT,
   },
   {
     label: '下划线',
     icon: IconClass.FONT_UNDERLINE,
+    action: ActionType.EDIT,
   },
   {
     label: '删除线',
     icon: IconClass.FONT_STRIKE_THROUGH,
+    action: ActionType.EDIT,
   },
   {
     label: '上标',
     icon: IconClass.FONT_SUPERSCRIPT,
+    action: ActionType.EDIT,
   },
   {
     label: '下标',
     icon: IconClass.FONT_SUBSCRIPT,
     isRightPartLine: true,
+    action: ActionType.EDIT,
   },
   {
     label: '居左',
     icon: IconClass.JUSTIFY_LEFT,
+    action: ActionType.EDIT,
   },
   {
     label: '居中',
     icon: IconClass.JUSTIFY_CENTER,
+    action: ActionType.EDIT,
   },
   {
     label: '居右',
     icon: IconClass.JUSTIFY_RIGHT,
+    action: ActionType.EDIT,
   },
   {
     label: '两端对齐',
     icon: IconClass.JUSTIFY_END,
+    action: ActionType.EDIT,
   },
   {
     label: '分散对齐',
     icon: IconClass.JUSTIFY_SPACE_AROUND,
     isRightPartLine: true,
+    action: ActionType.EDIT,
   },
   {
     label: '首行缩进',
     icon: IconClass.INDENT_FIRST,
+    action: ActionType.EDIT,
   },
   {
     label: '取消首行缩进',
     icon: IconClass.UNINDENT_FIRST,
+    action: ActionType.EDIT,
   },
   {
     label: '增加缩进量',
     icon: IconClass.ADD_INDENT,
+    action: ActionType.EDIT,
   },
   {
     label: '减少缩进量',
     icon: IconClass.min_INDENT,
     isRightPartLine: true,
+    action: ActionType.EDIT,
   },
   {
     label: '有序列表',
@@ -278,42 +300,52 @@ const edit: IEditorToolBar[] = [
       {
         label: '数字有序列表1',
         icon: IconClass.LIST_TO_NUM1,
+        action: ActionType.EDIT,
       },
       {
         label: '数字有序列表2',
         icon: IconClass.LIST_TO_NUM2,
+        action: ActionType.EDIT,
       },
       {
         label: '罗马数字有序列表1',
         icon: IconClass.LIST_TO_ROMAN_NUM1,
+        action: ActionType.EDIT,
       },
       {
         label: '罗马数字有序列表2',
         icon: IconClass.LIST_TO_ROMAN_NUM2,
+        action: ActionType.EDIT,
       },
       {
         label: '小写字母有序列表1',
         icon: IconClass.LIST_TO_LOW_LETTER1,
+        action: ActionType.EDIT,
       },
       {
         label: '小写字母有序列表2',
         icon: IconClass.LIST_TO_LOW_LETTER2,
+        action: ActionType.EDIT,
       },
       {
         label: '大写字母有序列表1',
         icon: IconClass.LIST_TO_CASE_LETTER1,
+        action: ActionType.EDIT,
       },
       {
         label: '大写字母有序列表2',
         icon: IconClass.LIST_TO_CASE_LETTER2,
+        action: ActionType.EDIT,
       },
       {
         label: '大写数字有序列表1',
         icon: IconClass.LIST_TO_CASE_NUM1,
+        action: ActionType.EDIT,
       },
       {
         label: '大写数字有序列表2',
         icon: IconClass.LIST_TO_CASE_NUM2,
+        action: ActionType.EDIT,
       },
     ],
   },
@@ -327,57 +359,70 @@ const edit: IEditorToolBar[] = [
       {
         label: '空心菱形无序列表',
         icon: IconClass.DISORDER_LIST_TO_HOLLOW_DIAMOND,
+        action: ActionType.EDIT,
       },
       {
         label: '空心圆点无序列表',
         icon: IconClass.DISORDER_LIST_TO_HOLLOW_DOT,
+        action: ActionType.EDIT,
       },
       {
         label: '空心方点无序列表',
         icon: IconClass.DISORDER_LIST_TO_HOLLOW_SQUARE_DOT,
+        action: ActionType.EDIT,
       },
       {
         label: '实心菱形无序列表',
         icon: IconClass.DISORDER_LIST_TO_SOLID_DIAMOND,
+        action: ActionType.EDIT,
       },
       {
         label: '实心圆点无序列表',
         icon: IconClass.DISORDER_LIST_TO_SOLID_DOT,
+        action: ActionType.EDIT,
       },
       {
         label: '实心方点无序列表',
         icon: IconClass.DISORDER_LIST_TO_SOLID_SQUARE_DOT,
+        action: ActionType.EDIT,
       },
       {
         label: '打勾无序列表',
         icon: IconClass.DISORDER_LIST_TO_TICK,
         isRightPartLine: true,
+        action: ActionType.EDIT,
       },
     ],
   },
   {
     label: '清除格式',
     icon: IconClass.CLEAR_STYLE,
+    action: ActionType.EDIT,
   },
   {
     label: '清空',
     icon: IconClass.CLEAR,
+    action: ActionType.EDIT,
   },
   {
     label: '全选',
     icon: IconClass.SELECT_ALL,
+    action: ActionType.EDIT,
   },
   {
     label: '复制',
     icon: IconClass.COPY,
+    action: ActionType.EDIT,
   },
   {
     label: '剪切',
     icon: IconClass.SHEAR,
+    action: ActionType.EDIT,
   },
   {
     label: '粘贴',
     icon: IconClass.PASTE,
+    action: ActionType.EDIT,
   },
 ]
 

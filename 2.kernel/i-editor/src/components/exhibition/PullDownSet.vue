@@ -20,6 +20,7 @@
             style="border: 1px solid #ccc; width: 100%; height: 30px; margin: 2px; width: 20px; height: 20px"
             :style="{ 'background-color': items.value }"
             class="selectColor"
+            @click="clickColorHandle({ type: 'fontColor', ...item, ...items })"
           ></div>
         </div>
         <!-- 背景颜色 -->
@@ -30,6 +31,7 @@
             style="border: 1px solid #eee; width: 100%; height: 30px; margin: 2px; width: 20px; height: 20px"
             :style="{ 'background-color': items.value }"
             class="selectColor"
+            @click="clickColorHandle({ type: 'bgColor', ...item, ...items })"
           ></div>
         </div>
         <!-- 插入表格 -->
@@ -194,6 +196,9 @@
         elementType: ElementType.SEPARATOR,
       })
     }
+  }
+  const clickColorHandle = (playlod: any) => {
+    EditorInstance().setEditorEditHandle(playlod)
   }
 </script>
 

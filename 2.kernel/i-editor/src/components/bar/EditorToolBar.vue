@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-26 16:36:14
+ * @LastEditors: actor
+ * @LastEditTime: 2025-04-16 17:34:13
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -95,6 +95,7 @@
   import { Ref, ref, defineAsyncComponent, reactive } from 'vue'
   import { editorToolBarJson } from '../../dataset/mock/editorToolBarJson'
   import { ElementType, editHandleType, BorderType } from '../../dataset/enum/ElementType'
+  import { ActionType } from '../../dataset/enum/EventType'
   import {
     textdateInput,
     textImageInput,
@@ -178,9 +179,15 @@
    * @param {any} child - 被点击元素的信息
    */
   const secondLevelClick = (child: any) => {
+    // 编辑操作
+    if (child.action == ActionType.EDIT) {
+      EditorInstance().setEditorEditHandle(child)
+    }
+
     let cursorElement = EditorInstance().getCursorElement()
     // 设置弹出框的元素类型
     state.PopUp.elementType = child.elementType
+
     if (cursorElement.optionsType == CONTROL_TYPE.TYPE1) {
       // 花括号不能插入
       ElMessage({
@@ -204,6 +211,7 @@
         return false
       }
     }
+
     // 如果被点击元素的类型是对话框
     if (child.type == editHandleType.DIALOG) {
       // 设置弹出框的标题
