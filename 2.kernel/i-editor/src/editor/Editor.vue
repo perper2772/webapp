@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-14 16:48:46
+ * @LastEditTime: 2025-04-16 11:41:39
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -105,7 +105,8 @@
    */
   let refCanvasContainer: Ref<HTMLElement | null> = ref(null),
     refEditMain: Ref<HTMLElement | null> = ref(null),
-    tmplData: Ref<any> = ref({})
+    tmplData: Ref<any> = ref({}),
+    inst: Ref<any> = ref(null)
 
   //下拉框 弹出框、侧边配置项数据
   const state = reactive({
@@ -131,7 +132,8 @@
       // tmplData.value = tmplJson
       nextTick(() => {
         let container: HTMLElement = refCanvasContainer.value!
-        EditorInstance(container, tmplData.value)
+        // EditorInstance(container, tmplData.value)
+        inst.value = EditorInstance(container, tmplData.value)
 
         // 获取编辑器的数据
         // setTimeout(() => {
@@ -175,7 +177,8 @@
   // }
 
   const getEditor = () => {
-    let saveData = EditorInstance().getCanvasData()
+    // let saveData = EditorInstance().getCanvasData()
+    let saveData = inst.value.getCanvasData()
     return saveData
   }
 
