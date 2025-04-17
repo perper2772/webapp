@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:03:28
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-16 17:02:13
+ * @LastEditTime: 2025-04-17 17:28:52
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\editorToolBarJson.ts
  * @Description:
  */
@@ -11,7 +11,7 @@
 import { IEditorToolBar } from '../../interface/IToolBar'
 import { IconClass } from '../enum/IconClass'
 import { ElementType, editHandleType, BorderType } from '../enum/ElementType'
-import { ActionType } from '../enum/EventType'
+import { ActionType, EditType } from '../enum/EventType'
 import { colorOptions } from '../constant/ElasticArea'
 
 // 文件部分对应的数据结构
@@ -93,12 +93,14 @@ const edit: IEditorToolBar[] = [
     label: '撤销',
     icon: IconClass.UNDO,
     action: ActionType.EDIT,
+    editType: EditType.UNDO,
   },
   {
     label: '重做',
     icon: IconClass.REDO,
     isRightPartLine: true,
     action: ActionType.EDIT,
+    editType: EditType.REDO,
   },
   // {
   //   label: '正文',
@@ -110,26 +112,26 @@ const edit: IEditorToolBar[] = [
     icon: IconClass.FONT,
     type: editHandleType.DROP_DOWN,
     children: [
-      { label: '宋体', action: ActionType.EDIT },
-      { label: '新宋体', action: ActionType.EDIT },
-      { label: '仿宋', action: ActionType.EDIT },
-      { label: '微软雅黑', action: ActionType.EDIT },
-      { label: '黑体', action: ActionType.EDIT },
-      { label: '等线', action: ActionType.EDIT },
-      { label: '等线 Light', action: ActionType.EDIT },
-      { label: '楷体', action: ActionType.EDIT },
-      { label: '幼圆', action: ActionType.EDIT },
-      { label: '隶书', action: ActionType.EDIT },
-      { label: '华文琥珀', action: ActionType.EDIT },
-      { label: '华文细黑', action: ActionType.EDIT },
-      { label: '华文楷体', action: ActionType.EDIT },
-      { label: '华文彩云', action: ActionType.EDIT },
-      { label: '华文行楷', action: ActionType.EDIT, isBottomPartLine: true },
-      { label: 'Arial', action: ActionType.EDIT },
-      { label: 'STSong', action: ActionType.EDIT },
-      { label: 'Ink Free', action: ActionType.EDIT },
-      { label: 'Impact', action: ActionType.EDIT },
-      { label: 'PingFang SC', action: ActionType.EDIT },
+      { label: '宋体', editType: EditType.FONT, action: ActionType.EDIT },
+      { label: '新宋体', editType: EditType.FONT, action: ActionType.EDIT },
+      { label: '仿宋', editType: EditType.FONT, action: ActionType.EDIT },
+      { label: '微软雅黑', editType: EditType.FONT, action: ActionType.EDIT },
+      { label: '黑体', editType: EditType.FONT, action: ActionType.EDIT },
+      { label: '等线', editType: EditType.FONT, action: ActionType.EDIT },
+      { label: '等线 Light', editType: EditType.FONT, action: ActionType.EDIT },
+      { label: '楷体', editType: EditType.FONT, action: ActionType.EDIT },
+      { label: '幼圆', editType: EditType.FONT, action: ActionType.EDIT },
+      { label: '隶书', editType: EditType.FONT, action: ActionType.EDIT },
+      { label: '华文琥珀', editType: EditType.FONT, action: ActionType.EDIT },
+      { label: '华文细黑', editType: EditType.FONT, action: ActionType.EDIT },
+      { label: '华文楷体', editType: EditType.FONT, action: ActionType.EDIT },
+      { label: '华文彩云', editType: EditType.FONT, action: ActionType.EDIT },
+      { label: '华文行楷', editType: EditType.FONT, action: ActionType.EDIT, isBottomPartLine: true },
+      { label: 'Arial', editType: EditType.FONT, action: ActionType.EDIT },
+      { label: 'STSong', editType: EditType.FONT, action: ActionType.EDIT },
+      { label: 'Ink Free', editType: EditType.FONT, action: ActionType.EDIT },
+      { label: 'Impact', editType: EditType.FONT, action: ActionType.EDIT },
+      { label: 'PingFang SC', editType: EditType.FONT, action: ActionType.EDIT },
     ],
   },
   {
@@ -137,39 +139,39 @@ const edit: IEditorToolBar[] = [
     icon: IconClass.FONT_SIZE,
     type: editHandleType.DROP_DOWN,
     children: [
-      { label: '初号', action: ActionType.EDIT, value: '56' },
-      { label: '一号', action: ActionType.EDIT, value: '34' },
-      { label: '二号', action: ActionType.EDIT, value: '29' },
-      { label: '小二号', action: ActionType.EDIT, value: '24' },
-      { label: '三号', action: ActionType.EDIT, value: '21' },
-      { label: '四号', action: ActionType.EDIT, value: '18' },
-      { label: '小四号', action: ActionType.EDIT, value: '16' },
-      { label: '五号', action: ActionType.EDIT, value: '14' },
-      { label: '小五号', action: ActionType.EDIT, value: '12' },
-      { label: '六号', action: ActionType.EDIT, value: '7.5' },
-      { label: '小六号', action: ActionType.EDIT, value: '6' },
-      { label: '七号', action: ActionType.EDIT, value: '5.5' },
-      { label: '八号', action: ActionType.EDIT, value: '5.5' },
-      { label: '8', action: ActionType.EDIT },
-      { label: '9', action: ActionType.EDIT },
-      { label: '10', action: ActionType.EDIT },
-      { label: '11', action: ActionType.EDIT },
-      { label: '12', action: ActionType.EDIT },
-      { label: '14', action: ActionType.EDIT },
-      { label: '16', action: ActionType.EDIT },
-      { label: '18', action: ActionType.EDIT },
-      { label: '20', action: ActionType.EDIT },
-      { label: '22', action: ActionType.EDIT },
-      { label: '24', action: ActionType.EDIT },
-      { label: '26', action: ActionType.EDIT },
-      { label: '28', action: ActionType.EDIT },
-      { label: '30', action: ActionType.EDIT },
-      { label: '34', action: ActionType.EDIT },
-      { label: '38', action: ActionType.EDIT },
-      { label: '42', action: ActionType.EDIT },
-      { label: '46', action: ActionType.EDIT },
-      { label: '50', action: ActionType.EDIT },
-      { label: '72', action: ActionType.EDIT },
+      { label: '初号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '56' },
+      { label: '一号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '34' },
+      { label: '二号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '29' },
+      { label: '小二号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '24' },
+      { label: '三号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '21' },
+      { label: '四号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '18' },
+      { label: '小四号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '16' },
+      { label: '五号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '14' },
+      { label: '小五号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '12' },
+      { label: '六号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '7.5' },
+      { label: '小六号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '6' },
+      { label: '七号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '5.5' },
+      { label: '八号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '5.5' },
+      { label: '8', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '8' },
+      { label: '9', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '9' },
+      { label: '10', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '10' },
+      { label: '11', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '11' },
+      { label: '12', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '12' },
+      { label: '14', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '14' },
+      { label: '16', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '16' },
+      { label: '18', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '18' },
+      { label: '20', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '20' },
+      { label: '22', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '22' },
+      { label: '24', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '24' },
+      { label: '26', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '26' },
+      { label: '28', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '28' },
+      { label: '30', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '30' },
+      { label: '34', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '34' },
+      { label: '38', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '38' },
+      { label: '42', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '42' },
+      { label: '46', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '46' },
+      { label: '50', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '50' },
+      { label: '72', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '72' },
     ],
   },
   // {
@@ -189,6 +191,7 @@ const edit: IEditorToolBar[] = [
     elementType: ElementType.FONT_COLOR,
     children: colorOptions,
     action: ActionType.EDIT,
+    editType: EditType.FONT_COLOR,
   },
   {
     label: '背景色',
@@ -197,6 +200,7 @@ const edit: IEditorToolBar[] = [
     elementType: ElementType.BACK_COLOR,
     children: colorOptions,
     action: ActionType.EDIT,
+    editType: EditType.FONT_BACKGROUND_COLOR,
   },
   {
     label: '行距',
@@ -843,5 +847,14 @@ export const editorToolBarJson: IEditorToolBar[] = [
     icon: IconClass.TABLE,
     type: ElementType.TABLE,
     children: table,
+  },
+]
+
+export const editorEdit: IEditorToolBar[] = [
+  {
+    label: '编辑',
+    icon: IconClass.EDIT,
+    type: ElementType.EDIT,
+    children: edit,
   },
 ]

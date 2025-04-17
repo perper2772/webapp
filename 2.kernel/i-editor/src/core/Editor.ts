@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-16 17:25:24
+ * @LastEditTime: 2025-04-17 15:52:02
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -24,6 +24,7 @@ import { DrawHeadFooter } from './draw/DrawHeadFooter'
 import { Cursor } from './cursor/Cursor'
 import { DeleteData } from './update/DeleteData'
 import { InsertNewData } from './update/InsertNewData'
+import { EditSetting } from './update/EditSetting'
 import { EditData } from './update/EditData'
 import { RightOperation } from './update/RightOperation'
 
@@ -64,6 +65,7 @@ export default class Editor {
   private cursor: Cursor
   private deleteData: DeleteData
   private insertNewData: InsertNewData
+  private editSetting: EditSetting // 编辑操作设置
   private editData: EditData //编辑控件属性数据
   private rightOperation: RightOperation //右键菜单操作
 
@@ -117,6 +119,7 @@ export default class Editor {
     this.cursor = new Cursor(this, this.canvasEvent) // 光标位置以及事件
     this.deleteData = new DeleteData(this) // 删除的元素
     this.insertNewData = new InsertNewData(this) // 插入新的元素
+    this.editSetting = new EditSetting(this) // 编辑操作设置
     this.editData = new EditData(this) // 编辑控件属性数据
     this.rightOperation = new RightOperation(this) //右键菜单操作
 
@@ -272,6 +275,10 @@ export default class Editor {
   public getDeleteData(): DeleteData {
     return this.deleteData
   }
+  //获取编辑操作设置
+  public getEditSetting(): EditSetting {
+    return this.editSetting
+  }
   //编辑控件属性
   public getEditData(): EditData {
     return this.editData
@@ -336,6 +343,8 @@ export default class Editor {
    */
   public setEditorEditHandle(payload: any) {
     console.log('111111111111111进入到编辑器操作', payload)
+    if (!this.getSelectionELidArr().length) return
+    this.getEditSetting().render(payload)
   }
 
   //主体容器宽度需跟随纸张宽度
@@ -555,6 +564,8 @@ export default class Editor {
     if (!isInit) {
       this.clearPage()
     }
+
+    console.log(3333333333333333, this)
 
     // 绘制页面
     this.drawPage(loadPage)

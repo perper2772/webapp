@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 16:45:31
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-16 16:51:21
+ * @LastEditTime: 2025-04-17 14:53:01
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IToolBar.ts
  * @Description: 工具配置
  */
@@ -22,6 +22,7 @@ export interface IToolBar extends ILabelValue {
   forbidden?: boolean //禁用 默认false
   num?: number // 数目，例如 插入多行时  表示
   action?: string // 工具栏目操作的类型
+  editType?: string // 编辑操作的类型
 }
 
 export interface IEditorToolBar extends IToolBar {
