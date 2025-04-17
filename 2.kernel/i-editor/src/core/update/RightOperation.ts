@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-04-09 11:20:59
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-15 16:54:43
+ * @LastEditTime: 2025-04-17 18:21:55
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\rightClickOperation.ts
  * @Description: 右键操作
  */
@@ -22,9 +22,17 @@ export class RightOperation {
   }
   public rightMenuOperation(item: IToolBar) {
     if (item.value == TableInsertion.INSERT_TOP_ROW || item.value == TableInsertion.INSERT_TOP_MORE_ROW) {
+      // 上方插N行
       this.tableInsertion({ direction: 'top', quantity: item.num ? item.num : 1, rowcol: 'row' })
     } else if (item.value == TableInsertion.INSERT_BOTTOM_ROW || item.value == TableInsertion.INSERT_BOTTOM_MORE_ROW) {
+      // 下方插N行
       this.tableInsertion({ direction: 'bottom', quantity: item.num ? item.num : 1, rowcol: 'row' })
+    } else if (item.value == TableInsertion.INSERT_LEFT_COL || item.value == TableInsertion.INSERT_LEFT_MORE_COL) {
+      // 左方插N列
+      this.tableInsertion({ direction: 'left', quantity: item.num ? item.num : 1, rowcol: 'col' })
+    } else if (item.value == TableInsertion.INSERT_RIGHT_COL || item.value == TableInsertion.INSERT_RIGHT_MORE_COL) {
+      // 右方插N列
+      this.tableInsertion({ direction: 'right', quantity: item.num ? item.num : 1, rowcol: 'col' })
     }
   }
   public tableInsertion(payload: any) {
@@ -124,9 +132,113 @@ export class RightOperation {
           elementArr[tableInsertion].rows.splice(insertrows, 0, elementArr[tableInsertion].minHeight)
         }
       }
+    } else if (payload.rowcol == 'col') {
+      let tableElement: IElement = JSON.parse(JSON.stringify(elementArr[tableInsertion])),
+        insertrows: number = cursorRecordData.colIndex as number,
+        currentLineWidth: number = tableElement.cols[insertrows], //当前列宽
+        innerWidth: number = this.editor.getSize().getInnerWidth() as number // 当前光标所在区域宽度
+      if (payload.direction == 'left') {
+        for (let a = 0; a < payload.quantity; a++) {
+          let merge: string[] = [], //不需要处理的合并单元格
+            merges: string[] = [] //需要处理的合并单元格
+          for (let b = 0; b < tableElement.trArr.length; b++) {
+            let newRowData: any = JSON.parse(JSON.stringify(TablecellDefaultData))
+            newRowData.elementList = [
+              {
+                ...initialDatas,
+                id: generateRandomString(),
+              },
+            ]
+            //当前拷贝单元格是否是合并单元格 第一个点
+            if (tableElement.trArr[b][insertrows].col && tableElement.trArr[b][insertrows].row) {
+              merge.push(`${insertrows},${b}`)
+            }
+            let exist = 0
+            let exists = 0
+            if (tableElement.trArr[b][insertrows].merged) {
+              //当前单元格是合并单元格  第一行，往上插入，侧不需要合并属性
+              exist = merge.findIndex((item) => item == tableElement.trArr[b][insertrows].merged)
+              if (exist == -1) {
+                newRowData.merged = tableElement.trArr[b][insertrows].merged
+                //保存本行有合并的数据
+                exists = merges.findIndex((item) => item == tableElement.trArr[b][insertrows].merged)
+                //如果不存在，则保存
+                if (exists == -1) {
+                  //找到当前合并单元格数据，给合并第一坐标  增加合并row + 1
+                  let coordinates = tableElement.trArr[b][insertrows].merged.split(',')
+                  elementArr[tableInsertion].trArr[coordinates[0]][coordinates[1]].col += 1
+                  //保存合并单元格数据
+                  merges.push(tableElement.trArr[b][insertrows].merged)
+                }
+              }
+            }
+            elementArr[tableInsertion].trArr[b].splice(insertrows, 0, JSON.parse(JSON.stringify(newRowData)))
+          }
+          elementArr[tableInsertion].cols.splice(insertrows, 0, currentLineWidth)
+        }
+        cursorRecordData.colIndex += payload.quantity
+      } else if (payload.direction == 'right') {
+        for (let a = 0; a < payload.quantity; a++) {
+          let merges: string[] = [] //需要处理的合并单元格
+          for (let b = 0; b < tableElement.trArr.length; b++) {
+            let newRowData: any = JSON.parse(JSON.stringify(TablecellDefaultData))
+            newRowData.elementList = [
+              {
+                ...initialDatas,
+                id: generateRandomString(),
+              },
+            ]
+            //当前拷贝单元格是否是合并单元格 第一个点
+            if (tableElement.trArr[b][insertrows].col && tableElement.trArr[b][insertrows].row) {
+              newRowData.merged = `${insertrows},${b}`
+              elementArr[tableInsertion].trArr[insertrows][b].col += 1
+              merges.push(newRowData.merged)
+            }
+
+            if (tableElement.trArr[b][insertrows].merged) {
+              newRowData.merged = tableElement.trArr[b][insertrows].merged
+              //保存本行有合并的数据
+              let exists = merges.findIndex((item) => item == tableElement.trArr[b][insertrows].merged)
+              //如果不存在，则保存
+              if (exists == -1) {
+                //找到当前合并单元格数据，给合并第一坐标  增加合并row + 1
+                let coordinates = tableElement.trArr[b][insertrows].merged.split(',')
+                elementArr[tableInsertion].trArr[coordinates[0]][coordinates[1]].col += 1
+                //保存合并单元格数据
+                merges.push(tableElement.trArr[b][insertrows].merged)
+              }
+            }
+            elementArr[tableInsertion].trArr[b].splice(insertrows + 1, 0, JSON.parse(JSON.stringify(newRowData)))
+          }
+          elementArr[tableInsertion].cols.splice(insertrows + 1, 0, currentLineWidth)
+        }
+      }
+      let cols = elementArr[tableInsertion].cols.reduce((acc: any, currVal: any) => acc + currVal),
+        evenNumbers: number[] = elementArr[tableInsertion].cols.filter((number: number) => number > tableElement!.minWidth!), //大于最小列宽的列
+        differenceValue: number = (cols - innerWidth) / (evenNumbers.length + payload.quantity), //平均差值，大约最小值的数
+        residueValue: number = 0
+      if (innerWidth < cols) {
+        residueValue = cols - innerWidth
+        for (let index = 0; index < elementArr[tableInsertion].cols.length; index++) {
+          if (elementArr[tableInsertion].cols[index] > tableElement!.minWidth!) {
+            if (elementArr[tableInsertion].cols[index] < tableElement!.minWidth! + differenceValue) {
+              residueValue -= elementArr[tableInsertion].cols[index] - tableElement!.minWidth! // 差值 减去当前列宽
+              elementArr[tableInsertion].cols[index] = tableElement!.minWidth! // 等于最小值
+            }
+          }
+        }
+        evenNumbers = elementArr[tableInsertion].cols.filter((number: number) => number > tableElement!.minWidth!) //大于最小列宽的列
+        differenceValue = residueValue / evenNumbers.length
+        for (let index = 0; index < elementArr[tableInsertion].cols.length; index++) {
+          if (elementArr[tableInsertion].cols[index] > tableElement!.minWidth!) {
+            elementArr[tableInsertion].cols[index] -= differenceValue
+          }
+        }
+      }
     }
     editor.setcursorRecordData(cursorRecordData)
-    // 开始渲染
+    editor.setPageNo(elementArr[tableInsertion].DrawHeight[0].startCurrentPage) // 设置开始渲染的页码
+    // // 开始渲染
     editor.render({
       isSetCursor: true,
       isComputeElment: false,

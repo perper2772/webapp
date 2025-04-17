@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-03-31 14:53:07
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-04-17 15:09:53
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -93,9 +93,10 @@ export class ComputeRowList {
           innerWidth += cols[i]
         } else if (condition) {
           // 累加计算 继续累加
-          innerWidth + cols[i]
+          innerWidth += cols[i]
         }
       }
+      console.log(innerWidth)
     } else {
       //不是合并单元格，只有一个索引
       innerWidth = cols[index]
@@ -138,7 +139,6 @@ export class ComputeRowList {
 
     // 如果没有处理的数据，则直接返回
     if (!elementList || elementList.length <= 0) return
-
     // 初始化每一行的数据
     rowList.push({
       width: 0, // 行的宽度
