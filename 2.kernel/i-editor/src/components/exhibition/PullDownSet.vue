@@ -105,6 +105,8 @@
   import { generateRandomString } from '../../utils/generateMixed'
   import { alterpopUp, popUpConfirmed, initialization, dataRecovery } from '../../core/module/popup'
   import EditorInstance from '../../editor/Index'
+  import { ActionType, EditType } from '../../dataset/enum/EventType'
+
   const DropDownBox = defineAsyncComponent(() => import('../popUpBox/DropDownBox.vue'))
   const props = defineProps({
     dropDown: {
@@ -196,9 +198,21 @@
         elementType: ElementType.SEPARATOR,
       })
     }
+    if (item.action == ActionType.EDIT) {
+      console.log(1111111111, item)
+      if (!item.children) {
+        EditorInstance().setEditorEditHandle(item)
+      }
+    }
   }
+  // 颜色选择
   const clickColorHandle = (playlod: any) => {
-    EditorInstance().setEditorEditHandle(playlod)
+    console.log(222222222, playlod)
+    let params = {
+      ...playlod,
+      editType: playlod.type == 'bgColor' ? EditType.FONT_BACKGROUND_COLOR : EditType.FONT_COLOR,
+    }
+    EditorInstance().setEditorEditHandle(params)
   }
 </script>
 

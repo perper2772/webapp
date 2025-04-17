@@ -3,7 +3,7 @@
  * @Date: 2025-04-09 15:40:45
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-16 16:55:22
+ * @LastEditTime: 2025-04-17 14:57:08
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\enum\EventType.ts
  * @Description:
  */
@@ -38,4 +38,13 @@ export enum EventType {
 
 export enum ActionType {
   EDIT = 'edit',
+}
+
+export enum EditType {
+  UNDO = 'undo', // 撤销
+  REDO = 'redo', // 重做
+  FONT = 'font', // 字体
+  FONT_SIZE = 'font_size', // 字体大小
+  FONT_COLOR = 'font_color', // 字体颜色
+  FONT_BACKGROUND_COLOR = 'font_bg_color', // 字体背景颜色
 }
