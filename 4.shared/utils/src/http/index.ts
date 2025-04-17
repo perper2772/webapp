@@ -140,6 +140,7 @@ export class baseHttp {
       } else if (url?.includes('/api/his-basis')) {
         url = hit_basis + url
       }
+
       if (project_env != undefined && project_env != '') {
         config.headers['project-env'] = project_env
       }

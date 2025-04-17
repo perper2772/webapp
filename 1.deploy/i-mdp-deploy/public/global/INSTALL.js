@@ -84,7 +84,7 @@ APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
   'basis--i-context': 'http://localhost:3080',
   'demo--i-test': 'http://localhost:3081',
-  'i-mdp': 'http://192.168.124.5:3080',
+  'i-mdp': 'http://192.168.124.11:3077',
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {

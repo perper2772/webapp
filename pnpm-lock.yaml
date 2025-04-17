@@ -627,6 +627,9 @@ importers:
       jsonp:
         specifier: ^0.2.1
         version: 0.2.1
+      jszip:
+        specifier: ^3.10.1
+        version: 3.10.1
       lodash:
         specifier: ^4.17.21
         version: 4.17.21
@@ -10133,7 +10136,7 @@ packages:
     peerDependencies:
       eslint-plugin-import: '>=1.4.0'
     dependencies:
-      eslint-plugin-import: 2.31.0(@typescript-eslint/parser@7.18.0)(eslint@9.22.0)
+      eslint-plugin-import: 2.31.0(@typescript-eslint/parser@6.21.0)(eslint@7.32.0)
     dev: true
 
   /eslint-import-resolver-node@0.3.9:
