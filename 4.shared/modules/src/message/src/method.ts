@@ -137,8 +137,10 @@ const message: MessageFn & Partial<Message> & { _context: AppContext | null } = 
 
   const normalized = normalizeOptions(options)
 
+  // 只存在一个实例
   if (normalized.grouping && instances.length) {
-    const instance = instances.find(({ vnode: vm }) => vm.props?.message === normalized.message)
+    const instance = instances[0]
+
     if (instance) {
       instance.props.repeatNum += 1
       instance.props.type = normalized.type

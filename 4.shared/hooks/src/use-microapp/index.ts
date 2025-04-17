@@ -125,6 +125,14 @@ export const routeJump = (value: string, query: any = {}) => {
   }
 }
 
+export const disPatchData = (data) => {
+  if (typeof data !== 'object') return console.warn('data must be object')
+  if (Array.isArray(data)) return console.warn('data must be object, But get array')
+  if (window.microApp) {
+    window?.microApp.forceDispatch(data)
+  }
+}
+
 export default {
   MA_INIT_MAIN,
   MA_SYNC_DATA,
@@ -134,4 +142,5 @@ export default {
   MA_INIT_ACTION,
   MA_WACTH_GLOBALSTORE,
   routeJump,
+  disPatchData,
 }

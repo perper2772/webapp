@@ -41,6 +41,7 @@
             @unmount="handleUnmount"
             @error="handleError"
             :data="state.microData"
+            @datachange="handleDataChange"
           ></micro-app>
         </template>
 
@@ -50,6 +51,7 @@
         </template>
       </div>
     </template>
+    <boxDialogue v-if="state.boxVisbile" v-model="state.boxVisbile" :item="state.boxItem" />
   </div>
 </template>
 <script setup>
@@ -73,6 +75,7 @@
   import { useRoute, useRouter } from 'vue-router'
   import { routeJump } from '../../../router'
   import { computedLayout } from '../computedLayout.js'
+  import boxDialogue from './boxDialogue.vue'
 
   //根据路由获取 keep-alive
   const route = useRoute()
@@ -112,6 +115,8 @@
       dict: [],
       BASEURL: window.APP_GLOBAL.CONFIG.BASE_URL,
     },
+    boxVisbile: false,
+    boxItem: null,
   })
 
   watch(
@@ -121,7 +126,6 @@
       renderComponent()
     }
   )
-
   watch(
     () => route.path,
     (n, b) => {
@@ -144,6 +148,7 @@
 
   function renderComponent() {
     state.path = state.data.modPath
+    console.log(`打开应用`, state.data.appCode, state.path)
     state.form = {}
     //基础应用
     if (!state.data.appCode || state.data.appCode.indexOf('kernel--') != '-1') {
@@ -184,9 +189,9 @@
       state.microAppId = `${microAppId}${new Date().getTime()}`
       if (!microAppId) ElMessage.warning(`请先配置子应用的 appCode`)
     }
-    nextTick(function () {
-      // state.zIndex = dom.getMaxZIndex()
-    })
+    // nextTick(function () {
+    // state.zIndex = dom.getMaxZIndex()
+    // })
   }
 
   const handleCreate = function () {
@@ -229,6 +234,13 @@
     if (data.type === 'ROUTEJUMP') {
       routeJump(data.value, data.query)
     }
+
+    // 打开系统弹框
+    if (data.type === 'BOX') {
+      state.boxVisbile = true
+      state.boxItem = data.item
+      state.boxItem.appCode = state.data.appCode
+    }
   }
 
   const handleUnmount = function () {
@@ -246,6 +258,10 @@
   const handleError = function (err) {
     console.log(`handleError->err`, err)
     ElMessage.warning(`加载子应用${state.data.appCode}失败，请检查${state.data.appCode}服务是否启动！！！`)
+  }
+
+  const handleDataChange = () => {
+    console.log(`output->handleDataChange`)
   }
 
   renderComponent()

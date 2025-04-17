@@ -2,15 +2,15 @@
  * @Author: actor
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-01-09 14:07:56
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-04-02 14:24:32
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IEditor.ts
  * @Description: editor 相关的配置约束
  */
 import { EditorMode } from '../dataset/enum/Editor'
 import { PxMmRate } from '../dataset/enum/ConvertRate'
 import { ICurrentPaper } from '../interface/IPaperConfig'
-import { IElementList } from './IElementList'
+import { IElementList, IElement } from './IElementList'
 
 export interface IEditorOption {
   [key: string]: any // 循环对象对应的key
@@ -37,13 +37,37 @@ export interface IEditorOption {
   pageMode?: string // 纸张模式：连页、分页。默认：分页
   isHeaderDisabled?: boolean // 页眉是否处于可以操作或编辑的状态，默认：false，不可操作和编辑
   isFooterDisabled?: boolean // 页脚是否处于可以操作或编辑的状态，默认：false，不可操作和编辑
+  controlColor?: string // 控件符号颜色
+  controlBackGroundColor?: string //控件背景色颜色
+  controlDescriptorColor?: string // 控件描述语字体颜色
 }
 
 export interface IEditorConfig extends IEditorOption {
   container?: HTMLDivElement // 加载画图的目标元素
   editorOption?: IEditorOption // 编辑器的配置项
-  pageCanvasList?: HTMLCanvasElement[] // canvas画布Element列表
-  ctxCanvasList?: CanvasRenderingContext2D[] // canvas画布Context列表
+  pageCanvasList?: HTMLCanvasElement | null // canvas画布Element列表
+  ctxCanvasList?: CanvasRenderingContext2D | null // canvas画布Context列表
   elementList?: IElementList // 编辑画图的数据(canvas的页面内容)
   json?: any // 模板文书对应的json数据
+}
+
+export interface ICursorRecordData {
+  x?: number
+  y?: number
+  h?: number
+  page?: number
+  colsIndex?: number
+  rowsIndex?: number
+  currentElement?: IElement
+  dataSetCurrent?: IElement
+  prevEl?: IElement // 光标前元素
+  nxetEl?: IElement // 光标后元素
+  tableId?: string | null // 光标触发的那一个表格id
+  colIndex?: string | number // 光标触发的表格的列数索引(tr中td的索引)
+  rowIndex?: string | number // 光标触发的表格的行数索引(tr的索引)
+}
+
+export interface IMouseDowanStartData {
+  loc?: any // 按下的x,y轴的坐标
+  page?: number // 在那一页上
 }

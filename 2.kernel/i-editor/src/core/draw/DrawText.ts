@@ -2,13 +2,13 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-13 10:15:46
+ * @LastEditors: actor
+ * @LastEditTime: 2025-03-31 14:04:15
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawText.ts
  * @Description: 绘制文字信息
  */
 import Editor from '../Editor'
-import { CONTROL_SYMBOL } from '../../dataset/constant/Common'
+import { CONTROL_SYMBOL, WRAP } from '../../dataset/constant/Common'
 
 export class DrawText {
   private editor: Editor
@@ -32,37 +32,38 @@ export class DrawText {
    */
   public render(flag: any) {
     // 初始化数据
-    let { defaultFontColor, controlBackGroundColor, controlColor } = this.editor.getSize().getScaleEditorOption(),
-      { ctx, renderWidth, renderHeight, item, rowList, index, lineSkew = false } = flag,
-      isControlSymbol: boolean =
-        item.controlId &&
-        (CONTROL_SYMBOL.CONTROL_TYPE_1.includes(item.value) || CONTROL_SYMBOL.CONTROL_TYPE_2.includes(item.value))
+    let { ctx, renderWidth, renderHeight, item, rowList, index, lineSkew = false } = flag,
+      { defaultFontColor } = this.editor.getSize().getScaleEditorOption()
+    // selectionELidArr: string[] = this.editor.getSelectionELidArr()
 
     ctx.save()
-
     // 渲染背景色 和 控件标记背景色
-    if (item.controlId) {
-      ctx.beginPath()
-      ctx.fillStyle = controlBackGroundColor
-      ctx.fillRect(renderWidth, renderHeight - rowList.height, item.metrics.width, rowList.height)
-    }
     if (item.backgroundColor) {
       ctx.beginPath()
       ctx.fillStyle = item.backgroundColor
       ctx.fillRect(
         renderWidth,
-        renderHeight - rowList.height - rowList.ascent / 2,
+        renderHeight - rowList.height - rowList.ascent / 2 + 1,
         item.metrics.width,
         rowList.height + rowList.ascent
       )
     }
 
-    // 渲染文字
-    if (isControlSymbol) item.style += ' bold'
-    ctx.font = item.style + (isControlSymbol ? ' bold' : '')
-    ctx.fillStyle = isControlSymbol ? controlColor : item.color || defaultFontColor
-    ctx.textBaseline = 'bottom'
+    // 绘制鼠标按下移动选区
+    // if (selectionELidArr.includes(item.id)) {
+    //   ctx.beginPath()
+    //   ctx.fillStyle = 'rgba(0, 217, 255, 0.5)'
+    //   ctx.fillRect(
+    //     renderWidth,
+    //     renderHeight - rowList.height - rowList.ascent / 2,
+    //     item.metrics.width,
+    //     rowList.height + rowList.ascent
+    //   )
+    // }
 
+    ctx.font = item.style
+    ctx.fillStyle = item.color || defaultFontColor
+    ctx.textBaseline = 'bottom'
     // 使用缓存的文本度量
     const textKey = `${item.value}-${item.style}-${item.color}`
     if (!this.textMetricsCache[textKey]) {
@@ -83,6 +84,8 @@ export class DrawText {
       if (item.super) {
         ctx.fillText(item.value, renderWidth, renderHeight - prevValue.metrics.height / 2)
       }
+    } else if (item.value == WRAP) {
+      ctx.fillText('↵', renderWidth, renderHeight)
     } else {
       ctx.fillText(item.value, renderWidth, renderHeight)
     }

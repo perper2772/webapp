@@ -56,7 +56,7 @@
         // 开发环境直接本地动态引入
         if (import.meta.env.DEV) {
           try {
-            component.value = markRaw(defineAsyncComponent(() => import(path)))
+            component.value = markRaw(defineAsyncComponent(() => import(/* @vite-ignore */ path)))
           } catch (error) {
             console.log(error)
           }

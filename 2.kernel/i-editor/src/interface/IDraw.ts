@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 11:02:13
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-22 17:18:41
+ * @LastEditTime: 2025-03-24 09:57:58
  * @FilePath: \webapp\2.kernel\i-editor\src\interface\IDraw.ts
  * @Description:
  */
@@ -19,9 +19,12 @@ export interface IDrawOption {
   isSourceHistory?: boolean // 是否来源于历史记录
   isFirstRender?: boolean // 是否首次就渲染
   evtType?: string // 通过什么操作事件来定位鼠标光标位置的
+  loadPage?: number //懒加载页数
+  isDrawSelection?: boolean // 是否绘制选区
 }
 
 export interface IComputeRowList extends IElementList {
   innerWidth: number //  文本可以绘制的宽度
+  innerHeight: number
   isPagingMode?: boolean // 是否分页
 }

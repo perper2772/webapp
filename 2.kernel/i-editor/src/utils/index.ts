@@ -1,3 +1,12 @@
+/*
+ * @Author: actor
+ * @Date: 2025-04-03 14:47:37
+ * @email: 395593455@qq.com
+ * @LastEditors: actor
+ * @LastEditTime: 2025-04-14 17:37:32
+ * @FilePath: \webapp\2.kernel\i-editor\src\utils\index.ts
+ * @Description:
+ */
 import { EXCLUDE_ATTR } from '../dataset/constant/Attr'
 /**
  * 防抖函数，限制函数的调用频率
@@ -59,13 +68,16 @@ export const splitWithPlaceholdersArr = (payload: any): any => {
   if (typeof json === 'string') {
     return splitWithPlaceholders(json, type)
   } else {
-    for (let obj of json) {
-      if (!!key) {
-        obj[key] = splitWithPlaceholders(obj[key], type)
-      } else if (obj.hasOwnProperty('value')) {
-        obj.value = splitWithPlaceholders(obj.value, type)
-      }
+    for (let key in json) {
+      json[key] = splitWithPlaceholders(json[key], type)
     }
+    // for (let obj of json) {
+    //   if (!!key) {
+    //     obj[key] = splitWithPlaceholders(obj[key], type)
+    //   } else if (obj.hasOwnProperty('value')) {
+    //     obj.value = splitWithPlaceholders(obj.value, type)
+    //   }
+    // }
     return json
   }
 }

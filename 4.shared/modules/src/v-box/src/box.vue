@@ -3,21 +3,22 @@
     <div ref="dragRef" class="v-box" :style="{ zIndex: customStyle.zIndex }">
       <div v-show="visible" :id="id" ref="messageRef" :class="['v-box', customClass]" :style="customStyle">
         <slot>
-          <div class="menu">
-            <div class="btn"><i class="iconfont icon-jiahao"></i></div>
+          <div class="menu" :class="{ menuMore: list.length > 1 }">
+            <div class="btn">
+              <v-icon :value="'iconfont#icon-yingyongguanli'" color="white" v-if="list.length > 1"></v-icon>
+              <template v-else v-for="(item, index) in list">
+                <el-tooltip class="box-item" :content="item.label">
+                  <v-icon :value="item.icon || 'iconfont#icon-yingyongguanli'" color="white" @click="selectNode(item)"></v-icon>
+                </el-tooltip>
+              </template>
+            </div>
             <span :style="{ '--i': index, '--rotate': list.length }" v-for="(item, index) in list" @click="selectNode(item)">
               <el-tooltip class="box-item" :content="item.label">
-                <v-icon :value="'el#Menu'" color="white"></v-icon>
+                <v-icon :value="item.icon || 'iconfont#icon-yingyongguanli'" color="white"></v-icon>
               </el-tooltip>
             </span>
           </div>
         </slot>
-        <el-dialog v-if="state.dialogueVisible" title="" v-model="state.dialogueVisible"
-          >dialogueVisible
-          {{ state.dialogueVisible }}
-          {{ state.component }}
-          <component :is="state.component" />
-        </el-dialog>
       </div>
     </div>
   </transition>
@@ -38,7 +39,6 @@
 
   // import { VWindow } from '../../v-window'
 
-  // console.log('window', VWindow)
   const { Close } = TypeComponents
 
   defineOptions({
@@ -47,7 +47,6 @@
 
   const indextatncs = getCurrentInstance()
 
-  console.log(`output->indextatncs`, indextatncs)
   const props = defineProps(messageProps)
 
   const dragRef = ref()
@@ -62,6 +61,7 @@
   const state = reactive({
     component: null,
     dialogueVisible: false,
+    item: null,
   })
 
   const messageRef = ref<HTMLDivElement>()
@@ -69,26 +69,17 @@
   const height = ref(0)
   useDraggable(messageRef, dragRef, draggable)
 
-  let stopTimer: (() => void) | undefined = undefined
-
   const lastOffset = computed(() => getLastOffset(props.id))
   const offset = computed(() => getOffsetOrSpace(props.id, props.offset) + lastOffset.value)
 
   const bottom = computed((): number => height.value + offset.value)
   const customStyle = computed<CSSProperties>(() => ({
     zIndex: currentZIndex.value,
+    top: `${props.top}px`,
+    right: `${props.right}px`,
+    bottom: `${props.bottom}px`,
+    left: `${props.left}px`,
   }))
-
-  function startTimer() {
-    if (props.duration === 0) return
-    ;({ stop: stopTimer } = useTimeoutFn(() => {
-      close()
-    }, props.duration))
-  }
-
-  function clearTimer() {
-    // stopTimer?.()
-  }
 
   function close() {
     visible.value = false
@@ -101,38 +92,50 @@
     }
   }
   import microApp from '@micro-zoe/micro-app'
-
-  import { useViewStore, useAppStore, useDictStore } from '@e-hit/shared--stores'
-  const ViewStore = useViewStore()
-
-  const modules = ViewStore.GET_MODULES()
+  import { color } from 'echarts'
+  import {
+    MA_SET_DATA,
+    MA_SET_NAV,
+    MA_WACTH_DATA,
+    MA_SYNC_DATA,
+    MA_INIT_ACTION,
+    MA_WACTH_GLOBALSTORE,
+  } from '@e-hit/shared--hooks/src/use-microapp'
 
   onMounted(() => {
     nextZIndex()
     visible.value = true
   })
 
-  watch(
-    () => props.repeatNum,
-    () => {
-      // clearTimer()
-    }
-  )
-
   const selectNode = (item) => {
     // emits('click', node)
-    item.fn && item.fn()
-
-    if (item.component) {
+    if (item.path) {
       state.dialogueVisible = true
-      state.component = item.component
-      console.log(`output->component`, item.component)
+
+      window.microApp?.dispatch({ type: 'BOX', timep: new Date(), item })
     }
+
+    state.item = item
     // setGlobalData只接受对象作为参数
-    microApp.setGlobalData({ type: '全局数据' })
-    console.log(`output->ViewStore`, ViewStore)
-    console.log(`output->moduels`, modules)
   }
+
+  function dataListener(data) {
+    state.item?.fn && state.item?.fn(data)
+  }
+
+  /**
+   * 绑定监听函数，监听函数只有在数据变化时才会触发
+   * dataListener: 绑定函数
+   * autoTrigger: 在初次绑定监听函数时如果有缓存数据，是否需要主动触发一次，默认为false
+   * !!!重要说明: 因为子应用是异步渲染的，而基座发送数据是同步的，
+   * 如果在子应用渲染结束前基座应用发送数据，则在绑定监听函数前数据已经发送，在初始化后不会触发绑定函数，
+   * 但这个数据会放入缓存中，此时可以设置autoTrigger为true主动触发一次监听函数来获取数据。
+   */
+  // window.microApp.addDataListener(dataListener)
+
+  window?.microApp?.addGlobalDataListener((data) => {
+    state.item?.fn && state.item?.fn(data)
+  })
 
   useEventListener(document, 'keydown', keydown)
 

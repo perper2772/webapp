@@ -94,16 +94,7 @@
       console.warn(`dictSelect组件只需传一种数据展示的方法,  url: ${props.url} 和 options 只有一种可以使用`)
     if (!props.url || state.options.length) return
 
-    let url = props.url
-    if (gateway != undefined) {
-      if (url?.includes('/hos-emr')) {
-        url = hos_emr + url
-      } else if (url?.includes('/hit-basis')) {
-        url = hit_basis + url
-      }
-    }
-
-    proxy.$http.requestJSON(props.type,  url, props.params).then((res) => {
+    proxy.$http.requestJSON(props.type, props.url, props.params).then((res) => {
       if (res.data) {
         state.options = Array.isArray(res.data) ? res.data : res.data.records
 

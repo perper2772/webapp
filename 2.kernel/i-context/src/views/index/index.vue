@@ -58,9 +58,6 @@
       <view-resolver v-else v-model="route.meta.view" :key="route.name"></view-resolver>
     </template>
   </router-view>
-  <v-window v-model="AppStore.VWindow" :title="AppStore.VWindowTitle" :height="state.VW_H" :width="state.VW_W">
-    fffffffffff
-  </v-window>
 </template>
 
 <script setup lang="ts">

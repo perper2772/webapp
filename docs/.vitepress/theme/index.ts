@@ -1,7 +1,8 @@
 import DefaultTheme from 'vitepress/theme'
 import ElementPlus from 'element-plus'
-import '../styles/app.scss'
+import '@e-hit/kernel--i-context/styles/index.scss'
 
+import '../styles/app.scss'
 import 'element-plus/dist/index.css'
 import 'element-plus/theme-chalk/dark/css-vars.css'
 // import locale from 'element-plus/lib/locale/lang/zh-cn'

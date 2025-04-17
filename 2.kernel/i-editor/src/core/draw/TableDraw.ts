@@ -1,361 +1,391 @@
-import { forEach } from 'lodash'
 import Editor from '../Editor'
-import { Size } from '../frame/Size'
-import { Draw } from './Draw'
-import { EditorZone } from '../../dataset/enum/Editor'
-import { BorderType, BorderPosition } from '../../dataset/enum/ElementType'
+import { ElementType } from '../../dataset/enum/ElementType'
+import { DrawSelection } from './DrawSelection'
+import { log } from 'console'
+
 export class TableDraw {
   private editor: Editor
-  private size: Size
+  private drawSelection: DrawSelection
   constructor(editor: Editor) {
     this.editor = editor
-    this.size = editor.getSize()
+    this.drawSelection = new DrawSelection(this.editor) // 绘制选区
   }
+
   /**
-   * 渲染表格数据到画布上。
-   *
-   * @param ctx CanvasRenderingContext2D - 画布渲染上下文。
-   * @param tableData any - 表格数据对象，包含行数组、列宽、列高等信息。
-   * @param y number - 表格在画布上的起始Y坐标。
-   * @param x number - 表格在画布上的起始X坐标。
-   * @param drawText DrawText - 绘制文本的方法。
+   * 渲染方法，根据给定的数据更新当前页面的渲染状态
+   * @param payload 包含渲染所需的各种数据和配置
+   * @returns 返回更新后的当前页面号和渲染高度
    */
-  public render(ctx: CanvasRenderingContext2D, tableData: any, y: number, x: number, Draw: Draw) {
-    // 绘制单个单元格
-    for (let i = 0; i < tableData.trArr.length; i++) {
-      let cellY = y - tableData.height // 表格高度减去表格本身的y坐标，得到表格在画布上的起始Y坐标
-      // 计算单元格的Y坐标
-      for (let h = 0; h < i; h++) {
-        cellY += tableData.columnHeights[h]
+  public render(payload: any) {
+    // 从payload中解构出所需的变量和数据
+    let { minTopBottomMargin, headerHeight } = this.editor.getPosition().startPosition()
+    let {
+      ctxCanvasList,
+      currentPage,
+      tableData,
+      renderHeight,
+      renderWidth,
+      pageFeedHeight,
+      Draw,
+      DrawBody,
+      rowHeight,
+      iMeasurementData,
+      preloadPage,
+      coordPage,
+    } = payload
+    let rowList = tableData.rowList
+
+    // 遍历行列表，处理每一行的数据
+    for (let index = 0; index < rowList.length; index++) {
+      // 计算当前行的高度
+      let rowHeightS = rowList[index].height > 0 ? rowList[index].height + rowList[index].ascent : 0
+      rowHeight -= rowHeightS
+
+      // 检查数据是否需要换页
+      let whetherTable = rowList[index].elementList.find((item: any) => item.type == ElementType.TABLE)
+      if (whetherTable) {
+        // 如果当前页大于预加载页，则停止渲染
+        if (currentPage >= preloadPage) {
+          break
+        }
+        // 处理表格数据的渲染
+        let postPlotData = DrawBody.tableHandling({
+          ctxCanvasList,
+          currentPage,
+          renderHeight,
+          rowList: whetherTable,
+          renderWidth: renderWidth,
+          pageFeedHeight,
+          coordPage,
+          preloadPage,
+        })
+        currentPage = postPlotData.currentPage
+        renderHeight = postPlotData.renderHeight
+      } else {
+        // 如果当前行的高度加上渲染高度超过了页面剩余高度，则进行换页处理
+        if (pageFeedHeight > renderHeight + rowHeightS) {
+          renderHeight += rowHeightS // 累计当前高度
+        } else {
+          if (currentPage >= preloadPage) {
+            break
+          } else {
+            // 每页绘画节点初始化
+            renderHeight = minTopBottomMargin + headerHeight + rowHeightS
+            currentPage++ // 页数自增
+            this.editor.createCanvass(currentPage)
+          }
+        }
+        rowList[index].renderCoordinate = {
+          startPage: currentPage + 1,
+          startY: renderHeight - rowHeightS,
+          endPage: currentPage + 1,
+          endY: renderHeight,
+        }
+        // 根据当前页和坐标页的关系，决定是否进行渲染
+        if (coordPage <= currentPage) {
+          Draw.render({
+            ctx: ctxCanvasList[currentPage],
+            renderHeight,
+            rowList: rowList[index],
+            renderWidth: renderWidth + 1,
+            elementList: tableData.elementList,
+          })
+        }
       }
-      for (let j = 0; j < tableData.trArr[i].length; j++) {
-        const cellX =
-          j === 0 ? x : tableData.columnWidths.reduce((acc: any, currVal: any, idx: any) => (idx < j ? acc + currVal : acc), x)
-        const cellWidth = tableData.columnWidths[j] // 当前单元格的宽度
-        const tdArr = tableData.trArr[i][j] // 单元格内的内容
+    }
 
-        // 绘制单元格边框
-        ctx.lineJoin = 'bevel'
-        ctx.setLineDash([0, 0]) // 默认设置边框样式为实线
-        ctx.strokeStyle = '#000' // 设置边框颜色为黑色
-        ctx.lineWidth = 0.5
-        //是否在合并单元格
-        let drawMergedCells = this.drawMergedCell(i, j, tableData.mergedCells)
-        // 判断是否在合并单元格内
-        if (drawMergedCells) {
-          const [mergeCols, mergeRows] = drawMergedCells // 合并的单元格
-          //单元格宽度计算
-          const mergedWidth = tableData.columnWidths
-            .slice(j, j + mergeRows + 1)
-            .reduce((acc: any, currVal: any) => acc + currVal, 0)
-          //单元格高度计算
-          const mergedHeight = tableData.columnHeights
-            .slice(i, i + mergeCols + 1)
-            .reduce((acc: any, currVal: any) => acc + currVal, 0)
-          // 绘制每个单元格内的文本
-          const writings = tdArr.rowList
-          let bodyOffsetY = 0 as number
-          for (let x = 0; x < writings.length; x++) {
-            bodyOffsetY += writings[x].height // 累加高度
-            let startPosition = {
-              bodyOffsetX: cellX,
-              bodyOffsetY: bodyOffsetY,
-            }
-            // 绘制单元格内文本
-            Draw.render({ ctx, renderHeight: cellY, rowList: writings[x], startPosition, zone: EditorZone.BODY })
-          }
-          ctx.translate(0.5, 0.5)
-          // 绘制边框线
-          if (tableData.borderType == BorderType.SOLID) {
-            /* 绘制实线边框线 */
-            ctx.strokeRect(cellX, cellY, mergedWidth, mergedHeight)
-          } else if (tableData.borderType == BorderType.INSIDE_BORDER) {
-            /* 绘制内边框 */
-            //绘制上边框线
-            if (i != 0) {
-              this.drawSingleLine(ctx, cellX, cellY, cellX + mergedWidth, cellY)
-            }
-            if (j != 0) {
-              //绘制左边框线
-              this.drawSingleLine(ctx, cellX, cellY, cellX, cellY + mergedHeight)
-            }
-            if (j + 1 != tableData.trArr[i].length) {
-              //绘制右边框线
-              this.drawSingleLine(ctx, cellX + mergedWidth, cellY, cellX + mergedWidth, cellY + mergedHeight)
-            }
-            if (i + 1 != tableData.trArr.length) {
-              //绘制下边框线
-              this.drawSingleLine(ctx, cellX, cellY + mergedHeight, cellX + mergedWidth, cellY + mergedHeight)
-            }
-          } else if (tableData.borderType == BorderType.OUTSIDE_BORDER) {
-            /* 绘制外边框 */
-            //绘制上边框线
-            if (i == 0) {
-              this.drawSingleLine(ctx, cellX, cellY, cellX + mergedWidth, cellY)
-            }
-            if (j == 0) {
-              //绘制左边框线
-              this.drawSingleLine(ctx, cellX, cellY, cellX, cellY + mergedHeight)
-            }
-            if (j + 1 == tableData.trArr[i].length) {
-              //绘制右边框线
-              this.drawSingleLine(ctx, cellX + mergedWidth, cellY, cellX + mergedWidth, cellY + mergedHeight)
-            }
-            if (i + 1 == tableData.trArr.length) {
-              //绘制下边框线
-              this.drawSingleLine(ctx, cellX, cellY + mergedHeight, cellX + mergedWidth, cellY + mergedHeight)
-            }
-          } else if (tableData.borderType == BorderType.DASHED) {
-            /*绘制虚线 */
-            ctx.setLineDash([4, 2])
-            //绘制上边框线
-            this.drawSingleLine(ctx, cellX, cellY, cellX + mergedWidth, cellY)
-            //绘制左边框线
-            this.drawSingleLine(ctx, cellX, cellY, cellX, cellY + mergedHeight)
-            if (j + 1 == tableData.trArr[i].length) {
-              //绘制右边框线
-              this.drawSingleLine(ctx, cellX + mergedWidth, cellY, cellX + mergedWidth, cellY + mergedHeight)
-            }
-            if (i + 1 == tableData.trArr.length) {
-              //绘制下边框线
-              this.drawSingleLine(ctx, cellX, cellY + mergedHeight, cellX + mergedWidth, cellY + mergedHeight)
-            }
-          } else if (tableData.borderType == BorderType.NONE || tableData.borderType == '') {
-            //无边框
-            tdArr.borderPosition.forEach((item: string) => {
-              if (item === BorderPosition.TOP) {
-                //绘制上边框线
-                this.drawSingleLine(ctx, cellX, cellY, cellX + mergedWidth, cellY)
-              } else if (item === BorderPosition.BOTTOM) {
-                //绘制下边框线
-                this.drawSingleLine(ctx, cellX, cellY + mergedHeight, cellX + mergedWidth, cellY + mergedHeight)
-              } else if (item === BorderPosition.LEFT) {
-                //绘制左边框线
-                this.drawSingleLine(ctx, cellX, cellY, cellX, cellY + mergedHeight)
-              } else if (item === BorderPosition.RIGHT) {
-                //绘制右边框线
-                this.drawSingleLine(ctx, cellX + mergedWidth, cellY, cellX + mergedWidth, cellY + mergedHeight)
-              }
-            })
-          }
-          // //绘制表格内线
-          if (tdArr.style === 'bias') {
-            this.drawDiagonalLineBias(ctx, cellX, cellY, mergedWidth, mergedHeight)
-          } else if (tdArr.style === 'bias_reverse') {
-            this.drawDiagonalLineBiasReverse(ctx, cellX, cellY, mergedWidth, mergedHeight)
-          } else if (tdArr.style === 'vertical') {
-            this.drawDiagonalLineVertical(ctx, cellX, cellY, mergedWidth, mergedHeight)
-          } else if (tdArr.style === 'horizontal') {
-            this.drawDiagonalLineHorizontal(ctx, cellX, cellY, mergedWidth, mergedHeight)
-          }
-          ctx.translate(-0.5, -0.5)
-        } else if (!this.isInMergedCell(i, j, tableData.mergedCells)) {
-          /* 检查当前单元格是否在合并单元格范围内,如果是则不绘制边框 */
-          // 绘制单元格内容
-          const writings = tdArr.rowList
-          // 起始位置
-          let bodyOffsetY = 0 as number
-          for (let x = 0; x < writings.length; x++) {
-            bodyOffsetY += writings[x].height // 累加高度
-            let startPosition = {
-              bodyOffsetX: cellX,
-              bodyOffsetY: bodyOffsetY,
-            }
-            // 绘制单元格内文本
-            Draw.render({ ctx, renderHeight: cellY, rowList: writings[x], startPosition, zone: EditorZone.BODY })
-          }
-          ctx.translate(0.5, 0.5)
-          // 绘制边框线
-          if (tableData.borderType == BorderType.SOLID) {
-            //绘制边框线
-            ctx.strokeRect(cellX, cellY, cellWidth, tableData.columnHeights[i])
-          } else if (tableData.borderType == BorderType.INSIDE_BORDER) {
-            //绘制内边框
-            if (i != 0) {
-              //绘制上边框线
-              this.drawSingleLine(ctx, cellX, cellY, cellX + cellWidth, cellY)
-            }
-            if (j != 0) {
-              //绘制左边框线
-              this.drawSingleLine(ctx, cellX, cellY, cellX, cellY + tableData.columnHeights[i])
-            }
-            if (j + 1 != tableData.trArr[i].length) {
-              //绘制右边框线
-              this.drawSingleLine(ctx, cellX + cellWidth, cellY, cellX + cellWidth, cellY + tableData.columnHeights[i])
-            }
-            if (i + 1 != tableData.trArr.length) {
-              //绘制下边框线
-              this.drawSingleLine(
-                ctx,
-                cellX,
-                cellY + tableData.columnHeights[i],
-                cellX + cellWidth,
-                cellY + tableData.columnHeights[i]
-              )
-            }
-          } else if (tableData.borderType == BorderType.OUTSIDE_BORDER) {
-            //绘制外边框
+    // 处理剩余高度，确保渲染高度不超过页面总高度
+    if (rowHeight > 0) {
+      renderHeight += rowHeight
+      if (renderHeight > pageFeedHeight) {
+        if (currentPage < preloadPage) {
+          // 超出高度小于最小高度，则等于20
+          renderHeight =
+            renderHeight - pageFeedHeight > iMeasurementData.minHeight
+              ? renderHeight - pageFeedHeight
+              : iMeasurementData.minHeight
+          renderHeight = renderHeight + minTopBottomMargin + headerHeight
+          currentPage++
+          this.editor.createCanvass(currentPage)
+        }
+      }
+    }
 
-            if (i == 0) {
-              //绘制上边框线
-              this.drawSingleLine(ctx, cellX, cellY, cellX + cellWidth, cellY)
-            }
-            if (j == 0) {
-              //绘制左边框线
-              this.drawSingleLine(ctx, cellX, cellY, cellX, cellY + tableData.columnHeights[i])
-            }
-            if (j + 1 == tableData.trArr[i].length) {
-              //绘制右边框线
-              this.drawSingleLine(ctx, cellX + cellWidth, cellY, cellX + cellWidth, cellY + tableData.columnHeights[i])
-            }
-            if (i + 1 == tableData.trArr.length) {
-              //绘制下边框线
-              this.drawSingleLine(
-                ctx,
-                cellX,
-                cellY + tableData.columnHeights[i],
-                cellX + cellWidth,
-                cellY + tableData.columnHeights[i]
-              )
-            }
-          } else if (tableData.borderType == BorderType.DASHED) {
-            //绘制虚线
-            ctx.setLineDash([4, 2])
-            //绘制上边框线
-            this.drawSingleLine(ctx, cellX, cellY, cellX + cellWidth, cellY)
-            //绘制左边框线
-            this.drawSingleLine(ctx, cellX, cellY, cellX, cellY + tableData.columnHeights[i])
-            if (j + 1 == tableData.trArr[i].length) {
-              //绘制右边框线
-              this.drawSingleLine(ctx, cellX + cellWidth, cellY, cellX + cellWidth, cellY + tableData.columnHeights[i])
-            }
-            if (i + 1 == tableData.trArr.length) {
-              //绘制下边框线
-              this.drawSingleLine(
-                ctx,
-                cellX,
-                cellY + tableData.columnHeights[i],
-                cellX + cellWidth,
-                cellY + tableData.columnHeights[i]
-              )
-            }
-          } else if (tableData.borderType == BorderType.NONE || tableData.borderType == '') {
-            //无边框
-            tdArr.borderPosition.forEach((item: string) => {
-              if (item === BorderPosition.TOP) {
-                //绘制上边框线
-                this.drawSingleLine(ctx, cellX, cellY, cellX + cellWidth, cellY)
-              } else if (item === BorderPosition.BOTTOM) {
-                //绘制下边框线
-                this.drawSingleLine(
-                  ctx,
-                  cellX,
-                  cellY + tableData.columnHeights[i],
-                  cellX + cellWidth,
-                  cellY + tableData.columnHeights[i]
-                )
-              } else if (item === BorderPosition.LEFT) {
-                //绘制左边框线
-                this.drawSingleLine(ctx, cellX, cellY, cellX, cellY + tableData.columnHeights[i])
-              } else if (item === BorderPosition.RIGHT) {
-                //绘制右边框线
-                this.drawSingleLine(ctx, cellX + cellWidth, cellY, cellX + cellWidth, cellY + tableData.columnHeights[i])
+    // 确保最终的渲染高度不小于页面总高度减去最小高度
+    if (pageFeedHeight < renderHeight + iMeasurementData.minHeight) {
+      renderHeight = pageFeedHeight
+    }
+
+    // 返回更新后的当前页面号和渲染高度
+    return { currentPage, renderHeight }
+  }
+
+  /**
+   * 绘制表格线数据坐标计算方法
+   *
+   * 该方法用于根据提供的参数在画布上下文中绘制表格线它接受一个包含多个属性的对象作为参数，
+   * 包括画布上下文列表、当前页码、测量数据、行列表和绘制高度这些属性用于在特定的画布上下文中
+   * 绘制表格线
+   *
+   * @param payload 包含绘制所需数据的对象
+   * @param payload.ctxCanvasList 画布上下文列表，用于绘制表格线
+   * @param payload.currentPage 当前绘制的页码
+   * @param payload.iMeasurementData 初始化的表格绘制坐标
+   * @param payload.rowList 表格数据
+   */
+  public tabularLine(payload: any) {
+    let { ctxCanvasList, iMeasurementData, rowList, pageFeedHeight, coordPage } = payload,
+      { offsetX, minTopBottomMargin, headerHeight } = this.editor.getPosition().startPosition(),
+      tableData: any = rowList.trArr, // 获取表格数据
+      cols: any = rowList.cols, // 获取表格数据
+      eachPage = minTopBottomMargin + headerHeight,
+      DrawHeight: any = rowList.DrawHeight, //每行表格绘制坐标
+      startCtx: CanvasRenderingContext2D = ctxCanvasList[1], // 当前画布
+      endCtx: CanvasRenderingContext2D = ctxCanvasList[1], // 当前画布
+      drawingData: any = {
+        startX: 0,
+        startY: 0,
+        startPage: 0,
+        endX: 0,
+        endY: 0,
+        endPage: 0,
+      },
+      selectionELidArr: string[] = !!this && !!this.editor ? this.editor.getSelectionELidArr() : [],
+      tableSelection: any = this.editor.getTableSelection()
+
+    for (let a = 0; a < tableData.length; a++) {
+      //每行的起始startX坐标,同一行startX坐标相同
+      if (a == 0) {
+        drawingData.startY = iMeasurementData.initialHeight
+        drawingData.startPage = iMeasurementData.currentPage
+      } else {
+        drawingData.startY = DrawHeight[a - 1].renderHeight
+        drawingData.startPage = DrawHeight[a - 1].currentPage
+      }
+
+      for (let b = 0; b < tableData[a].length; b++) {
+        //已被合并的数据不绘制
+        if (tableData[a][b].merged) {
+          continue
+        }
+
+        let col = tableData[a][b].col ? tableData[a][b].col - 1 : 0
+        drawingData.startX = cols.reduce(
+          (acc: any, currVal: any, idx: number) => (idx < b ? acc + currVal : acc),
+          iMeasurementData.initialWidth
+        )
+        drawingData.endX = cols.reduce(
+          (acc: any, currVal: any, idx: number) => (idx <= b + col ? acc + currVal : acc),
+          iMeasurementData.initialWidth
+        )
+        if (tableData[a][b].row) {
+          drawingData.endY = DrawHeight[a + tableData[a][b].row - 1].renderHeight
+          drawingData.endPage = DrawHeight[a + tableData[a][b].row - 1].currentPage
+        } else {
+          drawingData.endY = DrawHeight[a].renderHeight
+          drawingData.endPage = DrawHeight[a].currentPage
+        }
+        startCtx = ctxCanvasList[drawingData.startPage] // 当前画布
+        endCtx = ctxCanvasList[drawingData.endPage] //终点画布 如换页
+        startCtx.setLineDash([])
+        endCtx.setLineDash([])
+        tableData[a][b].drawRows = JSON.parse(JSON.stringify(drawingData))
+
+        // 绘制横线
+        this.drawSingleLine(startCtx, drawingData.startX, drawingData.startY, drawingData.endX, drawingData.startY)
+        // 绘制竖线
+        this.drawSingleLine(endCtx, drawingData.startX, drawingData.endY, drawingData.endX, drawingData.endY)
+        if (drawingData.endPage > drawingData.startPage) {
+          let Page = drawingData.endPage - drawingData.startPage
+          //当前单元格 跨页大约1页
+          if (Page > 1) {
+            for (let pageIndex = drawingData.startPage; pageIndex <= drawingData.endPage; pageIndex++) {
+              if (coordPage <= pageIndex) {
+                if (pageIndex == drawingData.startPage) {
+                  //此单元格 第一页
+                  this.drawTableLines(
+                    startCtx,
+                    drawingData.startX,
+                    drawingData.startY,
+                    drawingData.endX,
+                    pageFeedHeight,
+                    tableData[a][b].specialLine
+                  )
+                  //本页结束横线
+                  this.drawSingleLine(startCtx, offsetX, pageFeedHeight, offsetX + rowList.metrics.width, pageFeedHeight)
+                } else if (pageIndex == drawingData.endPage) {
+                  // 此单元格最后一页
+                  this.drawTableLines(
+                    endCtx,
+                    drawingData.startX,
+                    eachPage,
+                    drawingData.endX,
+                    drawingData.endY,
+                    tableData[a][b].specialLine
+                  )
+                  // 本页头部横线
+                  this.drawSingleLine(endCtx, offsetX, eachPage, offsetX + rowList.metrics.width, eachPage)
+                } else {
+                  //此单元格中间页
+                  this.drawTableLines(
+                    ctxCanvasList[pageIndex],
+                    drawingData.startX,
+                    eachPage,
+                    drawingData.endX,
+                    pageFeedHeight,
+                    tableData[a][b].specialLine
+                  )
+                  // 本页头部横线
+                  this.drawSingleLine(ctxCanvasList[pageIndex], offsetX, eachPage, offsetX + rowList.metrics.width, eachPage)
+                  // 本页结束横线
+                  this.drawSingleLine(
+                    ctxCanvasList[pageIndex],
+                    offsetX,
+                    pageFeedHeight,
+                    offsetX + rowList.metrics.width,
+                    pageFeedHeight
+                  )
+                }
               }
-            })
+            }
+          } else {
+            if (coordPage <= drawingData.startPage) {
+              //此单元格 第一页
+              this.drawTableLines(
+                startCtx,
+                drawingData.startX,
+                drawingData.startY,
+                drawingData.endX,
+                pageFeedHeight,
+                tableData[a][b].specialLine
+              )
+              //尾部横线
+              this.drawSingleLine(startCtx, offsetX, pageFeedHeight, offsetX + rowList.metrics.width, pageFeedHeight)
+            }
+            if (coordPage <= drawingData.endPage) {
+              // 此单元格最后一页
+              this.drawTableLines(
+                endCtx,
+                drawingData.startX,
+                eachPage,
+                drawingData.endX,
+                drawingData.endY,
+                tableData[a][b].specialLine
+              )
+              // 头部横线
+              this.drawSingleLine(endCtx, offsetX, eachPage, offsetX + rowList.metrics.width, eachPage)
+            }
           }
-          // //绘制表格内线
-          if (tdArr.style === 'bias') {
-            this.drawDiagonalLineBias(ctx, cellX, cellY, cellWidth, tableData.columnHeights[i])
-          } else if (tdArr.style === 'bias_reverse') {
-            this.drawDiagonalLineBiasReverse(ctx, cellX, cellY, cellWidth, tableData.columnHeights[i])
-          } else if (tdArr.style === 'vertical') {
-            this.drawDiagonalLineVertical(ctx, cellX, cellY, cellWidth, tableData.columnHeights[i])
-          } else if (tdArr.style === 'horizontal') {
-            this.drawDiagonalLineHorizontal(ctx, cellX, cellY, cellWidth, tableData.columnHeights[i])
+        } else if (coordPage <= drawingData.startPage) {
+          //单元格在一页情况
+          this.drawTableLines(
+            startCtx,
+            drawingData.startX,
+            drawingData.startY,
+            drawingData.endX,
+            drawingData.endY,
+            tableData[a][b].specialLine
+          )
+        }
+
+        // 绘制表格单元格的选区
+        if (selectionELidArr.includes(rowList.id)) {
+          this.drawSelection.render({ ctx: startCtx, cellTable: tableData[a][b] })
+        }
+
+        if (Object.keys(tableSelection).length > 0 && rowList.id == tableSelection.tableId) {
+          let start = {
+            colIndex: tableSelection.startEl.colIndex,
+            rowIndex: tableSelection.startEl.rowIndex,
           }
-          ctx.translate(-0.5, -0.5)
+          let end = {
+            colIndex: tableSelection.endEl.colIndex,
+            rowIndex: tableSelection.endEl.rowIndex,
+          }
+          if (this.inTheRange(start, end, { rowIndex: a, colIndex: b })) {
+            this.drawSelection.render({ ctx: startCtx, cellTable: tableData[a][b] })
+          }
         }
       }
     }
   }
-  // 检查单元格是否在合并单元格范围内
-  private isInMergedCell(row: number, col: number, mergedCells: any) {
-    for (const [rowStart, colStart, rowEnd, colEnd] of mergedCells) {
-      if (row >= rowStart && row <= rowEnd && col >= colStart && col <= colEnd) {
-        return true //是合并单元格内
-      }
+  public inTheRange(start: any, end: any, present: any) {
+    //  判断present当前单元格是否在start，end坐标中
+    return (
+      present.rowIndex >= start.rowIndex &&
+      present.rowIndex <= end.rowIndex &&
+      present.colIndex >= start.colIndex &&
+      present.colIndex <= end.colIndex
+    )
+  }
+  /**
+   * 绘制表格线条
+   *
+   * 该方法主要用于在canvas上下文中绘制表格的线条，包括普通的竖线以及特殊的线条（斜线、反斜线、竖线和横线）
+   * 它通过调用`drawSingleLine`方法来绘制具体的线条
+   *
+   * @param ctx Canvas绘图上下文
+   * @param startX 起始点的X坐标
+   * @param startY 起始点的Y坐标
+   * @param endX 结束点的X坐标
+   * @param endY 结束点的Y坐标
+   * @param specialLine 特殊线条的类型，包括'bias'（斜线）、'bias_reverse'（反斜线）、'vertical'（竖线）和'horizontal'（横线）
+   */
+  public drawTableLines(
+    ctx: CanvasRenderingContext2D,
+    startX: number,
+    startY: number,
+    endX: number,
+    endY: number,
+    specialLine: string
+  ) {
+    // 绘制竖线 左线
+    this.drawSingleLine(ctx, startX, startY, startX, endY)
+    // 绘制竖线 右线
+    this.drawSingleLine(ctx, endX, startY, endX, endY)
+    // 绘制特殊线
+    if (specialLine === 'bias') {
+      // 绘制斜线
+      this.drawSingleLine(ctx, startX, startY, endX, endY)
+    } else if (specialLine === 'bias_reverse') {
+      // 绘制反斜线
+      this.drawSingleLine(ctx, startX, endY, endX, startY)
+    } else if (specialLine === 'vertical') {
+      // 绘制竖线
+      let middleX: number = (endX - startX) / 3 //单元格X轴中间点
+      this.drawSingleLine(ctx, startX + middleX, startY, endX - middleX, endY)
+    } else if (specialLine === 'horizontal') {
+      // 绘制横线
+      let middleY: number = (endY - startY) / 3 //单元格Y轴中间点
+      this.drawSingleLine(ctx, startX, startY + middleY, endX, endY - middleY)
     }
-    return false
   }
-  // 判断是否是合并单元格
-  private drawMergedCell(row: number, col: number, mergedCells: any) {
-    for (const [rowStart, colStart, rowEnd, colEnd] of mergedCells) {
-      if (row == rowStart && col == colStart) {
-        return [rowEnd, colEnd] //是合并单元格
-      }
-    }
-    return false
-  }
-
-  // 绘制正斜线
-  private drawDiagonalLineBias(
-    ctx: CanvasRenderingContext2D,
-    cellX: number,
-    cellY: number,
-    cellWidth: number,
-    cellHeight: number
-  ) {
-    ctx.imageSmoothingEnabled = true // 启用抗锯齿
+  /**
+   * 在画布上绘制单条线
+   * 此函数通过控制CanvasRenderingContext2D对象来绘制一条线段
+   * 通过translate方法调整坐标轴，beginPath方法开始新的绘制路径，
+   * moveTo方法移动到起始点，lineTo方法绘制直线到终点，stroke方法描边
+   *
+   * @param ctx CanvasRenderingContext2D对象，用于绘制操作
+   * @param moveToX 起始点X坐标
+   * @param moveToY 起始点Y坐标
+   * @param lineToX 终点X坐标
+   * @param lineToY 终点Y坐标
+   */
+  public drawSingleLine(ctx: CanvasRenderingContext2D, moveToX: number, moveToY: number, lineToX: number, lineToY: number) {
+    // 调整坐标轴，确保线条绘制在像素的中心
+    ctx.translate(0.5, 0.5)
+    // 开始一个新的绘制路径
     ctx.beginPath()
-    ctx.moveTo(cellX, cellY)
-    ctx.lineTo(cellX + cellWidth, cellY + cellHeight)
-    ctx.stroke()
-  }
-  // 绘制反斜线
-  private drawDiagonalLineBiasReverse(
-    ctx: CanvasRenderingContext2D,
-    cellX: number,
-    cellY: number,
-    cellWidth: number,
-    cellHeight: number
-  ) {
-    ctx.imageSmoothingEnabled = true // 启用抗锯齿
-    ctx.beginPath()
-    ctx.moveTo(cellX + cellWidth, cellY)
-    ctx.lineTo(cellX, cellY + cellHeight)
-    ctx.stroke()
-  }
-  // 绘制竖线
-  private drawDiagonalLineVertical(
-    ctx: CanvasRenderingContext2D,
-    cellX: number,
-    cellY: number,
-    cellWidth: number,
-    cellHeight: number
-  ) {
-    ctx.beginPath()
-    ctx.moveTo(cellX + cellWidth / 2, cellY)
-    ctx.lineTo(cellX + cellWidth / 2, cellY + cellHeight)
-    ctx.stroke()
-  }
-  // 绘制横向线
-  private drawDiagonalLineHorizontal(
-    ctx: CanvasRenderingContext2D,
-    cellX: number,
-    cellY: number,
-    cellWidth: number,
-    cellHeight: number
-  ) {
-    ctx.beginPath()
-    ctx.moveTo(cellX, cellY + cellHeight / 2)
-    ctx.lineTo(cellX + cellWidth, cellY + cellHeight / 2)
-    ctx.stroke()
-  }
-  //单线  绘制
-  private drawSingleLine(ctx: CanvasRenderingContext2D, moveToX: number, moveToY: number, lineToX: number, lineToY: number) {
-    ctx.beginPath()
+    ctx.strokeStyle = '#000'
+    ctx.lineWidth = 0.5
+    // 移动到起始点，减去1个像素以调整位置
     ctx.moveTo(moveToX, moveToY)
+    // 从起始点到终点绘制一条直线
     ctx.lineTo(lineToX, lineToY)
+    // 描边，即实际绘制出直线
     ctx.stroke()
+    // 恢复坐标轴到原始位置
+    ctx.translate(-0.5, -0.5)
   }
 }

@@ -274,6 +274,7 @@
       })
       .finally(() => {
         state.menuloading = false
+        state.menuFormVisible = false
       })
   }
 

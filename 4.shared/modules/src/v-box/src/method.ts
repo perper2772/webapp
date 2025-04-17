@@ -138,12 +138,10 @@ const message: MessageFn & Partial<Message> & { _context: AppContext | null } = 
   const normalized = normalizeOptions(options)
 
   if (normalized.grouping && instances.length) {
-    const instance = instances.find(({ vnode: vm }) => vm.props?.message === normalized.message)
-    if (instance) {
-      instance.props.repeatNum += 1
-      instance.props.type = normalized.type
-      return instance.handler
-    }
+    const instance = instances[0]
+    instance.props.repeatNum += 1
+    instance.props.type = normalized.type
+    return instance.handler
   }
 
   const instance = createMessage(normalized, context)

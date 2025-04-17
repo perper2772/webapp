@@ -37,5 +37,12 @@ export default defineConfig(async ({ mode }) => {
       host: '0.0.0.0',
       https: false,
     },
+    css: {
+      preprocessorOptions: {
+        scss: {
+          api: 'modern-compiler', // or "modern"
+        },
+      },
+    },
   }
 })

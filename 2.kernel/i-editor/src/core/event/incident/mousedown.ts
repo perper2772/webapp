@@ -2,13 +2,15 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 14:39:07
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-21 14:19:40
+ * @LastEditTime: 2025-04-09 10:03:58
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\mousedown.ts
  * @Description: 鼠标按下事件，用于鼠标按下时触发
  */
 import { CanvasEvent } from '../CanvasEvent'
 import { EventType } from '../../../dataset/enum/EventType'
 import { sideConfigFormUp } from '../../../core/module/popup'
+import { ICursorElement } from '../../../interface/IElementList'
+import { EditorZone } from '../../../dataset/enum/Editor'
 /**
  * 处理鼠标按下事件
  *
@@ -17,17 +19,49 @@ import { sideConfigFormUp } from '../../../core/module/popup'
  */
 export function mousedown(evt: MouseEvent, host: CanvasEvent) {
   if (evt.button === 0) {
-    console.log('鼠标左键按下')
+    console.log('鼠标左键按下', host)
     let editor: any = (host as any).editor,
       container: HTMLDivElement = editor.getContainerParentNode(),
+      zone: string = editor.getEditorZone(),
+      { minTopBottomMargin, headerHeight, bodyHeight, footerHeight } = editor.getPosition().startPosition(),
       editorCursor: any = container.querySelector('.editor-cursor'),
       loc: any = editor.getPosition().toCanvas(evt, evt.target as HTMLCanvasElement),
       page: number = Number((evt.target as HTMLCanvasElement).getAttribute('page') as string),
-      curLoc: any =
-        // 设置页码以及获取鼠标位置
-        editor.setPageNo(page)
-    curLoc = editor.getCursor().getCursorPosition({ x: loc.x, y: loc.y, evtType: EventType.MOUSE_DOWN })
+      curLoc: any
 
+    //判断  点击鼠标前是否存在选区，存在选区，清除选区
+    if (editor.getSelectionELidArr().length > 0 || Object.keys(editor.getTableSelection()).length > 0) {
+      editor.setSelectionELidArr([])
+      editor.setTableSelection({})
+      // 开始渲染
+      editor.render({
+        isSetCursor: true,
+        isDrawSelection: true,
+      })
+    }
+    // 判断鼠标按下的位置，是不是属于当前可编辑的区域
+    if (
+      (zone == EditorZone.BODY &&
+        (loc.y <= minTopBottomMargin + headerHeight || loc.y > minTopBottomMargin + headerHeight + bodyHeight)) ||
+      (zone == EditorZone.HEADER && (loc.y > minTopBottomMargin + headerHeight || loc.y <= 0)) ||
+      (zone == EditorZone.FOOTER &&
+        (loc.y < minTopBottomMargin + headerHeight + bodyHeight ||
+          loc.y >= minTopBottomMargin + headerHeight + bodyHeight + footerHeight))
+    ) {
+      return
+    }
+
+    // 设置鼠标被按下的状态
+    host.setMouseDownState(true)
+
+    // 设置鼠标按下x，y轴的位置以及页码信息
+    editor.setMouseDowanStartData({ loc, page })
+
+    // 设置页码
+    editor.setPageNo(page)
+
+    // 获取当前页码的鼠标的位置
+    curLoc = editor.getCursor().getCursorPosition({ x: loc.x, y: loc.y, evtType: EventType.MOUSE_DOWN })
     if (!!editorCursor && !!curLoc && Object.keys(curLoc).length > 0) {
       editorCursor.style.display = 'block'
       editorCursor.style.top = curLoc.y + 'px'
@@ -41,12 +75,13 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
     } else {
       editorCursor.style.display = 'none'
     }
-    let curElmentArr = editor.getCursorElement()
-    if (curElmentArr[0].type == curElmentArr[1].type && curElmentArr[0].controlId) {
+
+    let cursorElement: ICursorElement = editor.getCursorElement()
+    if (cursorElement.inComponent) {
       //点击文本框
       sideConfigFormUp({
         modelValue: true,
-        data: { ...curElmentArr[0] },
+        data: { ...cursorElement.inheritedStyle },
       })
     } else {
       sideConfigFormUp({
@@ -56,7 +91,5 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
     }
   } else if (evt.button === 1) {
     console.log('鼠标中键按下')
-  } else if (evt.button === 2) {
-    console.log('鼠标右键按下')
   }
 }
