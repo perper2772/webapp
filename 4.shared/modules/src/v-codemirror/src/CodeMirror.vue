@@ -7,6 +7,7 @@
   import { xml } from '@codemirror/lang-xml'
   import { javascript } from '@codemirror/lang-javascript'
   import { java } from '@codemirror/lang-java'
+  import { yaml } from '@codemirror/lang-yaml'
 
   interface Props {
     codeStyle?: CSSProperties // 代码样式
@@ -30,7 +31,9 @@
     // indentWithTab: true,
     // tabSize: 2
   })
-  const extensions = props.dark ? [vue(), oneDark, xml(), javascript(), java()] : [vue(), xml(), javascript(), java()]
+  const extensions = props.dark
+    ? [yaml(), vue(), oneDark, xml(), javascript(), java()]
+    : [yaml(), vue(), xml(), javascript(), java()]
   const codeValue = ref(props.code)
   defineOptions({ name: 'v-codemirror' })
   watch(
