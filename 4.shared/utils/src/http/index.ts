@@ -34,9 +34,6 @@ function removePendingRequest(config) {
   }
 }
 
-const gateway = import.meta.env.VITE_GATEWAY
-const hos_emr = import.meta.env.VITE_BASE_URL
-const hit_basis = import.meta.env.VITE_HIT_BASIS_URL
 const project_env = import.meta.env.VITE_PROJECT_ENV
 
 // 导出Request类，可以用来自定义传递配置来创建实例
