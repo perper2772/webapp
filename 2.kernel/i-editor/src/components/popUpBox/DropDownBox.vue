@@ -1,8 +1,8 @@
 <!--
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-27 17:36:58
- * @LastEditors: actor
- * @LastEditTime: 2025-04-17 17:55:09
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-04-18 16:47:51
  * @FilePath: \webapp\2.kernel\i-editor\src\components\popUpBox\DropDownBox.vue
  * @Description: 下拉框封装
 -->
@@ -56,22 +56,13 @@
               <use :xlink:href="'#icon-edit-' + item.icon"></use>
             </svg>
           </p>
-          <p v-if="item.num && item.num > 0">
+          <p>
             <template v-for="(part, partIndex) in parseLabel(item.label)" :key="partIndex">
               <!-- 点击输入框，禁止触发handleClick点击事件 -->
-              <el-input-number
-                v-if="part === 'n'"
-                style="width: 30px"
-                v-model="item.num"
-                :controls="false"
-                :min="1"
-                :value-on-clear="1"
-                @click.stop
-              />
+              <el-input-number v-if="part === 'n'" style="width: 30px" v-model="item.num" :controls="false" @click.stop />
               <span v-else>{{ part }}</span>
             </template>
           </p>
-          <p v-else>{{ item[props.label ? props.label : 'label'] }}</p>
         </div>
       </div>
     </div>
