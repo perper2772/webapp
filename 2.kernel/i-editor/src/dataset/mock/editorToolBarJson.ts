@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:03:28
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-18 14:41:32
+ * @LastEditTime: 2025-04-18 15:25:18
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\editorToolBarJson.ts
  * @Description:
  */
@@ -224,32 +224,38 @@ const edit: IEditorToolBar[] = [
     label: '加粗',
     icon: IconClass.FONT_BOLD,
     action: ActionType.EDIT,
+    editType: EditType.BOLD,
   },
   {
     label: '斜体',
     icon: IconClass.FONT_ITALIC,
     action: ActionType.EDIT,
+    editType: EditType.ITALIC,
   },
   {
     label: '下划线',
     icon: IconClass.FONT_UNDERLINE,
     action: ActionType.EDIT,
+    editType: EditType.UNDER_LINE,
   },
   {
     label: '删除线',
     icon: IconClass.FONT_STRIKE_THROUGH,
     action: ActionType.EDIT,
+    editType: EditType.LINE_THROUTH,
   },
   {
     label: '上标',
     icon: IconClass.FONT_SUPERSCRIPT,
     action: ActionType.EDIT,
+    editType: EditType.SUB,
   },
   {
     label: '下标',
     icon: IconClass.FONT_SUBSCRIPT,
     isRightPartLine: true,
     action: ActionType.EDIT,
+    editType: EditType.SUPER,
   },
   {
     label: '居左',

@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-31 14:04:15
+ * @LastEditTime: 2025-04-18 16:13:18
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawText.ts
  * @Description: 绘制文字信息
  */
@@ -78,11 +78,11 @@ export class DrawText {
         prevValue: any = rowList.elementList[j]
       // 下标
       if (item.sub) {
-        ctx.fillText(item.value, renderWidth, renderHeight + prevValue.metrics.height / 2)
+        ctx.fillText(item.value, renderWidth, renderHeight - prevValue.metrics.height / 2)
       }
       // 上标
       if (item.super) {
-        ctx.fillText(item.value, renderWidth, renderHeight - prevValue.metrics.height / 2)
+        ctx.fillText(item.value, renderWidth, renderHeight + prevValue.metrics.height / 2)
       }
     } else if (item.value == WRAP) {
       ctx.fillText('↵', renderWidth, renderHeight)
