@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:03:28
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-17 17:28:52
+ * @LastEditTime: 2025-04-18 10:25:43
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\editorToolBarJson.ts
  * @Description:
  */
@@ -208,13 +208,16 @@ const edit: IEditorToolBar[] = [
     isRightPartLine: true,
     type: editHandleType.DROP_DOWN,
     children: [
-      { label: '1', action: ActionType.EDIT },
-      { label: '1.15', action: ActionType.EDIT },
-      { label: '1.5', action: ActionType.EDIT },
-      { label: '1.75', action: ActionType.EDIT },
-      { label: '2', action: ActionType.EDIT },
-      { label: '2.5', action: ActionType.EDIT },
-      { label: '3', action: ActionType.EDIT },
+      { label: '1', editType: EditType.LINE_SPACE, action: ActionType.EDIT },
+      { label: '1.5', editType: EditType.LINE_SPACE, action: ActionType.EDIT },
+      { label: '1.75', editType: EditType.LINE_SPACE, action: ActionType.EDIT },
+      { label: '2', editType: EditType.LINE_SPACE, action: ActionType.EDIT },
+      { label: '2.5', editType: EditType.LINE_SPACE, action: ActionType.EDIT },
+      { label: '3', editType: EditType.LINE_SPACE, action: ActionType.EDIT },
+      { label: '3.5', editType: EditType.LINE_SPACE, action: ActionType.EDIT },
+      { label: '4', editType: EditType.LINE_SPACE, action: ActionType.EDIT },
+      { label: '4.5', editType: EditType.LINE_SPACE, action: ActionType.EDIT },
+      { label: '5', editType: EditType.LINE_SPACE, action: ActionType.EDIT },
     ],
   },
   {
