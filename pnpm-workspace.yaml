@@ -4,4 +4,5 @@ packages:
   - '3.project/**'
   - '4.shared/**'
   - '5.static/**'
+  - 'internal/**'
   - 'docs'
