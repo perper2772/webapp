@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-17 10:02:50
+ * @LastEditors: actor
+ * @LastEditTime: 2025-04-18 13:43:13
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -12,6 +12,7 @@
     <div ref="refEditMain" :class="['canvas-editor-main w-pct-100 h-pct-100 fx-col-c left-editor']">
       <!-- 顶部工具栏目 -->
       <EditorToolBar />
+      <EditorEditBar />
 
       <!-- 编辑器主体 -->
       <div class="editor-main w-pct-100 fx-col-c fx-1">
@@ -72,6 +73,7 @@
   import '../assets/font/iconfont'
   import '../assets/font/iconfont.scss'
   import EditorToolBar from '../components/bar/EditorToolBar.vue'
+  import EditorEditBar from '../components/bar/EditorEditBar.vue'
   import EditorBottomBar from '../components/bar/EditorBottomBar.vue'
   import { editorOption } from '../dataset/constant/Editor'
   import { popUp, dropDownBoxs, sideConfigForm } from '../dataset/constant/PopupData'

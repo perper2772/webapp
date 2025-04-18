@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:03:28
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-18 10:25:43
+ * @LastEditTime: 2025-04-18 14:41:32
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\editorToolBarJson.ts
  * @Description:
  */
@@ -827,12 +827,12 @@ export const editorToolBarJson: IEditorToolBar[] = [
     type: ElementType.FILE,
     children: file,
   },
-  {
-    label: '编辑',
-    icon: IconClass.EDIT,
-    type: ElementType.EDIT,
-    children: edit,
-  },
+  // {
+  //   label: '编辑',
+  //   icon: IconClass.EDIT,
+  //   type: ElementType.EDIT,
+  //   children: edit,
+  // },
   {
     label: '功能',
     icon: IconClass.FEATURE,
@@ -853,11 +853,4 @@ export const editorToolBarJson: IEditorToolBar[] = [
   },
 ]
 
-export const editorEdit: IEditorToolBar[] = [
-  {
-    label: '编辑',
-    icon: IconClass.EDIT,
-    type: ElementType.EDIT,
-    children: edit,
-  },
-]
+export const editorEdit: IEditorToolBar[] = edit
