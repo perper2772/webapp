@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-04-09 11:20:59
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-17 18:21:55
+ * @LastEditTime: 2025-04-18 15:29:43
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\rightClickOperation.ts
  * @Description: 右键操作
  */
@@ -33,8 +33,12 @@ export class RightOperation {
     } else if (item.value == TableInsertion.INSERT_RIGHT_COL || item.value == TableInsertion.INSERT_RIGHT_MORE_COL) {
       // 右方插N列
       this.tableInsertion({ direction: 'right', quantity: item.num ? item.num : 1, rowcol: 'col' })
+    } else if (item.value == FormMerging.TABLE_MERGE_CELL) {
+      // 合并单元格
+      this.tableMerging(item)
     }
   }
+  // 表格插入行、列
   public tableInsertion(payload: any) {
     let editor: Editor = this.editor, // 编辑器实例
       cursorRecordData: ICursorRecordData = editor.getcursorRecordData(), // 获取光标记录数据
@@ -238,6 +242,56 @@ export class RightOperation {
     }
     editor.setcursorRecordData(cursorRecordData)
     editor.setPageNo(elementArr[tableInsertion].DrawHeight[0].startCurrentPage) // 设置开始渲染的页码
+    // // 开始渲染
+    editor.render({
+      isSetCursor: true,
+      isComputeElment: false,
+      isComputeRowAndPage: true,
+      evtType: EventType.INSERT_ELMENT,
+    })
+  }
+  // 表格合并
+  public tableMerging(payload: any) {
+    let editor: Editor = this.editor, // 编辑器实例
+      tableSelection = this.editor.getTableSelection(), // 表格选区数据
+      cursorRecordData: ICursorRecordData = editor.getcursorRecordData(), // 获取光标记录数据
+      elementList: IElementList = editor.getElementList(), // 所有canvas编辑器的配置项
+      editorZone: string = editor.getEditorZone(), // 当前可操作编辑的区域
+      elementArr: IElement[] = elementList[editorZone].elementList!, // 页眉、正文、页尾区域数据
+      tableInsertion: number = 0
+    if (cursorRecordData.tableId) {
+      tableInsertion = elementArr.findIndex((item) => item.id === cursorRecordData.tableId)
+    }
+    let elementTable: IElement = elementArr[tableInsertion] // 当前表格数据
+
+    //   endEl: {
+    //     "colIndex": 3,
+    //     "rowIndex": 1
+    // }
+    // startEl
+    if (payload.value == FormMerging.TABLE_MERGE_CELL) {
+      console.log('表格选区数据', tableSelection)
+      //循环表格
+      for (let a = 0; a < elementTable.trArr.length; a++) {
+        for (let b = 0; b < elementTable.trArr[a].length; b++) {
+          if (a == tableSelection.startEl.rowIndex && b == tableSelection.startEl.colIndex) {
+            elementTable.trArr[a][b].col = tableSelection.endEl.colIndex - tableSelection.startEl.colIndex + 1
+            elementTable.trArr[a][b].row = tableSelection.endEl.rowIndex - tableSelection.startEl.rowIndex + 1
+          } else if (
+            a >= tableSelection.startEl.rowIndex &&
+            a <= tableSelection.endEl.rowIndex &&
+            b >= tableSelection.startEl.colIndex &&
+            b <= tableSelection.endEl.colIndex
+          ) {
+            elementTable.trArr[a][b].merged = `${tableSelection.startEl.rowIndex},${tableSelection.startEl.colIndex}`
+            //删除被合并的单元格元素，剩最后一个换行符
+            elementTable.trArr[a][b].elementList.splice(0, elementTable.trArr[a][b].elementList.length - 1)
+          }
+        }
+      }
+    }
+    console.log('合并后的表格', elementTable)
+    editor.setPageNo(elementTable.DrawHeight[0].startCurrentPage) // 设置开始渲染的页码
     // // 开始渲染
     editor.render({
       isSetCursor: true,

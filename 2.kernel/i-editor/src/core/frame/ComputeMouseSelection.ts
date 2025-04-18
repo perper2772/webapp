@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-02 17:25:26
+ * @LastEditTime: 2025-04-18 15:06:03
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeMouseSelection.ts
  * @Description: 计算鼠标选区的内容
  */
@@ -72,7 +72,11 @@ export class ComputeMouseSelection {
           endEl: { colIndex: 0, rowIndex: 0 },
         }
         console.log(2222222222, curMousePosition)
-
+        let elementTable = curZoneElmentList[tableIndex].trArr[curMousePosition.rowIndex!][curMousePosition.colIndex!]
+        if (elementTable.col && elementTable.row) {
+          curMousePosition.colIndex = Number(curMousePosition.colIndex!) + Number(elementTable.col) - 1
+          curMousePosition.rowIndex = Number(curMousePosition.rowIndex!) + elementTable.row - 1
+        }
         tableSelection.tableId = cursorRecordData.tableId
         // 判断行索引
         if (cursorRecordData.rowIndex! >= curMousePosition.rowIndex!) {
