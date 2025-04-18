@@ -9,7 +9,15 @@ import './main.scss'
 
 export default defineComponent({
   name: 'VMain',
-  props: {},
+  props: {
+    /**
+     * 是否显示间隔
+     */
+    gap: {
+      type: Boolean,
+      default: true,
+    },
+  },
   setup(props, { slots, attrs, emit }: { slots: Slots; attrs: any; emit: EmitsOptions }) {
     const Main = ref<HTMLDivElement | null>(null)
     const tops = ref<HTMLDivElement | null>(null)
@@ -68,6 +76,9 @@ export default defineComponent({
       return slots.pageFooter ? h('div', { class: 'pageFooter', ref: foot }, [slots.pageFooter?.()]) : null
     }
 
-    return (): VNode => h('div', { class: 'main-content' }, [Header(), Content(), PageFooter()])
+    // 是否显示间隔
+    const customClass = props.gap ? 'main-content' : 'main-content no-gap'
+
+    return (): VNode => h('div', { class: customClass }, [Header(), Content(), PageFooter()])
   },
 })
