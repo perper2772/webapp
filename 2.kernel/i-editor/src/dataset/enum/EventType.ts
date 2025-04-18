@@ -3,7 +3,7 @@
  * @Date: 2025-04-09 15:40:45
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-18 10:23:02
+ * @LastEditTime: 2025-04-18 15:25:41
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\enum\EventType.ts
  * @Description:
  */
@@ -48,4 +48,10 @@ export enum EditType {
   FONT_COLOR = 'font_color', // 字体颜色
   FONT_BACKGROUND_COLOR = 'font_bg_color', // 字体背景颜色
   LINE_SPACE = 'lineSpace', // 行间距
+  BOLD = 'bold', // 斜体
+  ITALIC = 'italic', // 加粗
+  UNDER_LINE = 'underLine', // 下划线
+  LINE_THROUTH = 'lineThrough', // 删除线
+  SUB = 'sub', // 下标
+  SUPER = 'super', // 上标
 }
