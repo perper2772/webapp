@@ -7,7 +7,7 @@
   import { xml } from '@codemirror/lang-xml'
   import { javascript } from '@codemirror/lang-javascript'
   import { java } from '@codemirror/lang-java'
-  import { yaml } from '@codemirror/lang-yaml'
+  // import { yaml } from '@codemirror/lang-yaml'
 
   interface Props {
     codeStyle?: CSSProperties // 代码样式
