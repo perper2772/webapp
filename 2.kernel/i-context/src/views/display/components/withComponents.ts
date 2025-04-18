@@ -1,6 +1,6 @@
 import { h, SetupContext } from 'vue'
 
-export default function WithVip(BaseComponent: any) {
+export default function withComponents(BaseComponent: any) {
   return {
     name: Date.parse,
     setup(props, { attrs, slots, expose }: SetupContext) {

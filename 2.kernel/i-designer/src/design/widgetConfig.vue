@@ -235,7 +235,7 @@
             if (import.meta.env.DEV) {
               component.value = markRaw(
                 defineAsyncComponent({
-                  loader: () => import(path),
+                  loader: () => import(/* @vite-ignore */ path),
                   errorComponent: () => '',
                 })
               )

@@ -191,6 +191,7 @@
     align-items: center;
     margin-left: var(--small-padding);
     .menu-text {
+      font-size: 1.2rem;
       display: inline-block;
       cursor: default;
       margin-left: 6px;

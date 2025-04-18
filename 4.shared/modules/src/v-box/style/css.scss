@@ -57,7 +57,7 @@
     z-index: 0;
   }
 
-  .menu:hover span {
+  .menuMore:hover span {
     width: 40px;
     height: 40px;
     transform: rotate(calc(360deg / var(--rotate) * var(--i))); /* 旋转工具标签 */
@@ -68,7 +68,7 @@
     transform: rotate(calc(360deg / var(--rotate) * var(--i))); /*设置8个图标自带负角度，保证转过来是正的*/
   }
 
-  .menu:hover .btn {
+  .menuMore:hover .btn {
     transform: rotate(315deg); /* 旋转加号标签 */
   }
 
