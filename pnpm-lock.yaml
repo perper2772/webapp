@@ -40,6 +40,18 @@ importers:
       '@codemirror/theme-one-dark':
         specifier: ^6.1.2
         version: 6.1.2
+      '@e-hit/internal--i-messsage':
+        specifier: workspace:^
+        version: link:internal/i-messsage
+      '@e-hit/internal--i-operation':
+        specifier: workspace:^
+        version: link:internal/i-operation
+      '@e-hit/internal--i-swiftdp':
+        specifier: workspace:^
+        version: link:internal/i-swiftdp
+      '@e-hit/internal--i-workflow':
+        specifier: workspace:^
+        version: link:internal/i-workflow
       '@e-hit/kernel--i-bdp':
         specifier: workspace:^
         version: link:2.kernel/i-bdp
@@ -49,21 +61,9 @@ importers:
       '@e-hit/kernel--i-editor':
         specifier: workspace:^
         version: link:2.kernel/i-editor
-      '@e-hit/kernel--i-messsage':
-        specifier: workspace:^
-        version: link:2.kernel/i-messsage
-      '@e-hit/kernel--i-operation':
-        specifier: workspace:^
-        version: link:2.kernel/i-operation
-      '@e-hit/kernel--i-swiftdp':
-        specifier: workspace:^
-        version: link:2.kernel/i-swiftdp
       '@e-hit/kernel--i-system':
         specifier: workspace:^
         version: link:2.kernel/i-system
-      '@e-hit/kernel--i-workflow':
-        specifier: workspace:^
-        version: link:2.kernel/i-workflow
       '@e-hit/shared--constants':
         specifier: workspace:^
         version: link:4.shared/constants
@@ -481,15 +481,7 @@ importers:
 
   2.kernel/i-editor: {}
 
-  2.kernel/i-messsage: {}
-
-  2.kernel/i-operation: {}
-
-  2.kernel/i-swiftdp: {}
-
   2.kernel/i-system: {}
-
-  2.kernel/i-workflow: {}
 
   3.project/ci-web:
     dependencies:
@@ -5337,6 +5329,14 @@ importers:
       vue-tsc:
         specifier: ^0.40.4
         version: 0.40.13(typescript@5.8.2)
+
+  internal/i-messsage: {}
+
+  internal/i-operation: {}
+
+  internal/i-swiftdp: {}
+
+  internal/i-workflow: {}
 
 packages:
 
@@ -14024,7 +14024,7 @@ packages:
     peerDependencies:
       eslint-plugin-import: '>=1.4.0'
     dependencies:
-      eslint-plugin-import: 2.31.0(@typescript-eslint/parser@6.21.0)(eslint@7.32.0)
+      eslint-plugin-import: 2.31.0(@typescript-eslint/parser@7.18.0)(eslint@9.22.0)
     dev: true
 
   /eslint-import-resolver-node@0.3.9:
