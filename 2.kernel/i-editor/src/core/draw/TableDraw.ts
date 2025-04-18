@@ -1,7 +1,6 @@
 import Editor from '../Editor'
 import { ElementType } from '../../dataset/enum/ElementType'
 import { DrawSelection } from './DrawSelection'
-import { log } from 'console'
 
 export class TableDraw {
   private editor: Editor
