@@ -73,6 +73,10 @@ export class EditSetting {
       // 设置背景颜色
       case EditType.FONT_BACKGROUND_COLOR:
         newStyle.backgroundColor = payload.style.value
+        break
+      case EditType.LINE_SPACE:
+        newStyle.lineSpace = payload.style.label
+        break
     }
     return this.editor.getComputeElment().render({
       ...payload.element,

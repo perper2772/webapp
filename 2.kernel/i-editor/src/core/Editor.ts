@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-17 15:52:02
+ * @LastEditTime: 2025-04-18 14:31:51
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -353,7 +353,7 @@ export default class Editor {
       mainEdtiorContainer = this.container?.parentNode as HTMLDivElement
     mainEdtiorContainer!.style.position = 'relative'
     mainEdtiorContainer!.style.width = `${width}px`
-    mainEdtiorContainer!.style.margin = '15px auto 0'
+    mainEdtiorContainer!.style.margin = '5px auto 0'
   }
   /**
    * 初始化上下文配置
