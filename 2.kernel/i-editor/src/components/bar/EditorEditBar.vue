@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-18 15:01:39
+ * @LastEditTime: 2025-04-18 16:36:43
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorEditBar.vue
  * @Description: 编辑器工具
 -->
@@ -18,7 +18,7 @@
         @mouseenter="handleToobarMouseMove($event, child)"
         @click="secondLevelClick(child)"
       >
-        <div :class="['p-all-5 br-all-4 cur-ptr m-lr-2 fx-row-c']">
+        <div :class="['p-all-3 br-all-4 cur-ptr m-lr-2 fx-row-c']">
           <svg class="icon svg-icon" aria-hidden="true" style="width: 15px; height: 15px">
             <use :xlink:href="'#icon-edit-' + child.icon"></use>
           </svg>
