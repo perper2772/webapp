@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-17 15:09:53
+ * @LastEditTime: 2025-04-21 13:51:12
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -197,13 +197,19 @@ export class ComputeRowList {
           curElementWidth = curElementWidth * scale!
           curElementHeight = curElementHeight * scale!
         }
+        // 如果元素的宽度存在，并且元素的值等于 CONTROL_TYPE_1 或 CONTROL_TYPE_2 的第二个符号
+        if (
+          (element.metrics!.width && element.value === CONTROL_SYMBOL.CONTROL_TYPE_1[0]) ||
+          element.value === CONTROL_SYMBOL.CONTROL_TYPE_2[0]
+        ) {
+          element!.metrics!.defaultWidth = element!.metrics!.width
+        }
         if (
           (isTmpldivideline && curRowLastElement) ||
           isSplitMark ||
           curRow.width! + curElementWidth > innerWidth ||
           (!!nextElementIsSubOrSuper && curRow.width! + curElementWidth + nextElementMeasureText.width! > innerWidth)
         ) {
-          // 如果元素的宽度存在，并且元素的值等于 CONTROL_TYPE_1 或 CONTROL_TYPE_2 的第二个符号
           if (
             (element.metrics!.width && element.value === CONTROL_SYMBOL.CONTROL_TYPE_1[1]) ||
             element.value === CONTROL_SYMBOL.CONTROL_TYPE_2[1]
@@ -215,6 +221,7 @@ export class ComputeRowList {
             // 用于存放剩余的文本信息
             let measureTexts: IElement = JSON.parse(JSON.stringify(element)) // 存放剩余的文本信息
             measureTexts.bold = true
+
             // 遍历默认值的每个字符
             for (let row of defaultValue) {
               // 获取文本的样式
@@ -226,6 +233,9 @@ export class ComputeRowList {
               if (surplus > measureTexts.metrics!.width!) {
                 // 减去当前字符的宽度
                 surplus -= measureTexts.metrics!.width!
+                prevElement!.metrics!.defaultWidth! += measureTexts.metrics!.width!
+                console.log('surplus', prevElement)
+
                 // 更新元素的宽度
                 element.metrics!.width! = element.metrics!.width! - measureTexts.metrics!.width!
               } else {

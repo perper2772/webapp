@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-04-09 11:20:59
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-18 15:29:43
+ * @LastEditTime: 2025-04-21 10:40:49
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\rightClickOperation.ts
  * @Description: 右键操作
  */
@@ -33,7 +33,7 @@ export class RightOperation {
     } else if (item.value == TableInsertion.INSERT_RIGHT_COL || item.value == TableInsertion.INSERT_RIGHT_MORE_COL) {
       // 右方插N列
       this.tableInsertion({ direction: 'right', quantity: item.num ? item.num : 1, rowcol: 'col' })
-    } else if (item.value == FormMerging.TABLE_MERGE_CELL) {
+    } else if (item.value == FormMerging.TABLE_MERGE_CELL || item.value == FormMerging.TABLE_CANCEL_MERGE_CELL) {
       // 合并单元格
       this.tableMerging(item)
     }
@@ -270,7 +270,7 @@ export class RightOperation {
     // }
     // startEl
     if (payload.value == FormMerging.TABLE_MERGE_CELL) {
-      console.log('表格选区数据', tableSelection)
+      // 合并单元格
       //循环表格
       for (let a = 0; a < elementTable.trArr.length; a++) {
         for (let b = 0; b < elementTable.trArr[a].length; b++) {
@@ -289,8 +289,27 @@ export class RightOperation {
           }
         }
       }
+    } else if (payload.value == FormMerging.TABLE_CANCEL_MERGE_CELL) {
+      // 取消合并单元格
+      let col = elementTable.trArr[cursorRecordData.rowIndex!][cursorRecordData.colIndex!].col
+      let row = elementTable.trArr[cursorRecordData.rowIndex!][cursorRecordData.colIndex!].row
+      for (let a = 0; a < elementTable.trArr.length; a++) {
+        for (let b = 0; b < elementTable.trArr[a].length; b++) {
+          if (a == cursorRecordData.rowIndex && b == cursorRecordData.colIndex) {
+            elementTable.trArr[a][b].col = null
+            elementTable.trArr[a][b].row = null
+          } else if (
+            a >= Number(cursorRecordData.rowIndex!) &&
+            a <= cursorRecordData.rowIndex + row - 1 &&
+            b >= Number(cursorRecordData.colIndex) &&
+            b <= cursorRecordData.colIndex + col - 1
+          ) {
+            elementTable.trArr[a][b].merged = null
+          }
+        }
+      }
     }
-    console.log('合并后的表格', elementTable)
+    console.log('当前表格数据', elementTable)
     editor.setPageNo(elementTable.DrawHeight[0].startCurrentPage) // 设置开始渲染的页码
     // // 开始渲染
     editor.render({

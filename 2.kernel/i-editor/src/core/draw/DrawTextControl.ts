@@ -1,6 +1,7 @@
 import Editor from '../Editor'
 import { Size } from '../frame/Size'
 import { CONTROL_SYMBOL } from '../../dataset/constant/Common'
+import { IElement, IElementList } from '../../interface/IElementList'
 
 export class DrawTextControl {
   private editor: Editor
@@ -27,11 +28,14 @@ export class DrawTextControl {
     let { defaultFontColor, controlBackGroundColor, controlColor, controlDescriptorColor } = this.editor
         .getSize()
         .getScaleEditorOption(),
-      { ctx, renderWidth, renderHeight, item, rowList, index, lineSkew = false, elementList } = flag,
+      { ctx, renderWidth, renderHeight, item, rowList, index, lineSkew = false } = flag,
       isControlSymbol: boolean =
         item.controlId &&
-        (CONTROL_SYMBOL.CONTROL_TYPE_1.includes(item.value) || CONTROL_SYMBOL.CONTROL_TYPE_2.includes(item.value))
-    elementList = elementList ? elementList : this.editor.getElementList().body?.elementList
+        (CONTROL_SYMBOL.CONTROL_TYPE_1.includes(item.value) || CONTROL_SYMBOL.CONTROL_TYPE_2.includes(item.value)),
+      elementLists: IElementList = this.editor.getElementList(), // 所有canvas编辑器的配置项
+      editorZone: string = this.editor.getEditorZone(), // 当前可操作编辑的区域
+      elementList: IElement[] = elementLists[editorZone].elementList! // 页眉、正文、页尾区域数据
+
     ctx.save()
     // 渲染背景色 和 控件标记背景色
     if (item.controlId) {
@@ -76,14 +80,8 @@ export class DrawTextControl {
       // 判断是否显示描述值
       //{[处理
       if (item.value === CONTROL_SYMBOL.CONTROL_TYPE_1[0] || item.value === CONTROL_SYMBOL.CONTROL_TYPE_2[0]) {
-        let indexsss = elementList?.findIndex((items: any) => items.id === item.id)
-        if (
-          elementList &&
-          indexsss &&
-          elementList[indexsss + 1] &&
-          (elementList[indexsss + 1].value === CONTROL_SYMBOL.CONTROL_TYPE_1[1] ||
-            elementList[indexsss + 1].value === CONTROL_SYMBOL.CONTROL_TYPE_2[1])
-        ) {
+        let condition = item!.metrics!.width! != item!.metrics!.defaultWidth!
+        if (condition) {
           //占位字符
           let defaultValue: string = !!item.defaultValue ? item.defaultValue! : item.placeholder!
           //获取占位字符的度量信息
@@ -116,14 +114,8 @@ export class DrawTextControl {
         }
         //}]处理
       } else if (item.value === CONTROL_SYMBOL.CONTROL_TYPE_1[1] || item.value === CONTROL_SYMBOL.CONTROL_TYPE_2[1]) {
-        let indexsss = elementList?.findIndex((items: any) => items.id === item.id)
-        if (
-          elementList &&
-          indexsss &&
-          elementList[indexsss - 1] &&
-          (elementList[indexsss - 1].value === CONTROL_SYMBOL.CONTROL_TYPE_1[0] ||
-            elementList[indexsss - 1].value === CONTROL_SYMBOL.CONTROL_TYPE_2[0])
-        ) {
+        let condition = item!.metrics!.width! != item!.metrics!.defaultWidth!
+        if (condition) {
           //默认值或者描述值
           let defaultValue: string = !!item.defaultValue ? item.defaultValue! : item.placeholder!
           //默认值组装
