@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-18 13:57:13
+ * @LastEditTime: 2025-04-21 10:20:04
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawImage.ts
  * @Description: 绘制分隔线
  */
@@ -24,7 +24,7 @@ export class DrawSeparator {
     // 设置线条样式
     ctx.lineWidth = (item.borderWidth ? item.borderWidth : 1) * 0.5 // 线条宽度
     ctx.strokeStyle = item.borderColor ? item.borderColor : '#000' // 线条颜色
-    if (item.value == BorderType.SOLID) {
+    if (item.borderType == BorderType.SOLID) {
       // 绘制实线
       ctx.translate(0.5, 0.5)
       ctx.setLineDash([]) // 清除虚线设置
@@ -33,7 +33,7 @@ export class DrawSeparator {
       ctx.lineTo(renderWidth + item.metrics.width, renderHeight - item.metrics.height / 2)
       ctx.stroke()
       ctx.translate(-0.5, -0.5)
-    } else if (item.value == BorderType.DASHED) {
+    } else if (item.borderType == BorderType.DASHED) {
       ctx.translate(0.5, 0.5)
       // 绘制虚线
       ctx.setLineDash([8, 4]) // [线段长度, 间隔长度]
@@ -42,7 +42,7 @@ export class DrawSeparator {
       ctx.lineTo(renderWidth + item.metrics.width, renderHeight - item.metrics.height / 2)
       ctx.stroke()
       ctx.translate(-0.5, -0.5)
-    } else if (item.value == BorderType.DOTTED) {
+    } else if (item.borderType == BorderType.DOTTED) {
       ctx.translate(0.5, 0.5)
       // 绘制点线
       ctx.setLineDash([2, 2]) // [点长度, 间隔长度]
@@ -51,7 +51,7 @@ export class DrawSeparator {
       ctx.lineTo(renderWidth + item.metrics.width, renderHeight - item.metrics.height / 2)
       ctx.stroke()
       ctx.translate(-0.5, -0.5)
-    } else if (item.value == BorderType.DOUBLE) {
+    } else if (item.borderType == BorderType.DOUBLE) {
       ctx.translate(0.5, 0.5)
       // 绘制双线
       ctx.setLineDash([]) // 清除虚线设置
