@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-19 16:44:43
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-22 18:01:55
+ * @LastEditTime: 2025-04-22 18:08:50
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\contextmenu.ts
  * @Description: 右键点击事件
  */
@@ -55,25 +55,33 @@ export function contextmenu(evt: MouseEvent, host: CanvasEvent) {
       // 禁用向下合并
       dropDownShow.data[MERG].children[mergeBottom].forbidden = true
     } else {
-      if (
-        curZoneElmentList[tableIndex].trArr.length - 1 >= cursorRecordData.rowIndex + 1 &&
-        ((curZoneElmentList[tableIndex].trArr[cursorRecordData.rowIndex + 1][cursorRecordData.colIndex].row &&
-          curZoneElmentList[tableIndex].trArr[cursorRecordData.rowIndex + 1][cursorRecordData.colIndex].row != null) ||
-          (curZoneElmentList[tableIndex].trArr[cursorRecordData.rowIndex + 1][cursorRecordData.colIndex].merged &&
-            curZoneElmentList[tableIndex].trArr[cursorRecordData.rowIndex + 1][cursorRecordData.colIndex].merged != null))
-      ) {
+      if (curZoneElmentList[tableIndex].trArr.length - 1 < cursorRecordData.rowIndex + 1) {
         // 禁用向下合并
         dropDownShow.data[MERG].children[mergeBottom].forbidden = true
+      } else {
+        if (
+          (curZoneElmentList[tableIndex].trArr[cursorRecordData.rowIndex + 1][cursorRecordData.colIndex].row &&
+            curZoneElmentList[tableIndex].trArr[cursorRecordData.rowIndex + 1][cursorRecordData.colIndex].row != null) ||
+          (curZoneElmentList[tableIndex].trArr[cursorRecordData.rowIndex + 1][cursorRecordData.colIndex].merged &&
+            curZoneElmentList[tableIndex].trArr[cursorRecordData.rowIndex + 1][cursorRecordData.colIndex].merged != null)
+        ) {
+          // 禁用向下合并
+          dropDownShow.data[MERG].children[mergeBottom].forbidden = true
+        }
       }
-      if (
-        curZoneElmentList[tableIndex].trArr[cursorRecordData.rowIndex].length - 1 >= cursorRecordData.colIndex + 1 &&
-        ((curZoneElmentList[tableIndex].trArr[cursorRecordData.rowIndex][cursorRecordData.colIndex + 1].col &&
-          curZoneElmentList[tableIndex].trArr[cursorRecordData.rowIndex][cursorRecordData.colIndex + 1].col != null) ||
-          (curZoneElmentList[tableIndex].trArr[cursorRecordData.rowIndex][cursorRecordData.colIndex + 1].merged &&
-            curZoneElmentList[tableIndex].trArr[cursorRecordData.rowIndex][cursorRecordData.colIndex + 1].merged != null))
-      ) {
+      if (curZoneElmentList[tableIndex].trArr[cursorRecordData.rowIndex].length - 1 < cursorRecordData.colIndex + 1) {
         // 禁用向右合并
         dropDownShow.data[MERG].children[mergeRight].forbidden = true
+      } else {
+        if (
+          (curZoneElmentList[tableIndex].trArr[cursorRecordData.rowIndex][cursorRecordData.colIndex + 1].col &&
+            curZoneElmentList[tableIndex].trArr[cursorRecordData.rowIndex][cursorRecordData.colIndex + 1].col != null) ||
+          (curZoneElmentList[tableIndex].trArr[cursorRecordData.rowIndex][cursorRecordData.colIndex + 1].merged &&
+            curZoneElmentList[tableIndex].trArr[cursorRecordData.rowIndex][cursorRecordData.colIndex + 1].merged != null)
+        ) {
+          // 禁用向右合并
+          dropDownShow.data[MERG].children[mergeRight].forbidden = true
+        }
       }
     }
   } else {
