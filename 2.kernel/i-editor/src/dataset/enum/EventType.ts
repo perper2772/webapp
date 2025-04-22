@@ -3,10 +3,12 @@
  * @Date: 2025-04-09 15:40:45
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-18 15:25:41
+ * @LastEditTime: 2025-04-21 14:55:36
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\enum\EventType.ts
  * @Description:
  */
+import { textAlign } from './ElementType'
+
 //  鼠标按的哪个键
 export enum MouseEventButton {
   LEFT = 0,
@@ -54,4 +56,9 @@ export enum EditType {
   LINE_THROUTH = 'lineThrough', // 删除线
   SUB = 'sub', // 下标
   SUPER = 'super', // 上标
+  LEFT = textAlign.LEFT, // 左对齐
+  RIGHT = textAlign.RIGHT, // 右对齐
+  CENTER = textAlign.CENTER, // 居中对齐
+  END = textAlign.END, // 两端对齐
+  SPACE_AROUND = textAlign.SPACE_AROUND, // 分散对齐
 }

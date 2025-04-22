@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-18 14:31:51
+ * @LastEditTime: 2025-04-22 15:07:05
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -17,6 +17,7 @@ import { ComputeRowList } from './frame/ComputeRowList'
 import { Position } from './position/Position'
 import { ComputePage } from './frame/ComputePage'
 import { ComputeMouseSelection } from './frame/ComputeMouseSelection'
+import { ComputeParagraphStartEndElement } from './frame/ComputeParagraphStartEndElement'
 
 import { DrawBody } from './draw/DrawBody'
 import { DrawHeadFooter } from './draw/DrawHeadFooter'
@@ -52,6 +53,7 @@ export default class Editor {
   private position: Position
   private computePage: ComputePage
   private computeMouseSelection: ComputeMouseSelection
+  private computeParagraphStartEndElement: ComputeParagraphStartEndElement
   private cursorRecordData: ICursorRecordData
   private cursorElement: ICursorElement
   private mouseDowanStartData: IMouseDowanStartData
@@ -102,6 +104,7 @@ export default class Editor {
     this.position = new Position(this) // 获取相关绘制的位置信息
     this.computePage = new ComputePage(this) // 计算有多少页
     this.computeMouseSelection = new ComputeMouseSelection(this) // 计算有多少页
+    this.computeParagraphStartEndElement = new ComputeParagraphStartEndElement() // 段落首尾元素
     this.cursorRecordData = {} // 鼠标光标前后的元素
     this.cursorElement = {} // 鼠标元素继承信息
     this.mouseDowanStartData = {} // 鼠标按下x，y轴的位置以及页码信息
@@ -187,6 +190,10 @@ export default class Editor {
   // 计算每行的数据
   public getComputeMouseSelection(): ComputeMouseSelection {
     return this.computeMouseSelection
+  }
+  // 计算段落首尾元素，如果是选区，是计算整个选区的
+  public getComputeParagraphStartEndElement(): ComputeParagraphStartEndElement {
+    return this.computeParagraphStartEndElement
   }
   // 计算的一些位置信息
   public getPosition(): Position {
@@ -346,7 +353,6 @@ export default class Editor {
    */
   public setEditorEditHandle(payload: any) {
     console.log('111111111111111进入到编辑器操作', payload)
-    if (!this.getSelectionELidArr().length) return
     this.getEditSetting().render(payload)
   }
 

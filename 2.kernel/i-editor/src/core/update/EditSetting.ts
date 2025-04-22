@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-18 16:16:54
+ * @LastEditTime: 2025-04-22 15:37:05
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\EditSetting.ts
  * @Description: 编辑操作设置
  */
@@ -23,14 +23,32 @@ export class EditSetting {
    * @param payload 对象
    */
   public render(payload: any) {
-    if (!payload.action || !payload.editType) return
+    let selectionELidArr: string[] = this.editor.getSelectionELidArr(),
+      editType_textAlgin =
+        !!payload.editType &&
+        (payload.editType == EditType.LEFT ||
+          payload.editType == EditType.RIGHT ||
+          payload.editType == EditType.CENTER ||
+          payload.editType == EditType.END ||
+          payload.editType == EditType.SPACE_AROUND),
+      editType_superOrSub = !!payload.editType && (payload.editType == EditType.SUB || payload.editType == EditType.SUPER),
+      isEdit: Boolean = false
+
+    // 判断是否可以进入编辑操作设置
+    if (!!editType_textAlgin) {
+      isEdit = !!editType_textAlgin
+    } else if (!!editType_superOrSub) {
+      isEdit = !!editType_superOrSub && !!selectionELidArr.length && selectionELidArr.length == 1
+    } else {
+      isEdit = !!selectionELidArr.length && (!!payload.action || !!payload.editType)
+    }
 
     console.log(77777, payload)
+    if (!isEdit) return
 
     let cursorRecordData: ICursorRecordData = this.editor.getcursorRecordData(),
       editorZone: string = this.editor.getEditorZone(),
-      selectionELidArr: string[] = this.editor.getSelectionELidArr(),
-      elementList = this.editor.getElementList()[editorZone].elementList
+      elementList: any = this.editor.getElementList()[editorZone].elementList
 
     // 设置上下标的时候， 如果选区的节点大于了1个的时候，直接返回
     if ((payload.editType == EditType.SUB || payload.editType == EditType.SUPER) && selectionELidArr.length > 1) return
@@ -39,14 +57,28 @@ export class EditSetting {
     if (!!cursorRecordData.tableId) {
       console.log('设置表格')
     } else {
-      elementList.forEach((element: IElement, index: number) => {
-        if (!!element.id && selectionELidArr.includes(element.id)) {
-          elementList[index] = {
-            ...element,
-            ...this.settingStyle({ element, style: payload }),
+      // 对齐设置
+      if (editType_textAlgin) {
+        let { paragraphStartIndex, paragraphEndIndex } = this.editor
+          .getComputeParagraphStartEndElement()
+          .render({ cursorRecordData, selectionELidArr, elementList })
+        for (let i = paragraphStartIndex; i <= paragraphEndIndex; i++) {
+          elementList[i] = {
+            ...elementList[i],
+            ...this.settingStyle({ element: elementList[i], style: payload }),
           }
         }
-      })
+      } else {
+        // 字体相关的样式
+        elementList.forEach((element: IElement, i: number) => {
+          if (!!element.id && selectionELidArr.includes(element.id)) {
+            elementList[i] = {
+              ...element,
+              ...this.settingStyle({ element, style: payload }),
+            }
+          }
+        })
+      }
     }
 
     // 开始渲染
@@ -109,6 +141,26 @@ export class EditSetting {
       case EditType.SUPER:
         newStyle.super = !element.super
         newStyle.sub = false
+        break
+      // 居左
+      case EditType.LEFT:
+        newStyle.textAlign = EditType.LEFT
+        break
+      // 居右
+      case EditType.RIGHT:
+        newStyle.textAlign = EditType.RIGHT
+        break
+      // 居中
+      case EditType.CENTER:
+        newStyle.textAlign = EditType.CENTER
+        break
+      // 两端对齐
+      case EditType.END:
+        newStyle.textAlign = EditType.END
+        break
+      // 分散对齐
+      case EditType.SPACE_AROUND:
+        newStyle.textAlign = EditType.SPACE_AROUND
         break
     }
 

@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:03:28
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-18 15:25:18
+ * @LastEditTime: 2025-04-21 14:57:31
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\editorToolBarJson.ts
  * @Description:
  */
@@ -261,27 +261,32 @@ const edit: IEditorToolBar[] = [
     label: '居左',
     icon: IconClass.JUSTIFY_LEFT,
     action: ActionType.EDIT,
+    editType: EditType.LEFT,
   },
   {
     label: '居中',
     icon: IconClass.JUSTIFY_CENTER,
     action: ActionType.EDIT,
+    editType: EditType.CENTER,
   },
   {
     label: '居右',
     icon: IconClass.JUSTIFY_RIGHT,
     action: ActionType.EDIT,
+    editType: EditType.RIGHT,
   },
   {
     label: '两端对齐',
     icon: IconClass.JUSTIFY_END,
     action: ActionType.EDIT,
+    editType: EditType.END,
   },
   {
     label: '分散对齐',
     icon: IconClass.JUSTIFY_SPACE_AROUND,
     isRightPartLine: true,
     action: ActionType.EDIT,
+    editType: EditType.SPACE_AROUND,
   },
   {
     label: '首行缩进',
