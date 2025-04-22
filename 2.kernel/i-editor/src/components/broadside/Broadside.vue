@@ -2,12 +2,12 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-13 15:40:25
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-08 16:43:58
+ * @LastEditTime: 2025-04-22 10:32:58
  * @FilePath: \webapp\2.kernel\i-editor\src\components\broadside\broadside.vue
  * @Description: 侧边编辑栏
 -->
 <template>
-  <div class="Broadside" v-if="props.sideConfig.modelValue">
+  <div class="Broadside" v-if="props.sideConfig.modelValue" @mouseenter="DropDownMouseenter()">
     <el-form :model="props.sideConfig.data" label-width="auto" style="max-width: 600px">
       <h3 class="tetleStyle">基础配置</h3>
       <el-form-item label="公共标识" v-if="props.sideConfig.data.code !== undefined">
@@ -213,6 +213,10 @@
       type: Object as () => IsideConfigForm,
       default: {},
     },
+    inst: {
+      type: Object as () => any,
+      default: {},
+    },
   })
   const treeSelectCode = ref<any>(null)
   const state = reactive({
@@ -286,6 +290,10 @@
     if (isCodeValid()) {
       state.special.code = props.sideConfig.data.code
     }
+  }
+  // 鼠标移入事件
+  const DropDownMouseenter = () => {
+    props.inst.getCanvasEvent().removeEvent()
   }
   const codeChange = (value: string) => {
     if (value) {

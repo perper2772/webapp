@@ -217,7 +217,10 @@ export default class Editor {
   public getPageNo(): number {
     return this.pageNo
   }
-
+  // canvas画布事件
+  public getCanvasEvent() {
+    return this.canvasEvent
+  }
   //绘制坐标更新
   public getDrawCoordX(drawCoordX: number, clientHeight: number) {
     const size: Size = this.getSize(),

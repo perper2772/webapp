@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 10:01:51
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-09 10:00:12
+ * @LastEditTime: 2025-04-22 10:35:17
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\CanvasEvent.ts
  * @Description: Canvas画布事件监听器
  */
@@ -183,6 +183,8 @@ export class CanvasEvent {
   public mouseleave(evt: MouseEvent) {
     // 如果正在输入拼音，忽略mouseleave
     // 获取鼠标相对于页面的坐标
+    console.log(evt)
+
     const { clientX, clientY } = evt
     // 获取目标元素的位置和尺寸
     const rect = this.pageContainer.getBoundingClientRect()
@@ -190,8 +192,11 @@ export class CanvasEvent {
     if (clientX >= rect.left && clientX <= rect.right && clientY >= rect.top && clientY <= rect.bottom) {
       return // 忽略事件
     }
-    this.editor.getKeydown().removeEvent()
+    this.removeEvent()
     mouseleave(evt, this)
+  }
+  public removeEvent() {
+    this.editor.getKeydown().removeEvent()
   }
 
   public input(data: string) {

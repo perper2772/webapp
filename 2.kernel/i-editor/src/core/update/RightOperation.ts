@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-04-09 11:20:59
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-21 10:40:49
+ * @LastEditTime: 2025-04-21 16:16:46
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\rightClickOperation.ts
  * @Description: 右键操作
  */
@@ -33,7 +33,12 @@ export class RightOperation {
     } else if (item.value == TableInsertion.INSERT_RIGHT_COL || item.value == TableInsertion.INSERT_RIGHT_MORE_COL) {
       // 右方插N列
       this.tableInsertion({ direction: 'right', quantity: item.num ? item.num : 1, rowcol: 'col' })
-    } else if (item.value == FormMerging.TABLE_MERGE_CELL || item.value == FormMerging.TABLE_CANCEL_MERGE_CELL) {
+    } else if (
+      item.value == FormMerging.TABLE_MERGE_CELL ||
+      item.value == FormMerging.TABLE_CANCEL_MERGE_CELL ||
+      item.value == FormMerging.MERGE_Right ||
+      item.value == FormMerging.MERGE_BOTTOM
+    ) {
       // 合并单元格
       this.tableMerging(item)
     }
@@ -271,7 +276,6 @@ export class RightOperation {
     // startEl
     if (payload.value == FormMerging.TABLE_MERGE_CELL) {
       // 合并单元格
-      //循环表格
       for (let a = 0; a < elementTable.trArr.length; a++) {
         for (let b = 0; b < elementTable.trArr[a].length; b++) {
           if (a == tableSelection.startEl.rowIndex && b == tableSelection.startEl.colIndex) {
@@ -305,6 +309,52 @@ export class RightOperation {
             b <= cursorRecordData.colIndex + col - 1
           ) {
             elementTable.trArr[a][b].merged = null
+          }
+        }
+      }
+    } else if (payload.value == FormMerging.MERGE_Right) {
+      // 向右合并
+      for (let a = 0; a < elementTable.trArr.length; a++) {
+        for (let b = 0; b < elementTable.trArr[a].length; b++) {
+          if (a == cursorRecordData.rowIndex && b == cursorRecordData.colIndex) {
+            elementTable.trArr[a][b].col = 2
+            elementTable.trArr[a][b].row = elementTable.trArr[a][b].row ? elementTable.trArr[a][b].row : 1
+          } else if (
+            a >= Number(cursorRecordData.rowIndex) &&
+            a <=
+              cursorRecordData.rowIndex +
+                elementTable.trArr[Number(cursorRecordData.rowIndex!)][Number(cursorRecordData.colIndex)].row -
+                1 &&
+            b >= Number(cursorRecordData.colIndex) &&
+            b <=
+              cursorRecordData.colIndex +
+                elementTable.trArr[Number(cursorRecordData.rowIndex!)][Number(cursorRecordData.colIndex)].col -
+                1
+          ) {
+            elementTable.trArr[a][b].merged = `${cursorRecordData.rowIndex},${cursorRecordData.colIndex}`
+          }
+        }
+      }
+    } else if (payload.value == FormMerging.MERGE_BOTTOM) {
+      // 向下合并
+      for (let a = 0; a < elementTable.trArr.length; a++) {
+        for (let b = 0; b < elementTable.trArr[a].length; b++) {
+          if (a == cursorRecordData.rowIndex && b == cursorRecordData.colIndex) {
+            elementTable.trArr[a][b].col = elementTable.trArr[a][b].col ? elementTable.trArr[a][b].col : 1
+            elementTable.trArr[a][b].row = 2
+          } else if (
+            a >= Number(cursorRecordData.rowIndex) &&
+            a <=
+              cursorRecordData.rowIndex +
+                elementTable.trArr[Number(cursorRecordData.rowIndex!)][Number(cursorRecordData.colIndex)].row -
+                1 &&
+            b >= Number(cursorRecordData.colIndex) &&
+            b <=
+              cursorRecordData.colIndex +
+                elementTable.trArr[Number(cursorRecordData.rowIndex!)][Number(cursorRecordData.colIndex)].col -
+                1
+          ) {
+            elementTable.trArr[a][b].merged = `${cursorRecordData.rowIndex},${cursorRecordData.colIndex}`
           }
         }
       }
