@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-21 13:51:12
+ * @LastEditors: actor
+ * @LastEditTime: 2025-04-21 16:25:44
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -143,7 +143,7 @@ export class ComputeRowList {
     rowList.push({
       width: 0, // 行的宽度
       height: 0, // 行的高度（高度以当前行最大文本信息测量的高度为准）
-      ascent: 0, // 上升的值v
+      ascent: 0, // 上升的值
       elementList: [], // 行对应的文本信息
       elementLists: [], // 渲染行对应的文本信息
     })
@@ -297,10 +297,10 @@ export class ComputeRowList {
           curRow.height = Math.max(curRow.height!, curElementHeight)
           curRow.ascent = Math.max(curRow.ascent!, element.metrics!.ascent!)
 
-          // // 设置文本居中
-          // if (element.textAlign) {
-          //   curRow.textAlign = element.textAlign
-          // }
+          // 设置文本排列的方式
+          if (element.textAlign) {
+            curRow.textAlign = element.textAlign
+          }
         }
       }
     }
