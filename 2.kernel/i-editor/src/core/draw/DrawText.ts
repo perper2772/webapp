@@ -3,12 +3,14 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-18 16:13:18
+ * @LastEditTime: 2025-04-22 16:54:39
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawText.ts
  * @Description: 绘制文字信息
  */
 import Editor from '../Editor'
 import { CONTROL_SYMBOL, WRAP } from '../../dataset/constant/Common'
+import { textAlign } from '../../dataset/enum/ElementType'
+import { IElement } from '../../interface/IElementList'
 
 export class DrawText {
   private editor: Editor
@@ -35,6 +37,39 @@ export class DrawText {
     let { ctx, renderWidth, renderHeight, item, rowList, index, lineSkew = false } = flag,
       { defaultFontColor } = this.editor.getSize().getScaleEditorOption()
     // selectionELidArr: string[] = this.editor.getSelectionELidArr()
+
+    // 针对对齐方式设置每个元素绘制的点（居左可以忽略）
+    if (rowList.hasOwnProperty('textAlign')) {
+      switch (rowList.textAlign) {
+        case textAlign.CENTER:
+          renderWidth += rowList.surplusWidth / 2
+          break
+        case textAlign.RIGHT:
+          renderWidth += rowList.surplusWidth
+          break
+        case textAlign.END:
+          if (rowList.surplusWidth <= rowList.height && item.id != rowList.elementList[0].id) {
+            let i: number = rowList.elementList.findIndex((element: IElement) => element.id === item.id),
+              itemAddWidth: number = (rowList.surplusWidth / (rowList.elementList.length - 2)) * i
+            renderWidth += itemAddWidth
+          }
+          break
+        case textAlign.SPACE_AROUND:
+          if (item.id != rowList.elementList[0].id) {
+            let i: number = rowList.elementList.findIndex((element: IElement) => element.id === item.id),
+              itemAddWidth: number = (rowList.surplusWidth / (rowList.elementList.length - 2)) * i
+            renderWidth += itemAddWidth
+          }
+          break
+      }
+    } else {
+      // 默认的时候以两端对齐的方式
+      if (rowList.surplusWidth <= rowList.height && item.id != rowList.elementList[0].id) {
+        let i: number = rowList.elementList.findIndex((element: IElement) => element.id === item.id),
+          itemAddWidth: number = (rowList.surplusWidth / (rowList.elementList.length - 2)) * i
+        renderWidth += itemAddWidth
+      }
+    }
 
     ctx.save()
     // 渲染背景色 和 控件标记背景色

@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-04-21 16:27:52
+ * @LastEditTime: 2025-04-22 17:27:27
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -267,11 +267,13 @@ const elementList = {
       textAlign: 'left',
     },
     { value: '\n' },
+    { value: '\n' },
     {
       value:
         '中中中中中中文字测试中马同为亚太重要发展中国家、新兴市场经济体代表和全球南方重要参与者，两国都致力于维护亚洲家园的和平发展3',
       textAlign: 'center',
     },
+    { value: '\n' },
     { value: '\n' },
     {
       value:
@@ -279,17 +281,21 @@ const elementList = {
       textAlign: 'right',
     },
     { value: '\n' },
+    { value: '\n' },
     {
       value:
-        '两端对齐两端对齐两端对齐两端对齐两端对齐文字测试中马同为亚太重要发展中国家、新兴市场经济体代表和全球南方重要参与者，两国都致力于维护亚洲家园的和平发展5',
+        '两端对齐两端对齐两端对齐两端对齐两端对齐文字测试中马同为亚太重要发展中国家、新兴市场经济体代表和全球济体代表和全球南方重要参与者，两国都致力于维护亚洲家园的和平发展5',
       textAlign: 'end',
+      fontSize: 20,
     },
+    { value: '\n' },
     { value: '\n' },
     {
       value:
         '分散对齐分散对齐分散对齐文字测试中马同为亚太重要发展中国家、新兴市场经济体代表和全球南方重要参与者，两国都致力于维护亚洲家园的和平发展6',
       textAlign: 'spaceAround',
     },
+    { value: '\n' },
     { value: '\n' },
     {
       type: 'table',
