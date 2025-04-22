@@ -146,6 +146,7 @@
     state.moduleLoading = true
     let params = {
       ...state.menuForm,
+      extensionFields: JSON.stringify(state.menuForm.extensionFields || {}),
     }
     if (!params.menuPid) params.menuPid = 0
     _this.$http
