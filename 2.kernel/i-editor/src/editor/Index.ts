@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-14 17:36:56
+ * @LastEditTime: 2025-04-22 10:48:45
  * @FilePath: \webapp\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -49,20 +49,25 @@ const setJsonToElment = (tmplData: any): any => {
               if (!!obj && !!Object.keys(obj).length && !!obj.value) {
                 // 小括号赋值
                 if (element.controlType == 1) {
-                  element.value = '{' + obj.value[0] + '}'
+                  let val: string = !!obj.value[0] ? obj.value[0] : ''
+                  element.value = '{' + val + '}'
                 }
+
                 // 大括号赋值
                 if (element.controlType == 2) {
                   bracketCondeIndex++
                   bracketCode = obj.key
+
+                  let val: string = !!obj.value[bracketCondeIndex] ? obj.value[bracketCondeIndex] : ''
+
                   if (bracketCondeIndex == 0) {
-                    element.value = '[' + obj.value[bracketCondeIndex]
+                    element.value = '[' + val
                   } else if (bracketCondeIndex == obj.value.length - 1) {
-                    element.value = obj.value[bracketCondeIndex] + ']'
+                    element.value = val + ']'
                     bracketCondeIndex = -1
                     bracketCode = ''
                   } else {
-                    element.value = obj.value[bracketCondeIndex]
+                    element.value = val
                   }
                 }
               }
