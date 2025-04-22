@@ -34,14 +34,13 @@ export const formationRoute = (item: any, query = {}) => {
 
   if (item.extensionFields) {
     try {
-      const urlParamsStr = '?' + JSON.parse(item.extensionFields).urlParams
+      const urlParamsStr = JSON.parse(item.extensionFields).urlParams
       if (urlParamsStr?.includes('?')) {
         queryParams = generateQuery(urlParamsStr)
       }
     } catch (err) {
       console.warn('extensionFields 解析失败', err)
     }
-    console.log(JSON.parse(item.extensionFields), JSON.parse(item.extensionFields).urlParams, 'item.extensionFields')
   }
 
   // 当有 pathId 时， 为路由url传参， 不需要 加入到 query,页面获取路由参数即可
