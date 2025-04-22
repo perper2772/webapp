@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-14 14:45:35
+ * @LastEditTime: 2025-04-22 17:26:32
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\enum\ElementType.ts
  * @Description: 绘制canvas节点的类型
  */
@@ -97,6 +97,7 @@ export enum TableInsertion {
   INSERT_RIGHT_MORE_COL = 'inserRightMoreCol', // 表格右侧插入多列
 }
 export enum FormMerging {
+  MERG = 'merge', // 合并
   MERGE_BOTTOM = 'mergeBottom', // 表格向下合并
   MERGE_Right = 'mergeRight', // 表格向右合并
   TABLE_MERGE_CELL = 'tableMergeCell', // 表格合并单元格

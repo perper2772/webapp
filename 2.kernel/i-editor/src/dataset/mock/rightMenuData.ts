@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-04-09 17:26:03
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-15 10:31:16
+ * @LastEditTime: 2025-04-22 17:26:48
  * @FilePath: \editor\2.kernel\i-editor\src\dataset\mock\rightMenuData.ts
  * @Description: 右键菜单数据
  */
@@ -69,6 +69,7 @@ export const unselectedTable: IEditorToolBar[] = [
   {
     label: '合并',
     icon: IconClass.TABLE_MERGE_CELL,
+    value: FormMerging.MERG,
     forbidden: false,
     children: [
       { label: '合并单元格', icon: IconClass.TABLE_MERGE_CELL, value: FormMerging.TABLE_MERGE_CELL, forbidden: false },

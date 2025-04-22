@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-04-09 11:20:59
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-21 16:16:46
+ * @LastEditTime: 2025-04-22 13:56:33
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\rightClickOperation.ts
  * @Description: 右键操作
  */
@@ -269,11 +269,6 @@ export class RightOperation {
     }
     let elementTable: IElement = elementArr[tableInsertion] // 当前表格数据
 
-    //   endEl: {
-    //     "colIndex": 3,
-    //     "rowIndex": 1
-    // }
-    // startEl
     if (payload.value == FormMerging.TABLE_MERGE_CELL) {
       // 合并单元格
       for (let a = 0; a < elementTable.trArr.length; a++) {

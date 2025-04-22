@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-18 15:06:03
+ * @LastEditTime: 2025-04-22 15:18:21
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeMouseSelection.ts
  * @Description: 计算鼠标选区的内容
  */
@@ -71,7 +71,7 @@ export class ComputeMouseSelection {
           startEl: { colIndex: 0, rowIndex: 0 },
           endEl: { colIndex: 0, rowIndex: 0 },
         }
-        console.log(2222222222, curMousePosition)
+
         let elementTable = curZoneElmentList[tableIndex].trArr[curMousePosition.rowIndex!][curMousePosition.colIndex!]
         if (elementTable.col && elementTable.row) {
           curMousePosition.colIndex = Number(curMousePosition.colIndex!) + Number(elementTable.col) - 1
@@ -93,6 +93,47 @@ export class ComputeMouseSelection {
         } else {
           tableSelection.startEl.colIndex! = Number(cursorRecordData.colIndex!)
           tableSelection.endEl.colIndex! = Number(curMousePosition.colIndex!)
+        }
+        for (let a = 0; a < curZoneElmentList[tableIndex].trArr.length; a++) {
+          for (let b = 0; b < curZoneElmentList[tableIndex].trArr[a].length; b++) {
+            if (
+              a >= tableSelection.startEl.rowIndex &&
+              a <= tableSelection.endEl.rowIndex &&
+              b >= tableSelection.startEl.colIndex &&
+              b <= tableSelection.endEl.colIndex
+            ) {
+              if (curZoneElmentList[tableIndex].trArr[a][b].col) {
+                tableSelection.endEl.rowIndex =
+                  tableSelection.endEl.rowIndex > a + curZoneElmentList[tableIndex].trArr[a][b].row - 1
+                    ? tableSelection.endEl.rowIndex
+                    : a + curZoneElmentList[tableIndex].trArr[a][b].row - 1
+                tableSelection.endEl.colIndex =
+                  tableSelection.endEl.colIndex > b + curZoneElmentList[tableIndex].trArr[a][b].col - 1
+                    ? tableSelection.endEl.colIndex
+                    : b + curZoneElmentList[tableIndex].trArr[a][b].col - 1
+              } else if (curZoneElmentList[tableIndex].trArr[a][b].merged) {
+                let coordinates = curZoneElmentList[tableIndex].trArr[a][b].merged.split(',')
+                tableSelection.startEl.rowIndex =
+                  Number(coordinates[0]) < tableSelection.startEl.rowIndex
+                    ? Number(coordinates[0])
+                    : tableSelection.startEl.rowIndex
+                tableSelection.startEl.colIndex =
+                  Number(coordinates[1]) < tableSelection.startEl.colIndex
+                    ? Number(coordinates[1])
+                    : tableSelection.startEl.colIndex
+                tableSelection.endEl.rowIndex =
+                  Number(coordinates[0]) + curZoneElmentList[tableIndex].trArr[coordinates[0]][coordinates[1]].row - 1 >
+                  tableSelection.endEl.rowIndex
+                    ? Number(coordinates[0]) + curZoneElmentList[tableIndex].trArr[coordinates[0]][coordinates[1]].row - 1
+                    : tableSelection.endEl.rowIndex
+                tableSelection.endEl.colIndex =
+                  Number(coordinates[1]) + curZoneElmentList[tableIndex].trArr[coordinates[0]][coordinates[1]].col - 1 >
+                  tableSelection.endEl.colIndex
+                    ? Number(coordinates[1]) + curZoneElmentList[tableIndex].trArr[coordinates[0]][coordinates[1]].col - 1
+                    : tableSelection.endEl.colIndex
+              }
+            }
+          }
         }
         this.editor.setTableSelection(tableSelection)
         // 开始渲染
