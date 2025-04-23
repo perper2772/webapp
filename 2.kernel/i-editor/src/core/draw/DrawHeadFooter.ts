@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-14 10:43:30
+ * @LastEditTime: 2025-04-23 14:51:31
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawHeadFooter.ts
  * @Description: 绘制页眉和页脚
  */
@@ -11,6 +11,7 @@ import Editor from '../Editor'
 import { Draw } from './Draw'
 import { MarginLine } from '../frame/MarginLine'
 import { PageNumber } from '../frame/PageNumber'
+import { DrawHeadFooterSubline } from './DrawHeadFooterSubline'
 import { IElementList, IRowList } from '../../interface/IElementList'
 
 export class DrawHeadFooter {
@@ -18,12 +19,14 @@ export class DrawHeadFooter {
   private draw: Draw
   private marginLine: MarginLine
   private pageNumber: PageNumber
+  private drawHeadFooterSubline: DrawHeadFooterSubline
 
   constructor(editor: Editor) {
     ;(this.editor = editor), // 编辑器
       (this.draw = new Draw(this.editor)), // 绘制元素
-      (this.marginLine = new MarginLine(this.editor)), // 绘制文字信息
-      (this.pageNumber = new PageNumber(this.editor)) // 绘制文字信息
+      (this.marginLine = new MarginLine(this.editor)), // 绘制边界辅助线
+      (this.pageNumber = new PageNumber(this.editor)), // 绘制页码
+      (this.drawHeadFooterSubline = new DrawHeadFooterSubline(this.editor)) // 绘制页眉和页脚的辅助线
   }
 
   /**
@@ -79,5 +82,8 @@ export class DrawHeadFooter {
 
     // 绘制页码
     this.pageNumber.setPageNumber(ctx, page)
+
+    // 绘制页眉页脚的辅助线
+    this.drawHeadFooterSubline.render(ctx)
   }
 }
