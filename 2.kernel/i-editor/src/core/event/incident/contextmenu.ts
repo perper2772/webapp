@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-19 16:44:43
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-22 18:08:50
+ * @LastEditTime: 2025-04-23 15:05:29
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\contextmenu.ts
  * @Description: 右键点击事件
  */
@@ -11,6 +11,7 @@ import { CanvasEvent } from '../CanvasEvent'
 import { alterDropDownBoxs } from '../../../core/module/popup'
 import { general, unselectedTable } from '../../../dataset/mock/rightMenuData'
 import { IElementList } from '../../../interface/IElementList'
+import { EventType } from '../../../dataset/enum/EventType'
 import { IconClass } from '../../../dataset/enum/IconClass'
 import { IEditorToolBar } from '../../../interface/IToolBar'
 import {
@@ -29,13 +30,42 @@ import {
  */
 export function contextmenu(evt: MouseEvent, host: CanvasEvent) {
   let editor: any = (host as any).editor,
-    cursorRecordData = editor.getcursorRecordData(),
+    container: HTMLDivElement = editor.getContainerParentNode(),
+    editorCursor: any = container.querySelector('.editor-cursor'),
+    loc: any = editor.getPosition().toCanvas(evt, evt.target as HTMLCanvasElement),
+    curLoc: any,
+    page: number = Number((evt.target as HTMLCanvasElement).getAttribute('page') as string),
+    cursorRecordData: any,
     dropDownShow: any = { modelValue: true, mousePosition: evt, data: [] },
     generals: IEditorToolBar = JSON.parse(JSON.stringify(general)), // 默认通用菜单
     unselectedTables: IEditorToolBar = JSON.parse(JSON.stringify(unselectedTable)), // 表格菜单
     elementList: IElementList = editor.getElementList(), // 获取所有元素的集合
     zone: string = editor.getEditorZone(), // 获取当前编辑区域
     curZoneElmentList = elementList[zone].elementList // 获取当前编辑区域所有元素的集合
+
+  // 设置鼠标按下x，y轴的位置以及页码信息
+  editor.setMouseDowanStartData({ loc, page })
+  // 设置页码
+  editor.setPageNo(page)
+
+  // 获取当前页码的鼠标的位置
+  curLoc = editor.getCursor().getCursorPosition({ x: loc.x, y: loc.y, evtType: EventType.CONTEXTMENU })
+
+  if (!!editorCursor && !!curLoc && Object.keys(curLoc).length > 0) {
+    editorCursor.style.display = 'block'
+    editorCursor.style.top = curLoc.y + 'px'
+    editorCursor.style.left = curLoc.x + 'px'
+    editorCursor.style.height = curLoc.h + 'px'
+
+    // 通过textarea输入框来聚焦
+    setTimeout(() => {
+      editor.getCursor().getTextareaFocus(curLoc.x, curLoc.y, curLoc.h)
+    })
+  } else {
+    editorCursor.style.display = 'none'
+  }
+  cursorRecordData = editor.getcursorRecordData()
+  //右键菜单数据设置
   if (cursorRecordData.tableId) {
     let tableIndex = curZoneElmentList.findIndex((item: any) => item.id == cursorRecordData.tableId)
 

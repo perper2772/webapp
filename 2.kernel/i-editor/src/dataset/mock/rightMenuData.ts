@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-04-09 17:26:03
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-22 17:26:48
+ * @LastEditTime: 2025-04-23 09:49:56
  * @FilePath: \editor\2.kernel\i-editor\src\dataset\mock\rightMenuData.ts
  * @Description: 右键菜单数据
  */
@@ -107,6 +107,7 @@ export const unselectedTable: IEditorToolBar[] = [
     label: '插入线条',
     icon: IconClass.TABLE_FORWARD_SLASH_LINE,
     forbidden: false,
+    value: TableLine.TABLE_INSIDE_LINE,
     children: [
       { label: '正斜线', icon: IconClass.TABLE_FORWARD_SLASH_LINE, value: TableLine.TABLE_FORWARD_SLASH_LINE, forbidden: false },
       { label: '反斜线', icon: IconClass.TABLE_BACK_SLASH_LINE, value: TableLine.TABLE_BACK_SLASH_LINE, forbidden: false },

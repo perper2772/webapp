@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-07 16:16:45
+ * @LastEditTime: 2025-04-23 14:31:49
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -84,7 +84,12 @@ export class Cursor {
       /**
        *  鼠标按下, 点击，双击等根据具体元素定位光标
        */
-      if (evtType == EventType.MOUSE_DOWN || evtType == EventType.CLICK || evtType == EventType.DB_CLICK) {
+      if (
+        evtType == EventType.MOUSE_DOWN ||
+        evtType == EventType.CLICK ||
+        evtType == EventType.DB_CLICK ||
+        evtType == EventType.CONTEXTMENU
+      ) {
         //获取点击的本页数据
         /*   for (let rowI: number = 0; rowI < rowList.length; rowI++) {
             let element: IRowList = rowList[rowI]

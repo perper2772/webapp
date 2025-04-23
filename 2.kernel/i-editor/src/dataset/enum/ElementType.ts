@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-22 17:26:32
+ * @LastEditTime: 2025-04-23 09:49:00
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\enum\ElementType.ts
  * @Description: 绘制canvas节点的类型
  */
@@ -116,6 +116,7 @@ export enum TableBorders {
 }
 
 export enum TableLine {
+  TABLE_INSIDE_LINE = 'tableInside', // 表格内线
   TABLE_FORWARD_SLASH_LINE = 'tableForwardSlashLine', // 表格正斜线
   TABLE_BACK_SLASH_LINE = 'tableBackslashLine', // 表格反斜线
   TABLE_MIDDLE_FORWARD_SLASH_LINE = 'tableMiddleForwardSlashLine', // 表格正中斜线

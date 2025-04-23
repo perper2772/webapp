@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-04-09 11:20:59
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-22 13:56:33
+ * @LastEditTime: 2025-04-23 14:19:42
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\rightClickOperation.ts
  * @Description: 右键操作
  */
@@ -41,6 +41,18 @@ export class RightOperation {
     ) {
       // 合并单元格
       this.tableMerging(item)
+    } else if (
+      item.value == TableLine.TABLE_FORWARD_SLASH_LINE ||
+      item.value == TableLine.TABLE_BACK_SLASH_LINE ||
+      item.value == TableLine.TABLE_MIDDLE_FORWARD_SLASH_LINE ||
+      item.value == TableLine.TABLE_MIDDLE_BACKSLASH_LINE ||
+      item.value == TableLine.TOP_LEFT_DOUBLE_LINE ||
+      item.value == TableLine.TOP_RIGHT_DOUBLE_LINE ||
+      item.value == TableLine.BOTTOM_LEFT_DOUBLE_LINE ||
+      item.value == TableLine.BOTTOM_RIGHT_DOUBLE_LINE
+    ) {
+      // 表格插入线
+      this.tableLineDeal(item)
     }
   }
   // 表格插入行、列
@@ -354,9 +366,28 @@ export class RightOperation {
         }
       }
     }
-    console.log('当前表格数据', elementTable)
     editor.setPageNo(elementTable.DrawHeight[0].startCurrentPage) // 设置开始渲染的页码
     // // 开始渲染
+    editor.render({
+      isSetCursor: true,
+      isComputeElment: false,
+      isComputeRowAndPage: true,
+      evtType: EventType.INSERT_ELMENT,
+    })
+  }
+  public tableLineDeal(lpayload: any) {
+    let editor: Editor = this.editor, // 编辑器实例
+      // tableSelection = this.editor.getTableSelection(), // 表格选区数据
+      cursorRecordData: ICursorRecordData = editor.getcursorRecordData(), // 获取光标记录数据
+      elementList: IElementList = editor.getElementList(), // 所有canvas编辑器的配置项
+      editorZone: string = editor.getEditorZone(), // 当前可操作编辑的区域
+      elementArr: IElement[] = elementList[editorZone].elementList!, // 页眉、正文、页尾区域数据
+      tableInsertion: number = 0
+    if (cursorRecordData.tableId) {
+      tableInsertion = elementArr.findIndex((item) => item.id === cursorRecordData.tableId)
+    }
+    //设置当前单元格特殊线样式
+    elementArr[tableInsertion].trArr[cursorRecordData.rowIndex!][cursorRecordData.colIndex!].specialLine = lpayload.value
     editor.render({
       isSetCursor: true,
       isComputeElment: false,

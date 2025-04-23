@@ -1,6 +1,14 @@
 import Editor from '../Editor'
 import { ElementType } from '../../dataset/enum/ElementType'
 import { DrawSelection } from './DrawSelection'
+import {
+  RightClickOperation,
+  TableInsertion,
+  FormMerging,
+  TableBorders,
+  TableLine,
+  TableDeletion,
+} from '../../dataset/enum/ElementType'
 
 export class TableDraw {
   private editor: Editor
@@ -342,21 +350,47 @@ export class TableDraw {
     this.drawSingleLine(ctx, startX, startY, startX, endY)
     // 绘制竖线 右线
     this.drawSingleLine(ctx, endX, startY, endX, endY)
+
+    if (!specialLine) return
     // 绘制特殊线
-    if (specialLine === 'bias') {
+    if (specialLine === TableLine.TABLE_FORWARD_SLASH_LINE) {
       // 绘制斜线
-      this.drawSingleLine(ctx, startX, startY, endX, endY)
-    } else if (specialLine === 'bias_reverse') {
-      // 绘制反斜线
       this.drawSingleLine(ctx, startX, endY, endX, startY)
-    } else if (specialLine === 'vertical') {
-      // 绘制竖线
-      let middleX: number = (endX - startX) / 3 //单元格X轴中间点
-      this.drawSingleLine(ctx, startX + middleX, startY, endX - middleX, endY)
-    } else if (specialLine === 'horizontal') {
-      // 绘制横线
-      let middleY: number = (endY - startY) / 3 //单元格Y轴中间点
+    } else if (specialLine === TableLine.TABLE_BACK_SLASH_LINE) {
+      // 绘制反斜线
+      this.drawSingleLine(ctx, startX, startY, endX, endY)
+    } else if (specialLine === TableLine.TABLE_MIDDLE_FORWARD_SLASH_LINE) {
+      // 绘制正中斜线
+      let middleY: number = (endY - startY) / 3
+      this.drawSingleLine(ctx, startX, startY + middleY * 2, endX, endY - middleY * 2)
+    } else if (specialLine === TableLine.TABLE_MIDDLE_BACKSLASH_LINE) {
+      // 绘制反中斜线
+      let middleY: number = (endY - startY) / 3
       this.drawSingleLine(ctx, startX, startY + middleY, endX, endY - middleY)
+    } else if (specialLine === TableLine.TOP_LEFT_DOUBLE_LINE) {
+      // 左上双斜线
+      let middleY: number = (endY - startY) / 2 //单元格Y轴中间点
+      let middleX: number = (endX - startX) / 2 //单元格X轴中间点
+      this.drawSingleLine(ctx, startX, startY, endX, endY - middleY)
+      this.drawSingleLine(ctx, startX, startY, endX - middleX, endY)
+    } else if (specialLine === TableLine.BOTTOM_LEFT_DOUBLE_LINE) {
+      // 左下双斜线
+      let middleY: number = (endY - startY) / 2 //单元格Y轴中间点
+      let middleX: number = (endX - startX) / 2
+      this.drawSingleLine(ctx, startX, endY, endX - middleX, startY)
+      this.drawSingleLine(ctx, startX, endY, endX, endY - middleY)
+    } else if (specialLine === TableLine.TOP_RIGHT_DOUBLE_LINE) {
+      // 右上双斜线
+      let middleY: number = (endY - startY) / 2 //单元格Y轴中间点
+      let middleX: number = (endX - startX) / 2
+      this.drawSingleLine(ctx, endX, startY, startX, endY - middleY)
+      this.drawSingleLine(ctx, endX, startY, endX - middleX, endY)
+    } else if (specialLine === TableLine.BOTTOM_RIGHT_DOUBLE_LINE) {
+      // 右下双斜线
+      let middleY: number = (endY - startY) / 2 //单元格Y轴中间点
+      let middleX: number = (endX - startX) / 2
+      this.drawSingleLine(ctx, endX, endY, endX - middleX, startY)
+      this.drawSingleLine(ctx, endX, endY, startX, endY - middleY)
     }
   }
   /**
