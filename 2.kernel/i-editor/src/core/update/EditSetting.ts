@@ -3,10 +3,11 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-22 15:37:05
+ * @LastEditTime: 2025-04-23 10:32:09
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\EditSetting.ts
  * @Description: 编辑操作设置
  */
+import { WRAP } from '../../dataset/constant/Common'
 import { EditType } from '../../dataset/enum/EventType'
 import { ICursorRecordData } from '../../interface/IEditor'
 import { IElement } from '../../interface/IElementList'
@@ -60,9 +61,15 @@ export class EditSetting {
       // 对齐设置
       if (editType_textAlgin) {
         let { paragraphStartIndex, paragraphEndIndex } = this.editor
-          .getComputeParagraphStartEndElement()
-          .render({ cursorRecordData, selectionELidArr, elementList })
-        for (let i = paragraphStartIndex; i <= paragraphEndIndex; i++) {
+            .getComputeParagraphStartEndElement()
+            .render({ cursorRecordData, selectionELidArr, elementList }),
+          paragraphEndElment: IElement = elementList[paragraphEndIndex + 1],
+          endIndex = paragraphEndIndex
+
+        if (!!paragraphEndElment.value && paragraphEndElment.value == WRAP) {
+          endIndex = paragraphEndIndex + 1
+        }
+        for (let i = paragraphStartIndex; i <= endIndex; i++) {
           elementList[i] = {
             ...elementList[i],
             ...this.settingStyle({ element: elementList[i], style: payload }),
