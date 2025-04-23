@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-23 14:53:41
+ * @LastEditTime: 2025-04-23 16:29:25
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawHeadFooterSubline.ts
  * @Description: 绘制页眉和页脚的辅助线
  */
@@ -77,7 +77,7 @@ export class DrawHeadFooterSubline {
 
   public drawSupportingText(ctx: CanvasRenderingContext2D, x: number, y: number, zone: string) {
     let value: string = zone == EditorZone.HEADER ? '页眉' : '页脚',
-      textInfo = this.editor.getComputeElment().render({ value, fontSize: 14 }),
+      textInfo = this.editor.getComputeElment().render({ value, fontSize: 13 }),
       w: number = textInfo.metrics!.width! + textInfo.metrics!.ascent!,
       h: number = textInfo.metrics!.height! + textInfo.metrics!.ascent! / 2,
       fr_y: number = y - h,
@@ -92,10 +92,10 @@ export class DrawHeadFooterSubline {
     ctx.save()
     // 渲染背景色
     ctx.beginPath()
-    ctx.fillStyle = '#333'
-    ctx.fillRect(x, fr_y, w, h)
+    ctx.fillStyle = '#aeaeae'
+    ctx.fillRect(x + 2, fr_y, w, h)
     ctx.font = textInfo.style!
     ctx.fillStyle = '#fff'
-    ctx.fillText(value, ft_x, ft_y)
+    ctx.fillText(value, ft_x + 2, ft_y)
   }
 }
