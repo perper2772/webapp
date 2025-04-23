@@ -49,14 +49,22 @@ export class DrawTextControl {
         case textAlign.END:
           if (rowList.surplusWidth <= rowList.height && item.id != rowList.elementList[0].id) {
             let i: number = rowList.elementList.findIndex((element: IElement) => element.id === item.id),
-              itemAddWidth: number = (rowList.surplusWidth / (rowList.elementList.length - 2)) * i
+              diffNum: number = rowList.surplusWidth / (rowList.elementList.length - 2),
+              itemAddWidth: number = diffNum * i
+            if (item.value == WRAP) {
+              itemAddWidth -= diffNum
+            }
             renderWidth += itemAddWidth
           }
           break
         case textAlign.SPACE_AROUND:
           if (item.id != rowList.elementList[0].id) {
             let i: number = rowList.elementList.findIndex((element: IElement) => element.id === item.id),
-              itemAddWidth: number = (rowList.surplusWidth / (rowList.elementList.length - 2)) * i
+              diffNum: number = rowList.surplusWidth / (rowList.elementList.length - 2),
+              itemAddWidth: number = diffNum * i
+            if (item.value == WRAP) {
+              itemAddWidth -= diffNum
+            }
             renderWidth += itemAddWidth
           }
           break
@@ -65,7 +73,11 @@ export class DrawTextControl {
       // 默认的时候以两端对齐的方式
       if (!!rowList && rowList.surplusWidth <= rowList.height && item.id != rowList.elementList[0].id) {
         let i: number = rowList.elementList.findIndex((element: IElement) => element.id === item.id),
-          itemAddWidth: number = (rowList.surplusWidth / (rowList.elementList.length - 2)) * i
+          diffNum: number = rowList.surplusWidth / (rowList.elementList.length - 2),
+          itemAddWidth: number = diffNum * i
+        if (item.value == WRAP) {
+          itemAddWidth -= diffNum
+        }
         renderWidth += itemAddWidth
       }
     }
