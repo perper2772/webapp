@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-22 15:22:45
+ * @LastEditTime: 2025-04-23 15:19:38
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeParagraphStartEndElement.ts
  * @Description: 计算段落首尾元素，如果是选区，是计算整个选区的
  */
@@ -54,7 +54,10 @@ export class ComputeParagraphStartEndElement {
 
     //  查找触发当前段落最开始和结束的元素
     for (let i = index_01 - 1; i >= 0; i--) {
-      if (elementList[i].value === WRAP || elementList[i].hasOwnProperty('tempIndex')) {
+      if (i == 0) {
+        paragraphStartEndElementArr[0] = elementList[i]
+        paragraphStartIndex = i
+      } else if (elementList[i].value === WRAP || elementList[i].hasOwnProperty('tempIndex')) {
         paragraphStartEndElementArr[0] = elementList[i + 1]
         paragraphStartIndex = i + 1
         break
