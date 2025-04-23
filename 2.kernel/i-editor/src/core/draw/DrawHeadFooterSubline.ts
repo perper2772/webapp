@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-23 16:29:25
+ * @LastEditTime: 2025-04-23 17:39:04
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawHeadFooterSubline.ts
  * @Description: 绘制页眉和页脚的辅助线
  */
@@ -73,6 +73,7 @@ export class DrawHeadFooterSubline {
     ctx.setLineDash([dashLength, gapLength])
     ctx.stroke()
     ctx.translate(-0.5, -0.5)
+    ctx.setLineDash([])
   }
 
   public drawSupportingText(ctx: CanvasRenderingContext2D, x: number, y: number, zone: string) {
