@@ -67,7 +67,7 @@ export class ComputeParagraphStartEndElement {
         break
       }
     }
-    console.log(paragraphStartEndElementArr)
+    console.log(paragraphStartEndElementArr, paragraphStartIndex, paragraphEndIndex)
 
     return {
       paragraphStartEndElementArr,

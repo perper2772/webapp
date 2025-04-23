@@ -3,12 +3,14 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-27 15:25:40
+ * @LastEditTime: 2025-04-23 09:54:02
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawSelection.ts
  * @Description: 绘制选区
  */
 import { EditorZone } from '../../dataset/enum/Editor'
 import Editor from '../Editor'
+import { textAlign } from '../../dataset/enum/ElementType'
+import { IElement } from '../../interface/IElementList'
 export class DrawSelection {
   private editor: Editor
 
@@ -32,6 +34,39 @@ export class DrawSelection {
     ctx.save()
     ctx.beginPath()
     ctx.fillStyle = selectionCorlor
+
+    // 针对对齐方式设置每个元素绘制的点（居左可以忽略）
+    if (rowList.hasOwnProperty('textAlign')) {
+      switch (rowList.textAlign) {
+        case textAlign.CENTER:
+          renderWidth += rowList.surplusWidth / 2
+          break
+        case textAlign.RIGHT:
+          renderWidth += rowList.surplusWidth
+          break
+        case textAlign.END:
+          if (rowList.surplusWidth <= rowList.height && item.id != rowList.elementList[0].id) {
+            let i: number = rowList.elementList.findIndex((element: IElement) => element.id === item.id),
+              itemAddWidth: number = (rowList.surplusWidth / (rowList.elementList.length - 2)) * i
+            renderWidth += itemAddWidth
+          }
+          break
+        case textAlign.SPACE_AROUND:
+          if (item.id != rowList.elementList[0].id) {
+            let i: number = rowList.elementList.findIndex((element: IElement) => element.id === item.id),
+              itemAddWidth: number = (rowList.surplusWidth / (rowList.elementList.length - 2)) * i
+            renderWidth += itemAddWidth
+          }
+          break
+      }
+    } else {
+      // 默认的时候以两端对齐的方式
+      if (rowList.surplusWidth <= rowList.height && item.id != rowList.elementList[0].id) {
+        let i: number = rowList.elementList.findIndex((element: IElement) => element.id === item.id),
+          itemAddWidth: number = (rowList.surplusWidth / (rowList.elementList.length - 2)) * i
+        renderWidth += itemAddWidth
+      }
+    }
 
     // 绘制表格的整个单元格选区
     if (!!cellTable) {
