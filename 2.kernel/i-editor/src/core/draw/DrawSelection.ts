@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-04-23 09:54:02
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-04-23 15:42:10
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawSelection.ts
  * @Description: 绘制选区
  */
@@ -36,7 +36,7 @@ export class DrawSelection {
     ctx.fillStyle = selectionCorlor
 
     // 针对对齐方式设置每个元素绘制的点（居左可以忽略）
-    if (rowList.hasOwnProperty('textAlign')) {
+    if (rowList && rowList.hasOwnProperty('textAlign')) {
       switch (rowList.textAlign) {
         case textAlign.CENTER:
           renderWidth += rowList.surplusWidth / 2
@@ -61,7 +61,7 @@ export class DrawSelection {
       }
     } else {
       // 默认的时候以两端对齐的方式
-      if (rowList.surplusWidth <= rowList.height && item.id != rowList.elementList[0].id) {
+      if (rowList && rowList.surplusWidth <= rowList.height && item.id != rowList.elementList[0].id) {
         let i: number = rowList.elementList.findIndex((element: IElement) => element.id === item.id),
           itemAddWidth: number = (rowList.surplusWidth / (rowList.elementList.length - 2)) * i
         renderWidth += itemAddWidth
