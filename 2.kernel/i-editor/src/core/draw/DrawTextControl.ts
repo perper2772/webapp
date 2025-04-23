@@ -111,6 +111,8 @@ export class DrawTextControl {
         ctx.fillText(item.value, renderWidth, renderHeight - prevValue.metrics.height / 2)
       }
     } else if (item.value == WRAP) {
+      ctx.font = '16px SimSun'
+      ctx.fillStyle = '#aeaeae'
       ctx.fillText('↵', renderWidth, renderHeight)
     } else {
       // 判断是否显示描述值

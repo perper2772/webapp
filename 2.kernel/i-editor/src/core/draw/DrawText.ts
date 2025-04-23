@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-23 16:16:32
+ * @LastEditTime: 2025-04-23 16:46:51
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawText.ts
  * @Description: 绘制文字信息
  */
@@ -120,6 +120,8 @@ export class DrawText {
         ctx.fillText(item.value, renderWidth, renderHeight + prevValue.metrics.height / 2)
       }
     } else if (item.value == WRAP) {
+      ctx.font = '16px SimSun'
+      ctx.fillStyle = '#aeaeae'
       ctx.fillText('↵', renderWidth, renderHeight)
     } else {
       ctx.fillText(item.value, renderWidth, renderHeight)
