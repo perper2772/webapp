@@ -44,7 +44,10 @@
           :fields="['viewId', 'viewName']"
           :width="'460'"
           :height="'300'"
-          :columns="[{ prop: 'viewName', title: '名称' }]"
+          :columns="[
+            { prop: 'appCode', title: '名称编码' },
+            { prop: 'viewName', title: '名称' },
+          ]"
           :requestJSON-event="['change', 'enter']"
         ></v-combogrid>
       </el-form-item>
