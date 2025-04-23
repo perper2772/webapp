@@ -20,7 +20,7 @@ export default function useApp() {
 
   // 监听函数
   function dataListener(data) {
-    // console.log('来自主应用的数据', data)
+    console.log('来自主应用的数据', data)
     if (data && data.key) {
       switch (data.key) {
         case 'SET_NAV_PATH':

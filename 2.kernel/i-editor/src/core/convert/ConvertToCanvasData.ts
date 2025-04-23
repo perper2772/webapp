@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-07 15:12:14
+ * @LastEditTime: 2025-04-22 10:08:43
  * @FilePath: \webapp\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -233,14 +233,14 @@ export class ConvertToCanvasData {
               let existcode = jsonList[tempIndex].findIndex((item: any) => item.key === element.code)
               if (
                 existcode == -1 &&
-                element.value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] &&
-                element.value != CONTROL_SYMBOL.CONTROL_TYPE_1[1] &&
-                element.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0] &&
-                element.value != CONTROL_SYMBOL.CONTROL_TYPE_2[1]
+                (element.value == CONTROL_SYMBOL.CONTROL_TYPE_1[0] ||
+                  element.value == CONTROL_SYMBOL.CONTROL_TYPE_1[1] ||
+                  element.value == CONTROL_SYMBOL.CONTROL_TYPE_2[0] ||
+                  element.value == CONTROL_SYMBOL.CONTROL_TYPE_2[1])
               ) {
                 jsonList[tempIndex].push({
                   key: element.code,
-                  value: element.value,
+                  value: '',
                   controlId: element.controlId,
                 })
               }
@@ -257,6 +257,7 @@ export class ConvertToCanvasData {
     } else {
       initialData.json = jsonList[0]
     }
+    console.log('333333333', initialData)
   }
   /**
    * 返回保存给后端所有的数据
@@ -264,7 +265,6 @@ export class ConvertToCanvasData {
   public saveData() {
     this.toSaveData()
     this.toSaveDatajson()
-    console.log('获取保存的数据')
     let tmplData: any = [],
       InitData: any = this.editor.getInitialData(),
       isMultTmpl: boolean = typeof InitData === 'object' && Array.isArray(InitData)
@@ -281,7 +281,7 @@ export class ConvertToCanvasData {
         }
         let json: any = {}
         for (let obj of item.json) {
-          json[obj.key] = obj.value
+          json[obj.key] = obj.value ? obj.value : ''
         }
         itemData.json = json
         tmplData.push({ ...itemData })
@@ -290,7 +290,7 @@ export class ConvertToCanvasData {
       // 单文书
       let json: any = {}
       for (let obj of InitData.json) {
-        json[obj.key] = obj.value
+        json[obj.key] = obj.value ? obj.value : ''
       }
       tmplData = {
         json,
@@ -305,6 +305,8 @@ export class ConvertToCanvasData {
       // 空文书
       tmplData = {}
     }
+    console.log('获取保存的数据', tmplData)
+
     return {
       // elementList: this.toSaveData(),
       // editorOption: this.editor.getSize().getScaleEditorOption(),

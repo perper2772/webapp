@@ -27,13 +27,20 @@ export const formationRoute = (item: any, query = {}) => {
   const { pathId, titleName }: { pathId?: string; titleName?: string } = query || {}
 
   // query 参数
-  let queryParams = item.extensionFields?.urlParams ? generateQuery(item.extensionFields?.urlParams) : {}
+  let queryParams = item.extensionFields ? generateQuery(JSON.parse(item.extensionFields).urlParams) : {}
 
   // 路由path
   const path = '/' + item.menuCode + (pathId ? '/' + pathId : '')
 
-  if (item.extensionFields?.urlParams?.includes('?')) {
-    queryParams = item.extensionFields?.urlParams ? generateQuery(item.extensionFields?.urlParams) : {}
+  if (item.extensionFields) {
+    try {
+      const urlParamsStr = JSON.parse(item.extensionFields).urlParams
+      if (urlParamsStr?.includes('?')) {
+        queryParams = generateQuery(urlParamsStr)
+      }
+    } catch (err) {
+      console.warn('extensionFields 解析失败', err)
+    }
   }
 
   // 当有 pathId 时， 为路由url传参， 不需要 加入到 query,页面获取路由参数即可
