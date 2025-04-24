@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-04-09 11:20:59
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-23 14:19:42
+ * @LastEditTime: 2025-04-24 14:51:28
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\rightClickOperation.ts
  * @Description: 右键操作
  */
@@ -53,6 +53,14 @@ export class RightOperation {
     ) {
       // 表格插入线
       this.tableLineDeal(item)
+    } else if (
+      item.value == TableDeletion.DELETE_TABLE ||
+      item.value == TableDeletion.DELETE_TABLE_ROW ||
+      item.value == TableDeletion.DELETE_TABLE_COL ||
+      item.value == TableDeletion.CLEAR_TABLE_CELL
+    ) {
+      // 删除表格行、列
+      this.tableDeletion(item)
     }
   }
   // 表格插入行、列
@@ -375,6 +383,7 @@ export class RightOperation {
       evtType: EventType.INSERT_ELMENT,
     })
   }
+  // 设置当前单元格特殊线样式
   public tableLineDeal(lpayload: any) {
     let editor: Editor = this.editor, // 编辑器实例
       // tableSelection = this.editor.getTableSelection(), // 表格选区数据
@@ -393,6 +402,81 @@ export class RightOperation {
       isComputeElment: false,
       isComputeRowAndPage: true,
       evtType: EventType.INSERT_ELMENT,
+    })
+  }
+  //删除表格行、列
+  public tableDeletion(payload: any) {
+    let editor: Editor = this.editor, // 编辑器实例
+      container: HTMLElement = this.editor.getContainerParentNode(),
+      editorCursor: any = container.querySelector('.editor-cursor'),
+      tableSelection = this.editor.getTableSelection(), // 表格选区数据
+      cursorRecordData: ICursorRecordData = editor.getcursorRecordData(), // 获取光标记录数据
+      elementList: IElementList = editor.getElementList(), // 所有canvas编辑器的配置项
+      editorZone: string = editor.getEditorZone(), // 当前可操作编辑的区域
+      elementArr: IElement[] = elementList[editorZone].elementList!,
+      tableInsertion: number = 0
+    if (cursorRecordData.tableId) {
+      tableInsertion = elementArr.findIndex((item) => item.id === cursorRecordData.tableId)
+    }
+
+    if (payload.value == TableDeletion.DELETE_TABLE) {
+      // 删除表格
+      elementArr.splice(tableInsertion, 1)
+    } else if (payload.value == TableDeletion.DELETE_TABLE_ROW) {
+      let rowIndex = cursorRecordData.rowIndex
+      let quantity = 1
+      // 删除表格行
+      if (Object.keys(tableSelection).length > 0) {
+        rowIndex = tableSelection.startEl.rowIndex!
+        quantity = tableSelection.endEl.rowIndex! - tableSelection.startEl.rowIndex! + 1
+      }
+      if (elementArr[tableInsertion].trArr.length <= quantity) {
+        //选中全部行 删除表格
+        elementArr.splice(tableInsertion, 1)
+      } else {
+        //执行删除选择行
+        elementArr[tableInsertion].rows.splice(rowIndex, quantity)
+        elementArr[tableInsertion].trArr.splice(rowIndex, quantity)
+      }
+    } else if (payload.value == TableDeletion.DELETE_TABLE_COL) {
+      let colIndex = cursorRecordData.colIndex
+      let quantity = 1
+      // 删除表格列
+      if (Object.keys(tableSelection).length > 0) {
+        colIndex = tableSelection.startEl.colIndex!
+        quantity = tableSelection.endEl.colIndex! - tableSelection.startEl.colIndex! + 1
+      }
+
+      if (elementArr[tableInsertion].cols.length <= quantity) {
+        //选中全部列 删除表格
+        elementArr.splice(tableInsertion, 1)
+      } else {
+        //执行删除选择列
+        elementArr[tableInsertion].cols.splice(colIndex, quantity)
+        for (let index = 0; index < elementArr[tableInsertion].trArr.length; index++) {
+          elementArr[tableInsertion].trArr[index].splice(colIndex, quantity)
+        }
+      }
+    } else if (payload.value == TableDeletion.CLEAR_TABLE_CELL) {
+      //清空表格
+      for (let a = 0; a < elementArr[tableInsertion].trArr.length; a++) {
+        for (let b = 0; b < elementArr[tableInsertion].trArr[a].length; b++) {
+          elementArr[tableInsertion].trArr[a][b].elementList.splice(
+            0,
+            elementArr[tableInsertion].trArr[a][b].elementList.length - 1
+          )
+          elementArr[tableInsertion].trArr[a][b] = {
+            elementList: elementArr[tableInsertion].trArr[a][b].elementList,
+          }
+        }
+      }
+    }
+    this.editor.setTableSelection({})
+    editorCursor.style.display = 'none'
+    editor.render({
+      isSetCursor: true,
+      isComputeElment: false,
+      isComputeRowAndPage: true,
     })
   }
 }
