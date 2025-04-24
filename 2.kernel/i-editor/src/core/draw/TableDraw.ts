@@ -416,9 +416,9 @@ export class TableDraw {
     ctx.moveTo(moveToX, moveToY)
     // 从起始点到终点绘制一条直线
     ctx.lineTo(lineToX, lineToY)
-    // 描边，即实际绘制出直线
-    ctx.stroke()
     // 恢复坐标轴到原始位置
     ctx.translate(-0.5, -0.5)
+    // 描边，即实际绘制出直线
+    ctx.stroke()
   }
 }

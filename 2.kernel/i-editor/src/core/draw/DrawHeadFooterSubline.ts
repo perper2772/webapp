@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-23 17:39:04
+ * @LastEditTime: 2025-04-24 15:58:42
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawHeadFooterSubline.ts
  * @Description: 绘制页眉和页脚的辅助线
  */
@@ -64,6 +64,7 @@ export class DrawHeadFooterSubline {
   ) {
     ctx.translate(0.5, 0.5)
     ctx.beginPath()
+    ctx.setLineDash([])
     ctx.moveTo(x1, y1)
     ctx.lineTo(x2, y2)
     ctx.strokeStyle = color // 设置线条颜色
@@ -71,9 +72,9 @@ export class DrawHeadFooterSubline {
     // 设置虚线模式，例如[dashLength, gapLength]
     // dashLength: 虚线每一节的宽度； gapLength：虚线与虚线之间的间隔
     ctx.setLineDash([dashLength, gapLength])
-    ctx.stroke()
     ctx.translate(-0.5, -0.5)
-    ctx.setLineDash([])
+    ctx.stroke()
+    ctx.restore()
   }
 
   public drawSupportingText(ctx: CanvasRenderingContext2D, x: number, y: number, zone: string) {
@@ -98,5 +99,7 @@ export class DrawHeadFooterSubline {
     ctx.font = textInfo.style!
     ctx.fillStyle = '#fff'
     ctx.fillText(value, ft_x + 2, ft_y)
+    ctx.stroke()
+    ctx.restore()
   }
 }

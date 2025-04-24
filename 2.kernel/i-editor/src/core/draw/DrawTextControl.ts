@@ -83,6 +83,8 @@ export class DrawTextControl {
     // }
 
     ctx.save()
+    ctx.beginPath()
+
     // 渲染背景色 和 控件标记背景色
     if (item.controlId) {
       ctx.beginPath()

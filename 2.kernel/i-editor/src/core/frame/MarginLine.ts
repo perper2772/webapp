@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-10 18:30:35
+ * @LastEditors: actor
+ * @LastEditTime: 2025-04-24 15:57:14
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\MarginLine.ts
  * @Description: 设置纸张边界辅助线
  */
@@ -38,9 +38,11 @@ export class MarginLine {
       leftBottomPoint: [number, number] = [margins.marginLeft!, height - margins.marginBottom!],
       rightBottomPoint: [number, number] = [width - margins.marginRight!, height - margins.marginBottom!]
     ctx.save()
+    ctx.beginPath()
+    ctx.setLineDash([])
     ctx.translate(0.5, 0.5)
     ctx.strokeStyle = marginIndicatorColor!
-    ctx.beginPath()
+    ctx.lineWidth = 0.5
     // 左上辅助线
     ctx.moveTo(leftTopPoint[0] - marginIndicatorSize!, leftTopPoint[1])
     ctx.lineTo(...leftTopPoint)
@@ -57,6 +59,7 @@ export class MarginLine {
     ctx.moveTo(rightBottomPoint[0] + marginIndicatorSize!, rightBottomPoint[1])
     ctx.lineTo(...rightBottomPoint)
     ctx.lineTo(rightBottomPoint[0], rightBottomPoint[1] + marginIndicatorSize!)
+    ctx.translate(-0.5, -0.5)
     ctx.stroke()
     ctx.restore()
   }

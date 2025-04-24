@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-04 17:22:57
+ * @LastEditTime: 2025-04-24 15:57:59
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\PageNumber.ts
  * @Description: 页码
  */
@@ -29,8 +29,12 @@ export class PageNumber {
       value: string = `第 ${pageNo + 1} 页`,
       style: string = `${Number(defaultFontSize) - 2}px ${defaultFontFamily}`
 
+    ctx.save()
+    ctx.beginPath()
     ctx.font = style
     const measureText = this.editor.getSize().measureText(ctx, { style, value })
     ctx.fillText(value, Math.floor((width - measureText.width!) / 2), Math.floor(height - minTopBottomMargin!))
+    ctx.stroke()
+    ctx.restore()
   }
 }
