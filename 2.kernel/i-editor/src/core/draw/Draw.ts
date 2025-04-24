@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-27 15:12:06
+ * @LastEditTime: 2025-04-24 11:48:17
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -16,7 +16,10 @@ import { DrawSelection } from './DrawSelection'
 import { DrawTextControl } from './DrawTextControl'
 import { DrawSingleCheck } from './DrawSingleCheck'
 import { ElementType } from '../../dataset/enum/ElementType'
-import { CONTROL_SYMBOL, PAGE } from '../../dataset/constant/Common'
+import { CONTROL_SYMBOL, PAGE, WRAP } from '../../dataset/constant/Common'
+import { textAlign } from '../../dataset/enum/ElementType'
+import { IElement } from '../../interface/IElementList'
+
 export class Draw {
   private editor: Editor
   private tableDraw: TableDraw
@@ -63,6 +66,41 @@ export class Draw {
       // 跳过换行符 ElementType.PAGE_BREAK换页符
       // if (item.value === '\n' || item.value === PAGE || !item.metrics) return
       if (!item.metrics) return
+
+      // 针对对齐方式设置每个元素绘制的点（居左可以忽略）
+      if (!!rowList && rowList.hasOwnProperty('textAlign')) {
+        switch (rowList.textAlign) {
+          case textAlign.CENTER:
+            if (item.id == rowList.elementList[0].id) {
+              renderWidth += rowList.surplusWidth / 2
+            }
+            break
+          case textAlign.RIGHT:
+            if (item.id == rowList.elementList[0].id) {
+              renderWidth += rowList.surplusWidth
+            }
+            break
+          case textAlign.END:
+            if (rowList.surplusWidth <= rowList.height && item.id != rowList.elementList[0].id) {
+              let diffNum: number = this.componentElmentDiffNum(rowList, item)
+              renderWidth += diffNum
+            }
+            break
+          case textAlign.SPACE_AROUND:
+            if (item.id != rowList.elementList[0].id) {
+              let diffNum: number = this.componentElmentDiffNum(rowList, item)
+              renderWidth += diffNum
+            }
+            break
+        }
+      } else {
+        // 默认的时候以两端对齐的方式
+        if (!!rowList && rowList.surplusWidth <= rowList.height && item.id != rowList.elementList[0].id) {
+          let diffNum: number = this.componentElmentDiffNum(rowList, item)
+          renderWidth += diffNum
+        }
+      }
+
       // 绘制内容
       if (
         item.type &&
@@ -119,5 +157,17 @@ export class Draw {
       // 更新当前行绘制到的宽度
       renderWidth += curElementWidth
     })
+  }
+
+  /**
+   * 计算对齐方式后的差值
+   */
+  public componentElmentDiffNum(rowList: any, item: IElement): number {
+    let diffNum: number = rowList.surplusWidth / (rowList.elementList.length - 2),
+      itemAddWidth: number = diffNum
+    if (item.value == WRAP) {
+      itemAddWidth -= diffNum
+    }
+    return itemAddWidth
   }
 }

@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-22 16:54:39
+ * @LastEditTime: 2025-04-24 11:07:15
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawText.ts
  * @Description: 绘制文字信息
  */
@@ -38,38 +38,50 @@ export class DrawText {
       { defaultFontColor } = this.editor.getSize().getScaleEditorOption()
     // selectionELidArr: string[] = this.editor.getSelectionELidArr()
 
-    // 针对对齐方式设置每个元素绘制的点（居左可以忽略）
-    if (rowList.hasOwnProperty('textAlign')) {
-      switch (rowList.textAlign) {
-        case textAlign.CENTER:
-          renderWidth += rowList.surplusWidth / 2
-          break
-        case textAlign.RIGHT:
-          renderWidth += rowList.surplusWidth
-          break
-        case textAlign.END:
-          if (rowList.surplusWidth <= rowList.height && item.id != rowList.elementList[0].id) {
-            let i: number = rowList.elementList.findIndex((element: IElement) => element.id === item.id),
-              itemAddWidth: number = (rowList.surplusWidth / (rowList.elementList.length - 2)) * i
-            renderWidth += itemAddWidth
-          }
-          break
-        case textAlign.SPACE_AROUND:
-          if (item.id != rowList.elementList[0].id) {
-            let i: number = rowList.elementList.findIndex((element: IElement) => element.id === item.id),
-              itemAddWidth: number = (rowList.surplusWidth / (rowList.elementList.length - 2)) * i
-            renderWidth += itemAddWidth
-          }
-          break
-      }
-    } else {
-      // 默认的时候以两端对齐的方式
-      if (rowList.surplusWidth <= rowList.height && item.id != rowList.elementList[0].id) {
-        let i: number = rowList.elementList.findIndex((element: IElement) => element.id === item.id),
-          itemAddWidth: number = (rowList.surplusWidth / (rowList.elementList.length - 2)) * i
-        renderWidth += itemAddWidth
-      }
-    }
+    // // 针对对齐方式设置每个元素绘制的点（居左可以忽略）
+    // if (!!rowList && rowList.hasOwnProperty('textAlign')) {
+    //   switch (rowList.textAlign) {
+    //     case textAlign.CENTER:
+    //       renderWidth += rowList.surplusWidth / 2
+    //       break
+    //     case textAlign.RIGHT:
+    //       renderWidth += rowList.surplusWidth
+    //       break
+    //     case textAlign.END:
+    //       if (rowList.surplusWidth <= rowList.height && item.id != rowList.elementList[0].id) {
+    //         let i: number = rowList.elementList.findIndex((element: IElement) => element.id === item.id),
+    //           diffNum: number = rowList.surplusWidth / (rowList.elementList.length - 2),
+    //           itemAddWidth: number = diffNum * i
+    //         if (item.value == WRAP) {
+    //           itemAddWidth -= diffNum
+    //         }
+    //         renderWidth += itemAddWidth
+    //       }
+    //       break
+    //     case textAlign.SPACE_AROUND:
+    //       if (item.id != rowList.elementList[0].id) {
+    //         let i: number = rowList.elementList.findIndex((element: IElement) => element.id === item.id),
+    //           diffNum: number = rowList.surplusWidth / (rowList.elementList.length - 2),
+    //           itemAddWidth: number = diffNum * i
+    //         if (item.value == WRAP) {
+    //           itemAddWidth -= diffNum
+    //         }
+    //         renderWidth += itemAddWidth
+    //       }
+    //       break
+    //   }
+    // } else {
+    //   // 默认的时候以两端对齐的方式
+    //   if (!!rowList && rowList.surplusWidth <= rowList.height && item.id != rowList.elementList[0].id) {
+    //     let i: number = rowList.elementList.findIndex((element: IElement) => element.id === item.id),
+    //       diffNum: number = rowList.surplusWidth / (rowList.elementList.length - 2),
+    //       itemAddWidth: number = diffNum * i
+    //     if (item.value == WRAP) {
+    //       itemAddWidth -= diffNum
+    //     }
+    //     renderWidth += itemAddWidth
+    //   }
+    // }
 
     ctx.save()
     // 渲染背景色 和 控件标记背景色
@@ -120,6 +132,8 @@ export class DrawText {
         ctx.fillText(item.value, renderWidth, renderHeight + prevValue.metrics.height / 2)
       }
     } else if (item.value == WRAP) {
+      ctx.font = '16px SimSun'
+      ctx.fillStyle = '#aeaeae'
       ctx.fillText('↵', renderWidth, renderHeight)
     } else {
       ctx.fillText(item.value, renderWidth, renderHeight)
