@@ -7,9 +7,8 @@ declare interface LiteFlowNode {
   type: string
   label: string
   icon: string
-  shape?: string
+  option?: any
   node?: any
-  disabled?: boolean
 }
 
 declare interface IMenuInfo {

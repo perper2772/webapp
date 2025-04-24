@@ -1,7 +1,9 @@
+import { h, ref } from 'vue'
 import { Graph, Node } from '@antv/x6'
 import '@antv/x6-vue-shape'
 import { ConditionTypeEnum, NODE_HEIGHT, NODE_TYPE_INTERMEDIATE_END, NODE_WIDTH, NodeTypeEnum } from '../constant'
 import NodeView from '../components/node-view.vue'
+import { register } from '@antv/x6-vue-shape'
 /** AntV X6自定义节点 */
 // 开始 & 结束
 import { default as Start } from './start'
@@ -30,14 +32,7 @@ import { default as Chain } from './chain'
 import { default as Virtual } from './virtual'
 
 export { Start, End, Common, Then, When, IntermediateEnd, Switch, If, For, While, Iterator, Catch, And, Or, Not, Virtual, Chain }
-export interface LiteFlowNode {
-  type: string
-  label: string
-  icon: string
-  shape?: string
-  node?: any
-  disabled?: boolean
-}
+
 export interface IGroupItem {
   key: string
   name: string
@@ -47,50 +42,34 @@ export interface IGroupItem {
 export const NODE_GROUP: IGroupItem = {
   key: 'node',
   name: '节点类',
-  cellTypes: [{ ...Common, type: ConditionTypeEnum.COMMON, shape: Common.type }],
+  cellTypes: [{ ...Common }],
 }
 
 export const SEQUENCE_GROUP: IGroupItem = {
   key: 'sequence',
   name: '顺序类',
-  cellTypes: [
-    { ...Then, type: ConditionTypeEnum.THEN, shape: Then.type },
-    { ...When, type: ConditionTypeEnum.WHEN, shape: When.type },
-  ],
+  cellTypes: [{ ...Then }, { ...When }],
 }
 
 export const BRANCH_GROUP: IGroupItem = {
   key: 'branch',
   name: '分支类',
-  cellTypes: [
-    { ...Switch, type: ConditionTypeEnum.SWITCH, shape: Switch.type },
-    { ...If, type: ConditionTypeEnum.IF, shape: If.type },
-  ],
+  cellTypes: [{ ...Switch }, { ...If }],
 }
 
 export const CONTROL_GROUP: IGroupItem = {
   key: 'control',
   name: '循环类',
-  cellTypes: [
-    { ...For, type: ConditionTypeEnum.FOR, shape: For.type },
-    { ...While, type: ConditionTypeEnum.WHILE, shape: While.type },
-    { ...Iterator, type: ConditionTypeEnum.ITERATOR, shape: Iterator.type },
-  ],
+  cellTypes: [{ ...For }, { ...While }, { ...Iterator }],
 }
 
 export const OTHER_GROUP: IGroupItem = {
   key: 'other',
   name: '其他类',
-  cellTypes: [
-    { ...Catch, type: ConditionTypeEnum.CATCH, shape: Catch.type },
-    { ...And, type: ConditionTypeEnum.AND, shape: And.type },
-    { ...Or, type: ConditionTypeEnum.OR, shape: Or.type },
-    { ...Not, type: ConditionTypeEnum.NOT, shape: Not.type },
-    { ...Chain, type: ConditionTypeEnum.CHAIN, shape: Chain.type },
-  ],
+  cellTypes: [{ ...Catch }, { ...And }, { ...Or }, { ...Not }, { ...Chain }],
 }
 
-export const registerNode = () => {
+export const registerNode = (graph: Graph) => {
   ;[
     Start,
     End,
@@ -111,38 +90,15 @@ export const registerNode = () => {
     Chain,
   ].forEach((cell: LiteFlowNode) => {
     // 注册AntV X6节点
-    const { type, label, icon, node = {} } = cell
-    Graph.registerNode(type, {
-      // primer: 'circle',
+    const { type, label, icon, node } = cell
+    register({
+      //shape: cell.node.shape,
       inherit: 'vue-shape',
-      component: {
-        render(h: any) {
-          return h(NodeView, {
-            props: {
-              // 给子组件传值
-              data: cell,
-            },
-          })
-        },
-      },
       width: NODE_WIDTH,
       height: NODE_HEIGHT,
-      attrs: {
-        label: {
-          refX: 0.5,
-          refY: '100%',
-          refY2: 20,
-          text: label,
-          fill: '#333',
-          fontSize: 13,
-          textAnchor: 'middle',
-          textVerticalAnchor: 'middle',
-          textWrap: {
-            width: 80,
-            height: 60,
-            ellipsis: true,
-            breakWord: true,
-          },
+      component: {
+        render: function () {
+          return h(NodeView, { data: cell })
         },
       },
       ...node,
