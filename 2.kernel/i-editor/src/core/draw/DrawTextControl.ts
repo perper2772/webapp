@@ -32,55 +32,55 @@ export class DrawTextControl {
       { ctx, renderWidth, renderHeight, item, rowList, index, lineSkew = false } = flag,
       isControlSymbol: boolean =
         item.controlId &&
-        (CONTROL_SYMBOL.CONTROL_TYPE_1.includes(item.value) || CONTROL_SYMBOL.CONTROL_TYPE_2.includes(item.value)),
-      elementLists: IElementList = this.editor.getElementList(), // 所有canvas编辑器的配置项
-      editorZone: string = this.editor.getEditorZone(), // 当前可操作编辑的区域
-      elementList: IElement[] = elementLists[editorZone].elementList! // 页眉、正文、页尾区域数据
+        (CONTROL_SYMBOL.CONTROL_TYPE_1.includes(item.value) || CONTROL_SYMBOL.CONTROL_TYPE_2.includes(item.value))
+    // elementLists: IElementList = this.editor.getElementList(), // 所有canvas编辑器的配置项
+    // editorZone: string = this.editor.getEditorZone() // 当前可操作编辑的区域
+    // elementList: IElement[] = elementLists[editorZone].elementList! // 页眉、正文、页尾区域数据
 
-    // 针对对齐方式设置每个元素绘制的点（居左可以忽略）
-    if (!!rowList && rowList.hasOwnProperty('textAlign')) {
-      switch (rowList.textAlign) {
-        case textAlign.CENTER:
-          renderWidth += rowList.surplusWidth / 2
-          break
-        case textAlign.RIGHT:
-          renderWidth += rowList.surplusWidth
-          break
-        case textAlign.END:
-          if (rowList.surplusWidth <= rowList.height && item.id != rowList.elementList[0].id) {
-            let i: number = rowList.elementList.findIndex((element: IElement) => element.id === item.id),
-              diffNum: number = rowList.surplusWidth / (rowList.elementList.length - 2),
-              itemAddWidth: number = diffNum * i
-            if (item.value == WRAP) {
-              itemAddWidth -= diffNum
-            }
-            renderWidth += itemAddWidth
-          }
-          break
-        case textAlign.SPACE_AROUND:
-          if (item.id != rowList.elementList[0].id) {
-            let i: number = rowList.elementList.findIndex((element: IElement) => element.id === item.id),
-              diffNum: number = rowList.surplusWidth / (rowList.elementList.length - 2),
-              itemAddWidth: number = diffNum * i
-            if (item.value == WRAP) {
-              itemAddWidth -= diffNum
-            }
-            renderWidth += itemAddWidth
-          }
-          break
-      }
-    } else {
-      // 默认的时候以两端对齐的方式
-      if (!!rowList && rowList.surplusWidth <= rowList.height && item.id != rowList.elementList[0].id) {
-        let i: number = rowList.elementList.findIndex((element: IElement) => element.id === item.id),
-          diffNum: number = rowList.surplusWidth / (rowList.elementList.length - 2),
-          itemAddWidth: number = diffNum * i
-        if (item.value == WRAP) {
-          itemAddWidth -= diffNum
-        }
-        renderWidth += itemAddWidth
-      }
-    }
+    // // 针对对齐方式设置每个元素绘制的点（居左可以忽略）
+    // if (!!rowList && rowList.hasOwnProperty('textAlign')) {
+    //   switch (rowList.textAlign) {
+    //     case textAlign.CENTER:
+    //       renderWidth += rowList.surplusWidth / 2
+    //       break
+    //     case textAlign.RIGHT:
+    //       renderWidth += rowList.surplusWidth
+    //       break
+    //     case textAlign.END:
+    //       if (rowList.surplusWidth <= rowList.height && item.id != rowList.elementList[0].id) {
+    //         let i: number = rowList.elementList.findIndex((element: IElement) => element.id === item.id),
+    //           diffNum: number = rowList.surplusWidth / (rowList.elementList.length - 2),
+    //           itemAddWidth: number = diffNum * i
+    //         if (item.value == WRAP) {
+    //           itemAddWidth -= diffNum
+    //         }
+    //         renderWidth += itemAddWidth
+    //       }
+    //       break
+    //     case textAlign.SPACE_AROUND:
+    //       if (item.id != rowList.elementList[0].id) {
+    //         let i: number = rowList.elementList.findIndex((element: IElement) => element.id === item.id),
+    //           diffNum: number = rowList.surplusWidth / (rowList.elementList.length - 2),
+    //           itemAddWidth: number = diffNum * i
+    //         if (item.value == WRAP) {
+    //           itemAddWidth -= diffNum
+    //         }
+    //         renderWidth += itemAddWidth
+    //       }
+    //       break
+    //   }
+    // } else {
+    //   // 默认的时候以两端对齐的方式
+    //   if (!!rowList && rowList.surplusWidth <= rowList.height && item.id != rowList.elementList[0].id) {
+    //     let i: number = rowList.elementList.findIndex((element: IElement) => element.id === item.id),
+    //       diffNum: number = rowList.surplusWidth / (rowList.elementList.length - 2),
+    //       itemAddWidth: number = diffNum * i
+    //     if (item.value == WRAP) {
+    //       itemAddWidth -= diffNum
+    //     }
+    //     renderWidth += itemAddWidth
+    //   }
+    // }
 
     ctx.save()
     // 渲染背景色 和 控件标记背景色
