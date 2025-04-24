@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-24 10:52:51
+ * @LastEditTime: 2025-04-24 10:58:34
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\EditSetting.ts
  * @Description: 编辑操作设置
  */
@@ -49,8 +49,8 @@ export class EditSetting {
 
     let cursorRecordData: ICursorRecordData = this.editor.getcursorRecordData(),
       editorZone: string = this.editor.getEditorZone(),
-      elementList: any = this.editor.getElementList()[editorZone].elementList,
-      newElementList: any = elementList
+      elementList: IElement[] = this.editor.getElementList()[editorZone].elementList,
+      newElementList: IElement[] = elementList
 
     // 设置上下标的时候， 如果选区的节点大于了1个的时候，直接返回
     if ((payload.editType == EditType.SUB || payload.editType == EditType.SUPER) && selectionELidArr.length > 1) return
