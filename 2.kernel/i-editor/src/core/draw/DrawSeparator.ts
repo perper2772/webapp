@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-24 16:01:02
+ * @LastEditTime: 2025-04-24 16:19:01
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawSeparator.ts
  * @Description: 绘制分隔线
  */
@@ -73,14 +73,14 @@ export class DrawSeparator {
       ctx.strokeStyle = '#555' // 设置线条颜色
       ctx.setLineDash([])
       ctx.setLineDash([8, 5]) // [线段长度, 间隔长度]
-      ctx.moveTo(renderWidth, renderHeight - item.metrics.height / 3)
-      ctx.lineTo(renderWidth + item.metrics.width, renderHeight - item.metrics.height / 3)
+      ctx.moveTo(renderWidth, renderHeight - 6)
+      ctx.lineTo(renderWidth + item.metrics.width, renderHeight - 6)
       ctx.translate(-0.5, -0.5)
 
       // 绘制“换页符”文字
-      ctx.font = item.metrics.height + 'px Arial' // 设置字体
+      ctx.font = '14px Arial' // 设置字体
       ctx.fillStyle = '#555' // 设置文字颜色
-      ctx.fillText('换页符', renderWidth + item.metrics.width / 2 - 40, renderHeight)
+      ctx.fillText('换页符', renderWidth + item.metrics.width / 2 - 22, renderHeight)
       ctx.stroke()
     }
   }
