@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-23 10:32:09
+ * @LastEditTime: 2025-04-24 10:52:51
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\EditSetting.ts
  * @Description: 编辑操作设置
  */
@@ -49,43 +49,45 @@ export class EditSetting {
 
     let cursorRecordData: ICursorRecordData = this.editor.getcursorRecordData(),
       editorZone: string = this.editor.getEditorZone(),
-      elementList: any = this.editor.getElementList()[editorZone].elementList
+      elementList: any = this.editor.getElementList()[editorZone].elementList,
+      newElementList: any = elementList
 
     // 设置上下标的时候， 如果选区的节点大于了1个的时候，直接返回
     if ((payload.editType == EditType.SUB || payload.editType == EditType.SUPER) && selectionELidArr.length > 1) return
 
     // 判断是不是设置表格里面的元素
     if (!!cursorRecordData.tableId) {
-      console.log('设置表格')
-    } else {
-      // 对齐设置
-      if (editType_textAlgin) {
-        let { paragraphStartIndex, paragraphEndIndex } = this.editor
-            .getComputeParagraphStartEndElement()
-            .render({ cursorRecordData, selectionELidArr, elementList }),
-          paragraphEndElment: IElement = elementList[paragraphEndIndex + 1],
-          endIndex = paragraphEndIndex
+      let curTableElment: any = elementList.filter((item: IElement) => item.id === cursorRecordData.tableId)
+      newElementList = curTableElment[0].trArr[cursorRecordData.rowIndex!][cursorRecordData.colIndex!].elementList
+    }
 
-        if (!!paragraphEndElment.value && paragraphEndElment.value == WRAP) {
-          endIndex = paragraphEndIndex + 1
-        }
-        for (let i = paragraphStartIndex; i <= endIndex; i++) {
-          elementList[i] = {
-            ...elementList[i],
-            ...this.settingStyle({ element: elementList[i], style: payload }),
-          }
-        }
-      } else {
-        // 字体相关的样式
-        elementList.forEach((element: IElement, i: number) => {
-          if (!!element.id && selectionELidArr.includes(element.id)) {
-            elementList[i] = {
-              ...element,
-              ...this.settingStyle({ element, style: payload }),
-            }
-          }
-        })
+    // 对齐操作设置
+    if (editType_textAlgin) {
+      let { paragraphStartIndex, paragraphEndIndex } = this.editor
+          .getComputeParagraphStartEndElement()
+          .render({ cursorRecordData, selectionELidArr, elementList: newElementList }),
+        paragraphEndElment: IElement = newElementList[paragraphEndIndex + 1],
+        endIndex = paragraphEndIndex
+
+      if (!!paragraphEndElment.value && paragraphEndElment.value == WRAP) {
+        endIndex = paragraphEndIndex + 1
       }
+      for (let i = paragraphStartIndex; i <= endIndex; i++) {
+        newElementList[i] = {
+          ...newElementList[i],
+          ...this.settingStyle({ element: newElementList[i], style: payload }),
+        }
+      }
+    } else {
+      // 字体相关的样式
+      newElementList.forEach((element: IElement, i: number) => {
+        if (!!element.id && selectionELidArr.includes(element.id)) {
+          newElementList[i] = {
+            ...element,
+            ...this.settingStyle({ element, style: payload }),
+          }
+        }
+      })
     }
 
     // 开始渲染
