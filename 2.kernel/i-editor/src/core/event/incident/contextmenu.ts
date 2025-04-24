@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-19 16:44:43
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-23 15:05:29
+ * @LastEditTime: 2025-04-23 16:16:46
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\contextmenu.ts
  * @Description: 右键点击事件
  */
@@ -40,6 +40,7 @@ export function contextmenu(evt: MouseEvent, host: CanvasEvent) {
     generals: IEditorToolBar = JSON.parse(JSON.stringify(general)), // 默认通用菜单
     unselectedTables: IEditorToolBar = JSON.parse(JSON.stringify(unselectedTable)), // 表格菜单
     elementList: IElementList = editor.getElementList(), // 获取所有元素的集合
+    tableSelection = editor.getTableSelection(), // 表格选区数据
     zone: string = editor.getEditorZone(), // 获取当前编辑区域
     curZoneElmentList = elementList[zone].elementList // 获取当前编辑区域所有元素的集合
 
@@ -68,10 +69,10 @@ export function contextmenu(evt: MouseEvent, host: CanvasEvent) {
   //右键菜单数据设置
   if (cursorRecordData.tableId) {
     let tableIndex = curZoneElmentList.findIndex((item: any) => item.id == cursorRecordData.tableId)
-
     dropDownShow.data = dropDownShow.data.concat(generals, unselectedTables)
     // 获取合并的索引
     let MERG = dropDownShow.data.findIndex((item: any) => item.value == FormMerging.MERG)
+    let tableLine = dropDownShow.data.findIndex((item: any) => item.value == TableLine.TABLE_INSIDE_LINE)
     //获取向右合并
     let mergeRight = dropDownShow.data[MERG].children.findIndex((item: any) => item.value == FormMerging.MERGE_Right)
     //获取向下合并
@@ -112,6 +113,12 @@ export function contextmenu(evt: MouseEvent, host: CanvasEvent) {
           // 禁用向右合并
           dropDownShow.data[MERG].children[mergeRight].forbidden = true
         }
+      }
+    }
+    if (Object.keys(tableSelection).length > 0) {
+      //禁用插入线条
+      for (let index = 0; index < dropDownShow.data[tableLine].children.length; index++) {
+        dropDownShow.data[tableLine].children[index].forbidden = true
       }
     }
   } else {
