@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-24 15:58:42
+ * @LastEditTime: 2025-04-25 17:25:19
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawHeadFooterSubline.ts
  * @Description: 绘制页眉和页脚的辅助线
  */
@@ -31,7 +31,7 @@ export class DrawHeadFooterSubline {
 
     // 绘制页眉辅助线
     if (!!headElementList && headElementList.length > 0) {
-      this.drawDashedLine(ctx, 0, headerHeight + minTopBottomMargin, width, headerHeight + minTopBottomMargin, 5, 5, '#555')
+      this.drawDashedLine(ctx, 0, headerHeight + minTopBottomMargin, width, headerHeight + minTopBottomMargin, 5, 5, '#ccc')
       this.drawSupportingText(ctx, 0, headerHeight + minTopBottomMargin, EditorZone.HEADER)
     }
 
@@ -45,7 +45,7 @@ export class DrawHeadFooterSubline {
         headerHeight + minTopBottomMargin + bodyHeight,
         5,
         5,
-        '#555'
+        '#ccc'
       )
       this.drawSupportingText(ctx, 0, headerHeight + minTopBottomMargin + bodyHeight, EditorZone.FOOTER)
     }
