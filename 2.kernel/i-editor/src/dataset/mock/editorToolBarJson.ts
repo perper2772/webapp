@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:03:28
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-21 14:57:31
+ * @LastEditTime: 2025-04-25 15:10:46
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\editorToolBarJson.ts
  * @Description:
  */
@@ -174,16 +174,18 @@ const edit: IEditorToolBar[] = [
       { label: '72', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '72' },
     ],
   },
-  // {
-  //   label: '字体增大',
-  //   icon: IconClass.FONT_ADD,
-  //   action: ActionType.EDIT
-  // },
-  // {
-  //   label: '字体减小',
-  //   icon: IconClass.FONT_MIN,
-  //   action: ActionType.EDIT
-  // },
+  {
+    label: '增大字号',
+    icon: IconClass.FONT_ADD,
+    action: ActionType.EDIT,
+    editType: EditType.FONT_SIZE_ADD,
+  },
+  {
+    label: '减小字号',
+    icon: IconClass.FONT_MIN,
+    action: ActionType.EDIT,
+    editType: EditType.FONT_SIZE_SUBTRACT,
+  },
   {
     label: '字体颜色',
     icon: IconClass.FONT_COLOR,

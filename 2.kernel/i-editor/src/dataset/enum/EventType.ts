@@ -3,7 +3,7 @@
  * @Date: 2025-04-09 15:40:45
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-21 14:55:36
+ * @LastEditTime: 2025-04-25 15:02:25
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\enum\EventType.ts
  * @Description:
  */
@@ -47,6 +47,8 @@ export enum EditType {
   REDO = 'redo', // 重做
   FONT = 'font', // 字体
   FONT_SIZE = 'font_size', // 字体大小
+  FONT_SIZE_ADD = 'font_size_add', // 字体增大一号
+  FONT_SIZE_SUBTRACT = 'font_size_subtract', // 字体减小一号
   FONT_COLOR = 'font_color', // 字体颜色
   FONT_BACKGROUND_COLOR = 'font_bg_color', // 字体背景颜色
   LINE_SPACE = 'lineSpace', // 行间距
