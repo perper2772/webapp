@@ -38,7 +38,11 @@ export const mergeColumnMethod = function (tableData = [], mergeName = [], { row
  * @param sumText 显示摘要行第一列的文本 默认总计
  */
 
-export const sumTotalMethod = ({ columns, data }, columnKeys = [], sumKey, sumText) => {
+export const sumTotalMethod = (
+  { columns, data },
+  columnKeys: string[] = [],
+  { sumKey, sumText }: { sumKey?: string; sumText?: string } = {}
+) => {
   const sums = []
   columns.forEach((item, index) => {
     if ((!sumKey && index == 0) || item.property == sumKey) {
