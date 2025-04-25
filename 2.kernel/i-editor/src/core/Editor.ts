@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-22 15:07:05
+ * @LastEditTime: 2025-04-25 14:10:46
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -573,8 +573,6 @@ export default class Editor {
     if (!isInit) {
       this.clearPage()
     }
-
-    console.log(3333333333333333, this)
 
     // 绘制页面
     this.drawPage(loadPage)

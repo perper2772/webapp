@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-24 10:58:34
+ * @LastEditTime: 2025-04-25 15:54:16
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\EditSetting.ts
  * @Description: 编辑操作设置
  */
@@ -31,8 +31,8 @@ export class EditSetting {
           payload.editType == EditType.RIGHT ||
           payload.editType == EditType.CENTER ||
           payload.editType == EditType.END ||
-          payload.editType == EditType.SPACE_AROUND),
-      editType_superOrSub = !!payload.editType && (payload.editType == EditType.SUB || payload.editType == EditType.SUPER),
+          payload.editType == EditType.SPACE_AROUND), // 对齐方式
+      editType_superOrSub = !!payload.editType && (payload.editType == EditType.SUB || payload.editType == EditType.SUPER), // 上下标
       isEdit: Boolean = false
 
     // 判断是否可以进入编辑操作设置
@@ -46,6 +46,7 @@ export class EditSetting {
 
     console.log(77777, payload)
     if (!isEdit) return
+    console.log(888888888, isEdit)
 
     let cursorRecordData: ICursorRecordData = this.editor.getcursorRecordData(),
       editorZone: string = this.editor.getEditorZone(),
@@ -63,6 +64,7 @@ export class EditSetting {
 
     // 对齐操作设置
     if (editType_textAlgin) {
+      // 设置对齐方式
       let { paragraphStartIndex, paragraphEndIndex } = this.editor
           .getComputeParagraphStartEndElement()
           .render({ cursorRecordData, selectionELidArr, elementList: newElementList }),
@@ -103,7 +105,8 @@ export class EditSetting {
    */
   public settingStyle(payload: any) {
     let newStyle: IElement = {},
-      element: IElement = payload.element
+      element: IElement = payload.element,
+      { defaultFontSize } = this.editor.getSize().getScaleEditorOption()
     switch (payload.style.editType) {
       // 设置字体
       case EditType.FONT:
@@ -111,7 +114,28 @@ export class EditSetting {
         break
       // 设置字体大小
       case EditType.FONT_SIZE:
-        newStyle.fontSize = payload.style.value
+        newStyle.fontSize = Number(payload.style.value)
+        break
+      // 增大字号
+      case EditType.FONT_SIZE_ADD:
+        let addfontSize: number = Number(defaultFontSize)
+        if (!!element?.fontSize) {
+          addfontSize = Number(element?.fontSize)
+        }
+        if (addfontSize >= 72) return
+
+        addfontSize++
+        newStyle.fontSize = addfontSize
+        break
+      // 较小字号
+      case EditType.FONT_SIZE_SUBTRACT:
+        let subtractfontSize: number = Number(defaultFontSize)
+        if (!!element?.fontSize) {
+          subtractfontSize = Number(element?.fontSize)
+        }
+        if (subtractfontSize <= 6) return
+        subtractfontSize--
+        newStyle.fontSize = subtractfontSize
         break
       // 设置字体颜色
       case EditType.FONT_COLOR:

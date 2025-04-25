@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-24 11:07:15
+ * @LastEditTime: 2025-04-24 16:10:42
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawText.ts
  * @Description: 绘制文字信息
  */
@@ -144,6 +144,7 @@ export class DrawText {
     // 渲染下划线 或者 渲染删除线
     if (item.underLine || item.lineThrough) {
       ctx.beginPath()
+      ctx.setLineDash([])
       ctx.imageSmoothingEnabled = false
       ctx.translate(0.5, 0.5)
       ctx.lineWidth = 1
