@@ -3,13 +3,13 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-21 09:51:39
+ * @LastEditTime: 2025-04-25 15:33:30
  * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorEditBar.vue
  * @Description: 编辑器工具
 -->
 <template>
   <div class="editor-Editbar w-pct-100">
-    <div :class="['editbar pt-10 pb-10    fx-row-str fx-w fx-j-c']" v-show="editBarJson.length > 0">
+    <div :class="['editbar pt-10 pb-10 fx-row-str fx-w fx-j-c']" v-show="editBarJson.length > 0">
       <div
         v-for="child of editBarJson"
         :key="child.label"
@@ -18,7 +18,7 @@
         @mouseenter="handleToobarMouseMove($event, child)"
         @click="secondLevelClick(child)"
       >
-        <div :class="['p-all-3 br-all-4 cur-ptr m-lr-2 fx-row-c']">
+        <div :class="['p-all-5 br-all-4 cur-ptr m-lr-2 fx-row-c']">
           <svg class="icon svg-icon" aria-hidden="true" style="width: 15px; height: 15px">
             <use :xlink:href="'#icon-edit-' + child.icon"></use>
           </svg>

@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:03:28
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-25 15:10:46
+ * @LastEditTime: 2025-04-25 15:28:32
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\editorToolBarJson.ts
  * @Description:
  */
@@ -290,130 +290,130 @@ const edit: IEditorToolBar[] = [
     action: ActionType.EDIT,
     editType: EditType.SPACE_AROUND,
   },
-  {
-    label: '首行缩进',
-    icon: IconClass.INDENT_FIRST,
-    action: ActionType.EDIT,
-  },
-  {
-    label: '取消首行缩进',
-    icon: IconClass.UNINDENT_FIRST,
-    action: ActionType.EDIT,
-  },
-  {
-    label: '增加缩进量',
-    icon: IconClass.ADD_INDENT,
-    action: ActionType.EDIT,
-  },
-  {
-    label: '减少缩进量',
-    icon: IconClass.min_INDENT,
-    isRightPartLine: true,
-    action: ActionType.EDIT,
-  },
-  {
-    label: '有序列表',
-    icon: IconClass.LIST_TO_NUM1,
-    type: editHandleType.DROP_DOWN,
-    elementType: ElementType.UL,
-    children: [
-      {
-        label: '数字有序列表1',
-        icon: IconClass.LIST_TO_NUM1,
-        action: ActionType.EDIT,
-      },
-      {
-        label: '数字有序列表2',
-        icon: IconClass.LIST_TO_NUM2,
-        action: ActionType.EDIT,
-      },
-      {
-        label: '罗马数字有序列表1',
-        icon: IconClass.LIST_TO_ROMAN_NUM1,
-        action: ActionType.EDIT,
-      },
-      {
-        label: '罗马数字有序列表2',
-        icon: IconClass.LIST_TO_ROMAN_NUM2,
-        action: ActionType.EDIT,
-      },
-      {
-        label: '小写字母有序列表1',
-        icon: IconClass.LIST_TO_LOW_LETTER1,
-        action: ActionType.EDIT,
-      },
-      {
-        label: '小写字母有序列表2',
-        icon: IconClass.LIST_TO_LOW_LETTER2,
-        action: ActionType.EDIT,
-      },
-      {
-        label: '大写字母有序列表1',
-        icon: IconClass.LIST_TO_CASE_LETTER1,
-        action: ActionType.EDIT,
-      },
-      {
-        label: '大写字母有序列表2',
-        icon: IconClass.LIST_TO_CASE_LETTER2,
-        action: ActionType.EDIT,
-      },
-      {
-        label: '大写数字有序列表1',
-        icon: IconClass.LIST_TO_CASE_NUM1,
-        action: ActionType.EDIT,
-      },
-      {
-        label: '大写数字有序列表2',
-        icon: IconClass.LIST_TO_CASE_NUM2,
-        action: ActionType.EDIT,
-      },
-    ],
-  },
-  {
-    label: '无序列表',
-    icon: IconClass.DISORDER_LIST_TO_SOLID_DOT,
-    type: editHandleType.DROP_DOWN,
-    isRightPartLine: true,
-    elementType: ElementType.OL,
-    children: [
-      {
-        label: '空心菱形无序列表',
-        icon: IconClass.DISORDER_LIST_TO_HOLLOW_DIAMOND,
-        action: ActionType.EDIT,
-      },
-      {
-        label: '空心圆点无序列表',
-        icon: IconClass.DISORDER_LIST_TO_HOLLOW_DOT,
-        action: ActionType.EDIT,
-      },
-      {
-        label: '空心方点无序列表',
-        icon: IconClass.DISORDER_LIST_TO_HOLLOW_SQUARE_DOT,
-        action: ActionType.EDIT,
-      },
-      {
-        label: '实心菱形无序列表',
-        icon: IconClass.DISORDER_LIST_TO_SOLID_DIAMOND,
-        action: ActionType.EDIT,
-      },
-      {
-        label: '实心圆点无序列表',
-        icon: IconClass.DISORDER_LIST_TO_SOLID_DOT,
-        action: ActionType.EDIT,
-      },
-      {
-        label: '实心方点无序列表',
-        icon: IconClass.DISORDER_LIST_TO_SOLID_SQUARE_DOT,
-        action: ActionType.EDIT,
-      },
-      {
-        label: '打勾无序列表',
-        icon: IconClass.DISORDER_LIST_TO_TICK,
-        isRightPartLine: true,
-        action: ActionType.EDIT,
-      },
-    ],
-  },
+  // {
+  //   label: '首行缩进',
+  //   icon: IconClass.INDENT_FIRST,
+  //   action: ActionType.EDIT,
+  // },
+  // {
+  //   label: '取消首行缩进',
+  //   icon: IconClass.UNINDENT_FIRST,
+  //   action: ActionType.EDIT,
+  // },
+  // {
+  //   label: '增加缩进量',
+  //   icon: IconClass.ADD_INDENT,
+  //   action: ActionType.EDIT,
+  // },
+  // {
+  //   label: '减少缩进量',
+  //   icon: IconClass.min_INDENT,
+  //   isRightPartLine: true,
+  //   action: ActionType.EDIT,
+  // },
+  // {
+  //   label: '有序列表',
+  //   icon: IconClass.LIST_TO_NUM1,
+  //   type: editHandleType.DROP_DOWN,
+  //   elementType: ElementType.UL,
+  //   children: [
+  //     {
+  //       label: '数字有序列表1',
+  //       icon: IconClass.LIST_TO_NUM1,
+  //       action: ActionType.EDIT,
+  //     },
+  //     {
+  //       label: '数字有序列表2',
+  //       icon: IconClass.LIST_TO_NUM2,
+  //       action: ActionType.EDIT,
+  //     },
+  //     {
+  //       label: '罗马数字有序列表1',
+  //       icon: IconClass.LIST_TO_ROMAN_NUM1,
+  //       action: ActionType.EDIT,
+  //     },
+  //     {
+  //       label: '罗马数字有序列表2',
+  //       icon: IconClass.LIST_TO_ROMAN_NUM2,
+  //       action: ActionType.EDIT,
+  //     },
+  //     {
+  //       label: '小写字母有序列表1',
+  //       icon: IconClass.LIST_TO_LOW_LETTER1,
+  //       action: ActionType.EDIT,
+  //     },
+  //     {
+  //       label: '小写字母有序列表2',
+  //       icon: IconClass.LIST_TO_LOW_LETTER2,
+  //       action: ActionType.EDIT,
+  //     },
+  //     {
+  //       label: '大写字母有序列表1',
+  //       icon: IconClass.LIST_TO_CASE_LETTER1,
+  //       action: ActionType.EDIT,
+  //     },
+  //     {
+  //       label: '大写字母有序列表2',
+  //       icon: IconClass.LIST_TO_CASE_LETTER2,
+  //       action: ActionType.EDIT,
+  //     },
+  //     {
+  //       label: '大写数字有序列表1',
+  //       icon: IconClass.LIST_TO_CASE_NUM1,
+  //       action: ActionType.EDIT,
+  //     },
+  //     {
+  //       label: '大写数字有序列表2',
+  //       icon: IconClass.LIST_TO_CASE_NUM2,
+  //       action: ActionType.EDIT,
+  //     },
+  //   ],
+  // },
+  // {
+  //   label: '无序列表',
+  //   icon: IconClass.DISORDER_LIST_TO_SOLID_DOT,
+  //   type: editHandleType.DROP_DOWN,
+  //   isRightPartLine: true,
+  //   elementType: ElementType.OL,
+  //   children: [
+  //     {
+  //       label: '空心菱形无序列表',
+  //       icon: IconClass.DISORDER_LIST_TO_HOLLOW_DIAMOND,
+  //       action: ActionType.EDIT,
+  //     },
+  //     {
+  //       label: '空心圆点无序列表',
+  //       icon: IconClass.DISORDER_LIST_TO_HOLLOW_DOT,
+  //       action: ActionType.EDIT,
+  //     },
+  //     {
+  //       label: '空心方点无序列表',
+  //       icon: IconClass.DISORDER_LIST_TO_HOLLOW_SQUARE_DOT,
+  //       action: ActionType.EDIT,
+  //     },
+  //     {
+  //       label: '实心菱形无序列表',
+  //       icon: IconClass.DISORDER_LIST_TO_SOLID_DIAMOND,
+  //       action: ActionType.EDIT,
+  //     },
+  //     {
+  //       label: '实心圆点无序列表',
+  //       icon: IconClass.DISORDER_LIST_TO_SOLID_DOT,
+  //       action: ActionType.EDIT,
+  //     },
+  //     {
+  //       label: '实心方点无序列表',
+  //       icon: IconClass.DISORDER_LIST_TO_SOLID_SQUARE_DOT,
+  //       action: ActionType.EDIT,
+  //     },
+  //     {
+  //       label: '打勾无序列表',
+  //       icon: IconClass.DISORDER_LIST_TO_TICK,
+  //       isRightPartLine: true,
+  //       action: ActionType.EDIT,
+  //     },
+  //   ],
+  // },
   {
     label: '清除格式',
     icon: IconClass.CLEAR_STYLE,
