@@ -44,7 +44,10 @@
           :fields="['viewId', 'viewName']"
           :width="'460'"
           :height="'300'"
-          :columns="[{ prop: 'viewName', title: '名称' }]"
+          :columns="[
+            { prop: 'appCode', title: '名称编码' },
+            { prop: 'viewName', title: '名称' },
+          ]"
           :requestJSON-event="['change', 'enter']"
         ></v-combogrid>
       </el-form-item>
@@ -146,6 +149,7 @@
     state.moduleLoading = true
     let params = {
       ...state.menuForm,
+      extensionFields: JSON.stringify(state.menuForm.extensionFields || {}),
     }
     if (!params.menuPid) params.menuPid = 0
     _this.$http

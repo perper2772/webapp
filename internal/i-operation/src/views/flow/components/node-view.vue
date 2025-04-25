@@ -3,40 +3,65 @@
   <div class="node-main flex-column">
     <div class="node-title flex-row">
       <div class="node-icon flex-row flex-center">
-        <el-image :style="{ width: state.size, height: state.size }" :src="state.node.icon" fit="fill" />
+        <el-image :style="{ width: state.size, height: state.size }" :src="state.data.icon" fit="fill" />
       </div>
       <div class="node-type flex-row">
-        {{ state.node.type }}
+        {{ state.data.type }}
       </div>
     </div>
     <div class="node-desc flex-row">
-      {{ state.node.label }}
+      {{ state.data.label }}
     </div>
   </div>
 </template>
 <script setup>
-  import { reactive, getCurrentInstance, nextTick, onMounted } from 'vue'
+  import { reactive, watch, nextTick, onMounted, inject } from 'vue'
   const props = defineProps({
     data: Object,
   })
-
   const state = reactive({
-    node: props.data,
+    data: {
+      type: '',
+      label: '',
+      icon: '',
+      shape: '',
+      node: null,
+      disabled: false,
+    },
     size: '18px',
   })
+  //const getNode = inject('getNode',null)
+
+  watch(
+    () => props,
+    (newVal) => {
+      if (newVal.data) {
+        state.data = newVal.data
+      }
+    },
+    { deep: true }
+  )
   onMounted(() => {
-    //console.log(state.node)
+    if (props.data) {
+      state.data = props.data
+    }
+    /*
+    if(getNode!=null){
+      const node = getNode();
+      state.data=node.data
+    }
+    */
   })
 </script>
 <style lang="scss" scoped>
   .node-main {
-    margin-left: 4px;
-    margin-top: 4px;
-    width: 140px;
-    height: 64px;
+    min-width: 140px;
+    min-height: 64px;
+    width: 100%;
+    height: 100%;
     font-size: 12px;
     border: 1px solid #409eff;
-    border-radius: 4px;
+    border-radius: 2px;
   }
   .node-title {
     height: 24px;
@@ -63,5 +88,6 @@
     padding: 2px;
     justify-content: flex-start;
     align-items: center;
+    background: #fff;
   }
 </style>

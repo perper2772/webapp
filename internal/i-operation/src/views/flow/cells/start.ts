@@ -1,12 +1,18 @@
-import { NODE_TYPE_START } from '../constant'
+import { NODE_TYPE_START, ports } from '../constant'
 import icon from '../assets/start-icon.svg'
 
 const config: LiteFlowNode = {
   label: '开始',
   type: NODE_TYPE_START,
-  icon,
+  icon: icon,
+  option: {
+    disabled: false,
+    resizable: false,
+  },
   node: {
-    primer: 'circle',
+    shape: NODE_TYPE_START,
+    ports: ports,
+    data: {},
   },
 }
 

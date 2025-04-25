@@ -105,11 +105,12 @@
               v-model:inputlabel="state.panel['modName']"
               :fields="['modId', 'modName']"
               :height="'300'"
-              :width="'600'"
+              :width="'800'"
               :columns="[
                 { prop: 'modName', title: '名称' },
+                { prop: 'appCode', title: '应用编码', width: '100px' },
                 { prop: 'modCode', title: '编码', width: '100px' },
-                { prop: 'modType', title: '类型', width: '80px' },
+                { prop: 'modType', title: '类型', width: '60px' },
                 { prop: 'modPath', title: '地址' },
               ]"
               :request-event="['change', 'enter']"

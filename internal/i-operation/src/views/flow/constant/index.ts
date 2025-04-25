@@ -1,6 +1,6 @@
 /** 常量 */
-export const NODE_WIDTH = 30 // 节点宽度
-export const NODE_HEIGHT = 30 // 节点高度
+export const NODE_WIDTH = 140 // 节点宽度
+export const NODE_HEIGHT = 64 // 节点高度
 export const MIN_ZOOM = 0.1
 export const MAX_ZOOM = 3.0
 export const ZOOM_STEP = 0.1
@@ -97,4 +97,84 @@ export enum ConditionTypeEnum {
   ABSTRACT = 'ABSTRACT', // abstract
 
   DEFAULT = 'DEFAULT', // default
+}
+
+// #region 初始化图形
+export const ports = {
+  groups: {
+    top: {
+      position: 'top',
+      attrs: {
+        circle: {
+          r: 5,
+          magnet: true,
+          stroke: '#5F95FF',
+          strokeWidth: 1,
+          fill: '#fff',
+          style: {
+            visibility: 'hidden',
+          },
+        },
+      },
+    },
+    right: {
+      position: 'right',
+      attrs: {
+        circle: {
+          r: 5,
+          magnet: true,
+          stroke: '#5F95FF',
+          strokeWidth: 1,
+          fill: '#fff',
+          style: {
+            visibility: 'hidden',
+          },
+        },
+      },
+    },
+    bottom: {
+      position: 'bottom',
+      attrs: {
+        circle: {
+          r: 5,
+          magnet: true,
+          stroke: '#5F95FF',
+          strokeWidth: 1,
+          fill: '#fff',
+          style: {
+            visibility: 'hidden',
+          },
+        },
+      },
+    },
+    left: {
+      position: 'left',
+      attrs: {
+        circle: {
+          r: 5,
+          magnet: true,
+          stroke: '#5F95FF',
+          strokeWidth: 1,
+          fill: '#fff',
+          style: {
+            visibility: 'hidden',
+          },
+        },
+      },
+    },
+  },
+  items: [
+    {
+      group: 'top',
+    },
+    {
+      group: 'right',
+    },
+    {
+      group: 'bottom',
+    },
+    {
+      group: 'left',
+    },
+  ],
 }
