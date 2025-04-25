@@ -124,36 +124,37 @@ export class baseHttp {
   }
 
   public get<T = any>(url: string, config?: AxiosRequestConfig): Promise<AxiosResponse<Result<T>>> {
-    this.processGatewayUrl(url, config)
+    url = this.processGatewayUrl(url, config)
     return this.instance.get(url, config)
   }
 
   public post<T = any>(url: string, data?: any, config?: AxiosRequestConfig): Promise<AxiosResponse<Result<T>>> {
-    this.processGatewayUrl(url, config)
+    url = this.processGatewayUrl(url, config)
     return this.instance.post(url, data, config)
   }
 
   private processGatewayUrl(url: string, config: AxiosRequestConfig<any>) {
-    // if (gateway != undefined) {
-    //   if (url?.includes('/api/hos-emr') || url?.includes('/hos-emr')) {
-    //     url = hos_emr + url
-    //   } else if (url?.includes('/api/hit-basis') || url?.includes('/hit-basis')) {
-    //     url = hit_basis + url
-    //   }
+    if (gateway != undefined) {
+      if (url?.includes('/api/hos-emr')) {
+        url = hos_emr + url
+      } else if (url?.includes('/api/his-basis')) {
+        url = hit_basis + url
+      }
+
       if (project_env != undefined && project_env != '') {
         config.headers['project-env'] = project_env
       }
-    // }
+    }
     return url
   }
 
   public put<T = any>(url: string, data?: any, config?: AxiosRequestConfig): Promise<AxiosResponse<Result<T>>> {
-    this.processGatewayUrl(url, config)
+    url = this.processGatewayUrl(url, config)
     return this.instance.put(url, data, config)
   }
 
   public delete<T = any>(url: string, config?: AxiosRequestConfig): Promise<AxiosResponse<Result<T>>> {
-    this.processGatewayUrl(url, config)
+    url = this.processGatewayUrl(url, config)
     return this.instance.delete(url, config)
   }
 

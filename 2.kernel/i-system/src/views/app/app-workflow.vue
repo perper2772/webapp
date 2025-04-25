@@ -287,7 +287,7 @@
     menuName: '',
     menuNo: '',
     menuIcon: '',
-    menuOpen: '',
+    menuOpen: 'VF',
     menuState: 'Y',
     viewId: '',
     VIEW_NAME: '',

@@ -6,6 +6,7 @@
       display: 'flex',
       flexDirection: module.options.layoutDirection === 'vertical' ? 'column' : 'row',
       alignItems: 'flex-start',
+      ...styles,
     }"
     :disabled="module.options.disabled"
     @focus="focus"
@@ -42,7 +43,7 @@
     setup(props, context) {
       const { proxy } = getCurrentInstance()
       const _this = proxy
-      const { formModel } = getBaseComponent(props.module, props.model)
+      const { formModel, styles } = getBaseComponent(props.module, props.model)
 
       const focus = () => {
         eval(_this.module.options.event['focus'])
@@ -67,6 +68,7 @@
         focus,
         change,
         blur,
+        styles,
         // ...toRefs(state),
       }
     },

@@ -31,12 +31,8 @@
       default: false,
     },
   })
-
-  onMounted(() => {})
-
-  onUnmounted(() => {})
 </script>
-<style scoped rel="stylesheet/scss" lang="scss">
+<style scoped lang="scss">
   .v-title {
     display: flex;
     display: inline-flex;
@@ -48,7 +44,7 @@
     align-items: center;
     font-size: var(--v-base-font-size);
     font-weight: bold;
-    border-bottom: 0.5px solid #409eff;
+    border-bottom: 1px solid #409eff;
     padding-top: 2px;
     padding-bottom: 2px;
     border-color: var(--theme-color);

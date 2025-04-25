@@ -134,6 +134,13 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
         },
       },
     },
+    css: {
+      preprocessorOptions: {
+        scss: {
+          api: 'modern-compiler', // or "modern"
+        },
+      },
+    },
   })
 }
 export default config
