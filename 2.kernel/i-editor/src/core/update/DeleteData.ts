@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-25 12:26:06
+ * @LastEditTime: 2025-04-25 14:06:52
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\DeleteData.ts
  * @Description: 删除旧的元素
  */
@@ -49,6 +49,9 @@ export class DeleteData {
     // 如果删除的是表格元素， 需要找到当前的表格
     if (!!cursorElement.tableId) {
       for (let i: number = 0; i < elementArr.length; i++) {
+        if (!elementArr[i] || !Object.keys(elementArr[i]).length || !elementArr[i].hasOwnProperty('id')) {
+          continue
+        }
         // 判断是不是操作表格内的元素
         if (cursorElement.tableId === elementArr[i].id) {
           elementArr = elementArr[i].trArr[Number(cursorElement.rowIndex)][Number(cursorElement.colIndex)].elementList!
@@ -118,6 +121,7 @@ export class DeleteData {
       spliceIndex = index_01
       spliceNum = index_02 - index_01 + 1
       console.log(558888888888888, cursorElement, elementArr[index_01 - 1], elementArr[index_02 + 1])
+      editor.setSelectionELidArr([])
       editor.setcursorRecordData({
         ...cursorElement,
         prevEl: index_01 > 0 ? elementArr[index_01 - 1] : {},
