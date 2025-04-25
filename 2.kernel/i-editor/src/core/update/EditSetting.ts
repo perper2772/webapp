@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-25 15:23:39
+ * @LastEditTime: 2025-04-25 15:54:16
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\EditSetting.ts
  * @Description: 编辑操作设置
  */
@@ -122,6 +122,8 @@ export class EditSetting {
         if (!!element?.fontSize) {
           addfontSize = Number(element?.fontSize)
         }
+        if (addfontSize >= 72) return
+
         addfontSize++
         newStyle.fontSize = addfontSize
         break
@@ -131,6 +133,7 @@ export class EditSetting {
         if (!!element?.fontSize) {
           subtractfontSize = Number(element?.fontSize)
         }
+        if (subtractfontSize <= 6) return
         subtractfontSize--
         newStyle.fontSize = subtractfontSize
         break

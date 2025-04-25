@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:03:28
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-25 15:28:32
+ * @LastEditTime: 2025-04-25 15:52:38
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\editorToolBarJson.ts
  * @Description:
  */
@@ -140,18 +140,21 @@ const edit: IEditorToolBar[] = [
     type: editHandleType.DROP_DOWN,
     children: [
       { label: '初号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '56' },
+      { label: '小初', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '48' },
       { label: '一号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '34' },
+      { label: '小一号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '32' },
       { label: '二号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '29' },
       { label: '小二号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '24' },
       { label: '三号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '21' },
+      { label: '小三号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '20' },
       { label: '四号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '18' },
       { label: '小四号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '16' },
       { label: '五号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '14' },
       { label: '小五号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '12' },
-      { label: '六号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '7.5' },
-      { label: '小六号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '6' },
-      { label: '七号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '5.5' },
-      { label: '八号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '5.5' },
+      { label: '六号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '10' },
+      { label: '小六号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '8' },
+      { label: '七号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '7' },
+      { label: '八号', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '6' },
       { label: '8', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '8' },
       { label: '9', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '9' },
       { label: '10', editType: EditType.FONT_SIZE, action: ActionType.EDIT, value: '10' },
