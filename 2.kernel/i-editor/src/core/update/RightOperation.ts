@@ -1,9 +1,9 @@
 /*
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-04-09 11:20:59
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-25 17:03:32
- * @FilePath: \webapp\2.kernel\i-editor\src\core\update\rightClickOperation.ts
+ * @LastEditors: actor
+ * @LastEditTime: 2025-04-25 18:21:34
+ * @FilePath: \webapp\2.kernel\i-editor\src\core\update\RightOperation.ts
  * @Description: 右键操作
  */
 import Editor from '../Editor'
@@ -65,7 +65,7 @@ export class RightOperation {
       item.value == TableBorders.TABLE_All_BORDER ||
       item.value == TableBorders.TABLE_NO_BORDER ||
       item.value == TableBorders.TABLE_OUTSIDE_BORDER ||
-      item.value == TableBorders.TABLE_INNER_BORDER
+      item.value == TableBorders.TABLE_INSIDE_BORDER
     ) {
       // 表格边框
       this.tableBorders(item)

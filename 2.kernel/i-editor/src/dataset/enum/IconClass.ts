@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-09 11:58:12
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-10 14:31:23
+ * @LastEditors: actor
+ * @LastEditTime: 2025-04-25 18:14:31
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\enum\IconClass.ts
  * @Description: 图标数据
  */
@@ -42,6 +42,7 @@ export enum IconClass {
   TABLE_All_BORDER = 'tableAllBorder', // 表格所有边框
   TABLE_NO_BORDER = 'tableNoBorder', // 表格无边框
   TABLE_OUTSIDE_BORDER = 'tableOutsideBorder', // 表格外边框
+  TABLE_INSIDE_BORDER = 'tableInsideBorder', // 表格内边框
   TABLE_CELL_BORDER = 'tableCellBorder', // 表格单元格外边框
   TABLE_TOP_BORDER = 'tableTopBorder', // 表格上边框
   TABLE_BOTTOM_BORDER = 'tableBottomBorder', // 表格下边框

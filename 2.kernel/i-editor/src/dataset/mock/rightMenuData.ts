@@ -91,7 +91,7 @@ export const unselectedTable: IEditorToolBar[] = [
       { label: '所有边框', icon: IconClass.TABLE_All_BORDER, value: TableBorders.TABLE_All_BORDER, forbidden: false },
       { label: '无边框', icon: IconClass.TABLE_NO_BORDER, value: TableBorders.TABLE_NO_BORDER, forbidden: false },
       { label: '外边框', icon: IconClass.TABLE_OUTSIDE_BORDER, value: TableBorders.TABLE_OUTSIDE_BORDER, forbidden: false },
-      { label: '内边框', icon: IconClass.TABLE_OUTSIDE_BORDER, value: TableBorders.TABLE_INNER_BORDER, forbidden: false },
+      { label: '内边框', icon: IconClass.TABLE_INSIDE_BORDER, value: TableBorders.TABLE_INSIDE_BORDER, forbidden: false },
       // { label: '上边框', icon: IconClass.TABLE_TOP_BORDER, value: TableBorders.TABLE_TOP_BORDER, forbidden: false },
       // { label: '下边框', icon: IconClass.TABLE_BOTTOM_BORDER, value: TableBorders.TABLE_BOTTOM_BORDER, forbidden: false },
       // { label: '右边框', icon: IconClass.TABLE_RIGHT_BORDER, value: TableBorders.TABLE_RIGHT_BORDER, forbidden: false },

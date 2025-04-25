@@ -207,11 +207,11 @@ export class TableDraw {
             endingHorizontalLine = false
             endingVerticalLine = false
           }
-          if (a == tableData.length - 1 && rowList.borderType != TableBorders.TABLE_INNER_BORDER) {
+          if (a == tableData.length - 1 && rowList.borderType != TableBorders.TABLE_INSIDE_BORDER) {
             // 最后一行 绘制结束横线
             endingHorizontalLine = true
           }
-          if (b == tableData[a].length - 1 && rowList.borderType != TableBorders.TABLE_INNER_BORDER) {
+          if (b == tableData[a].length - 1 && rowList.borderType != TableBorders.TABLE_INSIDE_BORDER) {
             // 最后一列 绘制结束竖线
             endingVerticalLine = true
           }
@@ -223,7 +223,7 @@ export class TableDraw {
             // 绘制  第一行 第一列 上横线和左竖线
             horizontalLineState = a == 0
             verticalLineState = b == 0
-          } else if (rowList.borderType == TableBorders.TABLE_INNER_BORDER) {
+          } else if (rowList.borderType == TableBorders.TABLE_INSIDE_BORDER) {
             // 内部线
             //不绘制 第一条横线和第一条竖线
             horizontalLineState = a != 0
