@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-04-09 11:20:59
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-24 14:51:28
+ * @LastEditTime: 2025-04-25 17:03:32
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\rightClickOperation.ts
  * @Description: 右键操作
  */
@@ -61,6 +61,14 @@ export class RightOperation {
     ) {
       // 删除表格行、列
       this.tableDeletion(item)
+    } else if (
+      item.value == TableBorders.TABLE_All_BORDER ||
+      item.value == TableBorders.TABLE_NO_BORDER ||
+      item.value == TableBorders.TABLE_OUTSIDE_BORDER ||
+      item.value == TableBorders.TABLE_INNER_BORDER
+    ) {
+      // 表格边框
+      this.tableBorders(item)
     }
   }
   // 表格插入行、列
@@ -473,6 +481,23 @@ export class RightOperation {
     }
     this.editor.setTableSelection({})
     editorCursor.style.display = 'none'
+    editor.render({
+      isSetCursor: true,
+      isComputeElment: false,
+      isComputeRowAndPage: true,
+    })
+  }
+  public tableBorders(payload: any) {
+    let editor: Editor = this.editor, // 编辑器实例
+      cursorRecordData: ICursorRecordData = editor.getcursorRecordData(), // 获取光标记录数据
+      elementList: IElementList = editor.getElementList(), // 所有canvas编辑器的配置项
+      editorZone: string = editor.getEditorZone(), // 当前可操作编辑的区域
+      elementArr: IElement[] = elementList[editorZone].elementList!,
+      tableInsertion: number = 0
+    if (cursorRecordData.tableId) {
+      tableInsertion = elementArr.findIndex((item) => item.id === cursorRecordData.tableId)
+    }
+    elementArr[tableInsertion].borderType = payload.value
     editor.render({
       isSetCursor: true,
       isComputeElment: false,

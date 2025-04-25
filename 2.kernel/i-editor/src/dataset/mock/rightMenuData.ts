@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-04-09 17:26:03
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-23 09:49:56
+ * @LastEditTime: 2025-04-25 17:06:41
  * @FilePath: \editor\2.kernel\i-editor\src\dataset\mock\rightMenuData.ts
  * @Description: 右键菜单数据
  */
@@ -91,16 +91,17 @@ export const unselectedTable: IEditorToolBar[] = [
       { label: '所有边框', icon: IconClass.TABLE_All_BORDER, value: TableBorders.TABLE_All_BORDER, forbidden: false },
       { label: '无边框', icon: IconClass.TABLE_NO_BORDER, value: TableBorders.TABLE_NO_BORDER, forbidden: false },
       { label: '外边框', icon: IconClass.TABLE_OUTSIDE_BORDER, value: TableBorders.TABLE_OUTSIDE_BORDER, forbidden: false },
-      { label: '上边框', icon: IconClass.TABLE_TOP_BORDER, value: TableBorders.TABLE_TOP_BORDER, forbidden: false },
-      { label: '下边框', icon: IconClass.TABLE_BOTTOM_BORDER, value: TableBorders.TABLE_BOTTOM_BORDER, forbidden: false },
-      { label: '右边框', icon: IconClass.TABLE_RIGHT_BORDER, value: TableBorders.TABLE_RIGHT_BORDER, forbidden: false },
-      { label: '左边框', icon: IconClass.TABLE_LEFT_BORDER, value: TableBorders.TABLE_LEFT_BORDER, forbidden: false },
-      {
-        label: '单元格外边框',
-        icon: IconClass.TABLE_CELL_BORDER,
-        value: IconClass.TABLE_CELL_BORDER,
-        forbidden: false,
-      },
+      { label: '内边框', icon: IconClass.TABLE_OUTSIDE_BORDER, value: TableBorders.TABLE_INNER_BORDER, forbidden: false },
+      // { label: '上边框', icon: IconClass.TABLE_TOP_BORDER, value: TableBorders.TABLE_TOP_BORDER, forbidden: false },
+      // { label: '下边框', icon: IconClass.TABLE_BOTTOM_BORDER, value: TableBorders.TABLE_BOTTOM_BORDER, forbidden: false },
+      // { label: '右边框', icon: IconClass.TABLE_RIGHT_BORDER, value: TableBorders.TABLE_RIGHT_BORDER, forbidden: false },
+      // { label: '左边框', icon: IconClass.TABLE_LEFT_BORDER, value: TableBorders.TABLE_LEFT_BORDER, forbidden: false },
+      // {
+      //   label: '单元格外边框',
+      //   icon: IconClass.TABLE_CELL_BORDER,
+      //   value: IconClass.TABLE_CELL_BORDER,
+      //   forbidden: false,
+      // },
     ],
   },
   {
