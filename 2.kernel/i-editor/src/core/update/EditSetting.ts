@@ -3,14 +3,14 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-25 15:54:16
+ * @LastEditTime: 2025-04-27 11:13:55
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\EditSetting.ts
  * @Description: 编辑操作设置
  */
 import { WRAP } from '../../dataset/constant/Common'
 import { EditType } from '../../dataset/enum/EventType'
 import { ICursorRecordData } from '../../interface/IEditor'
-import { IElement } from '../../interface/IElementList'
+import { IElement, IElementList } from '../../interface/IElementList'
 import Editor from '../Editor'
 
 export class EditSetting {
@@ -33,6 +33,7 @@ export class EditSetting {
           payload.editType == EditType.END ||
           payload.editType == EditType.SPACE_AROUND), // 对齐方式
       editType_superOrSub = !!payload.editType && (payload.editType == EditType.SUB || payload.editType == EditType.SUPER), // 上下标
+      editType_clearAll = !!payload.editType && payload.editType == EditType.CLEAR_ALL, // 清空
       isEdit: Boolean = false
 
     // 判断是否可以进入编辑操作设置
@@ -40,56 +41,70 @@ export class EditSetting {
       isEdit = !!editType_textAlgin
     } else if (!!editType_superOrSub) {
       isEdit = !!editType_superOrSub && !!selectionELidArr.length && selectionELidArr.length == 1
+    } else if (!!editType_clearAll) {
+      isEdit = !!editType_clearAll
     } else {
       isEdit = !!selectionELidArr.length && (!!payload.action || !!payload.editType)
     }
 
     console.log(77777, payload)
     if (!isEdit) return
-    console.log(888888888, isEdit)
 
     let cursorRecordData: ICursorRecordData = this.editor.getcursorRecordData(),
       editorZone: string = this.editor.getEditorZone(),
       elementList: IElement[] = this.editor.getElementList()[editorZone].elementList,
       newElementList: IElement[] = elementList
 
-    // 设置上下标的时候， 如果选区的节点大于了1个的时候，直接返回
-    if ((payload.editType == EditType.SUB || payload.editType == EditType.SUPER) && selectionELidArr.length > 1) return
-
-    // 判断是不是设置表格里面的元素
-    if (!!cursorRecordData.tableId) {
-      let curTableElment: any = elementList.filter((item: IElement) => item.id === cursorRecordData.tableId)
-      newElementList = curTableElment[0].trArr[cursorRecordData.rowIndex!][cursorRecordData.colIndex!].elementList
-    }
-
-    // 对齐操作设置
-    if (editType_textAlgin) {
-      // 设置对齐方式
-      let { paragraphStartIndex, paragraphEndIndex } = this.editor
-          .getComputeParagraphStartEndElement()
-          .render({ cursorRecordData, selectionELidArr, elementList: newElementList }),
-        paragraphEndElment: IElement = newElementList[paragraphEndIndex + 1],
-        endIndex = paragraphEndIndex
-
-      if (!!paragraphEndElment.value && paragraphEndElment.value == WRAP) {
-        endIndex = paragraphEndIndex + 1
-      }
-      for (let i = paragraphStartIndex; i <= endIndex; i++) {
-        newElementList[i] = {
-          ...newElementList[i],
-          ...this.settingStyle({ element: newElementList[i], style: payload }),
-        }
-      }
+    // 如果是清空的时候，直接清空内容(清空内容只是清除当前编辑区域的所有内容)
+    if (payload.editType == EditType.CLEAR_ALL) {
+      let newElement: IElement = [this.editor.getComputeElment().render({ value: WRAP })],
+        clearElementList = this.editor.getElementList()
+      clearElementList[editorZone].elementList = newElement
+      this.editor.setElementList(clearElementList)
     } else {
-      // 字体相关的样式
-      newElementList.forEach((element: IElement, i: number) => {
-        if (!!element.id && selectionELidArr.includes(element.id)) {
+      // 设置上下标的时候， 如果选区的节点大于了1个的时候，直接返回
+      if ((payload.editType == EditType.SUB || payload.editType == EditType.SUPER) && selectionELidArr.length > 1) return
+
+      // 判断是不是设置表格里面的元素
+      if (!!cursorRecordData.tableId) {
+        let curTableElment: any = elementList.filter((item: IElement) => item.id === cursorRecordData.tableId)
+        newElementList = curTableElment[0].trArr[cursorRecordData.rowIndex!][cursorRecordData.colIndex!].elementList
+      }
+
+      // 对齐操作设置
+      if (editType_textAlgin) {
+        // 设置对齐方式
+        let { paragraphStartIndex, paragraphEndIndex } = this.editor
+            .getComputeParagraphStartEndElement()
+            .render({ cursorRecordData, selectionELidArr, elementList: newElementList }),
+          paragraphEndElment: IElement = newElementList[paragraphEndIndex + 1],
+          endIndex = paragraphEndIndex
+
+        if (!!paragraphEndElment.value && paragraphEndElment.value == WRAP) {
+          endIndex = paragraphEndIndex + 1
+        }
+        for (let i = paragraphStartIndex; i <= endIndex; i++) {
           newElementList[i] = {
-            ...element,
-            ...this.settingStyle({ element, style: payload }),
+            ...newElementList[i],
+            ...this.settingStyle({ element: newElementList[i], style: payload }),
           }
         }
-      })
+      } else {
+        // 字体相关的样式
+        newElementList.forEach((element: IElement, i: number) => {
+          if (!!element.id && selectionELidArr.includes(element.id)) {
+            // 清空格式
+            if (payload.editType == EditType.CLEAR_STYLE) {
+              newElementList[i] = this.editor.getComputeElment().render({ value: element.value, id: element.id })
+            } else {
+              newElementList[i] = {
+                ...element,
+                ...this.settingStyle({ element, style: payload }),
+              }
+            }
+          }
+        })
+      }
     }
 
     // 开始渲染

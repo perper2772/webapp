@@ -63,4 +63,6 @@ export enum EditType {
   CENTER = textAlign.CENTER, // 居中对齐
   END = textAlign.END, // 两端对齐
   SPACE_AROUND = textAlign.SPACE_AROUND, // 分散对齐
+  CLEAR_STYLE = 'clear_style', // 清空格式
+  CLEAR_ALL = 'clear_all', // 清空
 }

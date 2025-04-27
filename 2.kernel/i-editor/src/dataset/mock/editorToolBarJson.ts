@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:03:28
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-25 15:52:38
+ * @LastEditTime: 2025-04-27 10:18:59
  * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\editorToolBarJson.ts
  * @Description:
  */
@@ -421,11 +421,13 @@ const edit: IEditorToolBar[] = [
     label: '清除格式',
     icon: IconClass.CLEAR_STYLE,
     action: ActionType.EDIT,
+    editType: EditType.CLEAR_STYLE,
   },
   {
     label: '清空',
     icon: IconClass.CLEAR,
     action: ActionType.EDIT,
+    editType: EditType.CLEAR_ALL,
   },
   {
     label: '全选',

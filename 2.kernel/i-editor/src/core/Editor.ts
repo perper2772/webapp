@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-25 14:10:46
+ * @LastEditTime: 2025-04-27 10:58:45
  * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -311,7 +311,10 @@ export default class Editor {
   /**
    * 设置画布的数据和配置
    * */
-  // 设置页码
+  // 编辑器的绘制数据
+  public setElementList(val: IElementList) {
+    return (this.elementList = val)
+  } // 设置页码
   public setPageNo(val: number) {
     this.pageNo = val
   }
