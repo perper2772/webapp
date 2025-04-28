@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-27 14:15:58
+ * @LastEditTime: 2025-04-28 14:52:37
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -438,6 +438,7 @@ export class Cursor {
    */
   public findRowList(payload: any): any {
     let { rowList, cursorRecordData } = payload,
+      { scale } = this.editor.getSize().getScaleEditorOption(),
       curRow: IRowList = {},
       curlocElData: any = {},
       offsetX: number = 0
@@ -457,7 +458,7 @@ export class Cursor {
           // 判断是不是在表格内触发的
           if (!!cursorRecordData.tableId && !!rowData[i].id && cursorRecordData.tableId === rowData[i].id) {
             for (let colI: number = 0; colI < cursorRecordData.colIndex; colI++) {
-              offsetX += rowData[i].cols[colI]
+              offsetX += rowData[i].cols[colI] * scale!
             }
             let curRowListData: any = this.findRowList({
               rowList: rowData[i].trArr[Number(cursorRecordData.rowIndex)][Number(cursorRecordData.colIndex)].rowList,
@@ -575,6 +576,7 @@ export class Cursor {
   public setCursorElement(payload: ICursorRecordData, zoneWidth: number) {
     let editor: Editor = this.editor, // 编辑器实例
       zone: string = editor.getEditorZone(),
+      { scale } = editor.getSize().getScaleEditorOption(),
       elementList: IElementList = editor.getElementList(), // 所有canvas编辑器的配置项
       elementArr: IElement[] = elementList[zone].elementList!, // 页眉、正文、页尾区域数据
       // CONTROL_TYPE.TYPE1 //小括号
@@ -591,7 +593,7 @@ export class Cursor {
 
     if (payload.tableId) {
       let tableInsertion = elementArr.findIndex((item: any) => item.id === payload!.tableId)
-      cursorElement.zoneWidth = elementArr[tableInsertion].cols[Number(payload.colIndex)]
+      cursorElement.zoneWidth = elementArr[tableInsertion].cols[Number(payload.colIndex)] * scale!
       elementArr = elementArr[tableInsertion].trArr[Number(payload.rowIndex)][Number(payload.colIndex)].elementList!
     }
     // 判断鼠标前元素id是否存在
