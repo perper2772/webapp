@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 14:39:07
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-09 10:03:58
+ * @LastEditTime: 2025-04-28 17:12:02
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\mousedown.ts
  * @Description: 鼠标按下事件，用于鼠标按下时触发
  */
@@ -22,6 +22,7 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
     console.log('鼠标左键按下', host)
     let editor: any = (host as any).editor,
       container: HTMLDivElement = editor.getContainerParentNode(),
+      { pscales } = editor.getSize().getScaleEditorOption(),
       zone: string = editor.getEditorZone(),
       { minTopBottomMargin, headerHeight, bodyHeight, footerHeight } = editor.getPosition().startPosition(),
       editorCursor: any = container.querySelector('.editor-cursor'),
@@ -62,6 +63,7 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
 
     // 获取当前页码的鼠标的位置
     curLoc = editor.getCursor().getCursorPosition({ x: loc.x, y: loc.y, evtType: EventType.MOUSE_DOWN })
+    console.log('curLoc', curLoc)
     if (!!editorCursor && !!curLoc && Object.keys(curLoc).length > 0) {
       editorCursor.style.display = 'block'
       editorCursor.style.top = curLoc.y + 'px'

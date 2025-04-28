@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-28 15:07:32
+ * @LastEditTime: 2025-04-28 17:17:21
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -61,6 +61,7 @@ export class Cursor {
       zoneWidth: number = innerWidth, //默认正文宽度度，如是表格在下方改变
       headerZoneSize: number = minTopBottomMargin + headerHeight, // 判断光标在不在页眉的区间
       footerZoneSize: number = headerZoneSize + bodyHeight, // 判断光标在不在页脚的区间
+      { scales } = this.editor.getSize().getScaleEditorOption(),
       cursorData: ICursorRecordData = JSON.parse(JSON.stringify(this.mousePosition({ x, y, page: pageNo })))
     // 判断是再页眉还是页脚
     if (zone == EditorZone.HEADER) {
@@ -407,7 +408,10 @@ export class Cursor {
       //     curLoc.h = defaultFontlineHeight! * defaultFontlineSpace!
       //   }
       // }
-      curLoc.y = currentPaper!.height! * pageNumber + pageGap! * pageNumber + dataSetCurrent.renderCoordinate.endY - curLoc.h
+      curLoc.y =
+        (currentPaper!.height! * pageNumber + pageGap! * pageNumber) * scales +
+        dataSetCurrent.renderCoordinate.endY * scales -
+        curLoc.h
       curLoc.x = cursorPosStartX
       // 存放鼠标的数据
       console.log('光标的位置：', cursorData)
@@ -697,7 +701,7 @@ export class Cursor {
     // 初始化鼠标位置相关的变量
     let { page = 0, x = 0, y = 0 } = payload,
       { offsetX } = this.editor.getPosition().startPosition(),
-      { pageGap, scale } = this.size.getScaleEditorOption(),
+      { pageGap, scale, scales } = this.size.getScaleEditorOption(),
       PageHeight: number = this.editor.getSize().getHeight() + pageGap!, // 一页的总高度，包括页面间隔
       zone: string = this.editor.getEditorZone(),
       rowList: IRowList[] = this.elementList[zone]!.rowList!,
@@ -722,7 +726,8 @@ export class Cursor {
         // prevSetCurrent: {} as IRowList, //上一行
         // nxetSetCurrent: {} as IRowList, //下一行
       }
-
+    x = x / scales
+    y = y / scales
     //获取点击的本页数据
     for (let rowI: number = 0; rowI < rowList.length; rowI++) {
       let element: IRowList = rowList[rowI]
@@ -885,13 +890,18 @@ export class Cursor {
     // curLoc.nxetSetCurrent = nxetSetCurrent!
     curLoc.y = PageHeight * (dataSetCurrent.renderCoordinate.endPage - 1) + dataSetCurrent.renderCoordinate.endY - curLoc.h!
 
-    let textAlign: string = dataSetCurrent.textAlign ? dataSetCurrent.textAlign : ''
+    let textAlign: string = dataSetCurrent.textAlign ? dataSetCurrent.textAlign : '',
+      diffNum: number = 0,
+      initialX: number = 0
     if (textAlign == EditType.RIGHT) {
       //右对齐
+      initialX = dataSetCurrent.surplusWidth!
     } else if (textAlign == EditType.CENTER) {
       //居中对齐
+      initialX = dataSetCurrent.surplusWidth! / 2
     } else if (textAlign == EditType.END) {
       //两端对齐
+      // diffNum = this.componentElmentDiffNum(rowList, item)
     } else if (textAlign == EditType.CENTER) {
       //默认居中对齐
     } else {
@@ -958,7 +968,9 @@ export class Cursor {
         break
       }
     }
-    // console.log(curLoc);
+    curLoc.x = curLoc.x! * scales
+    curLoc.y = curLoc.y! * scales
+    curLoc.h = curLoc.h! * scales
     return curLoc
   }
 }
