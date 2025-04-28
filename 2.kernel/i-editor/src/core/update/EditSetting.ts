@@ -3,14 +3,14 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-27 11:13:55
+ * @LastEditTime: 2025-04-28 15:08:43
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\EditSetting.ts
  * @Description: 编辑操作设置
  */
 import { WRAP } from '../../dataset/constant/Common'
 import { EditType } from '../../dataset/enum/EventType'
 import { ICursorRecordData } from '../../interface/IEditor'
-import { IElement, IElementList } from '../../interface/IElementList'
+import { IElement } from '../../interface/IElementList'
 import Editor from '../Editor'
 
 export class EditSetting {
