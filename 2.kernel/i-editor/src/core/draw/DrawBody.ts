@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-18 15:32:46
+ * @LastEditTime: 2025-04-28 14:45:09
  * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawBody.ts
  * @Description: 绘制信息
  */
@@ -150,8 +150,8 @@ export class DrawBody {
         sumWidth: rowList.metrics.width, // 总宽度
         minWidth: rowList.minWidth, // 最小宽度
         minHeight: rowList.minHeight, // 最小高度
-      }
-
+      },
+      { scale } = this.editor.getSize().getScaleEditorOption()
     // 初始化行列表的绘制高度
     rowList.DrawHeight = []
     rowList.rows.forEach(() => {
@@ -177,7 +177,7 @@ export class DrawBody {
           //计算之前占用宽度
           for (let index = 0; index < rowList.cols.length; index++) {
             if (index < b) {
-              renderWidths += rowList.cols[index]
+              renderWidths += rowList.cols[index] * scale!
             } else {
               break
             }
@@ -193,7 +193,7 @@ export class DrawBody {
           pageFeedHeight,
           Draw: this.draw,
           DrawBody: this,
-          rowHeight: rowList.rows[a],
+          rowHeight: rowList.rows[a] * scale!,
           iMeasurementData,
           preloadPage,
           coordPage,

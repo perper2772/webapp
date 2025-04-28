@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-23 14:31:49
+ * @LastEditTime: 2025-04-27 14:15:58
  * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -17,7 +17,7 @@ import { ICurrentPaper } from '../../interface/IPaperConfig'
 import { IPosition } from '../../interface/IPosition'
 import { EditorZone } from '../../dataset/enum/Editor'
 import { debounceFn, excludeAttrFn } from '../../utils/index'
-import { EventType } from '../../dataset/enum/EventType'
+import { EventType, EditType } from '../../dataset/enum/EventType'
 import { ElementType } from '../../dataset/enum/ElementType'
 import { WRAP, CONTROL_TYPE, CONTROL_SYMBOL } from '../../dataset/constant/Common'
 
@@ -695,7 +695,7 @@ export class Cursor {
     // 初始化鼠标位置相关的变量
     let { page = 0, x = 0, y = 0 } = payload,
       { offsetX } = this.editor.getPosition().startPosition(),
-      { pageGap } = this.size.getScaleEditorOption(),
+      { pageGap, scale } = this.size.getScaleEditorOption(),
       PageHeight: number = this.editor.getSize().getHeight() + pageGap!, // 一页的总高度，包括页面间隔
       zone: string = this.editor.getEditorZone(),
       rowList: IRowList[] = this.elementList[zone]!.rowList!,
@@ -814,7 +814,7 @@ export class Cursor {
       //第几列
       let offsetXCol = offsetX
       for (const key in tableElement.cols) {
-        offsetXCol += tableElement.cols[key]
+        offsetXCol += tableElement.cols[key] * scale!
         // 判断curLoc.colIndex 与 x 的差值  在5 以内  1002 998   1000
         if (Math.abs(offsetXCol - x) <= 3) {
           curLoc.colsIndex = Number(key) //放置在表格竖线那条线上
@@ -882,6 +882,20 @@ export class Cursor {
     // curLoc.prevSetCurrent = prevSetCurrent!
     // curLoc.nxetSetCurrent = nxetSetCurrent!
     curLoc.y = PageHeight * (dataSetCurrent.renderCoordinate.endPage - 1) + dataSetCurrent.renderCoordinate.endY - curLoc.h!
+
+    let textAlign: string = dataSetCurrent.textAlign ? dataSetCurrent.textAlign : ''
+    if (textAlign == EditType.RIGHT) {
+      //右对齐
+    } else if (textAlign == EditType.CENTER) {
+      //居中对齐
+    } else if (textAlign == EditType.END) {
+      //两端对齐
+    } else if (textAlign == EditType.CENTER) {
+      //默认居中对齐
+    } else {
+      // 默认左对齐
+    }
+
     //dataSetCurrent  点击的哪一行的数据（如果点击的表格，则是表格中单元格中哪一行）
     for (let index = 0; index < dataSetCurrent!.elementList!.length; index++) {
       if (x > curLoc.x! + dataSetCurrent.elementList![index]!.metrics!.width!) {
