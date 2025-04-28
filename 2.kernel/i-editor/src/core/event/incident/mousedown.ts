@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 14:39:07
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-28 17:12:02
+ * @LastEditTime: 2025-04-28 18:16:44
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\mousedown.ts
  * @Description: 鼠标按下事件，用于鼠标按下时触发
  */
@@ -22,7 +22,7 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
     console.log('鼠标左键按下', host)
     let editor: any = (host as any).editor,
       container: HTMLDivElement = editor.getContainerParentNode(),
-      { pscales } = editor.getSize().getScaleEditorOption(),
+      { scale } = editor.getSize().getScaleEditorOption(),
       zone: string = editor.getEditorZone(),
       { minTopBottomMargin, headerHeight, bodyHeight, footerHeight } = editor.getPosition().startPosition(),
       editorCursor: any = container.querySelector('.editor-cursor'),
@@ -43,11 +43,12 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
     // 判断鼠标按下的位置，是不是属于当前可编辑的区域
     if (
       (zone == EditorZone.BODY &&
-        (loc.y <= minTopBottomMargin + headerHeight || loc.y > minTopBottomMargin + headerHeight + bodyHeight)) ||
-      (zone == EditorZone.HEADER && (loc.y > minTopBottomMargin + headerHeight || loc.y <= 0)) ||
+        (loc.y <= (minTopBottomMargin + headerHeight) * scale! ||
+          loc.y > (minTopBottomMargin + headerHeight + bodyHeight) * scale!)) ||
+      (zone == EditorZone.HEADER && (loc.y > (minTopBottomMargin + headerHeight) * scale! || loc.y <= 0)) ||
       (zone == EditorZone.FOOTER &&
-        (loc.y < minTopBottomMargin + headerHeight + bodyHeight ||
-          loc.y >= minTopBottomMargin + headerHeight + bodyHeight + footerHeight))
+        (loc.y < (minTopBottomMargin + headerHeight + bodyHeight) * scale! ||
+          loc.y >= (minTopBottomMargin + headerHeight + bodyHeight + footerHeight) * scale!))
     ) {
       return
     }

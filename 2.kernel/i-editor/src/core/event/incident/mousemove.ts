@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-18 10:50:50
- * @LastEditors: actor
- * @LastEditTime: 2025-04-28 17:51:44
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-04-28 18:12:18
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\event\incident\mousemove.ts
  * @Description: 处理鼠标移动事件
  */
@@ -67,6 +67,7 @@ export function mousemove(evt: MouseEvent, host: CanvasEvent) {
     } else {
       zone = EditorZone.FOOTER
     }
+    console.log(222222222, zone, editorZone)
     // 送鼠标移动在编辑画布的时候， 提示那个区域不可编辑
     if (zone && zone != editorZone) {
       let text: string = zone === EditorZone.HEADER ? '页眉' : zone === EditorZone.FOOTER ? '页脚' : '正文'
