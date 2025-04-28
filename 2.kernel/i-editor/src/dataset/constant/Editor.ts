@@ -2,9 +2,9 @@
  * @Author: actor
  * @Date: 2024-10-14 17:04:45
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-28 17:20:30
- * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\Editor.ts
+ * @LastEditors: actor
+ * @LastEditTime: 2025-04-28 17:38:53
+ * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\constant\Editor.ts
  * @Description: 编辑器默认的配置数据
  */
 import { IEditorOption } from '../../interface/IEditor'
@@ -33,8 +33,7 @@ export const editorOption: IEditorOption = {
   currentPaper: CUR_PAPER, // 纸张配置
   minTopBottomMargin: Math.floor(PaperMinMarin.MARGIN * PxMmRate.RATE), // 纸张的上下最小边界值
   rate: PxMmRate.RATE, // mm 和px之间的转换率
-  scale: 1, // 缩放比例
-  scales: 1, // 缩放比例
+  scale: 1.7, // 缩放比例
   pageGap: 15, // 纸张间隔
   marginIndicatorSize: 30, // 四角直角折线的大小(宽高度)
   marginIndicatorColor: '#999', // 四个角直角折线的颜色

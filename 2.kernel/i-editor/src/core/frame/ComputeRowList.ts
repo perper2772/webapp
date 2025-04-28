@@ -2,9 +2,9 @@
  * @Author: actor
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-27 11:02:05
- * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
+ * @LastEditors: actor
+ * @LastEditTime: 2025-04-28 17:29:04
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
 import { IComputeRowList } from '../../interface/IDraw'
@@ -26,7 +26,6 @@ export class ComputeRowList {
    * @param data 表格数据对象，包含表格的行数据和列数据等信息
    */
   public computeedTable(data: any) {
-    let { scale } = this.editor.getSize().getScaleEditorOption()
     // 遍历行数组
     for (let a = 0; a < data.trArr.length; a++) {
       // 遍历当前行的单元格数组
@@ -34,8 +33,7 @@ export class ComputeRowList {
         // 初始化当前单元格的行列表为空数组
         data.trArr[a][i].rowList = []
         // 设置当前单元格的内部宽度，如果不存在则计算得出
-        data.trArr[a][i].innerWidth =
-          this.computeCellWidth(i, data.trArr[a][i].col ? i + data.trArr[a][i].col - 1 : i, data.cols) * scale!
+        data.trArr[a][i].innerWidth = this.computeCellWidth(i, data.trArr[a][i].col ? i + data.trArr[a][i].col - 1 : i, data.cols)
         // 渲染当前单元格的行列表
         this.editor.getComputedRowList().render(data.trArr[a][i])
         // 计算当前单元格的内部高度
@@ -134,7 +132,6 @@ export class ComputeRowList {
    */
   public render(payload: IComputeRowList) {
     let { innerWidth, elementList, rowList = [] } = payload,
-      { scale } = this.editor.getSize().getScaleEditorOption(),
       currentData: IElement = {}, // 当前需要处理的数据
       TemplateData: IElement = {} // 模板数据
 
@@ -194,10 +191,10 @@ export class ComputeRowList {
         let curElementWidth: number = element.metrics!.width!,
           curElementHeight: number = element.metrics!.height!
         // 图片，选择框等等的宽度要随着scale的缩放大小而改变
-        if (!!element.type && element.type === ElementType.IMAGE) {
-          curElementWidth = curElementWidth * scale!
-          curElementHeight = curElementHeight * scale!
-        }
+        // if (!!element.type && element.type === ElementType.IMAGE) {
+        //   curElementWidth = curElementWidth
+        //   curElementHeight = curElementHeight
+        // }
         // 如果元素的宽度存在，并且元素的值等于 CONTROL_TYPE_1 或 CONTROL_TYPE_2 的第二个符号
         if (
           (element.metrics!.width && element.value === CONTROL_SYMBOL.CONTROL_TYPE_1[0]) ||

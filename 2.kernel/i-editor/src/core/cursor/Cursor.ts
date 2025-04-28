@@ -2,9 +2,9 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-28 17:17:21
- * @FilePath: \webapp\2.kernel\i-editor\src\core\cursor\Cursor.ts
+ * @LastEditors: actor
+ * @LastEditTime: 2025-04-28 17:38:24
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
 import Editor from '../Editor'
@@ -61,7 +61,7 @@ export class Cursor {
       zoneWidth: number = innerWidth, //默认正文宽度度，如是表格在下方改变
       headerZoneSize: number = minTopBottomMargin + headerHeight, // 判断光标在不在页眉的区间
       footerZoneSize: number = headerZoneSize + bodyHeight, // 判断光标在不在页脚的区间
-      { scales } = this.editor.getSize().getScaleEditorOption(),
+      { scale } = this.editor.getSize().getScaleEditorOption(),
       cursorData: ICursorRecordData = JSON.parse(JSON.stringify(this.mousePosition({ x, y, page: pageNo })))
     // 判断是再页眉还是页脚
     if (zone == EditorZone.HEADER) {
@@ -409,8 +409,8 @@ export class Cursor {
       //   }
       // }
       curLoc.y =
-        (currentPaper!.height! * pageNumber + pageGap! * pageNumber) * scales +
-        dataSetCurrent.renderCoordinate.endY * scales -
+        (currentPaper!.height! * pageNumber + pageGap! * pageNumber) * scale! +
+        dataSetCurrent.renderCoordinate.endY * scale! -
         curLoc.h
       curLoc.x = cursorPosStartX
       // 存放鼠标的数据
@@ -442,7 +442,6 @@ export class Cursor {
    */
   public findRowList(payload: any): any {
     let { rowList, cursorRecordData } = payload,
-      { scale } = this.editor.getSize().getScaleEditorOption(),
       curRow: IRowList = {},
       curlocElData: any = {},
       offsetX: number = 0
@@ -462,7 +461,7 @@ export class Cursor {
           // 判断是不是在表格内触发的
           if (!!cursorRecordData.tableId && !!rowData[i].id && cursorRecordData.tableId === rowData[i].id) {
             for (let colI: number = 0; colI < cursorRecordData.colIndex; colI++) {
-              offsetX += rowData[i].cols[colI] * scale!
+              offsetX += rowData[i].cols[colI]
             }
             let curRowListData: any = this.findRowList({
               rowList: rowData[i].trArr[Number(cursorRecordData.rowIndex)][Number(cursorRecordData.colIndex)].rowList,
@@ -580,7 +579,6 @@ export class Cursor {
   public setCursorElement(payload: ICursorRecordData, zoneWidth: number) {
     let editor: Editor = this.editor, // 编辑器实例
       zone: string = editor.getEditorZone(),
-      { scale } = editor.getSize().getScaleEditorOption(),
       elementList: IElementList = editor.getElementList(), // 所有canvas编辑器的配置项
       elementArr: IElement[] = elementList[zone].elementList!, // 页眉、正文、页尾区域数据
       // CONTROL_TYPE.TYPE1 //小括号
@@ -597,7 +595,7 @@ export class Cursor {
 
     if (payload.tableId) {
       let tableInsertion = elementArr.findIndex((item: any) => item.id === payload!.tableId)
-      cursorElement.zoneWidth = elementArr[tableInsertion].cols[Number(payload.colIndex)] * scale!
+      cursorElement.zoneWidth = elementArr[tableInsertion].cols[Number(payload.colIndex)]
       elementArr = elementArr[tableInsertion].trArr[Number(payload.rowIndex)][Number(payload.colIndex)].elementList!
     }
     // 判断鼠标前元素id是否存在
@@ -701,7 +699,7 @@ export class Cursor {
     // 初始化鼠标位置相关的变量
     let { page = 0, x = 0, y = 0 } = payload,
       { offsetX } = this.editor.getPosition().startPosition(),
-      { pageGap, scale, scales } = this.size.getScaleEditorOption(),
+      { pageGap, scale } = this.size.getScaleEditorOption(),
       PageHeight: number = this.editor.getSize().getHeight() + pageGap!, // 一页的总高度，包括页面间隔
       zone: string = this.editor.getEditorZone(),
       rowList: IRowList[] = this.elementList[zone]!.rowList!,
@@ -726,8 +724,8 @@ export class Cursor {
         // prevSetCurrent: {} as IRowList, //上一行
         // nxetSetCurrent: {} as IRowList, //下一行
       }
-    x = x / scales
-    y = y / scales
+    x = x / scale!
+    y = y / scale!
     //获取点击的本页数据
     for (let rowI: number = 0; rowI < rowList.length; rowI++) {
       let element: IRowList = rowList[rowI]
@@ -821,7 +819,7 @@ export class Cursor {
       //第几列
       let offsetXCol = offsetX
       for (const key in tableElement.cols) {
-        offsetXCol += tableElement.cols[key] * scale!
+        offsetXCol += tableElement.cols[key]
         // 判断curLoc.colIndex 与 x 的差值  在5 以内  1002 998   1000
         if (Math.abs(offsetXCol - x) <= 3) {
           curLoc.colsIndex = Number(key) //放置在表格竖线那条线上
@@ -968,9 +966,9 @@ export class Cursor {
         break
       }
     }
-    curLoc.x = curLoc.x! * scales
-    curLoc.y = curLoc.y! * scales
-    curLoc.h = curLoc.h! * scales
+    curLoc.x = curLoc.x! * scale!
+    curLoc.y = curLoc.y! * scale!
+    curLoc.h = curLoc.h! * scale!
     return curLoc
   }
 }

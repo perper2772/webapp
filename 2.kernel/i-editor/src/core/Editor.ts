@@ -2,9 +2,9 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-28 16:50:28
- * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
+ * @LastEditors: actor
+ * @LastEditTime: 2025-04-28 17:36:48
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
 import { IEditorConfig, IEditorOption, IMouseDowanStartData, ICursorRecordData } from '../interface/IEditor'
@@ -244,9 +244,9 @@ export default class Editor {
   }
   // 对应节点的样式字符串
   public getFontStr(el: IElement): string {
-    const { defaultFontSize, defaultFontFamily, scale } = this.size.getScaleEditorOption(),
+    const { defaultFontSize, defaultFontFamily } = this.size.getScaleEditorOption(),
       font: string = el.fontFamily || defaultFontFamily!,
-      size: number = el.actualSize! * scale! || el.fontSize! * scale! || defaultFontSize!
+      size: number = el.actualSize! || el.fontSize! || defaultFontSize!
     return `${el.italic ? 'italic ' : ''}${el.bold ? 'bold ' : ''}${size}px ${font}`
   }
   // 标的位置
@@ -362,10 +362,10 @@ export default class Editor {
   //主体容器宽度需跟随纸张宽度
   public setEdtiorParentNodeStyle() {
     let width: number = this.getSize().getWidth(),
-      { scales } = this.getSize().getScaleEditorOption(),
+      { scale } = this.getSize().getScaleEditorOption(),
       mainEdtiorContainer = this.container?.parentNode as HTMLDivElement
     mainEdtiorContainer!.style.position = 'relative'
-    mainEdtiorContainer!.style.width = `${width * scales}px`
+    mainEdtiorContainer!.style.width = `${width * scale!}px`
     mainEdtiorContainer!.style.margin = '5px auto 0'
   }
   /**
@@ -453,15 +453,15 @@ export default class Editor {
       width: number = size.getWidth(),
       height: number = size.getHeight(),
       pageGap: number = size.getScaleEditorOption().pageGap!,
-      { scales } = size.getScaleEditorOption(),
+      { scale } = size.getScaleEditorOption(),
       // totalPageNumber: number = this.getTotalPageNumber(),
       // canvasHeight: number = (height + pageGap),
       canvas: HTMLCanvasElement = document.createElement('canvas')
 
     // 设置canvas相关属性
-    canvas.style.width = `${width * scales}px`
-    canvas.style.height = `${height * scales}px`
-    canvas.style.marginBottom = `${pageGap * scales}px`
+    canvas.style.width = `${width * scale!}px`
+    canvas.style.height = `${height * scale!}px`
+    canvas.style.marginBottom = `${pageGap * scale!}px`
     canvas.style.backgroundColor = '#fff'
     canvas.style.cursor = 'text'
     canvas.style.display = 'block'
@@ -470,12 +470,12 @@ export default class Editor {
 
     // 设置调整分辨率下canvas的宽度
     const dpr = size.getPagePixelRatio()
-    canvas.width = width * dpr * scales
-    canvas.height = height * dpr * scales
+    canvas.width = width * dpr * scale!
+    canvas.height = height * dpr * scale!
 
     // 初始化上下文配置
     const ctx: CanvasRenderingContext2D = canvas.getContext('2d')!
-    ctx.scale(scales, scales)
+    ctx.scale(scale!, scale!)
     this.setInitPageContext(ctx)
     // 缓存上下文
     // this.pageCanvas = canvas

@@ -142,7 +142,6 @@ export class TableDraw {
    */
   public tabularLine(payload: any) {
     let { ctxCanvasList, iMeasurementData, rowList, pageFeedHeight, coordPage } = payload,
-      { scale } = this.editor.getSize().getScaleEditorOption(),
       { offsetX, minTopBottomMargin, headerHeight } = this.editor.getPosition().startPosition(),
       tableData: any = rowList.trArr, // 获取表格数据
       cols: any = rowList.cols, // 获取表格数据
@@ -177,12 +176,12 @@ export class TableDraw {
         let col = tableData[a][b].col ? tableData[a][b].col - 1 : 0
         // 起始位置
         drawingData.startX = cols.reduce(
-          (acc: any, currVal: any, idx: number) => (idx < b ? acc + currVal * scale! : acc),
+          (acc: any, currVal: any, idx: number) => (idx < b ? acc + currVal : acc),
           iMeasurementData.initialWidth
         )
         // 结束位置
         drawingData.endX = cols.reduce(
-          (acc: any, currVal: any, idx: number) => (idx <= b + col ? acc + currVal * scale! : acc),
+          (acc: any, currVal: any, idx: number) => (idx <= b + col ? acc + currVal : acc),
           iMeasurementData.initialWidth
         )
         // 被合并的行，结束位置为合并行数之和

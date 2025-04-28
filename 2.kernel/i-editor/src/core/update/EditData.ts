@@ -2,9 +2,9 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-28 14:35:34
- * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
+ * @LastEditors: actor
+ * @LastEditTime: 2025-04-28 17:31:40
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\EditData.ts
  * @Description: 插入新的元素
  */
 import Editor from '../Editor'
@@ -265,7 +265,6 @@ export class EditData {
   public tableLineDeal(loc: any, TableLine: any, sightcing: boolean) {
     let editor: Editor = this.editor,
       { offsetX, minTopBottomMargin, headerHeight, bodyHeight } = editor.getPosition().startPosition(),
-      { scale } = this.editor.getSize().getScaleEditorOption(),
       editorZone: string = editor.getEditorZone(),
       elementList: IElementList = editor.getElementList(),
       elementArr: IElement[] = elementList[editorZone].elementList!,
@@ -283,18 +282,18 @@ export class EditData {
       //原始位置
       let positions =
         TableLine.colsIndex == 0
-          ? tableInsertion!.cols[TableLine.colsIndex] * scale!
+          ? tableInsertion!.cols[TableLine.colsIndex]
           : tableInsertion!.cols.reduce(
-              (acc: any, currVal: any, idx: number) => (idx > TableLine.colsIndex ? acc : acc + currVal * scale!),
+              (acc: any, currVal: any, idx: number) => (idx > TableLine.colsIndex ? acc : acc + currVal),
               0
             )
       // 最小值 当前位置前单元格宽度
       positionMin =
         TableLine.colsIndex == 0
-          ? tableInsertion!.minWidth! * scale!
+          ? tableInsertion!.minWidth!
           : tableInsertion!.cols.reduce(
-              (acc: any, currVal: any, idx: number) => (idx > TableLine.colsIndex - 1 ? acc : acc + currVal * scale!),
-              tableInsertion!.minWidth! * scale!
+              (acc: any, currVal: any, idx: number) => (idx > TableLine.colsIndex - 1 ? acc : acc + currVal),
+              tableInsertion!.minWidth!
             )
       if (tableInsertion!.cols.length == TableLine.colsIndex + 1) {
         console.log(1111111)
@@ -307,22 +306,19 @@ export class EditData {
           position = surplus > loc.x - (offsetX + positions) ? positions + (loc.x - (offsetX + positions)) : positions + surplus
         }
         if (sightcing) {
-          tableInsertion!.cols[TableLine.colsIndex] =
-            (offsetX + position - (offsetX + positionMin - tableInsertion!.minWidth! * scale!)) / scale!
+          tableInsertion!.cols[TableLine.colsIndex] = offsetX + position - (offsetX + positionMin - tableInsertion!.minWidth!)
         }
       } else {
         // 剩余值
-        surplus = tableInsertion!.cols[TableLine.colsIndex + 1] * scale! - tableInsertion!.minWidth! * scale!
+        surplus = tableInsertion!.cols[TableLine.colsIndex + 1] - tableInsertion!.minWidth!
         if (offsetX + positionMin > loc.x) {
           position = positionMin
         } else {
           position = surplus > loc.x - (offsetX + positions) ? positions + (loc.x - (offsetX + positions)) : positions + surplus
         }
         if (sightcing) {
-          tableInsertion!.cols[TableLine.colsIndex] =
-            (offsetX + position - (offsetX + positionMin - tableInsertion!.minWidth! * scale!)) / scale!
-          tableInsertion!.cols[TableLine.colsIndex + 1] =
-            tableInsertion!.cols[TableLine.colsIndex + 1] - (position - positions) / scale!
+          tableInsertion!.cols[TableLine.colsIndex] = offsetX + position - (offsetX + positionMin - tableInsertion!.minWidth!)
+          tableInsertion!.cols[TableLine.colsIndex + 1] = tableInsertion!.cols[TableLine.colsIndex + 1] - (position - positions)
         }
       }
     } else if (TableLine.rowsIndex != -1) {

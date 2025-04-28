@@ -3,8 +3,8 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-24 11:48:17
- * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
+ * @LastEditTime: 2025-04-28 17:27:08
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
 import Editor from '../Editor'
@@ -144,10 +144,9 @@ export class Draw {
 
       // 图片，选择框等等的宽度要随着scale的缩放大小而改变
       let curElementWidth: number = item.metrics.width
-      if (!!item.type && item.type === ElementType.IMAGE) {
-        let { scale } = this.editor.getSize().getScaleEditorOption()
-        curElementWidth = curElementWidth * scale!
-      }
+      // if (!!item.type && item.type === ElementType.IMAGE) {
+      //   curElementWidth = curElementWidth
+      // }
 
       // 绘制选区
       if (selectionELidArr.includes(item.id)) {

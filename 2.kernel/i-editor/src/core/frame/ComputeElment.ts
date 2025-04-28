@@ -32,7 +32,7 @@ export class ComputeElment {
    * @param payload 需要计算的数据
    */
   public render(IElement: IElement): IElement {
-    let { defaultFontlineSpace, defaultFontSize, scale, controlColor, defaultFontlineHeight } = this.size.getScaleEditorOption(),
+    let { defaultFontlineSpace, defaultFontSize, controlColor, defaultFontlineHeight } = this.size.getScaleEditorOption(),
       elementTypeArr: string[] = [
         `${ElementType.TABLE}`,
         `${ElementType.IMAGE}`,
@@ -70,7 +70,7 @@ export class ComputeElment {
     // }
 
     // 获取文本样式相关
-    let fontSize: number = element.fontSize! * scale! || defaultFontSize!, // 当前元素的字体大小
+    let fontSize: number = element.fontSize! || defaultFontSize!, // 当前元素的字体大小
       elmentHeight: number = Math.floor(fontSize * (element.lineSpace || defaultFontlineSpace!)), // 当前元素的在当前字体大小和行高倍数下的高度（含字体本身的高度，行间距上升和下降的距离）
       style: string = this.editor.getFontStr(element) // 返回文本的style
     ctx.font = style
