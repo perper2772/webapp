@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-18 10:50:50
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-29 10:21:07
+ * @LastEditTime: 2025-04-29 18:09:25
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\event\incident\mousemove.ts
  * @Description: 处理鼠标移动事件
  */
@@ -22,6 +22,8 @@ export function mousemove(evt: MouseEvent, host: CanvasEvent) {
     colsIndex: number = host.getSelectTableLine().colsIndex
 
   if (host.getMouseDownState() && (rowsIndex >= 0 || colsIndex >= 0)) {
+    console.log(33333333333)
+
     // ------ 表格列宽，行高拖动
     editor.setPageNo(page - 1)
     host.getEditor().getEditData().tableLineDeal(loc, host.getSelectTableLine(), false)

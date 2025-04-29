@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-04-29 16:34:57
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-04-29 17:36:38
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\EditData.ts
  * @Description: 插入新的元素
  */
@@ -279,6 +279,7 @@ export class EditData {
       frontPage = 0 // 前面可拖动值
     offsetX = offsetX * scale!
     if (!TableLine.tableId) return
+
     if (TableLine.colsIndex != -1) {
       //原始位置
       let positions =
@@ -375,11 +376,14 @@ export class EditData {
     }
     //sightcing   是否渲染
     if (sightcing) {
-      this.editor.setPageNo(tableInsertion!.DrawHeight[0].startCurrentPage)
-      // editorTableLine.style.display = 'none'
+      editor.setPageNo(tableInsertion!.DrawHeight[0].startCurrentPage)
+      editorTableLine.style.display = 'none'
+
+      let cursorRecordData = Object.keys(editor.getcursorRecordData()).length > 0
+
       // 开始渲染
       editor.render({
-        isSetCursor: true,
+        isSetCursor: cursorRecordData,
         isComputeElment: false,
         isComputeRowAndPage: true,
         evtType: EventType.INPUT,

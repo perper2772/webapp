@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-29 14:33:53
+ * @LastEditTime: 2025-04-29 17:42:22
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -501,7 +501,11 @@ export class Cursor {
             curRow = curRowListData.curRow
             curlocElData = curRowListData.curlocElData
           } else {
-            if (!!cursorRecordData.prevEl.id && cursorRecordData.prevEl.id == rowData[i].id) {
+            if (
+              Object.keys(cursorRecordData).length > 0 &&
+              !!cursorRecordData!.prevEl!.id &&
+              cursorRecordData!.prevEl!.id == rowData[i].id
+            ) {
               // 鼠标前元素id存在的情况
               curlocElData.prevEl = rowData[i]
               if (rowData[i].value === WRAP || rowData.length - 1 == i) {
@@ -522,7 +526,11 @@ export class Cursor {
                 curlocElData.nxetEl = rowData[i + 1]
               }
               break
-            } else if (!!cursorRecordData.nxetEl.id && cursorRecordData.nxetEl.id == rowData[i].id) {
+            } else if (
+              Object.keys(cursorRecordData).length > 0 &&
+              !!cursorRecordData.nxetEl.id &&
+              cursorRecordData.nxetEl.id == rowData[i].id
+            ) {
               // 鼠标后元素id存在的情况
               curRow = rowList[r]
               curlocElData.prevEl = {}
