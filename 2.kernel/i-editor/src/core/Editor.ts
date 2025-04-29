@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-04-28 17:36:48
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-04-29 10:18:14
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -302,6 +302,9 @@ export default class Editor {
    */
   public getCanvasData(): any {
     return new ConvertToCanvasData(this).saveData()
+  }
+  public getDrawBody(): DrawBody {
+    return this.drawBody
   }
   //本次懒加载的页数
   public getPageUpdate(val: number) {

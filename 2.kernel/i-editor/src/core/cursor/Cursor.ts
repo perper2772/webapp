@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-04-28 17:38:24
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-04-29 10:32:54
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -889,8 +889,8 @@ export class Cursor {
     curLoc.y = PageHeight * (dataSetCurrent.renderCoordinate.endPage - 1) + dataSetCurrent.renderCoordinate.endY - curLoc.h!
 
     let textAlign: string = dataSetCurrent.textAlign ? dataSetCurrent.textAlign : '',
-      diffNum: number = 0,
-      initialX: number = 0
+      diffNum: number = 0, //文字间隔宽度
+      initialX: number = 0 //文字初始位置
     if (textAlign == EditType.RIGHT) {
       //右对齐
       initialX = dataSetCurrent.surplusWidth!
@@ -899,13 +899,20 @@ export class Cursor {
       initialX = dataSetCurrent.surplusWidth! / 2
     } else if (textAlign == EditType.END) {
       //两端对齐
-      // diffNum = this.componentElmentDiffNum(rowList, item)
-    } else if (textAlign == EditType.CENTER) {
-      //默认居中对齐
+      if (dataSetCurrent.surplusWidth! <= dataSetCurrent.height!) {
+        diffNum = this.editor.getDrawBody().getDraw().componentElmentDiffNum(dataSetCurrent, { value: '' })
+      } else {
+        diffNum = 0
+      }
+    } else if (textAlign == EditType.SPACE_AROUND) {
+      //分散对齐
+      diffNum = this.editor.getDrawBody().getDraw().componentElmentDiffNum(dataSetCurrent, { value: '' })
     } else {
       // 默认左对齐
+      initialX = 0
+      diffNum = 0
     }
-
+    curLoc.x = curLoc.x! + initialX
     //dataSetCurrent  点击的哪一行的数据（如果点击的表格，则是表格中单元格中哪一行）
     for (let index = 0; index < dataSetCurrent!.elementList!.length; index++) {
       if (x > curLoc.x! + dataSetCurrent.elementList![index]!.metrics!.width!) {
@@ -965,6 +972,7 @@ export class Cursor {
         }
         break
       }
+      curLoc.x = curLoc.x + diffNum
     }
     curLoc.x = curLoc.x! * scale!
     curLoc.y = curLoc.y! * scale!

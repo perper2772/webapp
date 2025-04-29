@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-04-28 17:27:42
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-04-29 10:17:52
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\draw\DrawBody.ts
  * @Description: 绘制信息
  */
@@ -253,5 +253,8 @@ export class DrawBody {
     renderHeight = rowList.DrawHeight[rowList.DrawHeight.length - 1].renderHeight
 
     return { currentPage, renderHeight }
+  }
+  public getDraw() {
+    return this.draw
   }
 }
