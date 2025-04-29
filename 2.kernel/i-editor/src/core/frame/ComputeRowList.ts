@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-04-29 16:56:19
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-04-29 17:58:44
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -38,9 +38,9 @@ export class ComputeRowList {
         // 渲染当前单元格的行列表
         this.editor.getComputedRowList().render(data.trArr[a][i])
         // 计算当前单元格的内部高度
-        let innerHeight = this.computeCellHeight(data.trArr[a][i])
+        // let innerHeight = this.computeCellHeight(data.trArr[a][i])
         // 更新当前行的高度，如果当前单元格的高度大于当前行的高度，则更新
-        data.rows[a] = data.rows[a] > innerHeight ? data.rows[a] : innerHeight
+        // data.rows[a] = data.rows[a] > innerHeight ? data.rows[a] : innerHeight
       }
     }
     // 初始化表格的度量数据，高度为0,宽度为0
