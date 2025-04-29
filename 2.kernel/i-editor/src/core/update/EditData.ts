@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-28 17:44:43
+ * @LastEditTime: 2025-04-29 10:11:07
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\EditData.ts
  * @Description: 插入新的元素
  */
@@ -277,7 +277,7 @@ export class EditData {
       surplus = 0, // 剩余可拖动值
       positionMin = 0, // 前面可拖动值
       frontPage = 0 // 前面可拖动值
-
+    offsetX = offsetX * scale!
     if (!TableLine.tableId) return
     if (TableLine.colsIndex != -1) {
       //原始位置
@@ -297,9 +297,8 @@ export class EditData {
               tableInsertion!.minWidth! * scale!
             )
       if (tableInsertion!.cols.length == TableLine.colsIndex + 1) {
-        console.log(1111111)
         // 剩余值
-        surplus = innerWidth - positions
+        surplus = innerWidth * scale! - positions
         //offsetX 拖动线位置
         if (offsetX + positionMin > loc.x) {
           position = positionMin
@@ -332,6 +331,11 @@ export class EditData {
         PageHeight: number = this.editor.getSize().getHeight() + pageGap!, // 一页的总高度，包括页面间隔
         //原始位置
         positions = tableInsertion!.DrawHeight[TableLine.rowsIndex].renderHeight!
+
+      //缩放处理
+      pageFeedHeight = pageFeedHeight * scale!
+      PageHeight = PageHeight * scale!
+      positions = positions * scale!
       // 最小值 当前位置前单元格高度
       if (TableLine.rowsIndex == 0) {
         // 此表格第一行
@@ -358,14 +362,15 @@ export class EditData {
       surplus = pageFeedHeight //最高高度
       if (loc.y > surplus) {
         position = surplus
-      } else if (loc.y < positionMin) {
-        position = positionMin
+      } else if (loc.y < positionMin * scale!) {
+        position = positionMin * scale!
       } else {
         position = loc.y
       }
       frontPage = PageHeight * tableInsertion!.DrawHeight[TableLine.rowsIndex].currentPage
       if (sightcing) {
-        tableInsertion!.rows[TableLine.rowsIndex] = tableInsertion!.rows[TableLine.rowsIndex] + (position - positions)
+        tableInsertion!.rows[TableLine.rowsIndex] =
+          (tableInsertion!.rows[TableLine.rowsIndex] * scale! + (position - positions)) / scale!
       }
     }
     //sightcing   是否渲染
