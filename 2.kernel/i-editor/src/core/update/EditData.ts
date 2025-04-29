@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-29 10:11:07
+ * @LastEditors: actor
+ * @LastEditTime: 2025-04-29 16:34:57
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\EditData.ts
  * @Description: 插入新的元素
  */
@@ -379,9 +379,10 @@ export class EditData {
       // editorTableLine.style.display = 'none'
       // 开始渲染
       editor.render({
-        isSetCursor: false,
+        isSetCursor: true,
         isComputeElment: false,
         isComputeRowAndPage: true,
+        evtType: EventType.INPUT,
       })
     } else {
       editorTableLine.style.display = 'block'

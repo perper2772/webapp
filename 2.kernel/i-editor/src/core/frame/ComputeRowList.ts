@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-28 17:29:04
+ * @LastEditTime: 2025-04-29 16:56:19
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -33,7 +33,8 @@ export class ComputeRowList {
         // 初始化当前单元格的行列表为空数组
         data.trArr[a][i].rowList = []
         // 设置当前单元格的内部宽度，如果不存在则计算得出
-        data.trArr[a][i].innerWidth = this.computeCellWidth(i, data.trArr[a][i].col ? i + data.trArr[a][i].col - 1 : i, data.cols)
+        data.trArr[a][i].innerWidth =
+          this.computeCellWidth(i, data.trArr[a][i].col ? i + data.trArr[a][i].col - 1 : i, data.cols) - 2
         // 渲染当前单元格的行列表
         this.editor.getComputedRowList().render(data.trArr[a][i])
         // 计算当前单元格的内部高度

@@ -1,9 +1,9 @@
 /*
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 14:39:07
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-28 18:16:44
- * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\mousedown.ts
+ * @LastEditors: actor
+ * @LastEditTime: 2025-04-29 16:59:11
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\event\incident\mousedown.ts
  * @Description: 鼠标按下事件，用于鼠标按下时触发
  */
 import { CanvasEvent } from '../CanvasEvent'
@@ -28,9 +28,10 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
       editorCursor: any = container.querySelector('.editor-cursor'),
       loc: any = editor.getPosition().toCanvas(evt, evt.target as HTMLCanvasElement),
       page: number = Number((evt.target as HTMLCanvasElement).getAttribute('page') as string),
+      selectTableLine: any = host.getSelectTableLine(),
       curLoc: any
 
-    //判断  点击鼠标前是否存在选区，存在选区，清除选区
+    // 判断点击鼠标前是否存在选区，存在选区，清除选区
     if (editor.getSelectionELidArr().length > 0 || Object.keys(editor.getTableSelection()).length > 0) {
       editor.setSelectionELidArr([])
       editor.setTableSelection({})
@@ -40,6 +41,7 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
         isDrawSelection: true,
       })
     }
+
     // 判断鼠标按下的位置，是不是属于当前可编辑的区域
     if (
       (zone == EditorZone.BODY &&
@@ -55,6 +57,11 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
 
     // 设置鼠标被按下的状态
     host.setMouseDownState(true)
+
+    // 如果当前按下的是移动表格线来改变列宽， 鼠标不需要根据点击的位置来定位元素
+    if (selectTableLine.rowsIndex! >= 0 || selectTableLine.colsIndex! >= 0) {
+      return
+    }
 
     // 设置鼠标按下x，y轴的位置以及页码信息
     editor.setMouseDowanStartData({ loc, page })
