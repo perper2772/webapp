@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-29 11:21:24
+ * @LastEditTime: 2025-04-29 14:33:53
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -416,6 +416,8 @@ export class Cursor {
         if (zone == EditorZone.HEADER || zone == EditorZone.FOOTER) {
           pageNumber = pageNo
         }
+        cursorPosStartX = cursorPosStartX * scale!
+        curLoc.h = curLoc.h * scale!
       }
 
       // if (!!curlocElData && Object.keys(curlocElData).length > 0) {

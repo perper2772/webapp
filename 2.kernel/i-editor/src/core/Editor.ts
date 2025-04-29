@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-29 10:18:14
+ * @LastEditTime: 2025-04-29 14:38:12
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -586,6 +586,8 @@ export default class Editor {
 
     // 定位光标
     if (isSetCursor) {
+      console.log(33333333333333333, evtType)
+
       this.getCursor().getCursorPosition({ evtType })
     }
   }

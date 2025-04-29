@@ -2,13 +2,13 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: actor
- * @LastEditTime: 2025-04-28 15:08:43
+ * @LastEditors: 李开浪 997041674@qq.com
+ * @LastEditTime: 2025-04-29 14:41:14
  * @FilePath: \webapp\2.kernel\i-editor\src\core\update\EditSetting.ts
  * @Description: 编辑操作设置
  */
 import { WRAP } from '../../dataset/constant/Common'
-import { EditType } from '../../dataset/enum/EventType'
+import { EditType, EventType } from '../../dataset/enum/EventType'
 import { ICursorRecordData } from '../../interface/IEditor'
 import { IElement } from '../../interface/IElementList'
 import Editor from '../Editor'
@@ -112,6 +112,7 @@ export class EditSetting {
       isSetCursor: true,
       isSubmitHistory: true,
       isComputeRowAndPage: true,
+      evtType: EventType.INPUT,
     })
   }
 
