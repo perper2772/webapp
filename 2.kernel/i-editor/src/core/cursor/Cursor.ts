@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-29 10:32:54
+ * @LastEditTime: 2025-04-29 11:21:24
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -351,7 +351,6 @@ export class Cursor {
       ) {
         let cursorRecordData: ICursorRecordData = this.editor.getcursorRecordData(),
           curRowListData: any = this.findRowList({ rowList, cursorRecordData })
-        console.log('这一排数据：', cursorRecordData, curRowListData)
         if (curRowListData.curRow.elementList.length == 1) {
           curLoc.h = curRowListData.curRow.elementList[0].metrics?.height! + curRowListData.curRow.elementList[0].metrics?.ascent!
         } else if (cursorRecordData.prevEl) {
@@ -360,21 +359,51 @@ export class Cursor {
           curLoc.h = cursorRecordData.nxetEl?.metrics?.height! + cursorRecordData.nxetEl?.metrics?.ascent!
         }
         dataSetCurrent = curRowListData.curRow
+
+        let textAlign: string = dataSetCurrent.textAlign ? dataSetCurrent.textAlign : '',
+          diffNum: number = 0, //文字间隔宽度
+          initialX: number = 0 //文字初始位置
+        if (textAlign == EditType.RIGHT) {
+          //右对齐
+          initialX = dataSetCurrent.surplusWidth!
+        } else if (textAlign == EditType.CENTER) {
+          //居中对齐
+          initialX = dataSetCurrent.surplusWidth! / 2
+        } else if (textAlign == EditType.END) {
+          //两端对齐
+          if (dataSetCurrent.surplusWidth! <= dataSetCurrent.height!) {
+            diffNum = this.editor.getDrawBody().getDraw().componentElmentDiffNum(dataSetCurrent, { value: '' })
+          } else {
+            diffNum = 0
+          }
+        } else if (textAlign == EditType.SPACE_AROUND) {
+          //分散对齐
+          diffNum = this.editor.getDrawBody().getDraw().componentElmentDiffNum(dataSetCurrent, { value: '' })
+        } else {
+          // 默认左对齐
+          initialX = 0
+          diffNum = 0
+        }
+
         curlocElData = curRowListData.curlocElData
         cursorData = cursorRecordData
-        cursorPosStartX += curRowListData.offsetX
+        cursorPosStartX += curRowListData.offsetX + initialX
 
         if (!!dataSetCurrent && !!dataSetCurrent.elementList && dataSetCurrent.elementList.length > 0) {
-          for (let element of dataSetCurrent.elementList) {
+          for (let index = 0; index < dataSetCurrent.elementList.length; index++) {
+            const element = dataSetCurrent.elementList[index]
             if (!!curlocElData.prevEl && !Object.keys(curlocElData.prevEl).length) {
               break
+            }
+            if (index != 0) {
+              cursorPosStartX += diffNum
             }
             cursorPosStartX += element.metrics!.width!
             if (element.id === curlocElData.prevEl.id) {
               break
             }
             if (element.id === curlocElData.nxetEl.id) {
-              cursorPosStartX -= element.metrics!.width!
+              cursorPosStartX -= element.metrics!.width! + diffNum
               break
             }
           }
@@ -915,6 +944,9 @@ export class Cursor {
     curLoc.x = curLoc.x! + initialX
     //dataSetCurrent  点击的哪一行的数据（如果点击的表格，则是表格中单元格中哪一行）
     for (let index = 0; index < dataSetCurrent!.elementList!.length; index++) {
+      if (dataSetCurrent!.elementList!.length - 1 != index && index != 0) {
+        curLoc.x = curLoc.x + diffNum
+      }
       if (x > curLoc.x! + dataSetCurrent.elementList![index]!.metrics!.width!) {
         //累加宽度
         curLoc.x! += dataSetCurrent.elementList![index].metrics!.width!
@@ -965,6 +997,7 @@ export class Cursor {
               curLoc.prevEl = prevSetCurrent.elementList![prevSetCurrent.elementList.length - 1]
             }
           } else {
+            curLoc.x = curLoc.x - diffNum
             curLoc.h = dataSetCurrent!.elementList![index - 1].metrics!.height! + dataSetCurrent.ascent!
             curLoc.prevEl = dataSetCurrent.elementList![index - 1]
             curLoc.nxetEl = dataSetCurrent.elementList![index]
@@ -972,7 +1005,6 @@ export class Cursor {
         }
         break
       }
-      curLoc.x = curLoc.x + diffNum
     }
     curLoc.x = curLoc.x! * scale!
     curLoc.y = curLoc.y! * scale!
