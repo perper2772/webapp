@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 10:01:51
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-22 10:35:17
+ * @LastEditTime: 2025-04-29 17:16:41
  * @FilePath: \webapp\2.kernel\i-editor\src\core\event\CanvasEvent.ts
  * @Description: Canvas画布事件监听器
  */
@@ -142,14 +142,14 @@ export class CanvasEvent {
   public mouseup(evt: MouseEvent) {
     // evt.preventDefault()
     // evt.stopPropagation()
-    if (this.getMouseDownState() && (this.getSelectTableLine().rowsIndex || this.getSelectTableLine().colsIndex)) {
+    if (this.getMouseDownState() && (this.getSelectTableLine().rowsIndex > 0 || this.getSelectTableLine().colsIndex > 0)) {
       let container: HTMLElement = this.editor.getContainerParentNode(),
         editorTableLine: any = container.querySelector('.editor-table-line')
       editorTableLine.style.display = 'none'
       // this.getEditor()
       //   .getEditData()
       //   .tableLineDeal(loc, this.getSelectTableLine(), true)
-      this.getEditor()
+      this.editor
         .getEditData()
         .tableLineDeal(this.editor.getPosition().toCanvas(evt, evt.target as HTMLCanvasElement), this.getSelectTableLine(), true)
     }
