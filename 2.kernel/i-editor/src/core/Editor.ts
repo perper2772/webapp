@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-29 14:38:12
+ * @LastEditors: actor
+ * @LastEditTime: 2025-04-30 17:28:30
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -583,11 +583,11 @@ export default class Editor {
 
     // 绘制页面
     this.drawPage(loadPage)
+    console.log(1111, this)
 
     // 定位光标
     if (isSetCursor) {
-      console.log(33333333333333333, evtType)
-
+      console.log('定位光标', evtType)
       this.getCursor().getCursorPosition({ evtType })
     }
   }
