@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-29 17:42:22
+ * @LastEditors: actor
+ * @LastEditTime: 2025-04-30 16:26:35
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -984,8 +984,13 @@ export class Cursor {
         }
       } else {
         curLoc.currentElement = dataSetCurrent.elementList![index]
-        if (x > curLoc.x! + dataSetCurrent!.elementList![index].metrics!.width! / 2) {
+        let currentVal: string | number = dataSetCurrent!.elementList![index].value!,
+          isControlEndSymbol = !!currentVal
+            ? currentVal == CONTROL_SYMBOL.CONTROL_TYPE_1[1] || currentVal == CONTROL_SYMBOL.CONTROL_TYPE_2[1]
+            : false
+        if (x > curLoc.x! + dataSetCurrent!.elementList![index].metrics!.width! / 2 && !isControlEndSymbol) {
           //累加宽度，需要判断该文字是否超过一半，超过一半，换到文字后面
+          //如果是控件，当前控件无值的时候，触发的只要在控件范围内，光标都定位在控件的开始位置
           curLoc.x! += dataSetCurrent.elementList![index].metrics!.width!
           curLoc.h = dataSetCurrent!.elementList![index].metrics!.height! + dataSetCurrent.ascent!
           if (index + 1 == dataSetCurrent.elementList!.length) {
