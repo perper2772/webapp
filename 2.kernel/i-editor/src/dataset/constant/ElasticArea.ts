@@ -2,8 +2,8 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-10 11:16:16
  * @LastEditors: actor
- * @LastEditTime: 2025-04-16 17:09:20
- * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\ElasticArea.ts
+ * @LastEditTime: 2025-05-06 11:04:53
+ * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\constant\ElasticArea.ts
  * @Description: 弹窗内容区默认数据
  */
 import { IOptionsType, IdateInput, ISignature, IMetadata } from '../../interface/IPopupData'
@@ -22,6 +22,7 @@ const textInput: IElement = {
   required: false, //是否必填
   isEdit: true, //是否可编辑
   minWidth: 0, //最小宽度
+  maxWidth: 0, //最大宽度
   backgroundColor: '', //背景颜色
   color: '', //字体颜色
   borderType: '', //边框类型
@@ -42,6 +43,7 @@ const textdropDownBox: IElement = {
   isEdit: true, //是否可编辑
   isSelection: false, //是否多选
   minWidth: 0, //最小宽度
+  maxWidth: 0, //最大宽度
   backgroundColor: '', //背景颜色
   color: '', //字体颜色
   borderType: '', //边框类型
@@ -63,6 +65,7 @@ const textdateInput: IElement = {
   defaultValue: '', // 默认值
   isEdit: true, //是否可编辑
   minWidth: 0, //最小宽度
+  maxWidth: 0, //最大宽度
   backgroundColor: '', //背景颜色
   color: '', //字体颜色
   borderType: '', //边框类型
@@ -80,7 +83,6 @@ const textcheckInput: IElement = {
   code: '', // 公共标识、自定义标识。//公共标识大约自定义标识
   placeholder: '复选', // 描述值
   option: '选项1\n选项2', //选项
-  minWidth: 0, //最小宽度
   backgroundColor: '', //背景颜色
   color: '', //字体颜色
   borderType: '', //边框类型
@@ -99,7 +101,6 @@ const textRadioInput: IElement = {
   code: '', // 公共标识、自定义标识。//公共标识大约自定义标识
   placeholder: '单选', // 描述值
   option: '选项1\n选项2', //选项
-  minWidth: 0, //最小宽度
   backgroundColor: '', //背景颜色
   color: '', //字体颜色
   borderType: '', //边框类型
@@ -118,7 +119,6 @@ const textImageInput: IElement = {
   code: '', // 公共标识、自定义标识。//公共标识大约自定义标识
   placeholder: '图片', // 描述值
   option: '', //选项
-  minWidth: 0, //最小宽度
   backgroundColor: '', //背景颜色
   color: '', //字体颜色
   borderType: '', //边框类型

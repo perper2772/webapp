@@ -1,9 +1,9 @@
 <!--
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-13 15:40:25
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-22 10:32:58
- * @FilePath: \webapp\2.kernel\i-editor\src\components\broadside\broadside.vue
+ * @LastEditors: actor
+ * @LastEditTime: 2025-05-06 11:10:56
+ * @FilePath: \wos-web\2.kernel\i-editor\src\components\broadside\Broadside.vue
  * @Description: 侧边编辑栏
 -->
 <template>
@@ -88,7 +88,14 @@
       </el-form-item>
       <h3 class="tetleStyle">样式配置</h3>
       <el-form-item label="最小宽度" v-if="props.sideConfig.data.minWidth !== undefined">
-        <el-input-number v-model="props.sideConfig.data.minWidth" :min="5" clearable />(mm)
+        <el-input-number v-model="props.sideConfig.data.minWidth" :min="0" clearable />(px)
+        <p class="hintInfo fs-px-13 mt-3 mb-3">设置最小宽度后，当内容小于最小宽度时，则以最小宽度为准！</p>
+        <p class="hintInfo fs-px-13 mt-3 mb-3">设置为0时，最小宽度为当前内容宽度</p>
+      </el-form-item>
+      <el-form-item label="最大宽度" v-if="props.sideConfig.data.maxWidth !== undefined">
+        <el-input-number v-model="props.sideConfig.data.maxWidth" :min="0" clearable />(px)
+        <p class="hintInfo fs-px-13 mt-3 mb-3">设置最大宽度后，当内容超出最大宽度后，超出的内容不在显示</p>
+        <p class="hintInfo fs-px-13 mt-3 mb-3">设置为0时，最大宽度为当前内容宽度</p>
       </el-form-item>
       <el-form-item label="背景颜色" v-if="props.sideConfig.data.backgroundColor !== undefined">
         <span
@@ -255,7 +262,7 @@
 
   watch(
     () => props.sideConfig.data.controlId,
-    (newValue, oldValue) => {
+    () => {
       if (isCodeValid()) {
         state.special.code = props.sideConfig.data.code
       } else {
@@ -366,5 +373,9 @@
     line-height: 30px;
     border-bottom: 1px solid #eee;
     margin-bottom: 4px;
+  }
+  .hintInfo {
+    color: #8a8c91;
+    line-height: 1.2em;
   }
 </style>
