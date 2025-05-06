@@ -564,12 +564,15 @@
 
   const mainDepAry = computed(() => {
     let arry = []
-    state.WForm.deptIdList.forEach((i) => {
-      let depItem = state.DepAry.find((k) => i === k.deptId)
-      if (depItem) {
-        arry.push(depItem)
-      }
-    })
+    if (state.WForm.deptIdList && state.WForm.deptIdList.length > 0) {
+      state.WForm.deptIdList.forEach((i) => {
+        let depItem = state.DepAry.find((k) => i === k.deptId)
+        if (depItem) {
+          arry.push(depItem)
+        }
+      })
+    }
+
     return arry
   })
 
