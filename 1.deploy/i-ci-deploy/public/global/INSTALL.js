@@ -33,6 +33,7 @@ APP_GLOBAL.CONFIG = {
   //   Holographic_View_URL: 'http://192.168.10.82:60000',
   //   // APP_LOGO: '../image/logo/logo_chengan_01.png',
   //   APP_LOGIN_LOGO: '../image/logo/logo_chengan_02.png',
+  PRODUCTORG: '', // 产品编码
 }
 
 //登录页轮播图,后期做配置
