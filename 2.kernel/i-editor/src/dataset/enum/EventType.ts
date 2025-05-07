@@ -65,4 +65,6 @@ export enum EditType {
   SPACE_AROUND = textAlign.SPACE_AROUND, // 分散对齐
   CLEAR_STYLE = 'clear_style', // 清空格式
   CLEAR_ALL = 'clear_all', // 清空
+  COPY = 'copy', // 复制
+  PASTE = 'paste', // 粘贴
 }

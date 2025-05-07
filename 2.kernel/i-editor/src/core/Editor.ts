@@ -270,6 +270,20 @@ export default class Editor {
   public getSelectionELidArr(): string[] {
     return this.selectionELidArr
   }
+  //鼠标选取元素的文本
+  public getSelectionELText(): string {
+    let text = ''
+    // 遍历元素列表
+    Object.values(this.elementList).forEach((elGroup) => {
+      // 遍历选区 ID 数组
+      this.selectionELidArr.forEach((id) => {
+        // 查找匹配的元素
+        const element = elGroup.elementList.find((el: IElement) => el.id === id)
+        if (element?.value) text += element.value
+      })
+    })
+    return text
+  }
   /**
    * 设置当前表格的选区
    */

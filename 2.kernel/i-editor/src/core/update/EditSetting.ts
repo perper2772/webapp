@@ -12,11 +12,14 @@ import { EditType, EventType } from '../../dataset/enum/EventType'
 import { ICursorRecordData } from '../../interface/IEditor'
 import { IElement } from '../../interface/IElementList'
 import Editor from '../Editor'
+import { Clipboard } from '../../core/clipboard/Clipboard'
 
 export class EditSetting {
   private editor: Editor
+  private clipboard: Clipboard
   constructor(editor: Editor) {
     this.editor = editor
+    this.clipboard = new Clipboard(this.editor) // 剪切板
   }
 
   /**
@@ -34,8 +37,8 @@ export class EditSetting {
           payload.editType == EditType.SPACE_AROUND), // 对齐方式
       editType_superOrSub = !!payload.editType && (payload.editType == EditType.SUB || payload.editType == EditType.SUPER), // 上下标
       editType_clearAll = !!payload.editType && payload.editType == EditType.CLEAR_ALL, // 清空
+      editType_clipboard = !!payload.editType && (payload.editType == EditType.PASTE || payload.editType == EditType.COPY), // 复制粘贴
       isEdit: Boolean = false
-
     // 判断是否可以进入编辑操作设置
     if (!!editType_textAlgin) {
       isEdit = !!editType_textAlgin
@@ -43,6 +46,8 @@ export class EditSetting {
       isEdit = !!editType_superOrSub && !!selectionELidArr.length && selectionELidArr.length == 1
     } else if (!!editType_clearAll) {
       isEdit = !!editType_clearAll
+    } else if (!!editType_clipboard) {
+      isEdit = !!editType_clipboard
     } else {
       isEdit = !!selectionELidArr.length && (!!payload.action || !!payload.editType)
     }
@@ -61,6 +66,12 @@ export class EditSetting {
         clearElementList = this.editor.getElementList()
       clearElementList[editorZone].elementList = newElement
       this.editor.setElementList(clearElementList)
+    } else if (payload.editType == EditType.COPY) {
+      // 复制操作
+      this.clipboard.copy()
+    } else if (payload.editType == EditType.PASTE) {
+      // 粘贴操作
+      this.clipboard.paste()
     } else {
       // 设置上下标的时候， 如果选区的节点大于了1个的时候，直接返回
       if ((payload.editType == EditType.SUB || payload.editType == EditType.SUPER) && selectionELidArr.length > 1) return
