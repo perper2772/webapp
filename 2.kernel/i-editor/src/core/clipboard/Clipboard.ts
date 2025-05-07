@@ -1,9 +1,13 @@
 import Editor from '../Editor'
+import { InsertNewData } from '../update/InsertNewData'
+import { EventType } from '../../dataset/enum/EventType'
 
 export class Clipboard {
   private editor: Editor
+  private insertNewData: InsertNewData
   constructor(editor: Editor) {
     this.editor = editor
+    this.insertNewData = new InsertNewData(this.editor)
   }
 
   /**
@@ -20,7 +24,7 @@ export class Clipboard {
     try {
       const success = document.execCommand('copy')
       if (success) {
-        localStorage.setItem('copyData', JSON.stringify(textArea.value))
+        localStorage.setItem('copyData', textArea.value)
       }
     } finally {
       document.body.removeChild(textArea)
@@ -32,7 +36,10 @@ export class Clipboard {
    */
   public paste() {
     const text = localStorage.getItem('copyData')
-    console.log(text)
+    if (text) {
+      const textList = text.split('').map((i: string) => ({ value: i }))
+      this.insertNewData.insertAfterData(textList, EventType.INPUT)
+    }
   }
   /**
    * 剪切文本
