@@ -1,5 +1,4 @@
 import Editor from '../Editor'
-import { ElMessage } from 'element-plus'
 
 export class Clipboard {
   private editor: Editor
@@ -22,12 +21,10 @@ export class Clipboard {
       const success = document.execCommand('copy')
       if (success) {
         localStorage.setItem('copyData', JSON.stringify(textArea.value))
-        ElMessage({ message: `复制成功`, type: 'success' })
       }
-    } catch (err) {
-      ElMessage({ message: `复制失败`, type: 'error' })
+    } finally {
+      document.body.removeChild(textArea)
     }
-    document.body.removeChild(textArea)
   }
 
   /**
@@ -36,5 +33,12 @@ export class Clipboard {
   public paste() {
     const text = localStorage.getItem('copyData')
     console.log(text)
+  }
+  /**
+   * 剪切文本
+   */
+  public cut() {
+    this.copy()
+    this.editor.getDeleteData().deleteElementArr()
   }
 }

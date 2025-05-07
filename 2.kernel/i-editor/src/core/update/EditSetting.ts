@@ -37,7 +37,9 @@ export class EditSetting {
           payload.editType == EditType.SPACE_AROUND), // 对齐方式
       editType_superOrSub = !!payload.editType && (payload.editType == EditType.SUB || payload.editType == EditType.SUPER), // 上下标
       editType_clearAll = !!payload.editType && payload.editType == EditType.CLEAR_ALL, // 清空
-      editType_clipboard = !!payload.editType && (payload.editType == EditType.PASTE || payload.editType == EditType.COPY), // 复制粘贴
+      editType_clipboard =
+        !!payload.editType &&
+        (payload.editType == EditType.PASTE || payload.editType == EditType.COPY || payload.editType == EditType.CUT), // 剪切板功能
       isEdit: Boolean = false
     // 判断是否可以进入编辑操作设置
     if (!!editType_textAlgin) {
@@ -72,6 +74,9 @@ export class EditSetting {
     } else if (payload.editType == EditType.PASTE) {
       // 粘贴操作
       this.clipboard.paste()
+    } else if (payload.editType == EditType.CUT) {
+      // 剪切操作
+      this.clipboard.cut()
     } else {
       // 设置上下标的时候， 如果选区的节点大于了1个的时候，直接返回
       if ((payload.editType == EditType.SUB || payload.editType == EditType.SUPER) && selectionELidArr.length > 1) return

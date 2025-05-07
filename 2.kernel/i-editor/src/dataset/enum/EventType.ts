@@ -67,4 +67,5 @@ export enum EditType {
   CLEAR_ALL = 'clear_all', // 清空
   COPY = 'copy', // 复制
   PASTE = 'paste', // 粘贴
+  CUT = 'cut', // 剪切
 }

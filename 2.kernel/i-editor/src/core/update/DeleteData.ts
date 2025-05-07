@@ -26,7 +26,7 @@ export class DeleteData {
   /**
    * 删除查找要删除的元素
    */
-  public deleteElementArr(deleteEl: IElement | undefined, evtType: string, elementListData?: IElement[]) {
+  public deleteElementArr(deleteEl?: IElement | undefined, evtType?: string, elementListData?: IElement[]) {
     let editor: Editor = this.editor,
       editorZone: string = editor.getEditorZone(),
       elementList: IElementList = editor.getElementList(),

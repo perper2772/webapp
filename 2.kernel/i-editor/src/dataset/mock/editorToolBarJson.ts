@@ -441,15 +441,16 @@ const edit: IEditorToolBar[] = [
     editType: EditType.COPY,
   },
   {
-    label: '剪切',
-    icon: IconClass.SHEAR,
-    action: ActionType.EDIT,
-  },
-  {
     label: '粘贴',
     icon: IconClass.PASTE,
     action: ActionType.EDIT,
     editType: EditType.PASTE,
+  },
+  {
+    label: '剪切',
+    icon: IconClass.SHEAR,
+    action: ActionType.EDIT,
+    editType: EditType.CUT,
   },
 ]
 

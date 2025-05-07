@@ -87,7 +87,8 @@ export class Keydown {
       evt.preventDefault()
     } else if (this.isMod(evt) && evt.key === 'x') {
       //剪切 ctrl + x
-      console.log('点击了剪切键', evt)
+      evt.preventDefault()
+      this.clipboard.cut()
     } else if (this.isMod(evt) && evt.key === 'a') {
       //全选 ctrl + a
       console.log('点击了全选键', evt)
