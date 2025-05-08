@@ -14,9 +14,12 @@ export class Clipboard {
    * 复制当前选中的文本
    */
   public copy() {
-    // 兼容旧浏览器、不安全域名
+    // 选中内容为空，直接返回
+    const selectionText = this.editor.getSelectionELText()
+    if (!selectionText) return
+
     const textArea = document.createElement('textarea')
-    textArea.value = this.editor.getSelectionELText()
+    textArea.value = selectionText
     textArea.style.position = 'fixed'
     textArea.style.zIndex = '-1'
     document.body.appendChild(textArea)
