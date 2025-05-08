@@ -2,9 +2,9 @@
  * @Author: actor
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-17 10:57:38
- * @FilePath: \webapp\2.kernel\i-editor\src\interface\IElementList.ts
+ * @LastEditors: actor
+ * @LastEditTime: 2025-05-08 11:10:02
+ * @FilePath: \wos-web\2.kernel\i-editor\src\interface\IElementList.ts
  * @Description: 编辑画图的数据(canvas的页面内容)
  */
 import { IWidthHeight } from './ICommon'
@@ -16,6 +16,7 @@ type Base64Image = any & {
 export interface IAscentAndDescent {
   ascent?: number // 上升的距离（文本顶部到行框顶部的距离）
   // descent?: number // 下降的距离（文本底部到行框底部的距离）
+  isZeroWidth?: boolean // 当前元素是否实际占用画布的宽度（主要用于判断有咩有超过最大宽度）
 }
 
 export interface IMetrics extends IWidthHeight, IAscentAndDescent {
@@ -65,6 +66,7 @@ export interface IElement extends IWidthHeight, IAscentAndDescent {
   url?: Base64Image // 图片地址、超链接地址等等
   controlType?: number // 文本框类型， 1花括号， 2中括号
   isSelect?: boolean // 单选框 和 复选框 是否被选中（true被选中，false未选中）
+  diffMinWidth?: number // 记录控件的事件宽度与最小宽度的差值
 
   component?: string // 组件种类(比如有序列表，无序列表，签名图片，牙位图片...)
 
@@ -78,7 +80,7 @@ export interface IElement extends IWidthHeight, IAscentAndDescent {
 
 export interface IRowList extends IWidthHeight, IAscentAndDescent {
   elementList?: IElement[] // elment数据
-  elementLists?: IElement[] // elment数据
+  // elementLists?: IElement[] // elment数据
   textAlign?: string // 当前行对齐方式
   renderCoordinate?: any // 保存当前行数据的页数和y轴位置
   rowI?: number // 行的索引

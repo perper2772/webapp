@@ -3,8 +3,8 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-24 16:10:42
- * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawText.ts
+ * @LastEditTime: 2025-05-07 16:29:08
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\draw\DrawText.ts
  * @Description: 绘制文字信息
  */
 import Editor from '../Editor'
@@ -96,6 +96,12 @@ export class DrawText {
         item.metrics.width,
         rowList.height + rowList.ascent
       )
+      // ctx.fillRect(
+      //   renderWidth,
+      //   renderHeight - rowList.height,
+      //   item.metrics.width,
+      //   rowList.height
+      // )
     }
 
     // 绘制鼠标按下移动选区
@@ -146,9 +152,9 @@ export class DrawText {
       ctx.beginPath()
       ctx.setLineDash([])
       ctx.imageSmoothingEnabled = false
-      ctx.translate(0.5, 0.5)
+      ctx.strokeStyle = !!item.color ? item.color : defaultFontColor
       ctx.lineWidth = 1
-      ctx.strokeStyle = item.color
+      ctx.translate(0.5, 0.5)
 
       // 不管是下划线还是删除线， lineSkew为true， 起点在X轴的位置都向负方向偏移5个像素（防止绘制每一个信息的线连接处又空隙的问题）
       // 渲染下划线
@@ -163,6 +169,7 @@ export class DrawText {
       }
 
       lineSkew = true
+      ctx.translate(-0.5, -0.5)
       ctx.stroke()
     }
     ctx.restore()

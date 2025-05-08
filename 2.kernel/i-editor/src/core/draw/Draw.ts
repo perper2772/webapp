@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-28 17:27:08
+ * @LastEditTime: 2025-05-07 16:11:49
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -65,7 +65,7 @@ export class Draw {
     rowList.elementList.forEach((item: any, index: number) => {
       // 跳过换行符 ElementType.PAGE_BREAK换页符
       // if (item.value === '\n' || item.value === PAGE || !item.metrics) return
-      if (!item.metrics) return
+      if (!item.metrics || !!item.metrics.isZeroWidth) return
 
       // 针对对齐方式设置每个元素绘制的点（居左可以忽略）
       if (!!rowList && rowList.hasOwnProperty('textAlign')) {
@@ -99,6 +99,11 @@ export class Draw {
           let diffNum: number = this.componentElmentDiffNum(rowList, item)
           renderWidth += diffNum
         }
+      }
+
+      // 如果当前元素的上一个元素时控件元素的结束（}）, 并且控件元素的所有内容小于最小宽度的时候，当前元素绘制需要加上差值
+      if (index > 0 && !!rowList.elementList[index - 1].diffMinWidth) {
+        renderWidth += rowList.elementList[index - 1].diffMinWidth
       }
 
       // 绘制内容

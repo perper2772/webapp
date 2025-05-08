@@ -89,12 +89,23 @@ export class DrawTextControl {
     if (item.controlId) {
       ctx.beginPath()
       ctx.fillStyle = controlBackGroundColor
-      ctx.fillRect(renderWidth, renderHeight - rowList.height, item.metrics.width, rowList.height)
+      ctx.fillRect(
+        renderWidth,
+        renderHeight - rowList.height,
+        item.metrics.width + (!!item.diffMinWidth ? item.diffMinWidth : 0),
+        rowList.height
+      )
     }
     if (item.backgroundColor) {
       // ctx.save()
       ctx.beginPath()
       ctx.fillStyle = item.backgroundColor
+      // ctx.fillRect(
+      //   renderWidth,
+      //   renderHeight - rowList.height,
+      //   item.metrics.width,
+      //   rowList.height
+      // )
       ctx.fillRect(
         renderWidth,
         renderHeight - rowList.height - rowList.ascent / 2,
@@ -205,10 +216,11 @@ export class DrawTextControl {
     if (item.underLine || item.lineThrough) {
       // ctx.save()
       ctx.beginPath()
+      ctx.setLineDash([])
       ctx.imageSmoothingEnabled = false
-      ctx.translate(0.5, 0.5)
+      ctx.strokeStyle = !!item.color ? item.color : defaultFontColor
       ctx.lineWidth = 1
-      ctx.strokeStyle = item.color
+      ctx.translate(0.5, 0.5)
 
       // 不管是下划线还是删除线， lineSkew为true， 起点在X轴的位置都向负方向偏移5个像素（防止绘制每一个信息的线连接处又空隙的问题）
       // 渲染下划线
@@ -223,6 +235,7 @@ export class DrawTextControl {
       }
 
       lineSkew = true
+      ctx.translate(-0.5, -0.5)
       ctx.stroke()
       // ctx.restore()
     }

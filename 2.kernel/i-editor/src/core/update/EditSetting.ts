@@ -2,9 +2,9 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-29 14:41:14
- * @FilePath: \webapp\2.kernel\i-editor\src\core\update\EditSetting.ts
+ * @LastEditors: actor
+ * @LastEditTime: 2025-05-07 16:05:46
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\EditSetting.ts
  * @Description: 编辑操作设置
  */
 import { WRAP } from '../../dataset/constant/Common'
