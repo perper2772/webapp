@@ -47,7 +47,7 @@ export class Clipboard {
   /**
    * 剪切文本
    */
-  public cut() {
+  public shear() {
     this.copy()
     this.editor.getDeleteData().deleteElementArr()
   }

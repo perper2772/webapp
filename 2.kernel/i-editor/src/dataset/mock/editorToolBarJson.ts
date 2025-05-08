@@ -450,7 +450,7 @@ const edit: IEditorToolBar[] = [
     label: '剪切',
     icon: IconClass.SHEAR,
     action: ActionType.EDIT,
-    editType: EditType.CUT,
+    editType: EditType.SHEAR,
   },
 ]
 

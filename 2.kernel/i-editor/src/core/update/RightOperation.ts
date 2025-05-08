@@ -9,16 +9,26 @@
 import Editor from '../Editor'
 import { ICursorRecordData } from '../../interface/IEditor'
 import { IElement, IElementList } from '../../interface/IElementList'
-import { TableInsertion, FormMerging, TableBorders, TableLine, TableDeletion } from '../../dataset/enum/ElementType'
+import {
+  TableInsertion,
+  FormMerging,
+  TableBorders,
+  TableLine,
+  TableDeletion,
+  RightClickOperation,
+} from '../../dataset/enum/ElementType'
 import { EventType } from '../../dataset/enum/EventType'
 import { IToolBar } from '../../interface/IToolBar'
 import { generateRandomString } from '../../utils/generateMixed'
 import { TablecellDefaultData, initialData } from '../../dataset/constant/ElasticArea'
+import { Clipboard } from '../../core/clipboard/Clipboard'
 
 export class RightOperation {
   private editor: Editor
+  private clipboard: Clipboard
   constructor(editor: Editor) {
     this.editor = editor
+    this.clipboard = new Clipboard(this.editor) // 剪切板
   }
   public rightMenuOperation(item: IToolBar) {
     if (item.value == TableInsertion.INSERT_TOP_ROW || item.value == TableInsertion.INSERT_TOP_MORE_ROW) {
@@ -69,6 +79,15 @@ export class RightOperation {
     ) {
       // 表格边框
       this.tableBorders(item)
+    } else if (item.value == RightClickOperation.COPY) {
+      // 复制
+      this.clipboard.copy()
+    } else if (item.value == RightClickOperation.PASTE) {
+      // 粘贴
+      this.clipboard.paste()
+    } else if (item.value == RightClickOperation.SHEAR) {
+      // 剪切
+      this.clipboard.shear()
     }
   }
   // 表格插入行、列
