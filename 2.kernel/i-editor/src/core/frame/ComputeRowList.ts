@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-08 10:54:32
+ * @LastEditTime: 2025-05-08 11:10:16
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -133,7 +133,7 @@ export class ComputeRowList {
    */
   public render(payload: IComputeRowList) {
     let { innerWidth, elementList, rowList = [] } = payload,
-      currentData: IElement = {}, // 当前需要处理的数据
+      // currentData: IElement = {}, // 当前需要处理的数据
       TemplateData: IElement = {} // 模板数据
 
     // 记录控件的信息，用于连续相同控件的内容有没有小于控件的最小宽度
@@ -152,7 +152,7 @@ export class ComputeRowList {
       height: 0, // 行的高度（高度以当前行最大文本信息测量的高度为准）
       ascent: 0, // 上升的值
       elementList: [], // 行对应的文本信息
-      elementLists: [], // 渲染行对应的文本信息
+      // elementLists: [], // 渲染行对应的文本信息
     })
 
     // 循环文本信息进行计算处理
@@ -192,7 +192,7 @@ export class ComputeRowList {
           surplusWidth: innerWidth - element.metrics!.width!,
           ascent,
           elementList: [element],
-          elementLists: [JSON.parse(JSON.stringify(element))],
+          // elementLists: [JSON.parse(JSON.stringify(element))],
         })
       } else {
         // 计算那些元素属于同一行的元素， 判断当前行是否能容纳
@@ -325,7 +325,7 @@ export class ComputeRowList {
               surplusWidth: innerWidth - element.metrics!.width!,
               ascent: !!element.metrics! ? element.metrics!.ascent! : 0,
               elementList: [element],
-              elementLists: [JSON.parse(JSON.stringify(element))],
+              // elementLists: [JSON.parse(JSON.stringify(element))],
             })
           } else {
             // 如果不满足上述条件，重置模板数据并添加到行列表中
@@ -338,31 +338,31 @@ export class ComputeRowList {
               surplusWidth: innerWidth - curElementWidth,
               ascent: !!element.metrics! ? element.metrics!.ascent! : 0,
               elementList: [element],
-              elementLists: [JSON.parse(JSON.stringify(element))],
+              // elementLists: [JSON.parse(JSON.stringify(element))],
             })
           }
         } else {
           //当前数据
-          currentData = this.setTemplateData(element)
+          // currentData = this.setTemplateData(element)
           // 模版数据==当前数据，切不是[{}],  数据合并，放在一起绘画，否则放在一条数据中渲染(把相同属性的元素拼接在一起)
-          if (JSON.stringify(TemplateData) == JSON.stringify(currentData) && !element.type && !prevElement!.type) {
-            // 判断当前行数据是否为空
-            if (curRow.elementLists!.length > 0) {
-              //数据合并
-              curRow.elementLists![curRow.elementLists!.length - 1].value =
-                `${curRow.elementLists![curRow.elementLists!.length - 1].value}${element.value}`
-              //宽度合并 累加
-              curRow.elementLists![curRow.elementLists!.length - 1].metrics!.width =
-                curRow.elementLists![curRow.elementLists!.length - 1].metrics!.width! + curElementWidth
-            } else {
-              // 直接添加
-              curRow.elementLists!.push(JSON.parse(JSON.stringify(element)))
-            }
-          } else {
-            //放在一条数据中
-            curRow.elementLists!.push(JSON.parse(JSON.stringify(element)))
-            TemplateData = this.setTemplateData(element) // 设置模板数据
-          }
+          // if (JSON.stringify(TemplateData) == JSON.stringify(currentData) && !element.type && !prevElement!.type) {
+          //   // 判断当前行数据是否为空
+          //   if (curRow.elementLists!.length > 0) {
+          //     //数据合并
+          //     curRow.elementLists![curRow.elementLists!.length - 1].value =
+          //       `${curRow.elementLists![curRow.elementLists!.length - 1].value}${element.value}`
+          //     //宽度合并 累加
+          //     curRow.elementLists![curRow.elementLists!.length - 1].metrics!.width =
+          //       curRow.elementLists![curRow.elementLists!.length - 1].metrics!.width! + curElementWidth
+          //   } else {
+          //     // 直接添加
+          //     curRow.elementLists!.push(JSON.parse(JSON.stringify(element)))
+          //   }
+          // } else {
+          //   //放在一条数据中
+          //   curRow.elementLists!.push(JSON.parse(JSON.stringify(element)))
+          //   TemplateData = this.setTemplateData(element) // 设置模板数据
+          // }
 
           curRow.elementList!.push(element)
           curRow.width! += curElementWidth

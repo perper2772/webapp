@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-08 10:38:16
+ * @LastEditTime: 2025-05-08 11:10:02
  * @FilePath: \wos-web\2.kernel\i-editor\src\interface\IElementList.ts
  * @Description: 编辑画图的数据(canvas的页面内容)
  */
@@ -80,7 +80,7 @@ export interface IElement extends IWidthHeight, IAscentAndDescent {
 
 export interface IRowList extends IWidthHeight, IAscentAndDescent {
   elementList?: IElement[] // elment数据
-  elementLists?: IElement[] // elment数据
+  // elementLists?: IElement[] // elment数据
   textAlign?: string // 当前行对齐方式
   renderCoordinate?: any // 保存当前行数据的页数和y轴位置
   rowI?: number // 行的索引
