@@ -89,12 +89,23 @@ export class DrawTextControl {
     if (item.controlId) {
       ctx.beginPath()
       ctx.fillStyle = controlBackGroundColor
-      ctx.fillRect(renderWidth, renderHeight - rowList.height, item.metrics.width, rowList.height)
+      ctx.fillRect(
+        renderWidth,
+        renderHeight - rowList.height,
+        item.metrics.width + (!!item.diffMinWidth ? item.diffMinWidth : 0),
+        rowList.height
+      )
     }
     if (item.backgroundColor) {
       // ctx.save()
       ctx.beginPath()
       ctx.fillStyle = item.backgroundColor
+      // ctx.fillRect(
+      //   renderWidth,
+      //   renderHeight - rowList.height,
+      //   item.metrics.width,
+      //   rowList.height
+      // )
       ctx.fillRect(
         renderWidth,
         renderHeight - rowList.height - rowList.ascent / 2,

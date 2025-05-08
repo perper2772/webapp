@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-10 11:16:16
  * @LastEditors: actor
- * @LastEditTime: 2025-05-06 11:04:53
+ * @LastEditTime: 2025-05-06 14:12:15
  * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\constant\ElasticArea.ts
  * @Description: 弹窗内容区默认数据
  */
@@ -63,7 +63,7 @@ const textdateInput: IElement = {
   placeholder: '日期', // 描述值
   format: 'yyyy-MM-dd HH:mm:ss',
   defaultValue: '', // 默认值
-  isEdit: true, //是否可编辑
+  isEdit: false, //是否可编辑
   minWidth: 0, //最小宽度
   maxWidth: 0, //最大宽度
   backgroundColor: '', //背景颜色
