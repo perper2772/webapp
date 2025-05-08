@@ -277,7 +277,6 @@
   onBeforeUnmount(() => {})
 </script>
 <style lang="scss" scoped>
-  @import '../styles/view-utils.scss';
   micro-app {
     width: 100%;
     height: 100%;

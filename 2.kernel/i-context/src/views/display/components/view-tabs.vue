@@ -155,10 +155,7 @@
     $EventBus.off('panelSelect', handleSetActive)
   })
 </script>
-<style scoped rel="stylesheet/scss" lang="scss">
-  @import '../styles/view-utils.scss';
-  @import '../styles/view-layout.scss';
-
+<style scoped lang="scss">
   .v-tabs-content {
     display: flex;
     display: inline-flex;

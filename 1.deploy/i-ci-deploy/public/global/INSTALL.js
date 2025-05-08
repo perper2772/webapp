@@ -58,6 +58,7 @@ APP_GLOBAL.ENV.DEV = {
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {
+  'ci-web': 'http://192.168.110.90/dev/webapp/ci-web',
   'basis--i-context': 'http://localhost:4004',
   'demo--i-test': 'http://localhost:4005',
 }
