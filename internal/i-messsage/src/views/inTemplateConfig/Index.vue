@@ -1,3 +1,7 @@
+<!--
+ * @Author: fangxia
+ * @Description: 站内消息的模板配置
+-->
 <template>
   <v-main>
     <template #header>
@@ -5,11 +9,7 @@
         <template #btnGroup>
           <el-form-item>
             <el-button type="primary" @click="onQuery">查询</el-button>
-          </el-form-item>
-          <el-form-item>
             <el-button @click="onRest">重置</el-button>
-          </el-form-item>
-          <el-form-item>
             <el-button type="primary" @click="openModal(null)">新增</el-button>
           </el-form-item>
         </template>
@@ -17,6 +17,7 @@
     </template>
     <template #default>
       <el-table :data="state.tableData" stripe border highlight-current-row v-loading="state.tableLoading">
+        <el-table-column label="序号" type="index" align="center" width="55" />
         <el-table-column label="编码" prop="code" />
         <el-table-column label="名称" prop="name" />
         <el-table-column label="拼音码" prop="pinyin" />
