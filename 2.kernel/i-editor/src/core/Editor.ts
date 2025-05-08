@@ -57,7 +57,7 @@ export default class Editor {
   private cursorRecordData: ICursorRecordData
   private cursorElement: ICursorElement
   private mouseDowanStartData: IMouseDowanStartData
-  private selectionELidArr: string[]
+  private selectionELidArr: string[] | 'all'
   private tableSelection: any //表格选区数据
   private drawOption: IDrawOption
 
@@ -267,20 +267,27 @@ export default class Editor {
     return this.mouseDowanStartData
   }
   //鼠标选取元素的id
-  public getSelectionELidArr(): string[] {
+  public getSelectionELidArr(): string[] | 'all' {
     return this.selectionELidArr
   }
   //鼠标选取元素的文本
   public getSelectionELText(): string {
-    let text = ''
+    let text: string = ''
     // 遍历元素列表
     Object.values(this.elementList).forEach((elGroup) => {
-      // 遍历选区 ID 数组
-      this.selectionELidArr.forEach((id) => {
-        // 查找匹配的元素
-        const element = elGroup.elementList.find((el: IElement) => el.id === id)
-        if (element?.value) text += element.value
-      })
+      if (this.selectionELidArr === 'all') {
+        // 如果选区为 "all"，拼接所有元素的值
+        text += elGroup.elementList.map((el: IElement) => el.value).join('')
+      } else {
+        // 遍历选区 ID 数组
+        this.selectionELidArr.forEach((id) => {
+          // 查找匹配的元素
+          const element = elGroup.elementList.find((el: IElement) => el.id === id)
+          if (element?.value) {
+            text += element.value
+          }
+        })
+      }
     })
     return text
   }
@@ -348,7 +355,7 @@ export default class Editor {
     this.mouseDowanStartData = val
   }
   // 设置鼠标选取元素的id
-  public setSelectionELidArr(val: string[]) {
+  public setSelectionELidArr(val: string[] | 'all') {
     this.selectionELidArr = val
   }
   // 获取当前表格的选区

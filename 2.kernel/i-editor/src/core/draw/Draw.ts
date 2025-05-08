@@ -51,7 +51,7 @@ export class Draw {
   public render(payload: any) {
     let { ctx, renderHeight, rowList, renderWidth, elementList } = payload,
       lineSkew: boolean = false, // 画线X方向是否居右偏移
-      selectionELidArr: string[] = !!this && !!this.editor ? this.editor.getSelectionELidArr() : []
+      selectionELidArr: string[] | 'all' = !!this && !!this.editor ? this.editor.getSelectionELidArr() : []
     // { isDrawSelection }= this.editor.getDrawOption()
 
     // 判断是否有渲染的面板
@@ -154,7 +154,7 @@ export class Draw {
       // }
 
       // 绘制选区
-      if (selectionELidArr.includes(item.id)) {
+      if (selectionELidArr === 'all' || selectionELidArr.includes(item.id)) {
         this.drawSelection.render({ ctx, renderWidth, renderHeight, item, rowList })
       }
 

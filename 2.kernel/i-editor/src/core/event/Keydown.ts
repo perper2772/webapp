@@ -91,8 +91,9 @@ export class Keydown {
       this.clipboard.shear()
     } else if (this.isMod(evt) && evt.key === 'a') {
       //全选 ctrl + a
-      console.log('点击了全选键', evt)
       evt.preventDefault() // 阻止默认行为
+      this.editor.setSelectionELidArr('all')
+      this.editor.render()
     } else if (this.isMod(evt) && evt.key === 's') {
       //保存 ctrl + s
       evt.preventDefault()
