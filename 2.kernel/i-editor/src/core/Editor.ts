@@ -18,7 +18,7 @@ import { Position } from './position/Position'
 import { ComputePage } from './frame/ComputePage'
 import { ComputeMouseSelection } from './frame/ComputeMouseSelection'
 import { ComputeParagraphStartEndElement } from './frame/ComputeParagraphStartEndElement'
-
+import { EditType } from '../dataset/enum/EventType'
 import { DrawBody } from './draw/DrawBody'
 import { DrawHeadFooter } from './draw/DrawHeadFooter'
 
@@ -57,7 +57,7 @@ export default class Editor {
   private cursorRecordData: ICursorRecordData
   private cursorElement: ICursorElement
   private mouseDowanStartData: IMouseDowanStartData
-  private selectionELidArr: string[] | 'all'
+  private selectionELidArr: string[] | EditType.SELECT_ALL
   private tableSelection: any //表格选区数据
   private drawOption: IDrawOption
 
@@ -267,7 +267,7 @@ export default class Editor {
     return this.mouseDowanStartData
   }
   //鼠标选取元素的id
-  public getSelectionELidArr(): string[] | 'all' {
+  public getSelectionELidArr(): string[] | EditType.SELECT_ALL {
     return this.selectionELidArr
   }
   //鼠标选取元素的文本
@@ -275,7 +275,7 @@ export default class Editor {
     let text: string = ''
     // 遍历元素列表
     Object.values(this.elementList).forEach((elGroup) => {
-      if (this.selectionELidArr === 'all') {
+      if (this.selectionELidArr === EditType.SELECT_ALL) {
         // 如果选区为 "all"，拼接所有元素的值
         text += elGroup.elementList.map((el: IElement) => el.value).join('')
       } else {
@@ -355,7 +355,7 @@ export default class Editor {
     this.mouseDowanStartData = val
   }
   // 设置鼠标选取元素的id
-  public setSelectionELidArr(val: string[] | 'all') {
+  public setSelectionELidArr(val: string[] | EditType.SELECT_ALL) {
     this.selectionELidArr = val
   }
   // 获取当前表格的选区

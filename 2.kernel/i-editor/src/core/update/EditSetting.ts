@@ -39,7 +39,10 @@ export class EditSetting {
       editType_clearAll = !!payload.editType && payload.editType == EditType.CLEAR_ALL, // 清空
       editType_clipboard =
         !!payload.editType &&
-        (payload.editType == EditType.PASTE || payload.editType == EditType.COPY || payload.editType == EditType.SHEAR), // 剪切板功能
+        (payload.editType == EditType.PASTE ||
+          payload.editType == EditType.COPY ||
+          payload.editType == EditType.SHEAR ||
+          payload.editType == EditType.SELECT_ALL), // 剪切板功能
       isEdit: Boolean = false
     // 判断是否可以进入编辑操作设置
     if (!!editType_textAlgin) {
@@ -68,6 +71,9 @@ export class EditSetting {
         clearElementList = this.editor.getElementList()
       clearElementList[editorZone].elementList = newElement
       this.editor.setElementList(clearElementList)
+    } else if (payload.editType == EditType.SELECT_ALL) {
+      // 全选操作
+      this.clipboard.selectAll()
     } else if (payload.editType == EditType.COPY) {
       // 复制操作
       this.clipboard.copy()

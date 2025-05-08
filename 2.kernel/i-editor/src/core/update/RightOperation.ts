@@ -79,6 +79,9 @@ export class RightOperation {
     ) {
       // 表格边框
       this.tableBorders(item)
+    } else if (item.value == RightClickOperation.SELECT_ALL) {
+      // 全选
+      this.clipboard.selectAll()
     } else if (item.value == RightClickOperation.COPY) {
       // 复制
       this.clipboard.copy()

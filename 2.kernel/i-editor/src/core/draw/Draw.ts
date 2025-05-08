@@ -19,6 +19,7 @@ import { ElementType } from '../../dataset/enum/ElementType'
 import { CONTROL_SYMBOL, PAGE, WRAP } from '../../dataset/constant/Common'
 import { textAlign } from '../../dataset/enum/ElementType'
 import { IElement } from '../../interface/IElementList'
+import { EditType } from '../../dataset/enum/EventType'
 
 export class Draw {
   private editor: Editor
@@ -51,7 +52,7 @@ export class Draw {
   public render(payload: any) {
     let { ctx, renderHeight, rowList, renderWidth, elementList } = payload,
       lineSkew: boolean = false, // 画线X方向是否居右偏移
-      selectionELidArr: string[] | 'all' = !!this && !!this.editor ? this.editor.getSelectionELidArr() : []
+      selectionELidArr: string[] | EditType.SELECT_ALL = !!this && !!this.editor ? this.editor.getSelectionELidArr() : []
     // { isDrawSelection }= this.editor.getDrawOption()
 
     // 判断是否有渲染的面板
@@ -154,7 +155,7 @@ export class Draw {
       // }
 
       // 绘制选区
-      if (selectionELidArr === 'all' || selectionELidArr.includes(item.id)) {
+      if (selectionELidArr === EditType.SELECT_ALL || selectionELidArr.includes(item.id)) {
         this.drawSelection.render({ ctx, renderWidth, renderHeight, item, rowList })
       }
 

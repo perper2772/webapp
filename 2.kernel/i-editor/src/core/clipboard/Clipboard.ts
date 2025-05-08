@@ -1,7 +1,6 @@
 import Editor from '../Editor'
 import { InsertNewData } from '../update/InsertNewData'
-import { EventType } from '../../dataset/enum/EventType'
-
+import { EventType, EditType } from '../../dataset/enum/EventType'
 export class Clipboard {
   private editor: Editor
   private insertNewData: InsertNewData
@@ -52,6 +51,7 @@ export class Clipboard {
       this.insertNewData.insertAfterData(textList, EventType.INPUT)
     }
   }
+
   /**
    * 剪切文本
    */
@@ -59,5 +59,15 @@ export class Clipboard {
     this.copy()
     // 删除选中的文本
     this.editor.getDeleteData().deleteElementArr()
+  }
+
+  /**
+   * 全选文本
+   */
+  public selectAll() {
+    //设置全选类型
+    this.editor.setSelectionELidArr(EditType.SELECT_ALL)
+    //重新渲染编辑器
+    this.editor.render()
   }
 }

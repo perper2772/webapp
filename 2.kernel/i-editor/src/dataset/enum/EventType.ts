@@ -68,4 +68,5 @@ export enum EditType {
   COPY = 'copy', // 复制
   PASTE = 'paste', // 粘贴
   SHEAR = 'shear', // 剪切
+  SELECT_ALL = 'selectAll', // 全选
 }

@@ -433,6 +433,7 @@ const edit: IEditorToolBar[] = [
     label: '全选',
     icon: IconClass.SELECT_ALL,
     action: ActionType.EDIT,
+    editType: EditType.SELECT_ALL,
   },
   {
     label: '复制',
