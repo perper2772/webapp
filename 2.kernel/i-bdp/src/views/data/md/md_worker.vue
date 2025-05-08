@@ -628,7 +628,7 @@
   }
   const rowClick = function (row, event, column) {}
   const initDictSex = function (row, event, column) {
-    const url = APP_GLOBAL.API['BASE']['dict-query']
+    const url = APP_GLOBAL.API['BASIS']['dict-query']
     const params = {
       orgId: func.GET_LOGON()['ORG.ID'],
       pageNo: 1,
@@ -674,7 +674,7 @@
     }
   }
   const initDictWorkerType = function (row, event, column) {
-    const url = APP_GLOBAL.API['BASE']['dict-query']
+    const url = APP_GLOBAL.API['BASIS']['dict-query']
     const params = {
       orgId: func.GET_LOGON()['ORG.ID'],
       pageNo: 1,
