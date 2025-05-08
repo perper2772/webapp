@@ -1,5 +1,5 @@
 <template>
-  <Main>
+  <v-main>
     <template #header>
       <v-form :model="state.formData" :fields="fields" ref="formDataRef" inline>
         <template #btnGroup>
@@ -42,7 +42,7 @@
         @current-change="handleCurrentChange"
       />
     </template>
-  </Main>
+  </v-main>
   <!-- 新增、修改 -->
   <FormModal v-model="state.formModal" @getPage="onQuery" v-if="state.formModal" :rowData="state.rowData" />
 </template>
