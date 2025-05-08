@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-13 15:40:25
  * @LastEditors: actor
- * @LastEditTime: 2025-05-06 11:10:56
+ * @LastEditTime: 2025-05-08 16:06:05
  * @FilePath: \wos-web\2.kernel\i-editor\src\components\broadside\Broadside.vue
  * @Description: 侧边编辑栏
 -->
@@ -145,7 +145,7 @@
         </el-select>
       </el-form-item>
       <el-form-item label="边框宽度" v-if="props.sideConfig.data.borderWidth !== undefined">
-        <el-input-number v-model="props.sideConfig.data.borderWidth" :min="0" :max="10" />(px)
+        <el-input-number v-model="props.sideConfig.data.borderWidth" :min="0" :max="5" />(px)
       </el-form-item>
       <el-form-item label="边框颜色" v-if="props.sideConfig.data.borderColor !== undefined">
         <span

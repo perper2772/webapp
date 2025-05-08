@@ -2,7 +2,7 @@ import Editor from '../Editor'
 import { Size } from '../frame/Size'
 import { CONTROL_SYMBOL, WRAP } from '../../dataset/constant/Common'
 import { IElement, IElementList } from '../../interface/IElementList'
-import { textAlign } from '../../dataset/enum/ElementType'
+import { BorderType, textAlign } from '../../dataset/enum/ElementType'
 
 export class DrawTextControl {
   private editor: Editor
@@ -238,6 +238,61 @@ export class DrawTextControl {
       ctx.translate(-0.5, -0.5)
       ctx.stroke()
       // ctx.restore()
+    }
+
+    // 绘制上下边框
+    if (
+      !!item.hasOwnProperty('border') &&
+      !!item.border &&
+      !!item.hasOwnProperty('borderType') &&
+      !!item.borderType &&
+      item.borderType != BorderType.NONE
+    ) {
+      let borderColor: string = !!item.borderColor ? item.borderColor : defaultFontColor,
+        borderWidth: number = !!item.borderWidth ? item.borderWidth : 1,
+        x1: number = 0,
+        x2: number = 0,
+        y: number = 0,
+        y1: number = 0
+
+      ctx.beginPath()
+      if (item.borderType == BorderType.DASHED) {
+        ctx.setLineDash([4, 7])
+      } else if (item.borderType == BorderType.DOTTED) {
+        ctx.setLineDash([2, 3])
+      } else {
+        ctx.setLineDash([])
+      }
+
+      ctx.imageSmoothingEnabled = false
+      ctx.lineCap = 'square' // 或者 'round'
+      ctx.strokeStyle = borderColor
+      ctx.lineWidth = borderWidth
+      ctx.translate(0.5, 0.5)
+
+      if (item.border == 'bottom') {
+        x1 = renderWidth
+        x2 = renderWidth + item.metrics.width + (!!item.diffMinWidth ? item.diffMinWidth : 0)
+        y = renderHeight + item.metrics.ascent / 2 - borderWidth
+        y1 = y - borderWidth - 1
+      }
+      if (item.border == 'top') {
+        x1 = renderWidth
+        x2 = renderWidth + item.metrics.width + (!!item.diffMinWidth ? item.diffMinWidth : 0)
+        y = renderHeight - item.metrics.height - item.metrics.ascent / 2 + borderWidth
+        y1 = y + borderWidth + 1
+      }
+      ctx.moveTo(x1, y)
+      ctx.lineTo(x2, y)
+
+      if (item.borderType == BorderType.DOUBLE) {
+        ctx.moveTo(x1, y1)
+        ctx.lineTo(x2, y1)
+      }
+
+      lineSkew = true
+      ctx.translate(-0.5, -0.5)
+      ctx.stroke()
     }
     ctx.restore()
     return lineSkew
