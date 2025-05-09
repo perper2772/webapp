@@ -44,18 +44,6 @@ export const useScroll = (props: VTableProps, targetRef: VtargetRef, state: any)
 
     let clientEndX =
       endIndex * trHeight - ClientContentHeight < 0 ? ClientContentHeight : (endIndex - 2) * trHeight - ClientContentHeight
-    console.log(
-      'startIndex: ',
-      startIndex,
-      'endIndex',
-      endIndex,
-      `scrollTop,`,
-      scrollTop,
-      'clientStartX: ',
-      clientStartX,
-      'clientEndX: ',
-      clientEndX
-    )
 
     return {
       scrollTop,

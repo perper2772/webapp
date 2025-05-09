@@ -86,7 +86,6 @@ const draggable: Directive = {
         }
         document.onmouseup = function (e) {
           //当鼠标弹起来的时候不再移动
-          console.log({ x: dragDom.style.left, y: dragDom.style.top })
           if (binding.value && binding.value.moved) binding.value.moved({ x: dragDom.style.left, y: dragDom.style.top })
           this.onmousemove = null
           this.onmouseup = null //预防鼠标弹起来后还会循环（即预防鼠标放上去的时候还会移动）
@@ -98,6 +97,6 @@ const draggable: Directive = {
       }
     }
   },
-  unmounted(el) {}
+  unmounted(el) {},
 }
 export default draggable
