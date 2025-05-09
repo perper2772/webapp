@@ -1,3 +1,12 @@
+/*
+ * @Author: actor
+ * @Date: 2025-05-08 17:07:09
+ * @email: 395593455@qq.com
+ * @LastEditors: actor
+ * @LastEditTime: 2025-05-09 10:59:56
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\clipboard\Clipboard.ts
+ * @Description:
+ */
 import Editor from '../Editor'
 import { InsertNewData } from '../update/InsertNewData'
 import { EventType, EditType } from '../../dataset/enum/EventType'
@@ -67,6 +76,7 @@ export class Clipboard {
   public selectAll() {
     //设置全选类型
     this.editor.setSelectionELidArr(EditType.SELECT_ALL)
+    this.editor.setPageNo(0)
     //重新渲染编辑器
     this.editor.render()
   }

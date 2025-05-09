@@ -40,6 +40,7 @@ export class TableDraw {
       iMeasurementData,
       preloadPage,
       coordPage,
+      zone,
     } = payload
     let rowList = tableData.rowList
 
@@ -97,6 +98,7 @@ export class TableDraw {
             rowList: rowList[index],
             renderWidth: renderWidth + 1,
             elementList: tableData.elementList,
+            zone,
           })
         }
       }

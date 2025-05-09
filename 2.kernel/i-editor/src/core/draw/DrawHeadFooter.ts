@@ -3,8 +3,8 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-23 14:51:31
- * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawHeadFooter.ts
+ * @LastEditTime: 2025-05-09 10:47:54
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\draw\DrawHeadFooter.ts
  * @Description: 绘制页眉和页脚
  */
 import Editor from '../Editor'
@@ -13,6 +13,7 @@ import { MarginLine } from '../frame/MarginLine'
 import { PageNumber } from '../frame/PageNumber'
 import { DrawHeadFooterSubline } from './DrawHeadFooterSubline'
 import { IElementList, IRowList } from '../../interface/IElementList'
+import { EditorZone } from '../../dataset/enum/Editor'
 
 export class DrawHeadFooter {
   private editor: Editor
@@ -58,7 +59,7 @@ export class DrawHeadFooter {
           startY: renderHeight - curHeight,
           endY: renderHeight,
         }
-        this.draw.render({ ctx, renderHeight, rowList: row, renderWidth: offsetX })
+        this.draw.render({ ctx, renderHeight, rowList: row, renderWidth: offsetX, zone: EditorZone.HEADER })
       }
     }
 
@@ -73,7 +74,7 @@ export class DrawHeadFooter {
           startY: renderHeight - curHeight,
           endY: renderHeight,
         }
-        this.draw.render({ ctx, renderHeight, rowList: row, renderWidth: offsetX })
+        this.draw.render({ ctx, renderHeight, rowList: row, renderWidth: offsetX, zone: EditorZone.FOOTER })
       }
     }
 

@@ -2,12 +2,12 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 14:39:07
  * @LastEditors: actor
- * @LastEditTime: 2025-04-29 16:59:11
+ * @LastEditTime: 2025-05-09 11:24:51
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\event\incident\mousedown.ts
  * @Description: 鼠标按下事件，用于鼠标按下时触发
  */
 import { CanvasEvent } from '../CanvasEvent'
-import { EventType } from '../../../dataset/enum/EventType'
+import { EditType, EventType } from '../../../dataset/enum/EventType'
 import { sideConfigFormUp } from '../../../core/module/popup'
 import { ICursorElement } from '../../../interface/IElementList'
 import { EditorZone } from '../../../dataset/enum/Editor'
@@ -33,8 +33,12 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
 
     // 判断点击鼠标前是否存在选区，存在选区，清除选区
     if (editor.getSelectionELidArr().length > 0 || Object.keys(editor.getTableSelection()).length > 0) {
+      let selectionELidArr: string[] | EditType.SELECT_ALL = editor.getSelectionELidArr()
       editor.setSelectionELidArr([])
       editor.setTableSelection({})
+      if (selectionELidArr === EditType.SELECT_ALL) {
+        editor.setPageNo(0)
+      }
       // 开始渲染
       editor.render({
         isSetCursor: true,
@@ -66,6 +70,7 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
     // 设置鼠标按下x，y轴的位置以及页码信息
     editor.setMouseDowanStartData({ loc, page })
 
+    console.log(4444444444444444444444)
     // 设置页码
     editor.setPageNo(page)
 
