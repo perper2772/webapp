@@ -67,7 +67,7 @@ export interface IElement extends IWidthHeight, IAscentAndDescent {
   controlType?: number // 文本框类型， 1花括号， 2中括号
   isSelect?: boolean // 单选框 和 复选框 是否被选中（true被选中，false未选中）
   diffMinWidth?: number // 记录控件的事件宽度与最小宽度的差值
-  events?: string // 事件类型
+  eventAttr?: string // 事件属性
   component?: string // 组件种类(比如有序列表，无序列表，签名图片，牙位图片...)
 
   colgroup?: IWidthHeight[] // 表格的宽度

@@ -34,7 +34,7 @@
         <el-input v-model="props.sideConfig.data.placeholder" clearable />
       </el-form-item>
       <el-form-item label="事件属性">
-        <el-select v-model="props.sideConfig.data.events">
+        <el-select v-model="props.sideConfig.data.eventAttr">
           <el-option v-for="item in eventOptions" :key="item.value" :label="item.label" :value="item.value" />
         </el-select>
       </el-form-item>
