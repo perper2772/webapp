@@ -117,7 +117,7 @@ export class baseHttp {
         const MSG = errorMsg[Status] || `${error.message}`
         // 这里错误消息可以使用全局弹框展示出来
         // 这里是AxiosError类型，所以一般我们只reject我们需要的响应即可
-        message(MSG, 'error', error.response.data)
+        message(MSG, 'error', error.response?.data)
         return Promise.reject(error.response)
       }
     )

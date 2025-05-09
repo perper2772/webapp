@@ -26,8 +26,6 @@
   const dictsList = DictStore.GET_DICTS()
   const codeOptions = computed(() => dictsList.filter((it) => it.dictCode === props.code))
 
-  // console.log(`dictList->ttt`, ttt)
-
   const state = reactive<{
     loading: boolean
     options: Record<string, any>[]
@@ -53,7 +51,6 @@
   const labelValue = computed({
     get: () => props.inputlabel,
     set: (val) => {
-      console.log(`output->val`, val)
       emits('update:inputlabel', val)
     },
   })

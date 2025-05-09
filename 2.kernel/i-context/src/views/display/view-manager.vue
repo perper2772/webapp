@@ -13,6 +13,7 @@
       </div>
       <el-table :data="state.VIEW_Ary" row-key="VIEW_ID" border default-expand-all highlight-current-row>
         <el-table-column type="index" width="45"></el-table-column>
+        <el-table-column prop="appCode" label="应用编码" width="188"></el-table-column>
         <el-table-column prop="viewCode" label="编码" width="260" show-overflow-tooltip></el-table-column>
         <el-table-column prop="viewName" label="名称" width="250" show-overflow-tooltip>
           <template #default="scope">

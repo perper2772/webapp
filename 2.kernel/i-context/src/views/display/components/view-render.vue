@@ -14,7 +14,12 @@
           v-model="state.form"
           :formId="state.path"
         />
-        <template v-else-if="state.data.appCode && state.data.appCode.indexOf('kernel--') !== -1">
+        <template
+          v-else-if="
+            state.data.appCode &&
+            (state.data.appCode.indexOf('kernel--') !== -1 || state.data.appCode.indexOf('internal--') != '-1')
+          "
+        >
           <component v-if="state.component" :is="state.component"></component>
           <iframe v-else style="border: none" width="100%" height="100%" v-bind:src="state.path"></iframe>
         </template>
@@ -151,7 +156,11 @@
     console.log(`打开应用`, state.data.appCode, state.path)
     state.form = {}
     //基础应用
-    if (!state.data.appCode || state.data.appCode.indexOf('kernel--') != '-1') {
+    if (
+      !state.data.appCode ||
+      state.data.appCode.indexOf('kernel--') != '-1' ||
+      state.data.appCode.indexOf('internal--') != '-1'
+    ) {
       //判断是否已导入的vue组件
       const modules = ViewStore.GET_MODULES()
       if (state.path) {
@@ -268,7 +277,6 @@
   onBeforeUnmount(() => {})
 </script>
 <style lang="scss" scoped>
-  @import '../styles/view-utils.scss';
   micro-app {
     width: 100%;
     height: 100%;

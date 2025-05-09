@@ -159,7 +159,6 @@ export const useViewStore = defineStore({
     },
     ADDROUTEVIEWS: function (view: any) {
       this.routeViews = view
-      console.log('ViewsViews RouteViewsRouteViews', this.routeViews)
     },
     GETROUTEVIEWS: function (): any {
       return this.routeViews

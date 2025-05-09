@@ -153,7 +153,7 @@
   const change = (oldvalue: string | Number) => {
     const item = (props.code && state.options.find((it) => it[props.code] === oldvalue)) || {}
     props.label && emits('update:inputlabel', item[props.label])
-    emits('change', oldvalue, item)
+    emits('change', oldvalue, item, state.options)
   }
   watch(
     () => props.modelValue,

@@ -777,7 +777,7 @@
     })
   }
   const initDictInfo = function (row, event, column) {
-    const url = APP_GLOBAL.API['BASE']['dict-query']
+    const url = APP_GLOBAL.API['BASIS']['dict-query']
     const params = {
       orgId: state.LOGON['ORG.ID'],
       dictCode: 'FH0020',

@@ -112,7 +112,7 @@ APP_GLOBAL.API = {
   },
   BASE: {
     'app-store-save': APP_GLOBAL.CONFIG.BASE_URL + '/system/appStore/appStoreSave', //应用保存
-
+    'dict-query': APP_GLOBAL.CONFIG.BASE_URL + '/origin/base/basicDictDictionary/getItemList',
     'app-module-query': APP_GLOBAL.CONFIG.BASE_URL + '/system/appModule/appModulePageList', //组件列表分页查询
     'app-module-save': APP_GLOBAL.CONFIG.BASE_URL + '/system/appModule/appModuleSaveOrUpdate', //组件列表新增或修改
     'app-module-delete': APP_GLOBAL.CONFIG.BASE_URL + '/system/appModule/appModuleDeleteByIds', //组件列表删除

@@ -170,7 +170,7 @@ export const birthdayToAge = (birthday) => {
  * 获取url参数值
  * @param {String} name 参数名称(不传则返回一个全部参数对象)
  */
-export const getUrlParam = function (name, href = window.location.href) {
+export const getUrlParam = function (name?, href = (window?.rawWindow || window).location.href) {
   let i = href.indexOf('?')
   if (i < 0) return null
   let str = href.slice(i)
