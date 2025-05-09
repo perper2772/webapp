@@ -6,3 +6,7 @@ packages:
   - '5.static/**'
   - 'internal/**'
   - 'docs'
+
+
+hoist-pattern:
+  - '*'

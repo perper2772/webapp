@@ -20,7 +20,6 @@
     "markdown-it": "^13.0.1",
     "markdown-it-container": "^3.0.0",
     "normalize.css": "^8.0.1",
-    "nprogress": "^0.2.0",
     "path-browserify": "^1.0.1",
     "prettier": "^2.7.1",
     "prism-theme-vars": "^0.2.4",
@@ -34,7 +33,6 @@
     "vite-plugin-dts": "^1.7.3",
     "vite-plugin-vue-setup-extend": "^0.4.0",
     "vitepress": "^1.0.0-beta.3",
-    "vitepress-theme-demoblock": "^3.0.3",
-    "vue-tsc": "^0.40.4"
+    "vitepress-theme-demoblock": "^3.0.3"
   }
 }
