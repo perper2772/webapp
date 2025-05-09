@@ -9,7 +9,7 @@ import install from './install'
 // import '@e-hit/kernel--i-context/styles/index.scss'
 
 import './styles/index.scss'
-
+import 'vxe-table/lib/style.css'
 const app = createApp(App)
 install(app)
 app.mount('#app')

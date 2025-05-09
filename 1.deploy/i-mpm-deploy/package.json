@@ -8,5 +8,8 @@
     "dev-child:web": "pnpm --dir ../../3.project/ideal-mpm-web run dev",
     "build": "vite build",
     "preview": "vite preview"
+  },
+  "dependencies": {
+    "vxe-table": "4.13.6"
   }
 }
