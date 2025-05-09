@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-07 16:05:46
+ * @LastEditTime: 2025-05-09 10:28:32
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\EditSetting.ts
  * @Description: 编辑操作设置
  */
@@ -27,7 +27,7 @@ export class EditSetting {
    * @param payload 对象
    */
   public render(payload: any) {
-    let selectionELidArr: string[] = this.editor.getSelectionELidArr(),
+    let selectionELidArr: string[] | EditType.SELECT_ALL = this.editor.getSelectionELidArr(),
       editType_textAlgin =
         !!payload.editType &&
         (payload.editType == EditType.LEFT ||

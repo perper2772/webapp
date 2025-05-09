@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-07 16:11:49
+ * @LastEditTime: 2025-05-09 11:28:48
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -50,9 +50,10 @@ export class Draw {
    *
    */
   public render(payload: any) {
-    let { ctx, renderHeight, rowList, renderWidth, elementList } = payload,
+    let { ctx, renderHeight, rowList, renderWidth, elementList, zone } = payload,
       lineSkew: boolean = false, // 画线X方向是否居右偏移
-      selectionELidArr: string[] | EditType.SELECT_ALL = !!this && !!this.editor ? this.editor.getSelectionELidArr() : []
+      selectionELidArr: string[] | EditType.SELECT_ALL = !!this && !!this.editor ? this.editor.getSelectionELidArr() : [],
+      editZone: string = !!this && !!this.editor ? this.editor.getEditorZone() : ''
     // { isDrawSelection }= this.editor.getDrawOption()
 
     // 判断是否有渲染的面板
@@ -155,7 +156,7 @@ export class Draw {
       // }
 
       // 绘制选区
-      if (selectionELidArr === EditType.SELECT_ALL || selectionELidArr.includes(item.id)) {
+      if ((selectionELidArr === EditType.SELECT_ALL && editZone == zone) || selectionELidArr.includes(item.id)) {
         this.drawSelection.render({ ctx, renderWidth, renderHeight, item, rowList })
       }
 

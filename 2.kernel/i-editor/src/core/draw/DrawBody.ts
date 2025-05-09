@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-29 10:17:52
+ * @LastEditors: actor
+ * @LastEditTime: 2025-05-09 11:19:41
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\draw\DrawBody.ts
  * @Description: 绘制信息
  */
@@ -12,6 +12,7 @@ import { TableDraw } from './TableDraw'
 import { Draw } from './Draw'
 import { DrawHeadFooter } from './DrawHeadFooter'
 import { ElementType } from '../../dataset/enum/ElementType'
+import { EditorZone } from '../../dataset/enum/Editor'
 
 export class DrawBody {
   private editor: Editor
@@ -124,7 +125,7 @@ export class DrawBody {
         }
         // 绘制当前行，如果当前页大于预加载页数，则不绘制
         if (coordPage <= currentPage) {
-          this.draw.render({ ctx, renderHeight, rowList: rowList[index], renderWidth: offsetX })
+          this.draw.render({ ctx, renderHeight, rowList: rowList[index], renderWidth: offsetX, zone: EditorZone.BODY })
         }
       }
     }
@@ -196,6 +197,7 @@ export class DrawBody {
           iMeasurementData,
           preloadPage,
           coordPage,
+          zone: EditorZone.BODY,
         })
         // 渲染完成，更新表格的度量数据
         //单元格是否跨行

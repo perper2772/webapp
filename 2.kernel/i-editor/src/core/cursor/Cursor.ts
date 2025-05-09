@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-30 16:26:35
+ * @LastEditTime: 2025-05-09 11:31:48
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -325,7 +325,7 @@ export class Cursor {
 
         dataSetCurrent = cursorData.dataSetCurrent!
         // 设置鼠标的位置
-        pageNumber = dataSetCurrent.renderCoordinate.startPage - 1
+        pageNumber = dataSetCurrent?.renderCoordinate?.startPage - 1
 
         //点击复选框及选择框
         if (
@@ -334,7 +334,7 @@ export class Cursor {
           !CONTROL_SYMBOL.CONTROL_TYPE_2.includes(cursorData.currentElement!.value as string)
         ) {
           //选项勾选
-          this.editor.setPageNo(dataSetCurrent.renderCoordinate.startPage - 1)
+          this.editor.setPageNo(dataSetCurrent?.renderCoordinate?.startPage - 1)
           this.editor.getEditData().selectEdit(cursorData.currentElement!, cursorData)
         }
       }
@@ -351,7 +351,7 @@ export class Cursor {
       ) {
         let cursorRecordData: ICursorRecordData = this.editor.getcursorRecordData(),
           curRowListData: any = this.findRowList({ rowList, cursorRecordData })
-        if (curRowListData.curRow.elementList.length == 1) {
+        if (curRowListData?.curRow?.elementList?.length == 1) {
           curLoc.h = curRowListData.curRow.elementList[0].metrics?.height! + curRowListData.curRow.elementList[0].metrics?.ascent!
         } else if (cursorRecordData.prevEl) {
           curLoc.h = cursorRecordData.prevEl?.metrics?.height! + cursorRecordData.prevEl?.metrics?.ascent!
@@ -409,9 +409,9 @@ export class Cursor {
           }
         }
         pageNumber =
-          dataSetCurrent.renderCoordinate.startPage > 0
-            ? dataSetCurrent.renderCoordinate.startPage - 1
-            : dataSetCurrent.renderCoordinate.startPage
+          dataSetCurrent?.renderCoordinate?.startPage > 0
+            ? dataSetCurrent?.renderCoordinate?.startPage - 1
+            : dataSetCurrent?.renderCoordinate?.startPage
 
         if (zone == EditorZone.HEADER || zone == EditorZone.FOOTER) {
           pageNumber = pageNo

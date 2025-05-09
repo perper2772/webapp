@@ -7,6 +7,7 @@
  * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeMouseSelection.ts
  * @Description: 计算鼠标选区的内容
  */
+import { EditType } from '../../dataset/enum/EventType'
 import { IMouseDowanStartData, ICursorRecordData } from '../../interface/IEditor'
 import { IElementList } from '../../interface/IElementList'
 import Editor from '../Editor'
@@ -37,7 +38,7 @@ export class ComputeMouseSelection {
       startElId: string = '',
       deltaX: number = endMouseData.loc.x - startMouseData.loc.x,
       deltaY: number = endMouseData.loc.y - startMouseData.loc.y,
-      selectionELidArr: string[] = !!this && !!this.editor ? this.editor.getSelectionELidArr() : []
+      selectionELidArr: string[] | EditType.SELECT_ALL = !!this && !!this.editor ? this.editor.getSelectionELidArr() : []
 
     this.editor.setTableSelection({})
     if (Object.keys(cursorRecordData!.prevEl!).length > 0 && cursorRecordData!.prevEl!.id == curMousePosition.prevEl!.id) return
