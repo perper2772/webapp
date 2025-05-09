@@ -1,6 +1,6 @@
 <!--
  * @Author: fangxia
- * @Description: 站内消息记录
+ * @Description: 站内消息的模板配置
 -->
 <template>
   <v-main>
@@ -17,14 +17,23 @@
     <template #default>
       <el-table :data="state.tableData" stripe border highlight-current-row v-loading="state.tableLoading">
         <el-table-column label="序号" type="index" align="center" width="55" />
-        <el-table-column label="编码" prop="code" />
-        <el-table-column label="名称" prop="name" />
-        <el-table-column label="拼音码" prop="pinyin" />
-        <el-table-column label="操作" width="170">
+        <el-table-column label="模板编码" prop="innerMessageCode" />
+        <el-table-column label="模板名称" prop="innerMessageName" />
+        <el-table-column label="模板类型" prop="messageType" />
+        <el-table-column label="业务类型" prop="businessType" />
+        <el-table-column label="应用类型" prop="applyType" />
+        <el-table-column label="模板标题" prop="messageTitle" />
+        <el-table-column label="模板内容" prop="messageTemplateContent" />
+        <el-table-column label="状态" prop="status" />
+        <el-table-column label="跳转地址" prop="linkAddress" />
+        <el-table-column label="链接类型" prop="linkType" />
+        <el-table-column label="提示显示" prop="tipShow" />
+        <el-table-column label="提示时间" prop="tipTime" />
+        <el-table-column label="操作" width="125">
           <template #default="{ row }">
             <el-button type="primary" text @click="openModal(row)">编辑</el-button>
             <el-button type="danger" text @click="onDelete(row)">删除</el-button>
-            <el-button type="primary" text @click="openModal(row)">详情</el-button>
+            <el-button type="primary" @click="openModal(row)">详情</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -55,7 +64,7 @@
   // 搜索框组件引入
   import { usePagin } from '@e-hit/shared--hooks'
   import FormModal from './FormModal.vue'
-  import { diagnosisDictPage, diagnosisDictDelete } from '../../api/dictManage'
+  import { findInnerMessageTemplatePage, removeInnerMessageTemplate } from '../../api/inManage'
 
   const formDataRef = ref<FormInstance>() //查询表单实例
   let state: any = reactive({
@@ -108,7 +117,7 @@
 
   function getData(): void {
     state.tableLoading = true
-    diagnosisDictPage({
+    findInnerMessageTemplatePage({
       ...state.formData,
       pageNum: pageNum.value,
       pageSize: pageSize.value,
@@ -136,7 +145,7 @@
     ElMessageBox.confirm(`确定删除？`, '提示', {
       type: 'warning',
     }).then((): void => {
-      diagnosisDictDelete({
+      removeInnerMessageTemplate({
         ids: [row.id],
       }).then((res: any): void => {
         let data = res.data
