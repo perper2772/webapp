@@ -34,7 +34,7 @@
         <el-input v-model="props.sideConfig.data.placeholder" clearable />
       </el-form-item>
       <el-form-item label="事件属性">
-        <el-select v-model="events">
+        <el-select v-model="props.sideConfig.data.eventAttr">
           <el-option v-for="item in eventOptions" :key="item.value" :label="item.label" :value="item.value" />
         </el-select>
       </el-form-item>
@@ -164,16 +164,6 @@
       <el-button>取消</el-button>
     </div>
     <br />
-    <div>
-      省级联动测试： <sapn @click="openModal('province')">{{ area.province.name }}</sapn
-      >&nbsp;&nbsp; <sapn @click="openModal('city')">{{ area.city.name }}</sapn
-      >&nbsp;&nbsp; <sapn @click="openModal('area')">{{ area.area.name }}</sapn
-      >&nbsp;&nbsp;
-    </div>
-    <br />
-    <div>
-      通用测试： <sapn @click="conmmOpenModal">{{ commoncs }}</sapn>
-    </div>
   </div>
   <DropDownBox
     :modelValue="state.dropDown"
@@ -213,7 +203,7 @@
   import { ElementType, editHandleType } from '../../dataset/enum/ElementType'
   import { CONTROL_TYPE } from '../../dataset/constant/Common'
   import { sideConfirmUp } from '../../core/module/popup'
-  import { eventOptions, eventModal } from '../events/common.ts'
+  import { eventOptions } from '../events/common.ts'
   const DropDownBox = defineAsyncComponent(() => import('../popUpBox/DropDownBox.vue'))
   const props = defineProps({
     sideConfig: {
@@ -239,26 +229,6 @@
       code: '',
     },
   })
-
-  const events = ref<any>(null)
-  const area = ref<any>({
-    province: { name: '无', code: '' },
-    city: { name: '无', code: '' },
-    area: { name: '无', code: '' },
-  })
-
-  const openModal = (type: string) => {
-    eventModal(type, area.value).then((res: any) => {
-      area.value = res
-    })
-  }
-
-  const commoncs = ref<any>('无')
-  const conmmOpenModal = () => {
-    eventModal(events.value, {}).then((res: any) => {
-      commoncs.value = res
-    })
-  }
 
   watch(
     () => props.sideConfig.data.controlId,
