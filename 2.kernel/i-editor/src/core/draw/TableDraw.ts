@@ -9,6 +9,7 @@ import {
   TableLine,
   TableDeletion,
 } from '../../dataset/enum/ElementType'
+import { EditType } from '../../dataset/enum/EventType'
 
 export class TableDraw {
   private editor: Editor
@@ -160,7 +161,7 @@ export class TableDraw {
         endY: 0,
         endPage: 0,
       },
-      selectionELidArr: string[] = !!this && !!this.editor ? this.editor.getSelectionELidArr() : [],
+      selectionELidArr: string[] | EditType.SELECT_ALL = !!this && !!this.editor ? this.editor.getSelectionELidArr() : [],
       tableSelection: any = this.editor.getTableSelection()
 
     for (let a = 0; a < tableData.length; a++) {
