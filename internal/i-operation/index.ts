@@ -1,4 +1,5 @@
 import Login from './src/views/login/login.vue'
+import LiteFlow from './src/views/flow/editor.vue'
 
 /*
 import Flow from './src/views/demo/flow.vue' 
@@ -18,4 +19,4 @@ import OperationView from './src/views/home/topicview/OperationView.vue'
 import OrganizView from './src/views/home/topicview/OrganizView.vue'
 import SystemView from './src/views/home/topicview/SystemView.vue'
 */
-export { Login }
+export { Login, LiteFlow }

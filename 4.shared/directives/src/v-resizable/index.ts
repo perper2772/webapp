@@ -36,7 +36,7 @@ const resizable: Directive = {
       padding: '0 0px 0px 0',
       cursor: 'se-resize',
       color: 'aqua',
-      zIndex: zIndex
+      zIndex: zIndex,
     }
     let dragStyle: any = dragSelect.style
     // 使用Object.keys和forEach来遍历styles对象
@@ -84,7 +84,6 @@ const resizable: Directive = {
       if (binding.value && binding.value.resize) binding.value.resize({ w: el.style.width, h: el.style.height })
     }
     function mouseUp() {
-      console.log({ w: el.style.width, h: el.style.height })
       if (binding.value && binding.value.resized) binding.value.resized({ w: el.style.width, h: el.style.height })
       document.removeEventListener('mousemove', mouseMove)
       document.removeEventListener('mouseup', mouseUp)
@@ -92,6 +91,6 @@ const resizable: Directive = {
     el.addEventListener('mouseover', mouseOver)
     el.addEventListener('mouseleave', mouseLeave)
   },
-  unmounted(el) {}
+  unmounted(el) {},
 }
 export default resizable

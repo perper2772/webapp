@@ -1,6 +1,8 @@
-@import "./iconfont/iconfont.css";
-@import "./layout.scss";
-@import "./common.scss";
+@use "./iconfont/iconfont.css";
+@use "./layout.scss";
+@use "./common.scss";
+@use "../src/views/display/styles/view-layout.scss";
+@use "../src/views/display/styles/view-utils.scss";
 
 :root {
   --theme-font-size: 12px;

@@ -3,13 +3,19 @@
     <div class="flex-column border-right" style="width: 300px; height: 100%">
       <CompList :flowGraph="state.flowGraph" :flowDnd="state.flowDnd" />
     </div>
-    <div class="flex-column" style="width: calc(100% - 300px); height: 100%">
+    <div class="flex-column" style="width: calc(100% - 600px); height: 100%">
       <v-title text="流程编辑" size="12" icon="el#Menu" style="height: 32px"></v-title>
       <div class="graph-context flex-row" style="width: 100%; height: calc(100% - 32px)">
         <div ref="container" id="graph-container"></div>
         <TeleportContainer />
         <!-- 必须添加 -->
       </div>
+    </div>
+    <div style="width: 300px">
+      <el-button type="primary" @click="getCells">
+        <div>发发发发发发</div>
+      </el-button>
+      <div>{{ state.getSelected }}</div>
     </div>
   </div>
 </template>
@@ -39,6 +45,7 @@
   const state = reactive({
     flowGraph: null,
     flowDnd: null,
+    getSelected: null,
   })
 
   const createFlowGraph = () => {
@@ -153,6 +160,23 @@
           },
         })
       )
+
+    //   state.graph.addNode({
+    //   x: 200,
+    //   y: 180,
+    //   width: 100,
+    //   height: 40,
+    //   label: 'Grid',
+    //   attrs: {
+    //     body: {
+    //       stroke: '#8f8f8f',
+    //       strokeWidth: 1,
+    //       fill: '#fff',
+    //       rx: 6,
+    //       ry: 6,
+    //     },
+    //   },
+    // })
     /*
       state.flowGraph.use(
         new Scroller({
@@ -172,7 +196,8 @@
       )
         */
 
-    state.flowGraph.on('node:mouseenter', () => {
+    state.flowGraph.on('node:mouseenter', (edge) => {
+      console.log(`output->mouseenter`, edge)
       const container = document.getElementById('graph-container')
       const ports = container.querySelectorAll('.x6-port-body')
       showPorts(ports, true)
@@ -184,6 +209,7 @@
     })
     // 监听连线选中事件
     state.flowGraph.on('edge:selected', ({ edge }) => {
+      console.log(`output->edge`, edge)
       edge.attr('line/stroke', '#00FF00') // 选中时颜色
     })
 
@@ -194,6 +220,7 @@
 
     // 监听连线连接事件
     state.flowGraph.on('edge:connected', ({ edge }) => {
+      console.log(`output->edge`, edge)
       const source = edge.getSourceNode()
       const target = edge.getTargetNode()
       //不允许连接到自己
@@ -374,6 +401,13 @@ const updateConnectedEdges = (graph,node) => {
   graph.stopBatch();
 };
 */
+
+  const getCells = () => {
+    console.log(` state.flowGraph->`, state.flowGraph)
+    const cells = state.flowGraph.getSelectedCells()
+    console.log(`cells->`, cells)
+    state.getSelected = cells
+  }
 
   const resize = () => {
     // 添加具体的resize逻辑
