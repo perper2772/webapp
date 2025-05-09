@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-09 11:31:48
+ * @LastEditTime: 2025-05-09 15:29:58
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -409,9 +409,9 @@ export class Cursor {
           }
         }
         pageNumber =
-          dataSetCurrent?.renderCoordinate?.startPage > 0
-            ? dataSetCurrent?.renderCoordinate?.startPage - 1
-            : dataSetCurrent?.renderCoordinate?.startPage
+          dataSetCurrent.renderCoordinate?.startPage > 0
+            ? dataSetCurrent.renderCoordinate.startPage - 1
+            : dataSetCurrent.renderCoordinate.startPage
 
         if (zone == EditorZone.HEADER || zone == EditorZone.FOOTER) {
           pageNumber = pageNo
