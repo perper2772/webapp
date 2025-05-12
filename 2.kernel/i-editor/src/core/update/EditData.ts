@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-12 12:00:13
+ * @LastEditTime: 2025-05-12 15:28:15
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\EditData.ts
  * @Description: 插入新的元素
  */
@@ -135,16 +135,18 @@ export class EditData {
           }
         }
       } else if (elementArr[index].controlParentId === payload.controlId) {
-        // 如果设置的是中括号，包含在中括号里面的小括号的边框样式则需要继承中括号的边框样式
-        let borderStyle: any = {
+        // 如果设置的是中括号，包含在中括号里面的小括号的样式需要继承中括号的样式
+        let inheritStyle: any = {
           border: payload.border,
           borderColor: payload.borderColor,
           borderType: payload.borderType,
           borderWidth: payload.borderWidth,
+          backgroundColor: payload.backgroundColor,
+          color: payload.color,
         }
         elementArr[index] = {
           ...elementArr[index],
-          ...borderStyle,
+          ...inheritStyle,
         }
       } else if (indexsss != 0 && payload.controlId != elementArr[index].controlParentId) {
         // 遍历到控件结束之后，就不再继续遍历
