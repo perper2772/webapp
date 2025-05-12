@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-07 16:29:08
+ * @LastEditTime: 2025-05-12 10:14:26
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\draw\DrawText.ts
  * @Description: 绘制文字信息
  */
@@ -90,18 +90,13 @@ export class DrawText {
     if (item.backgroundColor) {
       ctx.beginPath()
       ctx.fillStyle = item.backgroundColor
-      ctx.fillRect(
-        renderWidth,
-        renderHeight - rowList.height - rowList.ascent / 2 + 1,
-        item.metrics.width,
-        rowList.height + rowList.ascent
-      )
       // ctx.fillRect(
       //   renderWidth,
-      //   renderHeight - rowList.height,
+      //   renderHeight - rowList.height - rowList.ascent / 2 + 1,
       //   item.metrics.width,
-      //   rowList.height
+      //   rowList.height + rowList.ascent
       // )
+      ctx.fillRect(renderWidth, renderHeight - rowList.height, item.metrics.width, rowList.height)
     }
 
     // 绘制鼠标按下移动选区

@@ -100,18 +100,13 @@ export class DrawTextControl {
       // ctx.save()
       ctx.beginPath()
       ctx.fillStyle = item.backgroundColor
+      ctx.fillRect(renderWidth, renderHeight - rowList.height, item.metrics.width, rowList.height)
       // ctx.fillRect(
       //   renderWidth,
-      //   renderHeight - rowList.height,
+      //   renderHeight - rowList.height - rowList.ascent / 2,
       //   item.metrics.width,
-      //   rowList.height
+      //   rowList.height + rowList.ascent
       // )
-      ctx.fillRect(
-        renderWidth,
-        renderHeight - rowList.height - rowList.ascent / 2,
-        item.metrics.width,
-        rowList.height + rowList.ascent
-      )
       // ctx.restore()
     }
     // 渲染文字
