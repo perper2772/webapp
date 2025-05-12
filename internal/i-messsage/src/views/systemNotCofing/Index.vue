@@ -91,10 +91,15 @@
   import type { FormInstance } from 'element-plus'
   // 搜索框组件引入
   import { usePagin } from '@e-hit/shared--hooks'
+  import { func } from '@e-hit/shared--utils'
   import FormModal from './FormModal.vue'
   import { findSystemNotificationPage, removeSystemNotificationById } from '../../api/inManage'
   import { NotificationType, EffectiveState, PushStatus, getEnumName } from '../../utils/enum/enumApi.ts'
-
+  import WebSocketClient from '../../utils/WebSocketClient.ts'
+  // 自动根据当前页面协议生成完整 WebSocket URL
+  const url: any = 'http://192.168.10.103:8083/pro/kzkj/hos'
+  const ws = new WebSocketClient(url, func.GET_LOGON()['EMP.ID'])
+  ws.connect()
   const formDataRef = ref<FormInstance>() //查询表单实例
   let state: any = reactive({
     tableData: [],
