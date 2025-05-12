@@ -137,10 +137,26 @@ export class InsertNewData {
    * @param controlId 控件ID
    */
   public replaceELData(code: string, text: string) {
+    const cursorRecordData = this.editor.getCursorRecordData()
+
+    let temlIndex: number | null = cursorRecordData.hasOwnProperty('temlIndex') ? Number(cursorRecordData.temlIndex) : null
+
     let elementList = this.editor.getElementList()
 
     for (let structure in elementList) {
-      const codeList = elementList[structure].elementList.filter((i: IElement) => i.code === code)
+      let currentElList = JSON.parse(JSON.stringify(elementList[structure].elementList))
+      if (temlIndex != null) {
+        let teidIndices: number[] = []
+        currentElList.forEach((i: IElement, idx: number) => {
+          if (i.hasOwnProperty('tempIndex')) teidIndices.push(idx)
+        })
+        // 计算起始和结束索引
+        const startIndex = teidIndices[temlIndex]
+        const endIndex = temlIndex === teidIndices.length - 1 ? currentElList.length - 1 : teidIndices[temlIndex + 1] - 1
+        currentElList = currentElList.slice(startIndex, endIndex)
+      }
+
+      const codeList = currentElList.filter((i: IElement) => i.code === code)
 
       if (codeList.length === 0) continue
 
@@ -155,8 +171,10 @@ export class InsertNewData {
       // 遍历每个 controlId 分组进行替换
       for (let controlId in codeGroup) {
         let indices: number[] = []
-        elementList[structure].elementList.forEach((i: IElement, idx: number) => {
-          if (i.controlId === controlId) indices.push(idx)
+        codeGroup[controlId].forEach((i: IElement) => {
+          elementList[structure].elementList.forEach((j: IElement, idx: number) => {
+            if (j.controlId === controlId && JSON.stringify(i) === JSON.stringify(j)) indices.push(idx)
+          })
         })
 
         if (indices.length > 0) {
@@ -182,9 +200,10 @@ export class InsertNewData {
           this.editor.setElementList(elementList)
         }
       }
+
+      // 重新渲染
+      this.editor.render({ isComputeRowAndPage: true })
     }
-    // 重新渲染
-    this.editor.render({ isComputeRowAndPage: true })
   }
 
   /**

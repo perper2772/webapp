@@ -26,7 +26,7 @@ import { IElement } from '../../../interface/IElementList'
 // 点击事件
 export function click(evt: MouseEvent, host: CanvasEvent) {
   const editor = host.getEditor()
-  const cursorRecordData = editor.getcursorRecordData()
+  const cursorRecordData = editor.getCursorRecordData()
   const currentEl: IElement | undefined = cursorRecordData.currentElement
 
   // 如果当前元素存在事件属性，则处理事件
