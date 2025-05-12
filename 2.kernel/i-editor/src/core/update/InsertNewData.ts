@@ -152,7 +152,7 @@ export class InsertNewData {
         })
         // 计算起始和结束索引
         const startIndex = teidIndices[temlIndex]
-        const endIndex = temlIndex === teidIndices.length - 1 ? currentElList.length - 1 : teidIndices[temlIndex + 1] - 1
+        const endIndex = temlIndex === teidIndices.length - 1 ? currentElList.length - 1 : teidIndices[temlIndex + 1]
         currentElList = currentElList.slice(startIndex, endIndex)
       }
 
