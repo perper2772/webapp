@@ -3,11 +3,6 @@ import { defineConfig, loadEnv, UserConfigExport, ConfigEnv } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
 import { createVersion } from './builds/version'
-import myVitePlugin from './plugin'
-import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
-import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
-import AutoImport from 'unplugin-auto-import/vite'
-import Components from 'unplugin-vue-components/vite'
 //import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 
 const pathResolve = (dir: string): string => resolve(__dirname, '.', dir)
@@ -50,14 +45,6 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
       },
     }),
     vueJsx(),
-    // myVitePlugin()
-
-    AutoImport({
-      resolvers: [ElementPlusResolver()],
-    }),
-    Components({
-      resolvers: [ElementPlusResolver()],
-    }),
   ]
 
   return defineConfig({
