@@ -17,12 +17,12 @@
             <el-option v-for="item in NotificationType" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
-        <el-form-item label="状态">
+        <el-form-item label="状态" prop="status">
           <el-select v-model="state.formData.status" filterable clearable placeholder="请选择状态" @change="onQuery">
             <el-option v-for="item in EffectiveState" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
-        <el-form-item label="推送状态">
+        <el-form-item label="推送状态" prop="pushStatus">
           <el-select v-model="state.formData.pushStatus" filterable clearable placeholder="请选择推送状态" @change="onQuery">
             <el-option v-for="item in PushStatus" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
@@ -61,7 +61,7 @@
           <template #default="{ row }">
             <el-button type="primary" text @click="openModal(row)">编辑</el-button>
             <el-button type="danger" text @click="onDelete(row)">删除</el-button>
-            <el-button v-if="row.pushStatus == 1" type="primary" text @click="onPush(row)">推送</el-button>
+            <el-button v-if="row.pushStatus == 0" type="primary" text @click="onPush(row)">推送</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -143,7 +143,7 @@
       type: 'warning',
     }).then((): void => {
       removeSystemNotificationById({
-        ids: [row.id],
+        id: row.id,
       }).then((res: any): void => {
         let data = res.data
         if (data) {
