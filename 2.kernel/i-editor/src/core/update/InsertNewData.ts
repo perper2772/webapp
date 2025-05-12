@@ -25,6 +25,7 @@ export class InsertNewData {
   constructor(editor: Editor) {
     this.editor = editor
   }
+
   public insertAfterData(payload: IElement | IElement, evtType?: string) {
     let editor: Editor = this.editor, // 编辑器实例
       elementList: IElementList = editor.getElementList(), // 所有canvas编辑器的配置项
@@ -128,6 +129,62 @@ export class InsertNewData {
         evtType,
       })
     }
+  }
+
+  /**
+   * 替换EL数据
+   * @param text 替换的文本
+   * @param controlId 控件ID
+   */
+  public replaceELData(code: string, text: string) {
+    let elementList = this.editor.getElementList()
+
+    for (let structure in elementList) {
+      const codeList = elementList[structure].elementList.filter((i: IElement) => i.code === code)
+
+      if (codeList.length === 0) continue
+
+      let codeGroup: Record<string, IElement[]> = {}
+      codeList.forEach((i: IElement) => {
+        if (i.controlId) {
+          codeGroup[i.controlId] = codeGroup[i.controlId] || []
+          codeGroup[i.controlId].push(i)
+        }
+      })
+
+      // 遍历每个 controlId 分组进行替换
+      for (let controlId in codeGroup) {
+        let indices: number[] = []
+        elementList[structure].elementList.forEach((i: IElement, idx: number) => {
+          if (i.controlId === controlId) indices.push(idx)
+        })
+
+        if (indices.length > 0) {
+          const firstIndex = indices[1] // 获取插入索引（跳过第一个花括号）
+          indices.shift() // 移除前花括号的索引
+          indices.pop() // 移除后花括号的索引
+
+          // 复制第一个元素作为模板
+          const templateEl = JSON.parse(JSON.stringify(elementList[structure].elementList[firstIndex]))
+
+          // 删除原有的中间元素
+          elementList[structure].elementList = elementList[structure].elementList.filter((_: IElement, idx: number) => {
+            return !indices.includes(idx)
+          })
+
+          // 根据文本内容生成新元素
+          const newItems = text.split('').map((val) => ({ ...templateEl, value: val }))
+
+          // 插入新元素
+          elementList[structure].elementList.splice(firstIndex, 0, ...newItems)
+
+          // 更新元素列表
+          this.editor.setElementList(elementList)
+        }
+      }
+    }
+    // 重新渲染
+    this.editor.render({ isComputeRowAndPage: true })
   }
 
   /**

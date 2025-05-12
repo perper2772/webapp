@@ -8,6 +8,9 @@
  */
 import { CanvasEvent } from '../CanvasEvent'
 import { conceal } from '../../../core/module/popup'
+import { eventModal } from '../../../components/events/common'
+import { IElement } from '../../../interface/IElementList'
+
 /**
  * 处理点击事件
  *
@@ -20,13 +23,18 @@ import { conceal } from '../../../core/module/popup'
  * 1. 当点击画布时，清除原光标位置，在点击处显示新的光标位置（计算当前是否有文字，并在文字后面显示光标）。
  * 2. 当点击文字时，光标位置显示在文字上。
  */
+// 点击事件
 export function click(evt: MouseEvent, host: CanvasEvent) {
-  conceal() // 隐藏弹出框\下拉框等弹出元素
-  console.log(evt, host, '点击事件')
-  // 点击事件
-  /* 
-    点击时间需求：
-    1.点击画布，原光标位置清除，点击处光标位置显示（计算当前是否有文字，并在文字后面显示光标）
-    2.点击文字，光标位置显示在文字上
-    */
+  const editor = host.getEditor()
+  const cursorRecordData = editor.getcursorRecordData()
+  const currentEl: IElement | undefined = cursorRecordData.currentElement
+
+  // 如果当前元素存在事件属性，则处理事件
+  if (currentEl?.eventAttr) {
+    eventModal(currentEl.eventAttr, {}).then((res: { name: string }) => {
+      if (currentEl.code && res.name) {
+        editor.getInsertNewData().replaceELData(currentEl.code, res.name)
+      }
+    })
+  }
 }
