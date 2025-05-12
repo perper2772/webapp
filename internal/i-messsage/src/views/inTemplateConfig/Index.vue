@@ -5,30 +5,78 @@
 <template>
   <v-main>
     <template #header>
-      <v-form :model="state.formData" :fields="fields" ref="formDataRef" inline>
-        <template #btnGroup>
-          <el-form-item>
-            <el-button type="primary" @click="onQuery">查询</el-button>
-            <el-button @click="onRest">重置</el-button>
-            <el-button type="primary" @click="openModal(null)">新增</el-button>
-          </el-form-item>
-        </template>
-      </v-form>
+      <el-form :model="state.formData" ref="formDataRef" inline class="formData">
+        <el-form-item label="模板编码" prop="innerMessageCode">
+          <el-input v-model="state.formData.innerMessageCode" placeholder="请输入模板编码" />
+        </el-form-item>
+        <el-form-item label="模板名称" prop="innerMessageName">
+          <el-input v-model="state.formData.innerMessageName" placeholder="请输入模板名称" />
+        </el-form-item>
+        <el-form-item label="模板类型" prop="messageType">
+          <el-select v-model="state.formData.messageType" filterable clearable placeholder="请选择模板类型" @change="onQuery">
+            <el-option v-for="item in messageTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="业务类型" prop="businessType">
+          <el-select v-model="state.formData.businessType" filterable clearable placeholder="请选择业务类型" @change="onQuery">
+            <el-option v-for="item in businessTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="应用类型">
+          <el-select v-model="state.formData.applyType" filterable clearable placeholder="请选择应用类型" @change="onQuery">
+            <el-option v-for="item in applyTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="状态">
+          <el-select v-model="state.formData.status" filterable clearable placeholder="请选择状态" @change="onQuery">
+            <el-option v-for="item in EffectiveState" :key="item.value" :label="item.label" :value="item.value" />
+          </el-select>
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" @click="onQuery">查询</el-button>
+          <el-button @click="onRest">重置</el-button>
+          <el-button type="primary" @click="openModal(null)">新增</el-button>
+        </el-form-item>
+      </el-form>
     </template>
     <template #default>
       <el-table :data="state.tableData" stripe border highlight-current-row v-loading="state.tableLoading">
         <el-table-column label="序号" type="index" align="center" width="55" />
         <el-table-column label="模板编码" prop="innerMessageCode" />
         <el-table-column label="模板名称" prop="innerMessageName" />
-        <el-table-column label="模板类型" prop="messageType" />
-        <el-table-column label="业务类型" prop="businessType" />
-        <el-table-column label="应用类型" prop="applyType" />
+        <el-table-column label="模板类型" prop="messageType">
+          <template v-slot="scope">
+            {{ getEnumName(messageTypeOptions, scope.row.messageType) }}
+          </template>
+        </el-table-column>
+        <el-table-column label="业务类型" prop="businessType">
+          <template v-slot="scope">
+            {{ getEnumName(businessTypeOptions, scope.row.businessType) }}
+          </template>
+        </el-table-column>
+        <el-table-column label="应用类型" prop="applyType">
+          <template v-slot="scope">
+            {{ getEnumName(applyTypeOptions, scope.row.applyType) }}
+          </template>
+        </el-table-column>
         <el-table-column label="模板标题" prop="messageTitle" />
         <el-table-column label="模板内容" prop="messageTemplateContent" />
-        <el-table-column label="状态" prop="status" />
+        <el-table-column label="状态" prop="status">
+          <template v-slot="scope">
+            {{ getEnumName(EffectiveState, scope.row.status) }}
+          </template>
+        </el-table-column>
         <el-table-column label="跳转地址" prop="linkAddress" />
-        <el-table-column label="链接类型" prop="linkType" />
-        <el-table-column label="提示显示" prop="tipShow" />
+        <el-table-column label="链接类型" prop="linkType">
+          <template v-slot="scope">
+            {{ getEnumName(linkTypeOptions, scope.row.linkType) }}
+          </template>
+        </el-table-column>
+        <el-table-column label="提示显示" prop="tipShow">
+          <template v-slot="scope">
+            {{ getEnumName(EffectiveState, scope.row.tipShow) }}
+          </template>
+        </el-table-column>
         <el-table-column label="提示时间" prop="tipTime" />
         <el-table-column label="操作" width="125">
           <template #default="{ row }">
@@ -65,6 +113,14 @@
   import { usePagin } from '@e-hit/shared--hooks'
   import FormModal from './FormModal.vue'
   import { findInnerMessageTemplatePage, removeInnerMessageTemplate } from '../../api/inManage'
+  import {
+    messageTypeOptions,
+    businessTypeOptions,
+    applyTypeOptions,
+    EffectiveState,
+    linkTypeOptions,
+    getEnumName,
+  } from '../../utils/enum/enumApi.ts'
 
   const formDataRef = ref<FormInstance>() //查询表单实例
   let state: any = reactive({
@@ -73,48 +129,15 @@
     formModal: false,
     rowData: null,
     formData: {
-      code: '',
-      name: '',
-      pinyin: '',
+      innerMessageCode: '',
+      innerMessageName: '',
+      messageType: '',
+      businessType: '',
+      status: null,
     },
   })
   //获取分页参数
   const { pageNum, pageSize, total, layout, pageSizes, handleSizeChange, handleCurrentChange }: any = usePagin(getData)
-
-  // 搜索数据初始化
-  const fields: any = [
-    {
-      subassembly: 'elInput',
-      label: '编码',
-      prop: 'code',
-      subOptions: {
-        placeholder: '请输入编码',
-        clearable: true,
-        style: 'width:180px',
-      },
-    },
-    {
-      subassembly: 'elInput',
-      label: '名称',
-      prop: 'name',
-      subOptions: {
-        placeholder: '请输入名称',
-        clearable: true,
-        style: 'width:180px',
-      },
-    },
-    {
-      subassembly: 'elInput',
-      label: '拼音码',
-      prop: 'pinyin',
-      subOptions: {
-        placeholder: '请输入拼音码',
-        clearable: true,
-        style: 'width:180px',
-      },
-    },
-  ]
-
   function getData(): void {
     state.tableLoading = true
     findInnerMessageTemplatePage({
@@ -135,13 +158,13 @@
   }
 
   //新增、修改弹窗
-  let openModal = (row: any): void => {
+  const openModal = (row: any): void => {
     state.rowData = row
     state.formModal = true
   }
 
   //删除
-  let onDelete = (row: any): void => {
+  const onDelete = (row: any): void => {
     ElMessageBox.confirm(`确定删除？`, '提示', {
       type: 'warning',
     }).then((): void => {
@@ -157,12 +180,11 @@
     })
   }
 
-  let onQuery = (): void => {
+  const onQuery = (): void => {
     pageNum.value = 1
     getData()
   }
-
-  let onRest = (): void => {
+  const onRest = (): void => {
     formDataRef.value!.resetFields()
     onQuery()
   }
