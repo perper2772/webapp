@@ -25,19 +25,27 @@
         v-loading="state.tableLoading"
       >
         <el-table-column label="序号" type="index" width="50" />
-        <el-table-column label="渠道名" prop="name" show-overflow-tooltip />
-        <el-table-column label="渠道编码" prop="channelCode"></el-table-column>
+        <el-table-column label="渠道名称" prop="name" show-overflow-tooltip />
+        <el-table-column label="渠道编码" prop="code" show-overflow-tooltip />
+        <el-table-column label="厂商编码" prop="vendorCode">
+          <template #default="scope">
+            <el-tag v-if="scope.row.vendorCode == 1" type="primary">阿里</el-tag>
+            <el-tag v-else-if="scope.row.vendorCode == 2" type="success">腾讯</el-tag>
+            <el-tag v-else-if="scope.row.vendorCode == 3" type="info">容联云</el-tag>
+            <el-tag v-else-if="scope.row.vendorCode == 4" type="primary">七牛</el-tag>
+          </template>
+        </el-table-column>
         <el-table-column label="启用状态" prop="status">
           <template #default="scope">
-            <el-tag v-if="scope.row.status == 1" type="primary">开启</el-tag>
+            <el-tag v-if="scope.row.status == true" type="primary">开启</el-tag>
             <el-tag v-else type="info">关闭</el-tag>
           </template>
         </el-table-column>
         <el-table-column label="备注" prop="remark" show-overflow-tooltip />
-        <el-table-column label="短信API的账号" prop="remark" show-overflow-tooltip />
-        <el-table-column label="短信API的密钥" prop="remark" show-overflow-tooltip />
-        <el-table-column label="短信发送回调URL" prop="remark" show-overflow-tooltip />
-        <el-table-column label="创建时间" prop="createTime" show-overflow-tooltip />
+        <el-table-column label="访问密钥 AccessKey" prop="accessKey" show-overflow-tooltip />
+        <el-table-column label="访问密钥 SecretKey" prop="secretKey" show-overflow-tooltip />
+        <el-table-column label="短信回调URL" prop="callbackUrl" show-overflow-tooltip />
+        <el-table-column label="短信签名" prop="smsSign" show-overflow-tooltip />
         <el-table-column label="操作" width="125">
           <template #default="{ row }">
             <el-button type="primary" text @click="openModal(row)">编辑</el-button>
@@ -72,7 +80,7 @@
   // 搜索框组件引入
   import { usePagin } from '@e-hit/shared--hooks'
   import merchantForm from './components/merchantForm.vue'
-  import { messageChannelFindPage, diagnosisDictDelete } from '../../api/textMessage'
+  import { findMessageChannelPage, removeMessageChannelById } from '../../api/textMessage'
 
   const formDataRef = ref<FormInstance>() //查询表单实例
   let state: any = reactive({
@@ -133,6 +141,32 @@
       },
     },
     {
+      subassembly: 'elInput',
+      label: '短信渠道编码',
+      prop: 'code',
+      subOptions: {
+        placeholder: '请输入短信渠道编码',
+        clearable: true,
+        style: 'width:180px',
+      },
+    },
+    {
+      subassembly: 'VSelect',
+      label: '厂商编码',
+      prop: 'vendorCode',
+      subOptions: {
+        placeholder: '请选择厂商编码',
+        clearable: true,
+        style: 'width:180px',
+        options: [
+          { label: '阿里', value: 1 },
+          { label: '腾讯', value: 2 },
+          { label: '容联云', value: 3 },
+          { label: '七牛', value: 4 },
+        ],
+      },
+    },
+    {
       subassembly: 'VSelect',
       label: '开启状态',
       prop: 'status',
@@ -141,39 +175,69 @@
         clearable: true,
         style: 'width:180px',
         options: [
-          { label: '开启', value: '1' },
-          { label: '关闭', value: '0' },
+          { label: '开启', value: true },
+          { label: '关闭', value: false },
         ],
       },
     },
     {
-      subassembly: 'elDatePicker',
-      label: '创建时间',
-      prop: 'time',
+      subassembly: 'elInput',
+      label: '访问密钥 AccessKey',
+      prop: 'accessKey',
       subOptions: {
-        style: 'width:306px',
-        type: 'datetimerange',
-        format: 'YYYY-MM-DD HH:mm:ss',
-        'value-format': 'YYYY-MM-DD HH:mm:ss',
-        shortcuts: shortcuts,
-        'range-separator': '至',
-        'start-placeholder': '开始时间',
-        'end-placeholder': '截止时间',
-        event: {
-          change: (val: Array<string>) => {
-            console.log(val, 'datatatat')
-            // dataSet.historyFormInfo.sendTimeStart = val[0] || ''
-            // dataSet.historyFormInfo.sendTimeEnd = val[1] || ''
-            // console.log(dataSet.historyFormInfo, 'datatatat')
-          },
-        },
+        placeholder: '请输入访问密钥 AccessKey',
+        clearable: true,
+        style: 'width:180px',
       },
     },
+    {
+      subassembly: 'elInput',
+      label: '访问密钥 SecretKey',
+      prop: 'secretKey',
+      subOptions: {
+        placeholder: '请输入访问密钥 SecretKey',
+        clearable: true,
+        style: 'width:180px',
+      },
+    },
+    {
+      subassembly: 'elInput',
+      label: '短信回调URL',
+      prop: 'callbackUrl',
+      subOptions: {
+        placeholder: '请输入短信回调URL',
+        clearable: true,
+        style: 'width:180px',
+      },
+    },
+    // {
+    //   subassembly: 'elDatePicker',
+    //   label: '创建时间',
+    //   prop: 'time',
+    //   subOptions: {
+    //     style: 'width:306px',
+    //     type: 'datetimerange',
+    //     format: 'YYYY-MM-DD HH:mm:ss',
+    //     'value-format': 'YYYY-MM-DD HH:mm:ss',
+    //     shortcuts: shortcuts,
+    //     'range-separator': '至',
+    //     'start-placeholder': '开始时间',
+    //     'end-placeholder': '截止时间',
+    //     event: {
+    //       change: (val: Array<string>) => {
+    //         console.log(val, 'datatatat')
+    //         // dataSet.historyFormInfo.sendTimeStart = val[0] || ''
+    //         // dataSet.historyFormInfo.sendTimeEnd = val[1] || ''
+    //         // console.log(dataSet.historyFormInfo, 'datatatat')
+    //       },
+    //     },
+    //   },
+    // },
   ]
 
   function getData(): void {
     state.tableLoading = true
-    messageChannelFindPage({
+    findMessageChannelPage({
       ...state.formData,
       pageNum: pageNum.value,
       pageSize: pageSize.value,
@@ -201,8 +265,8 @@
     ElMessageBox.confirm(`确定删除？`, '提示', {
       type: 'warning',
     }).then((): void => {
-      diagnosisDictDelete({
-        ids: [row.id],
+      removeMessageChannelById({
+        id: row.id,
       }).then((res: any): void => {
         let data = res.data
         if (data) {

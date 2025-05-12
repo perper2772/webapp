@@ -28,23 +28,30 @@
         v-loading="state.tableLoading"
       >
         <el-table-column label="序号" type="index" width="50" />
-        <el-table-column label="模板名称" prop="name" show-overflow-tooltip />
-        <el-table-column label="模板内容" prop="content" show-overflow-tooltip />
-        <el-table-column label="短信类型" prop="type" show-overflow-tooltip>
+        <el-table-column label="模板名称" prop="templateName" show-overflow-tooltip />
+        <el-table-column label="模板内容" prop="templateContent" show-overflow-tooltip />
+        <el-table-column label="默认模板" prop="isDefault" show-overflow-tooltip>
           <template #default="scope">
-            <!-- <el-tag v-if="scope.row.status == 1" type="primary">开启</el-tag>
-            <el-tag v-else type="info">关闭</el-tag> -->
+            <el-tag v-if="scope.row.isDefault == true" type="primary">是</el-tag>
+            <el-tag v-else type="info">否</el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column label="短信类型" prop="smsType" show-overflow-tooltip>
+          <template #default="scope">
+            <el-tag v-if="scope.row.smsType == 1" type="success">验证码</el-tag>
+            <el-tag v-else type="primary">通知</el-tag>
           </template>
         </el-table-column>
         <el-table-column label="状态" prop="status">
           <template #default="scope">
-            <el-tag v-if="scope.row.status == 1" type="primary">开启</el-tag>
-            <el-tag v-else type="info">关闭</el-tag>
+            <el-tag v-if="scope.row.status == 1" type="primary">启用</el-tag>
+            <el-tag v-else-if="scope.row.status == 0" type="info">禁用</el-tag>
           </template>
         </el-table-column>
         <el-table-column label="备注" prop="remark" show-overflow-tooltip />
-        <el-table-column label="短信API的模板编号" prop="remark" show-overflow-tooltip />
-        <el-table-column label="短信渠道" prop="remark" show-overflow-tooltip />
+        <el-table-column label="API模板编号" prop="apiTemplateId" show-overflow-tooltip />
+        <el-table-column prop="channelId" label="渠道" :formatter="getChangeType"></el-table-column>
+        <el-table-column label="创建人ID" prop="createBy" show-overflow-tooltip :formatter="getCreatBy" />
         <el-table-column label="创建时间" prop="createTime" show-overflow-tooltip />
         <el-table-column label="操作" width="125">
           <template #default="{ row }">
@@ -75,20 +82,24 @@
 </template>
 
 <script setup lang="ts">
-  import { reactive, ref, onMounted } from 'vue'
+  import { reactive, ref, onMounted, getCurrentInstance, nextTick } from 'vue'
   import { ElMessageBox, ElMessage } from 'element-plus'
   import type { FormInstance } from 'element-plus'
   // 搜索框组件引入
   import { usePagin } from '@e-hit/shared--hooks'
   import sampleForm from './components/sampleForm.vue'
-  import { diagnosisDictPage, diagnosisDictDelete } from '../../api/textMessage'
-
+  import { findMessageTemplatePage, removeMessageTemplateById, findMessageChannelList } from '../../api/textMessage'
+  const { proxy }: any = getCurrentInstance()
+  const _this: any = proxy
   const formDataRef = ref<FormInstance>() //查询表单实例
   let state: any = reactive({
     tableData: [],
     tableLoading: false,
     formModal: false,
     rowData: null,
+    messageList: [],
+    channelList: [],
+    U_Ary: [],
     formData: {
       status: null,
       name: '',
@@ -130,38 +141,37 @@
   const { pageNum, pageSize, total, layout, pageSizes, handleSizeChange, handleCurrentChange }: any = usePagin(getData)
 
   // 搜索数据初始化
-  const fields: any = [
+  const fields: any = ref([
     {
-      subassembly: 'VSelect',
-      label: '短信类型',
-      prop: 'type',
+      subassembly: 'elInput',
+      label: '模板名称',
+      prop: 'templateName',
       subOptions: {
-        placeholder: '请选择短信类型',
+        placeholder: '请选择模板名称',
         clearable: true,
         style: 'width:180px',
-        options: [],
       },
     },
     {
       subassembly: 'VSelect',
-      label: '开启状态',
+      label: '模板状态',
       prop: 'status',
       subOptions: {
-        placeholder: '请选择开启状态',
+        placeholder: '请选择模板状态',
         clearable: true,
         style: 'width:180px',
         options: [
-          { label: '开启', value: '1' },
-          { label: '关闭', value: '0' },
+          { label: '启用', value: true },
+          { label: '禁用', value: false },
         ],
       },
     },
     {
       subassembly: 'elInput',
-      label: '模板编码',
-      prop: 'code',
+      label: '模板内容',
+      prop: 'templateContent',
       subOptions: {
-        placeholder: '请输入模板编码',
+        placeholder: '请输入模板内容',
         clearable: true,
         style: 'width:180px',
       },
@@ -169,7 +179,7 @@
     {
       subassembly: 'elInput',
       label: '短信API模板编码',
-      prop: 'code',
+      prop: 'apiTemplateId',
       subOptions: {
         placeholder: '请输入短信API模板编码',
         clearable: true,
@@ -179,42 +189,42 @@
     {
       subassembly: 'VSelect',
       label: '短信渠道',
-      prop: 'type',
+      prop: 'channelId',
       subOptions: {
         placeholder: '请选择短信渠道',
         clearable: true,
         style: 'width:180px',
-        options: [],
+        options: state.channelList,
       },
     },
-    {
-      subassembly: 'elDatePicker',
-      label: '创建时间',
-      prop: 'time',
-      subOptions: {
-        style: 'width:306px',
-        type: 'datetimerange',
-        format: 'YYYY-MM-DD HH:mm:ss',
-        'value-format': 'YYYY-MM-DD HH:mm:ss',
-        shortcuts: shortcuts,
-        'range-separator': '至',
-        'start-placeholder': '开始时间',
-        'end-placeholder': '截止时间',
-        event: {
-          change: (val: Array<string>) => {
-            console.log(val, 'datatatat')
-            // dataSet.historyFormInfo.sendTimeStart = val[0] || ''
-            // dataSet.historyFormInfo.sendTimeEnd = val[1] || ''
-            // console.log(dataSet.historyFormInfo, 'datatatat')
-          },
-        },
-      },
-    },
-  ]
+    // {
+    //   subassembly: 'elDatePicker',
+    //   label: '创建时间',
+    //   prop: 'time',
+    //   subOptions: {
+    //     style: 'width:306px',
+    //     type: 'datetimerange',
+    //     format: 'YYYY-MM-DD HH:mm:ss',
+    //     'value-format': 'YYYY-MM-DD HH:mm:ss',
+    //     shortcuts: shortcuts,
+    //     'range-separator': '至',
+    //     'start-placeholder': '开始时间',
+    //     'end-placeholder': '截止时间',
+    //     event: {
+    //       change: (val: Array<string>) => {
+    //         console.log(val, 'datatatat')
+    //         // dataSet.historyFormInfo.sendTimeStart = val[0] || ''
+    //         // dataSet.historyFormInfo.sendTimeEnd = val[1] || ''
+    //         // console.log(dataSet.historyFormInfo, 'datatatat')
+    //       },
+    //     },
+    //   },
+    // },
+  ])
 
   function getData(): void {
     state.tableLoading = true
-    diagnosisDictPage({
+    findMessageTemplatePage({
       ...state.formData,
       pageNum: pageNum.value,
       pageSize: pageSize.value,
@@ -231,6 +241,25 @@
       })
   }
 
+  function getChangeType(item: any): void {
+    for (let i = 0; i < state.messageList.length; i++) {
+      if (state.messageList[i].id == item.channelId) {
+        //value，label保持和上面定义一致
+        return state.messageList[i].name
+      }
+    }
+  }
+
+  // 人员
+  const getCreatBy = (item: any): void => {
+    for (let i = 0; i < state.U_Ary.length; i++) {
+      if (state.U_Ary[i].userId == item.createBy) {
+        //value，label保持和上面定义一致
+        return state.U_Ary[i].userDisplayName
+      }
+    }
+  }
+
   //新增、修改弹窗
   let openModal = (row: any): void => {
     state.rowData = row
@@ -244,17 +273,7 @@
   const onTest = (row: any): void => {
     ElMessageBox.confirm(`确定测试？`, '提示', {
       type: 'warning',
-    }).then((): void => {
-      //   diagnosisDictDelete({
-      //     ids: [row.id],
-      //   }).then((res: any): void => {
-      //     let data = res.data
-      //     if (data) {
-      //       ElMessage({ message: `测试成功`, type: 'success' })
-      //       onRest()
-      //     }
-      //   })
-    })
+    }).then((): void => {})
   }
 
   //删除
@@ -262,8 +281,8 @@
     ElMessageBox.confirm(`确定删除？`, '提示', {
       type: 'warning',
     }).then((): void => {
-      diagnosisDictDelete({
-        ids: [row.id],
+      removeMessageTemplateById({
+        id: row.id,
       }).then((res: any): void => {
         let data = res.data
         if (data) {
@@ -287,6 +306,39 @@
   onMounted((): void => {
     //初始化请求
     onQuery()
+    nextTick((): void => {
+      findMessageChannelList({})
+        .then((res: any): void => {
+          let data = res.data
+          if (data) {
+            state.messageList = data
+            state.channelList = data.map((item: any) => ({
+              label: item.name,
+              value: item.id,
+            }))
+            fields.value[4].subOptions.options = state.channelList
+          }
+        })
+        .finally((): void => {
+          state.tableLoading = false
+        })
+      // 查用户
+      const url = APP_GLOBAL.API['BASE']['user-config-query']
+      const params = {
+        deptId: '',
+        roleId: '',
+        keyword: '',
+        pageNum: 1,
+        pageSize: 1000,
+      }
+
+      return _this.$http
+        .requestJSON('post', url, params)
+        .then((response: any) => {
+          state.U_Ary = response.data.records
+        })
+        .finally(() => {})
+    })
   })
 </script>
 
