@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-12 14:25:10
+ * @LastEditTime: 2025-05-12 17:56:18
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -312,6 +312,27 @@ export class Cursor {
               nxetEl: !!curNextEl && Object.keys(curNextEl).length > 0 && curNextEl.id ? curNextEl : {},
             }
           } */
+
+        // 点击触发的正文的时候， 如果是多文书，保存当前文书的索引序号
+        if (zone == EditorZone.BODY) {
+          if (!!cursorData.prevEl && cursorData.prevEl!.hasOwnProperty('tempIndex') && cursorData.prevEl!.tempIndex! > 0) {
+            // 如果点击触发的是文书与文书的分解处，prevEl为文书的分界元素，nxetEl为prevEl分界元素后分界文书的首个元素
+            cursorData.temlIndex = cursorData.prevEl!.tempIndex! - 1
+          } else {
+            let elementList: IElement[] = this.elementList[zone]!.elementList!
+            for (let element of elementList) {
+              if (element!.hasOwnProperty('tempIndex')) {
+                cursorData.temlIndex = element!.tempIndex
+              }
+              if (
+                !!element.id &&
+                (cursorData.prevEl!.id == element.id || cursorData.nxetEl!.id == element.id || cursorData!.tableId == element.id)
+              ) {
+                break
+              }
+            }
+          }
+        }
 
         // 计算当前鼠标位置
         curLoc.h = cursorData.h
@@ -769,17 +790,6 @@ export class Cursor {
     //获取点击的本页数据
     for (let rowI: number = 0; rowI < rowList.length; rowI++) {
       let element: IRowList = rowList[rowI]
-
-      // 点击触发的正文的时候， 如果是多文书，保存当前文书的索引序号
-      if (
-        (evtType == EventType.MOUSE_DOWN ||
-          evtType == EventType.CLICK ||
-          evtType == EventType.DB_CLICK ||
-          evtType == EventType.CONTEXTMENU) &&
-        element!.elementList![0].hasOwnProperty('tempIndex')
-      ) {
-        curLoc.temlIndex = element!.elementList![0].tempIndex
-      }
 
       // 页眉页脚保存的页数设置为当前点击的页数
       if (zone == EditorZone.HEADER || zone == EditorZone.FOOTER) {
