@@ -32,11 +32,55 @@ export function updateInnerMessageTemplate(params: any): Promise<unknown> {
   })
 }
 
-//诊断字典删除
+//站内消息的模板配置删除
 export function removeInnerMessageTemplate(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
     url: '/hit-message/innerMessage/removeInnerMessageTemplate',
+    params,
+  })
+}
+
+//站内消息记录分页查询
+export function findInnerMessageRecordPage(params: any): Promise<unknown> {
+  return fetch({
+    method: 'post',
+    url: '/hit-message/innerMessageRecord/findInnerMessageRecordPage',
+    params,
+  })
+}
+
+//系统通知分页查询
+export function findSystemNotificationPage(params: any): Promise<unknown> {
+  return fetch({
+    method: 'post',
+    url: '/hit-message/systemNotification/findSystemNotificationPage',
+    params,
+  })
+}
+
+//系统通知新增
+export function saveSystemNotification(params: any): Promise<unknown> {
+  return fetch({
+    method: 'post',
+    url: '/hit-message/systemNotification/saveSystemNotification',
+    params,
+  })
+}
+
+//系统通知修改
+export function updateSystemNotification(params: any): Promise<unknown> {
+  return fetch({
+    method: 'post',
+    url: '/hit-message/systemNotification/updateSystemNotification',
+    params,
+  })
+}
+//系统通知删除
+export function removeSystemNotificationById(params: any): Promise<unknown> {
+  return fetch({
+    method: 'post',
+    url: '/hit-message/systemNotification/removeSystemNotificationById',
     params,
   })
 }
