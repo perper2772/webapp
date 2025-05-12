@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-30 17:28:30
+ * @LastEditTime: 2025-05-12 10:24:37
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -538,9 +538,6 @@ export default class Editor {
       innerWidth: number = this.size.getInnerWidth()
 
     console.log(
-      header,
-      body,
-      footer,
       isComputeElment,
       isSubmitHistory,
       isSetCursor,
@@ -604,7 +601,7 @@ export default class Editor {
 
     // 绘制页面
     this.drawPage(loadPage)
-    console.log(1111, this)
+    console.log('编辑器相关数据', this)
 
     // 定位光标
     if (isSetCursor) {

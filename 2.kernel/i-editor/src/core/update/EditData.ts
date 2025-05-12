@@ -2,8 +2,8 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-29 17:36:38
+ * @LastEditors: actor
+ * @LastEditTime: 2025-05-12 10:56:12
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\EditData.ts
  * @Description: 插入新的元素
  */
@@ -29,11 +29,14 @@ export class EditData {
       elementList: IElementList = editor.getElementList(),
       elementArr: IElement[] = elementList[editorZone].elementList!,
       controlType: number = payload.controlType!,
-      indexsss: number = 0,
+      indexsss: number = 0, // 控件范围内的索引号
       modifyNot: boolean = true,
       cursorElement = this.editor.getCursorElement()
+
+    console.log(666, payload)
     // 遍历数组，查找是否有相同数据
     for (let index = 0; index < elementArr.length; index++) {
+      // 判断修改的相同的控件，并重新设置器相关属性
       if (elementArr[index].controlId === payload.controlId) {
         indexsss = index
         // 判断是否有文本框类型
@@ -70,7 +73,8 @@ export class EditData {
               }
             }
             if (!modifyNot) break
-            //改变文本框类型
+
+            // 改变文本框类型
             // 判断是否是花括号类型
             if (
               elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_1[0] ||
@@ -130,7 +134,20 @@ export class EditData {
             this.editor.setCursorElement({ ...cursorElement, optionsType: payload.controlType })
           }
         }
+      } else if (elementArr[index].controlParentId === payload.controlId && !elementArr[index].border) {
+        // 如果设置的是中括号，包含在中括号里面的小括号如果没有自己的边框样式则需要继承中括号的边框样式，有自己的边框样式则继承自己的边框样式
+        let borderStyle: any = {
+          border: payload.border,
+          borderColor: payload.borderColor,
+          borderType: payload.borderType,
+          borderWidth: payload.borderWidth,
+        }
+        elementArr[index] = {
+          ...elementArr[index],
+          ...borderStyle,
+        }
       } else if (indexsss != 0 && payload.controlId != elementArr[index].controlParentId) {
+        // 遍历到控件结束之后，就不再继续遍历
         break
       }
     }
