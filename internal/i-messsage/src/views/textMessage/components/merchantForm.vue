@@ -13,25 +13,36 @@
     </template>
     <el-form :model="state.formData" ref="formDataRef" :rules="rules" label-width="120" class="formData">
       <el-row>
-        <el-form-item label="渠道名" prop="name">
+        <el-form-item label="渠道名称" prop="name">
           <el-input v-model="state.formData.name" placeholder="请输入名称" />
         </el-form-item>
         <el-form-item label="渠道编码" prop="code">
           <el-input v-model="state.formData.code" placeholder="请输入编码" />
         </el-form-item>
-        <el-form-item label="API账号" prop="count">
-          <el-input v-model="state.formData.count" placeholder="请输入API账号" />
+        <el-form-item label="厂商编码" prop="vendorCode">
+          <el-select v-model="state.formData.vendorCode" placeholder="请选择厂商编码">
+            <el-option label="阿里" value="1" />
+            <el-option label="腾讯" value="2" />
+            <el-option label="容联云" value="3" />
+            <el-option label="七牛" value="4" />
+          </el-select>
         </el-form-item>
-        <el-form-item label="API密钥" prop="password">
-          <el-input v-model="state.formData.password" placeholder="请输入API密钥" />
+        <el-form-item label="API账号" prop="accessKey">
+          <el-input v-model="state.formData.accessKey" placeholder="请输入API账号" />
+        </el-form-item>
+        <el-form-item label="API密钥" prop="secretKey">
+          <el-input v-model="state.formData.secretKey" placeholder="请输入API密钥" />
         </el-form-item>
         <el-form-item label="回调URL" prop="callbackUrl">
           <el-input v-model="state.formData.callbackUrl" placeholder="请输入回调URL" />
         </el-form-item>
+        <el-form-item label="短信签名" prop="smsSign">
+          <el-input v-model="state.formData.smsSign" placeholder="请输入短信签名" />
+        </el-form-item>
         <el-form-item label="启用状态" prop="status">
           <el-radio-group v-model="state.formData.status">
-            <el-radio :label="1">启用</el-radio>
-            <el-radio :label="0">禁用</el-radio>
+            <el-radio :label="true">启用</el-radio>
+            <el-radio :label="false">关闭</el-radio>
           </el-radio-group>
           <!-- <el-switch
             v-model="state.formData.status"
@@ -51,7 +62,7 @@
 <script setup lang="ts">
   import { reactive, computed, ref, onMounted } from 'vue'
   import { ElMessage } from 'element-plus'
-  import { diagnosisDictSave } from '../../../api/textMessage'
+  import { saveOrUpdateMessageChannel } from '../../../api/textMessage'
   import { deepAssignObj } from '@e-hit/shared--utils'
 
   const props: any = defineProps({
@@ -72,11 +83,13 @@
     formData: {
       code: '',
       name: '',
-      count: '',
-      password: '',
+      vendorCode: '',
+      accessKey: '',
+      secretKey: '',
       callbackUrl: '',
-      status: 1,
+      status: true,
       remark: '',
+      smsSign: '',
     },
   })
 
@@ -105,7 +118,7 @@
     await formEl.validate((valid: Boolean): void => {
       if (valid) {
         state.loading = true
-        diagnosisDictSave({
+        saveOrUpdateMessageChannel({
           ...state.formData,
           id: props.rowData?.id,
         })
