@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-05-08 10:54:50
+ * @LastEditTime: 2025-05-12 18:00:13
  * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -585,6 +585,28 @@ const elementList = {
             specialLine: 'horizontal',
             borderPosition: '', // 边框位置 top_border 上边框  right_border 右边框 bottom_border 下边框 left_border 左边框
             elementList: [
+              {
+                backgroundColor: '',
+                border: '',
+                borderColor: '',
+                borderType: '',
+                borderWidth: 0,
+                code: 'chief2',
+                color: '',
+                eventAttr: 'baseDict',
+                controlId: 'control_bPK6764646d8',
+                controlParentId: '',
+                controlType: 1,
+                defaultValue: '',
+                editHandleType: '',
+                format: '',
+                isEdit: true,
+                minWidth: 0,
+                placeholder: '主诉',
+                required: false,
+                type: 'input',
+                value: '{r}',
+              },
               { value: '嵌1', fontSize: 14, color: '#ac1919' },
               { value: '套表', fontSize: 24, fontFamily: '黑体' },
               { value: '格3', fontSize: 40, color: 'red', fontFamily: '微软雅黑' },
