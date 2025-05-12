@@ -56,13 +56,25 @@
           </el-select>
         </el-form-item>
         <el-form-item label="提示显示" prop="tipShow">
-          <el-input v-model="form.tipShow" placeholder="请输入提示显示" />
+          <el-switch
+            active-color="#13ce66"
+            inactive-color="#ff4949"
+            :active-value="true"
+            :inactive-value="false"
+            v-model="form.tipShow"
+          />
         </el-form-item>
         <el-form-item label="提示时间" prop="tipTime">
           <el-input v-model="form.tipTime" placeholder="请输入提示时间" />
         </el-form-item>
         <el-form-item label="状态" prop="status">
-          <el-switch active-color="#13ce66" inactive-color="#ff4949" :active-value="1" :inactive-value="0" v-model="form.status">
+          <el-switch
+            active-color="#13ce66"
+            inactive-color="#ff4949"
+            :active-value="true"
+            :inactive-value="false"
+            v-model="form.status"
+          >
           </el-switch>
         </el-form-item>
         <el-form-item label="备注">
@@ -84,6 +96,7 @@
   import { ElMessage } from 'element-plus'
   import { deepAssignObj } from '@e-hit/shared--utils'
   import { saveInnerMessageTemplate, updateInnerMessageTemplate } from '../../api/inManage'
+  import { messageTypeOptions, businessTypeOptions, applyTypeOptions, linkTypeOptions } from '../../utils/enum/enumApi.ts'
   const props: any = defineProps({
     modelValue: {
       type: Boolean,
@@ -107,28 +120,6 @@
   const text = computed((): string => {
     return props.rowData ? '修改' : '新增'
   })
-  // 模板类型
-  const messageTypeOptions = {
-    SURGERY: { label: '手术', value: 'surgery' },
-    CONSULATION: { label: '会诊', value: 'consultation' },
-  }
-  // 业务类型
-  const businessTypeOptions = {
-    EMR_SIGN_CHECK: { label: '电子病历签名审核', value: 'EMR_SIGN_CHECK' },
-    EMR_QUALITY: { label: '电子病历质控', value: 'EMR_QUALITY' },
-  }
-  // 应用类型
-  const applyTypeOptions = {
-    RYRQ: { label: '入院日期', value: 1 },
-    CYRQ: { label: '出院日期', value: 2 },
-    HSSJRQ: { label: '护士送交日期', value: 7 },
-  }
-  // 链接类型
-  const linkTypeOptions = {
-    RYRQ: { label: '入院日期', value: 1 },
-    CYRQ: { label: '出院日期', value: 2 },
-    HSSJRQ: { label: '护士送交日期', value: 7 },
-  }
   const form: any = reactive({
     id: null,
     innerMessageCode: '', // 模板编码
@@ -140,9 +131,9 @@
     messageTemplateContent: '', // 模板内容
     linkAddress: '', // 跳转链接
     linkType: '', // 链接类型
-    tipShow: '', // 提示显示
+    tipShow: false, // 提示显示
     tipTime: '', // 提示时间
-    status: 1, // 状态
+    status: true, // 状态
     remark: '', // 备注
   })
   //表单校验
