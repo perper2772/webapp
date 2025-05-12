@@ -1,9 +1,9 @@
 /*
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 10:34:53
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-15 16:07:52
- * @FilePath: \webapp\2.kernel\i-editor\src\event\incident\click.ts
+ * @LastEditors: actor
+ * @LastEditTime: 2025-05-12 16:39:25
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\event\incident\click.ts
  * @Description: 点击事件
  */
 import { CanvasEvent } from '../CanvasEvent'
@@ -26,7 +26,7 @@ import { IElement } from '../../../interface/IElementList'
 // 点击事件
 export function click(evt: MouseEvent, host: CanvasEvent) {
   const editor = host.getEditor()
-  const cursorRecordData = editor.getcursorRecordData()
+  const cursorRecordData = editor.getCursorRecordData()
   const currentEl: IElement | undefined = cursorRecordData.currentElement
 
   // 如果当前元素存在事件属性，则处理事件
