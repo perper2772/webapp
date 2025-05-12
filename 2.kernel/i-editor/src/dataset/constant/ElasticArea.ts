@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-10 11:16:16
  * @LastEditors: actor
- * @LastEditTime: 2025-05-08 11:05:56
+ * @LastEditTime: 2025-05-12 16:26:09
  * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\constant\ElasticArea.ts
  * @Description: 弹窗内容区默认数据
  */
@@ -34,6 +34,7 @@ const textInput: IElement = {
   editHandleType: '', // 操作的类型
   type: ElementType.INPUT,
   controlId: '',
+  eventAttr: '',
 }
 //下拉框初始化数据
 const textdropDownBox: IElement = {

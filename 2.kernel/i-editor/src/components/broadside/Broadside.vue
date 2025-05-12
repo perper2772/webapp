@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-13 15:40:25
  * @LastEditors: actor
- * @LastEditTime: 2025-05-08 16:06:05
+ * @LastEditTime: 2025-05-12 16:34:33
  * @FilePath: \wos-web\2.kernel\i-editor\src\components\broadside\Broadside.vue
  * @Description: 侧边编辑栏
 -->
@@ -33,37 +33,6 @@
       <el-form-item label="描述值" v-if="props.sideConfig.data.placeholder !== undefined">
         <el-input v-model="props.sideConfig.data.placeholder" clearable />
       </el-form-item>
-      <el-form-item label="事件属性">
-        <el-select v-model="props.sideConfig.data.eventAttr">
-          <el-option v-for="item in eventOptions" :key="item.value" :label="item.label" :value="item.value" />
-        </el-select>
-      </el-form-item>
-      <!-- <el-form-item label="默认值" v-if="props.sideConfig.data.defaultValue !== undefined">
-        <el-input v-model="props.sideConfig.data.defaultValue" clearable />
-      </el-form-item>-->
-      <el-form-item label="选项值" v-if="props.sideConfig.data.option !== undefined">
-        <el-input v-model="props.sideConfig.data.option" clearable type="textarea" :rows="3" />
-      </el-form-item>
-      <el-form-item
-        label="格式"
-        v-if="
-          props.sideConfig.data.format !== undefined &&
-          props.sideConfig.data.type != ElementType.BAR_CODE &&
-          props.sideConfig.data.type != ElementType.QR_CODE
-        "
-      >
-        <el-select
-          v-model="props.sideConfig.data.format"
-          clearable
-          @clear="
-            () => {
-              props.sideConfig.data.format = ''
-            }
-          "
-        >
-          <el-option v-for="item in defaultTextFormat" :key="item.value" :value="item.value" :label="item.label"></el-option>
-        </el-select>
-      </el-form-item>
       <el-form-item
         label="文本框类型"
         v-if="props.sideConfig.data.controlType !== undefined && props.sideConfig.data.type == ElementType.INPUT"
@@ -76,27 +45,66 @@
           </template>
         </el-radio-group>
       </el-form-item>
+      <template v-if="isSmallControlType">
+        <el-form-item label="事件属性" v-if="props.sideConfig.data.eventAttr != undefined">
+          <el-select v-model="props.sideConfig.data.eventAttr">
+            <el-option v-for="item in eventOptions" :key="item.value" :label="item.label" :value="item.value" />
+          </el-select>
+        </el-form-item>
+        <!-- <el-form-item label="默认值" v-if="props.sideConfig.data.defaultValue !== undefined">
+          <el-input v-model="props.sideConfig.data.defaultValue" clearable />
+        </el-form-item>-->
+        <el-form-item label="选项值" v-if="props.sideConfig.data.option !== undefined">
+          <el-input v-model="props.sideConfig.data.option" clearable type="textarea" :rows="3" />
+        </el-form-item>
+        <el-form-item
+          label="格式"
+          v-if="
+            props.sideConfig.data.format !== undefined &&
+            props.sideConfig.data.type != ElementType.BAR_CODE &&
+            props.sideConfig.data.type != ElementType.QR_CODE
+          "
+        >
+          <el-select
+            v-model="props.sideConfig.data.format"
+            clearable
+            @clear="
+              () => {
+                props.sideConfig.data.format = ''
+              }
+            "
+          >
+            <el-option v-for="item in defaultTextFormat" :key="item.value" :value="item.value" :label="item.label"></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="是否必填" v-if="props.sideConfig.data.required !== undefined">
+          <el-switch v-model="props.sideConfig.data.required" />
+        </el-form-item>
+        <el-form-item label="是否多选" v-if="props.sideConfig.data.isSelection !== undefined">
+          <el-switch v-model="props.sideConfig.data.isSelection" />
+        </el-form-item>
+        <el-form-item label="是否可编辑" v-if="props.sideConfig.data.isEdit !== undefined">
+          <el-switch v-model="props.sideConfig.data.isEdit" />
+        </el-form-item>
+      </template>
 
-      <el-form-item label="是否必填" v-if="props.sideConfig.data.required !== undefined">
-        <el-switch v-model="props.sideConfig.data.required" />
-      </el-form-item>
-      <el-form-item label="是否多选" v-if="props.sideConfig.data.isSelection !== undefined">
-        <el-switch v-model="props.sideConfig.data.isSelection" />
-      </el-form-item>
-      <el-form-item label="是否可编辑" v-if="props.sideConfig.data.isEdit !== undefined">
-        <el-switch v-model="props.sideConfig.data.isEdit" />
-      </el-form-item>
       <h3 class="tetleStyle">样式配置</h3>
-      <el-form-item label="最小宽度" v-if="props.sideConfig.data.minWidth !== undefined">
-        <el-input-number v-model="props.sideConfig.data.minWidth" :min="0" clearable />(px)
-        <p class="hintInfo fs-px-13 mt-3 mb-3">设置最小宽度后，当内容小于最小宽度时，则以最小宽度为准！</p>
-        <p class="hintInfo fs-px-13 mt-3 mb-3">设置为0时，最小宽度为当前内容宽度</p>
-      </el-form-item>
-      <el-form-item label="最大宽度" v-if="props.sideConfig.data.maxWidth !== undefined">
-        <el-input-number v-model="props.sideConfig.data.maxWidth" :min="0" clearable />(px)
-        <p class="hintInfo fs-px-13 mt-3 mb-3">设置最大宽度后，当内容超出最大宽度后，超出的内容不在显示</p>
-        <p class="hintInfo fs-px-13 mt-3 mb-3">设置为0时，最大宽度为当前内容宽度</p>
-      </el-form-item>
+      <template v-if="isSmallControlType">
+        <el-form-item label="最小宽度" v-if="props.sideConfig.data.minWidth !== undefined">
+          <el-input-number v-model="props.sideConfig.data.minWidth" :min="0" clearable />(px)
+          <p class="hintInfo fs-px-13 mt-3 mb-3">设置最小宽度后，当内容小于最小宽度时，则以最小宽度为准！</p>
+          <p class="hintInfo fs-px-13 mt-3 mb-3">设置为0时，最小宽度为当前内容宽度</p>
+        </el-form-item>
+        <el-form-item label="最大宽度" v-if="props.sideConfig.data.maxWidth !== undefined">
+          <el-input-number
+            v-model="props.sideConfig.data.maxWidth"
+            :min="!!props.sideConfig.data.minWidth ? props.sideConfig.data.minWidth : 0"
+            clearable
+          />(px)
+          <p class="hintInfo fs-px-13 mt-3 mb-3">设置最大宽度后，当内容超出最大宽度后，超出的内容不在显示</p>
+          <p class="hintInfo fs-px-13 mt-3 mb-3">设置为0时，最大宽度为当前内容宽度</p>
+        </el-form-item>
+      </template>
       <el-form-item label="背景颜色" v-if="props.sideConfig.data.backgroundColor !== undefined">
         <span
           @click="(event) => colorShow(event, 'backgroundColor')"
@@ -217,18 +225,19 @@
   })
   const treeSelectCode = ref<any>(null)
   const state = reactive({
-    dropDown: false,
-    currentElement: colorOptions, //颜色数据
-    mousePosition: {}, //坐标数据
-    options: textInputOptions,
-    borderTypeOptions: borderTypeOptions,
-    borderOptions: borderOptions,
-    Metadata: Metadata, //公共标识
-    currentColor: '', // 当前点击的颜色选择器
-    special: {
-      code: '',
-    },
-  })
+      dropDown: false,
+      currentElement: colorOptions, //颜色数据
+      mousePosition: {}, //坐标数据
+      options: textInputOptions,
+      borderTypeOptions: borderTypeOptions,
+      borderOptions: borderOptions,
+      Metadata: Metadata, //公共标识
+      currentColor: '', // 当前点击的颜色选择器
+      special: {
+        code: '',
+      },
+    }),
+    isSmallControlType = ref<boolean>(false)
 
   watch(
     () => props.sideConfig.data.controlId,
@@ -238,6 +247,16 @@
       } else {
         state.special.code = ''
       }
+    },
+    {
+      deep: true,
+    }
+  )
+
+  watch(
+    () => props.sideConfig.data.controlType,
+    () => {
+      isSmallControlType.value = !!props.sideConfig.data.controlType && props.sideConfig.data.controlType == CONTROL_TYPE.TYPE1
     },
     {
       deep: true,
