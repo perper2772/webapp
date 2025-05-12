@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-12 10:56:12
+ * @LastEditTime: 2025-05-12 11:09:22
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\EditData.ts
  * @Description: 插入新的元素
  */
@@ -134,8 +134,8 @@ export class EditData {
             this.editor.setCursorElement({ ...cursorElement, optionsType: payload.controlType })
           }
         }
-      } else if (elementArr[index].controlParentId === payload.controlId && !elementArr[index].border) {
-        // 如果设置的是中括号，包含在中括号里面的小括号如果没有自己的边框样式则需要继承中括号的边框样式，有自己的边框样式则继承自己的边框样式
+      } else if (elementArr[index].controlParentId === payload.controlId) {
+        // 如果设置的是中括号，包含在中括号里面的小括号的边框样式则需要继承中括号的边框样式
         let borderStyle: any = {
           border: payload.border,
           borderColor: payload.borderColor,
