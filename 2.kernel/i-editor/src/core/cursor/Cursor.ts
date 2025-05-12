@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-09 15:29:58
+ * @LastEditTime: 2025-05-12 14:25:10
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -62,7 +62,7 @@ export class Cursor {
       headerZoneSize: number = minTopBottomMargin + headerHeight, // 判断光标在不在页眉的区间
       footerZoneSize: number = headerZoneSize + bodyHeight, // 判断光标在不在页脚的区间
       { scale } = this.editor.getSize().getScaleEditorOption(),
-      cursorData: ICursorRecordData = JSON.parse(JSON.stringify(this.mousePosition({ x, y, page: pageNo })))
+      cursorData: ICursorRecordData = JSON.parse(JSON.stringify(this.mousePosition({ x, y, page: pageNo, evtType })))
     // 判断是再页眉还是页脚
     if (zone == EditorZone.HEADER) {
       cursorPosStartY = minTopBottomMargin
@@ -322,7 +322,6 @@ export class Cursor {
           nxetEl: cursorData.nxetEl,
         }
         // 获取当前鼠标位置的表格信息
-
         dataSetCurrent = cursorData.dataSetCurrent!
         // 设置鼠标的位置
         pageNumber = dataSetCurrent?.renderCoordinate?.startPage - 1
@@ -349,8 +348,9 @@ export class Cursor {
         evtType == EventType.BACK_SPACE ||
         evtType == EventType.ENTER
       ) {
-        let cursorRecordData: ICursorRecordData = this.editor.getcursorRecordData(),
+        let cursorRecordData: ICursorRecordData = this.editor.getCursorRecordData(),
           curRowListData: any = this.findRowList({ rowList, cursorRecordData })
+
         if (curRowListData?.curRow?.elementList?.length == 1) {
           curLoc.h = curRowListData.curRow.elementList[0].metrics?.height! + curRowListData.curRow.elementList[0].metrics?.ascent!
         } else if (cursorRecordData.prevEl) {
@@ -423,7 +423,7 @@ export class Cursor {
       // if (!!curlocElData && Object.keys(curlocElData).length > 0) {
       // 保存鼠标元素前后的id
       // cursorData.prevEl = !!curlocElData.prevEl && Object.keys(curlocElData.prevEl).length > 0 ? curlocElData.prevEl : {}
-      // cursorData.nxetEl = !!curlocElData.nxetEl && Object.keys(curlocElData.nxetEl).length > 0 ? curlocElData.nxetEl : {}
+      // cursorData.nxetEl = !!curlocElData.nxetEl && Object.keys(curlocElData.nxetEl).length > 0 ? curlocElD ata.nxetEl : {}
       // for (let ItemKey in curlocElData) {
       //   let itemEL: IElement = curlocElData[ItemKey]
       //   // 计算鼠标光标的高度
@@ -736,7 +736,7 @@ export class Cursor {
    */
   public mousePosition(payload: any) {
     // 初始化鼠标位置相关的变量
-    let { page = 0, x = 0, y = 0 } = payload,
+    let { page = 0, x = 0, y = 0, evtType = '' } = payload,
       { offsetX } = this.editor.getPosition().startPosition(),
       { pageGap, scale } = this.size.getScaleEditorOption(),
       PageHeight: number = this.editor.getSize().getHeight() + pageGap!, // 一页的总高度，包括页面间隔
@@ -765,9 +765,22 @@ export class Cursor {
       }
     x = x / scale!
     y = y / scale!
+
     //获取点击的本页数据
     for (let rowI: number = 0; rowI < rowList.length; rowI++) {
       let element: IRowList = rowList[rowI]
+
+      // 点击触发的正文的时候， 如果是多文书，保存当前文书的索引序号
+      if (
+        (evtType == EventType.MOUSE_DOWN ||
+          evtType == EventType.CLICK ||
+          evtType == EventType.DB_CLICK ||
+          evtType == EventType.CONTEXTMENU) &&
+        element!.elementList![0].hasOwnProperty('tempIndex')
+      ) {
+        curLoc.temlIndex = element!.elementList![0].tempIndex
+      }
+
       // 页眉页脚保存的页数设置为当前点击的页数
       if (zone == EditorZone.HEADER || zone == EditorZone.FOOTER) {
         element.renderCoordinate.startPage = page
@@ -792,6 +805,7 @@ export class Cursor {
       }
     }
     if (pageData.length == 0) return curLoc
+
     //获取点击的行数据
     if (pageData.length == 1) {
       dataSetCurrent = pageData[0]

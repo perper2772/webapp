@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-12 11:09:22
+ * @LastEditTime: 2025-05-12 12:00:13
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\EditData.ts
  * @Description: 插入新的元素
  */
@@ -396,7 +396,7 @@ export class EditData {
       editor.setPageNo(tableInsertion!.DrawHeight[0].startCurrentPage)
       editorTableLine.style.display = 'none'
 
-      let cursorRecordData = Object.keys(editor.getcursorRecordData()).length > 0
+      let cursorRecordData = Object.keys(editor.getCursorRecordData()).length > 0
 
       // 开始渲染
       editor.render({

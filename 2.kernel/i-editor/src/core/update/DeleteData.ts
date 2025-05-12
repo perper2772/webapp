@@ -3,8 +3,8 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-25 14:06:52
- * @FilePath: \webapp\2.kernel\i-editor\src\core\update\DeleteData.ts
+ * @LastEditTime: 2025-05-12 12:00:00
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\DeleteData.ts
  * @Description: 删除旧的元素
  */
 import Editor from '../Editor'
@@ -32,7 +32,7 @@ export class DeleteData {
       elementList: IElementList = editor.getElementList(),
       elementArr: IElement[] =
         !!elementListData && elementListData.length > 0 ? elementListData : elementList[editorZone].elementList!,
-      cursorElement: ICursorRecordData = editor.getcursorRecordData(),
+      cursorElement: ICursorRecordData = editor.getCursorRecordData(),
       selectionELidArr = editor.getSelectionELidArr(),
       isBreak: boolean = false,
       spliceIndex: number = -1,
@@ -242,7 +242,7 @@ export class DeleteData {
    */
   public deleteOldData(evtType: string) {
     let editor: Editor = this.editor,
-      cursorElement: ICursorRecordData = editor.getcursorRecordData()
+      cursorElement: ICursorRecordData = editor.getCursorRecordData()
 
     // 向前删除数据 或 向后删除数据
     if (evtType == EventType.BACK_SPACE || evtType === EventType.DELETE) {

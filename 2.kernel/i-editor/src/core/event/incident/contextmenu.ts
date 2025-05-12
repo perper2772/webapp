@@ -65,7 +65,7 @@ export function contextmenu(evt: MouseEvent, host: CanvasEvent) {
   } else {
     editorCursor.style.display = 'none'
   }
-  cursorRecordData = editor.getcursorRecordData()
+  cursorRecordData = editor.getCursorRecordData()
   //右键菜单数据设置
   if (cursorRecordData.tableId) {
     let tableIndex = curZoneElmentList.findIndex((item: any) => item.id == cursorRecordData.tableId)

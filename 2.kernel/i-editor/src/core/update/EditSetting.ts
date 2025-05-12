@@ -60,7 +60,7 @@ export class EditSetting {
     console.log(77777, payload)
     if (!isEdit) return
 
-    let cursorRecordData: ICursorRecordData = this.editor.getcursorRecordData(),
+    let cursorRecordData: ICursorRecordData = this.editor.getCursorRecordData(),
       editorZone: string = this.editor.getEditorZone(),
       elementList: IElement[] = this.editor.getElementList()[editorZone].elementList,
       newElementList: IElement[] = elementList

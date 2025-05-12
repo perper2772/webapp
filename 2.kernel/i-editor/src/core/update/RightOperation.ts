@@ -2,8 +2,8 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-04-09 11:20:59
  * @LastEditors: actor
- * @LastEditTime: 2025-04-25 18:21:34
- * @FilePath: \webapp\2.kernel\i-editor\src\core\update\RightOperation.ts
+ * @LastEditTime: 2025-05-12 12:00:35
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\RightOperation.ts
  * @Description: 右键操作
  */
 import Editor from '../Editor'
@@ -96,7 +96,7 @@ export class RightOperation {
   // 表格插入行、列
   public tableInsertion(payload: any) {
     let editor: Editor = this.editor, // 编辑器实例
-      cursorRecordData: ICursorRecordData = editor.getcursorRecordData(), // 获取光标记录数据
+      cursorRecordData: ICursorRecordData = editor.getCursorRecordData(), // 获取光标记录数据
       elementList: IElementList = editor.getElementList(), // 所有canvas编辑器的配置项
       editorZone: string = editor.getEditorZone(), // 当前可操作编辑的区域
       elementArr: IElement[] = elementList[editorZone].elementList!, // 页眉、正文、页尾区域数据
@@ -309,7 +309,7 @@ export class RightOperation {
   public tableMerging(payload: any) {
     let editor: Editor = this.editor, // 编辑器实例
       tableSelection = this.editor.getTableSelection(), // 表格选区数据
-      cursorRecordData: ICursorRecordData = editor.getcursorRecordData(), // 获取光标记录数据
+      cursorRecordData: ICursorRecordData = editor.getCursorRecordData(), // 获取光标记录数据
       elementList: IElementList = editor.getElementList(), // 所有canvas编辑器的配置项
       editorZone: string = editor.getEditorZone(), // 当前可操作编辑的区域
       elementArr: IElement[] = elementList[editorZone].elementList!, // 页眉、正文、页尾区域数据
@@ -417,7 +417,7 @@ export class RightOperation {
   public tableLineDeal(lpayload: any) {
     let editor: Editor = this.editor, // 编辑器实例
       // tableSelection = this.editor.getTableSelection(), // 表格选区数据
-      cursorRecordData: ICursorRecordData = editor.getcursorRecordData(), // 获取光标记录数据
+      cursorRecordData: ICursorRecordData = editor.getCursorRecordData(), // 获取光标记录数据
       elementList: IElementList = editor.getElementList(), // 所有canvas编辑器的配置项
       editorZone: string = editor.getEditorZone(), // 当前可操作编辑的区域
       elementArr: IElement[] = elementList[editorZone].elementList!, // 页眉、正文、页尾区域数据
@@ -440,7 +440,7 @@ export class RightOperation {
       container: HTMLElement = this.editor.getContainerParentNode(),
       editorCursor: any = container.querySelector('.editor-cursor'),
       tableSelection = this.editor.getTableSelection(), // 表格选区数据
-      cursorRecordData: ICursorRecordData = editor.getcursorRecordData(), // 获取光标记录数据
+      cursorRecordData: ICursorRecordData = editor.getCursorRecordData(), // 获取光标记录数据
       elementList: IElementList = editor.getElementList(), // 所有canvas编辑器的配置项
       editorZone: string = editor.getEditorZone(), // 当前可操作编辑的区域
       elementArr: IElement[] = elementList[editorZone].elementList!,
@@ -511,7 +511,7 @@ export class RightOperation {
   }
   public tableBorders(payload: any) {
     let editor: Editor = this.editor, // 编辑器实例
-      cursorRecordData: ICursorRecordData = editor.getcursorRecordData(), // 获取光标记录数据
+      cursorRecordData: ICursorRecordData = editor.getCursorRecordData(), // 获取光标记录数据
       elementList: IElementList = editor.getElementList(), // 所有canvas编辑器的配置项
       editorZone: string = editor.getEditorZone(), // 当前可操作编辑的区域
       elementArr: IElement[] = elementList[editorZone].elementList!,
