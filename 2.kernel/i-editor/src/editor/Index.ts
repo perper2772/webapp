@@ -3,8 +3,8 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-22 10:48:45
- * @FilePath: \webapp\2.kernel\i-editor\src\editor\Index.ts
+ * @LastEditTime: 2025-05-12 18:23:54
+ * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
 
@@ -15,21 +15,69 @@ import { editorOption } from '../dataset/constant/Editor'
 import Editor from '../core/Editor'
 import { IElement, IElementList } from '../interface/IElementList'
 import { splitWithPlaceholdersArr } from '../utils/index'
+import { ElementType } from '../dataset/enum/ElementType'
 
 // 初始化编辑器实例
 let inst: any = null
 
 // 根据后端返回的json数据回填对应的控件
-const setJsonToElment = (tmplData: any): any => {
-  let data: any = JSON.parse(JSON.stringify(tmplData)),
-    bracketCondeIndex: number = -1, // 记录中括号被分割的段数
+const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
+  let bracketCondeIndex: number = -1, // 记录中括号被分割的段数
     bracketCode: string = '' // 记录中括号的code
+
+  for (let element of elementArr) {
+    if (element.type === ElementType.TABLE) {
+      for (let tr of element.trArr) {
+        for (let td of tr) {
+          setJsonToElmentFn(td.elementList, tmplJson)
+        }
+      }
+    } else if (!!element.controlId && element.code) {
+      // 不是控件，不存在code， 不进行赋值
+      // const obj: any = json.find((obj: any) => obj.key === element.code)
+      const obj: any = {
+        key: element.code,
+        value: tmplJson[element.code],
+      }
+
+      if (!!obj && !!Object.keys(obj).length && !!obj.value) {
+        // 小括号赋值
+        if (element.controlType == 1) {
+          let val: string = !!obj.value[0] ? obj.value[0] : ''
+          element.value = '{' + val + '}'
+        }
+
+        // 大括号赋值
+        if (element.controlType == 2) {
+          bracketCondeIndex++
+          bracketCode = obj.key
+
+          let val: string = !!obj.value[bracketCondeIndex] ? obj.value[bracketCondeIndex] : ''
+
+          if (bracketCondeIndex == 0) {
+            element.value = '[' + val
+          } else if (bracketCondeIndex == obj.value.length - 1) {
+            element.value = val + ']'
+            bracketCondeIndex = -1
+            bracketCode = ''
+          } else {
+            element.value = val
+          }
+        }
+      }
+    }
+  }
+}
+const setJsonToElment = (tmplData: any): any => {
+  let data: any = JSON.parse(JSON.stringify(tmplData))
+  // bracketCondeIndex: number = -1, // 记录中括号被分割的段数
+  // bracketCode: string = '' // 记录中括号的code
 
   // 循环处理文书模板
   for (let iTmpl of data) {
     if (!!iTmpl.json && Object.keys(iTmpl.json).length > 0) {
       // 获取多模版对应的json数据
-      let json: any = splitWithPlaceholdersArr({ json: JSON.parse(JSON.stringify(iTmpl.json)) }),
+      let tmplJson: any = splitWithPlaceholdersArr({ json: JSON.parse(JSON.stringify(iTmpl.json)) }),
         elementList: IElementList = iTmpl.elementList
 
       // 循环当前文书中的节点数据（页眉，正文，页脚）
@@ -37,42 +85,49 @@ const setJsonToElment = (tmplData: any): any => {
         let elementArr: IElement[] = elementList[k]
         // 当前区域的节点是否存在
         if (!!elementArr && elementArr.length > 0) {
-          for (let element of elementArr) {
-            // 不是控件，不存在code， 不进行赋值
-            if (!!element.controlId && element.code) {
-              // const obj: any = json.find((obj: any) => obj.key === element.code)
-              const obj: any = {
-                key: element.code,
-                value: json[element.code],
-              }
+          elementArr = setJsonToElmentFn(elementArr, tmplJson)
+          // for (let element of elementArr) {
+          //   if(element.type === ElementType.TABLE){
+          //     for(let tr of element.trArr){
+          //       for(let td of tr){
 
-              if (!!obj && !!Object.keys(obj).length && !!obj.value) {
-                // 小括号赋值
-                if (element.controlType == 1) {
-                  let val: string = !!obj.value[0] ? obj.value[0] : ''
-                  element.value = '{' + val + '}'
-                }
+          //       }
+          //     }
+          //   }else if (!!element.controlId && element.code) {
+          //     // 不是控件，不存在code， 不进行赋值
+          //     // const obj: any = json.find((obj: any) => obj.key === element.code)
+          //     const obj: any = {
+          //       key: element.code,
+          //       value: tmplJson[element.code],
+          //     }
 
-                // 大括号赋值
-                if (element.controlType == 2) {
-                  bracketCondeIndex++
-                  bracketCode = obj.key
+          //     if (!!obj && !!Object.keys(obj).length && !!obj.value) {
+          //       // 小括号赋值
+          //       if (element.controlType == 1) {
+          //         let val: string = !!obj.value[0] ? obj.value[0] : ''
+          //         element.value = '{' + val + '}'
+          //       }
 
-                  let val: string = !!obj.value[bracketCondeIndex] ? obj.value[bracketCondeIndex] : ''
+          //       // 大括号赋值
+          //       if (element.controlType == 2) {
+          //         bracketCondeIndex++
+          //         bracketCode = obj.key
 
-                  if (bracketCondeIndex == 0) {
-                    element.value = '[' + val
-                  } else if (bracketCondeIndex == obj.value.length - 1) {
-                    element.value = val + ']'
-                    bracketCondeIndex = -1
-                    bracketCode = ''
-                  } else {
-                    element.value = val
-                  }
-                }
-              }
-            }
-          }
+          //         let val: string = !!obj.value[bracketCondeIndex] ? obj.value[bracketCondeIndex] : ''
+
+          //         if (bracketCondeIndex == 0) {
+          //           element.value = '[' + val
+          //         } else if (bracketCondeIndex == obj.value.length - 1) {
+          //           element.value = val + ']'
+          //           bracketCondeIndex = -1
+          //           bracketCode = ''
+          //         } else {
+          //           element.value = val
+          //         }
+          //       }
+          //     }
+          //   }
+          // }
         }
       }
     }
