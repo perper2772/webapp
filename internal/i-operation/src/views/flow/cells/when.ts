@@ -12,7 +12,10 @@ const config: LiteFlowNode = {
   node: {
     shape: ConditionTypeEnum.WHEN,
     ports: ports,
-    data: {},
+    data: {
+      parent: true,
+      children: [],
+    },
   },
 }
 

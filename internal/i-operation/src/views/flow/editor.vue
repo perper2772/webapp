@@ -15,8 +15,20 @@
       <el-button type="primary" @click="getCells">
         <div>发发发发发发</div>
       </el-button>
+      <el-button type="primary" @click="toEl">toEl</el-button>
+      <el-button @click="exportGraph">导出流程图</el-button>
       <div>{{ state.getSelected }}</div>
+      <div>{{ state.exper }}</div>
     </div>
+
+    <el-select
+      v-if="showDropdown"
+      :style="{ position: 'fixed', width: '210px', top: `${dropdownPosition.y}px`, left: `${dropdownPosition.x}px` }"
+      placeholder="选择要添加的节点"
+      @change="handleNodeSelect"
+    >
+      <el-option v-for="item in nodeTemplates" :key="item.id" :label="item.label" :value="item.id" />
+    </el-select>
   </div>
 </template>
 
@@ -38,6 +50,7 @@
   import { NODE_WIDTH, NODE_HEIGHT } from './constant/index'
 
   import { registerNode } from './cells'
+  import { useLiteflowExpression } from './utils/useLiteflowExpression'
 
   const TeleportContainer = defineComponent(getTeleport())
   const container = ref(null)
@@ -46,7 +59,19 @@
     flowGraph: null,
     flowDnd: null,
     getSelected: null,
+    exper: null,
   })
+
+  const nodeTemplates = [
+    { label: '串行', value: 111111 },
+    { label: '并行', value: 222222 },
+  ]
+
+  const showDropdown = ref(false)
+
+  const dropdownPosition = ref({ x: 0, y: 0 })
+
+  const selectedEdge = ref({})
 
   const createFlowGraph = () => {
     if (!container.value) {
@@ -140,7 +165,6 @@
           multiple: true,
           rubberband: false,
           movable: true,
-          showNodeSelectionBox: true,
         })
       )
       .use(
@@ -160,44 +184,30 @@
           },
         })
       )
-
-    //   state.graph.addNode({
-    //   x: 200,
-    //   y: 180,
-    //   width: 100,
-    //   height: 40,
-    //   label: 'Grid',
-    //   attrs: {
-    //     body: {
-    //       stroke: '#8f8f8f',
-    //       strokeWidth: 1,
-    //       fill: '#fff',
-    //       rx: 6,
-    //       ry: 6,
-    //     },
-    //   },
-    // })
     /*
-      state.flowGraph.use(
-        new Scroller({
-          enabled: true,
-          pageVisible: false,
-          pageBreak: false,
-          pannable: true,
-        }),
-      )
-        */
-
+        state.flowGraph.use(
+          new Scroller({
+            enabled: true,
+            pageVisible: false,
+            pageBreak: false,
+            pannable: true,
+          }),
+        )
+          */
     /*
-      state.flowGraph.use(
-        new MiniMap({
-          container: document.getElementById('minimap'),
-        }),
-      )
-        */
+        state.flowGraph.use(
+          new MiniMap({
+            container: document.getElementById('minimap'),
+          }),
+        )
+          */
+    state.flowGraph.on('node:selected', (edge) => {
+      console.log(`output->selected`, edge)
 
+      state.getSelected = edge.node
+    })
     state.flowGraph.on('node:mouseenter', (edge) => {
-      console.log(`output->mouseenter`, edge)
+      console.log(`output->mouseenter`, edge.node._model)
       const container = document.getElementById('graph-container')
       const ports = container.querySelectorAll('.x6-port-body')
       showPorts(ports, true)
@@ -210,17 +220,21 @@
     // 监听连线选中事件
     state.flowGraph.on('edge:selected', ({ edge }) => {
       console.log(`output->edge`, edge)
+      console.log('getProperties', edge._model)
+
       edge.attr('line/stroke', '#00FF00') // 选中时颜色
     })
 
     // 监听取消选中事件
     state.flowGraph.on('edge:unselected', ({ edge }) => {
       edge.attr('line/stroke', '#409EFF') // 恢复默认
+
+      showDropdown.value = false
     })
 
     // 监听连线连接事件
     state.flowGraph.on('edge:connected', ({ edge }) => {
-      console.log(`output->edge`, edge)
+      console.log(`output->connected`, edge)
       const source = edge.getSourceNode()
       const target = edge.getTargetNode()
       //不允许连接到自己
@@ -229,20 +243,38 @@
         edge.remove()
       }
     })
+
+    state.flowGraph.on('edge:click', ({ edge, e }) => {
+      console.log(`output->click`, edge)
+      const { clientX, clientY } = e
+
+      selectedEdge.value = edge
+      dropdownPosition.value = { x: clientX, y: clientY }
+      showDropdown.value = true
+
+      const source = edge.getSourceNode()
+      const target = edge.getTargetNode()
+      //不允许连接到自己
+      if (source.id == target.id) {
+        //删除边
+        edge.remove()
+      }
+    })
+
     //当新节点被拖拽到已有连线上时，自动将原连线拆分为两条新连线
     /*
-      state.flowGraph.on('node:added', ({ node }) => {
-        const intersectedEdge = findIntersectsEdge(state.flowGraph, node); // 查找与节点相交的边
-        if (intersectedEdge) {
-          const sourceNode = intersectedEdge.getSourceNode();
-          const targetNode = intersectedEdge.getTargetNode();
-          // 创建两条新连线
-          intersectedEdge.clone().setSource(sourceNode).setTarget(node).addTo(graph);
-          intersectedEdge.clone().setSource(node).setTarget(targetNode).addTo(graph);
-          intersectedEdge.remove(); // 移除原边
-        }
-      });
-      */
+        state.flowGraph.on('node:added', ({ node }) => {
+          const intersectedEdge = findIntersectsEdge(state.flowGraph, node); // 查找与节点相交的边
+          if (intersectedEdge) {
+            const sourceNode = intersectedEdge.getSourceNode();
+            const targetNode = intersectedEdge.getTargetNode();
+            // 创建两条新连线
+            intersectedEdge.clone().setSource(sourceNode).setTarget(node).addTo(graph);
+            intersectedEdge.clone().setSource(node).setTarget(targetNode).addTo(graph);
+            intersectedEdge.remove(); // 移除原边
+          }
+        });
+        */
 
     // #region 快捷键与事件
     state.flowGraph.bindKey(['meta+c', 'ctrl+c'], () => {
@@ -322,18 +354,18 @@
       getDragNode: (node) => {
         // 这里返回一个新的节点作为拖拽节点
         /*
-            return state.flowGraph.createNode({
-                width: 100,
-                height: 100,
-                shape: 'rect',
-                attrs: {
-                    body: {
-                        fill: '#ccc',
-                        opacity: 1
-                    },
-                },
-            })
-            */
+              return state.flowGraph.createNode({
+                  width: 100,
+                  height: 100,
+                  shape: 'rect',
+                  attrs: {
+                      body: {
+                          fill: '#ccc',
+                          opacity: 1
+                      },
+                  },
+              })
+              */
         return node.clone({ keepId: true }).attr({ body: { opacity: 1 } })
       }, // 克隆拖拽节点
       getDropNode: (node) => {
@@ -342,71 +374,127 @@
     })
 
     /*
-      //使用 graph.startBatch() 和 graph.stopBatch() 减少频繁更新导致的性能损耗
-      let timer;
-      state.flowGraph.on('node:moved', ({ node }) => {
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-          updateConnectedEdges(state.flowGraph,node);
-        }, 100); // 防抖 100ms
-      });
-      */
+        //使用 graph.startBatch() 和 graph.stopBatch() 减少频繁更新导致的性能损耗
+        let timer;
+        state.flowGraph.on('node:moved', ({ node }) => {
+          clearTimeout(timer);
+          timer = setTimeout(() => {
+            updateConnectedEdges(state.flowGraph,node);
+          }, 100); // 防抖 100ms
+        });
+        */
   }
+
+  const handleNodeSelect = (nodeId) => {
+    const edge = selectedEdge.value
+    if (!edge) return
+
+    const source = edge.getSource()
+    const target = edge.getTarget()
+
+    const newNodeData = nodeTemplates.find((n) => n.id === nodeId)
+    const midPoint = edge.getPointAtRatio(0.5)
+
+    const newNode = graph.addNode({
+      x: midPoint.x - 40,
+      y: midPoint.y - 20,
+      width: 80,
+      height: 40,
+      label: newNodeData.label,
+      data: newNodeData,
+    })
+  }
+
   // 控制连接桩显示/隐藏
   const showPorts = (ports, show) => {
+    console.log(`output->ports`, ports)
     for (let i = 0, len = ports.length; i < len; i += 1) {
       ports[i].style.visibility = show ? 'visible' : 'hidden'
     }
   }
 
   /*
-const findIntersectsEdge = (graph, node) => {
-  const edges = graph.getEdges();
-  const bbox = node.getBBox();
-  // 提取节点的四条边界线
-  const lines = [
-    bbox.leftLine,    // 左边界线
-    bbox.rightLine,   // 右边界线
-    bbox.topLine,     // 上边界线
-    bbox.bottomLine   // 下边界线
-  ];
-  let intersectedEdge = null;
+  const findIntersectsEdge = (graph, node) => {
+    const edges = graph.getEdges();
+    const bbox = node.getBBox();
+    // 提取节点的四条边界线
+    const lines = [
+      bbox.leftLine,    // 左边界线
+      bbox.rightLine,   // 右边界线
+      bbox.topLine,     // 上边界线
+      bbox.bottomLine   // 下边界线
+    ];
+    let intersectedEdge = null;
 
-  edges.forEach((edge) => {
-    const view = graph.findViewByCell(edge); // 获取边的视图
-    if (view && view.path) {
-      // 遍历节点的四条边，检测与当前边是否相交
-      lines.forEach((line) => {
-        if (view.path.intersectsWithLine(line)) {
-          intersectedEdge = edge; // 记录相交的边
-        }
-      });
-    }
-  });
+    edges.forEach((edge) => {
+      const view = graph.findViewByCell(edge); // 获取边的视图
+      if (view && view.path) {
+        // 遍历节点的四条边，检测与当前边是否相交
+        lines.forEach((line) => {
+          if (view.path.intersectsWithLine(line)) {
+            intersectedEdge = edge; // 记录相交的边
+          }
+        });
+      }
+    });
 
-  return intersectedEdge; // 返回第一个相交的边（或 null）
-};
-// 更新所有关联边的核心方法
-const updateConnectedEdges = (graph,node) => {
-  const edges = graph.getConnectedEdges(node);
-  graph.startBatch();
-  edges.forEach(edge => {
-    const sourcePort = edge.getSourcePort();
-    const targetPort = edge.getTargetPort();
-    // 重新绑定源和目标（强制路径更新）
-    edge.setSource({ cell: node.id, port: sourcePort });
-    edge.setTarget({ cell: edge.getTargetCell().id, port: targetPort });
-    edge.update(); // 触发路径重绘
-  });
-  graph.stopBatch();
-};
-*/
+    return intersectedEdge; // 返回第一个相交的边（或 null）
+  };
+  // 更新所有关联边的核心方法
+  const updateConnectedEdges = (graph,node) => {
+    const edges = graph.getConnectedEdges(node);
+    graph.startBatch();
+    edges.forEach(edge => {
+      const sourcePort = edge.getSourcePort();
+      const targetPort = edge.getTargetPort();
+      // 重新绑定源和目标（强制路径更新）
+      edge.setSource({ cell: node.id, port: sourcePort });
+      edge.setTarget({ cell: edge.getTargetCell().id, port: targetPort });
+      edge.update(); // 触发路径重绘
+    });
+    graph.stopBatch();
+  };
+  */
 
   const getCells = () => {
     console.log(` state.flowGraph->`, state.flowGraph)
     const cells = state.flowGraph.getSelectedCells()
     console.log(`cells->`, cells)
     state.getSelected = cells
+
+    state.flowGraph.addNode({
+      shape: 'polygon',
+      x: 460,
+      y: 40,
+      width: 80,
+      height: 80,
+      label: 'polygon',
+      // 使用 points 属性指定多边形的顶点数组
+      points: [
+        { x: 0, y: 10 },
+        { x: 10, y: 0 },
+        { x: 20, y: 10 },
+        { x: 10, y: 20 },
+      ],
+      attrs: {
+        body: {
+          fill: '#efdbff',
+          stroke: '#9254de',
+        },
+      },
+    })
+  }
+
+  const toEl = () => {
+    const { generateExpression } = useLiteflowExpression(state.flowGraph)
+    state.exper = generateExpression()
+
+    console.log(`output->elper`, state.exper)
+  }
+
+  const exportGraph = () => {
+    const json = state.flowGraph.toJSON()
+    console.log('流程图数据:', json)
   }
 
   const resize = () => {

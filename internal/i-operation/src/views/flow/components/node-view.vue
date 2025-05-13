@@ -1,21 +1,23 @@
 <!-- elmNode.vue -->
 <template>
   <div class="node-main flex-column">
-    <div class="node-title flex-row">
+    <div class="node-title flex-row" @click.stop="handleHeaderClick">
       <div class="node-icon flex-row flex-center">
-        <el-image :style="{ width: state.size, height: state.size }" :src="state.data.icon" fit="fill" />
+        <el-image :style="{ width: state.size, height: state.size }" :src="data.icon" fit="fill" />
       </div>
       <div class="node-type flex-row">
-        {{ state.data.type }}
+        {{ data.type }}
       </div>
     </div>
     <div class="node-desc flex-row">
-      {{ state.data.label }}
+      <!-- 根据节点类型动态显示 -->
+      {{ data.label }}
     </div>
   </div>
 </template>
 <script setup>
   import { reactive, watch, nextTick, onMounted, inject } from 'vue'
+
   const props = defineProps({
     data: Object,
   })
@@ -30,7 +32,18 @@
     },
     size: '18px',
   })
-  //const getNode = inject('getNode',null)
+  const getNode = inject('getNode', null)
+  const handleHeaderClick = () => {
+    /*
+    // 手动触发节点选中
+    const node = getNode();
+    const graph = node.model.graph;
+    //根据node获取graph
+    if(graph!=null){
+      graph.select(node.id);
+    }
+    */
+  }
 
   watch(
     () => props,
@@ -89,5 +102,14 @@
     justify-content: flex-start;
     align-items: center;
     background: #fff;
+  }
+  .node-children {
+    width: 100%;
+    height: 100%;
+    padding: 2px;
+    justify-content: flex-start;
+    align-items: center;
+    background: #fff;
+    border-top: 1px solid #409eff;
   }
 </style>

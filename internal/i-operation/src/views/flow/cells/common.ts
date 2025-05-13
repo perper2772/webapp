@@ -1,5 +1,6 @@
 import { NodeTypeEnum, ports } from '../constant'
 import icon from '../assets/common-icon.svg'
+
 const config: LiteFlowNode = {
   label: '节点',
   type: NodeTypeEnum.COMMON,
@@ -12,14 +13,6 @@ const config: LiteFlowNode = {
     shape: NodeTypeEnum.COMMON,
     ports: {
       ...ports,
-      items: [
-        {
-          group: 'top',
-        },
-        {
-          group: 'bottom',
-        },
-      ],
     },
     data: {},
   },
