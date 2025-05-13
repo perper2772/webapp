@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-12 15:28:15
+ * @LastEditTime: 2025-05-13 18:08:38
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\EditData.ts
  * @Description: 插入新的元素
  */
@@ -31,9 +31,15 @@ export class EditData {
       controlType: number = payload.controlType!,
       indexsss: number = 0, // 控件范围内的索引号
       modifyNot: boolean = true,
-      cursorElement = this.editor.getCursorElement()
+      cursorElement = this.editor.getCursorElement(),
+      cursorRecordData = this.editor.getCursorRecordData()
 
-    console.log(666, payload)
+    console.log(666, cursorRecordData, cursorElement, payload)
+    if (!!cursorRecordData.tableId) {
+      let tableElementArr: IElement[] = elementArr.filter((item: IElement) => item.id == cursorRecordData.tableId)
+      elementArr = tableElementArr[0].trArr[cursorRecordData.rowIndex!][cursorRecordData.colIndex!].elementList
+    }
+
     // 遍历数组，查找是否有相同数据
     for (let index = 0; index < elementArr.length; index++) {
       // 判断修改的相同的控件，并重新设置器相关属性
