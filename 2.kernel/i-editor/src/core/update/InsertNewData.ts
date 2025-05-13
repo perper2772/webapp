@@ -132,19 +132,20 @@ export class InsertNewData {
   }
 
   public replaceElement(payload: any) {
-    let { code, text, temlIndex, elementArr } = payload,
-      temlIndexNo: number | null = null,
+    let { code, text, temlIndex, elementArr, temlIndexNo = null } = payload,
       addElLen: number = !!text ? text.length : 0,
       inheritAttr: IElement = {}
 
     for (let i = 0; i < elementArr.elementList.length; i++) {
       let item: IElement = elementArr.elementList[i]
 
+      if (!!item.hasOwnProperty('tempIndex')) temlIndexNo = item.tempIndex!
+
       // 遇到表格元素，递归循环处理表格的元素
       if (item.type === ElementType.TABLE) {
         for (let tr of item.trArr) {
           for (let td of tr) {
-            this.replaceElement({ code, text, temlIndex, elementArr: td })
+            this.replaceElement({ code, text, temlIndex, temlIndexNo, elementArr: td })
           }
         }
       } else if (
@@ -202,70 +203,8 @@ export class InsertNewData {
 
     for (let key in elementList) {
       let elementArr: IElement[] = elementList[key]
-      console.log(44444444444, code, text, temlIndex, elementArr)
       this.replaceElement({ code, text, temlIndex, elementArr })
     }
-    // for (let structure in elementList) {
-    //   let currentElList = JSON.parse(JSON.stringify(elementList[structure].elementList))
-    //   if (temlIndex != null) {
-    //     let teidIndices: number[] = []
-    //     currentElList.forEach((i: IElement, idx: number) => {
-    //       if (i.hasOwnProperty('tempIndex')) teidIndices.push(idx)
-    //     })
-    //     // 计算起始和结束索引
-    //     const startIndex = teidIndices[temlIndex]
-    //     const endIndex = temlIndex === teidIndices.length - 1 ? currentElList.length - 1 : teidIndices[temlIndex + 1]
-    //     currentElList = currentElList.slice(startIndex, endIndex)
-    //   }
-
-    //   const codeList = currentElList.filter((i: IElement) => i.code === code)
-
-    //   if (codeList.length === 0) continue
-
-    //   let codeGroup: Record<string, IElement[]> = {}
-    //   codeList.forEach((i: IElement) => {
-    //     if (i.controlId) {
-    //       codeGroup[i.controlId] = codeGroup[i.controlId] || []
-    //       codeGroup[i.controlId].push(i)
-    //     }
-    //   })
-
-    //   // 遍历每个 controlId 分组进行替换
-    //   for (let controlId in codeGroup) {
-    //     let indices: number[] = []
-    //     codeGroup[controlId].forEach((i: IElement) => {
-    //       elementList[structure].elementList.forEach((j: IElement, idx: number) => {
-    //         if (j.controlId === controlId && JSON.stringify(i) === JSON.stringify(j)) indices.push(idx)
-    //       })
-    //     })
-
-    //     if (indices.length > 0) {
-    //       const firstIndex = indices[1] // 获取插入索引（跳过第一个花括号）
-    //       indices.shift() // 移除前花括号的索引
-    //       indices.pop() // 移除后花括号的索引
-
-    //       // 复制第一个元素作为模板
-    //       const templateEl = JSON.parse(JSON.stringify(elementList[structure].elementList[firstIndex]))
-
-    //       // 删除原有的中间元素
-    //       elementList[structure].elementList = elementList[structure].elementList.filter((_: IElement, idx: number) => {
-    //         return !indices.includes(idx)
-    //       })
-
-    //       // 根据文本内容生成新元素
-    //       const newItems = text.split('').map((val) => ({ ...templateEl, value: val }))
-
-    //       // 插入新元素
-    //       elementList[structure].elementList.splice(firstIndex, 0, ...newItems)
-
-    //       // 更新元素列表
-    //       this.editor.setElementList(elementList)
-    //     }
-    //   }
-
-    //   // 重新渲染
-    //   this.editor.render({ isComputeRowAndPage: true })
-    // }
 
     // 设置从第一页渲染
     this.editor.setPageNo(0)
