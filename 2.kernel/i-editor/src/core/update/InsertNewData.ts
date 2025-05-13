@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-12 12:00:28
+ * @LastEditTime: 2025-05-13 17:19:47
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -131,6 +131,64 @@ export class InsertNewData {
     }
   }
 
+  public replaceElement(payload: any) {
+    let { code, text, temlIndex, elementArr } = payload,
+      temlIndexNo: number | null = null,
+      addElLen: number = !!text ? text.length : 0,
+      inheritAttr: IElement = {}
+
+    for (let i = 0; i < elementArr.elementList.length; i++) {
+      let item: IElement = elementArr.elementList[i]
+
+      // 遇到表格元素，递归循环处理表格的元素
+      if (item.type === ElementType.TABLE) {
+        for (let tr of item.trArr) {
+          for (let td of tr) {
+            this.replaceElement({ code, text, temlIndex, elementArr: td })
+          }
+        }
+      } else if (
+        // 处理替换满足条件的控件
+        ((temlIndexNo != null && temlIndexNo == temlIndex && item.code === code) ||
+          (temlIndexNo == null && item.code === code)) &&
+        item.value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] &&
+        item.value != CONTROL_SYMBOL.CONTROL_TYPE_1[1] &&
+        item.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0] &&
+        item.value != CONTROL_SYMBOL.CONTROL_TYPE_2[1]
+      ) {
+        //满足删除条件的， 到了最后一个元素的时候，保留一份，因为替换的内容需要继承相关属性
+        if (
+          item.code === code &&
+          (elementArr.elementList[i + 1].value === CONTROL_SYMBOL.CONTROL_TYPE_1[1] ||
+            elementArr.elementList[i + 1].value === CONTROL_SYMBOL.CONTROL_TYPE_2[1])
+        ) {
+          inheritAttr = JSON.parse(JSON.stringify(item))
+        }
+
+        // 满足条件的先删除
+        elementArr.elementList.splice(i, 1)
+        i--
+
+        // 删除之后，在删除的地方添加新的内容
+        if (Object.keys(inheritAttr).length > 0) {
+          for (let j: number = 0; j < addElLen; j++) {
+            i++
+            inheritAttr.value = text[j]
+
+            let newElement: IElement = JSON.parse(JSON.stringify(inheritAttr))
+            newElement.value = text[j]
+
+            elementArr.elementList.splice(i, 0, {
+              ...this.editor.getComputeElment().render(newElement),
+              id: generateRandomString(),
+            })
+            if (j == addElLen - 1) inheritAttr = {}
+          }
+        }
+      }
+    }
+  }
+
   /**
    * 替换EL数据
    * @param text 替换的文本
@@ -140,70 +198,80 @@ export class InsertNewData {
     const cursorRecordData = this.editor.getCursorRecordData()
 
     let temlIndex: number | null = cursorRecordData.hasOwnProperty('temlIndex') ? Number(cursorRecordData.temlIndex) : null
+    let elementList: IElementList = this.editor.getElementList()
 
-    let elementList = this.editor.getElementList()
-
-    for (let structure in elementList) {
-      let currentElList = JSON.parse(JSON.stringify(elementList[structure].elementList))
-      if (temlIndex != null) {
-        let teidIndices: number[] = []
-        currentElList.forEach((i: IElement, idx: number) => {
-          if (i.hasOwnProperty('tempIndex')) teidIndices.push(idx)
-        })
-        // 计算起始和结束索引
-        const startIndex = teidIndices[temlIndex]
-        const endIndex = temlIndex === teidIndices.length - 1 ? currentElList.length - 1 : teidIndices[temlIndex + 1]
-        currentElList = currentElList.slice(startIndex, endIndex)
-      }
-
-      const codeList = currentElList.filter((i: IElement) => i.code === code)
-
-      if (codeList.length === 0) continue
-
-      let codeGroup: Record<string, IElement[]> = {}
-      codeList.forEach((i: IElement) => {
-        if (i.controlId) {
-          codeGroup[i.controlId] = codeGroup[i.controlId] || []
-          codeGroup[i.controlId].push(i)
-        }
-      })
-
-      // 遍历每个 controlId 分组进行替换
-      for (let controlId in codeGroup) {
-        let indices: number[] = []
-        codeGroup[controlId].forEach((i: IElement) => {
-          elementList[structure].elementList.forEach((j: IElement, idx: number) => {
-            if (j.controlId === controlId && JSON.stringify(i) === JSON.stringify(j)) indices.push(idx)
-          })
-        })
-
-        if (indices.length > 0) {
-          const firstIndex = indices[1] // 获取插入索引（跳过第一个花括号）
-          indices.shift() // 移除前花括号的索引
-          indices.pop() // 移除后花括号的索引
-
-          // 复制第一个元素作为模板
-          const templateEl = JSON.parse(JSON.stringify(elementList[structure].elementList[firstIndex]))
-
-          // 删除原有的中间元素
-          elementList[structure].elementList = elementList[structure].elementList.filter((_: IElement, idx: number) => {
-            return !indices.includes(idx)
-          })
-
-          // 根据文本内容生成新元素
-          const newItems = text.split('').map((val) => ({ ...templateEl, value: val }))
-
-          // 插入新元素
-          elementList[structure].elementList.splice(firstIndex, 0, ...newItems)
-
-          // 更新元素列表
-          this.editor.setElementList(elementList)
-        }
-      }
-
-      // 重新渲染
-      this.editor.render({ isComputeRowAndPage: true })
+    for (let key in elementList) {
+      let elementArr: IElement[] = elementList[key]
+      console.log(44444444444, code, text, temlIndex, elementArr)
+      this.replaceElement({ code, text, temlIndex, elementArr })
     }
+    // for (let structure in elementList) {
+    //   let currentElList = JSON.parse(JSON.stringify(elementList[structure].elementList))
+    //   if (temlIndex != null) {
+    //     let teidIndices: number[] = []
+    //     currentElList.forEach((i: IElement, idx: number) => {
+    //       if (i.hasOwnProperty('tempIndex')) teidIndices.push(idx)
+    //     })
+    //     // 计算起始和结束索引
+    //     const startIndex = teidIndices[temlIndex]
+    //     const endIndex = temlIndex === teidIndices.length - 1 ? currentElList.length - 1 : teidIndices[temlIndex + 1]
+    //     currentElList = currentElList.slice(startIndex, endIndex)
+    //   }
+
+    //   const codeList = currentElList.filter((i: IElement) => i.code === code)
+
+    //   if (codeList.length === 0) continue
+
+    //   let codeGroup: Record<string, IElement[]> = {}
+    //   codeList.forEach((i: IElement) => {
+    //     if (i.controlId) {
+    //       codeGroup[i.controlId] = codeGroup[i.controlId] || []
+    //       codeGroup[i.controlId].push(i)
+    //     }
+    //   })
+
+    //   // 遍历每个 controlId 分组进行替换
+    //   for (let controlId in codeGroup) {
+    //     let indices: number[] = []
+    //     codeGroup[controlId].forEach((i: IElement) => {
+    //       elementList[structure].elementList.forEach((j: IElement, idx: number) => {
+    //         if (j.controlId === controlId && JSON.stringify(i) === JSON.stringify(j)) indices.push(idx)
+    //       })
+    //     })
+
+    //     if (indices.length > 0) {
+    //       const firstIndex = indices[1] // 获取插入索引（跳过第一个花括号）
+    //       indices.shift() // 移除前花括号的索引
+    //       indices.pop() // 移除后花括号的索引
+
+    //       // 复制第一个元素作为模板
+    //       const templateEl = JSON.parse(JSON.stringify(elementList[structure].elementList[firstIndex]))
+
+    //       // 删除原有的中间元素
+    //       elementList[structure].elementList = elementList[structure].elementList.filter((_: IElement, idx: number) => {
+    //         return !indices.includes(idx)
+    //       })
+
+    //       // 根据文本内容生成新元素
+    //       const newItems = text.split('').map((val) => ({ ...templateEl, value: val }))
+
+    //       // 插入新元素
+    //       elementList[structure].elementList.splice(firstIndex, 0, ...newItems)
+
+    //       // 更新元素列表
+    //       this.editor.setElementList(elementList)
+    //     }
+    //   }
+
+    //   // 重新渲染
+    //   this.editor.render({ isComputeRowAndPage: true })
+    // }
+
+    // 设置从第一页渲染
+    this.editor.setPageNo(0)
+
+    // 重新渲染
+    this.editor.render({ isComputeRowAndPage: true })
   }
 
   /**

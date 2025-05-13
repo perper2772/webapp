@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-05-12 18:00:13
+ * @LastEditTime: 2025-05-13 15:19:56
  * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -425,7 +425,30 @@ const elementList = {
             colIndex: '1',
             borderType: 'solid',
             // borderType: 'solid', // 边框类型 solid 实线  none 无边框 inside_border 内边框  outside_border 外边框
-            elementList: [{ value: '\n' }],
+            elementList: [
+              {
+                backgroundColor: '',
+                border: '',
+                borderColor: '',
+                borderType: '',
+                borderWidth: 0,
+                code: 'yyy',
+                color: '',
+                controlId: 'control_bGGY9568453',
+                controlParentId: '',
+                controlType: 1,
+                defaultValue: '',
+                editHandleType: '',
+                format: '',
+                isEdit: true,
+                minWidth: 0,
+                placeholder: '文本输入区域',
+                required: false,
+                type: 'input',
+                value: '{}',
+              },
+              { value: '\n' },
+            ],
           },
           {
             borderType: 'solid',
