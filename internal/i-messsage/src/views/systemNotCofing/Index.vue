@@ -1,0 +1,180 @@
+<!--
+ * @Author: fangxia
+ * @Description: 系统通知配置
+-->
+<template>
+  <v-main>
+    <template #header>
+      <el-form :model="state.formData" ref="formDataRef" inline class="formData">
+        <el-form-item label="通知编码" prop="notificationCode">
+          <el-input v-model="state.formData.notificationCode" placeholder="请输入通知编码" />
+        </el-form-item>
+        <el-form-item label="通知标题" prop="title">
+          <el-input v-model="state.formData.title" placeholder="请输入通知标题" />
+        </el-form-item>
+        <el-form-item label="通知类型" prop="type">
+          <el-select v-model="state.formData.type" filterable clearable placeholder="请选择通知类型" @change="onQuery">
+            <el-option v-for="item in NotificationType" :key="item.value" :label="item.label" :value="item.value" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="状态" prop="status">
+          <el-select v-model="state.formData.status" filterable clearable placeholder="请选择状态" @change="onQuery">
+            <el-option v-for="item in EffectiveState" :key="item.value" :label="item.label" :value="item.value" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="推送状态" prop="pushStatus">
+          <el-select v-model="state.formData.pushStatus" filterable clearable placeholder="请选择推送状态" @change="onQuery">
+            <el-option v-for="item in PushStatus" :key="item.value" :label="item.label" :value="item.value" />
+          </el-select>
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" @click="onQuery">查询</el-button>
+          <el-button @click="onRest">重置</el-button>
+          <el-button type="primary" @click="openModal(null)">新增</el-button>
+        </el-form-item>
+      </el-form>
+    </template>
+    <template #default>
+      <el-table :data="state.tableData" stripe border highlight-current-row v-loading="state.tableLoading">
+        <el-table-column label="序号" type="index" align="center" width="55" />
+        <el-table-column label="通知编码" prop="notificationCode" />
+        <el-table-column label="通知标题" prop="title" />
+        <el-table-column label="通知类型" prop="type">
+          <template v-slot="scope">
+            {{ getEnumName(NotificationType, scope.row.type) }}
+          </template>
+        </el-table-column>
+        <el-table-column label="通知内容" prop="content" />
+        <el-table-column label="状态" prop="status">
+          <template v-slot="scope">
+            {{ getEnumName(EffectiveState, scope.row.status) }}
+          </template>
+        </el-table-column>
+        <el-table-column label="创建人" prop="createByName" />
+        <el-table-column label="创建时间" prop="createTime" />
+        <el-table-column label="推送状态" prop="pushStatus">
+          <template v-slot="scope">
+            {{ getEnumName(PushStatus, scope.row.pushStatus) }}
+          </template>
+        </el-table-column>
+        <el-table-column label="操作" width="175">
+          <template #default="{ row }">
+            <el-button type="primary" text @click="openModal(row)">编辑</el-button>
+            <el-button type="danger" text @click="onDelete(row)">删除</el-button>
+            <el-button v-if="row.pushStatus == 0" type="primary" text @click="onPush(row)">推送</el-button>
+          </template>
+        </el-table-column>
+      </el-table>
+    </template>
+    <template #pageFooter>
+      <el-pagination
+        class="pageFooter"
+        small
+        v-model:current-page="pageNum"
+        v-model:page-size="pageSize"
+        :page-sizes="pageSizes"
+        background
+        :layout="layout"
+        :total="total"
+        @size-change="handleSizeChange"
+        @current-change="handleCurrentChange"
+      />
+    </template>
+  </v-main>
+  <!-- 新增、修改 -->
+  <FormModal v-model="state.formModal" @getPage="onQuery" v-if="state.formModal" :rowData="state.rowData" />
+</template>
+
+<script setup lang="ts">
+  import { reactive, ref, onMounted } from 'vue'
+  import { ElMessageBox, ElMessage } from 'element-plus'
+  import type { FormInstance } from 'element-plus'
+  // 搜索框组件引入
+  import { usePagin } from '@e-hit/shared--hooks'
+  import { func } from '@e-hit/shared--utils'
+  import FormModal from './FormModal.vue'
+  import { findSystemNotificationPage, removeSystemNotificationById } from '../../api/inManage'
+  import { NotificationType, EffectiveState, PushStatus, getEnumName } from '../../utils/enum/enumApi.ts'
+  import WebSocketClient from '../../utils/WebSocketClient.ts'
+  // 自动根据当前页面协议生成完整 WebSocket URL
+  // const url: any = 'http://192.168.10.103:8083/pro/kzkj/hos'
+  // const ws = new WebSocketClient(url, func.GET_LOGON()['EMP.ID'])
+  // ws.connect()
+  const formDataRef = ref<FormInstance>() //查询表单实例
+  let state: any = reactive({
+    tableData: [],
+    tableLoading: false,
+    formModal: false,
+    rowData: null,
+    formData: {
+      notificationCode: '',
+      title: '',
+      type: '',
+      businessType: '',
+      pushStatus: null,
+      status: null,
+    },
+  })
+  //获取分页参数
+  const { pageNum, pageSize, total, layout, pageSizes, handleSizeChange, handleCurrentChange }: any = usePagin(getData)
+  function getData(): void {
+    state.tableLoading = true
+    findSystemNotificationPage({
+      ...state.formData,
+      pageNum: pageNum.value,
+      pageSize: pageSize.value,
+    })
+      .then((res: any): void => {
+        let data = res.data
+        if (data) {
+          state.tableData = data.records
+          total.value = data.total
+        }
+      })
+      .finally((): void => {
+        state.tableLoading = false
+      })
+  }
+
+  //新增、修改弹窗
+  const openModal = (row: any): void => {
+    state.rowData = row
+    state.formModal = true
+  }
+
+  //删除
+  const onDelete = (row: any): void => {
+    ElMessageBox.confirm(`确定删除？`, '提示', {
+      type: 'warning',
+    }).then((): void => {
+      removeSystemNotificationById({
+        id: row.id,
+      }).then((res: any): void => {
+        let data = res.data
+        if (data) {
+          ElMessage({ message: `删除成功`, type: 'success' })
+          onRest()
+        }
+      })
+    })
+  }
+
+  // 推送
+  const onPush = (row: any): void => {}
+
+  const onQuery = (): void => {
+    pageNum.value = 1
+    getData()
+  }
+  const onRest = (): void => {
+    formDataRef.value!.resetFields()
+    onQuery()
+  }
+
+  onMounted((): void => {
+    //初始化请求
+    onQuery()
+  })
+</script>
+
+<style scoped lang="scss"></style>

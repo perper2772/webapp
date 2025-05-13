@@ -22,6 +22,18 @@ export const EffectiveState = {
   SUCCESS: { label: '已生效', value: 1 },
   ERROR: { label: '未生效', value: 0 },
 }
+
+// 通知类型
+export const NotificationType = {
+  XTTZ: { label: '系统通知', value: 1 },
+  GG: { label: '公告', value: 2 },
+}
+// 通知推送状态
+export const PushStatus = {
+  WTS: { label: '未推送', value: 0 },
+  YTS: { label: '已推送', value: 1 },
+}
+
 export function getEnumName(nameCodeEnum: any, valueEnum: string | number, getKey: boolean = false) {
   if (nameCodeEnum && valueEnum !== undefined) {
     let enumKey = null

@@ -10,7 +10,7 @@
             <el-button icon="refresh" @click="onRest">重置</el-button>
           </el-form-item>
           <el-form-item style="min-width: 50px">
-            <el-button icon="plus" type="primary" @click="openModal(null)">新增</el-button>
+            <!-- <el-button icon="plus" type="primary" @click="openModal(null)">新增</el-button> -->
           </el-form-item>
         </template>
       </v-form>
@@ -25,24 +25,40 @@
         v-loading="state.tableLoading"
       >
         <el-table-column label="序号" type="index" width="50" />
-        <el-table-column label="创建时间" prop="createTime" show-overflow-tooltip />
-        <el-table-column label="手机号" prop="phone"></el-table-column>
-        <el-table-column label="短信内容" prop="content" show-overflow-tooltip></el-table-column>
-        <el-table-column label="发送状态" prop="status">
+        <el-table-column label="发送时间" prop="sendTime" show-overflow-tooltip />
+        <el-table-column label="发送手机号" prop="phoneNumber"></el-table-column>
+        <el-table-column label="短信内容" prop="smsContent" show-overflow-tooltip></el-table-column>
+        <el-table-column label="发送状态" prop="sendStatus">
           <template #default="scope">
-            <el-tag v-if="scope.row.status == 1" type="primary">开启</el-tag>
-            <el-tag v-else type="info">关闭</el-tag>
+            <el-tag v-if="scope.row.sendStatus == 0" type="primary">成功</el-tag>
+            <el-tag v-else-if="scope.row.sendStatus == 1" type="info">失败</el-tag>
+            <span v-else>-</span>
           </template>
         </el-table-column>
-        <el-table-column label="接收状态" prop="status">
+        <el-table-column label="接收状态" prop="receiveStatus">
           <template #default="scope">
-            <el-tag v-if="scope.row.status == 1" type="primary">开启</el-tag>
-            <el-tag v-else type="info">关闭</el-tag>
+            <el-tag v-if="scope.row.receiveStatus == 0" type="primary">已接收</el-tag>
+            <el-tag v-else-if="scope.row.receiveStatus == 1" type="info">未送达</el-tag>
+            <span v-else>-</span>
           </template>
         </el-table-column>
-        <el-table-column label="短信渠道" prop="remark" show-overflow-tooltip />
-        <el-table-column label="模板编号" prop="remark" show-overflow-tooltip />
-        <el-table-column label="短信类型" prop="type" show-overflow-tooltip />
+        <el-table-column label="短信渠道编码" prop="smsChannel">
+          <template #default="scope">
+            <el-tag v-if="scope.row.smsChannel == 1" type="primary">阿里云</el-tag>
+            <el-tag v-else-if="scope.row.smsChannel == 2" type="success">腾讯云</el-tag>
+            <el-tag v-else-if="scope.row.smsChannel == 3" type="info">容联云</el-tag>
+            <el-tag v-else-if="scope.row.smsChannel == 4" type="primary">七牛</el-tag>
+            <span v-else>-</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="短信模板编号" prop="templateCode" show-overflow-tooltip />
+        <el-table-column label="短信类型" prop="smsType" show-overflow-tooltip>
+          <template #default="scope">
+            <el-tag v-if="scope.row.smsType == 1" type="success">验证码</el-tag>
+            <el-tag v-else-if="scope.row.smsType == 2" type="primary">通知</el-tag>
+            <span v-else>-</span>
+          </template>
+        </el-table-column>
         <el-table-column label="操作" width="125">
           <template #default="{ row }">
             <el-button type="primary" text @click="openModal(row)">详情</el-button>
@@ -77,7 +93,7 @@
   // 搜索框组件引入
   import { usePagin } from '@e-hit/shared--hooks'
   import recordForm from './components/recordForm.vue'
-  import { diagnosisDictPage, diagnosisDictDelete } from '../../api/textMessage'
+  import { findMessageLogPage, removeMessageLogById } from '../../api/textMessage'
 
   const formDataRef = ref<FormInstance>() //查询表单实例
   let state: any = reactive({
@@ -130,7 +146,7 @@
     {
       subassembly: 'elInput',
       label: '手机号',
-      prop: 'phone',
+      prop: 'phoneNumber',
       subOptions: {
         placeholder: '请输入手机号',
         clearable: true,
@@ -140,18 +156,23 @@
     {
       subassembly: 'VSelect',
       label: '短信渠道',
-      prop: 'type',
+      prop: 'smsChannel',
       subOptions: {
         placeholder: '请选择短信渠道',
         clearable: true,
         style: 'width:180px',
-        options: [],
+        options: [
+          { label: '阿里云', value: '1' },
+          { label: '腾讯云', value: '2' },
+          { label: '容联云', value: '3' },
+          { label: '七牛', value: '4' },
+        ],
       },
     },
     {
       subassembly: 'elInput',
       label: '模板编号',
-      prop: 'code',
+      prop: 'templateCode',
       subOptions: {
         placeholder: '请输入模板编号',
         clearable: true,
@@ -161,33 +182,34 @@
     {
       subassembly: 'VSelect',
       label: '发送状态',
-      prop: 'status',
+      prop: 'sendStatus',
       subOptions: {
         placeholder: '请选择发送状态',
         clearable: true,
         style: 'width:180px',
         options: [
-          { label: '开启', value: '1' },
-          { label: '关闭', value: '0' },
+          { label: '失败', value: '1' },
+          { label: '成功', value: '0' },
         ],
       },
     },
     {
       subassembly: 'elDatePicker',
       label: '发送时间',
-      prop: 'time',
+      prop: 'sendTime',
       subOptions: {
-        style: 'width:306px',
-        type: 'datetimerange',
+        placeholder: '请选择发送时间',
+        style: 'width:200px',
+        type: 'datetime',
         format: 'YYYY-MM-DD HH:mm:ss',
         'value-format': 'YYYY-MM-DD HH:mm:ss',
         shortcuts: shortcuts,
-        'range-separator': '至',
-        'start-placeholder': '开始时间',
-        'end-placeholder': '截止时间',
+        // 'range-separator': '至',
+        // 'start-placeholder': '开始时间',
+        // 'end-placeholder': '截止时间',
         event: {
           change: (val: Array<string>) => {
-            console.log(val, 'datatatat')
+            // console.log(val, 'datatatat')
             // dataSet.historyFormInfo.sendTimeStart = val[0] || ''
             // dataSet.historyFormInfo.sendTimeEnd = val[1] || ''
             // console.log(dataSet.historyFormInfo, 'datatatat')
@@ -198,45 +220,36 @@
     {
       subassembly: 'VSelect',
       label: '接收状态',
-      prop: 'status',
+      prop: 'receiveStatus',
       subOptions: {
         placeholder: '请选择接收状态',
         clearable: true,
         style: 'width:180px',
         options: [
-          { label: '开启', value: '1' },
-          { label: '关闭', value: '0' },
+          { label: '未送达', value: '1' },
+          { label: '已接收', value: '0' },
         ],
       },
     },
     {
-      subassembly: 'elDatePicker',
-      label: '接收时间',
-      prop: 'time',
+      subassembly: 'VSelect',
+      label: '短信类型',
+      prop: 'smsType',
       subOptions: {
-        style: 'width:306px',
-        type: 'datetimerange',
-        format: 'YYYY-MM-DD HH:mm:ss',
-        'value-format': 'YYYY-MM-DD HH:mm:ss',
-        shortcuts: shortcuts,
-        'range-separator': '至',
-        'start-placeholder': '开始时间',
-        'end-placeholder': '截止时间',
-        event: {
-          change: (val: Array<string>) => {
-            console.log(val, 'datatatat')
-            // dataSet.historyFormInfo.sendTimeStart = val[0] || ''
-            // dataSet.historyFormInfo.sendTimeEnd = val[1] || ''
-            // console.log(dataSet.historyFormInfo, 'datatatat')
-          },
-        },
+        placeholder: '请选择接收状态',
+        clearable: true,
+        style: 'width:180px',
+        options: [
+          { label: '验证码', value: '1' },
+          { label: '通知', value: '2' },
+        ],
       },
     },
   ]
 
   function getData(): void {
     state.tableLoading = true
-    diagnosisDictPage({
+    findMessageLogPage({
       ...state.formData,
       pageNum: pageNum.value,
       pageSize: pageSize.value,
@@ -264,8 +277,8 @@
     ElMessageBox.confirm(`确定删除？`, '提示', {
       type: 'warning',
     }).then((): void => {
-      diagnosisDictDelete({
-        ids: [row.id],
+      removeMessageLogById({
+        id: row.id,
       }).then((res: any): void => {
         let data = res.data
         if (data) {

@@ -13,27 +13,32 @@
     </template>
     <el-form :model="state.formData" ref="formDataRef" :rules="rules" label-width="120" class="formData">
       <el-row>
-        <el-form-item label="模板名称" prop="name">
-          <el-input v-model="state.formData.name" placeholder="请输入名称" />
+        <el-form-item label="模板名称" prop="templateName">
+          <el-input v-model="state.formData.templateName" placeholder="请输入名称" />
         </el-form-item>
-        <el-form-item label="模板编码" prop="code">
-          <el-input v-model="state.formData.code" placeholder="请输入编码" />
+        <el-form-item label="模板内容" prop="templateContent">
+          <el-input type="textarea" v-model="state.formData.templateContent" placeholder="请输入内容" />
         </el-form-item>
-        <el-form-item label="模板内容" prop="content">
-          <el-input type="textarea" v-model="state.formData.content" placeholder="请输入内容" />
+        <el-form-item label="默认模板" prop="isDefault">
+          <el-switch
+            v-model="state.formData.isDefault"
+            :active-value="true"
+            :inactive-value="false"
+            style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949"
+          />
         </el-form-item>
-        <el-form-item label="短信类型" prop="type">
-          <el-select v-model="state.formData.type" placeholder="请选择短信类型">
-            <el-option label="验证码" value="1" />
-            <el-option label="通知" value="2" />
+        <el-form-item label="短信类型" prop="smsType">
+          <el-select v-model="state.formData.smsType" placeholder="请选择短信类型">
+            <el-option label="验证码" :value="1" />
+            <el-option label="通知" :value="2" />
           </el-select>
         </el-form-item>
-        <el-form-item label="短信API模板编号" prop="count">
-          <el-input v-model="state.formData.count" placeholder="请输入API模板编号" />
+        <el-form-item label="短信API模板编号" prop="apiTemplateId">
+          <el-input v-model="state.formData.apiTemplateId" placeholder="请输入API模板编号" />
         </el-form-item>
-        <el-form-item label="短信渠道" prop="type">
-          <el-select v-model="state.formData.type" placeholder="请选择短信渠道">
-            <el-option v-for="item in state.messageList" :key="item.id" :label="item.label" :value="item.value" />
+        <el-form-item label="短信渠道" prop="channelId">
+          <el-select v-model="state.formData.channelId" placeholder="请选择短信渠道">
+            <el-option v-for="item in state.messageList" :key="item.id" :label="item.name" :value="item.id" />
           </el-select>
         </el-form-item>
         <el-form-item label="启用状态" prop="status">
@@ -57,11 +62,11 @@
 </template>
 
 <script setup lang="ts">
-  import { reactive, computed, ref, onMounted } from 'vue'
+  import { reactive, getCurrentInstance, computed, ref, onMounted } from 'vue'
   import { ElMessage } from 'element-plus'
-  import { diagnosisDictSave } from '../../../api/textMessage'
+  import { findMessageChannelList, saveOrUpdateMessageTemplate } from '../../../api/textMessage'
   import { deepAssignObj } from '@e-hit/shared--utils'
-
+  import { func } from '@e-hit/shared--utils'
   const props: any = defineProps({
     modelValue: {
       type: Boolean,
@@ -79,13 +84,15 @@
     patientId: '',
     messageList: [], //调接口
     formData: {
-      code: '',
-      name: '',
-      count: '',
-      password: '',
-      callbackUrl: '',
+      templateContent: '',
+      templateName: '',
+      isDefault: false,
+      smsType: null,
+      apiTemplateId: '',
+      channelId: '',
       status: 1,
       remark: '',
+      createBy: func.GET_LOGON()['USER.ID'],
     },
   })
 
@@ -114,7 +121,7 @@
     await formEl.validate((valid: Boolean): void => {
       if (valid) {
         state.loading = true
-        diagnosisDictSave({
+        saveOrUpdateMessageTemplate({
           ...state.formData,
           id: props.rowData?.id,
         })
@@ -136,7 +143,20 @@
   onMounted((): void => {
     //编辑赋值
     if (props.rowData) deepAssignObj(state.formData, props.rowData)
-    console.log(state.formData)
+    findMessageChannelList({
+      // ...state.formData,
+      // pageNum: pageNum.value,
+      // pageSize: pageSize.value,
+    })
+      .then((res: any): void => {
+        let data = res.data
+        if (data) {
+          state.messageList = data
+        }
+      })
+      .finally((): void => {
+        state.tableLoading = false
+      })
   })
 </script>
 
