@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-09 11:19:41
+ * @LastEditTime: 2025-05-13 14:58:33
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\draw\DrawBody.ts
  * @Description: 绘制信息
  */
@@ -101,7 +101,7 @@ export class DrawBody {
       } else {
         // 如果当前行不是表格，检查是否需要换页
         if (pageFeedHeight > renderHeight + rowHeight) {
-          if (rowList[index].elementList[0].type == ElementType.PAGE_BREAK) {
+          if (rowList[index]?.elementList[0]?.type == ElementType.PAGE_BREAK) {
             renderHeight = pageFeedHeight
           } else {
             renderHeight += rowHeight // 累加当前行高度到绘制高度

@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-09 11:28:48
+ * @LastEditTime: 2025-05-13 14:57:12
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -169,7 +169,8 @@ export class Draw {
    * 计算对齐方式后的差值
    */
   public componentElmentDiffNum(rowList: any, item: IElement): number {
-    let diffNum: number = rowList.surplusWidth / (rowList.elementList.length - 2),
+    let diffNum: number =
+        !!rowList.surplusWidth && rowList.surplusWidth > 0 ? rowList.surplusWidth / (rowList.elementList.length - 2) : 0,
       itemAddWidth: number = diffNum
     if (item.value == WRAP) {
       itemAddWidth -= diffNum

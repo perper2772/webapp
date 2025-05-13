@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-08 11:10:16
+ * @LastEditTime: 2025-05-13 14:50:13
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -255,7 +255,9 @@ export class ComputeRowList {
             recordComputedSomeMaxWdthControlId == element.controlId &&
             !!element.value &&
             element.value != CONTROL_SYMBOL.CONTROL_TYPE_1[1] &&
-            (recordControlMaxWidthFullWidth >= element.maxWidth! || curRow.width! + curElementWidth > innerWidth)
+            (recordControlMaxWidthFullWidth >= element.maxWidth! ||
+              innerWidth - curRow.width! - curElementWidth <= element.metrics?.width! ||
+              curRow.width! + curElementWidth > innerWidth)
           ) {
             element.metrics!.isZeroWidth = true
             curElementWidth = 0
@@ -276,12 +278,10 @@ export class ComputeRowList {
 
         // 计算一行的内容
         if (
-          ((isTmpldivideline && curRowLastElement) ||
-            isSplitMark ||
-            curRow.width! + curElementWidth > innerWidth ||
-            (!!nextElementIsSubOrSuper && curRow.width! + curElementWidth + nextElementMeasureText.width! > innerWidth)) &&
-          element.value != CONTROL_SYMBOL.CONTROL_TYPE_1[1] &&
-          element.value != CONTROL_SYMBOL.CONTROL_TYPE_2[1]
+          (isTmpldivideline && curRowLastElement) ||
+          isSplitMark ||
+          curRow.width! + curElementWidth > innerWidth ||
+          (!!nextElementIsSubOrSuper && curRow.width! + curElementWidth + nextElementMeasureText.width! > innerWidth)
         ) {
           if (
             (element.metrics!.width && element.value === CONTROL_SYMBOL.CONTROL_TYPE_1[1]) ||
