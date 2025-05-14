@@ -4,9 +4,20 @@ type ExprNode =
   | { type: 'task'; label: string; nodeId: string }
   | { type: 'then'; from: ExprNode; to: ExprNode }
   | { type: 'and'; nodes: ExprNode[] }
+  | { type: string; id: string }
 
 export function useLiteflowExpression(graph: Graph) {
   const generateExpression = () => {
+    // TODO
+    const graphJson = graph.toJSON()
+
+    console.log(`output->graphJson`, graphJson)
+    graphJson.cells.forEach((cell) => {
+      console.log(`output->cell`, cell.shape, cell)
+    })
+  }
+
+  const generateExpression1 = () => {
     const nodes = graph.getNodes()
     const edges = graph.getEdges()
 
@@ -24,8 +35,7 @@ export function useLiteflowExpression(graph: Graph) {
 
     nodes.forEach((node) => {
       const id = node.id
-      const label = node.attr('label/text') || id
-      nodeMap[id] = label
+      nodeMap[id] = node
     })
 
     const startNodes = nodes.filter((n) => !inDegreeMap[n.id]).map((n) => n.id)
@@ -35,10 +45,10 @@ export function useLiteflowExpression(graph: Graph) {
       if (visited.has(nodeId)) return null
       visited.add(nodeId)
 
-      const label = nodeMap[nodeId] || nodeId
+      const nodeIds = nodeMap[nodeId] || nodeId
       const current: ExprNode = {
         type: 'task',
-        label,
+        id: nodeIds,
         nodeId,
       }
 
@@ -56,6 +66,7 @@ export function useLiteflowExpression(graph: Graph) {
       }
     }
 
+    console.log(`output->nodeMap`, nodeMap)
     const rootExprs = startNodes.map(dfs).filter(Boolean) as ExprNode[]
 
     const fullAST: ExprNode = rootExprs.length === 1 ? rootExprs[0] : { type: 'and', nodes: rootExprs }
@@ -64,7 +75,7 @@ export function useLiteflowExpression(graph: Graph) {
       console.log('node', node)
       switch (node.type) {
         case 'task':
-          return node.label
+          return node.id
         case 'then':
           return `${stringify(node.from)} THEN ${stringify(node.to)}`
         case 'and':

@@ -403,17 +403,6 @@ export interface Properties {
   [key: string]: any
 }
 
-export interface INodeData {
-  model: ELNode
-  toolbar?: {
-    prepend?: boolean
-    append?: boolean
-    delete?: boolean
-    replace?: boolean
-    collapse?: boolean
-  }
-}
-
 function propertyToString(propertyValue: any): string {
   if (typeof propertyValue === 'string') {
     return `"${propertyValue}"`
