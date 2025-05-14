@@ -10,6 +10,7 @@ import { CanvasEvent } from '../CanvasEvent'
 import { conceal } from '../../../core/module/popup'
 import { eventModal } from '../../../components/events/common'
 import { IElement } from '../../../interface/IElementList'
+import { SHOW_KEY_VAL } from '../../../dataset/constant/Common'
 
 /**
  * 处理点击事件
@@ -28,13 +29,19 @@ export function click(evt: MouseEvent, host: CanvasEvent) {
   const editor = host.getEditor()
   const cursorRecordData = editor.getCursorRecordData()
   const currentEl: IElement | undefined = cursorRecordData.currentElement
-
+  const sourceType: string = currentEl?.eventAttr || currentEl?.type || ''
   // 如果当前元素存在事件属性，则处理事件
-  if (currentEl?.eventAttr) {
-    eventModal(currentEl.eventAttr, {}).then((res: { name: string }) => {
-      if (currentEl.code && res.name) {
-        editor.getInsertNewData().replaceELData(currentEl.code, res.name)
-      }
-    })
-  }
+  eventModal(sourceType, {}).then((res: { name: string; value: string } | string) => {
+    let str: string = ''
+    if (typeof res === 'object') {
+      if (currentEl?.showKeyVal == SHOW_KEY_VAL.valKey) str = res.name
+      if (currentEl?.showKeyVal == SHOW_KEY_VAL.codeKey) str = res.value
+    } else {
+      str = res
+    }
+
+    if (currentEl?.code) {
+      editor.getInsertNewData().replaceELData(currentEl.code, str)
+    }
+  })
 }
