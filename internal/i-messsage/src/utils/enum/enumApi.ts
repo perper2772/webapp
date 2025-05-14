@@ -34,6 +34,12 @@ export const PushStatus = {
   YTS: { label: '已推送', value: 1 },
 }
 
+// 业务消息处理状态
+export const ProcessState = {
+  WCL: { label: '未处理', value: 0 },
+  YCL: { label: '已处理', value: 1 },
+}
+
 export function getEnumName(nameCodeEnum: any, valueEnum: string | number, getKey: boolean = false) {
   if (nameCodeEnum && valueEnum !== undefined) {
     let enumKey = null
