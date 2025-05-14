@@ -64,7 +64,7 @@
             v-model="form.tipShow"
           />
         </el-form-item>
-        <el-form-item label="提示时间" prop="tipTime">
+        <el-form-item label="提示时间" prop="tipTime" v-if="form.tipShow">
           <el-input v-model="form.tipTime" placeholder="请输入提示时间" />
         </el-form-item>
         <el-form-item label="状态" prop="status">

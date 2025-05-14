@@ -63,7 +63,9 @@
         <el-table-column label="模板内容" prop="messageTemplateContent" />
         <el-table-column label="状态" prop="status">
           <template v-slot="scope">
-            {{ getEnumName(EffectiveState, scope.row.status) }}
+            <el-tag :type="scope.row.status == 1 ? 'success' : 'info'">{{
+              getEnumName(EffectiveState, scope.row.status)
+            }}</el-tag>
           </template>
         </el-table-column>
         <el-table-column label="跳转地址" prop="linkAddress" />
@@ -74,7 +76,9 @@
         </el-table-column>
         <el-table-column label="提示显示" prop="tipShow">
           <template v-slot="scope">
-            {{ getEnumName(EffectiveState, scope.row.tipShow) }}
+            <el-tag :type="scope.row.tipShow == 1 ? 'success' : 'info'">{{
+              getEnumName(EffectiveState, scope.row.tipShow)
+            }}</el-tag>
           </template>
         </el-table-column>
         <el-table-column label="提示时间" prop="tipTime" />

@@ -6,9 +6,6 @@
   <v-main>
     <template #header>
       <el-form :model="state.formData" ref="formDataRef" inline class="formData">
-        <el-form-item label="通知编码" prop="notificationCode">
-          <el-input v-model="state.formData.notificationCode" placeholder="请输入通知编码" />
-        </el-form-item>
         <el-form-item label="通知标题" prop="title">
           <el-input v-model="state.formData.title" placeholder="请输入通知标题" />
         </el-form-item>
@@ -37,7 +34,6 @@
     <template #default>
       <el-table :data="state.tableData" stripe border highlight-current-row v-loading="state.tableLoading">
         <el-table-column label="序号" type="index" align="center" width="55" />
-        <el-table-column label="通知编码" prop="notificationCode" />
         <el-table-column label="通知标题" prop="title" />
         <el-table-column label="通知类型" prop="type">
           <template v-slot="scope">
@@ -47,14 +43,18 @@
         <el-table-column label="通知内容" prop="content" />
         <el-table-column label="状态" prop="status">
           <template v-slot="scope">
-            {{ getEnumName(EffectiveState, scope.row.status) }}
+            <el-tag :type="scope.row.status == 1 ? 'success' : 'info'">{{
+              getEnumName(EffectiveState, scope.row.status)
+            }}</el-tag>
           </template>
         </el-table-column>
         <el-table-column label="创建人" prop="createByName" />
         <el-table-column label="创建时间" prop="createTime" />
         <el-table-column label="推送状态" prop="pushStatus">
           <template v-slot="scope">
-            {{ getEnumName(PushStatus, scope.row.pushStatus) }}
+            <el-tag :type="scope.row.pushStatus == 1 ? 'success' : 'info'">{{
+              getEnumName(PushStatus, scope.row.pushStatus)
+            }}</el-tag>
           </template>
         </el-table-column>
         <el-table-column label="操作" width="175">
@@ -95,11 +95,7 @@
   import FormModal from './FormModal.vue'
   import { findSystemNotificationPage, removeSystemNotificationById } from '../../api/inManage'
   import { NotificationType, EffectiveState, PushStatus, getEnumName } from '../../utils/enum/enumApi.ts'
-  import WebSocketClient from '../../utils/WebSocketClient.ts'
-  // 自动根据当前页面协议生成完整 WebSocket URL
-  // const url: any = 'http://192.168.10.103:8083/pro/kzkj/hos'
-  // const ws = new WebSocketClient(url, func.GET_LOGON()['EMP.ID'])
-  // ws.connect()
+  import { NotificationQueue, UseNotificationStore, WebSocketClient } from '@e-hit/internal--i-messsage'
   const formDataRef = ref<FormInstance>() //查询表单实例
   let state: any = reactive({
     tableData: [],
@@ -107,7 +103,6 @@
     formModal: false,
     rowData: null,
     formData: {
-      notificationCode: '',
       title: '',
       type: '',
       businessType: '',
@@ -170,10 +165,26 @@
     formDataRef.value!.resetFields()
     onQuery()
   }
+  const initWebSocket = () => {
+    const wsClient = new WebSocketClient()
+    wsClient.setNotificationHandler((title, content, duration, link, messageType) => {
+      UseNotificationStore().addNotification({
+        title,
+        content,
+        duration,
+        link,
+        messageType: 'SYSTEM',
+        key: `${messageType}-${content}`,
+      })
+    })
 
+    wsClient.connect()
+  }
   onMounted((): void => {
     //初始化请求
     onQuery()
+    // 初始化websocket
+    // initWebSocket()
   })
 </script>
 
