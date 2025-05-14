@@ -219,7 +219,6 @@ export class DrawTextControl {
       ctx.fillStyle = '#aeaeae'
       ctx.fillText('↵', renderWidth, renderHeight)
     } else {
-      console.log(4444444444)
       // 判断是否显示描述值
       //{[处理
       if (item.value === CONTROL_SYMBOL.CONTROL_TYPE_1[0] || item.value === CONTROL_SYMBOL.CONTROL_TYPE_2[0]) {

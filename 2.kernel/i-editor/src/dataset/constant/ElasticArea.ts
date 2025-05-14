@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-10 11:16:16
  * @LastEditors: actor
- * @LastEditTime: 2025-05-12 16:26:09
+ * @LastEditTime: 2025-05-14 16:49:13
  * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\constant\ElasticArea.ts
  * @Description: 弹窗内容区默认数据
  */
@@ -10,7 +10,7 @@ import { IOptionsType, IdateInput, ISignature, IMetadata } from '../../interface
 import { IElement, ITableCell } from '../../interface/IElementList'
 import { ElementType, BorderType } from '../../dataset/enum/ElementType'
 import { ActionType } from '../enum/EventType'
-import { CONTROL_TYPE } from './Common'
+import { CONTROL_TYPE, SHOW_KEY_VAL } from './Common'
 
 import { reactive } from 'vue'
 //文本框初始化数据,
@@ -35,6 +35,7 @@ const textInput: IElement = {
   type: ElementType.INPUT,
   controlId: '',
   eventAttr: '',
+  showKeyVal: SHOW_KEY_VAL.valKey,
 }
 //下拉框初始化数据
 const textdropDownBox: IElement = {

@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-13 15:40:25
  * @LastEditors: actor
- * @LastEditTime: 2025-05-12 16:34:33
+ * @LastEditTime: 2025-05-14 16:48:09
  * @FilePath: \wos-web\2.kernel\i-editor\src\components\broadside\Broadside.vue
  * @Description: 侧边编辑栏
 -->
@@ -46,11 +46,26 @@
         </el-radio-group>
       </el-form-item>
       <template v-if="isSmallControlType">
+        <p class="dotted_line" v-if="props.sideConfig.data.eventAttr != undefined"></p>
         <el-form-item label="事件属性" v-if="props.sideConfig.data.eventAttr != undefined">
           <el-select v-model="props.sideConfig.data.eventAttr">
             <el-option v-for="item in eventOptions" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
+        <el-form-item
+          label="显示内容"
+          v-if="props.sideConfig.data.showKeyVal !== undefined && props.sideConfig.data.eventAttr != undefined"
+        >
+          <el-radio-group v-model="props.sideConfig.data.showKeyVal">
+            <el-radio :value="SHOW_KEY_VAL.valKey">{{ SHOW_KEY_VAL.valKey }}</el-radio>
+            <el-radio :value="SHOW_KEY_VAL.codeKey">{{ SHOW_KEY_VAL.codeKey }}</el-radio>
+          </el-radio-group>
+          <p class="hintInfo fs-px-13 mt-3 mb-3">规则如下:</p>
+          <p class="hintInfo fs-px-13 mt-3 mb-3">编码：ew23e; 值域/名称：“张三”</p>
+          <p class="hintInfo fs-px-13 mt-3 mb-3">✔值域/名称， 文书显示内容: 张三</p>
+          <p class="hintInfo fs-px-13 mt-3 mb-3">✔编码， 文书显示内容: ew23e</p>
+        </el-form-item>
+        <p class="dotted_line" v-if="props.sideConfig.data.eventAttr != undefined"></p>
         <!-- <el-form-item label="默认值" v-if="props.sideConfig.data.defaultValue !== undefined">
           <el-input v-model="props.sideConfig.data.defaultValue" clearable />
         </el-form-item>-->
@@ -209,9 +224,10 @@
   } from '../../dataset/constant/ElasticArea' // 引入默认数据
   import { IOptionsType, IsideConfigForm } from '../../interface/IPopupData'
   import { ElementType, editHandleType } from '../../dataset/enum/ElementType'
-  import { CONTROL_TYPE } from '../../dataset/constant/Common'
+  import { CONTROL_TYPE, SHOW_KEY_VAL } from '../../dataset/constant/Common'
   import { sideConfirmUp } from '../../core/module/popup'
   import { eventOptions } from '../events/common.ts'
+  import { valueEquals } from 'element-plus'
   const DropDownBox = defineAsyncComponent(() => import('../popUpBox/DropDownBox.vue'))
   const props = defineProps({
     sideConfig: {
@@ -360,11 +376,18 @@
 
   .tetleStyle {
     line-height: 30px;
-    border-bottom: 1px solid #eee;
-    margin-bottom: 4px;
+    border-bottom: 1px solid #cbcbcb;
+    margin-bottom: 5px;
   }
   .hintInfo {
     color: #8a8c91;
     line-height: 1.2em;
+    width: 100%;
+  }
+  .dotted_line {
+    width: 100%;
+    height: 1px;
+    border-bottom: 1px dashed #cbcbcb;
+    margin-bottom: 15px;
   }
 </style>
