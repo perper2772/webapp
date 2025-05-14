@@ -109,103 +109,6 @@ export class DrawTextControl {
       // )
       // ctx.restore()
     }
-    // 渲染文字
-    if (isControlSymbol) {
-      item.style = this.editor.getFontStr({ ...item, bold: true })
-    }
-    ctx.font = item.style
-
-    ctx.fillStyle = isControlSymbol ? controlColor : item.color || defaultFontColor
-    ctx.textBaseline = 'bottom'
-    // 判断当前的文本信息是上标还是小标
-    // 如果是上标或下标，位置以前一个文本信息的高度来控制位置， 如果前一个文本不存在，则以下一个文本信息为准
-    if (item.sub || item.super) {
-      let j: number = index + (index > 0 ? -1 : 1),
-        prevValue: any = rowList.elementList[j]
-      // 下标
-      if (item.sub) {
-        ctx.fillText(item.value, renderWidth, renderHeight + prevValue.metrics.height / 2)
-      }
-      // 上标
-      if (item.super) {
-        ctx.fillText(item.value, renderWidth, renderHeight - prevValue.metrics.height / 2)
-      }
-    } else if (item.value == WRAP) {
-      ctx.font = '16px SimSun'
-      ctx.fillStyle = '#aeaeae'
-      ctx.fillText('↵', renderWidth, renderHeight)
-    } else {
-      // 判断是否显示描述值
-      //{[处理
-      if (item.value === CONTROL_SYMBOL.CONTROL_TYPE_1[0] || item.value === CONTROL_SYMBOL.CONTROL_TYPE_2[0]) {
-        let condition = item!.metrics!.width! != item!.metrics!.defaultWidth!
-        if (condition) {
-          //占位字符
-          let defaultValue: string = !!item.defaultValue ? item.defaultValue! : item.placeholder!
-          //获取占位字符的度量信息
-          let newItem: any = {},
-            surplusWidth = rowList.surplusWidth // 剩余宽度
-          //渲染{[
-          ctx.fillText(item.value, renderWidth, renderHeight)
-          renderWidth += item.metrics.width
-          //innerWidth 画布宽度，如果当前绘制的宽度大于画布宽度，则不绘制
-          // 绘制占位符
-          for (let row of defaultValue) {
-            // 判断是否超出画布
-            newItem = { ...item, value: row }
-            newItem.bold = true
-            let measureTexts = this.editor.getComputeElment().render(newItem)
-            ctx.font = this.editor.getFontStr({ ...item, bold: false })
-            if (surplusWidth > measureTexts!.metrics!.width!) {
-              ctx.fillStyle = controlBackGroundColor
-              ctx.fillRect(renderWidth, renderHeight - rowList.height, measureTexts.metrics!.width, rowList.height)
-              ctx.fillStyle = controlDescriptorColor
-              ctx.fillText(newItem.value, renderWidth, renderHeight)
-              renderWidth += measureTexts.metrics!.width
-              surplusWidth -= measureTexts!.metrics!.width!
-            } else {
-              break
-            }
-          }
-        } else {
-          ctx.fillText(item.value, renderWidth, renderHeight)
-        }
-        //}]处理
-      } else if (item.value === CONTROL_SYMBOL.CONTROL_TYPE_1[1] || item.value === CONTROL_SYMBOL.CONTROL_TYPE_2[1]) {
-        let condition = item!.metrics!.width! != item!.metrics!.defaultWidth!
-        if (condition) {
-          //默认值或者描述值
-          let defaultValue: string = !!item.defaultValue ? item.defaultValue! : item.placeholder!
-          //默认值组装
-          let newItem: any = {}
-          let grandTotal: number = 0
-          // renderWidth 绘画起点、从默认开始绘画 增加 本数据的宽度，绘画位置转换为末尾
-          renderWidth = renderWidth + item.metrics.width - item.metrics.defaultWidth
-          ctx.fillText(item.value, renderWidth, renderHeight)
-          grandTotal += item.metrics.defaultWidth
-          ctx.font = this.editor.getFontStr({ ...item, bold: false })
-          ctx.fillStyle = controlDescriptorColor
-          // 如在下一行倒序绘制占位符，
-          for (let i = defaultValue.length - 1; i >= 0; i--) {
-            // 判断是否超出边界，从后面开始绘制，前面放不下，则不绘制
-            newItem = { ...item, value: defaultValue[i] }
-            newItem.bold = true
-            let measureTexts = this.editor.getComputeElment().render(newItem)
-            renderWidth -= measureTexts.metrics!.width!
-            grandTotal += measureTexts.metrics!.width!
-            if (grandTotal <= item.metrics.width) {
-              ctx.fillText(newItem.value, renderWidth, renderHeight)
-            } else {
-              break
-            }
-          }
-        } else {
-          ctx.fillText(item.value, renderWidth, renderHeight)
-        }
-      } else {
-        ctx.fillText(item.value, renderWidth, renderHeight)
-      }
-    }
 
     // 渲染下划线 或者 渲染删除线
     if (item.underLine || item.lineThrough) {
@@ -289,6 +192,106 @@ export class DrawTextControl {
       ctx.translate(-0.5, -0.5)
       ctx.stroke()
     }
+
+    // 渲染文字
+    if (isControlSymbol) {
+      item.style = this.editor.getFontStr({ ...item, bold: true })
+    }
+    ctx.font = item.style
+
+    ctx.fillStyle = isControlSymbol ? controlColor : item.color || defaultFontColor
+    ctx.textBaseline = 'bottom'
+    // 判断当前的文本信息是上标还是小标
+    // 如果是上标或下标，位置以前一个文本信息的高度来控制位置， 如果前一个文本不存在，则以下一个文本信息为准
+    if (item.sub || item.super) {
+      let j: number = index + (index > 0 ? -1 : 1),
+        prevValue: any = rowList.elementList[j]
+      // 下标
+      if (item.sub) {
+        ctx.fillText(item.value, renderWidth, renderHeight + prevValue.metrics.height / 2)
+      }
+      // 上标
+      if (item.super) {
+        ctx.fillText(item.value, renderWidth, renderHeight - prevValue.metrics.height / 2)
+      }
+    } else if (item.value == WRAP) {
+      ctx.font = '16px SimSun'
+      ctx.fillStyle = '#aeaeae'
+      ctx.fillText('↵', renderWidth, renderHeight)
+    } else {
+      console.log(4444444444)
+      // 判断是否显示描述值
+      //{[处理
+      if (item.value === CONTROL_SYMBOL.CONTROL_TYPE_1[0] || item.value === CONTROL_SYMBOL.CONTROL_TYPE_2[0]) {
+        let condition = item!.metrics!.width! != item!.metrics!.defaultWidth!
+        if (condition) {
+          //占位字符
+          let defaultValue: string = !!item.defaultValue ? item.defaultValue! : item.placeholder!
+          //获取占位字符的度量信息
+          let newItem: any = {},
+            surplusWidth = rowList.surplusWidth // 剩余宽度
+          //渲染{[
+          ctx.fillText(item.value, renderWidth, renderHeight)
+          renderWidth += item.metrics.width
+          //innerWidth 画布宽度，如果当前绘制的宽度大于画布宽度，则不绘制
+          // 绘制占位符
+          for (let row of defaultValue) {
+            // 判断是否超出画布
+            newItem = { ...item, value: row }
+            newItem.bold = true
+            let measureTexts = this.editor.getComputeElment().render(newItem)
+            ctx.font = this.editor.getFontStr({ ...item, bold: false })
+            if (surplusWidth > measureTexts!.metrics!.width!) {
+              ctx.fillStyle = controlBackGroundColor
+              ctx.fillRect(renderWidth, renderHeight - rowList.height, measureTexts.metrics!.width, rowList.height)
+              ctx.fillStyle = controlDescriptorColor
+              ctx.fillText(newItem.value, renderWidth, renderHeight)
+              renderWidth += measureTexts.metrics!.width
+              surplusWidth -= measureTexts!.metrics!.width!
+            } else {
+              break
+            }
+          }
+        } else {
+          ctx.fillText(item.value, renderWidth, renderHeight)
+        }
+        //}]处理
+      } else if (item.value === CONTROL_SYMBOL.CONTROL_TYPE_1[1] || item.value === CONTROL_SYMBOL.CONTROL_TYPE_2[1]) {
+        let condition = item!.metrics!.width! != item!.metrics!.defaultWidth!
+        if (condition) {
+          //默认值或者描述值
+          let defaultValue: string = !!item.defaultValue ? item.defaultValue! : item.placeholder!
+          //默认值组装
+          let newItem: any = {}
+          let grandTotal: number = 0
+          // renderWidth 绘画起点、从默认开始绘画 增加 本数据的宽度，绘画位置转换为末尾
+          renderWidth = renderWidth + item.metrics.width - item.metrics.defaultWidth
+          ctx.fillText(item.value, renderWidth, renderHeight)
+          grandTotal += item.metrics.defaultWidth
+          ctx.font = this.editor.getFontStr({ ...item, bold: false })
+          ctx.fillStyle = controlDescriptorColor
+          // 如在下一行倒序绘制占位符，
+          for (let i = defaultValue.length - 1; i >= 0; i--) {
+            // 判断是否超出边界，从后面开始绘制，前面放不下，则不绘制
+            newItem = { ...item, value: defaultValue[i] }
+            newItem.bold = true
+            let measureTexts = this.editor.getComputeElment().render(newItem)
+            renderWidth -= measureTexts.metrics!.width!
+            grandTotal += measureTexts.metrics!.width!
+            if (grandTotal <= item.metrics.width) {
+              ctx.fillText(newItem.value, renderWidth, renderHeight)
+            } else {
+              break
+            }
+          }
+        } else {
+          ctx.fillText(item.value, renderWidth, renderHeight)
+        }
+      } else {
+        ctx.fillText(item.value, renderWidth, renderHeight)
+      }
+    }
+
     ctx.restore()
     return lineSkew
   }
