@@ -25,21 +25,35 @@ import { SHOW_KEY_VAL } from '../../../dataset/constant/Common'
  * 2. 当点击文字时，光标位置显示在文字上。
  */
 // 点击事件
-export function click(evt: MouseEvent, host: CanvasEvent) {
+export function click(evt: MouseEvent, host: CanvasEvent): void {
+  // 获取编辑器实例
   const editor = host.getEditor()
+
+  // 获取当前光标记录数据
   const cursorRecordData = editor.getCursorRecordData()
+
+  // 当前元素
   const currentEl: IElement | undefined = cursorRecordData.currentElement
+
+  // 获取当前元素的事件属性或类型
   const sourceType: string = currentEl?.eventAttr || currentEl?.type || ''
+
   // 如果当前元素存在事件属性，则处理事件
   eventModal(sourceType, {}).then((res: { name: string; value: string } | string) => {
     let str: string = ''
+
+    // 根据返回结果类型处理字符串
     if (typeof res === 'object') {
-      if (currentEl?.showKeyVal == SHOW_KEY_VAL.valKey) str = res.name
-      if (currentEl?.showKeyVal == SHOW_KEY_VAL.codeKey) str = res.value
+      if (currentEl?.showKeyVal === SHOW_KEY_VAL.valKey) {
+        str = res.name // 使用名称
+      } else if (currentEl?.showKeyVal === SHOW_KEY_VAL.codeKey) {
+        str = res.value // 使用值
+      }
     } else {
-      str = res
+      str = res // 如果是字符串，直接赋值
     }
 
+    // 如果当前元素存在代码属性，则替换元素数据
     if (currentEl?.code) {
       editor.getInsertNewData().replaceELData(currentEl.code, str)
     }
