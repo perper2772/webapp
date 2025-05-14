@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-13 15:40:25
  * @LastEditors: actor
- * @LastEditTime: 2025-05-14 16:48:09
+ * @LastEditTime: 2025-05-14 18:37:18
  * @FilePath: \wos-web\2.kernel\i-editor\src\components\broadside\Broadside.vue
  * @Description: 侧边编辑栏
 -->
@@ -27,8 +27,11 @@
           :props="{ label: 'name', value: 'identifier', children: 'children' }"
         />
       </el-form-item>
-      <el-form-item label="关联标识" v-if="props.sideConfig.data.code !== undefined">
+      <el-form-item label="自定义标识" v-if="props.sideConfig.data.code !== undefined">
         <el-input @change="inputCodeChange" :disabled="state.special.code != ''" v-model="props.sideConfig.data.code" clearable />
+      </el-form-item>
+      <el-form-item label="关联标识" v-if="props.sideConfig.data.relevancyCode !== undefined">
+        <el-input v-model="props.sideConfig.data.relevancyCode" clearable />
       </el-form-item>
       <el-form-item label="描述值" v-if="props.sideConfig.data.placeholder !== undefined">
         <el-input v-model="props.sideConfig.data.placeholder" clearable />
