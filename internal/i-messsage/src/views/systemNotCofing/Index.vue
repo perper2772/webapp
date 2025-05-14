@@ -28,6 +28,7 @@
           <el-button type="primary" @click="onQuery">查询</el-button>
           <el-button @click="onRest">重置</el-button>
           <el-button type="primary" @click="openModal(null)">新增</el-button>
+          <el-button type="primary" @click="business()">业务消息列表</el-button>
         </el-form-item>
       </el-form>
     </template>
@@ -83,6 +84,8 @@
   </v-main>
   <!-- 新增、修改 -->
   <FormModal v-model="state.formModal" @getPage="onQuery" v-if="state.formModal" :rowData="state.rowData" />
+
+  <BusinessMessage v-model="state.busModal" v-if="state.busModal" />
 </template>
 
 <script setup lang="ts">
@@ -93,6 +96,7 @@
   import { usePagin } from '@e-hit/shared--hooks'
   import { func } from '@e-hit/shared--utils'
   import FormModal from './FormModal.vue'
+  import BusinessMessage from '../components/BusinessMessage/Index.vue'
   import { findSystemNotificationPage, removeSystemNotificationById } from '../../api/inManage'
   import { NotificationType, EffectiveState, PushStatus, getEnumName } from '../../utils/enum/enumApi.ts'
   import { NotificationQueue, UseNotificationStore, WebSocketClient } from '@e-hit/internal--i-messsage'
@@ -101,6 +105,7 @@
     tableData: [],
     tableLoading: false,
     formModal: false,
+    busModal: false,
     rowData: null,
     formData: {
       title: '',
@@ -164,6 +169,9 @@
   const onRest = (): void => {
     formDataRef.value!.resetFields()
     onQuery()
+  }
+  const business = (): void => {
+    state.busModal = true
   }
   const initWebSocket = () => {
     const wsClient = new WebSocketClient()

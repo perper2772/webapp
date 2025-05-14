@@ -34,10 +34,10 @@ export const PushStatus = {
   YTS: { label: '已推送', value: 1 },
 }
 
-// 业务消息处理状态
-export const ProcessState = {
-  WCL: { label: '未处理', value: 0 },
-  YCL: { label: '已处理', value: 1 },
+// 业务消息阅读状态
+export const ReadState = {
+  WCL: { label: '未阅读', value: 0 },
+  YCL: { label: '已阅读', value: 1 },
 }
 
 export function getEnumName(nameCodeEnum: any, valueEnum: string | number, getKey: boolean = false) {

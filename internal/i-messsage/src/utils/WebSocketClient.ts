@@ -11,7 +11,6 @@ type NotificationCallback = (
 ) => void
 class WebSocketClient {
   private url: string
-  private protocols: string | string[] | undefined
   private socket: WebSocket | null = null
   private reconnectAttempts = 0 // 重连尝试次数
   private maxReconnectAttempts = 5 // 最大重连尝试次数
@@ -24,12 +23,11 @@ class WebSocketClient {
     const rawBase = url || APP_GLOBAL.CONFIG.WEB_SOCKET_URL
     const parsed = new URL(rawBase)
     const protocol = parsed.protocol === 'https:' ? 'wss://' : 'ws://'
-    return `${protocol}${parsed.host}${parsed.pathname}?userId=${func.GET_LOGON()['EMP.ID']}`
+    return `${protocol}${parsed.host}${parsed.pathname}?userId=${func.GET_LOGON()['EMP.ID']}&orgId=${func.GET_LOGON()['ORG.ID']}`
   }
 
-  constructor(url?: string, protocols?: string | string[]) {
+  constructor(url?: string) {
     this.url = this.parseUrl(url)
-    this.protocols = protocols || func.GET_LOGON()['EMP.ID']
   }
   private notificationCallback: NotificationCallback | null = null
 
