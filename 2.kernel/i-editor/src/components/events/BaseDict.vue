@@ -87,7 +87,7 @@
 
   //处理表格双击事件并回调
   const rowDblclick = (row: any) => {
-    props.callback?.(row)
+    props.callback?.({ name: row.name, value: row.code })
   }
 
   // 初始化加载数据
