@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-13 14:50:13
+ * @LastEditTime: 2025-05-15 17:29:39
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -368,7 +368,12 @@ export class ComputeRowList {
           curRow.width! += curElementWidth
           curRow.surplusWidth! = innerWidth - curRow.width!
           curRow.height = Math.max(curRow.height!, curElementHeight)
-          curRow.ascent = Math.max(curRow.ascent!, element.metrics!.ascent!)
+          // 分割线占一行的时候，取最小值
+          if (curRow!.elementList![0].type == ElementType.SEPARATOR) {
+            curRow.ascent = Math.min(curRow.ascent!, element.metrics!.ascent!)
+          } else {
+            curRow.ascent = Math.max(curRow.ascent!, element.metrics!.ascent!)
+          }
 
           // 设置文本排列的方式
           if (element.textAlign) {

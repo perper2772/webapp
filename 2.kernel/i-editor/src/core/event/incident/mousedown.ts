@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 14:39:07
  * @LastEditors: actor
- * @LastEditTime: 2025-05-09 11:24:51
+ * @LastEditTime: 2025-05-15 17:28:49
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\event\incident\mousedown.ts
  * @Description: 鼠标按下事件，用于鼠标按下时触发
  */
@@ -70,7 +70,6 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
     // 设置鼠标按下x，y轴的位置以及页码信息
     editor.setMouseDowanStartData({ loc, page })
 
-    console.log(4444444444444444444444)
     // 设置页码
     editor.setPageNo(page)
 

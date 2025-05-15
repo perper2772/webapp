@@ -2,9 +2,9 @@
  * @Author: actor
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-12 14:33:54
- * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeElment.ts
+ * @LastEditors: actor
+ * @LastEditTime: 2025-05-15 17:30:22
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\frame\ComputeElment.ts
  * @Description: 计算文本信息每一行的数据
  */
 import Editor from '../Editor'
@@ -39,6 +39,7 @@ export class ComputeElment {
         `${ElementType.CHECKBOX}`,
         `${ElementType.RADIO}`,
         `${ElementType.PH_SYMBOL}`,
+        `${ElementType.SEPARATOR}`,
       ]
 
     // 创建一个临时canvas用来测量文本信息
