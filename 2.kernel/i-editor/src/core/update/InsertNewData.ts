@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-15 15:40:12
+ * @LastEditTime: 2025-05-15 17:01:23
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -150,14 +150,14 @@ export class InsertNewData {
         }
       } else if (
         // 处理替换满足条件的控件
-        (temlIndexNo != null && temlIndexNo == temlIndex && item.code === code) ||
-        (temlIndexNo == null && item.code === code) ||
-        (temlIndexNo != null && temlIndexNo == temlIndex && item.controlId === controlId) ||
-        (temlIndexNo == null && item.code === controlId)
+        (temlIndexNo != null && !!item.code && temlIndexNo == temlIndex && item.code === code) ||
+        (temlIndexNo == null && !!item.code && item.code === code) ||
+        (temlIndexNo != null && !!item.controlId && temlIndexNo == temlIndex && item.controlId === controlId) ||
+        (temlIndexNo == null && !!item.controlId && item.controlId === controlId)
       ) {
         //满足删除条件的， 到了最后一个元素的时候，保留一份，因为替换的内容需要继承相关属性
         if (
-          item.code === code &&
+          (item.code === code || item.controlId === controlId) &&
           (elementArr.elementList[i + 1].value === CONTROL_SYMBOL.CONTROL_TYPE_1[1] ||
             elementArr.elementList[i + 1].value === CONTROL_SYMBOL.CONTROL_TYPE_2[1])
         ) {
