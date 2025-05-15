@@ -8,7 +8,7 @@
       <el-form :model="formData" ref="formDataRef" inline class="formData">
         <el-form-item label="消息类型" prop="businessType">
           <el-select v-model="formData.businessType" filterable clearable placeholder="请选择模板类型" @change="onQuery">
-            <el-option v-for="item in businessTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
+            <el-option v-for="item in messageTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
         <el-form-item label="发送开始日期" prop="startTime">
@@ -56,7 +56,7 @@
         </el-table-column>
         <el-table-column label="消息类型" prop="businessType" show-overflow-tooltip>
           <template v-slot="scope">
-            {{ getEnumName(businessTypeOptions, scope.row.businessType) }}
+            {{ getEnumName(messageTypeOptions, scope.row.businessType) }}
           </template>
         </el-table-column>
         <el-table-column label="内容" prop="messageTemplateContent" show-overflow-tooltip />
@@ -88,7 +88,7 @@
   import { usePagin } from '@e-hit/shared--hooks'
   import { func } from '@e-hit/shared--utils'
   import { findSystemNotificationPage, removeSystemNotificationById } from '../../../api/inManage'
-  import { businessTypeOptions, EffectiveState, ReadState, getEnumName } from '../../../utils/enum/enumApi.ts'
+  import { messageTypeOptions, EffectiveState, ReadState, getEnumName } from '../../../utils/enum/enumApi.ts'
   import { NotificationQueue, UseNotificationStore, WebSocketClient } from '@e-hit/internal--i-messsage'
   const emits = defineEmits(['select'])
   const formDataRef = ref<FormInstance>() //查询表单实例

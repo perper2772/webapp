@@ -3,10 +3,18 @@ export const messageTypeOptions = {
   NOTICE: { label: '通知', value: 'NOTICE' },
   BUSINESS: { label: '业务处理', value: 'BUSINESS' },
 }
-// 业务类型
-export const businessTypeOptions = {
+// EMR 业务类型
+export const businessEMRTypeOptions = {
   EMR_SIGN_CHECK: { label: '电子病历签名审核', value: 'EMR_SIGN_CHECK' },
   EMR_QUALITY: { label: '电子病历质控', value: 'EMR_QUALITY' },
+}
+// HIS 业务类型
+export const businessHISTypeOptions = {
+  NOTICE_COMMON: { label: '普通', value: 0 },
+  NOTICE_ORDER: { label: '医嘱', value: 1 },
+  NOTICE_CONSULT: { label: '会诊', value: 2 },
+  NOTICE_CRITICAL: { label: '危急值', value: 3 },
+  NOTICE_EMR_TEMPLATE_REVIEW: { label: '电子病历模版审核', value: 9 },
 }
 // 应用类型
 export const applyTypeOptions = {

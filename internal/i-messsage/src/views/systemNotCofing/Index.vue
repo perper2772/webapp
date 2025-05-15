@@ -29,6 +29,7 @@
           <el-button @click="onRest">重置</el-button>
           <el-button type="primary" @click="openModal(null)">新增</el-button>
           <el-button type="primary" @click="business()">业务消息列表</el-button>
+          <el-button type="primary" @click="notice()">通知消息列表</el-button>
         </el-form-item>
       </el-form>
     </template>
@@ -86,6 +87,7 @@
   <FormModal v-model="state.formModal" @getPage="onQuery" v-if="state.formModal" :rowData="state.rowData" />
 
   <BusinessMessage v-model="state.busModal" v-if="state.busModal" />
+  <NotificationMessage v-model="state.noticeModal" v-if="state.noticeModal" />
 </template>
 
 <script setup lang="ts">
@@ -96,7 +98,8 @@
   import { usePagin } from '@e-hit/shared--hooks'
   import { func } from '@e-hit/shared--utils'
   import FormModal from './FormModal.vue'
-  import BusinessMessage from '../components/BusinessMessage/Index.vue'
+  import BusinessMessage from '../components/businessMessage/Index.vue'
+  import NotificationMessage from '../components/notificationMessage/Index.vue'
   import { findSystemNotificationPage, removeSystemNotificationById } from '../../api/inManage'
   import { NotificationType, EffectiveState, PushStatus, getEnumName } from '../../utils/enum/enumApi.ts'
   import { NotificationQueue, UseNotificationStore, WebSocketClient } from '@e-hit/internal--i-messsage'
@@ -106,6 +109,7 @@
     tableLoading: false,
     formModal: false,
     busModal: false,
+    noticeModal: false,
     rowData: null,
     formData: {
       title: '',
@@ -173,26 +177,14 @@
   const business = (): void => {
     state.busModal = true
   }
-  const initWebSocket = () => {
-    const wsClient = new WebSocketClient()
-    wsClient.setNotificationHandler((title, content, duration, link, messageType) => {
-      UseNotificationStore().addNotification({
-        title,
-        content,
-        duration,
-        link,
-        messageType: 'SYSTEM',
-        key: `${messageType}-${content}`,
-      })
-    })
 
-    wsClient.connect()
+  const notice = (): void => {
+    state.noticeModal = true
   }
+
   onMounted((): void => {
     //初始化请求
     onQuery()
-    // 初始化websocket
-    // initWebSocket()
   })
 </script>
 

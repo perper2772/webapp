@@ -5,9 +5,10 @@ import { APP_GLOBAL } from '@e-hit/shared--constants'
 type NotificationCallback = (
   title: string,
   content: string,
-  duration?: number,
+  tipTime?: number,
   link?: string,
-  type?: 'BUSINESS' | 'NOTICE' | 'SYSTEM'
+  messageType?: 'BUSINESS' | 'NOTICE' | 'SYSTEM', // 消息类型
+  businessType?: '' // 业务类型
 ) => void
 class WebSocketClient {
   private url: string
@@ -22,8 +23,10 @@ class WebSocketClient {
   private parseUrl(url?: string): string {
     const rawBase = url || APP_GLOBAL.CONFIG.WEB_SOCKET_URL
     const parsed = new URL(rawBase)
+    const empId = func.GET_LOGON()?.['EMP.ID'] || 'unknown_user'
+    const orgId = func.GET_LOGON()?.['ORG.ID'] || 'unknown_org'
     const protocol = parsed.protocol === 'https:' ? 'wss://' : 'ws://'
-    return `${protocol}${parsed.host}${parsed.pathname}?userId=${func.GET_LOGON()['EMP.ID']}&orgId=${func.GET_LOGON()['ORG.ID']}`
+    return `${protocol}${parsed.host}${parsed.pathname}?userId=${empId}&orgId=${orgId}`
   }
 
   constructor(url?: string) {
@@ -40,7 +43,7 @@ class WebSocketClient {
       this.notificationCallback?.(
         data.title || '新消息',
         data.content || '您有一条新通知',
-        data.duration || 3000,
+        data.tipTime || 3000,
         data.link || undefined,
         data.messageType
       )
@@ -118,6 +121,8 @@ class WebSocketClient {
       if (this.socket && this.socket.readyState === WebSocket.OPEN) {
         // 只打印日志，不发送 ping，依赖原生 WebSocket 的 ping/pong
         console.log('Heartbeat tick...')
+        // 只有当前连接有效才启动 timeout
+        this.clearHeartbeatTimeout()
         this.startHeartbeatTimeout()
       }
     }, this.heartbeatDelay)

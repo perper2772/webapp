@@ -5,11 +5,11 @@ interface AddNotificationParams {
   title: string
   content: string
   messageType: 'BUSINESS' | 'NOTICE' | 'SYSTEM'
-  duration?: number
+  tipTime?: number
   link?: string
   key?: string // 用于防止重复通知
 }
-
+const defaultDuration = 3000 // 默认 3 秒
 interface NotificationItem extends AddNotificationParams {
   id: number
   timestamp: number
@@ -31,6 +31,7 @@ export default defineStore('notifications', {
         ...notification,
         id: this.nextId++,
         timestamp: now,
+        tipTime: notification.tipTime !== undefined ? notification.tipTime * 1000 : defaultDuration, // 如果没有传 tipTime
       })
     },
     removeNotification(id: number) {
@@ -38,7 +39,7 @@ export default defineStore('notifications', {
     },
     cleanupExpired() {
       const now = Date.now()
-      this.notifications = this.notifications.filter((n) => !n.duration || now - n.timestamp < n.duration)
+      this.notifications = this.notifications.filter((n) => !n.tipTime || now - n.timestamp < n.tipTime)
     },
     clearAll() {
       this.notifications = []
