@@ -24,14 +24,21 @@
             <el-option v-for="item in messageTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
-        <el-form-item label="业务类型" prop="businessType">
-          <el-select v-model="form.businessType" filterable clearable placeholder="请选择业务类型">
-            <el-option v-for="item in businessTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
-          </el-select>
-        </el-form-item>
-        <el-form-item label="应用类型">
+        <el-form-item label="应用类型" prop="applyType">
           <el-select v-model="form.applyType" filterable clearable placeholder="请选择应用类型">
             <el-option v-for="item in applyTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
+          </el-select>
+        </el-form-item>
+        <!-- his业务 -->
+        <el-form-item label="业务类型" prop="businessType" v-if="form.applyType === 'HIS'">
+          <el-select v-model="form.businessType" filterable clearable placeholder="请选择业务类型">
+            <el-option v-for="item in businessHISTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
+          </el-select>
+        </el-form-item>
+        <!-- 电子病历 -->
+        <el-form-item label="业务类型" prop="businessType" v-if="form.applyType === 'EMR'">
+          <el-select v-model="form.businessType" filterable clearable placeholder="请选择业务类型">
+            <el-option v-for="item in businessEMRTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
         <el-form-item label="模板标题" prop="messageTitle">
@@ -64,7 +71,7 @@
             v-model="form.tipShow"
           />
         </el-form-item>
-        <el-form-item label="提示时间" prop="tipTime">
+        <el-form-item label="提示时间" prop="tipTime" v-if="form.tipShow">
           <el-input v-model="form.tipTime" placeholder="请输入提示时间" />
         </el-form-item>
         <el-form-item label="状态" prop="status">
@@ -96,7 +103,13 @@
   import { ElMessage } from 'element-plus'
   import { deepAssignObj } from '@e-hit/shared--utils'
   import { saveInnerMessageTemplate, updateInnerMessageTemplate } from '../../api/inManage'
-  import { messageTypeOptions, businessTypeOptions, applyTypeOptions, linkTypeOptions } from '../../utils/enum/enumApi.ts'
+  import {
+    messageTypeOptions,
+    businessHISTypeOptions,
+    businessEMRTypeOptions,
+    applyTypeOptions,
+    linkTypeOptions,
+  } from '../../utils/enum/enumApi.ts'
   const props: any = defineProps({
     modelValue: {
       type: Boolean,
@@ -141,6 +154,7 @@
     innerMessageCode: { required: true, message: '请选择模板编码', trigger: 'blur' },
     innerMessageName: { required: true, message: '请选择模板名称', trigger: 'blur' },
     messageType: { required: true, message: '请选择模板类型', trigger: 'change' },
+    applyType: { required: true, message: '请选择应用类型', trigger: 'change' },
     businessType: { required: true, message: '请选择业务类型', trigger: 'change' },
     messageTitle: { required: true, message: '请输入模板标题', trigger: 'blur' },
     messageTemplateContent: { required: true, message: '请输入模板内容', trigger: 'blur' },

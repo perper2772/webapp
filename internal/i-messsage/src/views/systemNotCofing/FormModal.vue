@@ -13,9 +13,6 @@
     </template>
     <el-form :model="form" ref="formDataRef" :rules="rules" label-width="90" class="formData">
       <el-row>
-        <el-form-item label="通知编码" prop="notificationCode">
-          <el-input v-model="form.notificationCode" placeholder="请输入通知编码" />
-        </el-form-item>
         <el-form-item label="通知标题" prop="title">
           <el-input v-model="form.title" placeholder="请输入通知标题" />
         </el-form-item>
@@ -34,17 +31,17 @@
             placeholder="请输入通知内容"
           />
         </el-form-item>
-        <el-form-item label="提示显示" prop="showAlert">
+        <el-form-item label="提示显示" prop="isTip">
           <el-switch
             active-color="#13ce66"
             inactive-color="#ff4949"
             :active-value="true"
             :inactive-value="false"
-            v-model="form.showAlert"
+            v-model="form.isTip"
           />
         </el-form-item>
-        <el-form-item label="提示时间" prop="alertTime" v-if="form.showAlert">
-          <el-input-number v-model="form.alertTime" :min="1" :max="60" />
+        <el-form-item label="提示时间" prop="tipTime" v-if="form.isTip">
+          <el-input-number v-model="form.tipTime" :min="1" :max="60" />
         </el-form-item>
         <el-form-item label="状态" prop="status">
           <el-switch active-color="#13ce66" inactive-color="#ff4949" :active-value="1" :inactive-value="0" v-model="form.status">
@@ -95,23 +92,21 @@
   })
   const form: any = reactive({
     id: null,
-    notificationCode: '', // 通知编码
     title: '', // 通知标题
     type: '', // 通知类型
     content: '', // 通知内容
-    showAlert: false, // 提示显示
-    alertTime: '', // 提示时间
+    isTip: false, // 提示显示
+    tipTime: '', // 提示时间
     status: 1, // 状态
     remark: '', // 备注
   })
   //表单校验
   const rules: any = reactive({
-    notificationCode: { required: true, message: '请选择模板编码', trigger: 'blur' },
     title: { required: true, message: '请选择通知标题', trigger: 'blur' },
     type: { required: true, message: '请选择通知类型', trigger: 'change' },
     content: { required: true, message: '请输入通知内容', trigger: 'blur' },
-    showAlert: { required: true, message: '请选择提示显示', trigger: 'blur' },
-    alertTime: { required: true, message: '请输入提示时间', trigger: 'blur' },
+    isTip: { required: true, message: '请选择提示显示', trigger: 'blur' },
+    tipTime: { required: true, message: '请输入提示时间', trigger: 'blur' },
     status: { required: true, message: '请选择状态', trigger: 'change' },
   })
   const submitForm = async (formEl: any): Promise<unknown> => {
