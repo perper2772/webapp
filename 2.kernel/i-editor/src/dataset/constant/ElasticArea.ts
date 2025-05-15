@@ -63,7 +63,7 @@ const textdropDownBox: IElement = {
 const textdateInput: IElement = {
   code: '', // 公共标识、自定义标识。//公共标识大约自定义标识
   placeholder: '日期', // 描述值
-  format: 'yyyy-MM-dd HH:mm:ss',
+  format: 'YYYY-MM-DD HH:mm:ss',
   defaultValue: '', // 默认值
   isEdit: false, //是否可编辑
   minWidth: 0, //最小宽度
@@ -184,7 +184,7 @@ const textInputOptions: IOptionsType[] = [
 
 //时间选择框数据
 const dateInput: IdateInput = {
-  format: 'yyyy-MM-dd HH:mm:ss',
+  format: 'YYYY-MM-DD HH:mm:ss',
   value: '',
 }
 //签名数据,图片数据
@@ -227,22 +227,22 @@ const textFormat: IOptionsType[] = [
 ]
 //时间格式
 const dateLayout: IOptionsType[] = [
-  { label: 'yyyy年MM月dd日 HH时mm分ss秒', value: 'yyyy年MM月dd日 HH时mm分ss秒' },
-  { label: 'yyyy年MM月dd日 HH时mm分', value: 'yyyy年MM月dd日 HH时mm分' },
-  { label: 'yyyy年MM月dd日 HH时', value: 'yyyy年MM月dd日 HH时' },
-  { label: 'yyyy年MM月dd日', value: 'yyyy年MM月dd日' },
-  { label: 'yyyy年MM月', value: 'yyyy年MM月' },
-  { label: 'MM月dd日', value: 'MM月dd日' },
-  { label: 'yyyy-MM-dd HH:mm:ss', value: 'yyyy-MM-dd HH:mm:ss' },
-  { label: 'yyyy-MM-dd HH:mm', value: 'yyyy-MM-dd HH:mm' },
-  { label: 'yyyy-MM-dd', value: 'yyyy-MM-dd' },
-  { label: 'yyyy-MM', value: 'yyyy-MM' },
-  { label: 'MM-dd', value: 'MM-dd' },
-  { label: 'yyyy/MM/dd HH:mm:ss', value: 'yyyy/MM/dd HH:mm:ss' },
-  { label: 'yyyy/MM/dd HH:mm', value: 'yyyy/MM/dd HH:mm' },
-  { label: 'yyyy/MM/dd', value: 'yyyy/MM/dd' },
-  { label: 'yyyy/MM', value: 'yyyy/MM' },
-  { label: 'MM/dd', value: 'MM/dd' },
+  { label: 'YYYY年MM月DD日 HH时mm分ss秒', value: 'YYYY年MM月DD日 HH时mm分ss秒' },
+  { label: 'YYYY年MM月DD日 HH时mm分', value: 'YYYY年MM月DD日 HH时mm分' },
+  { label: 'YYYY年MM月DD日 HH时', value: 'YYYY年MM月DD日 HH时' },
+  { label: 'YYYY年MM月DD日', value: 'YYYY年MM月DD日' },
+  { label: 'YYYY年MM月', value: 'YYYY年MM月' },
+  { label: 'MM月DD日', value: 'MM月DD日' },
+  { label: 'YYYY-MM-DD HH:mm:ss', value: 'YYYY-MM-DD HH:mm:ss' },
+  { label: 'YYYY-MM-DD HH:mm', value: 'YYYY-MM-DD HH:mm' },
+  { label: 'YYYY-MM-DD', value: 'YYYY-MM-DD' },
+  { label: 'YYYY-MM', value: 'YYYY-MM' },
+  { label: 'MM-DD', value: 'MM-DD' },
+  { label: 'YYYY/MM/DD HH:mm:ss', value: 'YYYY/MM/DD HH:mm:ss' },
+  { label: 'YYYY/MM/DD HH:mm', value: 'YYYY/MM/DD HH:mm' },
+  { label: 'YYYY/MM/DD', value: 'YYYY/MM/DD' },
+  { label: 'YYYY/MM', value: 'YYYY/MM' },
+  { label: 'MM/DD', value: 'MM/DD' },
 ]
 
 // 颜色数据

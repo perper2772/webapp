@@ -1,10 +1,12 @@
 // 引入 Vue 相关函数和组件
 import { createApp, h, Component, VNode } from 'vue'
 import install from '@/install.ts' // 自定义插件安装函数
+import { ElementType } from '../../dataset/enum/ElementType'
 import EventModal from './EventModal.vue' // 模态框容器组件
 import CommonDict from './CommonDict.vue' // 公共字典事件组件
 import BaseDict from './BaseDict.vue' // 基础字典事件组件
 import AreaCascader from './AreaCascader.vue' // 省市区事件组件
+import DatePanel from './DatePanel .vue' // 日期组件
 
 /** 选项基础类型 */
 interface Options {
@@ -16,7 +18,7 @@ interface Options {
 interface ModalConfig {
   title: string
   width: string | number
-  height: string | number
+  height?: string | number
 }
 
 /** 事件配置项类型 */
@@ -57,6 +59,9 @@ export const eventOptions: Options[] = [
  * 定义不同事件类型对应的组件和模态框参数
  */
 const eventConfig: EventConfig[] = [
+  /**
+   * 事件类型选项组件
+   */
   {
     component: BaseDict,
     sourceType: 'baseDict',
@@ -71,6 +76,14 @@ const eventConfig: EventConfig[] = [
     component: CommonDict,
     sourceType: ['personnel', 'dept', 'diagnosis', 'operation'], // 支持的事件类型
     modal: { title: '数据录入', width: '700px', height: '500px' },
+  },
+  /**
+   * 自定义组件
+   */
+  {
+    component: DatePanel, //日期
+    sourceType: ElementType.DATE,
+    modal: { title: '日期录入', width: '350px' },
   },
 ]
 

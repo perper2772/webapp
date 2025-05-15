@@ -8,7 +8,7 @@
 
   const props = defineProps<{
     width: string | number
-    height: string | number
+    height?: string | number
     title: string
     body: () => VNode
     close: () => void
