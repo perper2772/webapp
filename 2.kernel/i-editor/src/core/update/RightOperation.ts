@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-04-09 11:20:59
  * @LastEditors: actor
- * @LastEditTime: 2025-05-12 12:00:35
+ * @LastEditTime: 2025-05-15 15:02:58
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\RightOperation.ts
  * @Description: 右键操作
  */
@@ -295,7 +295,7 @@ export class RightOperation {
         }
       }
     }
-    editor.setcursorRecordData(cursorRecordData)
+    editor.setCursorRecordData(cursorRecordData)
     editor.setPageNo(elementArr[tableInsertion].DrawHeight[0].startCurrentPage) // 设置开始渲染的页码
     // // 开始渲染
     editor.render({

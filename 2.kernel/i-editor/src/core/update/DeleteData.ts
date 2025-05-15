@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-12 12:00:00
+ * @LastEditTime: 2025-05-15 15:02:46
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\DeleteData.ts
  * @Description: 删除旧的元素
  */
@@ -122,7 +122,7 @@ export class DeleteData {
       spliceNum = index_02 - index_01 + 1
       console.log(558888888888888, cursorElement, elementArr[index_01 - 1], elementArr[index_02 + 1])
       editor.setSelectionELidArr([])
-      editor.setcursorRecordData({
+      editor.setCursorRecordData({
         ...cursorElement,
         prevEl: index_01 > 0 ? elementArr[index_01 - 1] : {},
         nxetEl: index_02 < elementArr.length - 1 ? elementArr[index_02 + 1] : {},
@@ -163,7 +163,7 @@ export class DeleteData {
               elementArr[i].value == CONTROL_SYMBOL.CONTROL_TYPE_2[1])
           ) {
             isBreak = true
-            editor.setcursorRecordData({
+            editor.setCursorRecordData({
               ...cursorElement,
               prevEl:
                 !!elementArr[spliceIndex - 1] && !!Object.keys(elementArr[spliceIndex - 1]).length
@@ -179,13 +179,13 @@ export class DeleteData {
           }
           // 删除单个元素
           if (evtType == EventType.BACK_SPACE) {
-            editor.setcursorRecordData({
+            editor.setCursorRecordData({
               ...cursorElement,
               prevEl: !!elementArr[i - 1] && !!Object.keys(elementArr[i - 1]).length ? elementArr[i - 1] : {},
             })
           }
           if (evtType === EventType.DELETE) {
-            editor.setcursorRecordData({
+            editor.setCursorRecordData({
               ...cursorElement,
               nxetEl: !!elementArr[i + 1] && !!Object.keys(elementArr[i + 1]).length ? elementArr[i + 1] : {},
             })
@@ -208,7 +208,7 @@ export class DeleteData {
       let newElment: IElement = this.editor.getComputeElment().render({ value: '' })
       newElment.id = generateRandomString()
       elementArr.push(newElment)
-      editor.setcursorRecordData({
+      editor.setCursorRecordData({
         ...cursorElement,
         prevEl: newElment,
         nxetEl: {},

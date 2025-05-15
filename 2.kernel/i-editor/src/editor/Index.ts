@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-12 18:23:54
+ * @LastEditTime: 2025-05-15 14:05:17
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -16,14 +16,18 @@ import Editor from '../core/Editor'
 import { IElement, IElementList } from '../interface/IElementList'
 import { splitWithPlaceholdersArr } from '../utils/index'
 import { ElementType } from '../dataset/enum/ElementType'
+import { CONTROL_SYMBOL, CONTROL_TYPE } from '../dataset/constant/Common'
+import { generateRandomString } from '../utils/generateMixed'
 
 // 初始化编辑器实例
 let inst: any = null
 
 // 根据后端返回的json数据回填对应的控件
 const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
-  let bracketCondeIndex: number = -1, // 记录中括号被分割的段数
-    bracketCode: string = '' // 记录中括号的code
+  let bracketCondeIndex: number = -1 // 记录中括号被分割的段数
+  let bracketCode: string = '' // 记录中括号的code
+  let smallDefaultValue: string = '{}'
+  let middleDefaultValue: string = '[]'
 
   for (let element of elementArr) {
     if (element.type === ElementType.TABLE) {
@@ -32,7 +36,7 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
           setJsonToElmentFn(td.elementList, tmplJson)
         }
       }
-    } else if (!!element.controlId && element.code) {
+    } else if (!!element.controlType && !!element.code && !!tmplJson[element.code]) {
       // 不是控件，不存在code， 不进行赋值
       // const obj: any = json.find((obj: any) => obj.key === element.code)
       const obj: any = {
@@ -40,15 +44,19 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
         value: tmplJson[element.code],
       }
 
+      if (!element?.controlId) {
+        element.controlId = 'control_' + generateRandomString()
+      }
+
       if (!!obj && !!Object.keys(obj).length && !!obj.value) {
         // 小括号赋值
-        if (element.controlType == 1) {
+        if (element.controlType == CONTROL_TYPE.TYPE1) {
           let val: string = !!obj.value[0] ? obj.value[0] : ''
           element.value = '{' + val + '}'
         }
 
         // 大括号赋值
-        if (element.controlType == 2) {
+        if (element.controlType == CONTROL_TYPE.TYPE2) {
           bracketCondeIndex++
           bracketCode = obj.key
 
@@ -65,6 +73,36 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
           }
         }
       }
+    } else if (!!element.controlType) {
+      let value: string = ''
+      if (!!element.value) {
+        if (
+          !(
+            (element.value[0] == CONTROL_SYMBOL.CONTROL_TYPE_1[0] &&
+              element.value[element.value.length - 1] == CONTROL_SYMBOL.CONTROL_TYPE_1[1]) ||
+            (element.value[0] == CONTROL_SYMBOL.CONTROL_TYPE_2[0] &&
+              element.value[element.value.length - 1] == CONTROL_SYMBOL.CONTROL_TYPE_2[1])
+          )
+        ) {
+          value
+          if (element.controlType == CONTROL_TYPE.TYPE1) {
+            value = '{' + element.value + '}'
+          }
+          if (element.controlType == CONTROL_TYPE.TYPE2) {
+            value = '[' + element.value + ']'
+          }
+        } else {
+          value = element.value
+        }
+      } else {
+        if (element.controlType == CONTROL_TYPE.TYPE1) {
+          value = '{}'
+        }
+        if (element.controlType == CONTROL_TYPE.TYPE2) {
+          value = '[]'
+        }
+      }
+      element.value = value
     }
   }
 }

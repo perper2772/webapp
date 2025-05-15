@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-10 11:16:16
  * @LastEditors: actor
- * @LastEditTime: 2025-05-14 16:49:13
+ * @LastEditTime: 2025-05-15 11:15:33
  * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\constant\ElasticArea.ts
  * @Description: 弹窗内容区默认数据
  */
@@ -15,166 +15,123 @@ import { CONTROL_TYPE, SHOW_KEY_VAL } from './Common'
 import { reactive } from 'vue'
 //文本框初始化数据,
 const textInput: IElement = {
-  code: '', // 公共标识、自定义标识。//公共标识大约自定义标识
-  placeholder: '文本输入域', // 描述值
-  defaultValue: '', // 默认值
-  format: '', //文本格式
-  required: false, //是否必填
-  isEdit: true, //是否可编辑
-  minWidth: 0, //最小宽度
-  maxWidth: 0, //最大宽度
-  backgroundColor: '', //背景颜色
-  color: '', //字体颜色
-  borderType: '', //边框类型
-  border: '', //边框
-  borderWidth: 0, //边框宽度
-  borderColor: '', //边框颜色
-  value: '', // 对应的值
-  controlType: CONTROL_TYPE.TYPE1, // 文本框类型， 1花括号， 2中括号
-  editHandleType: '', // 操作的类型
-  type: ElementType.INPUT,
-  controlId: '',
-  eventAttr: '',
+  code: '',
+  relevancyCode: '',
+  placeholder: '文本输入域',
+  controlType: CONTROL_TYPE.TYPE1,
   showKeyVal: SHOW_KEY_VAL.valKey,
+  eventAttr: '',
+  format: '',
+  required: false,
+  isEdit: true,
+  minWidth: 0,
+  maxWidth: 0,
+  backgroundColor: '',
+  color: '',
+  borderType: '',
+  border: '',
+  borderWidth: 0,
+  borderColor: '',
+  value: '',
+  type: ElementType.INPUT,
 }
 //下拉框初始化数据
 const textdropDownBox: IElement = {
-  code: '', // 公共标识、自定义标识。//公共标识大约自定义标识
-  placeholder: '下拉框', // 描述值
-  defaultValue: '', // 默认值
-  isEdit: true, //是否可编辑
-  isSelection: false, //是否多选
-  minWidth: 0, //最小宽度
-  maxWidth: 0, //最大宽度
-  backgroundColor: '', //背景颜色
-  color: '', //字体颜色
-  borderType: '', //边框类型
-  border: '', //边框
-  borderWidth: 0, //边框宽度
-  borderColor: '', //边框颜色
-  value: '', // 对应的值
-  editHandleType: '', // 操作的类型
+  code: '',
+  placeholder: '下拉框',
   controlType: CONTROL_TYPE.TYPE1,
-  option: '', //选项
+  isEdit: true,
+  isSelection: false,
+  minWidth: 0,
+  maxWidth: 0,
+  backgroundColor: '',
+  color: '',
+  borderType: '',
+  border: '',
+  borderWidth: 0,
+  borderColor: '',
+  value: '',
+  option: '',
   type: ElementType.DROP_DOWN_BOX,
-  controlId: '',
 }
 //初始化日期数据
 const textdateInput: IElement = {
-  code: '', // 公共标识、自定义标识。//公共标识大约自定义标识
-  placeholder: '日期', // 描述值
-  format: 'YYYY-MM-DD HH:mm:ss',
-  defaultValue: '', // 默认值
-  isEdit: false, //是否可编辑
-  minWidth: 0, //最小宽度
-  maxWidth: 0, //最大宽度
-  backgroundColor: '', //背景颜色
-  color: '', //字体颜色
-  borderType: '', //边框类型
-  border: '', //边框
-  borderWidth: 0, //边框宽度
-  borderColor: '', //边框颜色
-  editHandleType: '', // 操作的类型
+  code: '',
+  placeholder: '日期',
   controlType: CONTROL_TYPE.TYPE1,
-  type: ElementType.DATE,
+  format: 'YYYY-MM-DD HH:mm:ss',
+  isEdit: false,
+  minWidth: 0,
+  maxWidth: 0,
+  backgroundColor: '',
+  color: '',
+  borderType: '',
+  border: '',
+  borderWidth: 0,
+  borderColor: '',
   value: '',
-  controlId: '',
+  type: ElementType.DATE,
 }
 //复选框初始化数据
 const textcheckInput: IElement = {
-  code: '', // 公共标识、自定义标识。//公共标识大约自定义标识
-  placeholder: '复选', // 描述值
-  option: '选项1\n选项2', //选项
-  backgroundColor: '', //背景颜色
-  color: '', //字体颜色
-  borderType: '', //边框类型
-  border: '', //边框
-  borderWidth: 0, //边框宽度
-  borderColor: '', //边框颜色
-  editHandleType: '', // 操作的类型
+  code: '',
+  placeholder: '复选框',
   controlType: CONTROL_TYPE.TYPE1,
+  option: '选项1\n选项2\n选项3',
+  backgroundColor: '',
+  color: '',
+  borderType: '',
+  border: '',
+  borderWidth: 0,
+  borderColor: '',
+  isSelect: false,
+  value: '',
   type: ElementType.CHECKBOX,
-  isSelect: false,
-  value: '',
-  controlId: '',
 }
-//单选框
+//单选框初始化数据
 const textRadioInput: IElement = {
-  code: '', // 公共标识、自定义标识。//公共标识大约自定义标识
-  placeholder: '单选', // 描述值
-  option: '选项1\n选项2', //选项
-  backgroundColor: '', //背景颜色
-  color: '', //字体颜色
-  borderType: '', //边框类型
-  border: '', //边框
-  borderWidth: 0, //边框宽度
-  borderColor: '', //边框颜色
-  editHandleType: '', // 操作的类型
+  code: '',
+  placeholder: '复选框',
   controlType: CONTROL_TYPE.TYPE1,
-  type: ElementType.RADIO,
+  option: '选项1\n选项2\n选项3',
+  backgroundColor: '',
+  color: '',
+  borderType: '',
+  border: '',
+  borderWidth: 0,
+  borderColor: '',
   isSelect: false,
   value: '',
-  controlId: '',
+  type: ElementType.RADIO,
 }
 //图片
 const textImageInput: IElement = {
-  code: '', // 公共标识、自定义标识。//公共标识大约自定义标识
-  placeholder: '图片', // 描述值
-  option: '', //选项
-  backgroundColor: '', //背景颜色
-  color: '', //字体颜色
-  borderType: '', //边框类型
-  border: '', //边框
-  borderWidth: 0, //边框宽度
-  borderColor: '', //边框颜色
-  editHandleType: '', // 操作的类型
   type: ElementType.IMAGE,
   url: '',
-  value: '',
-  controlId: '',
 }
 //条形码
 const textBarCodeInput: IElement = {
-  code: '', // 公共标识、自定义标识。//公共标识大约自定义标识
-  placeholder: '条形码', // 描述值
   type: ElementType.BAR_CODE,
-  width: 160, //设置条之间的宽度
-  height: 50, //高度
+  width: 160,
+  height: 50,
   url: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHoAAAA4CAYAAAAyyeyDAAAAAXNSR0IArs4c6QAAAupJREFUeF7tnMttwzAMhp0BCmSJ3nLsLJ0jx47Qo+foLDnmVnSHAB0ghZyooRlaVP2orfjLpYn1oMWf/ElKQjdf5/O54vPwGtgA9MNj3CwQoNeBM0CvBGeAXjXQry8vzfo/DocqfA9/wyc+j23yWewbFRfHxD56Lvk8jtFypZwuWZZc+c6pcZ5cvd44r3wu9aS/az1JPWqddulY6kS/r8bI6hvHmDEaoG9GLg0XoIX349EXFtR60MyIRyuj0SEghyqh7kuolR+oW+QeMt6nYj8x2qAskrFbIksyduUYsu77yoasW5WAVnbslU9eO+XVNWGijr6Yihfb9Z6BtTdBHX3drGHD5JZJe0wjKxU2TAYYEFk3WXeLxtkCFVl2zoZI36TJG+e1exSpE0AdrwEaoO8OikjGBsRSz2O9djya8qq1j0x5pSjaOmwgRt/O/mUJadXnmoFkH21s7SONjjtjnEdzHv1rKNZ5qnUOy6EGhxqta0qpna++SZM3zmsnGSMZIxmTmwjSY7gc2L5kyVUirhK18iDOozmPbgxCMiXXfQ2jyKnfScZIxkjGSMa4123WzTkU2rfe9cZ57VA31A11Q90FUbc++eB3+RrgPx6Uj2HWCgA6S03ldwLo8jHMWgFAZ6mp/E4AXT6GWSsYBejv06l63++rz+OxJfR5t6ve6rp62m4r3Ue2hUGp9rnnD+839/qy0Ex0GhXoICcCK2VGoGJ7VFzf38Fw5pz/v+UPBTmMB+i6bvQYPDbXUFcPtKRuTc0pD8xV3FzzW6FjzvX18fBJPDrlIZrGJchSoVZ876L6OEfXeM/IhoaWqeVrR5gNaC04B8wumpSJ2VhUahlTyfIXD3TKADyvG6P9UeTPBrRHfbK8sjzJGz9Glv4XlhkqzwpdQ+QvhrqnBmpsxZc232KAlnE1ZsapzZJIPWNtqKxBfh+6lmNGybqHvgTjp9cAQE+v40VIAOhFwDD9SwD09DpehASAXgQM07/ED42zu7uTWhhnAAAAAElFTkSuQmCC',
   format: 'CODE128', //选择要使用的条形码类型
-  value: '',
-  controlId: '',
-  // backgroundColor: '#ddffff', //设置条形码的背景
-  // color: '#333333', //设置条和文本的颜色。
 }
 //二维码
 const textQrCodeInput: IElement = {
-  code: '', // 公共标识、自定义标识。//公共标识大约自定义标识
-  placeholder: '二维码', // 描述值
   type: ElementType.QR_CODE,
-  width: 160, //设置条之间的宽度
-  height: 50, //高度
+  width: 160,
+  height: 50,
   url: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHoAAAA4CAYAAAAyyeyDAAAAAXNSR0IArs4c6QAAAupJREFUeF7tnMttwzAMhp0BCmSJ3nLsLJ0jx47Qo+foLDnmVnSHAB0ghZyooRlaVP2orfjLpYn1oMWf/ElKQjdf5/O54vPwGtgA9MNj3CwQoNeBM0CvBGeAXjXQry8vzfo/DocqfA9/wyc+j23yWewbFRfHxD56Lvk8jtFypZwuWZZc+c6pcZ5cvd44r3wu9aS/az1JPWqddulY6kS/r8bI6hvHmDEaoG9GLg0XoIX349EXFtR60MyIRyuj0SEghyqh7kuolR+oW+QeMt6nYj8x2qAskrFbIksyduUYsu77yoasW5WAVnbslU9eO+XVNWGijr6Yihfb9Z6BtTdBHX3drGHD5JZJe0wjKxU2TAYYEFk3WXeLxtkCFVl2zoZI36TJG+e1exSpE0AdrwEaoO8OikjGBsRSz2O9djya8qq1j0x5pSjaOmwgRt/O/mUJadXnmoFkH21s7SONjjtjnEdzHv1rKNZ5qnUOy6EGhxqta0qpna++SZM3zmsnGSMZIxmTmwjSY7gc2L5kyVUirhK18iDOozmPbgxCMiXXfQ2jyKnfScZIxkjGSMa4123WzTkU2rfe9cZ57VA31A11Q90FUbc++eB3+RrgPx6Uj2HWCgA6S03ldwLo8jHMWgFAZ6mp/E4AXT6GWSsYBejv06l63++rz+OxJfR5t6ve6rp62m4r3Ue2hUGp9rnnD+839/qy0Ex0GhXoICcCK2VGoGJ7VFzf38Fw5pz/v+UPBTmMB+i6bvQYPDbXUFcPtKRuTc0pD8xV3FzzW6FjzvX18fBJPDrlIZrGJchSoVZ876L6OEfXeM/IhoaWqeVrR5gNaC04B8wumpSJ2VhUahlTyfIXD3TKADyvG6P9UeTPBrRHfbK8sjzJGz9Glv4XlhkqzwpdQ+QvhrqnBmpsxZc232KAlnE1ZsapzZJIPWNtqKxBfh+6lmNGybqHvgTjp9cAQE+v40VIAOhFwDD9SwD09DpehASAXgQM07/ED42zu7uTWhhnAAAAAElFTkSuQmCC',
   format: 'CODE128', //选择要使用的条形码类型
-  value: '',
-  controlId: '',
-  // backgroundColor: '#ddffff', //设置条形码的背景
-  // color: '#333333', //设置条和文本的颜色。
 }
 //签名
 const textSignatureInput: IElement = {
-  code: '', // 公共标识、自定义标识。//公共标识大约自定义标识
-  placeholder: '签名', // 描述值
   type: ElementType.SIGNATURE,
   width: 160, //设置条之间的宽度
   height: 50, //高度
   url: '',
-  format: '', //选择要使用的条形码类型
-  value: '',
   controlType: CONTROL_TYPE.TYPE1,
-  controlId: '',
-  // backgroundColor: '#ddffff', //设置条形码的背景
-  // color: '#333333', //设置条和文本的颜色。
 }
 //文本框类型选项数据
 const textInputOptions: IOptionsType[] = [
