@@ -64,6 +64,7 @@
 
   import { registerNode } from './cells'
   import { useLiteflowExpression } from './utils/useLiteflowExpression'
+  import flowJSON from './json.json'
 
   const TeleportContainer = defineComponent(getTeleport())
   const container = ref(null)
@@ -124,7 +125,8 @@
         },
         anchor: 'center',
         connectionPoint: 'anchor',
-        allowBlank: false,
+        allowMulti: false, // 是否允许连接到多个节点
+        allowBlank: false, // 禁止连接到空白画布
         snap: {
           radius: 20, //自动吸附半径
         },
@@ -392,6 +394,8 @@
       }, // 创建放置节点
     })
 
+    console.log(`output->flowJSON`, flowJSON)
+    state.flowGraph.fromJSON(flowJSON)
     /*
         //使用 graph.startBatch() 和 graph.stopBatch() 减少频繁更新导致的性能损耗
         let timer;
@@ -508,11 +512,14 @@
     state.exper = generateExpression()
 
     console.log(`output->elper`, state.exper)
+
+    console.log(`output->state.flowGraph`, state.flowGraph)
   }
 
   const exportGraph = () => {
     const json = state.flowGraph.toJSON()
     console.log('流程图数据:', json)
+    console.log('toString', json.toString())
   }
 
   const setGraph = () => {

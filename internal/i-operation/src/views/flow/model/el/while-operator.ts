@@ -39,8 +39,6 @@ export default class WhileOperator extends ELNode {
   condition: ELNode = new NodeOperator(this, NodeTypeEnum.WHILE, 'x')
   children: ELNode[] = []
   properties?: Properties
-  startNode?: Node
-  endNode?: Node
 
   constructor(parent?: ELNode, condition?: ELNode, children?: ELNode[], properties?: Properties) {
     super()
