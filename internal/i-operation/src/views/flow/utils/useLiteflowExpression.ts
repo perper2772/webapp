@@ -12,12 +12,17 @@ export function useLiteflowExpression(graph: Graph) {
   function convertX6ToLiteFlow(x6Data) {
     const nodes = new Map()
     const edges = []
+    const incomingMap = new Map() // key: nodeId, value: list of incoming sourceIds
 
-    for (const cell of x6Data.cells) {
+    x6Data.cells.forEach((cell) => {
       if (cell.shape === 'edge') {
+        const { source, target } = cell
+        if (!incomingMap.has(target.cell)) incomingMap.set(target.cell, [])
+        incomingMap.get(target.cell).push(source.cell)
+
         edges.push({
-          source: cell.source.cell,
-          target: cell.target.cell,
+          source: source.cell,
+          target: target.cell,
         })
       } else {
         nodes.set(cell.id, {
@@ -28,16 +33,14 @@ export function useLiteflowExpression(graph: Graph) {
           parent: cell.parent,
         })
       }
-    }
+    })
 
-    // 构建邻接表（出边）
     const adj = new Map()
     for (const edge of edges) {
       if (!adj.has(edge.source)) adj.set(edge.source, [])
       adj.get(edge.source).push(edge.target)
     }
 
-    // 找到入口节点（没有入边的）
     const allTargets = new Set(edges.map((e) => e.target))
     const rootIds = [...nodes.keys()].filter((id) => !allTargets.has(id))
 
@@ -50,20 +53,28 @@ export function useLiteflowExpression(graph: Graph) {
       const node = nodes.get(nodeId)
       if (!node) return null
 
-      // 容器型节点（如 WHEN）
+      const shapeType = node.shape?.toLowerCase() ?? ''
+
       if (node.children && node.children.length > 0) {
-        const type = node.shape.toLowerCase().replace('component', '') // whencomponent → when
-        const children = node.children.map((childId) => buildAST(childId)).filter(Boolean)
-        return { type, children }
+        const type = shapeType.replace('component-', '')
+
+        // ✅ 获取所有指向这个容器的节点
+        const incoming = incomingMap.get(nodeId) || []
+
+        // ✅ 筛选出这些节点中，哪些在当前 node.children 中
+        const orderedChildren = incoming.filter((id) => node.children.includes(id))
+
+        const children = orderedChildren.map((childId) => buildAST(childId)).filter(Boolean)
+
+        return { type, id: nodeId, children }
       }
 
-      // 普通节点
       const childIds = adj.get(nodeId) || []
       const current = { type: node.shape, id: node.id }
 
       if (childIds.length === 0) return current
-      const sequence = [current]
 
+      const sequence = [current]
       for (const childId of childIds) {
         const ast = buildAST(childId)
         if (ast) sequence.push(ast)
@@ -72,9 +83,7 @@ export function useLiteflowExpression(graph: Graph) {
       return { type: node.shape, id: nodeId, children: sequence }
     }
 
-    // 多个 root，拼成 sequence
     const all = rootIds.map(buildAST).filter(Boolean)
-    console.log(`output->all`, all)
     return all
   }
 
@@ -93,10 +102,40 @@ export function useLiteflowExpression(graph: Graph) {
   }
 
   const generateExpression = () => {
+    const nodes = graph.getNodes()
+    const edges = graph.getEdges()
     const graphJson = graph.toJSON()
 
-    const treedata = convertX6ToLiteFlow(graphJson)
-    console.log(`output->convertX6ToLiteFlow`, treedata)
+    if (edges.length === 0) return console.log(`output->未连线`)
+    const adjacencyMap: Record<string, string[]> = {}
+    let startNode = edges[0].getSourceCellId()
+    let EndNode = edges[0].getTargetCellId()
+
+    console.log(`startNode, EndNode->`, startNode, EndNode)
+    //
+    while (startNode === null && EndNode === null) {
+      // console.log(`output->`,name)
+    }
+
+    edges.forEach((edge) => {
+      const from = edge.getSourceCellId()
+      const to = edge.getTargetCellId()
+      console.log(`from->`, from, to)
+      if (!adjacencyMap[from]) {
+        adjacencyMap[from] = []
+        adjacencyMap[from].push(from)
+        adjacencyMap[from].push(to)
+      } else {
+      }
+    })
+
+    console.log(`output->adjacencyMap`, adjacencyMap)
+
+    // console.log(`output->edges`, edges)
+    // console.log(`output->nodes`, nodes)
+    // console.log(`output->graphJson`, graphJson)
+    // const treedata = convertX6ToLiteFlow(graphJson)
+    // console.log(`output->convertX6ToLiteFlow`, treedata)
 
     const nodebuilder = ELBuilder.build(treedata)
     console.log(`output->nodebuilder`, nodebuilder.toEL())
