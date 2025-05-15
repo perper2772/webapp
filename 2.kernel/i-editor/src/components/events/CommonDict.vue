@@ -33,7 +33,7 @@
 </template>
 
 <script setup lang="ts">
-  import { reactive, ref } from 'vue'
+  import { PropType, reactive, ref } from 'vue'
   import { usePagin } from '@e-hit/shared--hooks'
   import { getComKeyValue } from '../../api/eventAttribute.ts'
 
@@ -41,11 +41,9 @@
     callback: {
       type: Function,
     },
-    eventData: {
-      type: Object,
-    },
-    eventType: {
-      type: String,
+    eventAttr: {
+      type: String as PropType<'personnel' | 'dept' | 'diagnosis' | 'operation'>,
+      default: 'personnel',
     },
   })
 
@@ -79,7 +77,7 @@
     tableLoading.value = true
     getComKeyValue({
       ...formData,
-      type: dictType[props.eventType ?? ''], // 根据 eventType 获取字典类型
+      type: dictType[props.eventAttr], // 根据 eventAttr 获取字典类型
       pageNum: pageNum.value,
       pageSize: pageSize.value,
     })

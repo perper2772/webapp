@@ -41,9 +41,6 @@
     callback: {
       type: Function,
     },
-    eventData: {
-      type: Object,
-    },
   })
 
   const tableData = ref<[]>([]) // 表格数据

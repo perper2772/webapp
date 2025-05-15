@@ -41,9 +41,15 @@
   import moment from 'moment'
 
   // 定义组件的 props
-  const props = defineProps<{
-    callback?: (value: string) => void // 回调函数，接收一个字符串参数
-  }>()
+  const props = defineProps({
+    callback: {
+      type: Function,
+    },
+    format: {
+      type: String,
+      default: 'YYYY-MM-DD HH:mm:ss',
+    },
+  })
 
   // 当前时间，格式为 HH:mm:ss
   const time = ref<string>(moment().format('HH:mm:ss'))
@@ -51,7 +57,7 @@
   // 当前选中的日期，默认为今天
   const calendarDate = ref<Date>(new Date())
 
-  // 计算属性：格式化后的日期（YYYY-MM-DD）
+  // 计算属性：格式化后的日期
   const date = computed<string>(() => moment(calendarDate.value).format('YYYY-MM-DD'))
 
   // 计算属性：当前年份
@@ -76,7 +82,8 @@
 
   // 确认选择的日期和时间
   const confirm = (): void => {
-    props.callback?.(`${date.value} ${time.value}`)
+    //返回对应时间格式
+    props.callback?.(`${moment(`${date.value} ${time.value}`).format(props.format)}`)
   }
 </script>
 

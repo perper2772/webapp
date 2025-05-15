@@ -35,11 +35,8 @@ export function click(evt: MouseEvent, host: CanvasEvent): void {
   // 当前元素
   const currentEl: IElement | undefined = cursorRecordData.currentElement
 
-  // 获取当前元素的事件属性或类型
-  const sourceType: string = currentEl?.eventAttr || currentEl?.type || ''
-
   // 如果当前元素存在事件属性，则处理事件
-  eventModal(sourceType, {}).then((res: { name: string; value: string } | string) => {
+  eventModal(currentEl).then((res: { name: string; value: string } | string) => {
     let str: string = ''
 
     // 根据返回结果类型处理字符串

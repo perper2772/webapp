@@ -23,7 +23,7 @@
     eventData: {
       type: Object,
     },
-    eventType: {
+    eventAttr: {
       type: String as PropType<'province' | 'city' | 'area'>,
       default: 'province',
     },
@@ -41,9 +41,9 @@
   //获取表格数据
   const getData = () => {
     let parentId: number = 100000
-    if (props.eventType == 'city') {
+    if (props.eventAttr == 'city') {
       parentId = props.eventData?.province.code
-    } else if (props.eventType == 'area') {
+    } else if (props.eventAttr == 'area') {
       parentId = props.eventData?.city.code
     }
 
@@ -63,7 +63,7 @@
   //处理表格双击事件并回调
   const rowDblclick = (row: any) => {
     let area: any = JSON.parse(JSON.stringify(props.eventData))
-    area[props.eventType] = {
+    area[props.eventAttr] = {
       name: row.name,
       code: row.code,
     }

@@ -7,6 +7,7 @@ import CommonDict from './CommonDict.vue' // 公共字典事件组件
 import BaseDict from './BaseDict.vue' // 基础字典事件组件
 import AreaCascader from './AreaCascader.vue' // 省市区事件组件
 import DatePanel from './DatePanel .vue' // 日期组件
+import { IElement } from '../../interface/IElementList'
 
 /** 选项基础类型 */
 interface Options {
@@ -29,6 +30,7 @@ interface EventConfig {
   sourceType: string | string[]
   /** 模态框配置 */
   modal: ModalConfig
+  props?: string[]
 }
 
 /** 模态框创建参数 */
@@ -71,11 +73,13 @@ const eventConfig: EventConfig[] = [
     component: AreaCascader,
     sourceType: ['province', 'city', 'area'], // 支持的事件类型
     modal: { title: '地区录入', width: '700px', height: '500px' },
+    props: ['eventAttr'],
   },
   {
     component: CommonDict,
     sourceType: ['personnel', 'dept', 'diagnosis', 'operation'], // 支持的事件类型
     modal: { title: '数据录入', width: '700px', height: '500px' },
+    props: ['eventAttr'],
   },
   /**
    * 自定义组件
@@ -84,6 +88,7 @@ const eventConfig: EventConfig[] = [
     component: DatePanel, //日期
     sourceType: ElementType.DATE,
     modal: { title: '日期录入', width: '350px' },
+    props: ['format'],
   },
 ]
 
@@ -92,8 +97,11 @@ const eventConfig: EventConfig[] = [
  * @param eventType 事件类型
  * @returns Promise 返回用户选择的数据
  */
-export const eventModal = async (eventType: string, eventData: { [key: string]: any }): Promise<any> => {
+export const eventModal = async (currentEl: IElement | undefined): Promise<any> => {
   return new Promise<any>((resolve) => {
+    // 获取当前元素的事件属性或类型
+    const eventType: string = currentEl?.eventAttr || currentEl?.type || ''
+
     // 查找匹配的事件配置
     const item = eventConfig.find((i: EventConfig) => {
       if (typeof i.sourceType === 'string') {
@@ -106,14 +114,23 @@ export const eventModal = async (eventType: string, eventData: { [key: string]: 
       throw new Error(`未找到 ${eventType} 对应的事件配置`)
     }
 
+    // 提取当前元素的属性，匹配事件配置中定义的 props
+    const componentProps: Record<string, any> = {}
+    if (item.props) {
+      for (const key in currentEl) {
+        if (item.props.includes(key)) {
+          componentProps[key] = currentEl[key]
+        }
+      }
+    }
+
     // 创建模态框实例
     const app = eventModalBox({
       ...item.modal,
       // 渲染内容区域组件
       body: () => {
         return h(item.component, {
-          eventData: eventData,
-          eventType: eventType,
+          ...componentProps,
           // 数据回调函数
           callback: (data: any) => {
             resolve(data) // 提交数据
@@ -132,13 +149,7 @@ export const eventModal = async (eventType: string, eventData: { [key: string]: 
  */
 const eventModalBox = (options: ModalBoxOptions) => {
   // 创建 Vue 应用实例
-  const app = createApp(EventModal, {
-    width: options.width,
-    height: options.height,
-    title: options.title,
-    body: options.body,
-    close: close, // 注入关闭方法
-  })
+  const app = createApp(EventModal, { ...options, close: close })
 
   install(app) // 安装自定义插件
 
