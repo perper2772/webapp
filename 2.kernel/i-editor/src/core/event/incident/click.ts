@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 10:34:53
  * @LastEditors: actor
- * @LastEditTime: 2025-05-12 16:39:25
+ * @LastEditTime: 2025-05-15 15:41:00
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\event\incident\click.ts
  * @Description: 点击事件
  */
@@ -54,8 +54,8 @@ export function click(evt: MouseEvent, host: CanvasEvent): void {
     }
 
     // 如果当前元素存在代码属性，则替换元素数据
-    if (currentEl?.code) {
-      editor.getInsertNewData().replaceELData(currentEl.code, str)
+    if (!!currentEl && (currentEl?.code || currentEl?.controlId)) {
+      editor.getInsertNewData().replaceELData(currentEl, str)
     }
   })
 }

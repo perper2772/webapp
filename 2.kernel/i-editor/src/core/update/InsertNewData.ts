@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-15 15:01:38
+ * @LastEditTime: 2025-05-15 15:40:12
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -132,7 +132,7 @@ export class InsertNewData {
   }
 
   public replaceElement(payload: any) {
-    let { code, text, temlIndex, elementArr, temlIndexNo = null } = payload,
+    let { code, controlId, text, temlIndex, elementArr, temlIndexNo = null } = payload,
       addElLen: number = !!text ? text.length : 0,
       inheritAttr: IElement = {}
 
@@ -145,13 +145,15 @@ export class InsertNewData {
       if (item.type === ElementType.TABLE) {
         for (let tr of item.trArr) {
           for (let td of tr) {
-            this.replaceElement({ code, text, temlIndex, temlIndexNo, elementArr: td })
+            this.replaceElement({ code, controlId, text, temlIndex, temlIndexNo, elementArr: td })
           }
         }
       } else if (
         // 处理替换满足条件的控件
         (temlIndexNo != null && temlIndexNo == temlIndex && item.code === code) ||
-        (temlIndexNo == null && item.code === code)
+        (temlIndexNo == null && item.code === code) ||
+        (temlIndexNo != null && temlIndexNo == temlIndex && item.controlId === controlId) ||
+        (temlIndexNo == null && item.code === controlId)
       ) {
         //满足删除条件的， 到了最后一个元素的时候，保留一份，因为替换的内容需要继承相关属性
         if (
@@ -223,7 +225,7 @@ export class InsertNewData {
    * @param text 替换的文本
    * @param controlId 控件ID
    */
-  public replaceELData(code: string, text: string) {
+  public replaceELData(element: IElement, text: string) {
     const cursorRecordData = this.editor.getCursorRecordData()
 
     let temlIndex: number | null = cursorRecordData.hasOwnProperty('temlIndex') ? Number(cursorRecordData.temlIndex) : null
@@ -231,7 +233,7 @@ export class InsertNewData {
 
     for (let key in elementList) {
       let elementArr: IElement[] = elementList[key]
-      this.replaceElement({ code, text, temlIndex, elementArr })
+      this.replaceElement({ code: element?.code, controlId: element?.controlId, text, temlIndex, elementArr })
     }
 
     // 设置从第一页渲染
