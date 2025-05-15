@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-15 14:05:17
+ * @LastEditTime: 2025-05-15 16:05:33
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -42,10 +42,6 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
       const obj: any = {
         key: element.code,
         value: tmplJson[element.code],
-      }
-
-      if (!element?.controlId) {
-        element.controlId = 'control_' + generateRandomString()
       }
 
       if (!!obj && !!Object.keys(obj).length && !!obj.value) {
