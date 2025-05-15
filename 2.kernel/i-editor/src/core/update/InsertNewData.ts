@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-13 17:19:47
+ * @LastEditTime: 2025-05-15 15:01:38
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -120,7 +120,7 @@ export class InsertNewData {
       } else {
         cursorRecordData.prevEl = newElement[newElement.length - 1]
       }
-      editor.setcursorRecordData(cursorRecordData)
+      editor.setCursorRecordData(cursorRecordData)
       // 开始渲染
       editor.render({
         isSetCursor: true,
@@ -150,12 +150,8 @@ export class InsertNewData {
         }
       } else if (
         // 处理替换满足条件的控件
-        ((temlIndexNo != null && temlIndexNo == temlIndex && item.code === code) ||
-          (temlIndexNo == null && item.code === code)) &&
-        item.value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] &&
-        item.value != CONTROL_SYMBOL.CONTROL_TYPE_1[1] &&
-        item.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0] &&
-        item.value != CONTROL_SYMBOL.CONTROL_TYPE_2[1]
+        (temlIndexNo != null && temlIndexNo == temlIndex && item.code === code) ||
+        (temlIndexNo == null && item.code === code)
       ) {
         //满足删除条件的， 到了最后一个元素的时候，保留一份，因为替换的内容需要继承相关属性
         if (
@@ -167,23 +163,55 @@ export class InsertNewData {
         }
 
         // 满足条件的先删除
-        elementArr.elementList.splice(i, 1)
-        i--
+        if (
+          item.value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] ||
+          item.value != CONTROL_SYMBOL.CONTROL_TYPE_1[1] ||
+          item.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0] ||
+          item.value != CONTROL_SYMBOL.CONTROL_TYPE_2[1]
+        ) {
+          elementArr.elementList.splice(i, 1)
+          i--
+        }
 
         // 删除之后，在删除的地方添加新的内容
         if (Object.keys(inheritAttr).length > 0) {
-          for (let j: number = 0; j < addElLen; j++) {
+          for (let j: number = 0; j < addElLen + 2; j++) {
             i++
-            inheritAttr.value = text[j]
+
+            // 在对应的位置设置新的值
+            let val: string = text[j - 1]
+            if (j == 0) {
+              val = inheritAttr.controlType == CONTROL_TYPE.TYPE2 ? '[' : '{'
+            }
+            if (j == addElLen + 1) {
+              val = inheritAttr.controlType == CONTROL_TYPE.TYPE2 ? ']' : '}'
+            }
+            inheritAttr.value = val
 
             let newElement: IElement = JSON.parse(JSON.stringify(inheritAttr))
-            newElement.value = text[j]
+            newElement.value = val
 
-            elementArr.elementList.splice(i, 0, {
+            let newElementObj = {
               ...this.editor.getComputeElment().render(newElement),
               id: generateRandomString(),
-            })
-            if (j == addElLen - 1) inheritAttr = {}
+            }
+            elementArr.elementList.splice(i, 0, newElementObj)
+
+            // 设置鼠标在当前控件的最开始位置
+            // if(j==0){
+            //   this.editor.setCursorRecordData({
+            //     ...this.editor.getCursorRecordData(),
+            //     prevEl: newElementObj
+            //   })
+            // }
+            // if(j==1){
+            //   this.editor.setCursorRecordData({
+            //     ...this.editor.getCursorRecordData(),
+            //     nxetEl: newElementObj
+            //   })
+            // }
+
+            if (j == addElLen + 1) inheritAttr = {}
           }
         }
       }
@@ -210,6 +238,7 @@ export class InsertNewData {
     this.editor.setPageNo(0)
 
     // 重新渲染
+    // this.editor.render({ isSetCursor: true, isComputeRowAndPage: true, evtType: EventType.INPUT })
     this.editor.render({ isComputeRowAndPage: true })
   }
 

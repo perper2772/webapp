@@ -347,7 +347,7 @@ export default class Editor {
     this.editorZone = val
   }
   //设置光标定位的元素相关信息
-  public setcursorRecordData(val: ICursorRecordData) {
+  public setCursorRecordData(val: ICursorRecordData) {
     this.cursorRecordData = val
   }
   //设置鼠标按下x，y轴的位置以及页码信息
@@ -605,7 +605,7 @@ export default class Editor {
 
     // 定位光标
     if (isSetCursor) {
-      console.log('定位光标', evtType)
+      console.log('定位光标', evtType, this.getCursorRecordData())
       this.getCursor().getCursorPosition({ evtType })
     }
   }

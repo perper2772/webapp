@@ -467,7 +467,7 @@ export class Cursor {
       curLoc.x = cursorPosStartX
       // 存放鼠标的数据
       console.log('光标的位置：', cursorData)
-      this.editor.setcursorRecordData(cursorData) //
+      this.editor.setCursorRecordData(cursorData) //
       // 存放当前触发的页数
       this.editor.setPageNo(pageNumber)
       // }
