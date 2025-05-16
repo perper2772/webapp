@@ -31,7 +31,7 @@
             @change="onQuery"
           />
         </el-form-item>
-        <el-form-item label="状态">
+        <el-form-item label="状态" prop="readStatus">
           <el-select v-model="formData.readStatus" filterable clearable placeholder="请选择状态" @change="onQuery">
             <el-option v-for="item in ReadState" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
