@@ -1,0 +1,770 @@
+{
+  "cells": [
+    {
+      "shape": "edge",
+      "attrs": {
+        "line": {
+          "stroke": "#409EFF",
+          "targetMarker": {
+            "name": "block",
+            "width": 12,
+            "height": 8
+          }
+        }
+      },
+      "id": "78c1cdf6-2b0e-4f80-a342-8101960933c1",
+      "zIndex": 0,
+      "source": {
+        "cell": "31c0dc24-68c0-472f-bd89-70521236ea69",
+        "port": "5ba46f30-b8e2-46ba-84d5-1ccdd38692dd"
+      },
+      "target": {
+        "cell": "fcbd5883-2857-4c72-9954-97bb24dcd3f4",
+        "port": "e6b5cc36-842c-4515-81e4-aee9080a4b21"
+      }
+    },
+    {
+      "shape": "edge",
+      "attrs": {
+        "line": {
+          "stroke": "#409EFF",
+          "targetMarker": {
+            "name": "block",
+            "width": 12,
+            "height": 8
+          }
+        }
+      },
+      "id": "b2e6b1e4-86dc-4454-acc1-a867a26e9772",
+      "zIndex": 0,
+      "source": {
+        "cell": "fcbd5883-2857-4c72-9954-97bb24dcd3f4",
+        "port": "db536b79-3788-4bf3-885f-a2b33fbf89fb"
+      },
+      "target": {
+        "cell": "c82d0f7f-0778-409b-836b-d255a4962b40",
+        "port": "1b4ff3e3-513d-4ae0-80db-4653712d593a"
+      }
+    },
+    {
+      "position": {
+        "x": 110,
+        "y": 193
+      },
+      "size": {
+        "width": 140,
+        "height": 64
+      },
+      "view": "vue-shape-view",
+      "attrs": {
+        "body": {
+          "opacity": 1
+        }
+      },
+      "shape": "THEN",
+      "data": {},
+      "ports": {
+        "groups": {
+          "top": {
+            "position": "top",
+            "attrs": {
+              "circle": {
+                "r": 5,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff",
+                "style": {
+                  "visibility": "hidden"
+                }
+              }
+            }
+          },
+          "right": {
+            "position": "right",
+            "attrs": {
+              "circle": {
+                "r": 5,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff",
+                "style": {
+                  "visibility": "hidden"
+                }
+              }
+            }
+          },
+          "bottom": {
+            "position": "bottom",
+            "attrs": {
+              "circle": {
+                "r": 5,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff",
+                "style": {
+                  "visibility": "hidden"
+                }
+              }
+            }
+          },
+          "left": {
+            "position": "left",
+            "attrs": {
+              "circle": {
+                "r": 5,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff",
+                "style": {
+                  "visibility": "hidden"
+                }
+              }
+            }
+          }
+        },
+        "items": [
+          {
+            "group": "top",
+            "id": "5ba46f30-b8e2-46ba-84d5-1ccdd38692dd"
+          },
+          {
+            "group": "bottom",
+            "id": "6ef21ca6-451a-446f-b10c-aa45571c50ed"
+          }
+        ]
+      },
+      "id": "31c0dc24-68c0-472f-bd89-70521236ea69",
+      "zIndex": 1
+    },
+    {
+      "position": {
+        "x": 379.9999999999993,
+        "y": 65
+      },
+      "size": {
+        "width": 430,
+        "height": 320
+      },
+      "view": "vue-shape-view",
+      "attrs": {
+        "body": {
+          "opacity": 1
+        }
+      },
+      "shape": "WHEN",
+      "data": {
+        "parent": true,
+        "children": []
+      },
+      "ports": {
+        "groups": {
+          "top": {
+            "position": "top",
+            "attrs": {
+              "circle": {
+                "r": 5,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff",
+                "style": {
+                  "visibility": "hidden"
+                }
+              }
+            }
+          },
+          "right": {
+            "position": "right",
+            "attrs": {
+              "circle": {
+                "r": 5,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff",
+                "style": {
+                  "visibility": "hidden"
+                }
+              }
+            }
+          },
+          "bottom": {
+            "position": "bottom",
+            "attrs": {
+              "circle": {
+                "r": 5,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff",
+                "style": {
+                  "visibility": "hidden"
+                }
+              }
+            }
+          },
+          "left": {
+            "position": "left",
+            "attrs": {
+              "circle": {
+                "r": 5,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff",
+                "style": {
+                  "visibility": "hidden"
+                }
+              }
+            }
+          }
+        },
+        "items": [
+          {
+            "group": "top",
+            "id": "2799e7a4-7db6-413d-ae28-56cb5d2b8d34"
+          },
+          {
+            "group": "right",
+            "id": "db536b79-3788-4bf3-885f-a2b33fbf89fb"
+          },
+          {
+            "group": "bottom",
+            "id": "d092e568-b8c1-43e3-aa4e-d7b8c6fa3ba4"
+          },
+          {
+            "group": "left",
+            "id": "e6b5cc36-842c-4515-81e4-aee9080a4b21"
+          }
+        ]
+      },
+      "id": "fcbd5883-2857-4c72-9954-97bb24dcd3f4",
+      "zIndex": 2,
+      "children": [
+        "2eca79a1-be26-4a82-8bcf-f6590742340c",
+        "c2b952ec-3f5b-4c2a-a180-f217939c9f57",
+        "e07de58a-17e9-4014-84a1-63675ace3713",
+        "291dbd6c-22a4-4350-bb9b-d794d4b877de",
+        "99e76279-9878-4cc8-9cba-16d3792d7e86"
+      ]
+    },
+    {
+      "position": {
+        "x": 980,
+        "y": 257
+      },
+      "size": {
+        "width": 140,
+        "height": 64
+      },
+      "view": "vue-shape-view",
+      "attrs": {
+        "body": {
+          "opacity": 1
+        }
+      },
+      "shape": "THEN",
+      "data": {},
+      "ports": {
+        "groups": {
+          "top": {
+            "position": "top",
+            "attrs": {
+              "circle": {
+                "r": 5,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff",
+                "style": {
+                  "visibility": "hidden"
+                }
+              }
+            }
+          },
+          "right": {
+            "position": "right",
+            "attrs": {
+              "circle": {
+                "r": 5,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff",
+                "style": {
+                  "visibility": "hidden"
+                }
+              }
+            }
+          },
+          "bottom": {
+            "position": "bottom",
+            "attrs": {
+              "circle": {
+                "r": 5,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff",
+                "style": {
+                  "visibility": "hidden"
+                }
+              }
+            }
+          },
+          "left": {
+            "position": "left",
+            "attrs": {
+              "circle": {
+                "r": 5,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff",
+                "style": {
+                  "visibility": "hidden"
+                }
+              }
+            }
+          }
+        },
+        "items": [
+          {
+            "group": "top",
+            "id": "1b4ff3e3-513d-4ae0-80db-4653712d593a"
+          },
+          {
+            "group": "bottom",
+            "id": "155f89b5-c48f-41f5-a2fa-4854ed7596ae"
+          }
+        ]
+      },
+      "id": "c82d0f7f-0778-409b-836b-d255a4962b40",
+      "zIndex": 3
+    },
+    {
+      "position": {
+        "x": 420,
+        "y": 160
+      },
+      "size": {
+        "width": 140,
+        "height": 64
+      },
+      "view": "vue-shape-view",
+      "attrs": {
+        "body": {
+          "opacity": 1
+        }
+      },
+      "shape": "NodeComponent",
+      "data": {},
+      "ports": {
+        "groups": {
+          "top": {
+            "position": "top",
+            "attrs": {
+              "circle": {
+                "r": 5,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff",
+                "style": {
+                  "visibility": "hidden"
+                }
+              }
+            }
+          },
+          "right": {
+            "position": "right",
+            "attrs": {
+              "circle": {
+                "r": 5,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff",
+                "style": {
+                  "visibility": "hidden"
+                }
+              }
+            }
+          },
+          "bottom": {
+            "position": "bottom",
+            "attrs": {
+              "circle": {
+                "r": 5,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff",
+                "style": {
+                  "visibility": "hidden"
+                }
+              }
+            }
+          },
+          "left": {
+            "position": "left",
+            "attrs": {
+              "circle": {
+                "r": 5,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff",
+                "style": {
+                  "visibility": "hidden"
+                }
+              }
+            }
+          }
+        },
+        "items": [
+          {
+            "group": "top",
+            "id": "5bcfda2e-83e4-46d2-9513-099006ee0f9c"
+          },
+          {
+            "group": "right",
+            "id": "eb86662c-65bb-4f53-a16c-f554e078470f"
+          },
+          {
+            "group": "bottom",
+            "id": "d1e65e7c-2d2d-4218-af18-d6e2b8eebf8c"
+          },
+          {
+            "group": "left",
+            "id": "f726f5ea-c224-4a82-886b-3ab2cb508d48"
+          }
+        ]
+      },
+      "id": "2eca79a1-be26-4a82-8bcf-f6590742340c",
+      "zIndex": 4,
+      "parent": "fcbd5883-2857-4c72-9954-97bb24dcd3f4"
+    },
+    {
+      "position": {
+        "x": 630,
+        "y": 160
+      },
+      "size": {
+        "width": 140,
+        "height": 64
+      },
+      "view": "vue-shape-view",
+      "attrs": {
+        "body": {
+          "opacity": 1
+        }
+      },
+      "shape": "NodeComponent",
+      "data": {},
+      "ports": {
+        "groups": {
+          "top": {
+            "position": "top",
+            "attrs": {
+              "circle": {
+                "r": 5,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff",
+                "style": {
+                  "visibility": "hidden"
+                }
+              }
+            }
+          },
+          "right": {
+            "position": "right",
+            "attrs": {
+              "circle": {
+                "r": 5,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff",
+                "style": {
+                  "visibility": "hidden"
+                }
+              }
+            }
+          },
+          "bottom": {
+            "position": "bottom",
+            "attrs": {
+              "circle": {
+                "r": 5,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff",
+                "style": {
+                  "visibility": "hidden"
+                }
+              }
+            }
+          },
+          "left": {
+            "position": "left",
+            "attrs": {
+              "circle": {
+                "r": 5,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff",
+                "style": {
+                  "visibility": "hidden"
+                }
+              }
+            }
+          }
+        },
+        "items": [
+          {
+            "group": "top",
+            "id": "f40ba2cd-d003-4a92-b6b9-ef9f95f2cba3"
+          },
+          {
+            "group": "right",
+            "id": "270fbf43-4558-45ce-b8c5-a621b1911147"
+          },
+          {
+            "group": "bottom",
+            "id": "c8452d60-b1f5-4a14-a397-83ef2c78550a"
+          },
+          {
+            "group": "left",
+            "id": "cf5cb477-ac68-4f82-a88c-a2faeae2250b"
+          }
+        ]
+      },
+      "id": "c2b952ec-3f5b-4c2a-a180-f217939c9f57",
+      "zIndex": 5,
+      "parent": "fcbd5883-2857-4c72-9954-97bb24dcd3f4"
+    },
+    {
+      "position": {
+        "x": 410,
+        "y": 270
+      },
+      "size": {
+        "width": 140,
+        "height": 64
+      },
+      "view": "vue-shape-view",
+      "attrs": {
+        "body": {
+          "opacity": 1
+        }
+      },
+      "shape": "THEN",
+      "data": {},
+      "ports": {
+        "groups": {
+          "top": {
+            "position": "top",
+            "attrs": {
+              "circle": {
+                "r": 5,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff",
+                "style": {
+                  "visibility": "hidden"
+                }
+              }
+            }
+          },
+          "right": {
+            "position": "right",
+            "attrs": {
+              "circle": {
+                "r": 5,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff",
+                "style": {
+                  "visibility": "hidden"
+                }
+              }
+            }
+          },
+          "bottom": {
+            "position": "bottom",
+            "attrs": {
+              "circle": {
+                "r": 5,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff",
+                "style": {
+                  "visibility": "hidden"
+                }
+              }
+            }
+          },
+          "left": {
+            "position": "left",
+            "attrs": {
+              "circle": {
+                "r": 5,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff",
+                "style": {
+                  "visibility": "hidden"
+                }
+              }
+            }
+          }
+        },
+        "items": [
+          {
+            "group": "top",
+            "id": "1ec7a5c5-dc17-41b3-b736-eb70dcb7ee78"
+          },
+          {
+            "group": "bottom",
+            "id": "f961e4e7-26bc-4ad1-966e-3cd4a84c8a30"
+          }
+        ]
+      },
+      "id": "e07de58a-17e9-4014-84a1-63675ace3713",
+      "zIndex": 6,
+      "parent": "fcbd5883-2857-4c72-9954-97bb24dcd3f4"
+    },
+    {
+      "position": {
+        "x": 630,
+        "y": 270
+      },
+      "size": {
+        "width": 140,
+        "height": 64
+      },
+      "view": "vue-shape-view",
+      "attrs": {
+        "body": {
+          "opacity": 1
+        }
+      },
+      "shape": "THEN",
+      "data": {},
+      "ports": {
+        "groups": {
+          "top": {
+            "position": "top",
+            "attrs": {
+              "circle": {
+                "r": 5,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff",
+                "style": {
+                  "visibility": "hidden"
+                }
+              }
+            }
+          },
+          "right": {
+            "position": "right",
+            "attrs": {
+              "circle": {
+                "r": 5,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff",
+                "style": {
+                  "visibility": "hidden"
+                }
+              }
+            }
+          },
+          "bottom": {
+            "position": "bottom",
+            "attrs": {
+              "circle": {
+                "r": 5,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff",
+                "style": {
+                  "visibility": "hidden"
+                }
+              }
+            }
+          },
+          "left": {
+            "position": "left",
+            "attrs": {
+              "circle": {
+                "r": 5,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff",
+                "style": {
+                  "visibility": "hidden"
+                }
+              }
+            }
+          }
+        },
+        "items": [
+          {
+            "group": "top",
+            "id": "09cf678d-32c2-4b42-88a2-6438ea02c08e"
+          },
+          {
+            "group": "bottom",
+            "id": "ce89df5f-7bef-46f4-8881-39e68dfeba6c"
+          }
+        ]
+      },
+      "id": "291dbd6c-22a4-4350-bb9b-d794d4b877de",
+      "zIndex": 7,
+      "parent": "fcbd5883-2857-4c72-9954-97bb24dcd3f4"
+    },
+    {
+      "shape": "edge",
+      "attrs": {
+        "line": {
+          "stroke": "#409EFF",
+          "targetMarker": {
+            "name": "block",
+            "width": 12,
+            "height": 8
+          }
+        }
+      },
+      "id": "99e76279-9878-4cc8-9cba-16d3792d7e86",
+      "zIndex": 8,
+      "source": {
+        "cell": "e07de58a-17e9-4014-84a1-63675ace3713",
+        "port": "1ec7a5c5-dc17-41b3-b736-eb70dcb7ee78"
+      },
+      "target": {
+        "cell": "291dbd6c-22a4-4350-bb9b-d794d4b877de",
+        "port": "09cf678d-32c2-4b42-88a2-6438ea02c08e"
+      },
+      "parent": "fcbd5883-2857-4c72-9954-97bb24dcd3f4"
+    }
+  ]
+}

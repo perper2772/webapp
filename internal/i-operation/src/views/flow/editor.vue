@@ -11,14 +11,26 @@
         <!-- 必须添加 -->
       </div>
     </div>
-    <div style="width: 300px">
+    <div style="width: 300px; padding: 12px 8px">
       <el-button type="primary" @click="getCells">
         <div>发发发发发发</div>
       </el-button>
       <el-button type="primary" @click="toEl">toEl</el-button>
       <el-button @click="exportGraph">导出流程图</el-button>
-      <div>{{ state.getSelected }}</div>
-      <div>{{ state.exper }}</div>
+      <el-form ref="form" :model="state.getSelected" style="margin: 25px 12px">
+        <el-form-item label="节点ID">
+          <el-input v-model="state.getSelected.id" placeholder="请输入节点ID" />
+        </el-form-item>
+        <el-form-item label="节点名称">
+          <el-input v-model="state.getSelected.name" placeholder="请输入节点名称" />
+        </el-form-item>
+        <el-form-item label="节点描述">
+          <el-input v-model="state.getSelected.desc" placeholder="请输入节点描述" />
+        </el-form-item>
+        <el-form-item label="节点类型"> </el-form-item>
+      </el-form>
+
+      <el-button @click="setGraph">保存</el-button>
     </div>
 
     <el-select
@@ -48,9 +60,11 @@
   import { getTeleport } from '@antv/x6-vue-shape'
   import CompList from './panels/comp-list.vue'
   import { NODE_WIDTH, NODE_HEIGHT } from './constant/index'
+  import ELBuilder from './model/builder'
 
   import { registerNode } from './cells'
   import { useLiteflowExpression } from './utils/useLiteflowExpression'
+  import flowJSON from './json.json'
 
   const TeleportContainer = defineComponent(getTeleport())
   const container = ref(null)
@@ -58,7 +72,7 @@
   const state = reactive({
     flowGraph: null,
     flowDnd: null,
-    getSelected: null,
+    getSelected: { id: '', name: '', desc: '', type: '' },
     exper: null,
   })
 
@@ -85,6 +99,7 @@
       background: {
         color: '#FAFCFF',
       },
+      embedding: true,
       mousewheel: {
         enabled: true,
         zoomAtMousePosition: true,
@@ -110,7 +125,8 @@
         },
         anchor: 'center',
         connectionPoint: 'anchor',
-        allowBlank: false,
+        allowMulti: false, // 是否允许连接到多个节点
+        allowBlank: false, // 禁止连接到空白画布
         snap: {
           radius: 20, //自动吸附半径
         },
@@ -165,6 +181,7 @@
           multiple: true,
           rubberband: false,
           movable: true,
+          showNodeSelectionBox: false,
         })
       )
       .use(
@@ -204,10 +221,9 @@
     state.flowGraph.on('node:selected', (edge) => {
       console.log(`output->selected`, edge)
 
-      state.getSelected = edge.node
+      state.getSelected = edge.node.toJSON()
     })
     state.flowGraph.on('node:mouseenter', (edge) => {
-      console.log(`output->mouseenter`, edge.node._model)
       const container = document.getElementById('graph-container')
       const ports = container.querySelectorAll('.x6-port-body')
       showPorts(ports, true)
@@ -369,10 +385,17 @@
         return node.clone({ keepId: true }).attr({ body: { opacity: 1 } })
       }, // 克隆拖拽节点
       getDropNode: (node) => {
+        console.log(`getDropNodeoutput->node`, node)
+        console.log(`toJSON->node`, node.toJSON())
+        const nodebuilder = ELBuilder.createELNode(node.type)
+        console.log(`nodebuilder->nodebuilder`, nodebuilder)
         return state.flowGraph.createNode(node.toJSON())
+        return nodebuilder
       }, // 创建放置节点
     })
 
+    console.log(`output->flowJSON`, flowJSON)
+    state.flowGraph.fromJSON(flowJSON)
     /*
         //使用 graph.startBatch() 和 graph.stopBatch() 减少频繁更新导致的性能损耗
         let timer;
@@ -407,7 +430,6 @@
 
   // 控制连接桩显示/隐藏
   const showPorts = (ports, show) => {
-    console.log(`output->ports`, ports)
     for (let i = 0, len = ports.length; i < len; i += 1) {
       ports[i].style.visibility = show ? 'visible' : 'hidden'
     }
@@ -490,11 +512,18 @@
     state.exper = generateExpression()
 
     console.log(`output->elper`, state.exper)
+
+    console.log(`output->state.flowGraph`, state.flowGraph)
   }
 
   const exportGraph = () => {
     const json = state.flowGraph.toJSON()
     console.log('流程图数据:', json)
+    console.log('toString', json.toString())
+  }
+
+  const setGraph = () => {
+    state.flowGraph.createNode(state.getSelected)
   }
 
   const resize = () => {
