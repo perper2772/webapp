@@ -1,12 +1,12 @@
 // 引入 Vue 相关函数和组件
 import { createApp, h, Component, VNode } from 'vue'
 import install from '@/install.ts' // 自定义插件安装函数
-import { ElementType } from '../../dataset/enum/ElementType'
 import EventModal from './EventModal.vue' // 模态框容器组件
 import CommonDict from './CommonDict.vue' // 公共字典事件组件
 import BaseDict from './BaseDict.vue' // 基础字典事件组件
 import AreaCascader from './AreaCascader.vue' // 省市区事件组件
 import DatePanel from './DatePanel .vue' // 日期组件
+import DropDown from './DropDown.vue' // 下拉选项组件
 import { IElement } from '../../interface/IElementList'
 
 /** 选项基础类型 */
@@ -52,6 +52,7 @@ export enum EventAttr {
   CITY = 'city',
   AREA = 'area',
   DATE = 'date',
+  DROPDOWNBOX = 'dropDownBox',
 }
 
 /**
@@ -98,6 +99,12 @@ export const eventConfig: EventConfig[] = [
     sourceType: EventAttr.DATE,
     modal: { title: '日期录入', width: '350px' },
     props: ['format'],
+  },
+  {
+    component: DropDown, //下拉选项
+    sourceType: EventAttr.DROPDOWNBOX,
+    modal: { title: '下拉选项', width: '350px' },
+    props: ['option', 'value'],
   },
 ]
 
