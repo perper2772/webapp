@@ -23,7 +23,7 @@ interface ModalConfig {
 }
 
 /** 事件配置项类型 */
-interface EventConfig {
+export interface EventTypes {
   /** 使用的 Vue 组件 */
   component: Component
   /** 支持的事件类型数组 */
@@ -60,7 +60,7 @@ export const eventOptions: Options[] = [
  * 事件类型配置表
  * 定义不同事件类型对应的组件和模态框参数
  */
-const eventConfig: EventConfig[] = [
+export const eventTypes: EventTypes[] = [
   /**
    * 事件类型选项组件
    */
@@ -97,39 +97,22 @@ const eventConfig: EventConfig[] = [
  * @param eventType 事件类型
  * @returns Promise 返回用户选择的数据
  */
-export const eventModal = async (currentEl: IElement | undefined): Promise<any> => {
+export const eventModalBox = async (currentEl: IElement | undefined, eventItem: EventTypes): Promise<any> => {
   return new Promise<any>((resolve) => {
-    // 获取当前元素的事件属性或类型
-    const eventType: string = currentEl?.eventAttr || currentEl?.type || ''
-
-    // 查找匹配的事件配置
-    const item = eventConfig.find((i: EventConfig) => {
-      if (typeof i.sourceType === 'string') {
-        return i.sourceType == eventType
-      }
-      return i.sourceType.includes(eventType)
-    })
-
-    if (!item) {
-      throw new Error(`未找到 ${eventType} 对应的事件配置`)
-    }
-
     // 提取当前元素的属性，匹配事件配置中定义的 props
     const componentProps: Record<string, any> = {}
-    if (item.props) {
+    if (eventItem.props) {
       for (const key in currentEl) {
-        if (item.props.includes(key)) {
-          componentProps[key] = currentEl[key]
-        }
+        if (eventItem.props.includes(key)) componentProps[key] = currentEl[key]
       }
     }
 
     // 创建模态框实例
-    const app = eventModalBox({
-      ...item.modal,
+    const app = createModalBox({
+      ...eventItem.modal,
       // 渲染内容区域组件
       component: () =>
-        h(item.component, {
+        h(eventItem.component, {
           ...componentProps,
           confirm: (data: any) => {
             resolve(data) // 提交数据
@@ -145,7 +128,7 @@ export const eventModal = async (currentEl: IElement | undefined): Promise<any> 
  * @param options 模态框配置参数
  * @returns 包含关闭方法的对象
  */
-const eventModalBox = (options: ModalBoxOptions) => {
+const createModalBox = (options: ModalBoxOptions) => {
   // 创建 Vue 应用实例
   const app = createApp(EventModal, { ...options, close: close })
 
