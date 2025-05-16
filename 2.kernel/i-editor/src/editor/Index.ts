@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-16 14:14:58
+ * @LastEditTime: 2025-05-16 16:01:19
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -17,7 +17,7 @@ import { IElement, IElementList } from '../interface/IElementList'
 import { splitWithPlaceholdersArr } from '../utils/index'
 import { ElementType } from '../dataset/enum/ElementType'
 import { CONTROL_SYMBOL, CONTROL_TYPE } from '../dataset/constant/Common'
-import { h } from 'vue'
+import { clearInvalidStrArrSpaces } from '../utils/clearInvalidSpaces'
 
 // 初始化编辑器实例
 let inst: any = null
@@ -43,7 +43,7 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
           : !!element?.selectValue
             ? element?.selectValue
             : [],
-        option: string[] = element.option.split('\n'),
+        option: string[] = clearInvalidStrArrSpaces(element.option.split('\n')),
         newElmentArr: IElement[] = [],
         elData: IElement = JSON.parse(JSON.stringify(element))
       for (let selectItem of option) {
