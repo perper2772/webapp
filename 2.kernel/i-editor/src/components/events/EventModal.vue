@@ -1,5 +1,15 @@
 <template>
-  <v-window v-model="dialogVisible" :title="title" :width="width" :height="height" align-center @close="props.close()">
+  <v-window
+    close-on-click-modal
+    style="box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.25)"
+    :modal="false"
+    v-model="dialogVisible"
+    :title="title"
+    :width="width"
+    :height="height"
+    align-center
+    @close="props.close()"
+  >
     <component :is="component" />
   </v-window>
 </template>
