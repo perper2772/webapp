@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-15 17:30:22
+ * @LastEditTime: 2025-05-16 18:01:03
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\frame\ComputeElment.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -36,10 +36,13 @@ export class ComputeElment {
       elementTypeArr: string[] = [
         `${ElementType.TABLE}`,
         `${ElementType.IMAGE}`,
-        `${ElementType.CHECKBOX}`,
-        `${ElementType.RADIO}`,
+        `${ElementType.BAR_CODE}`,
+        `${ElementType.QR_CODE}`,
         `${ElementType.PH_SYMBOL}`,
         `${ElementType.SEPARATOR}`,
+        `${ElementType.TOOTH}`,
+        `${ElementType.MENSTRUAL}`,
+        `${ElementType.FETUS}`,
       ]
 
     // 创建一个临时canvas用来测量文本信息
