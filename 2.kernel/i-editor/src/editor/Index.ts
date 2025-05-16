@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-16 16:01:19
+ * @LastEditTime: 2025-05-16 17:35:27
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -74,7 +74,6 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
         value: element.controlType == CONTROL_TYPE.TYPE1 ? '}' : ']',
       })
 
-      console.log(55555, newElmentArr)
       elementArr.splice(i, 1, ...newElmentArr)
       i += newElmentArr.length - 1
     } else if (!!element.controlType && !!element.code && !!tmplJson[element.code]) {

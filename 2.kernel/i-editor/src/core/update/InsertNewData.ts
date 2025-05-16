@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-16 16:53:46
+ * @LastEditTime: 2025-05-16 17:35:56
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -294,7 +294,7 @@ export class InsertNewData {
             ? (cursorElement.inheritedStyle!.controlId as string)
             : '', // 获取控件父级控件ID
         controlId: string = 'control_' + generateRandomString() // 生成控件ID
-      console.log(3333333, values)
+
       //values 最前面添加CONTROL_SYMBOL.CONTROL_TYPE_1[0] ，末尾添加CONTROL_SYMBOL.CONTROL_TYPE_1[1]
       values.unshift(CONTROL_SYMBOL.CONTROL_TYPE_1[0]) // 在数组开头添加{
       values.push(CONTROL_SYMBOL.CONTROL_TYPE_1[1]) // 在数组末尾添加}
