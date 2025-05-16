@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-15 16:05:33
+ * @LastEditTime: 2025-05-15 16:31:38
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -17,7 +17,6 @@ import { IElement, IElementList } from '../interface/IElementList'
 import { splitWithPlaceholdersArr } from '../utils/index'
 import { ElementType } from '../dataset/enum/ElementType'
 import { CONTROL_SYMBOL, CONTROL_TYPE } from '../dataset/constant/Common'
-import { generateRandomString } from '../utils/generateMixed'
 
 // 初始化编辑器实例
 let inst: any = null
@@ -26,8 +25,6 @@ let inst: any = null
 const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
   let bracketCondeIndex: number = -1 // 记录中括号被分割的段数
   let bracketCode: string = '' // 记录中括号的code
-  let smallDefaultValue: string = '{}'
-  let middleDefaultValue: string = '[]'
 
   for (let element of elementArr) {
     if (element.type === ElementType.TABLE) {

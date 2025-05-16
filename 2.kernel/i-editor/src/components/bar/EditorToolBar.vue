@@ -3,8 +3,8 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-18 14:43:07
- * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
+ * @LastEditTime: 2025-05-16 10:07:46
+ * @FilePath: \wos-web\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
 <template>
@@ -218,13 +218,13 @@
       state.PopUp.title = child.label
 
       // 点击日期
-      if (ElementType.DATE == child.elementType) {
-        // 设置弹出框的宽度、可见性、按钮状态和数据
-        state.PopUp.width = '320px'
-        state.PopUp.visible = true
-        state.PopUp.button = true
-        state.PopUp.data = { ...textdateInput } // 初始化日期数据
-      }
+      // if (ElementType.DATE == child.elementType) {
+      //   // 设置弹出框的宽度、可见性、按钮状态和数据
+      //   state.PopUp.width = '320px'
+      //   state.PopUp.visible = true
+      //   state.PopUp.button = true
+      //   state.PopUp.data = { ...textdateInput } // 初始化日期数据
+      // }
 
       // 点击签名
       if (ElementType.SIGNATURE == child.elementType) {
@@ -253,6 +253,14 @@
       initialization({
         modelValue: true,
         data: { ...textInput },
+        elementType: child.elementType,
+      })
+    }
+    // 点击时间
+    if (ElementType.DATE == child.elementType) {
+      initialization({
+        modelValue: true,
+        data: { ...textdateInput },
         elementType: child.elementType,
       })
     }

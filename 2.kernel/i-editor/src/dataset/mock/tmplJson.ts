@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-05-15 16:29:07
+ * @LastEditTime: 2025-05-15 17:27:58
  * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -53,7 +53,15 @@ const elementList = {
       fontSize: 14,
     },
     {
-      value: '\n\n',
+      borderColor: '#000000',
+      borderType: 'solid',
+      borderWidth: 1,
+      controlId: 'control_xPhsJ~S#s1Zh9u7^OQZA_sNpp~hrB@DACvl#VpkY$p5g3YEVG9',
+      type: 'separator',
+      width: 649,
+    },
+    {
+      value: '\n',
     },
   ],
   body: [
@@ -195,7 +203,40 @@ const elementList = {
       ...textdropDownBox,
       controlId: 'control_8SSYPKPev674673467hhXzH5OpT0FGKYq',
     },
-    { value: '\n\n\n' },
+    { value: '\n' },
+    {
+      borderColor: '#000000',
+      borderType: 'solid',
+      borderWidth: 1,
+      controlId: 'control_xPhsJ~S#s1Zh9u7^OQZA_sNpp~hrB@DACvl#VpkY$p5g3YEVG9',
+      type: 'separator',
+      width: 649,
+    },
+    {
+      borderColor: '#000000',
+      borderType: 'dashed',
+      borderWidth: 1,
+      controlId: 'control_xPhsJ~S#s1Zh9u7^OQZA_sNpp~hrB@Dp5g3YEVG9',
+      type: 'separator',
+      width: 649,
+    },
+    {
+      borderColor: '#000000',
+      borderType: 'dotted',
+      borderWidth: 1,
+      controlId: 'control_xPhA_sNpp~hrB@DACvl#VpkY$p5g3YEVG9',
+      type: 'separator',
+      width: 649,
+    },
+    {
+      borderColor: '#000000',
+      borderType: 'double',
+      borderWidth: 1,
+      controlId: 'control_xPhsJ~S#s1Zh9u7^OQZA_sNpp~hrB@Dp5g3YEVG9',
+      type: 'separator',
+      width: 649,
+    },
+    { value: '\n' },
     {
       value:
         '左左左左文字测试中马同为亚太重要发展中国家、新兴市场经济体代表和全球南方重要参与者，两国都致力于维护亚洲家园的和平发展2',
