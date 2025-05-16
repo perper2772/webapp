@@ -1,12 +1,19 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-05-15 17:27:58
+ * @LastEditTime: 2025-05-16 14:43:43
  * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
 import { CONTROL_TYPE, SHOW_KEY_VAL } from '../constant/Common'
-import { textInput, textdateInput, textdropDownBox, textImageInput } from '../constant/ElasticArea'
+import {
+  textInput,
+  textdateInput,
+  textdropDownBox,
+  textImageInput,
+  textcheckInput,
+  textRadioInput,
+} from '../constant/ElasticArea'
 import { ElementType } from '../enum/ElementType'
 
 const elementList = {
@@ -202,6 +209,30 @@ const elementList = {
     {
       ...textdropDownBox,
       controlId: 'control_8SSYPKPev674673467hhXzH5OpT0FGKYq',
+    },
+    {
+      ...textcheckInput,
+      option: '男\n女\n未知性别',
+      controlId: 'control_8SSYtet352412edasgewhhXzH5OpT0FGKYq',
+    },
+    {
+      ...textcheckInput,
+      selectValue: '["选项1","选项2"]',
+      controlId: 'control_8SSYte5734twet235rwrwhhXzH5OpT0FGKYq',
+    },
+    {
+      ...textcheckInput,
+      selectValue: '["选项2"]',
+      controlId: 'control_8SSYte573467346ewhhXzH5OpT0FGKYq',
+    },
+    {
+      ...textRadioInput,
+      controlId: 'control_8SSYtetdfhsdtwet34tgasfas5OpT0FGKYq',
+    },
+    {
+      ...textRadioInput,
+      selectValue: '["选项1"]',
+      controlId: 'control_8SSYtejfgjfgjfgjfgjfas5OpT0FGKYq',
     },
     { value: '\n' },
     {

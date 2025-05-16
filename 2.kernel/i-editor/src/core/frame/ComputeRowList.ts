@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-15 17:29:39
+ * @LastEditTime: 2025-05-16 14:16:40
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -307,7 +307,6 @@ export class ComputeRowList {
                 // 减去当前字符的宽度
                 surplus -= measureTexts.metrics!.width!
                 prevElement!.metrics!.defaultWidth! += measureTexts.metrics!.width!
-                console.log('surplus', prevElement)
 
                 // 更新元素的宽度
                 element.metrics!.width! = element.metrics!.width! - measureTexts.metrics!.width!

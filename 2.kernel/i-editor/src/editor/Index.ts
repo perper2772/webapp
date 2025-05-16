@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-15 16:31:38
+ * @LastEditTime: 2025-05-16 14:14:58
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -17,6 +17,7 @@ import { IElement, IElementList } from '../interface/IElementList'
 import { splitWithPlaceholdersArr } from '../utils/index'
 import { ElementType } from '../dataset/enum/ElementType'
 import { CONTROL_SYMBOL, CONTROL_TYPE } from '../dataset/constant/Common'
+import { h } from 'vue'
 
 // 初始化编辑器实例
 let inst: any = null
@@ -26,13 +27,56 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
   let bracketCondeIndex: number = -1 // 记录中括号被分割的段数
   let bracketCode: string = '' // 记录中括号的code
 
-  for (let element of elementArr) {
+  // for (let element of elementArr) {
+  for (let i: number = 0; i < elementArr.length; i++) {
+    let element: IElement = elementArr[i]
     if (element.type === ElementType.TABLE) {
       for (let tr of element.trArr) {
         for (let td of tr) {
           setJsonToElmentFn(td.elementList, tmplJson)
         }
       }
+    } else if (!!element.type && (element.type == ElementType.CHECKBOX || element.type == ElementType.RADIO)) {
+      // 针对复选框或者单选框进行解析赋值
+      let selectValue: string[] = !!tmplJson[element?.code!]
+          ? tmplJson[element?.code!]
+          : !!element?.selectValue
+            ? element?.selectValue
+            : [],
+        option: string[] = element.option.split('\n'),
+        newElmentArr: IElement[] = [],
+        elData: IElement = JSON.parse(JSON.stringify(element))
+      for (let selectItem of option) {
+        let isSelect: boolean = !!selectValue.includes(selectItem)
+        let newElment: IElement = {
+            ...elData,
+            isSelect,
+            value: selectItem,
+          },
+          newElmentControlTypeIcon = {
+            ...elData,
+            isSelect,
+            value: '',
+            isSelectIcon: true,
+            width: 20,
+            height: 15,
+          }
+        newElmentArr.push(newElmentControlTypeIcon, newElment)
+      }
+
+      // 添加空间符号
+      newElmentArr.unshift({
+        ...elData,
+        value: element.controlType == CONTROL_TYPE.TYPE1 ? '{' : '[',
+      })
+      newElmentArr.push({
+        ...elData,
+        value: element.controlType == CONTROL_TYPE.TYPE1 ? '}' : ']',
+      })
+
+      console.log(55555, newElmentArr)
+      elementArr.splice(i, 1, ...newElmentArr)
+      i += newElmentArr.length - 1
     } else if (!!element.controlType && !!element.code && !!tmplJson[element.code]) {
       // 不是控件，不存在code， 不进行赋值
       // const obj: any = json.find((obj: any) => obj.key === element.code)
@@ -69,15 +113,13 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
     } else if (!!element.controlType) {
       let value: string = ''
       if (!!element.value) {
+        let elValue = element!.value as string
         if (
           !(
-            (element.value[0] == CONTROL_SYMBOL.CONTROL_TYPE_1[0] &&
-              element.value[element.value.length - 1] == CONTROL_SYMBOL.CONTROL_TYPE_1[1]) ||
-            (element.value[0] == CONTROL_SYMBOL.CONTROL_TYPE_2[0] &&
-              element.value[element.value.length - 1] == CONTROL_SYMBOL.CONTROL_TYPE_2[1])
+            (elValue[0] == CONTROL_SYMBOL.CONTROL_TYPE_1[0] && elValue[elValue.length - 1] == CONTROL_SYMBOL.CONTROL_TYPE_1[1]) ||
+            (elValue[0] == CONTROL_SYMBOL.CONTROL_TYPE_2[0] && elValue[elValue.length - 1] == CONTROL_SYMBOL.CONTROL_TYPE_2[1])
           )
         ) {
-          value
           if (element.controlType == CONTROL_TYPE.TYPE1) {
             value = '{' + element.value + '}'
           }
@@ -85,7 +127,7 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
             value = '[' + element.value + ']'
           }
         } else {
-          value = element.value
+          value = element.value as string
         }
       } else {
         if (element.controlType == CONTROL_TYPE.TYPE1) {

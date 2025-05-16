@@ -3,8 +3,8 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-24 16:19:01
- * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawSeparator.ts
+ * @LastEditTime: 2025-05-16 13:42:31
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\draw\DrawSeparator.ts
  * @Description: 绘制分隔线
  */
 import { BorderType } from '../../dataset/enum/ElementType'
@@ -21,7 +21,7 @@ export class DrawSeparator {
    */
   public render(flag: any) {
     let { ctx, renderWidth, renderHeight, item } = flag
-    console.log(7777777777, item)
+
     // 设置线条样式
     ctx.lineWidth = (item.borderWidth ? item.borderWidth : 1) * 0.5 // 线条宽度
     ctx.strokeStyle = item.borderColor ? item.borderColor : 'blue' // 线条颜色

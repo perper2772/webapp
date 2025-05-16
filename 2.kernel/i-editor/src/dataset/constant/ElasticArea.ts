@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-10 11:16:16
  * @LastEditors: actor
- * @LastEditTime: 2025-05-15 11:15:33
+ * @LastEditTime: 2025-05-16 13:44:01
  * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\constant\ElasticArea.ts
  * @Description: 弹窗内容区默认数据
  */
@@ -86,12 +86,13 @@ const textcheckInput: IElement = {
   borderColor: '',
   isSelect: false,
   value: '',
+  selectValue: '',
   type: ElementType.CHECKBOX,
 }
 //单选框初始化数据
 const textRadioInput: IElement = {
   code: '',
-  placeholder: '复选框',
+  placeholder: '单选框',
   controlType: CONTROL_TYPE.TYPE1,
   option: '选项1\n选项2\n选项3',
   backgroundColor: '',
@@ -102,6 +103,7 @@ const textRadioInput: IElement = {
   borderColor: '',
   isSelect: false,
   value: '',
+  selectValue: '',
   type: ElementType.RADIO,
 }
 //图片

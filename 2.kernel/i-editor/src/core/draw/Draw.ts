@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-13 14:57:12
+ * @LastEditTime: 2025-05-16 14:31:05
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -122,28 +122,16 @@ export class Draw {
       } else if (item.type && item.type === ElementType.TABLE) {
         // 绘制表格
         // this.tableDraw.render(ctx, item, renderHeight, renderWidth, this)
-      } else if (
-        item.type &&
-        (item.type === ElementType.DROP_DOWN_BOX || item.type === ElementType.INPUT || item.type === ElementType.DATE)
-      ) {
-        // 控件
+      } else if (item.type && !!item.controlType && !item.isSelectIcon) {
+        // 绘制控件（除开单选框和复选框的选择框框框， 选择框文字还是按绘制控件方法）
         this.drawTextControl.render({ ctx, renderWidth, renderHeight, item, rowList, index, elementList })
+      } else if (item.isSelectIcon) {
+        // 绘制单选框和复选框的选择框
+        console.log('1111111111111111item.type')
+        this.drawSingleCheck.render({ ctx, renderWidth, renderHeight, item })
       } else if (item.type && (item.type === ElementType.SEPARATOR || item.type === ElementType.PAGE_BREAK)) {
         // 分割线
         this.drawSeparator.render({ ctx, renderWidth, renderHeight, item, rowList, index })
-      } else if (item.type && (item.type === ElementType.RADIO || item.type === ElementType.CHECKBOX)) {
-        console.log('item.type', item.type)
-        //单选复选
-        let isControlSymbol: boolean =
-          item.controlId &&
-          (CONTROL_SYMBOL.CONTROL_TYPE_1.includes(item.value) || CONTROL_SYMBOL.CONTROL_TYPE_2.includes(item.value))
-        if (isControlSymbol) {
-          //绘制 [{}]
-          this.drawTextControl.render({ ctx, renderWidth, renderHeight, item, rowList, index, elementList })
-        } else {
-          this.drawSingleCheck.render({ ctx, renderWidth, renderHeight, item, rowList, index })
-          // if (!!item.value) lineSkew = this.drawText.render({ ctx, renderWidth, renderHeight, item, rowList, index, lineSkew })
-        }
       } else {
         // 绘制文字信息
         if (!!item.value) lineSkew = this.drawText.render({ ctx, renderWidth, renderHeight, item, rowList, index, lineSkew })

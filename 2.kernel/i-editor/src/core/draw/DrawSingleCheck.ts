@@ -3,8 +3,8 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-24 16:00:25
- * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawSingleCheck.ts
+ * @LastEditTime: 2025-05-16 14:45:38
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\draw\DrawSingleCheck.ts
  * @Description: 绘制单选复选框
  */
 import Editor from '../Editor'
@@ -47,9 +47,11 @@ export class DrawSingleCheck {
    * @param element 单选框元素信息
    */
   public drawRadio(ctx: CanvasRenderingContext2D, x: number, y: number, element: IElement) {
+    console.log(3333333, element)
     let { defaultFontlineHeight, controlBackGroundColor } = this.editor.getSize().getScaleEditorOption(),
+      whDiffNum: number = element.metrics?.width! - element.metrics?.height!,
       rectSize: number = defaultFontlineHeight! - 2, // 宽高度
-      rectX: number = !!x ? x : 0, //x坐标
+      rectX: number = !!x ? x + (!!whDiffNum && whDiffNum > 0 ? whDiffNum : 0) : 0, //x坐标
       rectY: number = !!y ? y - rectSize - 2 : 0, //y坐标
       isSelect: boolean = !!element.isSelect, //是否被选中
       radius: number = rectSize / 2 // 半径
@@ -90,8 +92,9 @@ export class DrawSingleCheck {
    */
   public drawCheckBox(ctx: CanvasRenderingContext2D, x: number, y: number, element: IElement) {
     let { defaultFontlineHeight, controlBackGroundColor } = this.editor.getSize().getScaleEditorOption(),
+      whDiffNum: number = element.metrics?.width! - element.metrics?.height!,
       rectSize: number = defaultFontlineHeight! - 2, // 宽高度
-      rectX: number = !!x ? x : 0, //x坐标
+      rectX: number = !!x ? x + (!!whDiffNum && whDiffNum > 0 ? whDiffNum : 0) : 0, //x坐标
       rectY: number = !!y ? y - rectSize - 2 : 0, //y坐标
       isSelect: boolean = !!element.isSelect //是否被选中
     ctx.save()
