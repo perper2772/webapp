@@ -7,7 +7,7 @@
     <template #header>
       <el-form :model="formData" ref="formDataRef" inline class="formData">
         <el-form-item label="通知类型" prop="type">
-          <el-select v-model="state.formData.type" filterable clearable placeholder="请选择通知类型" @change="onQuery">
+          <el-select v-model="formData.type" filterable clearable placeholder="请选择通知类型" @change="onQuery">
             <el-option v-for="item in NotificationType" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
@@ -77,6 +77,7 @@
   const emits = defineEmits(['select'])
   const formDataRef = ref<FormInstance>() //查询表单实例
   const formData: any = reactive({
+    type: '',
     status: 1,
     deptId: func.GET_LOGON()['DEP.ID'],
     sendStartTime: '',
@@ -89,20 +90,13 @@
     formModal: false,
     busModal: false,
     rowData: null,
-    formData: {
-      title: '',
-      type: '',
-      businessType: '',
-      pushStatus: null,
-      status: null,
-    },
   })
   //获取分页参数
   const { pageNum, pageSize, total, layout, pageSizes, handleSizeChange, handleCurrentChange }: any = usePagin(getData)
   function getData(): void {
     state.tableLoading = true
     findSystemNotificationPage({
-      ...state.formData,
+      ...formData,
       pageNum: pageNum.value,
       pageSize: pageSize.value,
     })
