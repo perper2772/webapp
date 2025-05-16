@@ -23,7 +23,7 @@ interface ModalConfig {
 }
 
 /** 事件配置项类型 */
-export interface EventTypes {
+export interface EventConfig {
   /** 使用的 Vue 组件 */
   component: Component
   /** 支持的事件类型数组 */
@@ -41,52 +41,61 @@ interface ModalBoxOptions extends ModalConfig {
   close?: () => void
 }
 
+/** 事件属性值 */
+export enum EventAttr {
+  BASEDICT = 'baseDict',
+  PERSONNEL = 'personnel',
+  DEPT = 'dept',
+  DIAGNOSIS = 'diagnosis',
+  OPERATION = 'operation',
+  PROVINCE = 'province',
+  CITY = 'city',
+  AREA = 'area',
+  DATE = 'date',
+}
+
 /**
  * 事件类型选项列表
  * 用于前端展示的可选事件类型
  */
 export const eventOptions: Options[] = [
-  { label: '基础字典', value: 'baseDict' },
-  { label: '人员录入', value: 'personnel' },
-  { label: '科室录入', value: 'dept' },
-  { label: '诊断录入', value: 'diagnosis' },
-  { label: '手术录入', value: 'operation' },
-  { label: '省级录入', value: 'province' },
-  { label: '市级录入', value: 'city' },
-  { label: '区、县级录入', value: 'area' },
+  { label: '基础字典', value: EventAttr.BASEDICT },
+  { label: '人员录入', value: EventAttr.PERSONNEL },
+  { label: '科室录入', value: EventAttr.DEPT },
+  { label: '诊断录入', value: EventAttr.DIAGNOSIS },
+  { label: '手术录入', value: EventAttr.OPERATION },
+  { label: '省级录入', value: EventAttr.PROVINCE },
+  { label: '市级录入', value: EventAttr.CITY },
+  { label: '区、县级录入', value: EventAttr.AREA },
 ]
 
 /**
  * 事件类型配置表
  * 定义不同事件类型对应的组件和模态框参数
  */
-export const eventTypes: EventTypes[] = [
-  /**
-   * 事件类型选项组件
-   */
+export const eventConfig: EventConfig[] = [
+  /** 事件类型选项组件*/
   {
     component: BaseDict,
-    sourceType: 'baseDict',
+    sourceType: EventAttr.BASEDICT,
     modal: { title: '字典录入', width: '550px', height: '450px' },
   },
   {
     component: AreaCascader,
-    sourceType: ['province', 'city', 'area'], // 支持的事件类型
+    sourceType: [EventAttr.PROVINCE, EventAttr.CITY, EventAttr.AREA], // 支持的事件类型
     modal: { title: '地区录入', width: '550px', height: '450px' },
     props: ['eventAttr'],
   },
   {
     component: CommonDict,
-    sourceType: ['personnel', 'dept', 'diagnosis', 'operation'], // 支持的事件类型
+    sourceType: [EventAttr.PERSONNEL, EventAttr.DEPT, EventAttr.DIAGNOSIS, EventAttr.OPERATION], // 支持的事件类型
     modal: { title: '数据录入', width: '550px', height: '450px' },
     props: ['eventAttr'],
   },
-  /**
-   * 自定义组件
-   */
+  /** 自定义组件*/
   {
     component: DatePanel, //日期
-    sourceType: ElementType.DATE,
+    sourceType: EventAttr.DATE,
     modal: { title: '日期录入', width: '350px' },
     props: ['format'],
   },
@@ -97,8 +106,15 @@ export const eventTypes: EventTypes[] = [
  * @param eventType 事件类型
  * @returns Promise 返回用户选择的数据
  */
-export const eventModalBox = async (currentEl: IElement | undefined, eventItem: EventTypes): Promise<any> => {
+export const eventModalBox = async (currentEl: IElement | undefined, eventType: EventAttr): Promise<any> => {
   return new Promise<any>((resolve) => {
+    // 查找匹配的事件
+    const eventItem = eventConfig.find((i: EventConfig) =>
+      Array.isArray(i.sourceType) ? i.sourceType.includes(eventType) : i.sourceType === eventType
+    )
+
+    if (!eventItem) return
+
     // 提取当前元素的属性，匹配事件配置中定义的 props
     const componentProps: Record<string, any> = {}
     if (eventItem.props) {
