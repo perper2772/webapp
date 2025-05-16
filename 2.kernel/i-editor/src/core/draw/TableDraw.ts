@@ -196,7 +196,7 @@ export class TableDraw {
           drawingData.endPage = DrawHeight[a].currentPage
         }
         tableData[a][b].drawRows = JSON.parse(JSON.stringify(drawingData)) //保存单元位置
-
+        //本行跨越的页数
         for (let pageIndex = drawingData.startPage; pageIndex <= drawingData.endPage; pageIndex++) {
           ctx = ctxCanvasList[pageIndex]
           let horizontalLineState = true, // 横线状态
@@ -254,6 +254,8 @@ export class TableDraw {
             startY = drawingData.startY
             endX = drawingData.endX
             endY = pageFeedHeight
+            //本页结束横线
+            this.drawSingleLine(ctx, offsetX, pageFeedHeight, offsetX + rowList.metrics.width, pageFeedHeight)
           } else if (pageIndex != drawingData.startPage && pageIndex == drawingData.endPage) {
             horizontalLineState = false
             //当前不是开始页，是最后一页
@@ -261,6 +263,8 @@ export class TableDraw {
             startY = eachPage
             endX = drawingData.endX
             endY = drawingData.endY
+            // 本页头部横线
+            this.drawSingleLine(ctx, offsetX, eachPage, offsetX + rowList.metrics.width, eachPage)
           } else if (pageIndex != drawingData.startPage && pageIndex != drawingData.endPage) {
             horizontalLineState = false
             //当前不是开始页，也不是最后一页  中间页
@@ -268,6 +272,10 @@ export class TableDraw {
             startY = eachPage
             endX = drawingData.endX
             endY = pageFeedHeight
+            // 本页头部横线
+            this.drawSingleLine(ctx, offsetX, eachPage, offsetX + rowList.metrics.width, eachPage)
+            //本页结束横线
+            this.drawSingleLine(ctx, offsetX, pageFeedHeight, offsetX + rowList.metrics.width, pageFeedHeight)
           }
           // 设置绘制表格线初始化
           ctx.setLineDash([])
