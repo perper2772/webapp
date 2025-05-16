@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-16 14:31:05
+ * @LastEditTime: 2025-05-16 17:35:37
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -127,7 +127,6 @@ export class Draw {
         this.drawTextControl.render({ ctx, renderWidth, renderHeight, item, rowList, index, elementList })
       } else if (item.isSelectIcon) {
         // 绘制单选框和复选框的选择框
-        console.log('1111111111111111item.type')
         this.drawSingleCheck.render({ ctx, renderWidth, renderHeight, item })
       } else if (item.type && (item.type === ElementType.SEPARATOR || item.type === ElementType.PAGE_BREAK)) {
         // 分割线
