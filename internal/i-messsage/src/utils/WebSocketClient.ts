@@ -22,6 +22,7 @@ class WebSocketClient {
 
   private parseUrl(url?: string): string {
     const rawBase = url || APP_GLOBAL.CONFIG.WEB_SOCKET_URL
+    if (!rawBase) return ``
     const parsed = new URL(rawBase)
     const empId = func.GET_LOGON()?.['EMP.ID'] || 'unknown_user'
     const orgId = func.GET_LOGON()?.['ORG.ID'] || 'unknown_org'
