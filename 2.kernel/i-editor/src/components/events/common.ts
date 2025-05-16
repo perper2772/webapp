@@ -35,8 +35,8 @@ interface EventConfig {
 
 /** 模态框创建参数 */
 interface ModalBoxOptions extends ModalConfig {
-  /** 渲染函数：返回要插入模态框的内容 */
-  body: () => VNode
+  /** 渲染内容区域组件 */
+  component: () => VNode
   /** 关闭模态框的回调函数 */
   close?: () => void
 }
@@ -67,18 +67,18 @@ const eventConfig: EventConfig[] = [
   {
     component: BaseDict,
     sourceType: 'baseDict',
-    modal: { title: '字典录入', width: '700px', height: '500px' },
+    modal: { title: '字典录入', width: '550px', height: '450px' },
   },
   {
     component: AreaCascader,
     sourceType: ['province', 'city', 'area'], // 支持的事件类型
-    modal: { title: '地区录入', width: '700px', height: '500px' },
+    modal: { title: '地区录入', width: '550px', height: '450px' },
     props: ['eventAttr'],
   },
   {
     component: CommonDict,
     sourceType: ['personnel', 'dept', 'diagnosis', 'operation'], // 支持的事件类型
-    modal: { title: '数据录入', width: '700px', height: '500px' },
+    modal: { title: '数据录入', width: '550px', height: '450px' },
     props: ['eventAttr'],
   },
   /**
@@ -128,16 +128,14 @@ export const eventModal = async (currentEl: IElement | undefined): Promise<any> 
     const app = eventModalBox({
       ...item.modal,
       // 渲染内容区域组件
-      body: () => {
-        return h(item.component, {
+      component: () =>
+        h(item.component, {
           ...componentProps,
-          // 数据回调函数
-          callback: (data: any) => {
+          confirm: (data: any) => {
             resolve(data) // 提交数据
             app.close() // 关闭模态框
           },
-        })
-      },
+        }),
     })
   })
 }

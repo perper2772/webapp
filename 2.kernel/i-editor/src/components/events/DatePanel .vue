@@ -2,7 +2,7 @@
   <div class="date-panel">
     <div class="picker-editor">
       <el-input :value="date" />
-      <el-time-picker v-model="time" value-format="HH:mm:ss" />
+      <el-time-picker v-model="time" value-format="HH:mm:ss" :clearable="false" />
     </div>
     <el-calendar v-model="calendarDate" class="calendar">
       <template #date-cell="{ data }">
@@ -30,7 +30,7 @@
       </template>
     </el-calendar>
     <div class="footer">
-      <el-button @click="clear">清除</el-button>
+      <el-button @click="props.confirm?.('')">清除</el-button>
       <el-button @click="confirm">确定</el-button>
     </div>
   </div>
@@ -42,7 +42,7 @@
 
   // 定义组件的 props
   const props = defineProps({
-    callback: {
+    confirm: {
       type: Function,
     },
     format: {
@@ -75,15 +75,10 @@
     calendarDate.value = moment(calendarDate.value).add(amount, unit).toDate()
   }
 
-  // 清除日期和时间
-  const clear = (): void => {
-    props.callback?.('')
-  }
-
   // 确认选择的日期和时间
   const confirm = (): void => {
     //返回对应时间格式
-    props.callback?.(`${moment(`${date.value} ${time.value}`).format(props.format)}`)
+    props.confirm?.(`${moment(`${date.value} ${time.value}`).format(props.format)}`)
   }
 </script>
 

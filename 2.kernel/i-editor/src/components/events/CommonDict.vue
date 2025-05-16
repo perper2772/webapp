@@ -6,6 +6,7 @@
       </el-form-item>
       <el-form-item>
         <el-button type="primary" @click="getData">查询</el-button>
+        <el-button @click="props.confirm?.('')">清除</el-button>
       </el-form-item>
     </el-form>
     <el-table :data="tableData" border highlight-current-row v-loading="tableLoading" class="table" @row-dblclick="rowDblclick">
@@ -38,7 +39,7 @@
   import { getComKeyValue } from '../../api/eventAttribute.ts'
 
   const props = defineProps({
-    callback: {
+    confirm: {
       type: Function,
     },
     eventAttr: {
@@ -95,7 +96,7 @@
 
   //处理表格双击事件并回调
   const rowDblclick = (row: any) => {
-    props.callback?.({ name: row.name, value: row.code })
+    props.confirm?.({ name: row.name, value: row.code })
   }
 
   // 初始化加载数据

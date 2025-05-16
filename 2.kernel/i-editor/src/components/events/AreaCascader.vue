@@ -17,7 +17,7 @@
   import { areaInfoQuery } from '../../api/eventAttribute.ts'
 
   const props = defineProps({
-    callback: {
+    confirm: {
       type: Function,
     },
     eventData: {
@@ -67,7 +67,7 @@
       name: row.name,
       code: row.code,
     }
-    props.callback?.(area)
+    props.confirm?.(area)
   }
 
   // 初始化加载数据
