@@ -101,45 +101,112 @@ export function useLiteflowExpression(graph: Graph) {
     return ''
   }
 
-  const generateExpression = () => {
+  const astJSON = () => {
     const nodes = graph.getNodes()
     const edges = graph.getEdges()
     const graphJson = graph.toJSON()
 
+    console.log(`graphJson`, graphJson)
     if (edges.length === 0) return console.log(`output->未连线`)
-    const adjacencyMap: Record<string, string[]> = {}
-    let startNode = edges[0].getSourceCellId()
-    let EndNode = edges[0].getTargetCellId()
 
-    console.log(`startNode, EndNode->`, startNode, EndNode)
-    //
-    while (startNode === null && EndNode === null) {
-      // console.log(`output->`,name)
+    // 生成链式结构
+    const generateChain = (rootEdgesIndex: number) => {
+      const thenChain: Record<string, any> = {
+        type: 'THEN',
+        children: [],
+      }
+
+      // 根据节点信息生成 链式结构
+      // 寻找跟节点的边，然后再生成顺序节点
+
+      let startId: string | number | null = edges[rootEdgesIndex].getSourceCellId()
+      let EndId: string | number | null = edges[rootEdgesIndex].getTargetCellId()
+
+      if (startId) {
+        const startNodeIndex = nodes.findIndex((node) => node.id === startId)
+        if (startNodeIndex !== -1) {
+          const startNode = nodes[startNodeIndex]
+
+          console.log(`output->start`, startNode.children)
+
+          thenChain.children.push(startNode.toJSON())
+          nodes.splice(startNodeIndex, 1)
+        }
+      }
+      if (EndId) {
+        const endNodeIndex = nodes.findIndex((node) => node.id === EndId)
+        if (endNodeIndex !== -1) {
+          const endNode = nodes[endNodeIndex]
+          thenChain.children.push(endNode.toJSON())
+          nodes.splice(endNodeIndex, 1)
+        }
+      }
+      edges.splice(rootEdgesIndex, 1)
+
+      while (startId !== null && EndId !== null) {
+        // console.log(`output->`,name)
+        const beforIndex = edges.findIndex((edge) => edge.getTargetCellId() === startId)
+        if (beforIndex !== -1) {
+          startId = edges[beforIndex].getSourceCellId()
+          const startNodeIndex = nodes.findIndex((node) => node.id === startId)
+          if (startNodeIndex !== -1) {
+            const startNode = nodes[startNodeIndex]
+
+            const indexD = thenChain.children.findIndex((node) => node.id === startId)
+            thenChain.children.splice(indexD, 0, startNode.toJSON())
+
+            nodes.splice(startNodeIndex, 1)
+          }
+
+          edges.splice(beforIndex, 1)
+        } else {
+          startId = null
+        }
+
+        const afterIndex = edges.findIndex((edge) => edge.getSourceCellId() === EndId)
+        if (afterIndex !== -1) {
+          EndId = edges[afterIndex].getTargetCellId()
+          const endNodeIndex = nodes.findIndex((node) => node.id === EndId)
+          if (endNodeIndex !== -1) {
+            const endNode = nodes[endNodeIndex]
+            thenChain.children.push(endNode.toJSON())
+            nodes.splice(endNodeIndex, 1)
+          }
+          edges.splice(afterIndex, 1)
+        } else {
+          EndId = null
+        }
+      }
+
+      return thenChain
     }
 
-    edges.forEach((edge) => {
-      const from = edge.getSourceCellId()
-      const to = edge.getTargetCellId()
-      console.log(`from->`, from, to)
-      if (!adjacencyMap[from]) {
-        adjacencyMap[from] = []
-        adjacencyMap[from].push(from)
-        adjacencyMap[from].push(to)
-      } else {
+    const obj = []
+    while (edges.length > 0) {
+      obj.push(generateChain(0))
+    }
+
+    const recursiveNodeMap = (node: any, parent: any) => {
+      if (node.children) {
+        node.children.forEach((child: any) => {
+          recursiveNodeMap(child, node)
+        })
       }
-    })
+    }
+    console.log(`output->edges`, edges)
+    console.log(`output->nodes`, nodes)
+    console.log(`obj->obj`, obj)
+  }
 
-    console.log(`output->adjacencyMap`, adjacencyMap)
-
-    // console.log(`output->edges`, edges)
+  const generateExpression = () => {
+    console.log(`output->astJSON`, astJSON())
     // console.log(`output->nodes`, nodes)
     // console.log(`output->graphJson`, graphJson)
     // const treedata = convertX6ToLiteFlow(graphJson)
     // console.log(`output->convertX6ToLiteFlow`, treedata)
-
-    const nodebuilder = ELBuilder.build(treedata)
-    console.log(`output->nodebuilder`, nodebuilder.toEL())
-    graphJson.cells.forEach((cell) => {})
+    // const nodebuilder = ELBuilder.build(treedata)
+    // console.log(`output->nodebuilder`, nodebuilder.toEL())
+    // graphJson.cells.forEach((cell) => {})
   }
 
   const generateExpression1 = () => {
