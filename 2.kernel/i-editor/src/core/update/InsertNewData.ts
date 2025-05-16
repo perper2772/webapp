@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-15 17:01:23
+ * @LastEditTime: 2025-05-16 16:53:46
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -14,6 +14,7 @@ import { ElementType } from '../../dataset/enum/ElementType'
 import { EventType } from '../../dataset/enum/EventType'
 import { generateRandomString } from '../../utils/generateMixed'
 import { excludeAttrFn } from '../../utils/index'
+import { clearInvalidStrArrSpaces } from '../../utils/clearInvalidSpaces'
 import { CONTROL_TYPE, CONTROL_SYMBOL } from '../../dataset/constant/Common'
 import { sideConfigFormUp } from '../../core/module/popup'
 import { ElMessage } from 'element-plus'
@@ -86,13 +87,14 @@ export class InsertNewData {
       }
       for (let item of newElement) {
         item = this.editor.getComputeElment().render(item)
-        if (item.type == ElementType.CHECKBOX || item.type == ElementType.RADIO) {
-          if (!CONTROL_SYMBOL.CONTROL_TYPE_1.includes(item.value as string)) {
-            item.metrics!.width = item.metrics!.width! + defaultFontlineHeight!
-          }
-        } else {
-          item.metrics!.defaultWidth = item.metrics!.width
-        }
+        item.metrics!.defaultWidth = item.metrics!.width
+        // if (item.type == ElementType.CHECKBOX || item.type == ElementType.RADIO) {
+        //   if (!CONTROL_SYMBOL.CONTROL_TYPE_1.includes(item.value as string)) {
+        //     item.metrics!.width = item.metrics!.width! + defaultFontlineHeight!
+        //   }
+        // } else {
+        //   item.metrics!.defaultWidth = item.metrics!.width
+        // }
       }
     }
 
@@ -285,27 +287,54 @@ export class InsertNewData {
       }
     } else if (payloads.type == ElementType.CHECKBOX || payloads.type == ElementType.RADIO) {
       // 处理复选框和单选框
-      let values = payloads.option.split('\n'), // 获取选项值
+      let values = clearInvalidStrArrSpaces(payloads.option.split('\n')), // 获取选项值
         controlParentId: string = !cursorRecordData.nxetEl!.id!
           ? ''
           : cursorElement.inheritedStyle!.controlId
             ? (cursorElement.inheritedStyle!.controlId as string)
             : '', // 获取控件父级控件ID
         controlId: string = 'control_' + generateRandomString() // 生成控件ID
+      console.log(3333333, values)
       //values 最前面添加CONTROL_SYMBOL.CONTROL_TYPE_1[0] ，末尾添加CONTROL_SYMBOL.CONTROL_TYPE_1[1]
       values.unshift(CONTROL_SYMBOL.CONTROL_TYPE_1[0]) // 在数组开头添加{
       values.push(CONTROL_SYMBOL.CONTROL_TYPE_1[1]) // 在数组末尾添加}
+
       // 循环默认值
       for (let index = 0; index < values.length; index++) {
         // 循环插入多个元素
-        newElement.push({
-          ...payloads, // 插入的元素属性
-          controlId, // 控件ID
-          controlParentId, // 控件父级控件ID
-          value: values[index], // 插入的值
-          id: generateRandomString(), // 元素ID
-        })
+        if (values[index].length > 1) {
+          for (let n: number = 0; n < values[index].length; n++) {
+            if (n == 0) {
+              newElement.push({
+                ...payloads, // 插入的元素属性
+                controlId, // 控件ID
+                controlParentId, // 控件父级控件ID
+                value: '', // 插入的值
+                id: generateRandomString(), // 元素ID
+                isSelectIcon: true,
+                width: 20,
+                height: 15,
+              })
+            }
+            newElement.push({
+              ...payloads, // 插入的元素属性
+              controlId, // 控件ID
+              controlParentId, // 控件父级控件ID
+              value: values[index][n], // 插入的值
+              id: generateRandomString(), // 元素ID
+            })
+          }
+        } else {
+          newElement.push({
+            ...payloads, // 插入的元素属性
+            controlId, // 控件ID
+            controlParentId, // 控件父级控件ID
+            value: values[index], // 插入的值
+            id: generateRandomString(), // 元素ID
+          })
+        }
       }
+
       // 展示侧边框
       sideConfigFormUp({
         modelValue: true,
