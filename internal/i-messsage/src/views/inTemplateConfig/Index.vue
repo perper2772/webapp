@@ -56,15 +56,15 @@
             {{ getEnumName(messageTypeOptions, scope.row.messageType) }}
           </template>
         </el-table-column>
+        <el-table-column label="应用类型" prop="applyType">
+          <template v-slot="scope">
+            {{ getEnumName(applyTypeOptions, scope.row.applyType) }}
+          </template>
+        </el-table-column>
         <el-table-column label="业务类型" prop="businessType">
           <template v-slot="scope">
             <span v-if="scope.row.applyType === 'HIS'"> {{ getEnumName(businessHISTypeOptions, scope.row.businessType) }}</span>
             <span v-if="scope.row.applyType === 'EMR'"> {{ getEnumName(businessEMRTypeOptions, scope.row.businessType) }}</span>
-          </template>
-        </el-table-column>
-        <el-table-column label="应用类型" prop="applyType">
-          <template v-slot="scope">
-            {{ getEnumName(applyTypeOptions, scope.row.applyType) }}
           </template>
         </el-table-column>
         <el-table-column label="模板标题" prop="messageTitle" show-overflow-tooltip />
@@ -187,7 +187,7 @@
         let data = res.data
         if (data) {
           ElMessage({ message: `删除成功`, type: 'success' })
-          onRest()
+          onQuery()
         }
       })
     })

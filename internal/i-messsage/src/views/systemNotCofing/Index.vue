@@ -100,7 +100,7 @@
   import FormModal from './FormModal.vue'
   import BusinessMessage from '../components/businessMessage/Index.vue'
   import NotificationMessage from '../components/notificationMessage/Index.vue'
-  import { findSystemNotificationPage, removeSystemNotificationById } from '../../api/inManage'
+  import { findSystemNotificationPage, removeSystemNotificationById, pushSystemNotification } from '../../api/inManage'
   import { NotificationType, EffectiveState, PushStatus, getEnumName } from '../../utils/enum/enumApi.ts'
   import { NotificationQueue, UseNotificationStore, WebSocketClient } from '@e-hit/internal--i-messsage'
   const formDataRef = ref<FormInstance>() //查询表单实例
@@ -164,7 +164,21 @@
   }
 
   // 推送
-  const onPush = (row: any): void => {}
+  const onPush = (row: any): void => {
+    ElMessageBox.confirm(`确定推送？`, '提示', {
+      type: 'warning',
+    }).then((): void => {
+      pushSystemNotification({
+        id: row.id,
+      }).then((res: any): void => {
+        let data = res.data
+        if (data) {
+          ElMessage({ message: `推送成功`, type: 'success' })
+          onRest()
+        }
+      })
+    })
+  }
 
   const onQuery = (): void => {
     pageNum.value = 1

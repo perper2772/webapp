@@ -32,26 +32,34 @@
           />
         </el-form-item>
         <el-form-item label="状态">
-          <el-select v-model="formData.status" filterable clearable placeholder="请选择状态" @change="onQuery">
+          <el-select v-model="formData.readStatus" filterable clearable placeholder="请选择状态" @change="onQuery">
             <el-option v-for="item in ReadState" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
-        <!-- <el-form-item label="本人" prop="isSelf" class="is-self">
-          <el-checkbox v-model="formData.isSelf" :true-label="1" :false-label="0" @change="onQuery" />
-        </el-form-item> -->
         <el-form-item>
           <el-button type="primary" @click="onQuery">查询</el-button>
           <el-button @click="onRest">重置</el-button>
-          <el-button type="primary" @click="oneClick">一键阅读</el-button>
+          <el-button type="primary" :disabled="multipleSelection.length ? false : true" @click="oneClick">一键阅读</el-button>
         </el-form-item>
       </el-form>
     </template>
     <template #default>
-      <el-table :data="state.tableData" stripe border highlight-current-row v-loading="state.tableLoading" @row-click="rowClick">
+      <el-table
+        :data="state.tableData"
+        stripe
+        border
+        highlight-current-row
+        v-loading="state.tableLoading"
+        @row-click="rowClick"
+        @selection-change="handleSelectionChange"
+      >
+        <el-table-column type="selection" width="55" />
         <el-table-column label="序号" type="index" align="center" width="55" />
-        <el-table-column label="状态" prop="status">
+        <el-table-column label="状态" prop="readStatus">
           <template v-slot="scope">
-            <el-tag :type="scope.row.status == 1 ? 'success' : 'info'">{{ getEnumName(ReadState, scope.row.status) }}</el-tag>
+            <el-tag :type="scope.row.readStatus == 1 ? 'success' : 'info'">{{
+              getEnumName(ReadState, scope.row.readStatus)
+            }}</el-tag>
           </template>
         </el-table-column>
         <el-table-column label="消息类型" prop="businessType" show-overflow-tooltip>
@@ -59,7 +67,7 @@
             {{ getEnumName(messageTypeOptions, scope.row.businessType) }}
           </template>
         </el-table-column>
-        <el-table-column label="内容" prop="messageTemplateContent" show-overflow-tooltip />
+        <el-table-column label="内容" prop="messageContent" show-overflow-tooltip />
         <el-table-column label="发送时间" prop="createTime" width="150" />
       </el-table>
     </template>
@@ -81,43 +89,36 @@
 </template>
 
 <script setup lang="ts">
-  import { reactive, ref, onMounted } from 'vue'
+  import { reactive, ref, Ref, onMounted, toRaw } from 'vue'
   import { ElMessageBox, ElMessage } from 'element-plus'
   import type { FormInstance } from 'element-plus'
   // 搜索框组件引入
   import { usePagin } from '@e-hit/shared--hooks'
   import { func } from '@e-hit/shared--utils'
-  import { findSystemNotificationPage, removeSystemNotificationById } from '../../../api/inManage'
-  import { messageTypeOptions, EffectiveState, ReadState, getEnumName } from '../../../utils/enum/enumApi.ts'
-  import { NotificationQueue, UseNotificationStore, WebSocketClient } from '@e-hit/internal--i-messsage'
+  import { findInnerMessageRecordPage, updateBatchReadStatus } from '../../../api/inManage'
+  import { messageTypeOptions, ReadState, getEnumName } from '../../../utils/enum/enumApi.ts'
   const emits = defineEmits(['select'])
   const formDataRef = ref<FormInstance>() //查询表单实例
   const formData: any = reactive({
-    status: 0,
-    deptId: func.GET_LOGON()['DEP.ID'],
+    readStatus: 0,
+    receiveUserId: func.GET_LOGON()['EMP.ID'],
     startTime: '',
     endTime: '',
   })
+  const multipleSelection: Ref<any[]> = ref([])
   let state: any = reactive({
     tableData: [],
     tableLoading: false,
     formModal: false,
     busModal: false,
     rowData: null,
-    formData: {
-      title: '',
-      type: '',
-      businessType: '',
-      pushStatus: null,
-      status: null,
-    },
   })
   //获取分页参数
   const { pageNum, pageSize, total, layout, pageSizes, handleSizeChange, handleCurrentChange }: any = usePagin(getData)
   function getData(): void {
     state.tableLoading = true
-    findSystemNotificationPage({
-      ...state.formData,
+    findInnerMessageRecordPage({
+      ...formData,
       pageNum: pageNum.value,
       pageSize: pageSize.value,
     })
@@ -145,9 +146,27 @@
   const rowClick = (row: any) => {
     emits('select', row)
   }
-
+  //勾选
+  const handleSelectionChange = (selection: any): void => {
+    // 使用 toRaw 获取原始对象数据
+    const rawSelection = selection.map((item: any) => {
+      return toRaw(item)
+    })
+    multipleSelection.value = rawSelection
+  }
   // 一键阅读
-  const oneClick = () => {}
+  const oneClick = () => {
+    const ids = multipleSelection.value.map((item) => item.id)
+    updateBatchReadStatus({
+      ids: ids,
+    }).then((res: any): void => {
+      let data = res.data
+      if (data) {
+        ElMessage({ message: `操作成功`, type: 'success' })
+        onQuery()
+      }
+    })
+  }
   onMounted((): void => {
     //初始化请求
     onQuery()

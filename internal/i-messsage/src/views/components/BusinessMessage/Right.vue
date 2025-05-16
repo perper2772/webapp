@@ -3,7 +3,7 @@
  * @Description: 右侧消息详情
 -->
 <template>
-  <div class="left-container">
+  <div class="left-container" v-if="props.selectedItem">
     <div class="msg-adm">
       <div class="msg-adm-content">
         <PatientInfo :patientInfo="patientInfo" />
@@ -11,16 +11,16 @@
     </div>
     <div class="msg-title">
       <div class="title"
-        >消息标题：<span>{{ '消息' }}</span></div
+        >消息标题：<span>{{ props.selectedItem.messageTitle }}</span></div
       >
       <div class="content">
         <span
-          >发件人: <span>{{ '病理科' }}</span> <span>{{ '宫瑞红' }}</span></span
+          >发件人: <span>{{ props.selectedItem.sendDeptName }}</span> <span>{{ props.selectedItem.sendUserName }}</span></span
         >
-        <span class="time">时间: {{ '2024年03月22日 08:50' }}</span>
+        <span class="time">时间: {{ props.selectedItem.createTime }}</span>
       </div>
     </div>
-    <div class="msg-content"> 13 滕海云 内分泌科护理单元 恶性病变 </div>
+    <div class="msg-content"> {{ props.selectedItem.messageContent }}</div>
     <div class="msg-footer">
       <el-button type="primary" @click="toDeal">去处理</el-button>
     </div>
@@ -29,6 +29,8 @@
 <script setup lang="ts">
   import { reactive, computed, Ref, ref, watch } from 'vue'
   import PatientInfo from './PatientInfo.vue'
+  import { getPatientInfo } from '../../../api/inManage'
+  import { routeJump } from '@e-hit/kernel--i-context'
   const props: any = defineProps({
     selectedItem: null,
   })
@@ -39,13 +41,49 @@
       if (newVal) {
         console.log('接收到新数据:', newVal)
         // 执行初始化逻辑
+        onPatientInfo(newVal)
       }
     },
     { deep: true, immediate: true }
   )
 
+  // 获取患者信息
+  const onPatientInfo = (row: any): void => {
+    getPatientInfo({
+      visitRecordNo: row.visitRecordNo,
+    })
+      .then((res: any): void => {
+        let data = res.data
+        patientInfo.value = data
+      })
+      .finally((): void => {})
+  }
+
+  // 提取地址和跳转参数
+  function parseString(input: any) {
+    const [pathPart, queryPart] = input.split('/')
+    const query: any = {}
+    if (queryPart) {
+      for (const param of new URLSearchParams(queryPart)) {
+        const [key, value] = param
+        query[key] = value
+      }
+    }
+    return {
+      path: pathPart,
+      query,
+    }
+  }
   // 去处理
-  const toDeal = (): void => {}
+  const toDeal = (): void => {
+    const result = parseString(props.selectedItem.linkAddress)
+    console.log(result)
+    routeJump(result.path, {
+      pathId: props.selectedItem.id,
+      titleName: props.selectedItem.patientName,
+      query: result.query,
+    })
+  }
 </script>
 <style scoped lang="scss">
   .left-container {

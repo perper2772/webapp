@@ -6,14 +6,14 @@
   <v-main>
     <template #header>
       <el-form :model="formData" ref="formDataRef" inline class="formData">
-        <el-form-item label="消息类型" prop="businessType">
-          <el-select v-model="formData.businessType" filterable clearable placeholder="请选择模板类型" @change="onQuery">
-            <el-option v-for="item in messageTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
+        <el-form-item label="通知类型" prop="type">
+          <el-select v-model="state.formData.type" filterable clearable placeholder="请选择通知类型" @change="onQuery">
+            <el-option v-for="item in NotificationType" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
-        <el-form-item label="发送开始日期" prop="startTime">
+        <el-form-item label="发送开始日期" prop="sendStartTime">
           <el-date-picker
-            v-model="formData.startTime"
+            v-model="formData.sendStartTime"
             type="datetime"
             placeholder="发送开始日期"
             value-format="YYYY-MM-DD HH:mm:ss"
@@ -21,9 +21,9 @@
             @change="onQuery"
           />
         </el-form-item>
-        <el-form-item label="发送结束日期" prop="endTime">
+        <el-form-item label="发送结束日期" prop="sendEndTime">
           <el-date-picker
-            v-model="formData.endTime"
+            v-model="formData.sendEndTime"
             type="datetime"
             placeholder="发送结束日期"
             value-format="YYYY-MM-DD HH:mm:ss"
@@ -31,36 +31,22 @@
             @change="onQuery"
           />
         </el-form-item>
-        <el-form-item label="状态">
-          <el-select v-model="formData.status" filterable clearable placeholder="请选择状态" @change="onQuery">
-            <el-option v-for="item in ReadState" :key="item.value" :label="item.label" :value="item.value" />
-          </el-select>
-        </el-form-item>
-        <!-- <el-form-item label="本人" prop="isSelf" class="is-self">
-          <el-checkbox v-model="formData.isSelf" :true-label="1" :false-label="0" @change="onQuery" />
-        </el-form-item> -->
         <el-form-item>
           <el-button type="primary" @click="onQuery">查询</el-button>
           <el-button @click="onRest">重置</el-button>
-          <el-button type="primary" @click="oneClick">一键阅读</el-button>
         </el-form-item>
       </el-form>
     </template>
     <template #default>
       <el-table :data="state.tableData" stripe border highlight-current-row v-loading="state.tableLoading" @row-click="rowClick">
         <el-table-column label="序号" type="index" align="center" width="55" />
-        <el-table-column label="状态" prop="status">
+        <el-table-column label="通知类型" prop="type">
           <template v-slot="scope">
-            <el-tag :type="scope.row.status == 1 ? 'success' : 'info'">{{ getEnumName(ReadState, scope.row.status) }}</el-tag>
+            {{ getEnumName(NotificationType, scope.row.type) }}
           </template>
         </el-table-column>
-        <el-table-column label="消息类型" prop="businessType" show-overflow-tooltip>
-          <template v-slot="scope">
-            {{ getEnumName(messageTypeOptions, scope.row.businessType) }}
-          </template>
-        </el-table-column>
-        <el-table-column label="内容" prop="messageTemplateContent" show-overflow-tooltip />
-        <el-table-column label="发送时间" prop="createTime" width="150" />
+        <el-table-column label="内容" prop="content" show-overflow-tooltip />
+        <el-table-column label="发送时间" prop="sendTime" width="150" />
       </el-table>
     </template>
     <template #pageFooter>
@@ -82,21 +68,20 @@
 
 <script setup lang="ts">
   import { reactive, ref, onMounted } from 'vue'
-  import { ElMessageBox, ElMessage } from 'element-plus'
   import type { FormInstance } from 'element-plus'
   // 搜索框组件引入
   import { usePagin } from '@e-hit/shared--hooks'
   import { func } from '@e-hit/shared--utils'
-  import { findSystemNotificationPage, removeSystemNotificationById } from '../../../api/inManage'
-  import { messageTypeOptions, EffectiveState, ReadState, getEnumName } from '../../../utils/enum/enumApi.ts'
-  import { NotificationQueue, UseNotificationStore, WebSocketClient } from '@e-hit/internal--i-messsage'
+  import { findSystemNotificationPage } from '../../../api/inManage'
+  import { NotificationType, getEnumName } from '../../../utils/enum/enumApi.ts'
   const emits = defineEmits(['select'])
   const formDataRef = ref<FormInstance>() //查询表单实例
   const formData: any = reactive({
-    status: 0,
+    status: 1,
     deptId: func.GET_LOGON()['DEP.ID'],
-    startTime: '',
-    endTime: '',
+    sendStartTime: '',
+    sendEndTime: '',
+    pushStatus: 1,
   })
   let state: any = reactive({
     tableData: [],

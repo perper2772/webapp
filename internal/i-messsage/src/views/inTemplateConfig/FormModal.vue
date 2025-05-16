@@ -55,7 +55,14 @@
           />
         </el-form-item>
         <el-form-item label="跳转链接" prop="linkAddress">
-          <el-input v-model="form.linkAddress" placeholder="请输入跳转链接" />
+          <el-input
+            v-model="form.linkAddress"
+            :autosize="{ minRows: 3, maxRows: 3 }"
+            maxlength="200"
+            show-word-limit
+            type="textarea"
+            placeholder="请输入跳转链接"
+          />
         </el-form-item>
         <el-form-item label="链接类型" prop="linkType">
           <el-select v-model="form.linkType" filterable clearable placeholder="请选择链接类型">
