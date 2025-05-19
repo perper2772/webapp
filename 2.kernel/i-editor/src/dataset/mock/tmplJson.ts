@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-05-16 14:43:43
+ * @LastEditTime: 2025-05-19 10:00:06
  * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -218,6 +218,7 @@ const elementList = {
     {
       ...textcheckInput,
       selectValue: '["选项1","选项2"]',
+      code: 'checkInputVal',
       controlId: 'control_8SSYte5734twet235rwrwhhXzH5OpT0FGKYq',
     },
     {
@@ -657,13 +658,13 @@ const elementList = {
       fontFamily: 'SimSun',
     },
     { value: '\n\n\n' },
-    { value: '病历特点', bold: true },
+    { value: '病历特点：', bold: true },
     {
       value: '\n',
     },
     {
       value:
-        '：病历特点的信息内容，病历特点的信息内容，病历特点的信息内容，病历特点的信息内容，病历特点的信息内容，病历特点的信息内容，病历特点的信息内容，病历特点的信息内容，病历特点的信息内容，病历特点的信息内容。。。。。。。',
+        '病历特点的信息内容，病历特点的信息内容，病历特点的信息内容，病历特点的信息内容，病历特点的信息内容，病历特点的信息内容，病历特点的信息内容，病历特点的信息内容，病历特点的信息内容，病历特点的信息内容。。。。。。。',
     },
     { value: '\n' },
     {
@@ -784,6 +785,7 @@ export const tmplJson = [
       chief2: '完全康复',
       date: '2025-02-15 13:23:35',
       dropDownVal: '哈哈哈',
+      checkInputVal: '["选项2","选项3"]',
     },
 
     // [

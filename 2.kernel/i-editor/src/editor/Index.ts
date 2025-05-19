@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-16 17:35:27
+ * @LastEditTime: 2025-05-19 11:15:22
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -39,19 +39,21 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
     } else if (!!element.type && (element.type == ElementType.CHECKBOX || element.type == ElementType.RADIO)) {
       // 针对复选框或者单选框进行解析赋值
       let selectValue: string[] = !!tmplJson[element?.code!]
-          ? tmplJson[element?.code!]
+          ? JSON.parse(tmplJson[element?.code!])
           : !!element?.selectValue
-            ? element?.selectValue
+            ? JSON.parse(element?.selectValue)
             : [],
         option: string[] = clearInvalidStrArrSpaces(element.option.split('\n')),
         newElmentArr: IElement[] = [],
         elData: IElement = JSON.parse(JSON.stringify(element))
+
       for (let selectItem of option) {
         let isSelect: boolean = !!selectValue.includes(selectItem)
         let newElment: IElement = {
             ...elData,
             isSelect,
             value: selectItem,
+            selectValue: JSON.stringify(selectValue),
           },
           newElmentControlTypeIcon = {
             ...elData,
@@ -60,6 +62,7 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
             isSelectIcon: true,
             width: 20,
             height: 15,
+            selectValue: JSON.stringify(selectValue),
           }
         newElmentArr.push(newElmentControlTypeIcon, newElment)
       }
@@ -68,10 +71,12 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
       newElmentArr.unshift({
         ...elData,
         value: element.controlType == CONTROL_TYPE.TYPE1 ? '{' : '[',
+        selectValue: JSON.stringify(selectValue),
       })
       newElmentArr.push({
         ...elData,
         value: element.controlType == CONTROL_TYPE.TYPE1 ? '}' : ']',
+        selectValue: JSON.stringify(selectValue),
       })
 
       elementArr.splice(i, 1, ...newElmentArr)
