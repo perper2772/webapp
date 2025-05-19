@@ -10,6 +10,7 @@ import { CanvasEvent } from '../CanvasEvent'
 import { eventModalBox, EventAttr } from '../../../components/events/common'
 import { IElement } from '../../../interface/IElementList'
 import { SHOW_KEY_VAL } from '../../../dataset/constant/Common'
+import Editor from '../../../core/Editor'
 
 /**
  * 处理点击事件
@@ -25,14 +26,14 @@ import { SHOW_KEY_VAL } from '../../../dataset/constant/Common'
  */
 // 点击事件
 export function click(evt: MouseEvent, host: CanvasEvent): void {
-  const editor = host.getEditor(), // 获取编辑器实例
+  const editor: Editor = host.getEditor(), // 获取编辑器实例
     cursorRecordData = editor.getCursorRecordData(), // 获取当前光标记录数据
     currentEl: IElement | undefined = cursorRecordData.currentElement, // 当前元素
     eventType: string = currentEl?.eventAttr || currentEl?.type || '' // 获取当前元素的事件属性或类型
 
   if (Object.values(EventAttr).includes(eventType as EventAttr)) {
     // 如果当前元素存在事件属性，则处理事件
-    eventModalBox(evt, currentEl, eventType as EventAttr).then((res: { name: string; value: string } | string) => {
+    eventModalBox(editor, currentEl, eventType as EventAttr).then((res: { name: string; value: string } | string) => {
       let str: string = ''
       // 根据返回结果类型处理字符串
       if (typeof res === 'object') {

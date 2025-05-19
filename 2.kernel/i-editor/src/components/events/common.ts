@@ -8,6 +8,7 @@ import AreaCascader from './AreaCascader.vue' // 省市区事件组件
 import DatePanel from './DatePanel .vue' // 日期组件
 import DropDown from './DropDown.vue' // 下拉选项组件
 import { IElement } from '../../interface/IElementList'
+import Editor from '../../core/Editor'
 
 /** 选项基础类型 */
 interface Options {
@@ -35,8 +36,8 @@ export interface EventConfig {
 interface ModalBoxOptions extends ModalConfig {
   /** 渲染内容区域组件 */
   component: () => VNode
-  /** 关闭模态框的回调函数 */
-  evt: MouseEvent
+  /** 编辑器实例 */
+  editor: Editor
 }
 
 /** 事件属性值 */
@@ -111,7 +112,7 @@ export const eventConfig: EventConfig[] = [
  * @param eventType 事件类型
  * @returns Promise 返回用户选择的数据
  */
-export const eventModalBox = async (evt: MouseEvent, currentEl: IElement | undefined, eventType: EventAttr): Promise<any> => {
+export const eventModalBox = async (editor: Editor, currentEl: IElement | undefined, eventType: EventAttr): Promise<any> => {
   return new Promise<any>((resolve) => {
     // 查找匹配的事件
     const eventItem = eventConfig.find((i: EventConfig) =>
@@ -131,7 +132,7 @@ export const eventModalBox = async (evt: MouseEvent, currentEl: IElement | undef
     // 创建模态框实例
     const app = createModalBox({
       ...eventItem.modal,
-      evt,
+      editor,
       // 渲染内容区域组件
       component: () =>
         h(eventItem.component, {
@@ -158,15 +159,25 @@ const createModalBox = (options: ModalBoxOptions) => {
 
   // 创建挂载容器
   const div = document.createElement('div')
-  document.body.appendChild(div)
+  div.style.display = 'inline-block'
+  const container = options.editor.getContainer()
+  container.appendChild(div)
   app.mount(div)
 
   /** 关闭并销毁模态框 */
   function close() {
     app.unmount()
     document.body.removeChild(div)
+    document.removeEventListener('mousedown', handleClickOutside)
   }
 
+  //点击div外部关闭
+  function handleClickOutside(event: MouseEvent) {
+    if (!div.contains(event.target as Node)) close()
+  }
+
+  // 监听点击事件
+  document.addEventListener('mousedown', handleClickOutside)
   return {
     close,
   }
