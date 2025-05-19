@@ -24,14 +24,9 @@ APP_GLOBAL.CONFIG = {
   APP_NAME: '医院信息管理系统',
   APP_NAME_EN: 'Hospital Information System',
   APP_NAME_ICON: './image/logo/from_title.png',
+  WEB_SOCKET_URL: 'http://192.168.110.91:9000/api/hit-message/ws',
   AVATAR: './image/avatar/Avatar_02.gif',
-  //   PAY_URL: 'http://192.168.110.75/dev/kzkj/hos/pay',
-  //   FILE_URL: 'http://localhost:8080/dev/kzkj/hos',
-  //   WEB_SOCKET_URL: 'http://192.168.10.103:8083/pro/kzkj/hos',
-  //   Blood_Sugar_URL: 'http://192.168.10.92:8080',
-  //   Nosocomial_Infections_URL: 'http://192.168.10.88:8080',
   //   Holographic_View_URL: 'http://192.168.10.82:60000',
-  //   // APP_LOGO: '../image/logo/logo_chengan_01.png',
   //   APP_LOGIN_LOGO: '../image/logo/logo_chengan_02.png',
 }
 
