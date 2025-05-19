@@ -45,6 +45,7 @@
     confirm: {
       type: Function,
     },
+    /*时间格式*/
     format: {
       type: String,
       default: 'YYYY-MM-DD HH:mm:ss',

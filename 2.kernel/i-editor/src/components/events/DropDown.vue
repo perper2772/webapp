@@ -25,10 +25,12 @@
     confirm: {
       type: Function,
     },
+    /* 下拉选项列表 */
     option: {
       type: String,
       default: '',
     },
+    /* 是否多选 */
     isSelection: {
       type: Boolean,
       default: false,
