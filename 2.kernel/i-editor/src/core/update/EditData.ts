@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-19 14:08:19
+ * @LastEditTime: 2025-05-19 16:25:17
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\EditData.ts
  * @Description: 插入新的元素
  */
@@ -35,7 +35,6 @@ export class EditData {
       cursorElement = this.editor.getCursorElement(),
       cursorRecordData = this.editor.getCursorRecordData()
 
-    console.log(666, cursorRecordData, cursorElement, payload)
     if (!!cursorRecordData.tableId) {
       let tableElementArr: IElement[] = elementArr.filter((item: IElement) => item.id == cursorRecordData.tableId)
       elementArr = tableElementArr[0].trArr[cursorRecordData.rowIndex!][cursorRecordData.colIndex!].elementList
@@ -137,8 +136,8 @@ export class EditData {
 
             // 设置新的选择框元素
             for (let selectItem of option) {
-              let isSelect: boolean = !!selectValue.includes(selectItem)
-              let newElment: IElement[] = [],
+              let isSelect: boolean = !!selectValue.includes(selectItem),
+                newElment: IElement[] = [],
                 newElmentControlTypeIcon = editor.getComputeElment().render({
                   ...elData,
                   isSelect,
@@ -180,6 +179,7 @@ export class EditData {
             // 在指定的位置设置单复选框的元素
             elementArr.splice(index, 1, ...newElmentArr)
             index += newElmentArr.length - 1
+            break
           } else {
             elementArr.splice(index, 1)
             index--
@@ -303,6 +303,7 @@ export class EditData {
       elementList: IElementList = editor.getElementList(), // 所有canvas编辑器的配置项
       editorZone: string = editor.getEditorZone(), // 当前可操作编辑的区域
       elementArr: IElement[] = elementList[editorZone].elementList! // 页眉、正文、页尾区域数据
+
     if (cursorData.tableId) {
       //表格类处理
       let tableInsertion = elementArr.findIndex((item) => item.id === cursorData.tableId)
@@ -337,9 +338,9 @@ export class EditData {
       // 检查当前元素的controlId是否与payload的controlId匹配
       if (elementArr[index].controlId && elementArr[index].controlId == payload.controlId) {
         // 如果是单选框且不是当前选中的元素，则取消其选中状态
-        if (payload.type == ElementType.RADIO && elementArr[index].id != payload.id) {
+        if (payload.type == ElementType.RADIO && elementArr[index].selectGroupId != payload.selectGroupId) {
           elementArr[index].isSelect = false
-        } else if (elementArr[index].id == payload.id) {
+        } else if (elementArr[index].selectGroupId == payload.selectGroupId) {
           // 如果是复选框，则切换其选中状态；如果是其他类型，则直接选中
           if (payload.type == ElementType.CHECKBOX) {
             elementArr[index].isSelect = !elementArr[index].isSelect

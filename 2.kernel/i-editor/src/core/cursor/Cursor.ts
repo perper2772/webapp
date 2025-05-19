@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-12 17:56:18
+ * @LastEditTime: 2025-05-19 16:23:07
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -348,11 +348,7 @@ export class Cursor {
         pageNumber = dataSetCurrent?.renderCoordinate?.startPage - 1
 
         //点击复选框及选择框
-        if (
-          (cursorData.currentElement!.type! == ElementType.CHECKBOX || cursorData.currentElement!.type == ElementType.RADIO) &&
-          !CONTROL_SYMBOL.CONTROL_TYPE_1.includes(cursorData.currentElement!.value as string) &&
-          !CONTROL_SYMBOL.CONTROL_TYPE_2.includes(cursorData.currentElement!.value as string)
-        ) {
+        if (cursorData.currentElement!.type! == ElementType.CHECKBOX || cursorData.currentElement!.type == ElementType.RADIO) {
           //选项勾选
           this.editor.setPageNo(dataSetCurrent?.renderCoordinate?.startPage - 1)
           this.editor.getEditData().selectEdit(cursorData.currentElement!, cursorData)

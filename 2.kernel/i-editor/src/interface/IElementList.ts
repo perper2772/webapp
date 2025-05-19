@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-16 13:47:27
+ * @LastEditTime: 2025-05-19 16:15:56
  * @FilePath: \wos-web\2.kernel\i-editor\src\interface\IElementList.ts
  * @Description: 编辑画图的数据(canvas的页面内容)
  */
@@ -69,6 +69,7 @@ export interface IElement extends IWidthHeight, IAscentAndDescent {
   selectValue?: string // 单选框 和 复选框 被选中后存的值'["选项1"]'
   isSelectIcon?: boolean // 单选框 和 复选框 选框框框标识
   isSelect?: boolean // 单选框 和 复选框 是否被选中（true被选中，false未选中）
+  selectGroupId?: string // 单选框和多选框 控件中 每一组的组id(那些选项是一组的)
   diffMinWidth?: number // 记录控件的事件宽度与最小宽度的差值
   eventAttr?: string // 事件属性
 
