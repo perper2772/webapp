@@ -94,9 +94,10 @@
 
 <style scoped lang="scss">
   .base-dict {
+    width: 550px;
     display: flex;
     flex-direction: column;
-    height: 100%;
+
     .form-data {
       .el-form-item {
         width: initial;

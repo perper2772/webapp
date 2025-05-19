@@ -32,7 +32,7 @@ export function click(evt: MouseEvent, host: CanvasEvent): void {
 
   if (Object.values(EventAttr).includes(eventType as EventAttr)) {
     // 如果当前元素存在事件属性，则处理事件
-    eventModalBox(currentEl, eventType as EventAttr).then((res: { name: string; value: string } | string) => {
+    eventModalBox(evt, currentEl, eventType as EventAttr).then((res: { name: string; value: string } | string) => {
       let str: string = ''
       // 根据返回结果类型处理字符串
       if (typeof res === 'object') {

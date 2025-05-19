@@ -30,8 +30,8 @@
       </template>
     </el-calendar>
     <div class="footer">
-      <el-button @click="props.confirm?.('')">清除</el-button>
-      <el-button @click="confirm">确定</el-button>
+      <el-button @click="clear">清除</el-button>
+      <el-button @click="submit">确定</el-button>
     </div>
   </div>
 </template>
@@ -76,14 +76,20 @@
   }
 
   // 确认选择的日期和时间
-  const confirm = (): void => {
+  const submit = (): void => {
     //返回对应时间格式
     props.confirm?.(`${moment(`${date.value} ${time.value}`).format(props.format)}`)
+  }
+
+  //清除
+  const clear = () => {
+    props.confirm?.('')
   }
 </script>
 
 <style scoped lang="scss">
   .date-panel {
+    width: 350px;
     .picker-editor {
       display: flex;
       gap: 5px;

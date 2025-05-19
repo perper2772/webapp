@@ -17,9 +17,7 @@ interface Options {
 
 /** 模态框配置参数 */
 interface ModalConfig {
-  title: string
-  width: string | number
-  height?: string | number
+  alignCenter?: boolean
 }
 
 /** 事件配置项类型 */
@@ -38,7 +36,7 @@ interface ModalBoxOptions extends ModalConfig {
   /** 渲染内容区域组件 */
   component: () => VNode
   /** 关闭模态框的回调函数 */
-  close?: () => void
+  evt: MouseEvent
 }
 
 /** 事件属性值 */
@@ -79,32 +77,32 @@ export const eventConfig: EventConfig[] = [
   {
     component: BaseDict,
     sourceType: EventAttr.BASEDICT,
-    modal: { title: '字典录入', width: '550px', height: '450px' },
+    modal: { alignCenter: true },
   },
   {
     component: AreaCascader,
     sourceType: [EventAttr.PROVINCE, EventAttr.CITY, EventAttr.AREA], // 支持的事件类型
-    modal: { title: '地区录入', width: '550px', height: '450px' },
+    modal: { alignCenter: true },
     props: ['eventAttr'],
   },
   {
     component: CommonDict,
     sourceType: [EventAttr.PERSONNEL, EventAttr.DEPT, EventAttr.DIAGNOSIS, EventAttr.OPERATION], // 支持的事件类型
-    modal: { title: '数据录入', width: '550px', height: '450px' },
+    modal: { alignCenter: true },
     props: ['eventAttr'],
   },
   /** 自定义组件*/
   {
     component: DatePanel, //日期
     sourceType: EventAttr.DATE,
-    modal: { title: '日期录入', width: '350px' },
+    modal: {},
     props: ['format'],
   },
   {
     component: DropDown, //下拉选项
     sourceType: EventAttr.DROPDOWNBOX,
-    modal: { title: '下拉选项', width: '350px' },
-    props: ['option', 'value'],
+    modal: {},
+    props: ['option', 'isSelection'],
   },
 ]
 
@@ -113,7 +111,7 @@ export const eventConfig: EventConfig[] = [
  * @param eventType 事件类型
  * @returns Promise 返回用户选择的数据
  */
-export const eventModalBox = async (currentEl: IElement | undefined, eventType: EventAttr): Promise<any> => {
+export const eventModalBox = async (evt: MouseEvent, currentEl: IElement | undefined, eventType: EventAttr): Promise<any> => {
   return new Promise<any>((resolve) => {
     // 查找匹配的事件
     const eventItem = eventConfig.find((i: EventConfig) =>
@@ -133,6 +131,7 @@ export const eventModalBox = async (currentEl: IElement | undefined, eventType: 
     // 创建模态框实例
     const app = createModalBox({
       ...eventItem.modal,
+      evt,
       // 渲染内容区域组件
       component: () =>
         h(eventItem.component, {

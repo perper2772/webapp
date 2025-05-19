@@ -41,7 +41,7 @@ const textdropDownBox: IElement = {
   placeholder: '下拉框',
   controlType: CONTROL_TYPE.TYPE1,
   isEdit: true,
-  isSelection: false,
+  isSelection: true,
   minWidth: 0,
   maxWidth: 0,
   backgroundColor: '',

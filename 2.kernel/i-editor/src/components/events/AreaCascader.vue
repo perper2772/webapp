@@ -76,9 +76,9 @@
 
 <style scoped lang="scss">
   .area-cascader {
+    width: 550px;
     display: flex;
     flex-direction: column;
-    height: 100%;
     .table {
       flex: 1;
       height: 0;
