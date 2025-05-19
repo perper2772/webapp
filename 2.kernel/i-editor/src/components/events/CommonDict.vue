@@ -9,7 +9,15 @@
         <el-button @click="props.confirm?.('')">清除</el-button>
       </el-form-item>
     </el-form>
-    <el-table :data="tableData" border highlight-current-row v-loading="tableLoading" class="table" @row-dblclick="rowDblclick">
+    <el-table
+      :data="tableData"
+      border
+      highlight-current-row
+      v-loading="tableLoading"
+      class="table"
+      @row-dblclick="rowDblclick"
+      scrollbar-always-on
+    >
       <el-table-column
         v-for="column in columns"
         :key="column.prop"
@@ -106,6 +114,7 @@
 <style scoped lang="scss">
   .common-dict {
     width: 550px;
+    height: 450px;
     display: flex;
     flex-direction: column;
     .form-data {

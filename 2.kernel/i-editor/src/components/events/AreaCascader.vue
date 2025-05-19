@@ -1,6 +1,14 @@
 <template>
   <div class="area-cascader">
-    <el-table :data="tableData" border highlight-current-row v-loading="tableLoading" class="table" @row-dblclick="rowDblclick">
+    <el-table
+      :data="tableData"
+      border
+      highlight-current-row
+      v-loading="tableLoading"
+      class="table"
+      @row-dblclick="rowDblclick"
+      scrollbar-always-on
+    >
       <el-table-column
         v-for="column in columns"
         :key="column.prop"
@@ -77,6 +85,7 @@
 <style scoped lang="scss">
   .area-cascader {
     width: 550px;
+    height: 450px;
     display: flex;
     flex-direction: column;
     .table {
