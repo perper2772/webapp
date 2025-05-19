@@ -16,8 +16,8 @@ interface Options {
   label: string
 }
 
-/** 模态框配置参数 */
-interface ModalConfig {
+/** 弹出框配置参数 */
+interface PopperConfig {
   alignCenter?: boolean
 }
 
@@ -27,13 +27,14 @@ export interface EventConfig {
   component: Component
   /** 支持的事件类型数组 */
   sourceType: string | string[]
-  /** 模态框配置 */
-  modal: ModalConfig
+  /** 弹出框配置 */
+  popper: PopperConfig
+  /** 组件props参数 */
   props?: string[]
 }
 
-/** 模态框创建参数 */
-interface ModalBoxOptions extends ModalConfig {
+/** 弹出框创建参数 */
+interface PopperBoxOptions extends PopperConfig {
   /** 渲染内容区域组件 */
   component: () => VNode
   /** 编辑器实例 */
@@ -71,48 +72,48 @@ export const eventOptions: Options[] = [
 
 /**
  * 事件类型配置表
- * 定义不同事件类型对应的组件和模态框参数
+ * 定义不同事件类型对应的组件和弹出框参数
  */
 export const eventConfig: EventConfig[] = [
   /** 事件类型选项组件*/
   {
     component: BaseDict,
     sourceType: EventAttr.BASEDICT,
-    modal: { alignCenter: true },
+    popper: { alignCenter: true },
   },
   {
     component: AreaCascader,
     sourceType: [EventAttr.PROVINCE, EventAttr.CITY, EventAttr.AREA], // 支持的事件类型
-    modal: { alignCenter: true },
+    popper: { alignCenter: true },
     props: ['eventAttr'],
   },
   {
     component: CommonDict,
     sourceType: [EventAttr.PERSONNEL, EventAttr.DEPT, EventAttr.DIAGNOSIS, EventAttr.OPERATION], // 支持的事件类型
-    modal: { alignCenter: true },
+    popper: { alignCenter: true },
     props: ['eventAttr'],
   },
   /** 自定义组件*/
   {
     component: DatePanel, //日期
     sourceType: EventAttr.DATE,
-    modal: {},
+    popper: {},
     props: ['format'],
   },
   {
     component: DropDown, //下拉选项
     sourceType: EventAttr.DROPDOWNBOX,
-    modal: {},
+    popper: {},
     props: ['option', 'isSelection'],
   },
 ]
 
 /**
- * 打开事件配置弹窗
+ * 打开弹出框配置弹窗
  * @param eventType 事件类型
  * @returns Promise 返回用户选择的数据
  */
-export const eventModalBox = async (editor: Editor, currentEl: IElement | undefined, eventType: EventAttr): Promise<any> => {
+export const popperBox = async (editor: Editor, currentEl: IElement | undefined, eventType: EventAttr): Promise<any> => {
   return new Promise<any>((resolve) => {
     // 查找匹配的事件
     const eventItem = eventConfig.find((i: EventConfig) =>
@@ -129,9 +130,9 @@ export const eventModalBox = async (editor: Editor, currentEl: IElement | undefi
       }
     }
 
-    // 创建模态框实例
-    const app = createModalBox({
-      ...eventItem.modal,
+    // 创建弹出框实例
+    const app = createPopperBox({
+      ...eventItem.popper,
       editor,
       // 渲染内容区域组件
       component: () =>
@@ -139,7 +140,7 @@ export const eventModalBox = async (editor: Editor, currentEl: IElement | undefi
           ...componentProps,
           confirm: (data: any) => {
             resolve(data) // 提交数据
-            app.close() // 关闭模态框
+            app.close() // 关闭弹出框
           },
         }),
     })
@@ -147,11 +148,11 @@ export const eventModalBox = async (editor: Editor, currentEl: IElement | undefi
 }
 
 /**
- * 创建自定义模态框
- * @param options 模态框配置参数
+ * 创建自定义弹出框
+ * @param options 弹出框配置参数
  * @returns 包含关闭方法的对象
  */
-const createModalBox = (options: ModalBoxOptions) => {
+const createPopperBox = (options: PopperBoxOptions) => {
   // 创建 Vue 应用实例
   const app = createApp(Popover, { ...options, close: close })
 
@@ -164,7 +165,7 @@ const createModalBox = (options: ModalBoxOptions) => {
   container.appendChild(div)
   app.mount(div)
 
-  /** 关闭并销毁模态框 */
+  /** 关闭并销毁弹出框 */
   function close() {
     app.unmount()
     document.body.removeChild(div)
