@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-19 11:15:22
+ * @LastEditTime: 2025-05-19 16:16:02
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -15,6 +15,7 @@ import { editorOption } from '../dataset/constant/Editor'
 import Editor from '../core/Editor'
 import { IElement, IElementList } from '../interface/IElementList'
 import { splitWithPlaceholdersArr } from '../utils/index'
+import { generateRandomString } from '../utils/generateMixed'
 import { ElementType } from '../dataset/enum/ElementType'
 import { CONTROL_SYMBOL, CONTROL_TYPE } from '../dataset/constant/Common'
 import { clearInvalidStrArrSpaces } from '../utils/clearInvalidSpaces'
@@ -48,12 +49,14 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
         elData: IElement = JSON.parse(JSON.stringify(element))
 
       for (let selectItem of option) {
-        let isSelect: boolean = !!selectValue.includes(selectItem)
+        let isSelect: boolean = !!selectValue.includes(selectItem),
+          selectGroupId: string = generateRandomString()
         let newElment: IElement = {
             ...elData,
             isSelect,
             value: selectItem,
             selectValue: JSON.stringify(selectValue),
+            selectGroupId,
           },
           newElmentControlTypeIcon = {
             ...elData,
@@ -63,6 +66,7 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
             width: 20,
             height: 15,
             selectValue: JSON.stringify(selectValue),
+            selectGroupId,
           }
         newElmentArr.push(newElmentControlTypeIcon, newElment)
       }

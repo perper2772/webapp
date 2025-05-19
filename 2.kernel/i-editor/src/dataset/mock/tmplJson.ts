@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-05-19 10:00:06
+ * @LastEditTime: 2025-05-19 15:33:54
  * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -304,7 +304,7 @@ const elementList = {
       type: 'table',
       minWidth: 10,
       minHeight: 20,
-      cols: [100, 100, 100, 100], // 列宽
+      cols: [100, 300, 100, 100], // 列宽
       rows: [70, 70, 70, 70], // 行高
       borderType: '', // 边框类型（区分绘制外边框，内边框）
       trArr: [
@@ -326,7 +326,54 @@ const elementList = {
             borderType: 'solid',
             borderPosition: '',
             colIndex: '2',
-            elementList: [{ value: '\n' }],
+            elementList: [
+              {
+                ...textdateInput,
+                code: 'date',
+                format: 'YYYY年MM月DD日 HH时mm分',
+                value: '',
+                controlId: 'control_8SSYPKPevj523523r5eOB_REwV0hXzH5OpT0FGKYq',
+              },
+              {
+                ...textdateInput,
+                controlId: 'control_8S0hXzH5twegfvxbdOpT0FGKYq',
+              },
+              {
+                ...textdropDownBox,
+                code: 'dropDownVal',
+                controlId: 'control_8SSYPKPevjOB_REgsdgsdgwV0tetwthhXzH5OpT0FGKYq',
+              },
+              {
+                ...textdropDownBox,
+                controlId: 'control_8SSYPKPev67467346gw241247hhXzH5OpT0FGKYq',
+              },
+              {
+                ...textcheckInput,
+                option: '男\n女\n未知性别',
+                controlId: 'control_8SSYtet352412edasgegsgasfasfwhhXzH5OpT0FGKYq',
+              },
+              {
+                ...textcheckInput,
+                selectValue: '["选项1","选项2"]',
+                code: 'checkInputVal',
+                controlId: 'control_8SSYte5734twet2fasrf3rsgsg35rwrwhhXzH5OpT0FGKYq',
+              },
+              {
+                ...textcheckInput,
+                selectValue: '["选项2"]',
+                controlId: 'control_8SSYte573467346ewhhXzH5gsfgwerfdsbOpT0FGKYq',
+              },
+              {
+                ...textRadioInput,
+                controlId: 'control_8SSYtetdfhsdtwet34tggsgasgasgasfas5OpT0FGKYq',
+              },
+              {
+                ...textRadioInput,
+                selectValue: '["选项1"]',
+                controlId: 'control_8SSYtejfgjfgjfgjfg5235412521523jfas5OpT0FGKYq',
+              },
+              { value: '\n' },
+            ],
           },
           {
             borderType: 'solid',

@@ -10,7 +10,7 @@
 /**
  * @param length 生成的长度
  */
-export const generateRandomString = (length: number = 50) => {
+export const generateRandomString = (length: number = 20) => {
   const characters: string = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789~@#$^&_'
   return Array.from({ length }, () => characters[Math.floor(Math.random() * characters.length)]).join('')
 }
