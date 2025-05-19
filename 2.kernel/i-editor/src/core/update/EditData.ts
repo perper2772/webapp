@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-13 18:08:38
+ * @LastEditTime: 2025-05-19 14:08:19
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\EditData.ts
  * @Description: 插入新的元素
  */
@@ -13,6 +13,7 @@ import { ElementType } from '../../dataset/enum/ElementType'
 import { EventType } from '../../dataset/enum/EventType'
 import { generateRandomString } from '../../utils/generateMixed'
 import { excludeAttrFn } from '../../utils/index'
+import { clearInvalidStrArrSpaces } from '../../utils/clearInvalidSpaces'
 import { CONTROL_TYPE, CONTROL_SYMBOL } from '../../dataset/constant/Common'
 import { ElMessage } from 'element-plus'
 export class EditData {
@@ -114,6 +115,74 @@ export class EditData {
               }
               this.editor.setCursorElement({ ...cursorElement, optionsType: payload.controlType })
             }
+          }
+        } else if (!!controlType && (payload.type === ElementType.CHECKBOX || payload.type === ElementType.RADIO)) {
+          // 遍历到控件最后一个的时候再设置复选框和单选框
+          let element: IElement = elementArr[index]
+
+          if (
+            !!element.value &&
+            (element.value == CONTROL_SYMBOL.CONTROL_TYPE_1[1] || element.value == CONTROL_SYMBOL.CONTROL_TYPE_2[1])
+          ) {
+            let selectValue: string[] = !!payload?.selectValue ? JSON.parse(payload?.selectValue) : [],
+              option: string[] = clearInvalidStrArrSpaces(payload.option.split('\n')),
+              newElmentArr: IElement[] = [],
+              elData: IElement = JSON.parse(JSON.stringify(payload))
+
+            // 删除不需要的属性
+            delete elData.style
+            delete elData.metrics
+            delete elData.width
+            delete elData.height
+
+            // 设置新的选择框元素
+            for (let selectItem of option) {
+              let isSelect: boolean = !!selectValue.includes(selectItem)
+              let newElment: IElement[] = [],
+                newElmentControlTypeIcon = editor.getComputeElment().render({
+                  ...elData,
+                  isSelect,
+                  value: '',
+                  isSelectIcon: true,
+                  width: 20,
+                  height: 15,
+                  id: generateRandomString(),
+                })
+              for (let val of selectItem) {
+                newElment.push(
+                  editor.getComputeElment().render({
+                    ...elData,
+                    isSelect,
+                    id: generateRandomString(),
+                    value: val,
+                  })
+                )
+              }
+              newElmentArr.push(newElmentControlTypeIcon, ...newElment)
+            }
+
+            // 添加空间符号
+            newElmentArr.unshift(
+              editor.getComputeElment().render({
+                ...elData,
+                value: element.controlType == CONTROL_TYPE.TYPE1 ? '{' : '[',
+                id: generateRandomString(),
+              })
+            )
+            newElmentArr.push(
+              editor.getComputeElment().render({
+                ...elData,
+                value: element.controlType == CONTROL_TYPE.TYPE1 ? '}' : ']',
+                id: generateRandomString(),
+              })
+            )
+
+            // 在指定的位置设置单复选框的元素
+            elementArr.splice(index, 1, ...newElmentArr)
+            index += newElmentArr.length - 1
+          } else {
+            elementArr.splice(index, 1)
+            index--
           }
         } else {
           if (payload.type == ElementType.DROP_DOWN_BOX && elementArr[index].format != payload.format) {
