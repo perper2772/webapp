@@ -1,7 +1,7 @@
 // 引入 Vue 相关函数和组件
 import { createApp, h, Component, VNode } from 'vue'
 import install from '@/install.ts' // 自定义插件安装函数
-import EventModal from './EventModal.vue' // 模态框容器组件
+import Popover from './Popover.vue' // 弹出层容器组件
 import CommonDict from './CommonDict.vue' // 公共字典事件组件
 import BaseDict from './BaseDict.vue' // 基础字典事件组件
 import AreaCascader from './AreaCascader.vue' // 省市区事件组件
@@ -153,7 +153,7 @@ export const eventModalBox = async (editor: Editor, currentEl: IElement | undefi
  */
 const createModalBox = (options: ModalBoxOptions) => {
   // 创建 Vue 应用实例
-  const app = createApp(EventModal, { ...options, close: close })
+  const app = createApp(Popover, { ...options, close: close })
 
   install(app) // 安装自定义插件
 
