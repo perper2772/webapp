@@ -116,18 +116,21 @@ export function useLiteflowExpression(graph: Graph) {
         children: [],
       }
 
+      const edgesNodes = edges[rootEdgesIndex]
+
       // 根据节点信息生成 链式结构
       // 寻找跟节点的边，然后再生成顺序节点
 
-      let startId: string | number | null = edges[rootEdgesIndex].getSourceCellId()
-      let EndId: string | number | null = edges[rootEdgesIndex].getTargetCellId()
+      let startId: string | number | null = edgesNodes.getSourceCellId()
+      let EndId: string | number | null = edgesNodes.getTargetCellId()
+
+      // 当连接线有父节点时，则是子节点
+      if (edgesNodes.parent) thenChain.parent = edgesNodes.parent.id
 
       if (startId) {
         const startNodeIndex = nodes.findIndex((node) => node.id === startId)
         if (startNodeIndex !== -1) {
           const startNode = nodes[startNodeIndex]
-
-          console.log(`output->start`, startNode.children)
 
           thenChain.children.push(startNode.toJSON())
           nodes.splice(startNodeIndex, 1)
@@ -183,7 +186,8 @@ export function useLiteflowExpression(graph: Graph) {
 
     const obj = []
     while (edges.length > 0) {
-      obj.push(generateChain(0))
+      const chains = generateChain(0)
+      obj.push(chains)
     }
 
     const recursiveNodeMap = (node: any, parent: any) => {

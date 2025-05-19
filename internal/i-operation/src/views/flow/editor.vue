@@ -11,6 +11,7 @@
         <!-- 必须添加 -->
       </div>
     </div>
+    <Tools />
     <div style="width: 300px; padding: 12px 8px">
       <el-button type="primary" @click="getCells">
         <div>发发发发发发</div>
@@ -65,6 +66,7 @@
   import { registerNode } from './cells'
   import { useLiteflowExpression } from './utils/useLiteflowExpression'
   import flowJSON from './json.json'
+  import Tools from './panels/tool.vue'
 
   const TeleportContainer = defineComponent(getTeleport())
   const container = ref(null)
@@ -99,6 +101,7 @@
       background: {
         color: '#FAFCFF',
       },
+
       embedding: true,
       mousewheel: {
         enabled: true,
@@ -115,6 +118,7 @@
           thickness: 1, // 网点大小
         },
       },
+
       connecting: {
         router: 'manhattan', // 智能正交路由
         connector: {
@@ -123,6 +127,7 @@
             radius: 8,
           },
         },
+        magnet: {},
         anchor: 'center',
         connectionPoint: 'anchor',
         allowMulti: false, // 是否允许连接到多个节点
@@ -143,10 +148,15 @@
                 },
               },
             },
-            zIndex: 0,
           })
         },
+        validateMagnet: ({ cell, magnet }) => {
+          console.log(`cellcellcell`, cell)
+          console.log(`magnet->magnet`, magnet)
+          return true
+        },
         validateConnection({ targetMagnet }) {
+          console.log('validateConnection', targetMagnet)
           return !!targetMagnet
         },
       },
