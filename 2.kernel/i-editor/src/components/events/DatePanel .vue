@@ -5,12 +5,6 @@
       <el-time-picker v-model="time" value-format="HH:mm:ss" :clearable="false" />
     </div>
     <el-calendar v-model="calendarDate" class="calendar">
-      <template #date-cell="{ data }">
-        <p :class="data.isSelected ? 'is-selected' : ''">
-          {{ data.day.split('-').slice(2).join('-') }}
-          {{ data.isSelected ? '✔️' : '' }}
-        </p>
-      </template>
       <!-- 自定义日历头部 -->
       <template #header>
         <div class="left">
@@ -90,7 +84,7 @@
 
 <style scoped lang="scss">
   .date-panel {
-    width: 350px;
+    width: 260px;
     .picker-editor {
       display: flex;
       gap: 5px;
@@ -99,10 +93,6 @@
       :deep {
         .el-calendar__header {
           padding: 10px 0;
-          .tool-bar {
-            display: flex;
-            justify-content: space-between;
-          }
           .el-icon {
             margin: 0 5px;
             cursor: pointer;
@@ -130,7 +120,6 @@
 
         .el-calendar-day {
           height: 33px;
-          padding: 5px;
         }
       }
     }
