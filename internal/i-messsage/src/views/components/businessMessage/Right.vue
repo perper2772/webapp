@@ -3,7 +3,7 @@
  * @Description: 右侧消息详情
 -->
 <template>
-  <div class="left-container" v-if="props.selectedItem">
+  <div class="left-container" v-if="dialogVisible">
     <div class="msg-adm">
       <div class="msg-adm-content">
         <PatientInfo :patientInfo="patientInfo" />
@@ -22,30 +22,33 @@
     </div>
     <div class="msg-content"> {{ props.selectedItem.messageContent }}</div>
     <div class="msg-footer">
-      <el-button type="primary" @click="toDeal">去处理</el-button>
+      <el-button type="primary" v-if="!props.selectedItem.readStatus" @click="onRead(true)">已阅读</el-button>
+      <el-button type="primary" v-if="props.selectedItem.linkAddress" @click="toDeal">去处理</el-button>
     </div>
   </div>
 </template>
 <script setup lang="ts">
-  import { reactive, computed, Ref, ref, watch } from 'vue'
+  import { reactive, computed, Ref, ref, watch, onMounted } from 'vue'
   import PatientInfo from './PatientInfo.vue'
-  import { getPatientInfo } from '../../../api/inManage'
+  import { getPatientInfo, updateBatchReadStatus } from '../../../api/inManage'
   import { routeJump } from '@e-hit/kernel--i-context'
+  import { ElMessage } from 'element-plus'
+  import Bus from '../../../utils/eventBus.ts'
   const props: any = defineProps({
     selectedItem: null,
+    modelValue: {
+      type: Boolean,
+      default: false,
+    },
   })
   const patientInfo: any = ref(null)
-  watch(
-    () => props.selectedItem,
-    (newVal) => {
-      if (newVal) {
-        console.log('接收到新数据:', newVal)
-        // 执行初始化逻辑
-        onPatientInfo(newVal)
-      }
+  const emits = defineEmits(['update:modelValue'])
+  const dialogVisible = computed({
+    get: (): boolean => props.modelValue,
+    set: (val: boolean): void => {
+      emits('update:modelValue', val)
     },
-    { deep: true, immediate: true }
-  )
+  })
 
   // 获取患者信息
   const onPatientInfo = (row: any): void => {
@@ -74,8 +77,25 @@
       query,
     }
   }
+  // 阅读
+  const onRead = (flag?: Boolean) => {
+    updateBatchReadStatus({
+      ids: [props.selectedItem.id],
+    }).then((res: any): void => {
+      let data = res.data
+      if (data) {
+        if (flag) {
+          ElMessage({ message: `操作成功`, type: 'success' })
+          Bus.emit('businessMessageLeftPage', data) // 触发兄弟组件的方法
+          emits('update:modelValue', false)
+        }
+      }
+    })
+  }
   // 去处理
   const toDeal = (): void => {
+    //  阅读
+    onRead(false)
     const result = parseString(props.selectedItem.linkAddress)
     console.log(result)
     routeJump(result.path, {
@@ -84,6 +104,12 @@
       query: result.query,
     })
   }
+
+  onMounted(() => {
+    // 获取消息列表
+    // 执行初始化逻辑
+    onPatientInfo(props.selectedItem)
+  })
 </script>
 <style scoped lang="scss">
   .left-container {

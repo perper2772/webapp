@@ -45,6 +45,7 @@
     </template>
     <template #default>
       <el-table
+        ref="tableRef"
         :data="state.tableData"
         stripe
         border
@@ -89,16 +90,19 @@
 </template>
 
 <script setup lang="ts">
-  import { reactive, ref, Ref, onMounted, toRaw } from 'vue'
+  import { reactive, ref, Ref, onMounted, toRaw, onActivated, onDeactivated, onUnmounted, watch } from 'vue'
   import { ElMessageBox, ElMessage } from 'element-plus'
-  import type { FormInstance } from 'element-plus'
+  import type { FormInstance, TableInstance } from 'element-plus'
   // 搜索框组件引入
   import { usePagin } from '@e-hit/shared--hooks'
   import { func } from '@e-hit/shared--utils'
   import { findInnerMessageRecordPage, updateBatchReadStatus } from '../../../api/inManage'
   import { messageTypeOptions, ReadState, getEnumName } from '../../../utils/enum/enumApi.ts'
+  import Bus from '../../../utils/eventBus.ts'
   const emits = defineEmits(['select'])
+  const tableRef = ref<TableInstance>() //表格实例
   const formDataRef = ref<FormInstance>() //查询表单实例
+  const defaultCurrentRow = ref<any>(null)
   const formData: any = reactive({
     readStatus: 0,
     receiveUserId: func.GET_LOGON()['EMP.ID'],
@@ -167,9 +171,51 @@
       }
     })
   }
+
+  // 监听 tableFormData 的变化
+  watch(
+    () => state.tableData,
+    (newVal, oldVal) => {
+      console.log('tableFormData changed:', newVal, oldVal)
+      defaultCurrentRow.value = null
+      if (newVal?.length) {
+        console.log('ddddddddddddddddd')
+        if (defaultCurrentRow.value) {
+          tableRef.value!.setCurrentRow(defaultCurrentRow.value)
+        }
+      }
+    },
+    { deep: true }
+  )
   onMounted((): void => {
     //初始化请求
     onQuery()
+    executeBusFun()
+    //缓存激活
+    onActivated(() => {
+      executeBusFun()
+    })
+
+    //缓存卸载
+    onDeactivated(() => {
+      Bus.off('businessMessageLeftPage')
+    })
+  })
+
+  let executeBusFun = () => {
+    setTimeout(() => {
+      //监听兄弟组件传过来的值
+      Bus.on('businessMessageLeftPage', (data: any): void => {
+        console.log(data)
+        defaultCurrentRow.value = data
+        onQuery()
+      })
+    })
+  }
+
+  // 组件卸载时，移除监听器
+  onUnmounted(() => {
+    Bus.off('businessMessageLeftPage')
   })
 </script>
 

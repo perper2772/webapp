@@ -12,7 +12,7 @@
           </div>
           <!-- 右侧 -->
           <div class="right">
-            <Right :selected-item="selectedItem" />
+            <Right v-model="formModal" v-if="formModal" :selected-item="selectedItem" />
           </div>
         </div>
       </template>
@@ -33,7 +33,7 @@
     docTempType: null,
     handleType: null,
   })
-
+  const formModal = ref<boolean>(false)
   const emits = defineEmits(['update:modelValue', 'getPage'])
   const loading = ref<boolean>(false)
   const title: any = ref('业务消息列表')
@@ -47,6 +47,7 @@
   })
 
   const handleSelect = (row: any): void => {
+    formModal.value = true
     selectedItem.value = row // 接收左侧传来的数据
     console.log('selectedItem', selectedItem.value)
   }
