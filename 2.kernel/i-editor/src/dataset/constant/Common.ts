@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 18:17:23
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-14 15:28:56
+ * @LastEditTime: 2025-05-20 16:58:42
  * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\constant\Common.ts
  * @Description: 公共的一些配置
  */
@@ -39,8 +39,8 @@ export const CONTROL_TYPE = {
 
 // 控件作为哪一个字段的值为显示在编辑器中
 export const SHOW_KEY_VAL = {
-  codeKey: '编码',
-  valKey: '值域/名称',
+  CODE_KEY: '编码',
+  NAME_KEY: '值域/名称',
 }
 
 export const CONTROL_SYMBOL = {

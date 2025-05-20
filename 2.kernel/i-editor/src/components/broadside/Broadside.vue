@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-13 15:40:25
  * @LastEditors: actor
- * @LastEditTime: 2025-05-14 18:37:18
+ * @LastEditTime: 2025-05-20 16:58:51
  * @FilePath: \wos-web\2.kernel\i-editor\src\components\broadside\Broadside.vue
  * @Description: 侧边编辑栏
 -->
@@ -60,8 +60,8 @@
           v-if="props.sideConfig.data.showKeyVal !== undefined && props.sideConfig.data.eventAttr != undefined"
         >
           <el-radio-group v-model="props.sideConfig.data.showKeyVal">
-            <el-radio :value="SHOW_KEY_VAL.valKey">{{ SHOW_KEY_VAL.valKey }}</el-radio>
-            <el-radio :value="SHOW_KEY_VAL.codeKey">{{ SHOW_KEY_VAL.codeKey }}</el-radio>
+            <el-radio :value="SHOW_KEY_VAL.NAME_KEY">{{ SHOW_KEY_VAL.NAME_KEY }}</el-radio>
+            <el-radio :value="SHOW_KEY_VAL.CODE_KEY">{{ SHOW_KEY_VAL.CODE_KEY }}</el-radio>
           </el-radio-group>
           <p class="hintInfo fs-px-13 mt-3 mb-3">规则如下:</p>
           <p class="hintInfo fs-px-13 mt-3 mb-3">编码：ew23e; 值域/名称：“张三”</p>
