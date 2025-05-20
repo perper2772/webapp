@@ -161,7 +161,7 @@ const createPopperBox = (options: PopperBoxOptions) => {
   // 创建挂载容器
   const div = document.createElement('div')
   div.style.display = 'inline-block'
-  const container = options.editor.getContainer()
+  const container = options.editor.getContainerParentNode()
   container.appendChild(div)
   app.mount(div)
 
