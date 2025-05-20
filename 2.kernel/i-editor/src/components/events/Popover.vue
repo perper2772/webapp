@@ -1,10 +1,10 @@
 <template>
-  <div :class="['popper', { 'is-align-center': alignCenter }]" :style="positionStyle" @click.stop>
+  <div class="popper" :style="positionStyle" @click.stop>
     <component :is="component" ref="componentRef" />
   </div>
 </template>
 <script setup lang="ts">
-  import { CSSProperties, onMounted, ref, VNode } from 'vue'
+  import { CSSProperties, onMounted, ref, VNode, nextTick } from 'vue'
   import Editor from '../../core/Editor'
 
   const props = withDefaults(
@@ -43,17 +43,18 @@
       }
     } else {
       //光标定位显示
+      const { x = 0, y = 0 } = props.editor.getCursorRecordData?.() || {}
       positionStyle.value = {
         position: 'absolute',
         zIndex: 2016,
-        left: (props.editor.getCursorRecordData().x || 0) - componentRef.value.offsetWidth / 2 + 'px',
-        top: (props.editor.getCursorRecordData().y || 0) + 20 + 'px',
+        left: `${x - componentRef.value.offsetWidth / 2}px`,
+        top: `${y + 20}px`,
       }
     }
   }
 
   onMounted(() => {
-    init()
+    nextTick(init)
   })
 </script>
 
@@ -63,8 +64,5 @@
     border: 1px solid #e4e7ed;
     box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.2);
     padding: 8px;
-  }
-  .is-align-center {
-    margin: auto;
   }
 </style>

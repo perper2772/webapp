@@ -5,12 +5,6 @@
       <el-time-picker v-model="time" value-format="HH:mm:ss" :clearable="false" />
     </div>
     <el-calendar v-model="calendarDate" class="calendar">
-      <template #date-cell="{ data }">
-        <p :class="data.isSelected ? 'is-selected' : ''">
-          {{ data.day.split('-').slice(2).join('-') }}
-          {{ data.isSelected ? '✔️' : '' }}
-        </p>
-      </template>
       <!-- 自定义日历头部 -->
       <template #header>
         <div class="left">
@@ -40,17 +34,15 @@
   import { computed, ref } from 'vue'
   import moment from 'moment'
 
-  // 定义组件的 props
-  const props = defineProps({
-    confirm: {
-      type: Function,
-    },
-    /*时间格式*/
-    format: {
-      type: String,
-      default: 'YYYY-MM-DD HH:mm:ss',
-    },
-  })
+  const props = withDefaults(
+    defineProps<{
+      confirm: (value: string) => void
+      format: string
+    }>(),
+    {
+      format: 'YYYY-MM-DD HH:mm:ss',
+    }
+  )
 
   // 当前时间，格式为 HH:mm:ss
   const time = ref<string>(moment().format('HH:mm:ss'))
@@ -90,7 +82,7 @@
 
 <style scoped lang="scss">
   .date-panel {
-    width: 350px;
+    width: 260px;
     .picker-editor {
       display: flex;
       gap: 5px;
@@ -99,10 +91,6 @@
       :deep {
         .el-calendar__header {
           padding: 10px 0;
-          .tool-bar {
-            display: flex;
-            justify-content: space-between;
-          }
           .el-icon {
             margin: 0 5px;
             cursor: pointer;
@@ -130,7 +118,6 @@
 
         .el-calendar-day {
           height: 33px;
-          padding: 5px;
         }
       }
     }

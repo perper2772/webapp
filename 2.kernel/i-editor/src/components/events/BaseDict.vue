@@ -46,11 +46,12 @@
   import { usePagin } from '@e-hit/shared--hooks'
   import { getDictDataEle } from '../../api/eventAttribute.ts'
 
-  const props = defineProps({
-    confirm: {
-      type: Function,
-    },
-  })
+  const props = withDefaults(
+    defineProps<{
+      confirm: (value: { name: string; value: string }) => void
+    }>(),
+    {}
+  )
 
   const tableData = ref<[]>([]) // 表格数据
   const tableLoading = ref<boolean>(false) // 表格加载状态

@@ -42,19 +42,19 @@
 </template>
 
 <script setup lang="ts">
-  import { PropType, reactive, ref } from 'vue'
+  import { reactive, ref } from 'vue'
   import { usePagin } from '@e-hit/shared--hooks'
   import { getComKeyValue } from '../../api/eventAttribute.ts'
 
-  const props = defineProps({
-    confirm: {
-      type: Function,
-    },
-    eventAttr: {
-      type: String as PropType<'personnel' | 'dept' | 'diagnosis' | 'operation'>,
-      default: 'personnel',
-    },
-  })
+  const props = withDefaults(
+    defineProps<{
+      confirm: (value: { name: string; value: string }) => void
+      eventAttr: 'personnel' | 'dept' | 'diagnosis' | 'operation'
+    }>(),
+    {
+      eventAttr: 'personnel',
+    }
+  )
 
   const tableData = ref<[]>([]) // 表格数据
   const tableLoading = ref<boolean>(false) // 表格加载状态
