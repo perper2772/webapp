@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-10 11:16:16
  * @LastEditors: actor
- * @LastEditTime: 2025-05-16 16:08:59
+ * @LastEditTime: 2025-05-20 17:00:19
  * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\constant\ElasticArea.ts
  * @Description: 弹窗内容区默认数据
  */
@@ -19,7 +19,7 @@ const textInput: IElement = {
   relevancyCode: '',
   placeholder: '文本输入域',
   controlType: CONTROL_TYPE.TYPE1,
-  showKeyVal: SHOW_KEY_VAL.valKey,
+  showKeyVal: SHOW_KEY_VAL.NAME_KEY,
   eventAttr: '',
   format: '',
   required: false,

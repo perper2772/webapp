@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 10:34:53
  * @LastEditors: actor
- * @LastEditTime: 2025-05-15 15:41:00
+ * @LastEditTime: 2025-05-20 16:59:28
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\event\incident\click.ts
  * @Description: 点击事件
  */
@@ -37,8 +37,8 @@ export function click(evt: MouseEvent, host: CanvasEvent): void {
       let str: string = ''
       // 根据返回结果类型处理字符串
       if (typeof res === 'object') {
-        if (currentEl?.showKeyVal === SHOW_KEY_VAL.valKey) str = res.name // 使用名称
-        if (currentEl?.showKeyVal === SHOW_KEY_VAL.codeKey) str = res.value // 使用值
+        if (currentEl?.showKeyVal === SHOW_KEY_VAL.NAME_KEY) str = res.name // 使用名称作为显示值
+        if (currentEl?.showKeyVal === SHOW_KEY_VAL.CODE_KEY) str = res.value // 使用编码作为显示值
       } else {
         str = res // 如果是字符串，直接赋值
       }
