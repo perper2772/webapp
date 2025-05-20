@@ -5,7 +5,7 @@ import Popover from './Popover.vue' // 弹出层容器组件
 import CommonDict from './CommonDict.vue' // 公共字典事件组件
 import BaseDict from './BaseDict.vue' // 基础字典事件组件
 import AreaCascader from './AreaCascader.vue' // 省市区事件组件
-import DatePanel from './DatePanel .vue' // 日期组件
+import DatePanel from './DatePanel.vue' // 日期组件
 import DropDown from './DropDown.vue' // 下拉选项组件
 import { IElement } from '../../interface/IElementList'
 import Editor from '../../core/Editor'
