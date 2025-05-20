@@ -21,21 +21,18 @@
 <script setup lang="ts">
   import { computed, ref } from 'vue'
   import { clearInvalidStrArrSpaces } from '../../utils/clearInvalidSpaces'
-  const props = defineProps({
-    confirm: {
-      type: Function,
-    },
-    /* 下拉选项列表 */
-    option: {
-      type: String,
-      default: '',
-    },
-    /* 是否多选 */
-    isSelection: {
-      type: Boolean,
-      default: false,
-    },
-  })
+
+  const props = withDefaults(
+    defineProps<{
+      confirm: () => void
+      option: string /* 下拉选项列表 */
+      isSelection: boolean /* 是否多选 */
+    }>(),
+    {
+      isSelection: false,
+      option: '',
+    }
+  )
 
   // 处理 option 字符串为下拉列表数组
   const dropdownList = computed<string[]>(() => clearInvalidStrArrSpaces(props.option.split('\n')))

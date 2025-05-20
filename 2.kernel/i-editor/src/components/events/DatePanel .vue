@@ -34,17 +34,15 @@
   import { computed, ref } from 'vue'
   import moment from 'moment'
 
-  // 定义组件的 props
-  const props = defineProps({
-    confirm: {
-      type: Function,
-    },
-    /*时间格式*/
-    format: {
-      type: String,
-      default: 'YYYY-MM-DD HH:mm:ss',
-    },
-  })
+  const props = withDefaults(
+    defineProps<{
+      confirm: (value: string) => void
+      format: string
+    }>(),
+    {
+      format: 'YYYY-MM-DD HH:mm:ss',
+    }
+  )
 
   // 当前时间，格式为 HH:mm:ss
   const time = ref<string>(moment().format('HH:mm:ss'))
