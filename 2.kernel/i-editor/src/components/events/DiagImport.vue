@@ -96,7 +96,7 @@
     width: 550px;
     display: flex;
     flex-direction: column;
-    height: 450px;
+    height: 350px;
     .table {
       flex: 1;
       height: 0;
