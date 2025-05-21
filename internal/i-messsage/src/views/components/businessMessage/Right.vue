@@ -104,12 +104,22 @@
       query: result.query,
     })
   }
-
-  onMounted(() => {
-    // 获取消息列表
-    // 执行初始化逻辑
-    onPatientInfo(props.selectedItem)
-  })
+  watch(
+    () => props.selectedItem,
+    (newVal) => {
+      if (newVal) {
+        console.log('接收到新数据:', newVal)
+        // 执行初始化逻辑
+        onPatientInfo(props.selectedItem)
+      }
+    },
+    { deep: true, immediate: true }
+  )
+  // onMounted(() => {
+  //   // 获取消息列表
+  //   // 执行初始化逻辑
+  //   onPatientInfo(props.selectedItem)
+  // })
 </script>
 <style scoped lang="scss">
   .left-container {
