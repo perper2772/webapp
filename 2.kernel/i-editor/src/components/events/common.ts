@@ -177,7 +177,7 @@ const createPopperBox = (options: PopperBoxOptions) => {
   /** 关闭并销毁弹出框 */
   function close() {
     app.unmount()
-    document.body.removeChild(div)
+    container.removeChild(div)
     document.removeEventListener('mousedown', handleClickOutside)
   }
 
