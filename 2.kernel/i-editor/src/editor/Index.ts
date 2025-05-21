@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-19 16:16:02
+ * @LastEditTime: 2025-05-21 15:29:56
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -14,33 +14,61 @@ import { elementList, json } from '../dataset/constant/Element'
 import { editorOption } from '../dataset/constant/Editor'
 import Editor from '../core/Editor'
 import { IElement, IElementList } from '../interface/IElementList'
-import { splitWithPlaceholdersArr } from '../utils/index'
+import { splitWithPlaceholders } from '../utils/index'
 import { generateRandomString } from '../utils/generateMixed'
 import { ElementType } from '../dataset/enum/ElementType'
-import { CONTROL_SYMBOL, CONTROL_TYPE } from '../dataset/constant/Common'
+import { CONTROL_SYMBOL, CONTROL_TYPE, SHOW_KEY_VAL } from '../dataset/constant/Common'
 import { clearInvalidStrArrSpaces } from '../utils/clearInvalidSpaces'
+import moment from 'moment'
 
 // 初始化编辑器实例
 let inst: any = null
 
+// 根据后端返回的json数据动态循环处理表格
+const setJsonTable = (element: IElement, tmplJson: any): IElement => {
+  let tableStartLoadingRowIndex: number = !!element.tableStartLoadingRowIndex ? Number(element.tableStartLoadingRowIndex) - 1 : 0,
+    tableJsonData: any = tmplJson[element?.code!]
+
+  console.log(66666666666666, tableStartLoadingRowIndex, tableJsonData)
+
+  // for(let i:number = 0; i<tableJsonData.length; i++){
+
+  // }
+  // for (let tr of element.trArr) {
+  //   for (let td of tr) {
+  //     setJsonToElmentFn(td.elementList, tmplJson)
+  //   }
+  // }
+  return element
+}
+
 // 根据后端返回的json数据回填对应的控件
 const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
-  let bracketCondeIndex: number = -1 // 记录中括号被分割的段数
-  let bracketCode: string = '' // 记录中括号的code
+  let bracketCondeIndex: number = -1, // 记录中括号被分割的段数
+    bracketCode: string = '' // 记录中括号的code
 
   // for (let element of elementArr) {
   for (let i: number = 0; i < elementArr.length; i++) {
     let element: IElement = elementArr[i]
+
+    // 进行表格数据处理，分以下情况：
+    // 1、通过数据动态循环对每行中的td赋值，并动态根据数组增加表格行数
+    // 2、查找表格里面的元素的控件进行赋值
     if (element.type === ElementType.TABLE) {
-      for (let tr of element.trArr) {
-        for (let td of tr) {
-          setJsonToElmentFn(td.elementList, tmplJson)
+      // 如果表格绑定的code存在， 并且code对应的数据存在， columns中每列的绑定的字段存在， 则表示是表格动态规则数据，通过数据加载表格
+      if (!!element.code && !!tmplJson[element?.code!]) {
+        element = setJsonTable(element, tmplJson)
+      } else {
+        for (let tr of element.trArr) {
+          for (let td of tr) {
+            setJsonToElmentFn(td.elementList, tmplJson)
+          }
         }
       }
     } else if (!!element.type && (element.type == ElementType.CHECKBOX || element.type == ElementType.RADIO)) {
-      // 针对复选框或者单选框进行解析赋值
+      // 1、针对复选框或者单选框控件进行解析和赋值
       let selectValue: string[] = !!tmplJson[element?.code!]
-          ? JSON.parse(tmplJson[element?.code!])
+          ? tmplJson[element?.code!]
           : !!element?.selectValue
             ? JSON.parse(element?.selectValue)
             : [],
@@ -48,6 +76,7 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
         newElmentArr: IElement[] = [],
         elData: IElement = JSON.parse(JSON.stringify(element))
 
+      // 解析选择框的选项
       for (let selectItem of option) {
         let isSelect: boolean = !!selectValue.includes(selectItem),
           selectGroupId: string = generateRandomString()
@@ -71,7 +100,7 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
         newElmentArr.push(newElmentControlTypeIcon, newElment)
       }
 
-      // 添加空间符号
+      // 首尾添加空间符号
       newElmentArr.unshift({
         ...elData,
         value: element.controlType == CONTROL_TYPE.TYPE1 ? '{' : '[',
@@ -85,14 +114,30 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
 
       elementArr.splice(i, 1, ...newElmentArr)
       i += newElmentArr.length - 1
-    } else if (!!element.controlType && !!element.code && !!tmplJson[element.code]) {
-      // 不是控件，不存在code， 不进行赋值
-      // const obj: any = json.find((obj: any) => obj.key === element.code)
-      const obj: any = {
-        key: element.code,
-        value: tmplJson[element.code],
+    } else if (!!element.controlType && !!element.code && !!tmplJson[element.code] && !Array.isArray(element.code)) {
+      // 2、对控件赋值， 必选包含控件code 和 json数据中有对应code的数据
+      // 注意: 此处只是针对于code对应的值是字符串 和 对象，抛开数组(数组一般是列表和选择框对应的值，单独走方法)
+      let curData: any =
+          typeof tmplJson[element.code] === 'string'
+            ? splitWithPlaceholders({ str: tmplJson[element.code] })
+            : tmplJson[element.code],
+        obj: any = {
+          key: element.code,
+          value: curData,
+        }
+
+      // 针对于对象形式的数据，根据配置设置显示code码还是value值
+      if (typeof tmplJson[element.code] === 'object') {
+        if (element?.showKeyVal === SHOW_KEY_VAL.NAME_KEY) obj.value = [curData.name] // 使用名称作为显示值
+        if (element?.showKeyVal === SHOW_KEY_VAL.CODE_KEY) obj.value = [curData.code] // 使用编码作为显示值
       }
 
+      // 针对于时间，按照配置的时间格式进行转换
+      if (!!element.type && element.type == 'date' && !!element.format) {
+        obj.value = obj.value.map((item: string) => (item = moment(item).format(element.format)))
+      }
+
+      // 对当前控件赋值
       if (!!obj && !!Object.keys(obj).length && !!obj.value) {
         // 小括号赋值
         if (element.controlType == CONTROL_TYPE.TYPE1) {
@@ -119,6 +164,7 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
         }
       }
     } else if (!!element.controlType) {
+      // 3、对没有json数据的控件赋值
       let value: string = ''
       if (!!element.value) {
         let elValue = element!.value as string
@@ -151,14 +197,13 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
 }
 const setJsonToElment = (tmplData: any): any => {
   let data: any = JSON.parse(JSON.stringify(tmplData))
-  // bracketCondeIndex: number = -1, // 记录中括号被分割的段数
-  // bracketCode: string = '' // 记录中括号的code
 
   // 循环处理文书模板
   for (let iTmpl of data) {
     if (!!iTmpl.json && Object.keys(iTmpl.json).length > 0) {
       // 获取多模版对应的json数据
-      let tmplJson: any = splitWithPlaceholdersArr({ json: JSON.parse(JSON.stringify(iTmpl.json)) }),
+      // let tmplJson: any = splitWithPlaceholdersArr({ json: JSON.parse(JSON.stringify(iTmpl.json)) }),
+      let tmplJson: any = iTmpl.json,
         elementList: IElementList = iTmpl.elementList
 
       // 循环当前文书中的节点数据（页眉，正文，页脚）
@@ -167,48 +212,6 @@ const setJsonToElment = (tmplData: any): any => {
         // 当前区域的节点是否存在
         if (!!elementArr && elementArr.length > 0) {
           elementArr = setJsonToElmentFn(elementArr, tmplJson)
-          // for (let element of elementArr) {
-          //   if(element.type === ElementType.TABLE){
-          //     for(let tr of element.trArr){
-          //       for(let td of tr){
-
-          //       }
-          //     }
-          //   }else if (!!element.controlId && element.code) {
-          //     // 不是控件，不存在code， 不进行赋值
-          //     // const obj: any = json.find((obj: any) => obj.key === element.code)
-          //     const obj: any = {
-          //       key: element.code,
-          //       value: tmplJson[element.code],
-          //     }
-
-          //     if (!!obj && !!Object.keys(obj).length && !!obj.value) {
-          //       // 小括号赋值
-          //       if (element.controlType == 1) {
-          //         let val: string = !!obj.value[0] ? obj.value[0] : ''
-          //         element.value = '{' + val + '}'
-          //       }
-
-          //       // 大括号赋值
-          //       if (element.controlType == 2) {
-          //         bracketCondeIndex++
-          //         bracketCode = obj.key
-
-          //         let val: string = !!obj.value[bracketCondeIndex] ? obj.value[bracketCondeIndex] : ''
-
-          //         if (bracketCondeIndex == 0) {
-          //           element.value = '[' + val
-          //         } else if (bracketCondeIndex == obj.value.length - 1) {
-          //           element.value = val + ']'
-          //           bracketCondeIndex = -1
-          //           bracketCode = ''
-          //         } else {
-          //           element.value = val
-          //         }
-          //       }
-          //     }
-          //   }
-          // }
         }
       }
     }
