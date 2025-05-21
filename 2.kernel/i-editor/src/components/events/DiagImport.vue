@@ -9,7 +9,7 @@
       scrollbar-always-on
       @selection-change="selectionChange"
     >
-      <el-table-column type="selection" width="55" />
+      <el-table-column type="selection" width="30" />
       <el-table-column
         v-for="column in columns"
         :key="column.prop"
@@ -28,6 +28,7 @@
 <script setup lang="ts">
   import { ref } from 'vue'
   import { selectDiagnoseRecordList } from '../../api/eventAttribute.ts'
+  import { ElMessage } from 'element-plus'
 
   const props = withDefaults(
     defineProps<{
@@ -72,11 +73,12 @@
 
   //提交选中项
   const submit = () => {
-    const str = selectList.value
-      .map((i, idx) => {
-        return `${idx + 1}.${i.diagnoseName}`
-      })
-      .join('\n')
+    if (!selectList.value.length) {
+      ElMessage({ message: `请勾选要引入的诊断`, type: 'error' })
+      return
+    }
+
+    const str: string = selectList.value.map((i, idx) => `${idx + 1}.${i.diagnoseName}`).join('\n')
     props.confirm?.(str)
   }
 

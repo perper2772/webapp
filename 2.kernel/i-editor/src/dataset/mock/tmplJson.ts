@@ -237,16 +237,39 @@ const elementList = {
     },
     { value: '\n' },
     {
-      value: '初步诊断:',
-    },
-    {
-      ...textInput,
-      code: 'diaglist',
-      placeholder: '初步诊断',
-      eventAttr: 'diag_import',
-      showKeyVal: '值域/名称',
-      controlId: 'control_bPK67WwY8d8',
-      controlParentId: 'control_bPK67WwY777',
+      type: 'table',
+      minWidth: 10,
+      minHeight: 20,
+      cols: [200, 200], // 列宽
+      rows: [30], // 行高
+      borderType: 'none', // 边框类型（区分绘制外边框，内边框）
+      trArr: [
+        [
+          {
+            colIndex: '1',
+            borderType: 'none',
+            elementList: [{ value: '初步诊断:', textAlign: 'right' }, { value: '\n' }],
+          },
+          {
+            borderType: 'none',
+            borderPosition: '',
+            colIndex: '2',
+            elementList: [
+              {
+                ...textInput,
+                code: 'diaglist',
+                placeholder: '初步诊断',
+                eventAttr: 'diag_import',
+                showKeyVal: '值域/名称',
+                controlId: 'control_bPK67WwYytryrty8d8',
+                controlParentId: 'control_bPKuyturtu67WwY777',
+                controlType: 2,
+              },
+              { value: '\n' },
+            ],
+          },
+        ],
+      ],
     },
     {
       borderColor: '#000000',
