@@ -34,9 +34,19 @@ export function areaInfoQuery(params: any): Promise<unknown> {
     params,
   })
 }
+
 export function queryDataElementTree(): Promise<unknown> {
   return fetch({
     method: 'post',
     url: '/hos-emr/origin/emr/dataEle/queryDataElementTree',
+  })
+}
+
+//患者诊断查询
+export function selectDiagnoseRecordList(params: any): Promise<unknown> {
+  return fetch({
+    method: 'post',
+    url: '/hos-emr/origin/emr//hospitalizedRegister/selectDiagnoseRecordList',
+    params,
   })
 }
