@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-05-21 15:39:24
+ * @LastEditTime: 2025-05-21 16:15:34
  * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -138,6 +138,21 @@ const elementList = {
     },
     {
       ...textInput,
+      code: 'chief1',
+      placeholder: '主诉',
+      eventAttr: 'baseDict',
+      controlId: 'control_bPKwet235124twet67WwY8d8',
+      controlParentId: 'control_bPK67WwY777',
+    },
+    {
+      ...textInput,
+      code: 'chiefComplaint',
+      placeholder: '主诉',
+      controlId: 'control_bPK67WwY777',
+      controlType: 2,
+    },
+    {
+      ...textInput,
       code: 'chief2',
       placeholder: '主诉',
       eventAttr: 'baseDict',
@@ -156,7 +171,7 @@ const elementList = {
       code: 'chief2',
       placeholder: '主诉',
       eventAttr: 'baseDict',
-      controlId: 'control_bPK67WwY8d8',
+      controlId: 'control_bPyeryeyweyweK67WwY8d8',
       controlParentId: 'control_bPK67WwY777',
     },
     {
@@ -260,6 +275,40 @@ const elementList = {
                 eventAttr: 'diag_import',
                 showKeyVal: SHOW_KEY_VAL.NAME_KEY,
                 controlId: 'control_bPK67WYERYERYwYytryrty8d8',
+                controlType: 2,
+              },
+              { value: '\n' },
+            ],
+          },
+        ],
+      ],
+    },
+    {
+      type: 'table',
+      minWidth: 10,
+      minHeight: 20,
+      cols: [400, 230], // 列宽
+      rows: [30], // 行高
+      borderType: 'none', // 边框类型（区分绘制外边框，内边框）
+      trArr: [
+        [
+          {
+            colIndex: '1',
+            borderType: 'none',
+            elementList: [{ value: '初步诊断:', textAlign: 'right' }, { value: '\n' }],
+          },
+          {
+            borderType: 'none',
+            borderPosition: '',
+            colIndex: '2',
+            elementList: [
+              {
+                ...textInput,
+                code: 'diaglist',
+                placeholder: '初步诊断',
+                eventAttr: 'diag_import',
+                showKeyVal: SHOW_KEY_VAL.NAME_KEY,
+                controlId: 'control_bPK67WtwetwetYERYERYwYytryrty8d8',
                 controlType: 2,
               },
               { value: '\n' },
@@ -560,7 +609,7 @@ const elementList = {
                 ...textInput,
                 code: 'chief2',
                 eventAttr: 'baseDict',
-                controlId: 'control_bPK6764646d8',
+                controlId: 'control_bPKfasfgaqwrqw6764646d8',
               },
               {
                 ...textInput,
@@ -881,9 +930,12 @@ export const tmplJson = [
       checkInputVal: ['选项2', '选项3'],
 
       // 大控件套小空控件的格式
-      chiefComplaint: '经过${chief1}治疗,康复情况：${chief2}, 目前和正常人无任何区别',
+      chiefComplaint: '经过${chief1}治疗,康复情况：${chief2}, 目前和正常${chief2},无任何区别',
       chief1: '1个月',
-      chief2: '完全康复',
+      chief2: {
+        code: 'FSF5.000GRwetwetTERG412',
+        name: '完全康复',
+      },
 
       // 显示不规则模式（如：病案首页诊断列表）
       diagnoseList: [
