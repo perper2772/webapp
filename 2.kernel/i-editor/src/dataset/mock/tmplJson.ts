@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-05-21 15:33:55
+ * @LastEditTime: 2025-05-21 15:39:24
  * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -238,7 +238,7 @@ const elementList = {
       type: 'table',
       minWidth: 10,
       minHeight: 20,
-      cols: [200, 200], // 列宽
+      cols: [400, 230], // 列宽
       rows: [30], // 行高
       borderType: 'none', // 边框类型（区分绘制外边框，内边框）
       trArr: [
@@ -258,9 +258,8 @@ const elementList = {
                 code: 'diaglist',
                 placeholder: '初步诊断',
                 eventAttr: 'diag_import',
-                showKeyVal: '值域/名称',
-                controlId: 'control_bPK67WwYytryrty8d8',
-                controlParentId: 'control_bPKuyturtu67WwY777',
+                showKeyVal: SHOW_KEY_VAL.NAME_KEY,
+                controlId: 'control_bPK67WYERYERYwYytryrty8d8',
                 controlType: 2,
               },
               { value: '\n' },
