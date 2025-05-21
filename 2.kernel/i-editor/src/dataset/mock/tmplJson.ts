@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-05-19 15:33:54
+ * @LastEditTime: 2025-05-21 15:33:55
  * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -117,13 +117,13 @@ const elementList = {
       controlId: 'control_bhfdhdfPKOu6yergtesrwgrt3a412',
       placeholder: '性别',
       value: '性别',
+      showKeyVal: SHOW_KEY_VAL.CODE_KEY,
     },
     {
       ...textInput,
       code: 'GGG',
       placeholder: '事件属性控制测试',
       eventAttr: 'baseDict',
-      showKeyVal: '值域/名称',
       controlId: 'control_bPK67WwY523575634677',
       controlType: 1,
     },
@@ -141,7 +141,6 @@ const elementList = {
       code: 'chief2',
       placeholder: '主诉',
       eventAttr: 'baseDict',
-      showKeyVal: '值域/名称',
       controlId: 'control_bPK67WwY8d8',
       controlParentId: 'control_bPK67WwY777',
     },
@@ -157,7 +156,6 @@ const elementList = {
       code: 'chief2',
       placeholder: '主诉',
       eventAttr: 'baseDict',
-      showKeyVal: '值域/名称',
       controlId: 'control_bPK67WwY8d8',
       controlParentId: 'control_bPK67WwY777',
     },
@@ -329,8 +327,8 @@ const elementList = {
             elementList: [
               {
                 ...textdateInput,
-                code: 'date',
-                format: 'YYYY年MM月DD日 HH时mm分',
+                code: 'time',
+                format: 'YYYY年MM月DD日',
                 value: '',
                 controlId: 'control_8SSYPKPevj523523r5eOB_REwV0hXzH5OpT0FGKYq',
               },
@@ -528,8 +526,14 @@ const elementList = {
                 ...textInput,
                 code: 'chief2',
                 eventAttr: 'baseDict',
-                showKeyVal: '值域/名称',
                 controlId: 'control_bPK6764646d8',
+              },
+              {
+                ...textInput,
+                code: 'age',
+                eventAttr: 'baseDict',
+                showKeyVal: SHOW_KEY_VAL.CODE_KEY,
+                controlId: 'control_bPKfsdt345fssfasf36764646d8',
               },
               { value: '哈哈哈哈哈', fontSize: 14, color: '#ac1919' },
               { value: '嵌套表格的文字', fontSize: 24, fontFamily: '黑体' },
@@ -660,7 +664,6 @@ const elementList = {
       code: 'chief2',
       placeholder: '主诉',
       eventAttr: 'baseDict',
-      showKeyVal: '值域/名称',
       controlId: 'control_bPK67WwY8d8',
       controlParentId: 'control_bPK67WwY777',
     },
@@ -676,7 +679,6 @@ const elementList = {
       code: 'chief2',
       placeholder: '主诉',
       eventAttr: 'baseDict',
-      showKeyVal: '值域/名称',
       controlId: 'control_bPK67WwY8d8',
       controlParentId: 'control_bPK67WwY777',
     },
@@ -759,6 +761,7 @@ const elementList = {
       value: '页脚',
       fontSize: 14,
     },
+    { value: '\n' },
   ],
 }
 
@@ -824,34 +827,64 @@ export const tmplJson = [
       },
     },
     json: {
-      name: '张一饭吃日期儿千万人好权威然后去无任何期望和费水电费违法不可包括费尽口舌大部分',
-      age: '12',
-      sex: '男',
-      chiefComplaint: '经过${chief}治疗,康复情况：${chief2}, 目前和正常人无任何区别',
-      chief: '1个月',
-      chief2: '完全康复',
-      date: '2025-02-15 13:23:35',
+      // 基本格式
+      name: '张一方法是粉丝网认为人访问方法各方位二万人头发的日方非法结果返回给的清华人',
+      date: '2025-02-15',
+      time: '2024-12-05 13:23:35',
       dropDownVal: '哈哈哈',
-      checkInputVal: '["选项2","选项3"]',
-    },
 
-    // [
-    //   { key: 'name', value: '张一' },
-    //   { key: 'age', value: '1' },
-    //   { key: 'sex', value: '男' },
-    //   {
-    //     key: 'chiefComplaint',
-    //     value: '经过${chief}治疗,康复情况：${chief2}, 和正常人无差别。',
-    //   },
-    //   {
-    //     key: 'chief',
-    //     value: '1个月',
-    //   },
-    //   {
-    //     key: 'chief2',
-    //     value: '完全康复',
-    //   },
-    // ],
+      // 对象格式(编码和值)【一般配置了事件属性的】
+      age: {
+        code: 'FSF5.0002412',
+        name: '12',
+      },
+      sex: {
+        code: 'FSF5.000GRTERG412',
+        name: '男',
+      },
+
+      // 数组格式（单选框 和 复选框 选中的值）
+      checkInputVal: ['选项2', '选项3'],
+
+      // 大控件套小空控件的格式
+      chiefComplaint: '经过${chief1}治疗,康复情况：${chief2}, 目前和正常人无任何区别',
+      chief1: '1个月',
+      chief2: '完全康复',
+
+      // 显示不规则模式（如：病案首页诊断列表）
+      diagnoseList: [
+        {
+          id: null,
+          diagnosisName: '阑尾炎',
+          diagnosisCode: 'ESFGSF3252',
+        },
+        {
+          id: null,
+          diagnosisName: '心梗',
+          diagnosisCode: 'ET43623G',
+        },
+      ],
+      diagnoseList_diagnosisName_0: '阑尾炎',
+      diagnoseList_diagnosisCode_0: 'ESFGSF3252',
+      diagnoseList_diagnosisName_1: '心梗',
+      diagnoseList_diagnosisCode_1: 'ET43623G',
+
+      // 显示规则列表格式（如：病案首页手术列表）
+      surgeryList: [
+        {
+          id: null,
+          operationName: '阑尾炎手术',
+          operationCode: 'fFSF4235',
+          operationTime: '2025-02-03',
+        },
+        {
+          id: null,
+          operationName: '心梗手术',
+          operationCode: 'GE5462WER',
+          operationTime: '2025-02-04',
+        },
+      ],
+    },
   },
   {
     elementList: {
@@ -898,7 +931,6 @@ export const tmplJson = [
           ...textInput,
           code: 'chief2',
           eventAttr: 'baseDict',
-          showKeyVal: '值域/名称',
           controlId: 'control_bPK6tttwetwe7WwY8d8',
           placeholder: '主诉',
           value: '{r}',
@@ -908,13 +940,12 @@ export const tmplJson = [
     },
     json: {
       name: '张二',
-      age: 2,
+      age: {
+        code: 'FSF5.0002412',
+        name: '212',
+      },
       chief2: '张二二二二',
     },
-    // json: [
-    //   { key: 'name', value: '张二' },
-    //   { key: 'age', value: '2' },
-    // ],
   },
   {
     elementList: {
@@ -961,24 +992,12 @@ export const tmplJson = [
     },
     json: {
       name: '张三',
-      age: 3,
+      age: {
+        code: 'FSF5.0002412',
+        name: '312',
+      },
     },
-    // json: [
-    //   { key: 'name', value: '张三' },
-    //   { key: 'age', value: '3' },
-    // ],
   },
 ]
 // export const tmplJson = {}
 // export const tmplJson = [{}]
-
-// 功能板块插入到编辑器的数据格式
-// {
-//   code:''    // 标识
-//   value:''   // 对应的值
-//   defaultValue:''  // 默认值
-//   placeholder: '' // 描述值
-//   controlId: '' // 控件ID(需要特顶设，传给编辑器会随机动态生成)
-//   controlType: 1, // 文本框类型， 1花括号， 2中括号
-//   editHandleType：''  // 操作的类型
-// }
