@@ -237,6 +237,18 @@ const elementList = {
     },
     { value: '\n' },
     {
+      value: '初步诊断:',
+    },
+    {
+      ...textInput,
+      code: 'diaglist',
+      placeholder: '初步诊断',
+      eventAttr: 'diag_import',
+      showKeyVal: '值域/名称',
+      controlId: 'control_bPK67WwY8d8',
+      controlParentId: 'control_bPK67WwY777',
+    },
+    {
       borderColor: '#000000',
       borderType: 'solid',
       borderWidth: 1,

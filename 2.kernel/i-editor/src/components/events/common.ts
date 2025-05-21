@@ -5,6 +5,7 @@ import Popover from './Popover.vue' // 弹出层容器组件
 import CommonDict from './CommonDict.vue' // 公共字典事件组件
 import BaseDict from './BaseDict.vue' // 基础字典事件组件
 import AreaCascader from './AreaCascader.vue' // 省市区事件组件
+import DiagImport from './DiagImport.vue' // 诊断引入组件
 import DatePanel from './DatePanel.vue' // 日期组件
 import DropDown from './DropDown.vue' // 下拉选项组件
 import { IElement } from '../../interface/IElementList'
@@ -53,6 +54,7 @@ export enum EventAttr {
   AREA = 'area',
   DATE = 'date',
   DROPDOWNBOX = 'dropDownBox',
+  DIAG_IMPORT = 'diag_import',
 }
 
 /**
@@ -61,13 +63,14 @@ export enum EventAttr {
  */
 export const eventOptions: Options[] = [
   { label: '基础字典', value: EventAttr.BASEDICT },
-  { label: '人员录入', value: EventAttr.PERSONNEL },
-  { label: '科室录入', value: EventAttr.DEPT },
-  { label: '诊断录入', value: EventAttr.DIAGNOSIS },
-  { label: '手术录入', value: EventAttr.OPERATION },
+  { label: '人员字典', value: EventAttr.PERSONNEL },
+  { label: '科室字典', value: EventAttr.DEPT },
+  { label: '诊断字典', value: EventAttr.DIAGNOSIS },
+  { label: '手术字典', value: EventAttr.OPERATION },
   { label: '省级录入', value: EventAttr.PROVINCE },
   { label: '市级录入', value: EventAttr.CITY },
   { label: '区、县级录入', value: EventAttr.AREA },
+  { label: '诊断引入', value: EventAttr.DIAG_IMPORT },
 ]
 
 /**
@@ -92,6 +95,12 @@ export const eventConfig: EventConfig[] = [
     sourceType: [EventAttr.PERSONNEL, EventAttr.DEPT, EventAttr.DIAGNOSIS, EventAttr.OPERATION], // 支持的事件类型
     popper: { alignCenter: true },
     props: ['eventAttr'],
+  },
+  {
+    component: DiagImport,
+    sourceType: EventAttr.DIAG_IMPORT,
+    popper: { alignCenter: true },
+    props: [],
   },
   /** 自定义组件*/
   {
