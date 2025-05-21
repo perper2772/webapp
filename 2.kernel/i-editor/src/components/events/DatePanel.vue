@@ -36,7 +36,7 @@
 
   const props = withDefaults(
     defineProps<{
-      confirm: (value: string) => void
+      confirm: (data: string) => void
       format: string
     }>(),
     {

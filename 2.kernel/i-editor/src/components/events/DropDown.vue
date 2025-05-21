@@ -24,7 +24,7 @@
 
   const props = withDefaults(
     defineProps<{
-      confirm: (value: string) => void
+      confirm: (data: string) => void
       option: string /* 下拉选项列表 */
       isSelection: boolean /* 是否多选 */
     }>(),

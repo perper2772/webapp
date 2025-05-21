@@ -48,7 +48,7 @@
 
   const props = withDefaults(
     defineProps<{
-      confirm: (value: { name: string; value: string }) => void
+      confirm: (data: { name: string; code: string }) => void
       eventAttr: 'personnel' | 'dept' | 'diagnosis' | 'operation'
     }>(),
     {
@@ -104,7 +104,7 @@
 
   //处理表格双击事件并回调
   const rowDblclick = (row: any) => {
-    props.confirm?.({ name: row.name, value: row.code })
+    props.confirm?.({ name: row.name, code: row.code })
   }
 
   // 初始化加载数据
