@@ -14,6 +14,7 @@ import { ElementType } from '../../dataset/enum/ElementType'
 import { EventType } from '../../dataset/enum/EventType'
 import { generateRandomString } from '../../utils/generateMixed'
 import { excludeAttrFn } from '../../utils/index'
+import { SHOW_KEY_VAL } from '../../dataset/constant/Common'
 import { clearInvalidStrArrSpaces } from '../../utils/clearInvalidSpaces'
 import { CONTROL_TYPE, CONTROL_SYMBOL } from '../../dataset/constant/Common'
 import { sideConfigFormUp } from '../../core/module/popup'
@@ -134,9 +135,21 @@ export class InsertNewData {
   }
 
   public replaceElement(payload: any) {
-    let { code, controlId, text, temlIndex, elementArr, temlIndexNo = null } = payload,
-      addElLen: number = !!text ? text.length : 0,
-      inheritAttr: IElement = {}
+    let { element, data, temlIndex, elementArr, temlIndexNo = null } = payload,
+      code: string = element?.code,
+      controlId: string = element?.controlId,
+      inheritAttr: IElement = {},
+      text: string = ''
+
+    // 根据返回结果类型处理字符串
+    if (typeof data === 'object') {
+      if (element?.showKeyVal === SHOW_KEY_VAL.NAME_KEY) text = data.name // 使用名称作为显示值
+      if (element?.showKeyVal === SHOW_KEY_VAL.CODE_KEY) text = data.code // 使用编码作为显示值
+    } else {
+      text = data // 如果是字符串，直接赋值
+    }
+
+    let addElLen: number = !!text ? text.length : 0
 
     for (let i = 0; i < elementArr.elementList.length; i++) {
       let item: IElement = elementArr.elementList[i]
@@ -147,7 +160,7 @@ export class InsertNewData {
       if (item.type === ElementType.TABLE) {
         for (let tr of item.trArr) {
           for (let td of tr) {
-            this.replaceElement({ code, controlId, text, temlIndex, temlIndexNo, elementArr: td })
+            this.replaceElement({ element, data, temlIndex, temlIndexNo, elementArr: td })
           }
         }
       } else if (
@@ -163,7 +176,7 @@ export class InsertNewData {
           (elementArr.elementList[i + 1].value === CONTROL_SYMBOL.CONTROL_TYPE_1[1] ||
             elementArr.elementList[i + 1].value === CONTROL_SYMBOL.CONTROL_TYPE_2[1])
         ) {
-          inheritAttr = JSON.parse(JSON.stringify(item))
+          inheritAttr = JSON.parse(JSON.stringify(data === 'object' ? { ...item, valueAttr: data } : item))
         }
 
         // 满足条件的先删除
@@ -227,7 +240,7 @@ export class InsertNewData {
    * @param text 替换的文本
    * @param controlId 控件ID
    */
-  public replaceELData(element: IElement, text: string) {
+  public replaceELData(element: IElement, data: string | { name: string; code: string }) {
     const cursorRecordData = this.editor.getCursorRecordData()
 
     let temlIndex: number | null = cursorRecordData.hasOwnProperty('temlIndex') ? Number(cursorRecordData.temlIndex) : null
@@ -235,7 +248,7 @@ export class InsertNewData {
 
     for (let key in elementList) {
       let elementArr: IElement[] = elementList[key]
-      this.replaceElement({ code: element?.code, controlId: element?.controlId, text, temlIndex, elementArr })
+      this.replaceElement({ element, data, temlIndex, elementArr })
     }
 
     // 设置从第一页渲染

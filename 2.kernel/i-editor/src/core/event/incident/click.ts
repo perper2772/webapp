@@ -9,7 +9,6 @@
 import { CanvasEvent } from '../CanvasEvent'
 import { popperBox, EventAttr } from '../../../components/events/common'
 import { IElement } from '../../../interface/IElementList'
-import { SHOW_KEY_VAL } from '../../../dataset/constant/Common'
 import Editor from '../../../core/Editor'
 
 /**
@@ -34,17 +33,9 @@ export function click(evt: MouseEvent, host: CanvasEvent): void {
   if (Object.values(EventAttr).includes(eventType as EventAttr)) {
     // 如果当前元素存在事件属性，则处理事件
     popperBox(editor, currentEl, eventType as EventAttr).then((data: { name: string; code: string } | string) => {
-      let str: string = ''
-      // 根据返回结果类型处理字符串
-      if (typeof data === 'object') {
-        if (currentEl?.showKeyVal === SHOW_KEY_VAL.NAME_KEY) str = data.name // 使用名称作为显示值
-        if (currentEl?.showKeyVal === SHOW_KEY_VAL.CODE_KEY) str = data.code // 使用编码作为显示值
-      } else {
-        str = data // 如果是字符串，直接赋值
-      }
       // 如果当前元素存在代码属性，则替换元素数据
       if (!!currentEl && (currentEl?.code || currentEl?.controlId)) {
-        editor.getInsertNewData().replaceELData(currentEl, str)
+        editor.getInsertNewData().replaceELData(currentEl, data)
       }
     })
   }
