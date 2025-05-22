@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-21 15:56:18
+ * @LastEditTime: 2025-05-22 15:27:29
  * @FilePath: \wos-web\2.kernel\i-editor\src\interface\IElementList.ts
  * @Description: 编辑画图的数据(canvas的页面内容)
  */
@@ -71,12 +71,14 @@ export interface IElement extends IWidthHeight, IAscentAndDescent {
   isSelect?: boolean // 单选框 和 复选框 是否被选中（true被选中，false未选中）
   selectGroupId?: string // 单选框和多选框 控件中 每一组的组id(那些选项是一组的)
   diffMinWidth?: number // 记录控件的事件宽度与最小宽度的差值
-  eventAttr?: string // 事件属性
+  eventAttr?: string | string[] // 事件属性 和 表格每列对应的时间属性
   valueAttr?: any // 绑定值的属性
+  interlinkKey?: string[] // 控件有关联的字段字符串数组（一般是name和code， 修改当前一个控件的值时同时需要修改的两个字段）
 
   // component?: string // 组件种类(比如有序列表，无序列表，签名图片，牙位图片...)
   colgroup?: IWidthHeight[] // 表格的宽度
   trArr?: any // 表格的行内容
+  columns?: string[] // 表格列对应渲染的字段
   tableStartLoadingRowIndex?: number // 通过数据动态加载循环表格，从第几行开始循环加载（如果不存在的时候，就从第1行）(最小值为1)
 
   tempIndex?: number // 文书索引号（主要来区分多个文书的数据合并到body，来区分那一块的数据是哪一个文书的）

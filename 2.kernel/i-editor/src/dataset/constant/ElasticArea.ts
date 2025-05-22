@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-10 11:16:16
  * @LastEditors: actor
- * @LastEditTime: 2025-05-20 17:00:19
+ * @LastEditTime: 2025-05-22 15:27:57
  * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\constant\ElasticArea.ts
  * @Description: 弹窗内容区默认数据
  */
@@ -34,6 +34,7 @@ const textInput: IElement = {
   borderColor: '',
   value: '',
   type: ElementType.INPUT,
+  interlinkKey: [],
 }
 //下拉框初始化数据
 const textdropDownBox: IElement = {
@@ -53,6 +54,7 @@ const textdropDownBox: IElement = {
   value: '',
   option: '选项1\n选项2\n选项3',
   type: ElementType.DROP_DOWN_BOX,
+  interlinkKey: [],
 }
 //初始化日期数据
 const textdateInput: IElement = {
