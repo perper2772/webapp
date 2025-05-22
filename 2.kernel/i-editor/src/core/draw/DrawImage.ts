@@ -3,8 +3,8 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-25 16:15:10
- * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawImage.ts
+ * @LastEditTime: 2025-04-28 17:27:59
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\draw\DrawImage.ts
  * @Description: 绘制图片
  */
 import Editor from '../Editor'
@@ -27,11 +27,10 @@ export class DrawImage {
    */
   public render(flag: any) {
     let { ctx, renderWidth, renderHeight, item } = flag,
-      { scale } = this.editor.getSize().getScaleEditorOption(),
       x: number = JSON.parse(JSON.stringify(renderWidth)),
-      y: number = JSON.parse(JSON.stringify(renderHeight - item.height * scale!)),
-      w: number = JSON.parse(JSON.stringify(item.width)) * scale!,
-      h: number = JSON.parse(JSON.stringify(item.height)) * scale!
+      y: number = JSON.parse(JSON.stringify(renderHeight - item.height)),
+      w: number = JSON.parse(JSON.stringify(item.width)),
+      h: number = JSON.parse(JSON.stringify(item.height))
 
     const imgSrc: string = item.url!
     let img: HTMLImageElement

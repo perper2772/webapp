@@ -3,8 +3,8 @@
  * @Date: 2025-04-03 14:47:37
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-14 17:37:32
- * @FilePath: \webapp\2.kernel\i-editor\src\utils\index.ts
+ * @LastEditTime: 2025-05-21 14:44:38
+ * @FilePath: \wos-web\2.kernel\i-editor\src\utils\index.ts
  * @Description:
  */
 import { EXCLUDE_ATTR } from '../dataset/constant/Attr'
@@ -47,9 +47,10 @@ export const excludeAttrFn = (obj: any = {}): boolean => {
  *                        2：返回拆开的字符串数组，包含占位符的名字
  *                        3：只返回占位符的字符串数组
  * */
-const splitWithPlaceholders = (str: string, type: number): string[] | undefined => {
+export const splitWithPlaceholders = (payload: any): string[] | undefined => {
   const regex_12 = /([^${}]+)|(\$\{[^{}]*\})/g,
-    regex_3 = /\$\{([^}]+)\}/g
+    regex_3 = /\$\{([^}]+)\}/g,
+    { str, type = 1 } = payload
 
   if (type == 1) {
     let matches = [],
@@ -60,27 +61,27 @@ const splitWithPlaceholders = (str: string, type: number): string[] | undefined 
     return matches
   } else {
     const parts = str.match(type == 2 ? regex_12 : regex_3)
-    return parts ? parts.filter((part) => part !== '') : []
+    return parts ? parts.filter((part: string) => part !== '') : []
   }
 }
-export const splitWithPlaceholdersArr = (payload: any): any => {
-  const { json, type = 1, key } = payload
-  if (typeof json === 'string') {
-    return splitWithPlaceholders(json, type)
-  } else {
-    for (let key in json) {
-      json[key] = splitWithPlaceholders(json[key], type)
-    }
-    // for (let obj of json) {
-    //   if (!!key) {
-    //     obj[key] = splitWithPlaceholders(obj[key], type)
-    //   } else if (obj.hasOwnProperty('value')) {
-    //     obj.value = splitWithPlaceholders(obj.value, type)
-    //   }
-    // }
-    return json
-  }
-}
+// export const splitWithPlaceholdersArr = (payload: any): any => {
+//   const { json, type = 1, key } = payload
+//   if (typeof json === 'string') {
+//     return splitWithPlaceholders(json, type)
+//   } else {
+//     // for (let key in json) {
+//     //   json[key] = splitWithPlaceholders(json[key], type)
+//     // }
+//     // for (let obj of json) {
+//     //   if (!!key) {
+//     //     obj[key] = splitWithPlaceholders(obj[key], type)
+//     //   } else if (obj.hasOwnProperty('value')) {
+//     //     obj.value = splitWithPlaceholders(obj.value, type)
+//     //   }
+//     // }
+//     return json
+//   }
+// }
 
 /**
  * 返回所有json对象所有key的一个字符串

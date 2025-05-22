@@ -2,9 +2,9 @@
  * @Author: actor
  * @Date: 2024-10-14 17:04:45
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-14 17:51:32
- * @FilePath: \webapp\2.kernel\i-editor\src\dataset\constant\Editor.ts
+ * @LastEditors: actor
+ * @LastEditTime: 2025-04-30 17:18:48
+ * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\constant\Editor.ts
  * @Description: 编辑器默认的配置数据
  */
 import { IEditorOption } from '../../interface/IEditor'
@@ -44,7 +44,7 @@ export const editorOption: IEditorOption = {
   isFooterDisabled: false, // 页脚是否可以操作编辑
 
   controlColor: 'blue', // 控件符号颜色
-  controlBackGroundColor: '#f8f8f8', // 控件背景色颜色
-  controlDescriptorColor: '#ccc', // 控件背景色颜色
+  controlBackGroundColor: '#edfbff', // 控件背景色颜色
+  controlDescriptorColor: '#ababab', // 控件描述语字体颜色
   // controlFamily: '微软雅黑' // 控件符号字体
 }

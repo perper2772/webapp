@@ -2,9 +2,9 @@
  * @Author: actor
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-02 14:24:32
- * @FilePath: \webapp\2.kernel\i-editor\src\interface\IEditor.ts
+ * @LastEditors: actor
+ * @LastEditTime: 2025-05-12 12:18:13
+ * @FilePath: \wos-web\2.kernel\i-editor\src\interface\IEditor.ts
  * @Description: editor 相关的配置约束
  */
 import { EditorMode } from '../dataset/enum/Editor'
@@ -65,6 +65,7 @@ export interface ICursorRecordData {
   tableId?: string | null // 光标触发的那一个表格id
   colIndex?: string | number // 光标触发的表格的列数索引(tr中td的索引)
   rowIndex?: string | number // 光标触发的表格的行数索引(tr的索引)
+  temlIndex?: string | number // 当前点击触发在那一份文书（主要针对多文书）
 }
 
 export interface IMouseDowanStartData {

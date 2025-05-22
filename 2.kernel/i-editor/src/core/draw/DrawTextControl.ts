@@ -1,6 +1,8 @@
 import Editor from '../Editor'
 import { Size } from '../frame/Size'
-import { CONTROL_SYMBOL } from '../../dataset/constant/Common'
+import { CONTROL_SYMBOL, WRAP } from '../../dataset/constant/Common'
+import { IElement, IElementList } from '../../interface/IElementList'
+import { BorderType, textAlign } from '../../dataset/enum/ElementType'
 
 export class DrawTextControl {
   private editor: Editor
@@ -27,30 +29,170 @@ export class DrawTextControl {
     let { defaultFontColor, controlBackGroundColor, controlColor, controlDescriptorColor } = this.editor
         .getSize()
         .getScaleEditorOption(),
-      { ctx, renderWidth, renderHeight, item, rowList, index, lineSkew = false, elementList } = flag,
+      { ctx, renderWidth, renderHeight, item, rowList, index, lineSkew = false } = flag,
       isControlSymbol: boolean =
         item.controlId &&
         (CONTROL_SYMBOL.CONTROL_TYPE_1.includes(item.value) || CONTROL_SYMBOL.CONTROL_TYPE_2.includes(item.value))
-    elementList = elementList ? elementList : this.editor.getElementList().body?.elementList
+    // elementLists: IElementList = this.editor.getElementList(), // 所有canvas编辑器的配置项
+    // editorZone: string = this.editor.getEditorZone() // 当前可操作编辑的区域
+    // elementList: IElement[] = elementLists[editorZone].elementList! // 页眉、正文、页尾区域数据
+
+    // // 针对对齐方式设置每个元素绘制的点（居左可以忽略）
+    // if (!!rowList && rowList.hasOwnProperty('textAlign')) {
+    //   switch (rowList.textAlign) {
+    //     case textAlign.CENTER:
+    //       renderWidth += rowList.surplusWidth / 2
+    //       break
+    //     case textAlign.RIGHT:
+    //       renderWidth += rowList.surplusWidth
+    //       break
+    //     case textAlign.END:
+    //       if (rowList.surplusWidth <= rowList.height && item.id != rowList.elementList[0].id) {
+    //         let i: number = rowList.elementList.findIndex((element: IElement) => element.id === item.id),
+    //           diffNum: number = rowList.surplusWidth / (rowList.elementList.length - 2),
+    //           itemAddWidth: number = diffNum * i
+    //         if (item.value == WRAP) {
+    //           itemAddWidth -= diffNum
+    //         }
+    //         renderWidth += itemAddWidth
+    //       }
+    //       break
+    //     case textAlign.SPACE_AROUND:
+    //       if (item.id != rowList.elementList[0].id) {
+    //         let i: number = rowList.elementList.findIndex((element: IElement) => element.id === item.id),
+    //           diffNum: number = rowList.surplusWidth / (rowList.elementList.length - 2),
+    //           itemAddWidth: number = diffNum * i
+    //         if (item.value == WRAP) {
+    //           itemAddWidth -= diffNum
+    //         }
+    //         renderWidth += itemAddWidth
+    //       }
+    //       break
+    //   }
+    // } else {
+    //   // 默认的时候以两端对齐的方式
+    //   if (!!rowList && rowList.surplusWidth <= rowList.height && item.id != rowList.elementList[0].id) {
+    //     let i: number = rowList.elementList.findIndex((element: IElement) => element.id === item.id),
+    //       diffNum: number = rowList.surplusWidth / (rowList.elementList.length - 2),
+    //       itemAddWidth: number = diffNum * i
+    //     if (item.value == WRAP) {
+    //       itemAddWidth -= diffNum
+    //     }
+    //     renderWidth += itemAddWidth
+    //   }
+    // }
+
     ctx.save()
+    ctx.beginPath()
+
     // 渲染背景色 和 控件标记背景色
     if (item.controlId) {
       ctx.beginPath()
       ctx.fillStyle = controlBackGroundColor
-      ctx.fillRect(renderWidth, renderHeight - rowList.height, item.metrics.width, rowList.height)
+      ctx.fillRect(
+        renderWidth,
+        renderHeight - rowList.height,
+        item.metrics.width + (!!item.diffMinWidth ? item.diffMinWidth : 0),
+        rowList.height
+      )
     }
     if (item.backgroundColor) {
       // ctx.save()
       ctx.beginPath()
       ctx.fillStyle = item.backgroundColor
-      ctx.fillRect(
-        renderWidth,
-        renderHeight - rowList.height - rowList.ascent / 2,
-        item.metrics.width,
-        rowList.height + rowList.ascent
-      )
+      ctx.fillRect(renderWidth, renderHeight - rowList.height, item.metrics.width, rowList.height)
+      // ctx.fillRect(
+      //   renderWidth,
+      //   renderHeight - rowList.height - rowList.ascent / 2,
+      //   item.metrics.width,
+      //   rowList.height + rowList.ascent
+      // )
       // ctx.restore()
     }
+
+    // 渲染下划线 或者 渲染删除线
+    if (item.underLine || item.lineThrough) {
+      // ctx.save()
+      ctx.beginPath()
+      ctx.setLineDash([])
+      ctx.imageSmoothingEnabled = false
+      ctx.strokeStyle = !!item.color ? item.color : defaultFontColor
+      ctx.lineWidth = 1
+      ctx.translate(0.5, 0.5)
+
+      // 不管是下划线还是删除线， lineSkew为true， 起点在X轴的位置都向负方向偏移5个像素（防止绘制每一个信息的线连接处又空隙的问题）
+      // 渲染下划线
+      if (item.underLine) {
+        ctx.moveTo(Math.floor(renderWidth - (!lineSkew ? 0 : 5)), Math.floor(renderHeight))
+        ctx.lineTo(Math.floor(renderWidth + item.metrics.width), Math.floor(renderHeight))
+      }
+      // 渲染删除线
+      if (item.lineThrough) {
+        ctx.moveTo(Math.floor(renderWidth - (!lineSkew ? 0 : 5)), Math.floor(renderHeight - rowList.height / 2))
+        ctx.lineTo(Math.floor(renderWidth + item.metrics.width), Math.floor(renderHeight - rowList.height / 2))
+      }
+
+      lineSkew = true
+      ctx.translate(-0.5, -0.5)
+      ctx.stroke()
+      // ctx.restore()
+    }
+
+    // 绘制上下边框
+    if (
+      !!item.hasOwnProperty('border') &&
+      !!item.border &&
+      !!item.hasOwnProperty('borderType') &&
+      !!item.borderType &&
+      item.borderType != BorderType.NONE
+    ) {
+      let borderColor: string = !!item.borderColor ? item.borderColor : defaultFontColor,
+        borderWidth: number = !!item.borderWidth ? item.borderWidth : 1,
+        x1: number = 0,
+        x2: number = 0,
+        y: number = 0,
+        y1: number = 0
+
+      ctx.beginPath()
+      if (item.borderType == BorderType.DASHED) {
+        ctx.setLineDash([4, 7])
+      } else if (item.borderType == BorderType.DOTTED) {
+        ctx.setLineDash([2, 3])
+      } else {
+        ctx.setLineDash([])
+      }
+
+      ctx.imageSmoothingEnabled = false
+      ctx.lineCap = 'square' // 或者 'round'
+      ctx.strokeStyle = borderColor
+      ctx.lineWidth = borderWidth
+      ctx.translate(0.5, 0.5)
+
+      if (item.border == 'bottom') {
+        x1 = renderWidth
+        x2 = renderWidth + item.metrics.width + (!!item.diffMinWidth ? item.diffMinWidth : 0)
+        y = renderHeight + item.metrics.ascent / 2 - borderWidth
+        y1 = y - borderWidth - 1
+      }
+      if (item.border == 'top') {
+        x1 = renderWidth
+        x2 = renderWidth + item.metrics.width + (!!item.diffMinWidth ? item.diffMinWidth : 0)
+        y = renderHeight - item.metrics.height - item.metrics.ascent / 2 + borderWidth
+        y1 = y + borderWidth + 1
+      }
+      ctx.moveTo(x1, y)
+      ctx.lineTo(x2, y)
+
+      if (item.borderType == BorderType.DOUBLE) {
+        ctx.moveTo(x1, y1)
+        ctx.lineTo(x2, y1)
+      }
+
+      lineSkew = true
+      ctx.translate(-0.5, -0.5)
+      ctx.stroke()
+    }
+
     // 渲染文字
     if (isControlSymbol) {
       item.style = this.editor.getFontStr({ ...item, bold: true })
@@ -72,18 +214,16 @@ export class DrawTextControl {
       if (item.super) {
         ctx.fillText(item.value, renderWidth, renderHeight - prevValue.metrics.height / 2)
       }
+    } else if (item.value == WRAP) {
+      ctx.font = '16px SimSun'
+      ctx.fillStyle = '#aeaeae'
+      ctx.fillText('↵', renderWidth, renderHeight)
     } else {
       // 判断是否显示描述值
       //{[处理
       if (item.value === CONTROL_SYMBOL.CONTROL_TYPE_1[0] || item.value === CONTROL_SYMBOL.CONTROL_TYPE_2[0]) {
-        let indexsss = elementList?.findIndex((items: any) => items.id === item.id)
-        if (
-          elementList &&
-          indexsss &&
-          elementList[indexsss + 1] &&
-          (elementList[indexsss + 1].value === CONTROL_SYMBOL.CONTROL_TYPE_1[1] ||
-            elementList[indexsss + 1].value === CONTROL_SYMBOL.CONTROL_TYPE_2[1])
-        ) {
+        let condition = item!.metrics!.width! != item!.metrics!.defaultWidth!
+        if (condition) {
           //占位字符
           let defaultValue: string = !!item.defaultValue ? item.defaultValue! : item.placeholder!
           //获取占位字符的度量信息
@@ -116,14 +256,8 @@ export class DrawTextControl {
         }
         //}]处理
       } else if (item.value === CONTROL_SYMBOL.CONTROL_TYPE_1[1] || item.value === CONTROL_SYMBOL.CONTROL_TYPE_2[1]) {
-        let indexsss = elementList?.findIndex((items: any) => items.id === item.id)
-        if (
-          elementList &&
-          indexsss &&
-          elementList[indexsss - 1] &&
-          (elementList[indexsss - 1].value === CONTROL_SYMBOL.CONTROL_TYPE_1[0] ||
-            elementList[indexsss - 1].value === CONTROL_SYMBOL.CONTROL_TYPE_2[0])
-        ) {
+        let condition = item!.metrics!.width! != item!.metrics!.defaultWidth!
+        if (condition) {
           //默认值或者描述值
           let defaultValue: string = !!item.defaultValue ? item.defaultValue! : item.placeholder!
           //默认值组装
@@ -157,31 +291,6 @@ export class DrawTextControl {
       }
     }
 
-    // 渲染下划线 或者 渲染删除线
-    if (item.underLine || item.lineThrough) {
-      // ctx.save()
-      ctx.beginPath()
-      ctx.imageSmoothingEnabled = false
-      ctx.translate(0.5, 0.5)
-      ctx.lineWidth = 1
-      ctx.strokeStyle = item.color
-
-      // 不管是下划线还是删除线， lineSkew为true， 起点在X轴的位置都向负方向偏移5个像素（防止绘制每一个信息的线连接处又空隙的问题）
-      // 渲染下划线
-      if (item.underLine) {
-        ctx.moveTo(Math.floor(renderWidth - (!lineSkew ? 0 : 5)), Math.floor(renderHeight))
-        ctx.lineTo(Math.floor(renderWidth + item.metrics.width), Math.floor(renderHeight))
-      }
-      // 渲染删除线
-      if (item.lineThrough) {
-        ctx.moveTo(Math.floor(renderWidth - (!lineSkew ? 0 : 5)), Math.floor(renderHeight - rowList.height / 2))
-        ctx.lineTo(Math.floor(renderWidth + item.metrics.width), Math.floor(renderHeight - rowList.height / 2))
-      }
-
-      lineSkew = true
-      ctx.stroke()
-      // ctx.restore()
-    }
     ctx.restore()
     return lineSkew
   }

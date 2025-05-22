@@ -2,9 +2,9 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-12 14:10:02
- * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\Size.ts
+ * @LastEditors: actor
+ * @LastEditTime: 2025-04-28 17:30:42
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\frame\Size.ts
  * @Description: 计算相关的大小比例
  */
 import Editor from '../Editor'
@@ -26,7 +26,6 @@ export class Size {
   public getScaleEditorOption(): IEditorOption {
     const editorOption: any = JSON.parse(JSON.stringify(this.editor.getEditorOption())),
       {
-        scale,
         defaultFontSize,
         minFontSize,
         maxFontSize,
@@ -38,25 +37,25 @@ export class Size {
       } = editorOption,
       paper: ICurrentPaper = {
         ...currentPaper,
-        height: currentPaper!.height! * scale!,
-        width: currentPaper!.width! * scale!,
+        height: currentPaper!.height!,
+        width: currentPaper!.width!,
         margin: {
-          marginBottom: currentPaper?.margin!.marginBottom! * scale!,
-          marginTop: currentPaper?.margin!.marginTop! * scale!,
-          marginLeft: currentPaper?.margin!.marginLeft! * scale!,
-          marginRight: currentPaper?.margin!.marginRight! * scale!,
+          marginBottom: currentPaper?.margin!.marginBottom!,
+          marginTop: currentPaper?.margin!.marginTop!,
+          marginLeft: currentPaper?.margin!.marginLeft!,
+          marginRight: currentPaper?.margin!.marginRight!,
         },
       }
 
     return {
       ...editorOption,
-      defaultFontSize: defaultFontSize! * scale!, // 默认字号。
-      minFontSize: minFontSize! * scale!, // 最小字号。
-      maxFontSize: maxFontSize! * scale!, // 最大字号。
-      defaultFontlineHeight: defaultFontlineHeight! * scale!, // 默认行高值。
-      minTopBottomMargin: minTopBottomMargin! * scale!, // 纸张的上下最小边界值
-      pageGap: pageGap! * scale!, // 纸张间隔。
-      marginIndicatorSize: marginIndicatorSize! * scale!, // 页边距四个角直角折线的大小
+      defaultFontSize: defaultFontSize!, // 默认字号。
+      minFontSize: minFontSize!, // 最小字号。
+      maxFontSize: maxFontSize!, // 最大字号。
+      defaultFontlineHeight: defaultFontlineHeight!, // 默认行高值。
+      minTopBottomMargin: minTopBottomMargin!, // 纸张的上下最小边界值
+      pageGap: pageGap!, // 纸张间隔。
+      marginIndicatorSize: marginIndicatorSize!, // 页边距四个角直角折线的大小
       currentPaper: paper, // 纸张配置
     }
   }

@@ -3,8 +3,8 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-31 14:53:07
- * @FilePath: \webapp\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
+ * @LastEditTime: 2025-05-16 14:16:40
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
 import { IComputeRowList } from '../../interface/IDraw'
@@ -33,13 +33,14 @@ export class ComputeRowList {
         // 初始化当前单元格的行列表为空数组
         data.trArr[a][i].rowList = []
         // 设置当前单元格的内部宽度，如果不存在则计算得出
-        data.trArr[a][i].innerWidth = this.computeCellWidth(i, data.trArr[a][i].col ? i + data.trArr[a][i].col - 1 : i, data.cols)
+        data.trArr[a][i].innerWidth =
+          this.computeCellWidth(i, data.trArr[a][i].col ? i + data.trArr[a][i].col - 1 : i, data.cols) - 2
         // 渲染当前单元格的行列表
         this.editor.getComputedRowList().render(data.trArr[a][i])
         // 计算当前单元格的内部高度
-        let innerHeight = this.computeCellHeight(data.trArr[a][i])
+        // let innerHeight = this.computeCellHeight(data.trArr[a][i])
         // 更新当前行的高度，如果当前单元格的高度大于当前行的高度，则更新
-        data.rows[a] = data.rows[a] > innerHeight ? data.rows[a] : innerHeight
+        // data.rows[a] = data.rows[a] > innerHeight ? data.rows[a] : innerHeight
       }
     }
     // 初始化表格的度量数据，高度为0,宽度为0
@@ -93,7 +94,7 @@ export class ComputeRowList {
           innerWidth += cols[i]
         } else if (condition) {
           // 累加计算 继续累加
-          innerWidth + cols[i]
+          innerWidth += cols[i]
         }
       }
     } else {
@@ -132,20 +133,26 @@ export class ComputeRowList {
    */
   public render(payload: IComputeRowList) {
     let { innerWidth, elementList, rowList = [] } = payload,
-      { scale } = this.editor.getSize().getScaleEditorOption(),
-      currentData: IElement = {}, // 当前需要处理的数据
+      // currentData: IElement = {}, // 当前需要处理的数据
       TemplateData: IElement = {} // 模板数据
+
+    // 记录控件的信息，用于连续相同控件的内容有没有小于控件的最小宽度
+    let recordComputedSomeMinWdthControlId: string = '', // 记录出现控件的id（小括号）
+      recordControlMinWidthFullWidth: number = 0 // 记录控件实际内容占用的宽度（小括号）
+
+    // 记录控件的信息，用于连续相同控件的内容有没有超过控件的最大宽度
+    let recordComputedSomeMaxWdthControlId: string = '', // 记录出现控件的id（小括号）
+      recordControlMaxWidthFullWidth: number = 0 // 记录控件实际内容占用的宽度（小括号）
 
     // 如果没有处理的数据，则直接返回
     if (!elementList || elementList.length <= 0) return
-
     // 初始化每一行的数据
     rowList.push({
       width: 0, // 行的宽度
       height: 0, // 行的高度（高度以当前行最大文本信息测量的高度为准）
-      ascent: 0, // 上升的值v
+      ascent: 0, // 上升的值
       elementList: [], // 行对应的文本信息
-      elementLists: [], // 渲染行对应的文本信息
+      // elementLists: [], // 渲染行对应的文本信息
     })
 
     // 循环文本信息进行计算处理
@@ -168,12 +175,14 @@ export class ComputeRowList {
           !!curRowLastElement &&
           (curRowLastElement.value === WRAP || excludeAttrFn(curRowLastElement) || curRowLastElement.type === ElementType.TABLE)
       }
+
       // 处理那些元素是临时占位符的元素， 临时占位符的元素是控制符号，需要计算出占位符的宽度
       if (element.value === CONTROL_SYMBOL.CONTROL_TYPE_1[1] || element.value === CONTROL_SYMBOL.CONTROL_TYPE_2[1]) {
         if (element.metrics && element.metrics.width !== undefined) {
           element.metrics.width = this.getPlaceholderWidth(prevElement, element, element.metrics.width)
         }
       }
+
       // 处理表格的数据
       if (!!element.type && element.type === ElementType.TABLE) {
         this.computeedTable(element)
@@ -183,7 +192,7 @@ export class ComputeRowList {
           surplusWidth: innerWidth - element.metrics!.width!,
           ascent,
           elementList: [element],
-          elementLists: [JSON.parse(JSON.stringify(element))],
+          // elementLists: [JSON.parse(JSON.stringify(element))],
         })
       } else {
         // 计算那些元素属于同一行的元素， 判断当前行是否能容纳
@@ -193,17 +202,87 @@ export class ComputeRowList {
         let curElementWidth: number = element.metrics!.width!,
           curElementHeight: number = element.metrics!.height!
         // 图片，选择框等等的宽度要随着scale的缩放大小而改变
-        if (!!element.type && element.type === ElementType.IMAGE) {
-          curElementWidth = curElementWidth * scale!
-          curElementHeight = curElementHeight * scale!
+        // if (!!element.type && element.type === ElementType.IMAGE) {
+        //   curElementWidth = curElementWidth
+        //   curElementHeight = curElementHeight
+        // }
+
+        // 如果元素的宽度存在，并且元素的值等于 CONTROL_TYPE_1 或 CONTROL_TYPE_2 的第二个符号
+        if (
+          (element.metrics!.width && element.value === CONTROL_SYMBOL.CONTROL_TYPE_1[0]) ||
+          element.value === CONTROL_SYMBOL.CONTROL_TYPE_2[0]
+        ) {
+          element!.metrics!.defaultWidth = element!.metrics!.width
         }
+
+        // 针对于小括号，大括号不此操作
+        // 记录遍历连续相同的的小括号控件, 并在小括号最后一个元素保留控件内容的总宽度和最小宽度的之间的差值
+        // 如果控件最后一个元素的位置+差值，都大于了绘制的内容宽度，则差值也随之减小，不能超过绘制的宽度，最小为0
+        if (!!element.controlId && !!element.minWidth && element.minWidth > 0) {
+          if (!!recordComputedSomeMinWdthControlId && recordComputedSomeMinWdthControlId == element.controlId) {
+            recordControlMinWidthFullWidth += element.metrics?.width!
+
+            if (!!element.value && element.value == CONTROL_SYMBOL.CONTROL_TYPE_1[1]) {
+              let diffNum: number = element.minWidth! - recordControlMinWidthFullWidth
+              element.diffMinWidth = diffNum
+
+              // 判断有没有超过整个绘制区域的宽度
+              if (curRow.width! + element.metrics?.width! + diffNum > innerWidth) {
+                element.diffMinWidth = innerWidth - curRow.width! - element.metrics?.width!
+              }
+
+              // 设置小括号最后的宽度
+              if (!!element.diffMinWidth && element.diffMinWidth > 0) {
+                curElementWidth += element.diffMinWidth
+              } else {
+                element.diffMinWidth = 0
+              }
+              recordComputedSomeMinWdthControlId = ''
+              recordControlMinWidthFullWidth = 0
+            }
+          } else {
+            recordComputedSomeMinWdthControlId = element.controlId!
+            recordControlMinWidthFullWidth = element.metrics?.width!
+          }
+        } else {
+          recordComputedSomeMinWdthControlId = ''
+          recordControlMinWidthFullWidth = 0
+        }
+        // 记录遍历连续相同的的小括号控件, 判断内容有没有超过最大宽度值，超过最大宽度值的内容不再显示（宽度为0）
+        if (!!element.controlId && !!element.maxWidth && element.maxWidth > 0) {
+          if (
+            !!recordComputedSomeMaxWdthControlId &&
+            recordComputedSomeMaxWdthControlId == element.controlId &&
+            !!element.value &&
+            element.value != CONTROL_SYMBOL.CONTROL_TYPE_1[1] &&
+            (recordControlMaxWidthFullWidth >= element.maxWidth! ||
+              innerWidth - curRow.width! - curElementWidth <= element.metrics?.width! ||
+              curRow.width! + curElementWidth > innerWidth)
+          ) {
+            element.metrics!.isZeroWidth = true
+            curElementWidth = 0
+          } else {
+            recordComputedSomeMaxWdthControlId = element.controlId!
+            recordControlMaxWidthFullWidth += element.metrics?.width!
+            if (element.metrics!.hasOwnProperty('isZeroWidth')) {
+              delete element.metrics!.isZeroWidth
+            }
+          }
+        } else {
+          recordComputedSomeMaxWdthControlId = ''
+          recordControlMaxWidthFullWidth = 0
+          if (!!element.metrics!.hasOwnProperty('isZeroWidth')) {
+            delete element.metrics!.isZeroWidth
+          }
+        }
+
+        // 计算一行的内容
         if (
           (isTmpldivideline && curRowLastElement) ||
           isSplitMark ||
           curRow.width! + curElementWidth > innerWidth ||
           (!!nextElementIsSubOrSuper && curRow.width! + curElementWidth + nextElementMeasureText.width! > innerWidth)
         ) {
-          // 如果元素的宽度存在，并且元素的值等于 CONTROL_TYPE_1 或 CONTROL_TYPE_2 的第二个符号
           if (
             (element.metrics!.width && element.value === CONTROL_SYMBOL.CONTROL_TYPE_1[1]) ||
             element.value === CONTROL_SYMBOL.CONTROL_TYPE_2[1]
@@ -215,6 +294,7 @@ export class ComputeRowList {
             // 用于存放剩余的文本信息
             let measureTexts: IElement = JSON.parse(JSON.stringify(element)) // 存放剩余的文本信息
             measureTexts.bold = true
+
             // 遍历默认值的每个字符
             for (let row of defaultValue) {
               // 获取文本的样式
@@ -226,6 +306,8 @@ export class ComputeRowList {
               if (surplus > measureTexts.metrics!.width!) {
                 // 减去当前字符的宽度
                 surplus -= measureTexts.metrics!.width!
+                prevElement!.metrics!.defaultWidth! += measureTexts.metrics!.width!
+
                 // 更新元素的宽度
                 element.metrics!.width! = element.metrics!.width! - measureTexts.metrics!.width!
               } else {
@@ -242,7 +324,7 @@ export class ComputeRowList {
               surplusWidth: innerWidth - element.metrics!.width!,
               ascent: !!element.metrics! ? element.metrics!.ascent! : 0,
               elementList: [element],
-              elementLists: [JSON.parse(JSON.stringify(element))],
+              // elementLists: [JSON.parse(JSON.stringify(element))],
             })
           } else {
             // 如果不满足上述条件，重置模板数据并添加到行列表中
@@ -255,42 +337,47 @@ export class ComputeRowList {
               surplusWidth: innerWidth - curElementWidth,
               ascent: !!element.metrics! ? element.metrics!.ascent! : 0,
               elementList: [element],
-              elementLists: [JSON.parse(JSON.stringify(element))],
+              // elementLists: [JSON.parse(JSON.stringify(element))],
             })
           }
         } else {
           //当前数据
-          currentData = this.setTemplateData(element)
+          // currentData = this.setTemplateData(element)
           // 模版数据==当前数据，切不是[{}],  数据合并，放在一起绘画，否则放在一条数据中渲染(把相同属性的元素拼接在一起)
-          if (JSON.stringify(TemplateData) == JSON.stringify(currentData) && !element.type && !prevElement!.type) {
-            // 判断当前行数据是否为空
-            if (curRow.elementLists!.length > 0) {
-              //数据合并
-              curRow.elementLists![curRow.elementLists!.length - 1].value =
-                `${curRow.elementLists![curRow.elementLists!.length - 1].value}${element.value}`
-              //宽度合并 累加
-              curRow.elementLists![curRow.elementLists!.length - 1].metrics!.width =
-                curRow.elementLists![curRow.elementLists!.length - 1].metrics!.width! + curElementWidth
-            } else {
-              // 直接添加
-              curRow.elementLists!.push(JSON.parse(JSON.stringify(element)))
-            }
-          } else {
-            //放在一条数据中
-            curRow.elementLists!.push(JSON.parse(JSON.stringify(element)))
-            TemplateData = this.setTemplateData(element) // 设置模板数据
-          }
+          // if (JSON.stringify(TemplateData) == JSON.stringify(currentData) && !element.type && !prevElement!.type) {
+          //   // 判断当前行数据是否为空
+          //   if (curRow.elementLists!.length > 0) {
+          //     //数据合并
+          //     curRow.elementLists![curRow.elementLists!.length - 1].value =
+          //       `${curRow.elementLists![curRow.elementLists!.length - 1].value}${element.value}`
+          //     //宽度合并 累加
+          //     curRow.elementLists![curRow.elementLists!.length - 1].metrics!.width =
+          //       curRow.elementLists![curRow.elementLists!.length - 1].metrics!.width! + curElementWidth
+          //   } else {
+          //     // 直接添加
+          //     curRow.elementLists!.push(JSON.parse(JSON.stringify(element)))
+          //   }
+          // } else {
+          //   //放在一条数据中
+          //   curRow.elementLists!.push(JSON.parse(JSON.stringify(element)))
+          //   TemplateData = this.setTemplateData(element) // 设置模板数据
+          // }
 
           curRow.elementList!.push(element)
           curRow.width! += curElementWidth
           curRow.surplusWidth! = innerWidth - curRow.width!
           curRow.height = Math.max(curRow.height!, curElementHeight)
-          curRow.ascent = Math.max(curRow.ascent!, element.metrics!.ascent!)
+          // 分割线占一行的时候，取最小值
+          if (curRow!.elementList![0].type == ElementType.SEPARATOR) {
+            curRow.ascent = Math.min(curRow.ascent!, element.metrics!.ascent!)
+          } else {
+            curRow.ascent = Math.max(curRow.ascent!, element.metrics!.ascent!)
+          }
 
-          // // 设置文本居中
-          // if (element.textAlign) {
-          //   curRow.textAlign = element.textAlign
-          // }
+          // 设置文本排列的方式
+          if (element.textAlign) {
+            curRow.textAlign = element.textAlign
+          }
         }
       }
     }

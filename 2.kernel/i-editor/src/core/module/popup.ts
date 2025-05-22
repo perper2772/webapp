@@ -1,17 +1,18 @@
 /*
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-03 13:48:44
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-18 10:36:16
- * @FilePath: \webapp\2.kernel\i-editor\src\core\module\popup.ts
+ * @LastEditors: actor
+ * @LastEditTime: 2025-05-12 16:34:46
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\module\popup.ts
  * @Description: 下拉框、弹出框、侧边栏数据操作
  */
 import { IsideConfigForm, IPopUp, IDropDownBox } from '../../interface/IPopupData'
-import { popUp, sideConfigForm, dropDownBoxs } from '../../dataset/constant/PopupData'
+import { popUp, sideConfigForm, dropDownBoxs, resetConfigAttr } from '../../dataset/constant/PopupData'
 import { ElementType } from '../../dataset/enum/ElementType'
 import { textdateInput, textImageInput } from '../../dataset/constant/ElasticArea' // 引入默认数据
 import { EventType } from '../../dataset/enum/EventType'
 import EditorInstance from '../../editor/Index'
+import { CONTROL_TYPE } from '../../dataset/constant/Common'
 // 修改弹出框数据
 export const alterpopUp = (value: IPopUp) => {
   Object.assign(popUp, value)
@@ -30,6 +31,9 @@ export const sideConfigFormUp = (value: IsideConfigForm) => {
   Object.assign(sideConfigForm, value)
 }
 export const sideConfirmUp = () => {
+  if (sideConfigForm.data.controlType === CONTROL_TYPE.TYPE2) {
+    Object.assign(sideConfigForm.data, resetConfigAttr)
+  }
   EditorInstance().getEditData().editElementArr(sideConfigForm.data)
   // sideConfigFormUp({
   //   modelValue: false,

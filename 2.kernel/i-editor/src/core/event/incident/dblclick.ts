@@ -18,13 +18,17 @@ export function dblclick(evt: MouseEvent, host: CanvasEvent) {
   console.log(evt, host, '双击事件')
   let editor: any = (host as any).editor,
     { minTopBottomMargin, headerHeight, bodyHeight } = editor.getPosition().startPosition(),
+    { scale } = editor.getSize().getScaleEditorOption(),
     loc: any = editor.getPosition().toCanvas(evt, evt.target as HTMLCanvasElement),
     page: number = Number((evt.target as HTMLCanvasElement).getAttribute('page') as string)
 
   // 判断双击的是哪一个区域，并把当前操作区域设置为当前双击的区域
-  if (loc.y <= minTopBottomMargin + headerHeight && loc.y >= 0) {
+  if (loc.y <= (minTopBottomMargin + headerHeight) * scale! && loc.y >= 0) {
     editor.setEditorZone(EditorZone.HEADER)
-  } else if (loc.y <= minTopBottomMargin + headerHeight + bodyHeight && loc.y > minTopBottomMargin + headerHeight) {
+  } else if (
+    loc.y <= (minTopBottomMargin + headerHeight + bodyHeight) * scale! &&
+    loc.y > (minTopBottomMargin + headerHeight) * scale!
+  ) {
     editor.setEditorZone(EditorZone.BODY)
   } else {
     editor.setEditorZone(EditorZone.FOOTER)
