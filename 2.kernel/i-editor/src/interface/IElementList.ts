@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-22 15:27:29
+ * @LastEditTime: 2025-05-22 17:04:29
  * @FilePath: \wos-web\2.kernel\i-editor\src\interface\IElementList.ts
  * @Description: 编辑画图的数据(canvas的页面内容)
  */
@@ -31,6 +31,9 @@ export interface IMetrics extends IWidthHeight, IAscentAndDescent {
 export interface IElement extends IWidthHeight, IAscentAndDescent {
   id?: string // 节点element的Id
   code?: string // 标识
+  isCode?: boolean // 那个值作为显示（在配置公共标识的时候， 选择的时候，数据中有isCode字段，然后知晓是显示name的值还是code的值）
+  interlinkKey?: string[] // 控件有关联的字段字符串数组（修改当前控件时同时需要修改对应字段的name和code）
+  valueAttr?: any // 绑定值的属性，一般是一个对象，包含当前数据的name和code
   relevancyCode?: string // 关联的标识
   controlId?: string // 控件ID
   controlParentId?: string // 控件父级控件的ID
@@ -72,8 +75,6 @@ export interface IElement extends IWidthHeight, IAscentAndDescent {
   selectGroupId?: string // 单选框和多选框 控件中 每一组的组id(那些选项是一组的)
   diffMinWidth?: number // 记录控件的事件宽度与最小宽度的差值
   eventAttr?: string | string[] // 事件属性 和 表格每列对应的时间属性
-  valueAttr?: any // 绑定值的属性
-  interlinkKey?: string[] // 控件有关联的字段字符串数组（一般是name和code， 修改当前一个控件的值时同时需要修改的两个字段）
 
   // component?: string // 组件种类(比如有序列表，无序列表，签名图片，牙位图片...)
   colgroup?: IWidthHeight[] // 表格的宽度
