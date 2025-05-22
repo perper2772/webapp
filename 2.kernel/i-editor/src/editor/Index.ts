@@ -29,7 +29,7 @@ const setJsonTable = (element: IElement, tmplJson: any): IElement => {
   let tableStartLoadingRowIndex: number = !!element.tableStartLoadingRowIndex ? Number(element.tableStartLoadingRowIndex) - 1 : 0,
     tableJsonData: any = tmplJson[element?.code!]
 
-  console.log(66666666666666, tableStartLoadingRowIndex, tableJsonData)
+  console.log(5555555555, tableStartLoadingRowIndex, tableJsonData)
 
   // for(let i:number = 0; i<tableJsonData.length; i++){
 
