@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-13 15:40:25
  * @LastEditors: actor
- * @LastEditTime: 2025-05-20 16:58:51
+ * @LastEditTime: 2025-05-23 12:08:33
  * @FilePath: \wos-web\2.kernel\i-editor\src\components\broadside\Broadside.vue
  * @Description: 侧边编辑栏
 -->
@@ -26,13 +26,7 @@
       <el-form-item label="自定义标识" v-if="props.sideConfig.data.code !== undefined">
         <el-input @change="inputCodeChange" :disabled="state.special.code != ''" v-model="props.sideConfig.data.code" clearable />
       </el-form-item>
-      <el-form-item label="关联标识" v-if="props.sideConfig.data.relevancyCode !== undefined">
-        <el-input v-model="props.sideConfig.data.relevancyCode" clearable />
-      </el-form-item>
-      <el-form-item label="描述值" v-if="props.sideConfig.data.placeholder !== undefined">
-        <el-input v-model="props.sideConfig.data.placeholder" clearable />
-      </el-form-item>
-      <el-form-item label="数据抽取" v-if="state.special.code">
+      <el-form-item label="数据抽取标识" v-if="state.special.code">
         <el-row :gutter="10">
           <el-col :span="12">
             <el-dropdown>
@@ -41,7 +35,7 @@
                 <el-tree
                   style="width: 200px; max-height: 300px"
                   :data="state.Metadata"
-                  @current-change="(data) => handleInterlinkKeyChange(0, data)"
+                  @current-change="(data: any) => handleInterlinkKeyChange(0, data)"
                   :props="{ label: 'name', children: 'children' }"
                 />
               </template>
@@ -55,12 +49,18 @@
                   style="width: 200px; max-height: 300px"
                   :data="state.Metadata"
                   :props="{ label: 'name', children: 'children' }"
-                  @current-change="(data) => handleInterlinkKeyChange(1, data)"
+                  @current-change="(data: any) => handleInterlinkKeyChange(1, data)"
                 />
               </template>
             </el-dropdown>
           </el-col>
         </el-row>
+      </el-form-item>
+      <el-form-item label="关联标识" v-if="props.sideConfig.data.relevancyCode !== undefined">
+        <el-input v-model="props.sideConfig.data.relevancyCode" clearable />
+      </el-form-item>
+      <el-form-item label="描述值" v-if="props.sideConfig.data.placeholder !== undefined">
+        <el-input v-model="props.sideConfig.data.placeholder" clearable />
       </el-form-item>
       <el-form-item
         label="文本框类型"
