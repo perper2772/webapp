@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-23 12:01:22
+ * @LastEditTime: 2025-05-23 14:06:14
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -138,22 +138,14 @@ export class InsertNewData {
     let { element, data, temlIndex, elementArr, temlIndexNo = null } = payload,
       code: string = element?.code,
       controlId: string = element?.controlId,
+      interlinkKey: string[] = element?.interlinkKey,
       inheritAttr: IElement = {},
       text: string = ''
 
-    // 根据返回结果类型处理字符串
-    if (typeof data === 'object') {
-      // 判断使用code作为显示值，还是name作为显示值
-      text = !!element?.isCode ? data.code : data.name
-    } else {
-      text = data // 如果是字符串，直接赋值
-    }
+    // 传进来的新值是undefined，直接返回， 单可以是空值
+    if ((typeof data === 'object' && (data.code == undefined || data.name == undefined)) || data == undefined) return
 
-    // 改变当前控件，插入新的内容没有，直接返回
-    if (text == undefined) return
-
-    let addElLen: number = !!text ? text.length : 0
-
+    // 查找需要替换更新的控件
     for (let i = 0; i < elementArr.elementList.length; i++) {
       let item: IElement = elementArr.elementList[i]
 
@@ -171,11 +163,13 @@ export class InsertNewData {
         (temlIndexNo != null && !!item.code && temlIndexNo == temlIndex && item.code === code) ||
         (temlIndexNo == null && !!item.code && item.code === code) ||
         (temlIndexNo != null && !!item.controlId && temlIndexNo == temlIndex && item.controlId === controlId) ||
-        (temlIndexNo == null && !!item.controlId && item.controlId === controlId)
+        (temlIndexNo == null && !!item.controlId && item.controlId === controlId) ||
+        (temlIndexNo != null && !!item.code && temlIndexNo == temlIndex && !!interlinkKey.includes(item.code)) ||
+        (temlIndexNo == null && !!item.code && !!interlinkKey.includes(item.code))
       ) {
         //满足删除条件的， 到了最后一个元素的时候，保留一份，因为替换的内容需要继承相关属性
         if (
-          (item.code === code || item.controlId === controlId) &&
+          (item.code === code || item.controlId === controlId || (!!item.code && interlinkKey.includes(item.code))) &&
           (elementArr.elementList[i + 1].value === CONTROL_SYMBOL.CONTROL_TYPE_1[1] ||
             elementArr.elementList[i + 1].value === CONTROL_SYMBOL.CONTROL_TYPE_2[1])
         ) {
@@ -195,6 +189,18 @@ export class InsertNewData {
 
         // 删除之后，在删除的地方添加新的内容
         if (Object.keys(inheritAttr).length > 0) {
+          // 根据返回结果类型处理字符串
+          if (typeof data === 'object') {
+            // 判断使用code作为显示值，还是name作为显示值
+            text = !!inheritAttr?.isCode ? data.code : data.name
+          } else {
+            text = data // 如果是字符串，直接赋值
+          }
+
+          // 改变当前控件，插入新的内容没有，直接返回
+          if (text == undefined) return
+
+          let addElLen: number = !!text ? text.length : 0
           for (let j: number = 0; j < addElLen + 2; j++) {
             i++
 

@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-05-23 12:14:22
+ * @LastEditTime: 2025-05-23 13:38:38
  * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -739,13 +739,24 @@ const elementList = {
             colIndex: '3',
             borderType: 'solid',
             borderPosition: '',
-            elementList: [{ value: '表格的测试文字2' }, { value: '\n' }],
+            elementList: [
+              {
+                ...textInput,
+                code: 'chiefCode',
+                eventAttr: 'baseDict',
+                isCode: true,
+                controlId: 'control_bPKfasfga523523qwrqw6764646d8',
+                interlinkKey: ['chiefName', 'chiefCode'],
+              },
+              { value: '表格的测试文字2' },
+              { value: '\n' },
+            ],
           },
           {
             colIndex: '4',
             borderType: 'solid',
             borderPosition: '',
-            elementList: [{ value: '表格的测试文字2' }, { value: '\n' }],
+            elementList: [{ value: '11表格的测试文字2' }, { value: '\n' }],
           },
         ],
         [
@@ -1001,7 +1012,7 @@ export const tmplJson = [
       chiefComplaint: '经过${chief}治疗,康复情况：${chiefName}, 目前和正常${chiefName},无任何区别',
       chief: '1个月',
       chiefName: '完全康复',
-      chiefCode: 'FSF5.000GRwetwetTERG412',
+      chiefCode: 'FSF5.4535TERG412',
 
       // 显示不规则模式（如：病案首页诊断列表）
       diagnoseList: [
