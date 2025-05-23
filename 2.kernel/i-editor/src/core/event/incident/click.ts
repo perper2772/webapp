@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 10:34:53
  * @LastEditors: actor
- * @LastEditTime: 2025-05-23 12:13:31
+ * @LastEditTime: 2025-05-23 14:15:13
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\event\incident\click.ts
  * @Description: 点击事件
  */
@@ -30,6 +30,7 @@ export function click(evt: MouseEvent, host: CanvasEvent): void {
     currentEl: IElement | undefined = cursorRecordData.currentElement, // 当前元素
     eventType: string | string[] = currentEl?.eventAttr || currentEl?.type || '' // 获取当前元素的事件属性或类型
 
+  console.log(6666666666, cursorRecordData)
   if (Object.values(EventAttr).includes(eventType as EventAttr)) {
     // 如果当前元素存在事件属性，则处理事件
     popperBox(editor, currentEl, eventType as EventAttr).then((data: { name: string; code: string } | string) => {

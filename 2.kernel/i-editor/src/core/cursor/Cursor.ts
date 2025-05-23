@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-19 16:23:07
+ * @LastEditTime: 2025-05-23 15:09:33
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -20,6 +20,7 @@ import { debounceFn, excludeAttrFn } from '../../utils/index'
 import { EventType, EditType } from '../../dataset/enum/EventType'
 import { ElementType } from '../../dataset/enum/ElementType'
 import { WRAP, CONTROL_TYPE, CONTROL_SYMBOL } from '../../dataset/constant/Common'
+import { Delete } from '@element-plus/icons-vue/dist/types'
 
 export class Cursor {
   private editor: Editor
@@ -855,7 +856,8 @@ export class Cursor {
 
       // 筛选表格内容
       let tableElement = dataSetCurrent.elementList![0]
-      curLoc.tableId = dataSetCurrent.elementList![0].id //点击区域是表格，设置点击表格id
+      curLoc.tableId = tableElement.id //点击区域是表格，设置点击表格id
+
       // 第几行
       for (const key in tableElement.DrawHeight) {
         if (
@@ -894,6 +896,15 @@ export class Cursor {
           curLoc.colIndex = Number(key)
         }
       }
+
+      // 绑定了动态数据循环表格的code，存放表格的属性
+      if (!!tableElement.code) {
+        let tableConfigAttr = JSON.parse(JSON.stringify(tableElement))
+        delete tableConfigAttr.DrawHeight
+        delete tableConfigAttr.trArr
+        curLoc.tableConfigAttr = tableConfigAttr
+      }
+
       //筛选合并单元格 merged 点击位置已被合并，merged为合并单元格显示数据行列索引
       if (!!tableElement.trArr[curLoc.rowIndex!][curLoc.colIndex!].merged) {
         let adc = tableElement.trArr[curLoc.rowIndex!][curLoc.colIndex!].merged.split(',')

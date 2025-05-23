@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-13 15:40:25
  * @LastEditors: actor
- * @LastEditTime: 2025-05-23 12:08:33
+ * @LastEditTime: 2025-05-23 15:08:45
  * @FilePath: \wos-web\2.kernel\i-editor\src\components\broadside\Broadside.vue
  * @Description: 侧边编辑栏
 -->
@@ -241,7 +241,7 @@
 </template>
 
 <script setup lang="ts">
-  import { nextTick, Ref, ref, watch, defineAsyncComponent, reactive, defineProps, computed, onMounted } from 'vue'
+  import { ref, watch, defineAsyncComponent, reactive, defineProps, computed } from 'vue'
   import {
     textInputOptions,
     textFormat,
@@ -252,11 +252,11 @@
     Metadata,
   } from '../../dataset/constant/ElasticArea' // 引入默认数据
   import { IOptionsType, IsideConfigForm } from '../../interface/IPopupData'
-  import { ElementType, editHandleType } from '../../dataset/enum/ElementType'
+  import { ElementType } from '../../dataset/enum/ElementType'
   import { CONTROL_TYPE, SHOW_KEY_VAL } from '../../dataset/constant/Common'
   import { sideConfirmUp } from '../../core/module/popup'
   import { eventOptions } from '../events/common.ts'
-  import { valueEquals } from 'element-plus'
+
   const DropDownBox = defineAsyncComponent(() => import('../popUpBox/DropDownBox.vue'))
   const props = defineProps({
     sideConfig: {
@@ -285,6 +285,15 @@
     }),
     isSmallControlType = ref<boolean>(false)
 
+  watch(
+    () => props.sideConfig.data,
+    () => {
+      console.log(55555, props.sideConfig.data)
+    },
+    {
+      deep: true,
+    }
+  )
   watch(
     () => props.sideConfig.data.controlId,
     () => {
