@@ -2,9 +2,9 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-26 16:46:59
- * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
+ * @LastEditors: actor
+ * @LastEditTime: 2025-05-19 16:25:17
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\EditData.ts
  * @Description: 插入新的元素
  */
 import Editor from '../Editor'
@@ -13,6 +13,7 @@ import { ElementType } from '../../dataset/enum/ElementType'
 import { EventType } from '../../dataset/enum/EventType'
 import { generateRandomString } from '../../utils/generateMixed'
 import { excludeAttrFn } from '../../utils/index'
+import { clearInvalidStrArrSpaces } from '../../utils/clearInvalidSpaces'
 import { CONTROL_TYPE, CONTROL_SYMBOL } from '../../dataset/constant/Common'
 import { ElMessage } from 'element-plus'
 export class EditData {
@@ -29,11 +30,19 @@ export class EditData {
       elementList: IElementList = editor.getElementList(),
       elementArr: IElement[] = elementList[editorZone].elementList!,
       controlType: number = payload.controlType!,
-      indexsss: number = 0,
+      indexsss: number = 0, // 控件范围内的索引号
       modifyNot: boolean = true,
-      cursorElement = this.editor.getCursorElement()
+      cursorElement = this.editor.getCursorElement(),
+      cursorRecordData = this.editor.getCursorRecordData()
+
+    if (!!cursorRecordData.tableId) {
+      let tableElementArr: IElement[] = elementArr.filter((item: IElement) => item.id == cursorRecordData.tableId)
+      elementArr = tableElementArr[0].trArr[cursorRecordData.rowIndex!][cursorRecordData.colIndex!].elementList
+    }
+
     // 遍历数组，查找是否有相同数据
     for (let index = 0; index < elementArr.length; index++) {
+      // 判断修改的相同的控件，并重新设置器相关属性
       if (elementArr[index].controlId === payload.controlId) {
         indexsss = index
         // 判断是否有文本框类型
@@ -70,7 +79,8 @@ export class EditData {
               }
             }
             if (!modifyNot) break
-            //改变文本框类型
+
+            // 改变文本框类型
             // 判断是否是花括号类型
             if (
               elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_1[0] ||
@@ -105,6 +115,75 @@ export class EditData {
               this.editor.setCursorElement({ ...cursorElement, optionsType: payload.controlType })
             }
           }
+        } else if (!!controlType && (payload.type === ElementType.CHECKBOX || payload.type === ElementType.RADIO)) {
+          // 遍历到控件最后一个的时候再设置复选框和单选框
+          let element: IElement = elementArr[index]
+
+          if (
+            !!element.value &&
+            (element.value == CONTROL_SYMBOL.CONTROL_TYPE_1[1] || element.value == CONTROL_SYMBOL.CONTROL_TYPE_2[1])
+          ) {
+            let selectValue: string[] = !!payload?.selectValue ? JSON.parse(payload?.selectValue) : [],
+              option: string[] = clearInvalidStrArrSpaces(payload.option.split('\n')),
+              newElmentArr: IElement[] = [],
+              elData: IElement = JSON.parse(JSON.stringify(payload))
+
+            // 删除不需要的属性
+            delete elData.style
+            delete elData.metrics
+            delete elData.width
+            delete elData.height
+
+            // 设置新的选择框元素
+            for (let selectItem of option) {
+              let isSelect: boolean = !!selectValue.includes(selectItem),
+                newElment: IElement[] = [],
+                newElmentControlTypeIcon = editor.getComputeElment().render({
+                  ...elData,
+                  isSelect,
+                  value: '',
+                  isSelectIcon: true,
+                  width: 20,
+                  height: 15,
+                  id: generateRandomString(),
+                })
+              for (let val of selectItem) {
+                newElment.push(
+                  editor.getComputeElment().render({
+                    ...elData,
+                    isSelect,
+                    id: generateRandomString(),
+                    value: val,
+                  })
+                )
+              }
+              newElmentArr.push(newElmentControlTypeIcon, ...newElment)
+            }
+
+            // 添加空间符号
+            newElmentArr.unshift(
+              editor.getComputeElment().render({
+                ...elData,
+                value: element.controlType == CONTROL_TYPE.TYPE1 ? '{' : '[',
+                id: generateRandomString(),
+              })
+            )
+            newElmentArr.push(
+              editor.getComputeElment().render({
+                ...elData,
+                value: element.controlType == CONTROL_TYPE.TYPE1 ? '}' : ']',
+                id: generateRandomString(),
+              })
+            )
+
+            // 在指定的位置设置单复选框的元素
+            elementArr.splice(index, 1, ...newElmentArr)
+            index += newElmentArr.length - 1
+            break
+          } else {
+            elementArr.splice(index, 1)
+            index--
+          }
         } else {
           if (payload.type == ElementType.DROP_DOWN_BOX && elementArr[index].format != payload.format) {
             if (elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_1[0]) {
@@ -130,7 +209,22 @@ export class EditData {
             this.editor.setCursorElement({ ...cursorElement, optionsType: payload.controlType })
           }
         }
+      } else if (elementArr[index].controlParentId === payload.controlId) {
+        // 如果设置的是中括号，包含在中括号里面的小括号的样式需要继承中括号的样式
+        let inheritStyle: any = {
+          border: payload.border,
+          borderColor: payload.borderColor,
+          borderType: payload.borderType,
+          borderWidth: payload.borderWidth,
+          backgroundColor: payload.backgroundColor,
+          color: payload.color,
+        }
+        elementArr[index] = {
+          ...elementArr[index],
+          ...inheritStyle,
+        }
       } else if (indexsss != 0 && payload.controlId != elementArr[index].controlParentId) {
+        // 遍历到控件结束之后，就不再继续遍历
         break
       }
     }
@@ -209,6 +303,7 @@ export class EditData {
       elementList: IElementList = editor.getElementList(), // 所有canvas编辑器的配置项
       editorZone: string = editor.getEditorZone(), // 当前可操作编辑的区域
       elementArr: IElement[] = elementList[editorZone].elementList! // 页眉、正文、页尾区域数据
+
     if (cursorData.tableId) {
       //表格类处理
       let tableInsertion = elementArr.findIndex((item) => item.id === cursorData.tableId)
@@ -243,9 +338,9 @@ export class EditData {
       // 检查当前元素的controlId是否与payload的controlId匹配
       if (elementArr[index].controlId && elementArr[index].controlId == payload.controlId) {
         // 如果是单选框且不是当前选中的元素，则取消其选中状态
-        if (payload.type == ElementType.RADIO && elementArr[index].id != payload.id) {
+        if (payload.type == ElementType.RADIO && elementArr[index].selectGroupId != payload.selectGroupId) {
           elementArr[index].isSelect = false
-        } else if (elementArr[index].id == payload.id) {
+        } else if (elementArr[index].selectGroupId == payload.selectGroupId) {
           // 如果是复选框，则切换其选中状态；如果是其他类型，则直接选中
           if (payload.type == ElementType.CHECKBOX) {
             elementArr[index].isSelect = !elementArr[index].isSelect
@@ -261,9 +356,11 @@ export class EditData {
       }
     }
   }
+  // 表格行处理
   public tableLineDeal(loc: any, TableLine: any, sightcing: boolean) {
     let editor: Editor = this.editor,
       { offsetX, minTopBottomMargin, headerHeight, bodyHeight } = editor.getPosition().startPosition(),
+      { scale } = this.editor.getSize().getScaleEditorOption(),
       editorZone: string = editor.getEditorZone(),
       elementList: IElementList = editor.getElementList(),
       elementArr: IElement[] = elementList[editorZone].elementList!,
@@ -275,47 +372,52 @@ export class EditData {
       surplus = 0, // 剩余可拖动值
       positionMin = 0, // 前面可拖动值
       frontPage = 0 // 前面可拖动值
-
+    offsetX = offsetX * scale!
     if (!TableLine.tableId) return
+
     if (TableLine.colsIndex != -1) {
       //原始位置
       let positions =
         TableLine.colsIndex == 0
-          ? tableInsertion!.cols[TableLine.colsIndex]
+          ? tableInsertion!.cols[TableLine.colsIndex] * scale!
           : tableInsertion!.cols.reduce(
-              (acc: any, currVal: any, idx: number) => (idx > TableLine.colsIndex ? acc : acc + currVal),
+              (acc: any, currVal: any, idx: number) => (idx > TableLine.colsIndex ? acc : acc + currVal * scale!),
               0
             )
       // 最小值 当前位置前单元格宽度
       positionMin =
         TableLine.colsIndex == 0
-          ? tableInsertion!.minWidth
+          ? tableInsertion!.minWidth! * scale!
           : tableInsertion!.cols.reduce(
-              (acc: any, currVal: any, idx: number) => (idx > TableLine.colsIndex - 1 ? acc : acc + currVal),
-              tableInsertion!.minWidth
+              (acc: any, currVal: any, idx: number) => (idx > TableLine.colsIndex - 1 ? acc : acc + currVal * scale!),
+              tableInsertion!.minWidth! * scale!
             )
       if (tableInsertion!.cols.length == TableLine.colsIndex + 1) {
         // 剩余值
-        surplus = innerWidth - positions
+        surplus = innerWidth * scale! - positions
+        //offsetX 拖动线位置
         if (offsetX + positionMin > loc.x) {
           position = positionMin
         } else {
           position = surplus > loc.x - (offsetX + positions) ? positions + (loc.x - (offsetX + positions)) : positions + surplus
         }
         if (sightcing) {
-          tableInsertion!.cols[TableLine.colsIndex] = offsetX + position - (offsetX + positionMin - tableInsertion!.minWidth!)
+          tableInsertion!.cols[TableLine.colsIndex] =
+            (offsetX + position - (offsetX + positionMin - tableInsertion!.minWidth! * scale!)) / scale!
         }
       } else {
         // 剩余值
-        surplus = tableInsertion!.cols[TableLine.colsIndex + 1] - tableInsertion!.minWidth!
+        surplus = tableInsertion!.cols[TableLine.colsIndex + 1] * scale! - tableInsertion!.minWidth! * scale!
         if (offsetX + positionMin > loc.x) {
           position = positionMin
         } else {
           position = surplus > loc.x - (offsetX + positions) ? positions + (loc.x - (offsetX + positions)) : positions + surplus
         }
         if (sightcing) {
-          tableInsertion!.cols[TableLine.colsIndex] = offsetX + position - (offsetX + positionMin - tableInsertion!.minWidth!)
-          tableInsertion!.cols[TableLine.colsIndex + 1] = tableInsertion!.cols[TableLine.colsIndex + 1] - (position - positions)
+          tableInsertion!.cols[TableLine.colsIndex] =
+            (offsetX + position - (offsetX + positionMin - tableInsertion!.minWidth! * scale!)) / scale!
+          tableInsertion!.cols[TableLine.colsIndex + 1] =
+            tableInsertion!.cols[TableLine.colsIndex + 1] - (position - positions) / scale!
         }
       }
     } else if (TableLine.rowsIndex != -1) {
@@ -325,6 +427,11 @@ export class EditData {
         PageHeight: number = this.editor.getSize().getHeight() + pageGap!, // 一页的总高度，包括页面间隔
         //原始位置
         positions = tableInsertion!.DrawHeight[TableLine.rowsIndex].renderHeight!
+
+      //缩放处理
+      pageFeedHeight = pageFeedHeight * scale!
+      PageHeight = PageHeight * scale!
+      positions = positions * scale!
       // 最小值 当前位置前单元格高度
       if (TableLine.rowsIndex == 0) {
         // 此表格第一行
@@ -351,25 +458,30 @@ export class EditData {
       surplus = pageFeedHeight //最高高度
       if (loc.y > surplus) {
         position = surplus
-      } else if (loc.y < positionMin) {
-        position = positionMin
+      } else if (loc.y < positionMin * scale!) {
+        position = positionMin * scale!
       } else {
         position = loc.y
       }
       frontPage = PageHeight * tableInsertion!.DrawHeight[TableLine.rowsIndex].currentPage
       if (sightcing) {
-        tableInsertion!.rows[TableLine.rowsIndex] = tableInsertion!.rows[TableLine.rowsIndex] + (position - positions)
+        tableInsertion!.rows[TableLine.rowsIndex] =
+          (tableInsertion!.rows[TableLine.rowsIndex] * scale! + (position - positions)) / scale!
       }
     }
     //sightcing   是否渲染
     if (sightcing) {
-      this.editor.setPageNo(tableInsertion!.DrawHeight[0].startCurrentPage)
-      // editorTableLine.style.display = 'none'
+      editor.setPageNo(tableInsertion!.DrawHeight[0].startCurrentPage)
+      editorTableLine.style.display = 'none'
+
+      let cursorRecordData = Object.keys(editor.getCursorRecordData()).length > 0
+
       // 开始渲染
       editor.render({
-        isSetCursor: false,
+        isSetCursor: cursorRecordData,
         isComputeElment: false,
         isComputeRowAndPage: true,
+        evtType: EventType.INPUT,
       })
     } else {
       editorTableLine.style.display = 'block'

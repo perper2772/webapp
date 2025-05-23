@@ -3,8 +3,8 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-27 15:12:06
- * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\Draw.ts
+ * @LastEditTime: 2025-05-16 17:35:37
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
 import Editor from '../Editor'
@@ -16,7 +16,11 @@ import { DrawSelection } from './DrawSelection'
 import { DrawTextControl } from './DrawTextControl'
 import { DrawSingleCheck } from './DrawSingleCheck'
 import { ElementType } from '../../dataset/enum/ElementType'
-import { CONTROL_SYMBOL, PAGE } from '../../dataset/constant/Common'
+import { CONTROL_SYMBOL, PAGE, WRAP } from '../../dataset/constant/Common'
+import { textAlign } from '../../dataset/enum/ElementType'
+import { IElement } from '../../interface/IElementList'
+import { EditType } from '../../dataset/enum/EventType'
+
 export class Draw {
   private editor: Editor
   private tableDraw: TableDraw
@@ -46,9 +50,10 @@ export class Draw {
    *
    */
   public render(payload: any) {
-    let { ctx, renderHeight, rowList, renderWidth, elementList } = payload,
+    let { ctx, renderHeight, rowList, renderWidth, elementList, zone } = payload,
       lineSkew: boolean = false, // 画线X方向是否居右偏移
-      selectionELidArr: string[] = !!this && !!this.editor ? this.editor.getSelectionELidArr() : []
+      selectionELidArr: string[] | EditType.SELECT_ALL = !!this && !!this.editor ? this.editor.getSelectionELidArr() : [],
+      editZone: string = !!this && !!this.editor ? this.editor.getEditorZone() : ''
     // { isDrawSelection }= this.editor.getDrawOption()
 
     // 判断是否有渲染的面板
@@ -62,7 +67,47 @@ export class Draw {
     rowList.elementList.forEach((item: any, index: number) => {
       // 跳过换行符 ElementType.PAGE_BREAK换页符
       // if (item.value === '\n' || item.value === PAGE || !item.metrics) return
-      if (!item.metrics) return
+      if (!item.metrics || !!item.metrics.isZeroWidth) return
+
+      // 针对对齐方式设置每个元素绘制的点（居左可以忽略）
+      if (!!rowList && rowList.hasOwnProperty('textAlign')) {
+        switch (rowList.textAlign) {
+          case textAlign.CENTER:
+            if (item.id == rowList.elementList[0].id) {
+              renderWidth += rowList.surplusWidth / 2
+            }
+            break
+          case textAlign.RIGHT:
+            if (item.id == rowList.elementList[0].id) {
+              renderWidth += rowList.surplusWidth
+            }
+            break
+          case textAlign.END:
+            if (rowList.surplusWidth <= rowList.height && item.id != rowList.elementList[0].id) {
+              let diffNum: number = this.componentElmentDiffNum(rowList, item)
+              renderWidth += diffNum
+            }
+            break
+          case textAlign.SPACE_AROUND:
+            if (item.id != rowList.elementList[0].id) {
+              let diffNum: number = this.componentElmentDiffNum(rowList, item)
+              renderWidth += diffNum
+            }
+            break
+        }
+      } else {
+        // 默认的时候以两端对齐的方式
+        if (!!rowList && rowList.surplusWidth <= rowList.height && item.id != rowList.elementList[0].id) {
+          let diffNum: number = this.componentElmentDiffNum(rowList, item)
+          renderWidth += diffNum
+        }
+      }
+
+      // 如果当前元素的上一个元素时控件元素的结束（}）, 并且控件元素的所有内容小于最小宽度的时候，当前元素绘制需要加上差值
+      if (index > 0 && !!rowList.elementList[index - 1].diffMinWidth) {
+        renderWidth += rowList.elementList[index - 1].diffMinWidth
+      }
+
       // 绘制内容
       if (
         item.type &&
@@ -77,28 +122,15 @@ export class Draw {
       } else if (item.type && item.type === ElementType.TABLE) {
         // 绘制表格
         // this.tableDraw.render(ctx, item, renderHeight, renderWidth, this)
-      } else if (
-        item.type &&
-        (item.type === ElementType.DROP_DOWN_BOX || item.type === ElementType.INPUT || item.type === ElementType.DATE)
-      ) {
-        // 控件
+      } else if (item.type && !!item.controlType && !item.isSelectIcon) {
+        // 绘制控件（除开单选框和复选框的选择框框框， 选择框文字还是按绘制控件方法）
         this.drawTextControl.render({ ctx, renderWidth, renderHeight, item, rowList, index, elementList })
+      } else if (item.isSelectIcon) {
+        // 绘制单选框和复选框的选择框
+        this.drawSingleCheck.render({ ctx, renderWidth, renderHeight, item })
       } else if (item.type && (item.type === ElementType.SEPARATOR || item.type === ElementType.PAGE_BREAK)) {
         // 分割线
         this.drawSeparator.render({ ctx, renderWidth, renderHeight, item, rowList, index })
-      } else if (item.type && (item.type === ElementType.RADIO || item.type === ElementType.CHECKBOX)) {
-        console.log('item.type', item.type)
-        //单选复选
-        let isControlSymbol: boolean =
-          item.controlId &&
-          (CONTROL_SYMBOL.CONTROL_TYPE_1.includes(item.value) || CONTROL_SYMBOL.CONTROL_TYPE_2.includes(item.value))
-        if (isControlSymbol) {
-          //绘制 [{}]
-          this.drawTextControl.render({ ctx, renderWidth, renderHeight, item, rowList, index, elementList })
-        } else {
-          this.drawSingleCheck.render({ ctx, renderWidth, renderHeight, item, rowList, index })
-          // if (!!item.value) lineSkew = this.drawText.render({ ctx, renderWidth, renderHeight, item, rowList, index, lineSkew })
-        }
       } else {
         // 绘制文字信息
         if (!!item.value) lineSkew = this.drawText.render({ ctx, renderWidth, renderHeight, item, rowList, index, lineSkew })
@@ -106,18 +138,30 @@ export class Draw {
 
       // 图片，选择框等等的宽度要随着scale的缩放大小而改变
       let curElementWidth: number = item.metrics.width
-      if (!!item.type && item.type === ElementType.IMAGE) {
-        let { scale } = this.editor.getSize().getScaleEditorOption()
-        curElementWidth = curElementWidth * scale!
-      }
+      // if (!!item.type && item.type === ElementType.IMAGE) {
+      //   curElementWidth = curElementWidth
+      // }
 
       // 绘制选区
-      if (selectionELidArr.includes(item.id)) {
+      if ((selectionELidArr === EditType.SELECT_ALL && editZone == zone) || selectionELidArr.includes(item.id)) {
         this.drawSelection.render({ ctx, renderWidth, renderHeight, item, rowList })
       }
 
       // 更新当前行绘制到的宽度
       renderWidth += curElementWidth
     })
+  }
+
+  /**
+   * 计算对齐方式后的差值
+   */
+  public componentElmentDiffNum(rowList: any, item: IElement): number {
+    let diffNum: number =
+        !!rowList.surplusWidth && rowList.surplusWidth > 0 ? rowList.surplusWidth / (rowList.elementList.length - 2) : 0,
+      itemAddWidth: number = diffNum
+    if (item.value == WRAP) {
+      itemAddWidth -= diffNum
+    }
+    return itemAddWidth
   }
 }

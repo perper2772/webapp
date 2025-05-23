@@ -6,9 +6,18 @@
       </el-form-item>
       <el-form-item>
         <el-button type="primary" @click="getData">查询</el-button>
+        <el-button @click="props.confirm?.('')">清除</el-button>
       </el-form-item>
     </el-form>
-    <el-table :data="tableData" border highlight-current-row v-loading="tableLoading" class="table" @row-dblclick="rowDblclick">
+    <el-table
+      :data="tableData"
+      border
+      highlight-current-row
+      v-loading="tableLoading"
+      class="table"
+      @row-dblclick="rowDblclick"
+      scrollbar-always-on
+    >
       <el-table-column
         v-for="column in columns"
         :key="column.prop"
@@ -37,17 +46,15 @@
   import { usePagin } from '@e-hit/shared--hooks'
   import { getComKeyValue } from '../../api/eventAttribute.ts'
 
-  const props = defineProps({
-    callback: {
-      type: Function,
-    },
-    eventData: {
-      type: Object,
-    },
-    eventType: {
-      type: String,
-    },
-  })
+  const props = withDefaults(
+    defineProps<{
+      confirm: (data: { name: string; code: string }) => void
+      eventAttr: 'personnel' | 'dept' | 'diagnosis' | 'operation'
+    }>(),
+    {
+      eventAttr: 'personnel',
+    }
+  )
 
   const tableData = ref<[]>([]) // 表格数据
   const tableLoading = ref<boolean>(false) // 表格加载状态
@@ -79,7 +86,7 @@
     tableLoading.value = true
     getComKeyValue({
       ...formData,
-      type: dictType[props.eventType ?? ''], // 根据 eventType 获取字典类型
+      type: dictType[props.eventAttr], // 根据 eventAttr 获取字典类型
       pageNum: pageNum.value,
       pageSize: pageSize.value,
     })
@@ -97,7 +104,7 @@
 
   //处理表格双击事件并回调
   const rowDblclick = (row: any) => {
-    props.callback?.(row)
+    props.confirm?.({ name: row.name, code: row.code })
   }
 
   // 初始化加载数据
@@ -106,9 +113,10 @@
 
 <style scoped lang="scss">
   .common-dict {
+    width: 550px;
+    height: 450px;
     display: flex;
     flex-direction: column;
-    height: 100%;
     .form-data {
       .el-form-item {
         width: initial;

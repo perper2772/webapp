@@ -2,9 +2,9 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-09 14:17:38
- * @FilePath: \webapp\2.kernel\i-editor\src\core\update\InsertNewData.ts
+ * @LastEditors: actor
+ * @LastEditTime: 2025-05-16 17:35:56
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
 import { ICursorRecordData } from '../../interface/IEditor'
@@ -14,6 +14,8 @@ import { ElementType } from '../../dataset/enum/ElementType'
 import { EventType } from '../../dataset/enum/EventType'
 import { generateRandomString } from '../../utils/generateMixed'
 import { excludeAttrFn } from '../../utils/index'
+import { SHOW_KEY_VAL } from '../../dataset/constant/Common'
+import { clearInvalidStrArrSpaces } from '../../utils/clearInvalidSpaces'
 import { CONTROL_TYPE, CONTROL_SYMBOL } from '../../dataset/constant/Common'
 import { sideConfigFormUp } from '../../core/module/popup'
 import { ElMessage } from 'element-plus'
@@ -25,12 +27,13 @@ export class InsertNewData {
   constructor(editor: Editor) {
     this.editor = editor
   }
+
   public insertAfterData(payload: IElement | IElement, evtType?: string) {
     let editor: Editor = this.editor, // 编辑器实例
       elementList: IElementList = editor.getElementList(), // 所有canvas编辑器的配置项
       editorZone: string = editor.getEditorZone(), // 当前可操作编辑的区域
       elementArr: IElement[] = elementList[editorZone].elementList!, // 页眉、正文、页尾区域数据
-      cursorRecordData: ICursorRecordData = editor.getcursorRecordData(), // 获取光标记录数据
+      cursorRecordData: ICursorRecordData = editor.getCursorRecordData(), // 获取光标记录数据
       cursorElement: ICursorElement = editor.getCursorElement(),
       tableInsertion: number = 0,
       newElement: IElement[] = [],
@@ -85,13 +88,14 @@ export class InsertNewData {
       }
       for (let item of newElement) {
         item = this.editor.getComputeElment().render(item)
-        if (item.type == ElementType.CHECKBOX || item.type == ElementType.RADIO) {
-          if (!CONTROL_SYMBOL.CONTROL_TYPE_1.includes(item.value as string)) {
-            item.metrics!.width = item.metrics!.width! + defaultFontlineHeight!
-          }
-        } else {
-          item.metrics!.defaultWidth = item.metrics!.width
-        }
+        item.metrics!.defaultWidth = item.metrics!.width
+        // if (item.type == ElementType.CHECKBOX || item.type == ElementType.RADIO) {
+        //   if (!CONTROL_SYMBOL.CONTROL_TYPE_1.includes(item.value as string)) {
+        //     item.metrics!.width = item.metrics!.width! + defaultFontlineHeight!
+        //   }
+        // } else {
+        //   item.metrics!.defaultWidth = item.metrics!.width
+        // }
       }
     }
 
@@ -119,7 +123,7 @@ export class InsertNewData {
       } else {
         cursorRecordData.prevEl = newElement[newElement.length - 1]
       }
-      editor.setcursorRecordData(cursorRecordData)
+      editor.setCursorRecordData(cursorRecordData)
       // 开始渲染
       editor.render({
         isSetCursor: true,
@@ -128,6 +132,131 @@ export class InsertNewData {
         evtType,
       })
     }
+  }
+
+  public replaceElement(payload: any) {
+    let { element, data, temlIndex, elementArr, temlIndexNo = null } = payload,
+      code: string = element?.code,
+      controlId: string = element?.controlId,
+      inheritAttr: IElement = {},
+      text: string = ''
+
+    // 根据返回结果类型处理字符串
+    if (typeof data === 'object') {
+      if (element?.showKeyVal === SHOW_KEY_VAL.NAME_KEY) text = data.name // 使用名称作为显示值
+      if (element?.showKeyVal === SHOW_KEY_VAL.CODE_KEY) text = data.code // 使用编码作为显示值
+    } else {
+      text = data // 如果是字符串，直接赋值
+    }
+
+    let addElLen: number = !!text ? text.length : 0
+
+    for (let i = 0; i < elementArr.elementList.length; i++) {
+      let item: IElement = elementArr.elementList[i]
+
+      if (!!item.hasOwnProperty('tempIndex')) temlIndexNo = item.tempIndex!
+
+      // 遇到表格元素，递归循环处理表格的元素
+      if (item.type === ElementType.TABLE) {
+        for (let tr of item.trArr) {
+          for (let td of tr) {
+            this.replaceElement({ element, data, temlIndex, temlIndexNo, elementArr: td })
+          }
+        }
+      } else if (
+        // 处理替换满足条件的控件
+        (temlIndexNo != null && !!item.code && temlIndexNo == temlIndex && item.code === code) ||
+        (temlIndexNo == null && !!item.code && item.code === code) ||
+        (temlIndexNo != null && !!item.controlId && temlIndexNo == temlIndex && item.controlId === controlId) ||
+        (temlIndexNo == null && !!item.controlId && item.controlId === controlId)
+      ) {
+        //满足删除条件的， 到了最后一个元素的时候，保留一份，因为替换的内容需要继承相关属性
+        if (
+          (item.code === code || item.controlId === controlId) &&
+          (elementArr.elementList[i + 1].value === CONTROL_SYMBOL.CONTROL_TYPE_1[1] ||
+            elementArr.elementList[i + 1].value === CONTROL_SYMBOL.CONTROL_TYPE_2[1])
+        ) {
+          inheritAttr = JSON.parse(JSON.stringify(data === 'object' ? { ...item, valueAttr: data } : item))
+        }
+
+        // 满足条件的先删除
+        if (
+          item.value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] ||
+          item.value != CONTROL_SYMBOL.CONTROL_TYPE_1[1] ||
+          item.value != CONTROL_SYMBOL.CONTROL_TYPE_2[0] ||
+          item.value != CONTROL_SYMBOL.CONTROL_TYPE_2[1]
+        ) {
+          elementArr.elementList.splice(i, 1)
+          i--
+        }
+
+        // 删除之后，在删除的地方添加新的内容
+        if (Object.keys(inheritAttr).length > 0) {
+          for (let j: number = 0; j < addElLen + 2; j++) {
+            i++
+
+            // 在对应的位置设置新的值
+            let val: string = text[j - 1]
+            if (j == 0) {
+              val = inheritAttr.controlType == CONTROL_TYPE.TYPE2 ? '[' : '{'
+            }
+            if (j == addElLen + 1) {
+              val = inheritAttr.controlType == CONTROL_TYPE.TYPE2 ? ']' : '}'
+            }
+            inheritAttr.value = val
+
+            let newElement: IElement = JSON.parse(JSON.stringify(inheritAttr))
+            newElement.value = val
+
+            let newElementObj = {
+              ...this.editor.getComputeElment().render(newElement),
+              id: generateRandomString(),
+            }
+            elementArr.elementList.splice(i, 0, newElementObj)
+
+            // 设置鼠标在当前控件的最开始位置
+            // if(j==0){
+            //   this.editor.setCursorRecordData({
+            //     ...this.editor.getCursorRecordData(),
+            //     prevEl: newElementObj
+            //   })
+            // }
+            // if(j==1){
+            //   this.editor.setCursorRecordData({
+            //     ...this.editor.getCursorRecordData(),
+            //     nxetEl: newElementObj
+            //   })
+            // }
+
+            if (j == addElLen + 1) inheritAttr = {}
+          }
+        }
+      }
+    }
+  }
+
+  /**
+   * 替换EL数据
+   * @param text 替换的文本
+   * @param controlId 控件ID
+   */
+  public replaceELData(element: IElement, data: string | { name: string; code: string }) {
+    const cursorRecordData = this.editor.getCursorRecordData()
+
+    let temlIndex: number | null = cursorRecordData.hasOwnProperty('temlIndex') ? Number(cursorRecordData.temlIndex) : null
+    let elementList: IElementList = this.editor.getElementList()
+
+    for (let key in elementList) {
+      let elementArr: IElement[] = elementList[key]
+      this.replaceElement({ element, data, temlIndex, elementArr })
+    }
+
+    // 设置从第一页渲染
+    this.editor.setPageNo(0)
+
+    // 重新渲染
+    // this.editor.render({ isSetCursor: true, isComputeRowAndPage: true, evtType: EventType.INPUT })
+    this.editor.render({ isComputeRowAndPage: true })
   }
 
   /**
@@ -171,27 +300,54 @@ export class InsertNewData {
       }
     } else if (payloads.type == ElementType.CHECKBOX || payloads.type == ElementType.RADIO) {
       // 处理复选框和单选框
-      let values = payloads.option.split('\n'), // 获取选项值
+      let values = clearInvalidStrArrSpaces(payloads.option.split('\n')), // 获取选项值
         controlParentId: string = !cursorRecordData.nxetEl!.id!
           ? ''
           : cursorElement.inheritedStyle!.controlId
             ? (cursorElement.inheritedStyle!.controlId as string)
             : '', // 获取控件父级控件ID
         controlId: string = 'control_' + generateRandomString() // 生成控件ID
+
       //values 最前面添加CONTROL_SYMBOL.CONTROL_TYPE_1[0] ，末尾添加CONTROL_SYMBOL.CONTROL_TYPE_1[1]
       values.unshift(CONTROL_SYMBOL.CONTROL_TYPE_1[0]) // 在数组开头添加{
       values.push(CONTROL_SYMBOL.CONTROL_TYPE_1[1]) // 在数组末尾添加}
+
       // 循环默认值
       for (let index = 0; index < values.length; index++) {
         // 循环插入多个元素
-        newElement.push({
-          ...payloads, // 插入的元素属性
-          controlId, // 控件ID
-          controlParentId, // 控件父级控件ID
-          value: values[index], // 插入的值
-          id: generateRandomString(), // 元素ID
-        })
+        if (values[index].length > 1) {
+          for (let n: number = 0; n < values[index].length; n++) {
+            if (n == 0) {
+              newElement.push({
+                ...payloads, // 插入的元素属性
+                controlId, // 控件ID
+                controlParentId, // 控件父级控件ID
+                value: '', // 插入的值
+                id: generateRandomString(), // 元素ID
+                isSelectIcon: true,
+                width: 20,
+                height: 15,
+              })
+            }
+            newElement.push({
+              ...payloads, // 插入的元素属性
+              controlId, // 控件ID
+              controlParentId, // 控件父级控件ID
+              value: values[index][n], // 插入的值
+              id: generateRandomString(), // 元素ID
+            })
+          }
+        } else {
+          newElement.push({
+            ...payloads, // 插入的元素属性
+            controlId, // 控件ID
+            controlParentId, // 控件父级控件ID
+            value: values[index], // 插入的值
+            id: generateRandomString(), // 元素ID
+          })
+        }
       }
+
       // 展示侧边框
       sideConfigFormUp({
         modelValue: true,

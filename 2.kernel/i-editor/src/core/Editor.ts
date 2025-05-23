@@ -2,9 +2,9 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-09 14:18:35
- * @FilePath: \webapp\2.kernel\i-editor\src\core\Editor.ts
+ * @LastEditors: actor
+ * @LastEditTime: 2025-05-12 11:59:23
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
 import { IEditorConfig, IEditorOption, IMouseDowanStartData, ICursorRecordData } from '../interface/IEditor'
@@ -17,13 +17,15 @@ import { ComputeRowList } from './frame/ComputeRowList'
 import { Position } from './position/Position'
 import { ComputePage } from './frame/ComputePage'
 import { ComputeMouseSelection } from './frame/ComputeMouseSelection'
-
+import { ComputeParagraphStartEndElement } from './frame/ComputeParagraphStartEndElement'
+import { EditType } from '../dataset/enum/EventType'
 import { DrawBody } from './draw/DrawBody'
 import { DrawHeadFooter } from './draw/DrawHeadFooter'
 
 import { Cursor } from './cursor/Cursor'
 import { DeleteData } from './update/DeleteData'
 import { InsertNewData } from './update/InsertNewData'
+import { EditSetting } from './update/EditSetting'
 import { EditData } from './update/EditData'
 import { RightOperation } from './update/RightOperation'
 
@@ -51,10 +53,11 @@ export default class Editor {
   private position: Position
   private computePage: ComputePage
   private computeMouseSelection: ComputeMouseSelection
+  private computeParagraphStartEndElement: ComputeParagraphStartEndElement
   private cursorRecordData: ICursorRecordData
   private cursorElement: ICursorElement
   private mouseDowanStartData: IMouseDowanStartData
-  private selectionELidArr: string[]
+  private selectionELidArr: string[] | EditType.SELECT_ALL
   private tableSelection: any //表格选区数据
   private drawOption: IDrawOption
 
@@ -64,6 +67,7 @@ export default class Editor {
   private cursor: Cursor
   private deleteData: DeleteData
   private insertNewData: InsertNewData
+  private editSetting: EditSetting // 编辑操作设置
   private editData: EditData //编辑控件属性数据
   private rightOperation: RightOperation //右键菜单操作
 
@@ -100,6 +104,7 @@ export default class Editor {
     this.position = new Position(this) // 获取相关绘制的位置信息
     this.computePage = new ComputePage(this) // 计算有多少页
     this.computeMouseSelection = new ComputeMouseSelection(this) // 计算有多少页
+    this.computeParagraphStartEndElement = new ComputeParagraphStartEndElement() // 段落首尾元素
     this.cursorRecordData = {} // 鼠标光标前后的元素
     this.cursorElement = {} // 鼠标元素继承信息
     this.mouseDowanStartData = {} // 鼠标按下x，y轴的位置以及页码信息
@@ -117,6 +122,7 @@ export default class Editor {
     this.cursor = new Cursor(this, this.canvasEvent) // 光标位置以及事件
     this.deleteData = new DeleteData(this) // 删除的元素
     this.insertNewData = new InsertNewData(this) // 插入新的元素
+    this.editSetting = new EditSetting(this) // 编辑操作设置
     this.editData = new EditData(this) // 编辑控件属性数据
     this.rightOperation = new RightOperation(this) //右键菜单操作
 
@@ -185,6 +191,10 @@ export default class Editor {
   public getComputeMouseSelection(): ComputeMouseSelection {
     return this.computeMouseSelection
   }
+  // 计算段落首尾元素，如果是选区，是计算整个选区的
+  public getComputeParagraphStartEndElement(): ComputeParagraphStartEndElement {
+    return this.computeParagraphStartEndElement
+  }
   // 计算的一些位置信息
   public getPosition(): Position {
     return this.position
@@ -214,7 +224,10 @@ export default class Editor {
   public getPageNo(): number {
     return this.pageNo
   }
-
+  // canvas画布事件
+  public getCanvasEvent() {
+    return this.canvasEvent
+  }
   //绘制坐标更新
   public getDrawCoordX(drawCoordX: number, clientHeight: number) {
     const size: Size = this.getSize(),
@@ -231,9 +244,9 @@ export default class Editor {
   }
   // 对应节点的样式字符串
   public getFontStr(el: IElement): string {
-    const { defaultFontSize, defaultFontFamily, scale } = this.size.getScaleEditorOption(),
+    const { defaultFontSize, defaultFontFamily } = this.size.getScaleEditorOption(),
       font: string = el.fontFamily || defaultFontFamily!,
-      size: number = el.actualSize! * scale! || el.fontSize! * scale! || defaultFontSize!
+      size: number = el.actualSize! || el.fontSize! || defaultFontSize!
     return `${el.italic ? 'italic ' : ''}${el.bold ? 'bold ' : ''}${size}px ${font}`
   }
   // 标的位置
@@ -241,7 +254,7 @@ export default class Editor {
     return this.cursor
   }
   // 触发光标位置的信息
-  public getcursorRecordData(): ICursorRecordData {
+  public getCursorRecordData(): ICursorRecordData {
     return this.cursorRecordData
   }
 
@@ -254,8 +267,29 @@ export default class Editor {
     return this.mouseDowanStartData
   }
   //鼠标选取元素的id
-  public getSelectionELidArr(): string[] {
+  public getSelectionELidArr(): string[] | EditType.SELECT_ALL {
     return this.selectionELidArr
+  }
+  //鼠标选取元素的文本
+  public getSelectionELText(): string {
+    let text: string = ''
+    // 遍历元素列表
+    Object.values(this.elementList).forEach((elGroup) => {
+      if (this.selectionELidArr === EditType.SELECT_ALL) {
+        // 如果选区为 "all"，拼接所有元素的值
+        text += elGroup.elementList.map((el: IElement) => el.value).join('')
+      } else {
+        // 遍历选区 ID 数组
+        this.selectionELidArr.forEach((id) => {
+          // 查找匹配的元素
+          const element = elGroup.elementList.find((el: IElement) => el.id === id)
+          if (element?.value) {
+            text += element.value
+          }
+        })
+      }
+    })
+    return text
   }
   /**
    * 设置当前表格的选区
@@ -272,6 +306,10 @@ export default class Editor {
   public getDeleteData(): DeleteData {
     return this.deleteData
   }
+  //获取编辑操作设置
+  public getEditSetting(): EditSetting {
+    return this.editSetting
+  }
   //编辑控件属性
   public getEditData(): EditData {
     return this.editData
@@ -286,6 +324,9 @@ export default class Editor {
   public getCanvasData(): any {
     return new ConvertToCanvasData(this).saveData()
   }
+  public getDrawBody(): DrawBody {
+    return this.drawBody
+  }
   //本次懒加载的页数
   public getPageUpdate(val: number) {
     this.pageUpdate = val
@@ -294,7 +335,10 @@ export default class Editor {
   /**
    * 设置画布的数据和配置
    * */
-  // 设置页码
+  // 编辑器的绘制数据
+  public setElementList(val: IElementList) {
+    return (this.elementList = val)
+  } // 设置页码
   public setPageNo(val: number) {
     this.pageNo = val
   }
@@ -303,7 +347,7 @@ export default class Editor {
     this.editorZone = val
   }
   //设置光标定位的元素相关信息
-  public setcursorRecordData(val: ICursorRecordData) {
+  public setCursorRecordData(val: ICursorRecordData) {
     this.cursorRecordData = val
   }
   //设置鼠标按下x，y轴的位置以及页码信息
@@ -311,7 +355,7 @@ export default class Editor {
     this.mouseDowanStartData = val
   }
   // 设置鼠标选取元素的id
-  public setSelectionELidArr(val: string[]) {
+  public setSelectionELidArr(val: string[] | EditType.SELECT_ALL) {
     this.selectionELidArr = val
   }
   // 获取当前表格的选区
@@ -330,13 +374,23 @@ export default class Editor {
     this.cursorElement = value
   }
 
+  /**
+   * 外操作设置编辑器的内容
+   * @param payload 对象
+   */
+  public setEditorEditHandle(payload: any) {
+    console.log('111111111111111进入到编辑器操作', payload)
+    this.getEditSetting().render(payload)
+  }
+
   //主体容器宽度需跟随纸张宽度
   public setEdtiorParentNodeStyle() {
     let width: number = this.getSize().getWidth(),
+      { scale } = this.getSize().getScaleEditorOption(),
       mainEdtiorContainer = this.container?.parentNode as HTMLDivElement
     mainEdtiorContainer!.style.position = 'relative'
-    mainEdtiorContainer!.style.width = `${width}px`
-    mainEdtiorContainer!.style.margin = '15px auto 0'
+    mainEdtiorContainer!.style.width = `${width * scale!}px`
+    mainEdtiorContainer!.style.margin = '5px auto 0'
   }
   /**
    * 初始化上下文配置
@@ -423,14 +477,15 @@ export default class Editor {
       width: number = size.getWidth(),
       height: number = size.getHeight(),
       pageGap: number = size.getScaleEditorOption().pageGap!,
+      { scale } = size.getScaleEditorOption(),
       // totalPageNumber: number = this.getTotalPageNumber(),
       // canvasHeight: number = (height + pageGap),
       canvas: HTMLCanvasElement = document.createElement('canvas')
 
     // 设置canvas相关属性
-    canvas.style.width = `${width}px`
-    canvas.style.height = `${height}px`
-    canvas.style.marginBottom = `${pageGap}px`
+    canvas.style.width = `${width * scale!}px`
+    canvas.style.height = `${height * scale!}px`
+    canvas.style.marginBottom = `${pageGap * scale!}px`
     canvas.style.backgroundColor = '#fff'
     canvas.style.cursor = 'text'
     canvas.style.display = 'block'
@@ -439,19 +494,18 @@ export default class Editor {
 
     // 设置调整分辨率下canvas的宽度
     const dpr = size.getPagePixelRatio()
-    canvas.width = width * dpr
-    canvas.height = height * dpr
+    canvas.width = width * dpr * scale!
+    canvas.height = height * dpr * scale!
 
     // 初始化上下文配置
     const ctx: CanvasRenderingContext2D = canvas.getContext('2d')!
+    ctx.scale(scale!, scale!)
     this.setInitPageContext(ctx)
-
     // 缓存上下文
     // this.pageCanvas = canvas
     // this.ctxCanvas = ctx
     this.pageCanvasList!.push(canvas)
     this.ctxCanvasList!.push(ctx)
-
     return true
   }
   /**
@@ -484,9 +538,6 @@ export default class Editor {
       innerWidth: number = this.size.getInnerWidth()
 
     console.log(
-      header,
-      body,
-      footer,
       isComputeElment,
       isSubmitHistory,
       isSetCursor,
@@ -550,9 +601,11 @@ export default class Editor {
 
     // 绘制页面
     this.drawPage(loadPage)
+    console.log('编辑器相关数据', this)
 
     // 定位光标
     if (isSetCursor) {
+      console.log('定位光标', evtType, this.getCursorRecordData())
       this.getCursor().getCursorPosition({ evtType })
     }
   }

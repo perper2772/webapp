@@ -6,9 +6,18 @@
       </el-form-item>
       <el-form-item>
         <el-button type="primary" @click="getData">查询</el-button>
+        <el-button @click="props.confirm?.('')">清除</el-button>
       </el-form-item>
     </el-form>
-    <el-table :data="tableData" border highlight-current-row v-loading="tableLoading" class="table" @row-dblclick="rowDblclick">
+    <el-table
+      :data="tableData"
+      border
+      highlight-current-row
+      v-loading="tableLoading"
+      class="table"
+      @row-dblclick="rowDblclick"
+      scrollbar-always-on
+    >
       <el-table-column
         v-for="column in columns"
         :key="column.prop"
@@ -37,14 +46,12 @@
   import { usePagin } from '@e-hit/shared--hooks'
   import { getDictDataEle } from '../../api/eventAttribute.ts'
 
-  const props = defineProps({
-    callback: {
-      type: Function,
-    },
-    eventData: {
-      type: Object,
-    },
-  })
+  const props = withDefaults(
+    defineProps<{
+      confirm: (data: { name: string; code: string }) => void
+    }>(),
+    {}
+  )
 
   const tableData = ref<[]>([]) // 表格数据
   const tableLoading = ref<boolean>(false) // 表格加载状态
@@ -87,7 +94,7 @@
 
   //处理表格双击事件并回调
   const rowDblclick = (row: any) => {
-    props.callback?.(row)
+    props.confirm?.({ name: row.name, code: row.code })
   }
 
   // 初始化加载数据
@@ -96,9 +103,10 @@
 
 <style scoped lang="scss">
   .base-dict {
+    width: 550px;
     display: flex;
     flex-direction: column;
-    height: 100%;
+    height: 450px;
     .form-data {
       .el-form-item {
         width: initial;

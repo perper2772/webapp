@@ -6,8 +6,8 @@
   <v-main>
     <template #header>
       <el-form :model="formData" ref="formDataRef" inline class="formData">
-        <el-form-item label="消息类型" prop="businessType">
-          <el-select v-model="formData.businessType" filterable clearable placeholder="请选择模板类型" @change="onQuery">
+        <el-form-item label="消息类型" prop="messageType">
+          <el-select v-model="formData.messageType" filterable clearable placeholder="请选择模板类型" @change="onQuery">
             <el-option v-for="item in messageTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
@@ -54,22 +54,23 @@
         @row-click="rowClick"
         @selection-change="handleSelectionChange"
       >
-        <el-table-column type="selection" width="55" />
+        <el-table-column type="selection" width="25" />
         <el-table-column label="序号" type="index" align="center" width="55" />
-        <el-table-column label="状态" prop="readStatus">
+        <el-table-column label="状态" prop="readStatus" width="60">
           <template v-slot="scope">
             <el-tag :type="scope.row.readStatus == 1 ? 'success' : 'info'">{{
               getEnumName(ReadState, scope.row.readStatus)
             }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="消息类型" prop="businessType" show-overflow-tooltip>
+        <el-table-column label="消息标题" prop="messageTitle" show-overflow-tooltip />
+        <el-table-column label="消息类型" prop="messageType" width="65">
           <template v-slot="scope">
-            {{ getEnumName(messageTypeOptions, scope.row.businessType) }}
+            {{ getEnumName(messageTypeOptions, scope.row.messageType) }}
           </template>
         </el-table-column>
         <el-table-column label="内容" prop="messageContent" show-overflow-tooltip />
-        <el-table-column label="发送时间" prop="createTime" width="150" />
+        <el-table-column label="发送时间" prop="createTime" width="125" />
       </el-table>
     </template>
     <template #pageFooter>

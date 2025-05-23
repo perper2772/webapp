@@ -1,6 +1,14 @@
 <template>
   <div class="area-cascader">
-    <el-table :data="tableData" border highlight-current-row v-loading="tableLoading" class="table" @row-dblclick="rowDblclick">
+    <el-table
+      :data="tableData"
+      border
+      highlight-current-row
+      v-loading="tableLoading"
+      class="table"
+      @row-dblclick="rowDblclick"
+      scrollbar-always-on
+    >
       <el-table-column
         v-for="column in columns"
         :key="column.prop"
@@ -17,13 +25,13 @@
   import { areaInfoQuery } from '../../api/eventAttribute.ts'
 
   const props = defineProps({
-    callback: {
+    confirm: {
       type: Function,
     },
     eventData: {
       type: Object,
     },
-    eventType: {
+    eventAttr: {
       type: String as PropType<'province' | 'city' | 'area'>,
       default: 'province',
     },
@@ -41,9 +49,9 @@
   //获取表格数据
   const getData = () => {
     let parentId: number = 100000
-    if (props.eventType == 'city') {
+    if (props.eventAttr == 'city') {
       parentId = props.eventData?.province.code
-    } else if (props.eventType == 'area') {
+    } else if (props.eventAttr == 'area') {
       parentId = props.eventData?.city.code
     }
 
@@ -63,11 +71,11 @@
   //处理表格双击事件并回调
   const rowDblclick = (row: any) => {
     let area: any = JSON.parse(JSON.stringify(props.eventData))
-    area[props.eventType] = {
+    area[props.eventAttr] = {
       name: row.name,
       code: row.code,
     }
-    props.callback?.(area)
+    props.confirm?.(area)
   }
 
   // 初始化加载数据
@@ -76,9 +84,10 @@
 
 <style scoped lang="scss">
   .area-cascader {
+    width: 550px;
+    height: 450px;
     display: flex;
     flex-direction: column;
-    height: 100%;
     .table {
       flex: 1;
       height: 0;

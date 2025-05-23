@@ -1,13 +1,13 @@
 /*
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 14:39:07
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-09 10:03:58
- * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\mousedown.ts
+ * @LastEditors: actor
+ * @LastEditTime: 2025-05-15 17:28:49
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\event\incident\mousedown.ts
  * @Description: 鼠标按下事件，用于鼠标按下时触发
  */
 import { CanvasEvent } from '../CanvasEvent'
-import { EventType } from '../../../dataset/enum/EventType'
+import { EditType, EventType } from '../../../dataset/enum/EventType'
 import { sideConfigFormUp } from '../../../core/module/popup'
 import { ICursorElement } from '../../../interface/IElementList'
 import { EditorZone } from '../../../dataset/enum/Editor'
@@ -22,37 +22,50 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
     console.log('鼠标左键按下', host)
     let editor: any = (host as any).editor,
       container: HTMLDivElement = editor.getContainerParentNode(),
+      { scale } = editor.getSize().getScaleEditorOption(),
       zone: string = editor.getEditorZone(),
       { minTopBottomMargin, headerHeight, bodyHeight, footerHeight } = editor.getPosition().startPosition(),
       editorCursor: any = container.querySelector('.editor-cursor'),
       loc: any = editor.getPosition().toCanvas(evt, evt.target as HTMLCanvasElement),
       page: number = Number((evt.target as HTMLCanvasElement).getAttribute('page') as string),
+      selectTableLine: any = host.getSelectTableLine(),
       curLoc: any
 
-    //判断  点击鼠标前是否存在选区，存在选区，清除选区
+    // 判断点击鼠标前是否存在选区，存在选区，清除选区
     if (editor.getSelectionELidArr().length > 0 || Object.keys(editor.getTableSelection()).length > 0) {
+      let selectionELidArr: string[] | EditType.SELECT_ALL = editor.getSelectionELidArr()
       editor.setSelectionELidArr([])
       editor.setTableSelection({})
+      if (selectionELidArr === EditType.SELECT_ALL) {
+        editor.setPageNo(0)
+      }
       // 开始渲染
       editor.render({
         isSetCursor: true,
         isDrawSelection: true,
       })
     }
+
     // 判断鼠标按下的位置，是不是属于当前可编辑的区域
     if (
       (zone == EditorZone.BODY &&
-        (loc.y <= minTopBottomMargin + headerHeight || loc.y > minTopBottomMargin + headerHeight + bodyHeight)) ||
-      (zone == EditorZone.HEADER && (loc.y > minTopBottomMargin + headerHeight || loc.y <= 0)) ||
+        (loc.y <= (minTopBottomMargin + headerHeight) * scale! ||
+          loc.y > (minTopBottomMargin + headerHeight + bodyHeight) * scale!)) ||
+      (zone == EditorZone.HEADER && (loc.y > (minTopBottomMargin + headerHeight) * scale! || loc.y <= 0)) ||
       (zone == EditorZone.FOOTER &&
-        (loc.y < minTopBottomMargin + headerHeight + bodyHeight ||
-          loc.y >= minTopBottomMargin + headerHeight + bodyHeight + footerHeight))
+        (loc.y < (minTopBottomMargin + headerHeight + bodyHeight) * scale! ||
+          loc.y >= (minTopBottomMargin + headerHeight + bodyHeight + footerHeight) * scale!))
     ) {
       return
     }
 
     // 设置鼠标被按下的状态
     host.setMouseDownState(true)
+
+    // 如果当前按下的是移动表格线来改变列宽， 鼠标不需要根据点击的位置来定位元素
+    if (selectTableLine.rowsIndex! >= 0 || selectTableLine.colsIndex! >= 0) {
+      return
+    }
 
     // 设置鼠标按下x，y轴的位置以及页码信息
     editor.setMouseDowanStartData({ loc, page })
@@ -62,6 +75,7 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
 
     // 获取当前页码的鼠标的位置
     curLoc = editor.getCursor().getCursorPosition({ x: loc.x, y: loc.y, evtType: EventType.MOUSE_DOWN })
+    console.log('curLoc', curLoc)
     if (!!editorCursor && !!curLoc && Object.keys(curLoc).length > 0) {
       editorCursor.style.display = 'block'
       editorCursor.style.top = curLoc.y + 'px'

@@ -2,9 +2,9 @@
  * @Author: actor
  * @Date: 2023-11-13 15:42:40
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-17 16:35:19
- * @FilePath: \i-hos-app\project\i-emr\src\components\insert\Signature.vue
+ * @LastEditors: actor
+ * @LastEditTime: 2025-05-16 10:13:33
+ * @FilePath: \wos-web\2.kernel\i-editor\src\components\exhibition\area\Signature.vue
  * @Description: 签名插入组件
 -->
 <template>
@@ -109,8 +109,8 @@
       try {
         // 创建一个空canvas对象
         const blank = document.createElement('canvas') as HTMLCanvasElement
-        blank.width = (canvas.value as HTMLCanvasElement).width
-        blank.height = (canvas.value as HTMLCanvasElement).height
+        blank.width = Math.floor((canvas.value as HTMLCanvasElement).width / 6)
+        blank.height = Math.floor((canvas.value as HTMLCanvasElement).height / 6)
         imgUrl.value = (canvas.value as HTMLCanvasElement).toDataURL()
         props.data.url = imgUrl.value
         props.data.height = blank.height
