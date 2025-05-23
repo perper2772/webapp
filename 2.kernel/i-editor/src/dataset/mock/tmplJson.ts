@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-05-22 18:11:26
+ * @LastEditTime: 2025-05-23 11:53:16
  * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -294,10 +294,22 @@ const elementList = {
       minWidth: 10,
       minHeight: 20,
       cols: [80, 80, 40, 100, 50, 50, 50, 40, 80, 80], // 列宽
-      rows: [30, 30], // 行高
-      borderType: 'none', // 边框类型（区分绘制外边框，内边框）
+      rows: [25, 25, 25], // 行高
+      borderType: '', // 边框类型（区分绘制外边框，内边框）
       code: 'surgeryList',
-      columns: [],
+      tableStartLoadingRowIndex: 2,
+      columns: [
+        'operationCode',
+        'operationTime',
+        'operationLevelName',
+        'operationName',
+        'surgicalDoctor',
+        'surgicalFirstAssistant',
+        'surgicalSecondAssistant',
+        'anesthesiaLevel',
+        'anesthesiaMethod',
+        'anesthesiaDoctor',
+      ],
       eventAttr: [],
       trArr: [
         [
@@ -311,6 +323,18 @@ const elementList = {
           { elementList: [{ value: '切口愈合等级' }, { value: '\n' }] },
           { elementList: [{ value: '麻醉等级' }, { value: '\n' }] },
           { elementList: [{ value: '麻醉医师' }, { value: '\n' }] },
+        ],
+        [
+          { elementList: [{ value: '\n' }] },
+          { elementList: [{ value: '\n' }] },
+          { elementList: [{ value: '\n' }] },
+          { elementList: [{ value: '\n' }] },
+          { elementList: [{ value: '\n' }] },
+          { elementList: [{ value: '\n' }] },
+          { elementList: [{ value: '\n' }] },
+          { elementList: [{ value: '\n' }] },
+          { elementList: [{ value: '\n' }] },
+          { elementList: [{ value: '\n' }] },
         ],
         [
           { elementList: [{ value: '\n' }] },
@@ -971,6 +995,16 @@ export const tmplJson = [
           operationLevelCode: 'FFF.001',
           surgicalDoctor: '田野',
           surgicalDoctorId: 'DD.0412',
+          surgicalFirstAssistantId: 'DFASF53',
+          surgicalFirstAssistant: '刘亦菲',
+          surgicalSecondAssistantId: 'HIg7767',
+          surgicalSecondAssistant: '杨幂',
+          anesthesiaMethodCode: 'ft5235235',
+          anesthesiaMethod: '一级',
+          anesthesiaDoctorId: 'TWE4634634',
+          anesthesiaDoctor: '刘诗诗',
+          anesthesiaLevelCode: 'FASFS63463',
+          anesthesiaLevel: '完全愈合',
         },
         {
           id: null,
@@ -981,6 +1015,16 @@ export const tmplJson = [
           operationLevelCode: 'FFF.002',
           surgicalDoctor: '田野2号',
           surgicalDoctorId: 'DD.0453512',
+          surgicalFirstAssistantId: 'DFASF53',
+          surgicalFirstAssistant: '刘亦菲',
+          surgicalSecondAssistantId: 'HIg7767',
+          surgicalSecondAssistant: '杨幂',
+          anesthesiaMethodCode: 'ft5235235',
+          anesthesiaMethod: '二级',
+          anesthesiaDoctorId: 'TWE4634634',
+          anesthesiaDoctor: '刘诗诗',
+          anesthesiaLevelCode: 'FASFS63463',
+          anesthesiaLevel: '暂时愈合',
         },
       ],
     },

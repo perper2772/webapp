@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-22 18:02:43
+ * @LastEditTime: 2025-05-23 11:55:45
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -27,18 +27,52 @@ let inst: any = null
 // 根据后端返回的json数据动态循环处理表格
 const setJsonTable = (element: IElement, tmplJson: any): IElement => {
   let tableStartLoadingRowIndex: number = !!element.tableStartLoadingRowIndex ? Number(element.tableStartLoadingRowIndex) - 1 : 0,
-    tableJsonData: any = tmplJson[element?.code!]
+    tableJsonData: any = tmplJson[element?.code!],
+    colLen: number = element.cols?.length,
+    columns: string[] = element?.columns!,
+    trElementList: any = JSON.parse(JSON.stringify(element.trArr?.[tableStartLoadingRowIndex])),
+    rowHeight: number = element.rows[tableStartLoadingRowIndex]
 
-  console.log(66666666666666, element, tableStartLoadingRowIndex, tableJsonData)
+  // 删除多余的tr和行宽值
+  element.trArr.splice(tableStartLoadingRowIndex)
+  element.rows.splice(tableStartLoadingRowIndex)
 
-  // for(let i:number = 0; i<tableJsonData.length; i++){
+  // 根据数据动态加载表格
+  for (let obj of tableJsonData) {
+    let curTr: any = []
+    for (let t: number = 0; t < colLen; t++) {
+      let curTd: any = !!trElementList[t] ? trElementList[t] : { elementList: [] },
+        newElment: IElement = {},
+        firstControlType: number = curTd.elementList[0].controlType
 
-  // }
-  // for (let tr of element.trArr) {
-  //   for (let td of tr) {
-  //     setJsonToElmentFn(td.elementList, tmplJson)
-  //   }
-  // }
+      // 设置当前元素的值
+      newElment.value = !!columns[t] ? obj[columns[t]] : ''
+
+      // 如果是控件，继承控件
+      if (!!firstControlType) {
+        newElment = {
+          ...curTd.elementList[0],
+          ...newElment,
+        }
+
+        // 添加控件符号
+        if (firstControlType == CONTROL_TYPE.TYPE1) {
+          newElment.value = '{' + newElment.value + '}'
+        }
+        if (firstControlType == CONTROL_TYPE.TYPE2) {
+          newElment.value = '[' + newElment.value + ']'
+        }
+      }
+
+      // 设置当前td中的元素
+      curTd.elementList = [{ ...newElment }, { value: '\n' }]
+      curTr.push(curTd)
+    }
+
+    // 添加新的一行tr
+    element.trArr.push(curTr)
+    element.rows.push(rowHeight)
+  }
   return element
 }
 
@@ -56,7 +90,7 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
     // 2、查找表格里面的元素的控件进行赋值
     if (element.type === ElementType.TABLE) {
       // 如果表格绑定的code存在， 并且code对应的数据存在， columns中每列的绑定的字段存在， 则表示是表格动态规则数据，通过数据加载表格
-      if (!!element.code && !!tmplJson[element?.code!]) {
+      if (!!element.code && !!tmplJson[element?.code!] && !!element.columns?.length) {
         element = setJsonTable(element, tmplJson)
       } else {
         for (let tr of element.trArr) {
