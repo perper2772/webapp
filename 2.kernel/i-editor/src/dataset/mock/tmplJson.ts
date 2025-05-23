@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-05-23 11:53:16
+ * @LastEditTime: 2025-05-23 12:10:34
  * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -265,7 +265,7 @@ const elementList = {
     },
     { value: '\n' },
     {
-      ...textcheckInput,
+      ...textRadioInput,
       option: '男\n女\n未知性别',
       controlId: 'control_8SSYtet352412edasgewhhXzH5OpT0FGKYq',
     },
@@ -330,7 +330,7 @@ const elementList = {
       type: 'table',
       minWidth: 10,
       minHeight: 20,
-      cols: [80, 80, 40, 100, 50, 50, 50, 40, 80, 80], // 列宽
+      cols: [80, 80, 40, 90, 50, 50, 50, 40, 80, 80], // 列宽
       rows: [25, 25, 25], // 行高
       borderType: '', // 边框类型（区分绘制外边框，内边框）
       code: 'surgeryList',

@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-22 18:22:27
+ * @LastEditTime: 2025-05-23 12:01:22
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -148,6 +148,9 @@ export class InsertNewData {
     } else {
       text = data // 如果是字符串，直接赋值
     }
+
+    // 改变当前控件，插入新的内容没有，直接返回
+    if (text == undefined) return
 
     let addElLen: number = !!text ? text.length : 0
 
