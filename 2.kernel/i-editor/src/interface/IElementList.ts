@@ -73,7 +73,7 @@ export interface IElement extends IWidthHeight, IAscentAndDescent {
   diffMinWidth?: number // 记录控件的事件宽度与最小宽度的差值
   eventAttr?: string // 事件属性
   valueAttr?: any // 绑定值的属性
-
+  isCode?: boolean //是否展示编码回显
   // component?: string // 组件种类(比如有序列表，无序列表，签名图片，牙位图片...)
   colgroup?: IWidthHeight[] // 表格的宽度
   trArr?: any // 表格的行内容
