@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-05-23 12:10:34
+ * @LastEditTime: 2025-05-23 12:14:22
  * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -347,7 +347,7 @@ const elementList = {
         'anesthesiaMethod',
         'anesthesiaDoctor',
       ],
-      eventAttr: [],
+      eventAttr: ['baseDict', 'baseDict', 'baseDict', '', 'baseDict'],
       trArr: [
         [
           { elementList: [{ value: '手术操作及编码' }, { value: '\n' }] },
