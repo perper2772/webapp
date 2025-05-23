@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-23 14:06:14
+ * @LastEditTime: 2025-05-23 17:07:50
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -164,8 +164,12 @@ export class InsertNewData {
         (temlIndexNo == null && !!item.code && item.code === code) ||
         (temlIndexNo != null && !!item.controlId && temlIndexNo == temlIndex && item.controlId === controlId) ||
         (temlIndexNo == null && !!item.controlId && item.controlId === controlId) ||
-        (temlIndexNo != null && !!item.code && temlIndexNo == temlIndex && !!interlinkKey.includes(item.code)) ||
-        (temlIndexNo == null && !!item.code && !!interlinkKey.includes(item.code))
+        (temlIndexNo != null &&
+          !!item.code &&
+          !!interlinkKey &&
+          temlIndexNo == temlIndex &&
+          !!interlinkKey.includes(item.code)) ||
+        (temlIndexNo == null && !!item.code && !!interlinkKey && !!interlinkKey.includes(item.code))
       ) {
         //满足删除条件的， 到了最后一个元素的时候，保留一份，因为替换的内容需要继承相关属性
         if (
