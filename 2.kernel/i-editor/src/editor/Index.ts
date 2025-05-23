@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-21 16:01:54
+ * @LastEditTime: 2025-05-22 18:02:43
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -17,7 +17,7 @@ import { IElement, IElementList } from '../interface/IElementList'
 import { splitWithPlaceholders } from '../utils/index'
 import { generateRandomString } from '../utils/generateMixed'
 import { ElementType } from '../dataset/enum/ElementType'
-import { CONTROL_SYMBOL, CONTROL_TYPE, SHOW_KEY_VAL } from '../dataset/constant/Common'
+import { CONTROL_SYMBOL, CONTROL_TYPE } from '../dataset/constant/Common'
 import { clearInvalidStrArrSpaces } from '../utils/clearInvalidSpaces'
 import moment from 'moment'
 
@@ -29,7 +29,7 @@ const setJsonTable = (element: IElement, tmplJson: any): IElement => {
   let tableStartLoadingRowIndex: number = !!element.tableStartLoadingRowIndex ? Number(element.tableStartLoadingRowIndex) - 1 : 0,
     tableJsonData: any = tmplJson[element?.code!]
 
-  console.log(66666666666666, tableStartLoadingRowIndex, tableJsonData)
+  console.log(66666666666666, element, tableStartLoadingRowIndex, tableJsonData)
 
   // for(let i:number = 0; i<tableJsonData.length; i++){
 
@@ -114,23 +114,26 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
 
       elementArr.splice(i, 1, ...newElmentArr)
       i += newElmentArr.length - 1
-    } else if (!!element.controlType && !!element.code && !!tmplJson[element.code] && !Array.isArray(element.code)) {
+    } else if (
+      !!element.controlType &&
+      !!element.code &&
+      !!tmplJson[element.code] &&
+      typeof tmplJson[element.code] === 'string'
+    ) {
       // 2、对控件赋值， 必选包含控件code 和 json数据中有对应code的数据
       // 注意: 此处只是针对于code对应的值是字符串 和 对象，抛开数组(数组一般是列表和选择框对应的值，单独走方法)
-      let curData: any =
-          typeof tmplJson[element.code] === 'string'
-            ? splitWithPlaceholders({ str: tmplJson[element.code] })
-            : tmplJson[element.code],
+      let curData: any = splitWithPlaceholders({ str: tmplJson[element.code] }),
         obj: any = {
           key: element.code,
           value: curData,
         }
 
-      // 针对于对象形式的数据，根据配置设置显示code码还是value值
-      if (typeof tmplJson[element.code] === 'object') {
-        if (element?.showKeyVal === SHOW_KEY_VAL.NAME_KEY) obj.value = [curData.name] // 使用名称作为显示值
-        if (element?.showKeyVal === SHOW_KEY_VAL.CODE_KEY) obj.value = [curData.code] // 使用编码作为显示值
-        element.valueAttr = curData
+      // 根据配置设置有关联的字段的code和name
+      if (!!element.interlinkKey && element.interlinkKey.length > 0) {
+        element.valueAttr = {
+          name: tmplJson[element.interlinkKey[0]],
+          code: tmplJson[element.interlinkKey[1]],
+        }
       }
 
       // 针对于时间，按照配置的时间格式进行转换

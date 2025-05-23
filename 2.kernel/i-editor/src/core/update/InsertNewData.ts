@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-16 17:35:56
+ * @LastEditTime: 2025-05-22 18:22:27
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -143,8 +143,8 @@ export class InsertNewData {
 
     // 根据返回结果类型处理字符串
     if (typeof data === 'object') {
-      if (element?.showKeyVal === SHOW_KEY_VAL.NAME_KEY) text = data.name // 使用名称作为显示值
-      if (element?.showKeyVal === SHOW_KEY_VAL.CODE_KEY) text = data.code // 使用编码作为显示值
+      // 判断使用code作为显示值，还是name作为显示值
+      text = !!element?.isCode ? data.code : data.name
     } else {
       text = data // 如果是字符串，直接赋值
     }
@@ -176,7 +176,7 @@ export class InsertNewData {
           (elementArr.elementList[i + 1].value === CONTROL_SYMBOL.CONTROL_TYPE_1[1] ||
             elementArr.elementList[i + 1].value === CONTROL_SYMBOL.CONTROL_TYPE_2[1])
         ) {
-          inheritAttr = JSON.parse(JSON.stringify(data === 'object' ? { ...item, valueAttr: data } : item))
+          inheritAttr = JSON.parse(JSON.stringify(typeof data === 'object' ? { ...item, valueAttr: data } : item))
         }
 
         // 满足条件的先删除
