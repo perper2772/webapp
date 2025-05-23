@@ -102,17 +102,18 @@ export default class ELBuilder {
 }
 
 export function builder(data: Record<string, any> | Record<string, any>[]): ELNode {
+  console.log('builder data', data)
   const chain: Chain = new Chain()
   if (Array.isArray(data)) {
-    console.log('builder', data)
     data.forEach((item) => {
-      const next: ELNode | undefined = parse({ parent: chain, data: item })
+      item.type = item.shape || item.type
+      const next: ELNode | undefined = ELBuilder.createELNode(item.type, chain, item.id)
       if (next) {
         chain.appendChild(next)
       }
     })
   } else {
-    const next: ELNode | undefined = parse({ parent: chain, data })
+    const next: ELNode | undefined = ELBuilder.createELNode(data.type, chain, data.id)
     if (next) {
       chain.appendChild(next)
     }
@@ -168,6 +169,7 @@ export function parse({ parent, data }: ParseParameters): ELNode | undefined {
 }
 
 function parseOperator({ parent, data, type }: ParseParameters): ELNode {
+  data.type = data.shape || data.type
   const { condition, children = [], properties } = data
   if (condition) {
     const conditionNode = parse({ parent, data: condition })
@@ -177,7 +179,8 @@ function parseOperator({ parent, data, type }: ParseParameters): ELNode {
   }
   if (children && children.length) {
     children.forEach((child: Record<string, any>) => {
-      const childNode = parse({ parent, data: child })
+      console.log(`output->child`, child)
+      const childNode = ELBuilder.createELNode(child.type, parent, data.id)
       if (childNode) {
         parent.appendChild(childNode)
       }

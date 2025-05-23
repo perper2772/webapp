@@ -1,9 +1,8 @@
 <template>
   <div class="content flex-row">
-    <div class="flex-column border-right" style="width: 300px; height: 100%">
-      <CompList :flowGraph="state.flowGraph" :flowDnd="state.flowDnd" />
-    </div>
-    <div class="flex-column" style="width: calc(100% - 600px); height: 100%">
+    <Tools :flowGraph="state.flowGraph" :flowDnd="state.flowDnd" />
+
+    <div class="flex-column" style="width: calc(100% - 300px); height: 100%">
       <v-title text="流程编辑" size="12" icon="el#Menu" style="height: 32px"></v-title>
       <div class="graph-context flex-row" style="width: 100%; height: calc(100% - 32px)">
         <div ref="container" id="graph-container"></div>
@@ -11,7 +10,6 @@
         <!-- 必须添加 -->
       </div>
     </div>
-    <Tools />
     <div style="width: 300px; padding: 12px 8px">
       <el-button type="primary" @click="getCells">
         <div>发发发发发发</div>
@@ -49,24 +47,16 @@
   import { defineComponent, ref, reactive, onMounted, onUnmounted, nextTick } from 'vue'
   import { VTitle } from '@e-hit/shared--modules'
   import { Graph, Shape } from '@antv/x6'
-  import { Dnd } from '@antv/x6-plugin-dnd'
-  import { Snapline } from '@antv/x6-plugin-snapline'
-  import { Clipboard } from '@antv/x6-plugin-clipboard'
-  import { Transform } from '@antv/x6-plugin-transform'
-  import { Keyboard } from '@antv/x6-plugin-keyboard'
-  import { Selection } from '@antv/x6-plugin-selection'
-  import { History } from '@antv/x6-plugin-history'
-  import { MiniMap } from '@antv/x6-plugin-minimap'
-  import { Scroller } from '@antv/x6-plugin-scroller'
   import { getTeleport } from '@antv/x6-vue-shape'
-  import CompList from './panels/comp-list.vue'
   import { NODE_WIDTH, NODE_HEIGHT } from './constant/index'
   import ELBuilder from './model/builder'
-
   import { registerNode } from './cells'
   import { useLiteflowExpression } from './utils/useLiteflowExpression'
   import flowJSON from './json.json'
   import Tools from './panels/tool.vue'
+  import { flowOptions } from './common/options'
+  import registerEvents from './common/events'
+  import { registerUse } from './common/registerUse'
 
   const TeleportContainer = defineComponent(getTeleport())
   const container = ref(null)
@@ -93,316 +83,15 @@
     if (!container.value) {
       return
     }
-    state.flowGraph = new Graph({
-      container: container.value,
-      autoResize: true,
-      panning: true,
-      mousewheel: true,
-      background: {
-        color: '#FAFCFF',
-      },
+    // 基础配置
+    state.flowGraph = new Graph(flowOptions(container.value))
+    //插件
+    registerUse(state.flowGraph)
 
-      embedding: true,
-      mousewheel: {
-        enabled: true,
-        zoomAtMousePosition: true,
-        modifiers: 'ctrl',
-        minScale: 0.5,
-        maxScale: 3,
-      },
-      grid: {
-        visible: true,
-        type: 'mesh',
-        args: {
-          color: '#eee', // 网点颜色
-          thickness: 1, // 网点大小
-        },
-      },
-
-      connecting: {
-        router: 'manhattan', // 智能正交路由
-        connector: {
-          name: 'rounded', // normal smooth rounded jumpover
-          args: {
-            radius: 8,
-          },
-        },
-        magnet: {},
-        anchor: 'center',
-        connectionPoint: 'anchor',
-        allowMulti: false, // 是否允许连接到多个节点
-        allowBlank: false, // 禁止连接到空白画布
-        snap: {
-          radius: 20, //自动吸附半径
-        },
-        createEdge() {
-          return new Shape.Edge({
-            attrs: {
-              line: {
-                stroke: '#409EFF',
-                strokeWidth: 2,
-                targetMarker: {
-                  name: 'block',
-                  width: 12,
-                  height: 8,
-                },
-              },
-            },
-          })
-        },
-        validateMagnet: ({ cell, magnet }) => {
-          console.log(`cellcellcell`, cell)
-          console.log(`magnet->magnet`, magnet)
-          return true
-        },
-        validateConnection({ targetMagnet }) {
-          console.log('validateConnection', targetMagnet)
-          return !!targetMagnet
-        },
-      },
-      highlighting: {
-        magnetAdsorbed: {
-          name: 'stroke',
-          args: {
-            attrs: {
-              fill: '#00FF00',
-              stroke: '#00FF00',
-            },
-          },
-        },
-      },
-    })
-    state.flowGraph
-      .use(
-        new Snapline({
-          enabled: true,
-          sharp: true,
-        })
-      )
-      .use(new Keyboard())
-      .use(
-        new Clipboard({
-          enabled: true,
-        })
-      )
-      .use(
-        new Selection({
-          enabled: true,
-          multiple: true,
-          rubberband: false,
-          movable: true,
-          showNodeSelectionBox: false,
-        })
-      )
-      .use(
-        new History({
-          enabled: true,
-        })
-      )
-      .use(
-        new Transform({
-          resizing: {
-            enabled: true,
-            minWidth: NODE_WIDTH,
-            minHeight: NODE_HEIGHT,
-            orthogonal: false,
-            restrict: true,
-            preserveAspectRatio: false,
-          },
-        })
-      )
-    /*
-        state.flowGraph.use(
-          new Scroller({
-            enabled: true,
-            pageVisible: false,
-            pageBreak: false,
-            pannable: true,
-          }),
-        )
-          */
-    /*
-        state.flowGraph.use(
-          new MiniMap({
-            container: document.getElementById('minimap'),
-          }),
-        )
-          */
-    state.flowGraph.on('node:selected', (edge) => {
-      console.log(`output->selected`, edge)
-
-      state.getSelected = edge.node.toJSON()
-    })
-    state.flowGraph.on('node:mouseenter', (edge) => {
-      const container = document.getElementById('graph-container')
-      const ports = container.querySelectorAll('.x6-port-body')
-      showPorts(ports, true)
-    })
-    state.flowGraph.on('node:mouseleave', () => {
-      const container = document.getElementById('graph-container')
-      const ports = container.querySelectorAll('.x6-port-body')
-      showPorts(ports, false)
-    })
-    // 监听连线选中事件
-    state.flowGraph.on('edge:selected', ({ edge }) => {
-      console.log(`output->edge`, edge)
-      console.log('getProperties', edge._model)
-
-      edge.attr('line/stroke', '#00FF00') // 选中时颜色
-    })
-
-    // 监听取消选中事件
-    state.flowGraph.on('edge:unselected', ({ edge }) => {
-      edge.attr('line/stroke', '#409EFF') // 恢复默认
-
-      showDropdown.value = false
-    })
-
-    // 监听连线连接事件
-    state.flowGraph.on('edge:connected', ({ edge }) => {
-      console.log(`output->connected`, edge)
-      const source = edge.getSourceNode()
-      const target = edge.getTargetNode()
-      //不允许连接到自己
-      if (source.id == target.id) {
-        //删除边
-        edge.remove()
-      }
-    })
-
-    state.flowGraph.on('edge:click', ({ edge, e }) => {
-      console.log(`output->click`, edge)
-      const { clientX, clientY } = e
-
-      selectedEdge.value = edge
-      dropdownPosition.value = { x: clientX, y: clientY }
-      showDropdown.value = true
-
-      const source = edge.getSourceNode()
-      const target = edge.getTargetNode()
-      //不允许连接到自己
-      if (source.id == target.id) {
-        //删除边
-        edge.remove()
-      }
-    })
-
-    //当新节点被拖拽到已有连线上时，自动将原连线拆分为两条新连线
-    /*
-        state.flowGraph.on('node:added', ({ node }) => {
-          const intersectedEdge = findIntersectsEdge(state.flowGraph, node); // 查找与节点相交的边
-          if (intersectedEdge) {
-            const sourceNode = intersectedEdge.getSourceNode();
-            const targetNode = intersectedEdge.getTargetNode();
-            // 创建两条新连线
-            intersectedEdge.clone().setSource(sourceNode).setTarget(node).addTo(graph);
-            intersectedEdge.clone().setSource(node).setTarget(targetNode).addTo(graph);
-            intersectedEdge.remove(); // 移除原边
-          }
-        });
-        */
-
-    // #region 快捷键与事件
-    state.flowGraph.bindKey(['meta+c', 'ctrl+c'], () => {
-      const cells = state.flowGraph.getSelectedCells()
-      if (cells.length) {
-        state.flowGraph.copy(cells)
-      }
-      return false
-    })
-    state.flowGraph.bindKey(['meta+x', 'ctrl+x'], () => {
-      const cells = state.flowGraph.getSelectedCells()
-      if (cells.length) {
-        state.flowGraph.cut(cells)
-      }
-      return false
-    })
-    state.flowGraph.bindKey(['meta+v', 'ctrl+v'], () => {
-      if (!state.flowGraph.isClipboardEmpty()) {
-        const cells = state.flowGraph.paste({ offset: 32 })
-        state.flowGraph.cleanSelection()
-        state.flowGraph.select(cells)
-      }
-      return false
-    })
-
-    // undo redo
-    state.flowGraph.bindKey(['meta+z', 'ctrl+z'], () => {
-      if (state.flowGraph.canUndo()) {
-        state.flowGraph.undo()
-      }
-      return false
-    })
-    state.flowGraph.bindKey(['meta+shift+z', 'ctrl+shift+z'], () => {
-      if (state.flowGraph.canRedo()) {
-        state.flowGraph.redo()
-      }
-      return false
-    })
-
-    // select all
-    state.flowGraph.bindKey(['meta+a', 'ctrl+a'], () => {
-      const nodes = state.flowGraph.getNodes()
-      if (nodes) {
-        state.flowGraph.select(nodes)
-      }
-    })
-
-    // delete
-    state.flowGraph.bindKey('backspace', () => {
-      const cells = state.flowGraph.getSelectedCells()
-      if (cells.length) {
-        state.flowGraph.removeCells(cells)
-      }
-    })
-
-    // zoom
-    state.flowGraph.bindKey(['ctrl+1', 'meta+1'], () => {
-      const zoom = state.flowGraph.zoom()
-      if (zoom < 1.5) {
-        state.flowGraph.zoom(0.1)
-      }
-    })
-    state.flowGraph.bindKey(['ctrl+2', 'meta+2'], () => {
-      const zoom = state.flowGraph.zoom()
-      if (zoom > 0.5) {
-        state.flowGraph.zoom(-0.1)
-      }
-    })
+    //  注册事件
+    registerEvents(state.flowGraph)
 
     registerNode()
-
-    state.flowDnd = new Dnd({
-      target: state.flowGraph,
-      scaled: false,
-      animation: false, // 禁用动画
-      decorator: null, // 禁用默认装饰器
-      getDragNode: (node) => {
-        // 这里返回一个新的节点作为拖拽节点
-        /*
-              return state.flowGraph.createNode({
-                  width: 100,
-                  height: 100,
-                  shape: 'rect',
-                  attrs: {
-                      body: {
-                          fill: '#ccc',
-                          opacity: 1
-                      },
-                  },
-              })
-              */
-        return node.clone({ keepId: true }).attr({ body: { opacity: 1 } })
-      }, // 克隆拖拽节点
-      getDropNode: (node) => {
-        console.log(`getDropNodeoutput->node`, node)
-        console.log(`toJSON->node`, node.toJSON())
-        const nodebuilder = ELBuilder.createELNode(node.type)
-        console.log(`nodebuilder->nodebuilder`, nodebuilder)
-        return state.flowGraph.createNode(node.toJSON())
-        return nodebuilder
-      }, // 创建放置节点
-    })
 
     console.log(`output->flowJSON`, flowJSON)
     state.flowGraph.fromJSON(flowJSON)
@@ -436,13 +125,6 @@
       label: newNodeData.label,
       data: newNodeData,
     })
-  }
-
-  // 控制连接桩显示/隐藏
-  const showPorts = (ports, show) => {
-    for (let i = 0, len = ports.length; i < len; i += 1) {
-      ports[i].style.visibility = show ? 'visible' : 'hidden'
-    }
   }
 
   /*
@@ -521,9 +203,10 @@
     const { generateExpression } = useLiteflowExpression(state.flowGraph)
     state.exper = generateExpression()
 
-    console.log(`output->elper`, state.exper)
-
-    console.log(`output->state.flowGraph`, state.flowGraph)
+    const nodebuilder = ELBuilder.build(state.exper)
+    console.log(`nodebuilder->nodebuilder`, nodebuilder)
+    console.log(`nodebuilder->nodebuilder`, nodebuilder.toJSON())
+    // return state.flowGraph.createNode(node.toJSON())
   }
 
   const exportGraph = () => {
@@ -550,9 +233,7 @@
   }
 
   onMounted(() => {
-    nextTick(function () {
-      createFlowGraph()
-    })
+    createFlowGraph()
     initializer()
   })
 

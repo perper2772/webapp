@@ -16,6 +16,8 @@ export const flowOptions = (container: HTMLDivElement) => {
       minScale: 0.5,
       maxScale: 3,
     },
+
+    interacting: {},
     grid: {
       visible: true,
       type: 'mesh',
@@ -55,14 +57,32 @@ export const flowOptions = (container: HTMLDivElement) => {
           },
         })
       },
-      validateMagnet: ({ cell, magnet }) => {
-        console.log(`cellcellcell`, cell)
+      validateMagnet({ cell, magnet }) {
+        console.log(`thisthisthis`, cell)
+        console.log(`thisthisthis`, magnet)
+        console.log(`getNodes->getNodes`, this.getIncomingEdges(cell))
+        // getOutgoingEdges
         console.log(`magnet->magnet`, magnet)
         return true
       },
-      validateConnection(args) {
-        console.log('validateConnection', args)
-        // return !!targetMagnet
+      validateConnection({
+        edge,
+        edgeView,
+        sourceView,
+        targetView,
+        sourcePort,
+        targetPort,
+        sourceMagnet,
+        targetMagnet,
+        sourceCell,
+        targetCell,
+        type,
+      }) {
+        console.log('type', type, 'validateConnection', sourceView, targetView)
+
+        // 不能自己连自己
+        if (sourceView.cell.id === targetView.cell.id) return false
+        return !!targetMagnet
       },
     },
     highlighting: {

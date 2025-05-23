@@ -1,3 +1,8 @@
+/***
+ *
+ *
+ * */
+
 export const safeParse = (json: string): Record<string, any> => {
   try {
     return JSON.parse(json)

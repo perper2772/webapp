@@ -52,6 +52,7 @@
     border-radius: 8px;
     box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
     z-index: 10;
+    user-select: none;
   }
   .node-item {
     padding: 6px 12px;
@@ -59,6 +60,7 @@
     margin: 4px 0;
     border-bottom: 1px solid #f5f5f5;
     cursor: pointer;
+    user-select: none;
 
     &:hover {
       background: #f5f5f5;

@@ -102,6 +102,7 @@ export function useLiteflowExpression(graph: Graph) {
   }
 
   const astJSON = () => {
+    const originNodes = graph.getNodes()
     const nodes = graph.getNodes()
     const edges = graph.getEdges()
     const graphJson = graph.toJSON()
@@ -184,33 +185,50 @@ export function useLiteflowExpression(graph: Graph) {
       return thenChain
     }
 
-    const obj = []
+    const listArr: any[] = []
     while (edges.length > 0) {
       const chains = generateChain(0)
-      obj.push(chains)
+      listArr.push(chains)
     }
 
-    const recursiveNodeMap = (node: any, parent: any) => {
-      if (node.children) {
-        node.children.forEach((child: any) => {
-          recursiveNodeMap(child, node)
-        })
-      }
+    const recursiveNodeMap = (list: any = [], parent?: any) => {
+      list.map((child: any) => {
+        const children = []
+        if (child.children) {
+          child.children.map((cld: any) => {
+            const index = nodes.findIndex((node) => node.id === cld)
+            if (index !== -1) {
+              const node = nodes[index].toJSON()
+              children.push(node)
+              nodes.splice(index, 1)
+            }
+          })
+        }
+
+        if (child.id) {
+          const childrenNodesIndex = listArr.findIndex((node) => node.parent === child.id)
+          if (childrenNodesIndex !== -1) {
+            const nodes = listArr[childrenNodesIndex]
+            children.push(nodes)
+            listArr.splice(childrenNodesIndex, 1)
+          }
+        }
+
+        if (children.length > 0) {
+          child.children = children
+        }
+
+        recursiveNodeMap(child.children, child)
+      })
     }
-    console.log(`output->edges`, edges)
-    console.log(`output->nodes`, nodes)
-    console.log(`obj->obj`, obj)
+
+    recursiveNodeMap(listArr)
+
+    return listArr
   }
 
   const generateExpression = () => {
-    console.log(`output->astJSON`, astJSON())
-    // console.log(`output->nodes`, nodes)
-    // console.log(`output->graphJson`, graphJson)
-    // const treedata = convertX6ToLiteFlow(graphJson)
-    // console.log(`output->convertX6ToLiteFlow`, treedata)
-    // const nodebuilder = ELBuilder.build(treedata)
-    // console.log(`output->nodebuilder`, nodebuilder.toEL())
-    // graphJson.cells.forEach((cell) => {})
+    return astJSON()
   }
 
   const generateExpression1 = () => {
