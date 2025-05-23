@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-23 15:09:33
+ * @LastEditTime: 2025-05-23 16:59:24
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -20,7 +20,6 @@ import { debounceFn, excludeAttrFn } from '../../utils/index'
 import { EventType, EditType } from '../../dataset/enum/EventType'
 import { ElementType } from '../../dataset/enum/ElementType'
 import { WRAP, CONTROL_TYPE, CONTROL_SYMBOL } from '../../dataset/constant/Common'
-import { Delete } from '@element-plus/icons-vue/dist/types'
 
 export class Cursor {
   private editor: Editor
@@ -353,6 +352,39 @@ export class Cursor {
           //选项勾选
           this.editor.setPageNo(dataSetCurrent?.renderCoordinate?.startPage - 1)
           this.editor.getEditData().selectEdit(cursorData.currentElement!, cursorData)
+        }
+
+        // 如果是动态渲染的表格，存放触发当前行的数据
+        if (!!cursorData.tableConfigAttr && !!cursorData.tableConfigAttr?.code && !!cursorData.tableId) {
+          let elementList: IElement[] = this.elementList[zone]!.elementList!,
+            curTableElemnt: any = elementList.filter((item: IElement) => item.id == cursorData.tableId),
+            curTrElement: any = curTableElemnt[0]?.trArr[cursorData.rowIndex!],
+            columns: string = cursorData.tableConfigAttr.columns,
+            initialData: any =
+              Number(cursorData.temlIndex!) >= 0
+                ? this.editor.getInitialData()[cursorData.temlIndex!]
+                : this.editor.getInitialData(),
+            startLoadingRowIndex: number = cursorData.tableConfigAttr.tableStartLoadingRowIndex - 1,
+            curTrJson: any = JSON.parse(
+              JSON.stringify(
+                initialData.json[cursorData.tableConfigAttr?.code][Number(cursorData?.rowIndex!) - startLoadingRowIndex]
+              )
+            )
+
+          for (let colI: number = 0; colI < curTrElement.length; colI++) {
+            if (!!columns[colI] && curTrJson.hasOwnProperty(columns[colI])) {
+              let tdElement = curTrElement[colI].elementList,
+                tdValue: string = ''
+              for (let j: number = 0; j < tdElement.length; j++) {
+                let obj: IElement = tdElement[j]
+                if (!!obj && !!obj.value && !(j + 1 == tdElement.length && obj.value == WRAP)) {
+                  tdValue += obj.value
+                }
+              }
+              curTrJson[columns[colI]] = tdValue
+            }
+          }
+          cursorData.tableConfigAttr.curTrJson = curTrJson
         }
       }
 
