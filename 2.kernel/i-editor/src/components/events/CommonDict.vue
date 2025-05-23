@@ -32,8 +32,9 @@
         v-model:page-size="pageSize"
         :page-sizes="pageSizes"
         background
-        :layout="layout"
+        layout="total, prev, pager, next, jumper"
         :total="total"
+        :pager-count="5"
         @size-change="handleSizeChange"
         @current-change="handleCurrentChange"
       />
@@ -60,7 +61,7 @@
   const tableLoading = ref<boolean>(false) // 表格加载状态
 
   // 分页 hook 初始化
-  const { pageNum, pageSize, total, layout, pageSizes, handleSizeChange, handleCurrentChange }: any = usePagin(getData)
+  const { pageNum, pageSize, total, pageSizes, handleSizeChange, handleCurrentChange }: any = usePagin(getData)
 
   // 搜索表单数据
   const formData = reactive({
