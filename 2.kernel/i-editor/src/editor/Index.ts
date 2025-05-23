@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-23 11:55:45
+ * @LastEditTime: 2025-05-23 16:18:00
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -39,9 +39,10 @@ const setJsonTable = (element: IElement, tmplJson: any): IElement => {
 
   // 根据数据动态加载表格
   for (let obj of tableJsonData) {
-    let curTr: any = []
+    let curTr: any = [],
+      curTrElement: any = JSON.parse(JSON.stringify(trElementList))
     for (let t: number = 0; t < colLen; t++) {
-      let curTd: any = !!trElementList[t] ? trElementList[t] : { elementList: [] },
+      let curTd: any = !!curTrElement[t] ? curTrElement[t] : { elementList: [] },
         newElment: IElement = {},
         firstControlType: number = curTd.elementList[0].controlType
 
