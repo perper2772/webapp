@@ -6,7 +6,7 @@
       </el-form-item>
       <el-form-item>
         <el-button type="primary" @click="getData">查询</el-button>
-        <el-button @click="props.confirm?.('')">清除</el-button>
+        <el-button @click="props.confirm?.({ name: '', code: '' })">清除</el-button>
       </el-form-item>
     </el-form>
     <el-table
