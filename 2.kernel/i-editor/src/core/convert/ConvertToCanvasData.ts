@@ -2,9 +2,9 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-22 10:08:43
- * @FilePath: \webapp\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
+ * @LastEditors: actor
+ * @LastEditTime: 2025-05-26 11:08:34
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
 import Editor from '../Editor'
@@ -257,7 +257,6 @@ export class ConvertToCanvasData {
     } else {
       initialData.json = jsonList[0]
     }
-    console.log('333333333', initialData)
   }
   /**
    * 返回保存给后端所有的数据
