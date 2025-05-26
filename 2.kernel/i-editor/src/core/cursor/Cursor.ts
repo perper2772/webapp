@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-23 16:59:24
+ * @LastEditTime: 2025-05-26 09:57:24
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -364,12 +364,15 @@ export class Cursor {
               Number(cursorData.temlIndex!) >= 0
                 ? this.editor.getInitialData()[cursorData.temlIndex!]
                 : this.editor.getInitialData(),
-            startLoadingRowIndex: number = cursorData.tableConfigAttr.tableStartLoadingRowIndex - 1,
-            curTrJson: any = JSON.parse(
-              JSON.stringify(
-                initialData.json[cursorData.tableConfigAttr?.code][Number(cursorData?.rowIndex!) - startLoadingRowIndex]
-              )
+            startLoadingRowIndex: number = cursorData.tableConfigAttr.tableStartLoadingRowIndex - 1
+
+          if (Number(cursorData?.rowIndex!) - startLoadingRowIndex < 0) return
+
+          let curTrJson: any = JSON.parse(
+            JSON.stringify(
+              initialData.json[cursorData.tableConfigAttr?.code][Number(cursorData?.rowIndex!) - startLoadingRowIndex]
             )
+          )
 
           for (let colI: number = 0; colI < curTrElement.length; colI++) {
             if (!!columns[colI] && curTrJson.hasOwnProperty(columns[colI])) {

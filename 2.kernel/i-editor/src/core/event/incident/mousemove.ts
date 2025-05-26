@@ -22,8 +22,6 @@ export function mousemove(evt: MouseEvent, host: CanvasEvent) {
     colsIndex: number = host.getSelectTableLine().colsIndex
 
   if (host.getMouseDownState() && (rowsIndex >= 0 || colsIndex >= 0)) {
-    console.log(33333333333)
-
     // ------ 表格列宽，行高拖动
     editor.setPageNo(page - 1)
     host.getEditor().getEditData().tableLineDeal(loc, host.getSelectTableLine(), false)
