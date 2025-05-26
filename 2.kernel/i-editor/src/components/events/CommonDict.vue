@@ -75,11 +75,11 @@
   ]
 
   // 事件类型与字典类型映射表
-  const dictType: Record<string, string> = {
-    personnel: 'employment',
-    dept: 'department',
-    diagnosis: 'diagnosis',
-    operation: 'surgery',
+  const dictType: Record<string, { type: string; nameKey: string; codeKey: string }> = {
+    personnel: { type: 'employment', nameKey: 'name', codeKey: 'code' },
+    dept: { type: 'department', nameKey: 'name', codeKey: 'code' },
+    diagnosis: { type: 'diagnosis', nameKey: 'value', codeKey: 'key' },
+    operation: { type: 'surgery', nameKey: 'name', codeKey: 'code' },
   }
 
   //获取表格数据
@@ -87,7 +87,7 @@
     tableLoading.value = true
     getComKeyValue({
       ...formData,
-      type: dictType[props.eventAttr], // 根据 eventAttr 获取字典类型
+      type: dictType[props.eventAttr].type, // 根据 eventAttr 获取字典类型
       pageNum: pageNum.value,
       pageSize: pageSize.value,
     })
@@ -105,7 +105,7 @@
 
   //处理表格双击事件并回调
   const rowDblclick = (row: any) => {
-    props.confirm?.({ name: row.name, code: row.code })
+    props.confirm?.({ name: row[dictType[props.eventAttr].nameKey], code: row[dictType[props.eventAttr].codeKey] })
   }
 
   // 初始化加载数据
