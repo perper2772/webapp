@@ -153,6 +153,58 @@ const registerEvents = (flowGraph: Graph): void => {
     }
   });
   */
+  /*
+    //使用 graph.startBatch() 和 graph.stopBatch() 减少频繁更新导致的性能损耗
+    let timer;
+    state.flowGraph.on('node:moved', ({ node }) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        updateConnectedEdges(state.flowGraph,node);
+      }, 100); // 防抖 100ms
+    });
+  */
+  /*
+  const findIntersectsEdge = (graph, node) => {
+    const edges = graph.getEdges();
+    const bbox = node.getBBox();
+    // 提取节点的四条边界线
+    const lines = [
+      bbox.leftLine,    // 左边界线
+      bbox.rightLine,   // 右边界线
+      bbox.topLine,     // 上边界线
+      bbox.bottomLine   // 下边界线
+    ];
+    let intersectedEdge = null;
+
+    edges.forEach((edge) => {
+      const view = graph.findViewByCell(edge); // 获取边的视图
+      if (view && view.path) {
+        // 遍历节点的四条边，检测与当前边是否相交
+        lines.forEach((line) => {
+          if (view.path.intersectsWithLine(line)) {
+            intersectedEdge = edge; // 记录相交的边
+          }
+        });
+      }
+    });
+
+    return intersectedEdge; // 返回第一个相交的边（或 null）
+  };
+  // 更新所有关联边的核心方法
+  const updateConnectedEdges = (graph,node) => {
+    const edges = graph.getConnectedEdges(node);
+    graph.startBatch();
+    edges.forEach(edge => {
+      const sourcePort = edge.getSourcePort();
+      const targetPort = edge.getTargetPort();
+      // 重新绑定源和目标（强制路径更新）
+      edge.setSource({ cell: node.id, port: sourcePort });
+      edge.setTarget({ cell: edge.getTargetCell().id, port: targetPort });
+      edge.update(); // 触发路径重绘
+    });
+    graph.stopBatch();
+  };
+  */
 }
 
 export default registerEvents

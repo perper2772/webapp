@@ -58,6 +58,7 @@ export default class WhenOperator extends ELNode {
    */
   public static create(parent?: ELNode, type?: NodeTypeEnum): ELNode {
     const newNode = new WhenOperator(parent)
+    console.log(`parent->`, parent)
     newNode.appendChild(NodeOperator.create(newNode, type))
     return newNode
   }

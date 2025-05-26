@@ -66,24 +66,6 @@ export default abstract class ELNode {
   public appendChild(newNode: ELNode, index?: number | ELNode): boolean {
     newNode.parent = this
     if (this.children) {
-      // 尝试在父节点中添加新节点
-      if (typeof index === 'number') {
-        // 1. 如果有索引
-        this.children.splice(index, 0, newNode)
-        return true
-      }
-      if (index) {
-        // 2. 如果有目标节点
-        const _index = this.children.indexOf(index)
-        if (_index !== -1) {
-          this.children.splice(_index + 1, 0, newNode)
-          return true
-        }
-        if (this.condition === index) {
-          // 3. 如果是在condition之后追加
-          return this.appendChild(newNode, 0)
-        }
-      }
       // 4. 否则直接插入
       this.children.push(newNode)
       return true
