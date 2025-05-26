@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-26 11:08:34
+ * @LastEditTime: 2025-05-26 18:23:50
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -12,7 +12,7 @@ import { IElement, IElementList } from '../../interface/IElementList'
 import { objectsEqualExcept } from '../../utils/objectsEqualExcept'
 import { generateRandomString } from '../../utils/generateMixed'
 import { excludeAttrFn } from '../../utils/index'
-import { CONTROL_SYMBOL } from '../../dataset/constant/Common'
+import { CONTROL_SYMBOL, CONTROL_TYPE } from '../../dataset/constant/Common'
 import { ElementType } from '../../dataset/enum/ElementType'
 
 export class ConvertToCanvasData {
@@ -108,41 +108,166 @@ export class ConvertToCanvasData {
     return newElementList
   }
 
+  public isControlTypeValue(value: string) {
+    return (
+      value == CONTROL_SYMBOL.CONTROL_TYPE_1[0] ||
+      value == CONTROL_SYMBOL.CONTROL_TYPE_1[1] ||
+      value == CONTROL_SYMBOL.CONTROL_TYPE_2[0] ||
+      value == CONTROL_SYMBOL.CONTROL_TYPE_2[1]
+    )
+  }
+
   /**
    * 把canvau画图的数据属性相同的字符放到一起，便于保存，节约内存
    */
+  // public toConvertSaveData(payload: any): IElement[]{
+  //   let {elementList, convertNewElementList = []}=payload,
+  //     selectValue: string[] = []
+
+  //   // 循环处理过来的字符
+  //   for (let obj of elementList) {
+  //     if(obj.type === ElementType.TABLE){
+  //       for (let tr of obj.trArr) {
+  //         for (let td of tr) {
+  //           this.toConvertSaveData({elementList: td.elementList, convertNewElementList})
+  //         }
+  //       }
+  //     }else{
+  //       // 将obj对象的属性复制到newObj
+  //       let newObj = { ...obj }
+
+  //       // 删除newObj对象中的不需要的属性
+  //       delete newObj.metrics
+  //       delete newObj.style
+  //       delete newObj.id
+  //       delete newObj.diffMinWidth
+
+  //       // 把比较相同的放在一起
+  //       if (!convertNewElementList.length) {
+  //         convertNewElementList.push(newObj)
+  //         selectValue=[]
+  //       } else {
+  //         let curObj: any = convertNewElementList[convertNewElementList.length - 1],
+  //           excludeKey: string[] = ['value'],
+  //           isChecKbox: boolean = !!newObj.type && (newObj.type == ElementType.CHECKBOX || newObj.type == ElementType.RADIO)
+
+  //         if(isChecKbox){
+  //           excludeKey.push(...['width', 'height','selectGroupId','isSelect','isSelectIcon','selectValue'])
+  //         }
+
+  //         // 比较是不是同一个元素或控件
+  //         let isTrue: boolean = objectsEqualExcept(curObj, newObj, excludeKey)
+
+  //         if(isTrue && isChecKbox){
+  //           // 处理单选框和复选框
+  //           let newObjValue: boolean = this.isControlTypeValue(newObj.value)
+  //           if(newObj.isSelect && !newObj.isSelectIcon){
+  //             if(!!selectValue.length){
+  //               selectValue[selectValue.length-1] += newObj.value
+  //             }else{
+  //               selectValue.push(newObj.value)
+  //             }
+  //           }
+  //           if(!!newObj.isSelectIcon && (selectValue[selectValue.length-1] == undefined || selectValue[selectValue.length-1] !='')){
+  //             selectValue.push('')
+  //           }
+  //           if(newObjValue && selectValue.length >=1 && !selectValue[selectValue.length-1]){
+  //             selectValue.pop()
+  //           }
+  //           curObj.value = ''
+  //           curObj.selectValue = JSON.stringify(selectValue)
+  //         }else if (isTrue && !!newObj.value) {
+  //           // 处理连续相同的元素
+  //           let newObjValue: boolean = this.isControlTypeValue(newObj.value)
+  //           if(this.isControlTypeValue(curObj.value)){
+  //             curObj.value = ''
+  //           }
+  //           curObj.value += !!newObjValue ? '' : newObj.value
+  //         } else {
+  //           convertNewElementList.push(newObj)
+  //           selectValue=[]
+  //         }
+  //       }
+  //     }
+  //   }
+
+  //   return convertNewElementList
+  // }
   public toSaveData() {
     let elementList: IElementList = this.editor.getElementList(),
       cloneElementList: IElementList = JSON.parse(JSON.stringify(elementList)),
       initialData: any = this.editor.getInitialData(),
       isMultTmpl = typeof initialData === 'object' && Array.isArray(initialData),
+      convertNewElementList: IElement[] = [],
       newElementList: any = {
         header: [],
         body: [],
         footer: [],
-      }
+      },
+      selectValue: string[] = []
 
     for (let key in cloneElementList) {
       if (!cloneElementList[key].elementList || !cloneElementList[key].elementList.length) return
-
+      console.log(111111111111, cloneElementList[key].elementList)
+      // newElementList[key] = this.toConvertSaveData({elementList: cloneElementList[key].elementList, convertNewElementList})
       // 循环处理过来的字符
       for (let obj of cloneElementList[key].elementList) {
-        let newObj = { ...obj } // 将obj对象的属性复制到newObj
+        // 将obj对象的属性复制到newObj
+        let newObj = { ...obj }
+
         // 删除newObj对象中的不需要的属性
         delete newObj.metrics
         delete newObj.style
         delete newObj.id
+        delete newObj.diffMinWidth
 
         // 把比较相同的放在一起
         if (!newElementList[key].length) {
           newElementList[key].push(newObj)
+          selectValue = []
         } else {
           let curObj: any = newElementList[key][newElementList[key].length - 1],
-            isTrue: boolean = objectsEqualExcept(curObj, newObj, ['value'])
-          if (isTrue && !!newObj.value) {
-            curObj.value += newObj.value
+            excludeKey: string[] = ['value'],
+            isChecKbox: boolean = !!newObj.type && (newObj.type == ElementType.CHECKBOX || newObj.type == ElementType.RADIO)
+
+          if (isChecKbox) {
+            excludeKey.push(...['width', 'height', 'selectGroupId', 'isSelect', 'isSelectIcon', 'selectValue'])
+          }
+
+          // 比较是不是同一个元素或控件
+          let isTrue: boolean = objectsEqualExcept(curObj, newObj, excludeKey)
+
+          if (isTrue && isChecKbox) {
+            // 处理单选框和复选框
+            let newObjValue: boolean = this.isControlTypeValue(newObj.value)
+            if (newObj.isSelect && !newObj.isSelectIcon) {
+              if (!!selectValue.length) {
+                selectValue[selectValue.length - 1] += newObj.value
+              } else {
+                selectValue.push(newObj.value)
+              }
+            }
+            if (
+              !!newObj.isSelectIcon &&
+              (selectValue[selectValue.length - 1] == undefined || selectValue[selectValue.length - 1] != '')
+            ) {
+              selectValue.push('')
+            }
+            if (newObjValue && selectValue.length >= 1 && !selectValue[selectValue.length - 1]) {
+              selectValue.pop()
+            }
+            curObj.value = ''
+            curObj.selectValue = JSON.stringify(selectValue)
+          } else if (isTrue && !!newObj.value) {
+            // 处理连续相同的元素
+            let newObjValue: boolean = this.isControlTypeValue(newObj.value)
+            if (this.isControlTypeValue(curObj.value)) {
+              curObj.value = ''
+            }
+            curObj.value += !!newObjValue ? '' : newObj.value
           } else {
             newElementList[key].push(newObj)
+            selectValue = []
           }
         }
       }
