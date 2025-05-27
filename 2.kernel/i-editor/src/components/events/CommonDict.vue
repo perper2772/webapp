@@ -79,7 +79,7 @@
     personnel: { type: 'employment', nameKey: 'name', codeKey: 'code' },
     dept: { type: 'department', nameKey: 'name', codeKey: 'code' },
     diagnosis: { type: 'diagnosis', nameKey: 'value', codeKey: 'key' },
-    operation: { type: 'surgery', nameKey: 'name', codeKey: 'code' },
+    operation: { type: 'surgery', nameKey: 'value', codeKey: 'key' },
   }
 
   //获取表格数据
