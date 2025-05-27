@@ -1,8 +1,8 @@
 /*
  * @Date: 2024-12-18 10:50:50
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-07 10:11:08
- * @FilePath: \webapp\2.kernel\i-editor\src\core\event\incident\mousemove.ts
+ * @LastEditTime: 2025-04-29 18:09:25
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\event\incident\mousemove.ts
  * @Description: 处理鼠标移动事件
  */
 import { EditorZone } from '../../../dataset/enum/Editor'
@@ -48,17 +48,21 @@ export function mousemove(evt: MouseEvent, host: CanvasEvent) {
 
     // ------ 鼠标移动判断在那个区域上，不可操作的区域并加提示
     let container: HTMLElement = editor.getContainerParentNode(),
-      { pageGap } = editor.size.getScaleEditorOption(),
+      { pageGap, scale } = editor.size.getScaleEditorOption(),
       pagerHeight: number = editor.size.getHeight(),
       { minTopBottomMargin, headerHeight, bodyHeight } = editor.getPosition().startPosition(),
       editorZone: string = editor.getEditorZone(),
       spanInfo: HTMLSpanElement | null = container.querySelector('.editor-handle-info'),
       spanInfoStyle: CSSStyleDeclaration = (spanInfo as HTMLSpanElement).style,
       zone: string = ''
+
     // 判断双击的是哪一个区域，并把当前操作区域设置为当前双击的区域
-    if (loc.y <= minTopBottomMargin + headerHeight && loc.y >= 0) {
+    if (loc.y <= (minTopBottomMargin + headerHeight) * scale! && loc.y >= 0) {
       zone = EditorZone.HEADER
-    } else if (loc.y <= minTopBottomMargin + headerHeight + bodyHeight && loc.y > minTopBottomMargin + headerHeight) {
+    } else if (
+      loc.y <= (minTopBottomMargin + headerHeight + bodyHeight) * scale! &&
+      loc.y > (minTopBottomMargin + headerHeight) * scale!
+    ) {
       zone = EditorZone.BODY
     } else {
       zone = EditorZone.FOOTER
@@ -71,7 +75,7 @@ export function mousemove(evt: MouseEvent, host: CanvasEvent) {
       spanInfoStyle.position = 'absolute'
       spanInfoStyle.display = 'flex'
       spanInfoStyle.left = loc.x + 'px'
-      spanInfoStyle.top = (pagerHeight + pageGap) * (page - 1) + loc.y + 'px'
+      spanInfoStyle.top = (pagerHeight + pageGap) * scale! * (page - 1) + loc.y + 'px'
     } else {
       ;(spanInfo as HTMLSpanElement).style.display = 'none'
       // ; (evt.target as HTMLCanvasElement).style.cursor = 'text'

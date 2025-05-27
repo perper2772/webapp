@@ -1,9 +1,9 @@
 @font-face {
   font-family: "iconfont-edit"; /* Project id 4791449 */
-  src: url('iconfont.woff2?t=1735538353689') format('woff2'),
-       url('iconfont.woff?t=1735538353689') format('woff'),
-       url('iconfont.ttf?t=1735538353689') format('truetype'),
-       url('iconfont.svg?t=1735538353689#iconfont') format('svg');
+  src: url('iconfont.woff2?t=1745575743020') format('woff2'),
+       url('iconfont.woff?t=1745575743020') format('woff'),
+       url('iconfont.ttf?t=1745575743020') format('truetype'),
+       url('iconfont.svg?t=1745575743020#iconfont-edit') format('svg');
 }
 
 .iconfont-edit {
@@ -12,6 +12,18 @@
   font-style: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-edit-tableInsideBorder:before {
+  content: "\e7ae";
+}
+
+.icon-edit-tableNoBorder:before {
+  content: "\e7ad";
+}
+
+.icon-edit-tableOutsideBorder:before {
+  content: "\e7ac";
 }
 
 .icon-edit-table:before {
@@ -306,10 +318,6 @@
   content: "\e733";
 }
 
-.icon-edit-tableOutsideBorder:before {
-  content: "\e734";
-}
-
 .icon-edit-indentFirst:before {
   content: "\e735";
 }
@@ -400,10 +408,6 @@
 
 .icon-edit-tableBottomBorder:before {
   content: "\e74c";
-}
-
-.icon-edit-tableNoBorder:before {
-  content: "\e74f";
 }
 
 .icon-edit-fontColor:before {

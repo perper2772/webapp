@@ -58,6 +58,8 @@
       <view-resolver v-else v-model="route.meta.view" :key="route.name"></view-resolver>
     </template>
   </router-view>
+  <!-- 引入右下角消息提示框 -->
+  <NotificationQueue />
 </template>
 
 <script setup lang="ts">
@@ -72,7 +74,7 @@
   import ViewResolver from '../display/view-resolver.vue'
   import { initApp } from './index.ts'
   import Header from './header/header.vue'
-
+  import { NotificationQueue, useWebSocketStore } from '@e-hit/internal--i-messsage'
   //const route=useRoute();
   const AppStore = useAppStore()
   const ViewStore = useViewStore()
@@ -182,9 +184,12 @@
     initApp()
   }
 
+  const wsStore = useWebSocketStore()
   onMounted(() => {
     //初始化全局配置
     Initializer()
+    // 初始化websocket
+    wsStore.connect()
   })
 
   import microApp from '@micro-zoe/micro-app'

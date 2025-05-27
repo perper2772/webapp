@@ -17,17 +17,24 @@
             <el-option v-for="item in messageTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
-        <el-form-item label="业务类型" prop="businessType">
-          <el-select v-model="state.formData.businessType" filterable clearable placeholder="请选择业务类型" @change="onQuery">
-            <el-option v-for="item in businessTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
-          </el-select>
-        </el-form-item>
-        <el-form-item label="应用类型">
+        <el-form-item label="应用类型" prop="applyType">
           <el-select v-model="state.formData.applyType" filterable clearable placeholder="请选择应用类型" @change="onQuery">
             <el-option v-for="item in applyTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
-        <el-form-item label="状态">
+        <!-- his业务 -->
+        <el-form-item label="业务类型" prop="businessType" v-if="state.formData.applyType === 'HIS'">
+          <el-select v-model="state.formData.businessType" filterable clearable placeholder="请选择业务类型" @change="onQuery">
+            <el-option v-for="item in businessHISTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
+          </el-select>
+        </el-form-item>
+        <!-- 电子病历 -->
+        <el-form-item label="业务类型" prop="businessType" v-if="state.formData.applyType === 'EMR'">
+          <el-select v-model="state.formData.businessType" filterable clearable placeholder="请选择业务类型" @change="onQuery">
+            <el-option v-for="item in businessEMRTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="状态" prop="status">
           <el-select v-model="state.formData.status" filterable clearable placeholder="请选择状态" @change="onQuery">
             <el-option v-for="item in EffectiveState" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
@@ -49,24 +56,27 @@
             {{ getEnumName(messageTypeOptions, scope.row.messageType) }}
           </template>
         </el-table-column>
-        <el-table-column label="业务类型" prop="businessType">
-          <template v-slot="scope">
-            {{ getEnumName(businessTypeOptions, scope.row.businessType) }}
-          </template>
-        </el-table-column>
         <el-table-column label="应用类型" prop="applyType">
           <template v-slot="scope">
             {{ getEnumName(applyTypeOptions, scope.row.applyType) }}
           </template>
         </el-table-column>
-        <el-table-column label="模板标题" prop="messageTitle" />
-        <el-table-column label="模板内容" prop="messageTemplateContent" />
-        <el-table-column label="状态" prop="status">
+        <el-table-column label="业务类型" prop="businessType">
           <template v-slot="scope">
-            {{ getEnumName(EffectiveState, scope.row.status) }}
+            <span v-if="scope.row.applyType === 'HIS'"> {{ getEnumName(businessHISTypeOptions, scope.row.businessType) }}</span>
+            <span v-if="scope.row.applyType === 'EMR'"> {{ getEnumName(businessEMRTypeOptions, scope.row.businessType) }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="跳转地址" prop="linkAddress" />
+        <el-table-column label="模板标题" prop="messageTitle" show-overflow-tooltip />
+        <el-table-column label="模板内容" prop="messageTemplateContent" show-overflow-tooltip />
+        <el-table-column label="状态" prop="status">
+          <template v-slot="scope">
+            <el-tag :type="scope.row.status == 1 ? 'success' : 'info'">{{
+              getEnumName(EffectiveState, scope.row.status)
+            }}</el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column label="跳转地址" prop="linkAddress" width="200" show-overflow-tooltip />
         <el-table-column label="链接类型" prop="linkType">
           <template v-slot="scope">
             {{ getEnumName(linkTypeOptions, scope.row.linkType) }}
@@ -74,7 +84,9 @@
         </el-table-column>
         <el-table-column label="提示显示" prop="tipShow">
           <template v-slot="scope">
-            {{ getEnumName(EffectiveState, scope.row.tipShow) }}
+            <el-tag :type="scope.row.tipShow == 1 ? 'success' : 'info'">{{
+              getEnumName(EffectiveState, scope.row.tipShow)
+            }}</el-tag>
           </template>
         </el-table-column>
         <el-table-column label="提示时间" prop="tipTime" />
@@ -115,7 +127,8 @@
   import { findInnerMessageTemplatePage, removeInnerMessageTemplate } from '../../api/inManage'
   import {
     messageTypeOptions,
-    businessTypeOptions,
+    businessHISTypeOptions,
+    businessEMRTypeOptions,
     applyTypeOptions,
     EffectiveState,
     linkTypeOptions,
@@ -174,7 +187,7 @@
         let data = res.data
         if (data) {
           ElMessage({ message: `删除成功`, type: 'success' })
-          onRest()
+          onQuery()
         }
       })
     })

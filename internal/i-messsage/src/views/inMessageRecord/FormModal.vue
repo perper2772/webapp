@@ -27,7 +27,8 @@
           <span>{{ getEnumName(messageTypeOptions, form.messageType) }}</span>
         </el-form-item>
         <el-form-item label="业务类型:">
-          <span> {{ getEnumName(businessTypeOptions, form.businessType) }}</span>
+          <span v-if="form.applyType === 'HIS'"> {{ getEnumName(businessHISTypeOptions, form.businessType) }}</span>
+          <span v-if="form.applyType === 'EMR'"> {{ getEnumName(businessEMRTypeOptions, form.businessType) }}</span>
         </el-form-item>
         <el-form-item label="应用类型:">
           <span> {{ getEnumName(applyTypeOptions, form.applyType) }}</span>
@@ -68,7 +69,8 @@
   import { deepAssignObj } from '@e-hit/shared--utils'
   import {
     messageTypeOptions,
-    businessTypeOptions,
+    businessHISTypeOptions,
+    businessEMRTypeOptions,
     applyTypeOptions,
     EffectiveState,
     linkTypeOptions,

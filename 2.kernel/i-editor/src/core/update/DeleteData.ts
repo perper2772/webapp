@@ -2,9 +2,9 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-07 14:51:49
- * @FilePath: \webapp\2.kernel\i-editor\src\core\update\DeleteData.ts
+ * @LastEditors: actor
+ * @LastEditTime: 2025-05-15 15:02:46
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\DeleteData.ts
  * @Description: 删除旧的元素
  */
 import Editor from '../Editor'
@@ -26,13 +26,14 @@ export class DeleteData {
   /**
    * 删除查找要删除的元素
    */
-  public deleteElementArr(deleteEl: IElement | undefined, evtType: string, elementListData?: IElement[]) {
+  public deleteElementArr(deleteEl?: IElement | undefined, evtType?: string, elementListData?: IElement[]) {
     let editor: Editor = this.editor,
       editorZone: string = editor.getEditorZone(),
       elementList: IElementList = editor.getElementList(),
       elementArr: IElement[] =
         !!elementListData && elementListData.length > 0 ? elementListData : elementList[editorZone].elementList!,
-      cursorElement: ICursorRecordData = editor.getcursorRecordData(),
+      cursorElement: ICursorRecordData = editor.getCursorRecordData(),
+      selectionELidArr = editor.getSelectionELidArr(),
       isBreak: boolean = false,
       spliceIndex: number = -1,
       spliceNum: number = 0
@@ -45,22 +46,98 @@ export class DeleteData {
       return
     }
 
-    console.log('00000000000', deleteEl)
-
-    // 查找要删除的元素
-    // for (let i = elementArr.length - 1; i >= 0; i--) {
-    for (let i: number = 0; i < elementArr.length; i++) {
-      if (!elementArr[i] || !Object.keys(elementArr[i]).length || !elementArr[i].hasOwnProperty('id')) {
-        continue
+    // 如果删除的是表格元素， 需要找到当前的表格
+    if (!!cursorElement.tableId) {
+      for (let i: number = 0; i < elementArr.length; i++) {
+        if (!elementArr[i] || !Object.keys(elementArr[i]).length || !elementArr[i].hasOwnProperty('id')) {
+          continue
+        }
+        // 判断是不是操作表格内的元素
+        if (cursorElement.tableId === elementArr[i].id) {
+          elementArr = elementArr[i].trArr[Number(cursorElement.rowIndex)][Number(cursorElement.colIndex)].elementList!
+          this.deleteElementArr(deleteEl, evtType, elementArr)
+        }
       }
-      // 判断是不是操作表格内的元素
-      if (!!cursorElement.tableId && cursorElement.tableId === elementArr[i].id) {
-        elementArr = elementArr[i].trArr[Number(cursorElement.rowIndex)][Number(cursorElement.colIndex)].elementList!
-        this.deleteElementArr(deleteEl, evtType, elementArr)
-      } else if (!!deleteEl && !!Object.keys(deleteEl).length) {
+    }
+
+    // 判断是删除整个选择区域的元素，还是向前或向后删除单个元素或控件
+    if (!!selectionELidArr && !!selectionELidArr.length) {
+      // 只要有选择区域在， 不管是向前删除事件， 还是向后删除事件， 都只是删除选区的内容
+      let index_01: number = -1,
+        index_02: number = -1,
+        i_01 = elementArr.findIndex((element: IElement) => element.id === selectionELidArr[0]),
+        i_02 = elementArr.findIndex((element: IElement) => element.id === selectionELidArr[selectionELidArr.length - 1])
+      if (i_01 > i_02) {
+        index_01 = i_02
+        index_02 = i_01
+      } else {
+        index_01 = i_01
+        index_02 = i_02
+      }
+
+      if (index_01 === -1 || index_02 === -1) return
+
+      // 判断当前选区删除的元素开始或结束元素是不是控件，如果是控件则要删除当前整个控件
+      let startDeleteElment: IElement = elementArr[index_01],
+        endDeleteElment: IElement = elementArr[index_02]
+      // 如果开始元素是控件， 则需要找到控件的开始位置
+      if (!!startDeleteElment && startDeleteElment.hasOwnProperty('controlId') && !!startDeleteElment.controlId) {
+        for (let j: number = index_01; j <= index_01; j--) {
+          let iscontrolParentId: boolean =
+              startDeleteElment.hasOwnProperty('controlParentId') && !!startDeleteElment.controlParentId,
+            isCondition: boolean =
+              (iscontrolParentId &&
+                elementArr[j].controlId != startDeleteElment.controlParentId &&
+                elementArr[j].controlParentId != startDeleteElment.controlParentId) ||
+              (!iscontrolParentId &&
+                elementArr[j].controlId != startDeleteElment.controlId &&
+                elementArr[j].controlParentId != startDeleteElment.controlId)
+          if (isCondition) {
+            startDeleteElment = elementArr[j + 1]
+            index_01 = j + 1
+            break
+          }
+        }
+      }
+      // 如果结束元素是控件， 则需要找到控件的结束位置
+      if (!!endDeleteElment && endDeleteElment.hasOwnProperty('controlId')) {
+        for (let j: number = index_01; j <= elementArr.length; j++) {
+          let iscontrolParentId: boolean = endDeleteElment.hasOwnProperty('controlParentId') && !!endDeleteElment.controlParentId,
+            isCondition: boolean =
+              (iscontrolParentId &&
+                elementArr[j].controlId != endDeleteElment.controlParentId &&
+                elementArr[j].controlParentId != endDeleteElment.controlParentId) ||
+              (!iscontrolParentId &&
+                elementArr[j].controlId != endDeleteElment.controlId &&
+                elementArr[j].controlParentId != endDeleteElment.controlId)
+          if (isCondition) {
+            endDeleteElment = elementArr[j - 1]
+            index_02 = j - 1
+            break
+          }
+        }
+      }
+
+      spliceIndex = index_01
+      spliceNum = index_02 - index_01 + 1
+      console.log(558888888888888, cursorElement, elementArr[index_01 - 1], elementArr[index_02 + 1])
+      editor.setSelectionELidArr([])
+      editor.setCursorRecordData({
+        ...cursorElement,
+        prevEl: index_01 > 0 ? elementArr[index_01 - 1] : {},
+        nxetEl: index_02 < elementArr.length - 1 ? elementArr[index_02 + 1] : {},
+      })
+      elementArr.splice(spliceIndex, spliceNum)
+    } else if (!!deleteEl && !!Object.keys(deleteEl).length) {
+      // 查找要删除的元素
+      // for (let i = elementArr.length - 1; i >= 0; i--) {
+      for (let i: number = 0; i < elementArr.length; i++) {
+        if (!elementArr[i] || !Object.keys(elementArr[i]).length || !elementArr[i].hasOwnProperty('id')) {
+          continue
+        }
         // 删除的是整个控件
         //  controlParentId ———— {}有值；[] 无值
-        // {}的controlParentId == []的controlId
+        // {} 的controlParentId == []的controlId
         // 遇到需要删除{}控件的，删除当前{}控件
         // 遇到需要删除[]控件的，删除当前[]控件，并且删除当前当前[]控件里面所有的{}控件
         if (
@@ -86,7 +163,7 @@ export class DeleteData {
               elementArr[i].value == CONTROL_SYMBOL.CONTROL_TYPE_2[1])
           ) {
             isBreak = true
-            editor.setcursorRecordData({
+            editor.setCursorRecordData({
               ...cursorElement,
               prevEl:
                 !!elementArr[spliceIndex - 1] && !!Object.keys(elementArr[spliceIndex - 1]).length
@@ -102,18 +179,18 @@ export class DeleteData {
           }
           // 删除单个元素
           if (evtType == EventType.BACK_SPACE) {
-            editor.setcursorRecordData({
+            editor.setCursorRecordData({
               ...cursorElement,
               prevEl: !!elementArr[i - 1] && !!Object.keys(elementArr[i - 1]).length ? elementArr[i - 1] : {},
             })
           }
           if (evtType === EventType.DELETE) {
-            editor.setcursorRecordData({
+            editor.setCursorRecordData({
               ...cursorElement,
               nxetEl: !!elementArr[i + 1] && !!Object.keys(elementArr[i + 1]).length ? elementArr[i + 1] : {},
             })
           }
-          // elementArr.splice(i, 1)
+
           spliceIndex = i
           spliceNum = 1
           isBreak = true
@@ -121,20 +198,21 @@ export class DeleteData {
 
         if (isBreak) {
           elementArr.splice(spliceIndex, spliceNum)
-          // 删完的时候给一个默认空的value
-          if (!elementArr.length) {
-            let newElment: IElement = this.editor.getComputeElment().render({ value: '' })
-            newElment.id = generateRandomString()
-            elementArr.push(newElment)
-            editor.setcursorRecordData({
-              ...cursorElement,
-              prevEl: newElment,
-              nxetEl: {},
-            })
-          }
           break
         }
       }
+    }
+
+    // 删完的时候给一个默认空的value
+    if (!elementArr.length) {
+      let newElment: IElement = this.editor.getComputeElment().render({ value: '' })
+      newElment.id = generateRandomString()
+      elementArr.push(newElment)
+      editor.setCursorRecordData({
+        ...cursorElement,
+        prevEl: newElment,
+        nxetEl: {},
+      })
     }
 
     // 开始渲染
@@ -145,6 +223,7 @@ export class DeleteData {
       evtType,
     })
   }
+
   //数据块删除
   public blockDeletion(deleteElement: IElement, evtType: string) {
     let editor: Editor = this.editor, // 编辑器实例
@@ -163,7 +242,7 @@ export class DeleteData {
    */
   public deleteOldData(evtType: string) {
     let editor: Editor = this.editor,
-      cursorElement: ICursorRecordData = editor.getcursorRecordData()
+      cursorElement: ICursorRecordData = editor.getCursorRecordData()
 
     // 向前删除数据 或 向后删除数据
     if (evtType == EventType.BACK_SPACE || evtType === EventType.DELETE) {

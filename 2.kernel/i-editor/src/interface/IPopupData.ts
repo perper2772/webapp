@@ -1,9 +1,9 @@
 /*
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-03 13:51:06
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-01-15 10:33:52
- * @FilePath: \webapp\2.kernel\i-editor\src\interface\IPopupData.TS
+ * @LastEditors: actor
+ * @LastEditTime: 2025-04-16 17:09:16
+ * @FilePath: \webapp\2.kernel\i-editor\src\interface\IPopupData.ts
  * @Description: 操作数据配置
  */
 
@@ -49,6 +49,7 @@ export interface IOptionsType {
   label?: string
   value?: string | number
   children?: IOptionsType[]
+  action?: string
 }
 
 // 选择数据通用配置

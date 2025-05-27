@@ -21,7 +21,6 @@ window.__MICRO_APP_SHARED__ = {
   ElementPlus,
 }
 
-console.log(`output-> as `, ElementPlus)
 export default (app: any) => {
   //事件总线
   app.use(useEventBus)

@@ -32,6 +32,7 @@
   import NodeView from '../components/node-view.vue'
   import { Graph, Node } from '@antv/x6'
   import { Dnd } from '@antv/x6-plugin-dnd'
+  import ELBuilder from '../model/builder'
 
   const props = defineProps({
     flowGraph: Graph | null,
@@ -61,15 +62,21 @@
     }
     //补充节点数据
     //将创建节点的配置全部放到data中
-    const node = state.flowGraph.createNode(data.node)
+
+    console.log('eeeeeeeee', e)
+    console.log('datadatadata', data)
+    const node = ELBuilder.createELNode(data.type)
+    const node1 = state.flowGraph.createNode(data.node)
+    console.log('node1node1node1', node1)
+    console.log('nodenodenodenodenodenode', node)
     /*
-    const node = state.flowGraph.createNode({
-        shape: data.shape, // 必须与注册的 shape 一致
-        data: { ...data }, // 传递业务数据
-        ports: { ...ports },
-    })
-    */
-    state.flowDnd.start(node, e)
+      const node = state.flowGraph.createNode({
+          shape: data.shape, // 必须与注册的 shape 一致
+          data: { ...data }, // 传递业务数据
+          ports: { ...ports },
+      })
+      */
+    state.flowDnd.start(node1, e)
   }
 
   onMounted(() => {
@@ -115,5 +122,8 @@
   }
   :deep(.el-collapse-item__content) {
     padding-bottom: 8px;
+  }
+  :deep(.el-collapse-item__header) {
+    height: 32px;
   }
 </style>

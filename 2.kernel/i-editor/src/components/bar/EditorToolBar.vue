@@ -2,9 +2,9 @@
  * @Author: actor
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-26 16:36:14
- * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
+ * @LastEditors: actor
+ * @LastEditTime: 2025-05-16 10:07:46
+ * @FilePath: \wos-web\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
 <template>
@@ -95,6 +95,7 @@
   import { Ref, ref, defineAsyncComponent, reactive } from 'vue'
   import { editorToolBarJson } from '../../dataset/mock/editorToolBarJson'
   import { ElementType, editHandleType, BorderType } from '../../dataset/enum/ElementType'
+  // import { ActionType } from '../../dataset/enum/EventType'
   import {
     textdateInput,
     textImageInput,
@@ -178,9 +179,15 @@
    * @param {any} child - 被点击元素的信息
    */
   const secondLevelClick = (child: any) => {
+    // // 编辑操作
+    // if (child.action == ActionType.EDIT) {
+    //   EditorInstance().setEditorEditHandle(child)
+    // }
+
     let cursorElement = EditorInstance().getCursorElement()
     // 设置弹出框的元素类型
     state.PopUp.elementType = child.elementType
+
     if (cursorElement.optionsType == CONTROL_TYPE.TYPE1) {
       // 花括号不能插入
       ElMessage({
@@ -204,19 +211,20 @@
         return false
       }
     }
+
     // 如果被点击元素的类型是对话框
     if (child.type == editHandleType.DIALOG) {
       // 设置弹出框的标题
       state.PopUp.title = child.label
 
       // 点击日期
-      if (ElementType.DATE == child.elementType) {
-        // 设置弹出框的宽度、可见性、按钮状态和数据
-        state.PopUp.width = '320px'
-        state.PopUp.visible = true
-        state.PopUp.button = true
-        state.PopUp.data = { ...textdateInput } // 初始化日期数据
-      }
+      // if (ElementType.DATE == child.elementType) {
+      //   // 设置弹出框的宽度、可见性、按钮状态和数据
+      //   state.PopUp.width = '320px'
+      //   state.PopUp.visible = true
+      //   state.PopUp.button = true
+      //   state.PopUp.data = { ...textdateInput } // 初始化日期数据
+      // }
 
       // 点击签名
       if (ElementType.SIGNATURE == child.elementType) {
@@ -245,6 +253,14 @@
       initialization({
         modelValue: true,
         data: { ...textInput },
+        elementType: child.elementType,
+      })
+    }
+    // 点击时间
+    if (ElementType.DATE == child.elementType) {
+      initialization({
+        modelValue: true,
+        data: { ...textdateInput },
         elementType: child.elementType,
       })
     }
