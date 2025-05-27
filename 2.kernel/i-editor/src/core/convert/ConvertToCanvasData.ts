@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-27 16:38:19
+ * @LastEditTime: 2025-05-27 17:24:36
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -39,7 +39,7 @@ export class ConvertToCanvasData {
         // 嵌套表格
         newElementList[index].trArr = this.splitTableData(newElementList[index].trArr)
       } else {
-        if (newElementList[index].value.length > 1) {
+        if (!!newElementList[index] && !!newElementList[index]?.value && newElementList[index]?.value.length > 1) {
           adc.length = 0
           for (let i = 0; i < newElementList[index].value.length; i++) {
             let element: IElement = this.editor.getComputeElment().render({
