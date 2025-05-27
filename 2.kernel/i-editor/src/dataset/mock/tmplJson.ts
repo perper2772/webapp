@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-05-23 13:38:38
+ * @LastEditTime: 2025-05-27 16:40:12
  * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -267,7 +267,9 @@ const elementList = {
     {
       ...textRadioInput,
       option: '男\n女\n未知性别',
-      controlId: 'control_8SSYtet352412edasgewhhXzH5OpT0FGKYq',
+      code: 'fff',
+      selectValue: '["女"]',
+      controlId: 'control_8SSYtet377752412edasgewhhXzH5OpT0FGKYq',
     },
     {
       ...textcheckInput,
