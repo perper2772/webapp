@@ -3,8 +3,8 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-01-15 10:25:41
- * @FilePath: \webapp\2.kernel\i-editor\src\utils\objectsEqualExcept.ts
+ * @LastEditTime: 2025-05-26 15:10:00
+ * @FilePath: \wos-web\2.kernel\i-editor\src\utils\objectsEqualExcept.ts
  * @Description: 对象比较
  */
 const isIncludesKey = (ignoredPropArr: string[], str: string) => {
@@ -22,18 +22,28 @@ const isIncludesKey = (ignoredPropArr: string[], str: string) => {
  * */
 export const objectsEqualExcept = (obj1: any, obj2: any, ignoredPropArr: string[]) => {
   // 获取两个对象的所有键
-  const keys1 = Object.keys(obj1)
-  const keys2 = Object.keys(obj2)
+  let keys1 = Object.keys(obj1)
+  let keys2 = Object.keys(obj2)
+
+  /// 比较值钱线删除不需要比较的属性
+  if (!!ignoredPropArr.length) {
+    keys1 = keys1.filter((str: string) => !ignoredPropArr.includes(str))
+    keys2 = keys2.filter((str: string) => !ignoredPropArr.includes(str))
+  }
 
   // 如果键的数量不同，对象不可能相等
   if (keys1.length !== keys2.length) {
     return false
   }
 
-  // 检查所有非忽略键是否相等
+  // 检查所有非忽略键是否相等(数组和对象转成字符串比较)
   for (const key of keys1) {
     if (!isIncludesKey(ignoredPropArr, key)) {
-      if (!obj2.hasOwnProperty(key) || obj1[key] !== obj2[key]) {
+      if (
+        !obj2.hasOwnProperty(key) ||
+        (typeof obj1[key] == 'string' && obj1[key] !== obj2[key]) ||
+        (typeof obj1[key] == 'object' && JSON.stringify(obj1[key]) !== JSON.stringify(obj2[key]))
+      ) {
         return false
       }
     }
