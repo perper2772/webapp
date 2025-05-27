@@ -364,10 +364,46 @@ const elementList = {
           { elementList: [{ value: '麻醉医师' }, { value: '\n' }] },
         ],
         [
-          { elementList: [{ value: '\n' }] },
-          { elementList: [{ value: '\n' }] },
-          { elementList: [{ value: '\n' }] },
-          { elementList: [{ value: '\n' }] },
+          {
+            elementList: [
+              {
+                ...textInput,
+                code: 'operationCode',
+                placeholder: '手术编码',
+                eventAttr: 'operation',
+                controlId: 'control_bPKwemore327WwY8d8',
+                controlParentId: 'control_bPK67WwY777',
+                isCode: true,
+              },
+            ],
+          },
+          {
+            elementList: [
+              {
+                ...textdateInput,
+                code: 'date',
+                format: 'YYYY-MM-DD HH:mm:ss',
+                value: '',
+                controlId: 'control_8SSYPKPevjjidew234T0F11Yq',
+              },
+            ],
+          },
+          {
+            elementList: [{ value: '\n' }],
+          },
+          {
+            elementList: [
+              {
+                ...textInput,
+                code: 'operationName',
+                placeholder: '手术名称',
+                eventAttr: 'operation',
+                controlId: 'control_bPKwnjiewrZWwY28d8',
+                controlParentId: 'control_bPK67WwY777',
+                isCode: false,
+              },
+            ],
+          },
           { elementList: [{ value: '\n' }] },
           { elementList: [{ value: '\n' }] },
           { elementList: [{ value: '\n' }] },
