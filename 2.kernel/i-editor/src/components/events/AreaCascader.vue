@@ -17,25 +17,25 @@
         show-overflow-tooltip
       />
     </el-table>
+    <div class="footer">
+      <el-button @click="props.confirm?.({ name: '', code: '' })">清除</el-button>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-  import { ref, PropType } from 'vue'
+  import { ref } from 'vue'
   import { areaInfoQuery } from '../../api/eventAttribute.ts'
 
-  const props = defineProps({
-    confirm: {
-      type: Function,
-    },
-    eventData: {
-      type: Object,
-    },
-    eventAttr: {
-      type: String as PropType<'province' | 'city' | 'area'>,
-      default: 'province',
-    },
-  })
+  const props = withDefaults(
+    defineProps<{
+      confirm: (data: { name: string; code: string }) => void
+      eventAttr: 'province' | 'city' | 'area'
+    }>(),
+    {
+      eventAttr: 'province',
+    }
+  )
 
   const tableData = ref<[]>([]) // 表格数据
   const tableLoading = ref<boolean>(false) // 表格加载状态
@@ -49,11 +49,6 @@
   //获取表格数据
   const getData = () => {
     let parentId: number = 100000
-    if (props.eventAttr == 'city') {
-      parentId = props.eventData?.province.code
-    } else if (props.eventAttr == 'area') {
-      parentId = props.eventData?.city.code
-    }
 
     tableLoading.value = true
     areaInfoQuery({ parentId: parentId })
@@ -70,12 +65,7 @@
 
   //处理表格双击事件并回调
   const rowDblclick = (row: any) => {
-    let area: any = JSON.parse(JSON.stringify(props.eventData))
-    area[props.eventAttr] = {
-      name: row.name,
-      code: row.code,
-    }
-    props.confirm?.(area)
+    props.confirm?.({ name: row.name, code: row.code })
   }
 
   // 初始化加载数据
@@ -91,6 +81,11 @@
     .table {
       flex: 1;
       height: 0;
+    }
+    .footer {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
     }
   }
 </style>

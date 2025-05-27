@@ -6,7 +6,7 @@
       </el-form-item>
       <el-form-item>
         <el-button type="primary" @click="getData">查询</el-button>
-        <el-button @click="props.confirm?.('')">清除</el-button>
+        <el-button @click="props.confirm?.({ name: '', code: '' })">清除</el-button>
       </el-form-item>
     </el-form>
     <el-table
@@ -32,8 +32,9 @@
         v-model:page-size="pageSize"
         :page-sizes="pageSizes"
         background
-        :layout="layout"
+        layout="total, prev, pager, next, jumper"
         :total="total"
+        :pager-count="5"
         @size-change="handleSizeChange"
         @current-change="handleCurrentChange"
       />
@@ -60,7 +61,7 @@
   const tableLoading = ref<boolean>(false) // 表格加载状态
 
   // 分页 hook 初始化
-  const { pageNum, pageSize, total, layout, pageSizes, handleSizeChange, handleCurrentChange }: any = usePagin(getData)
+  const { pageNum, pageSize, total, pageSizes, handleSizeChange, handleCurrentChange }: any = usePagin(getData)
 
   // 搜索表单数据
   const formData = reactive({
@@ -74,11 +75,11 @@
   ]
 
   // 事件类型与字典类型映射表
-  const dictType: Record<string, string> = {
-    personnel: 'employment',
-    dept: 'department',
-    diagnosis: 'diagnosis',
-    operation: 'surgery',
+  const dictType: Record<string, { type: string; nameKey: string; codeKey: string }> = {
+    personnel: { type: 'employment', nameKey: 'name', codeKey: 'code' },
+    dept: { type: 'department', nameKey: 'name', codeKey: 'code' },
+    diagnosis: { type: 'diagnosis', nameKey: 'value', codeKey: 'key' },
+    operation: { type: 'surgery', nameKey: 'value', codeKey: 'key' },
   }
 
   //获取表格数据
@@ -86,7 +87,7 @@
     tableLoading.value = true
     getComKeyValue({
       ...formData,
-      type: dictType[props.eventAttr], // 根据 eventAttr 获取字典类型
+      type: dictType[props.eventAttr].type, // 根据 eventAttr 获取字典类型
       pageNum: pageNum.value,
       pageSize: pageSize.value,
     })
@@ -104,7 +105,7 @@
 
   //处理表格双击事件并回调
   const rowDblclick = (row: any) => {
-    props.confirm?.({ name: row.name, code: row.code })
+    props.confirm?.({ name: row[dictType[props.eventAttr].nameKey], code: row[dictType[props.eventAttr].codeKey] })
   }
 
   // 初始化加载数据

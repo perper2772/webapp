@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-12 11:59:49
+ * @LastEditTime: 2025-05-26 10:14:16
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\frame\ComputeMouseSelection.ts
  * @Description: 计算鼠标选区的内容
  */
@@ -41,7 +41,14 @@ export class ComputeMouseSelection {
       selectionELidArr: string[] | EditType.SELECT_ALL = !!this && !!this.editor ? this.editor.getSelectionELidArr() : []
 
     this.editor.setTableSelection({})
-    if (Object.keys(cursorRecordData!.prevEl!).length > 0 && cursorRecordData!.prevEl!.id == curMousePosition.prevEl!.id) return
+
+    if (
+      !!cursorRecordData?.prevEl &&
+      Object.keys(cursorRecordData?.prevEl!).length > 0 &&
+      cursorRecordData?.prevEl?.id == curMousePosition?.prevEl?.id
+    )
+      return
+
     if (cursorRecordData.tableId) {
       let tableIndex = curZoneElmentList.findIndex((item: any) => item.id == cursorRecordData.tableId)
       if (cursorRecordData.colIndex == curMousePosition.colIndex && cursorRecordData.rowIndex == curMousePosition.rowIndex) {

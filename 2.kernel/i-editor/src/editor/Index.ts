@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-21 16:01:54
+ * @LastEditTime: 2025-05-23 16:18:00
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -17,7 +17,7 @@ import { IElement, IElementList } from '../interface/IElementList'
 import { splitWithPlaceholders } from '../utils/index'
 import { generateRandomString } from '../utils/generateMixed'
 import { ElementType } from '../dataset/enum/ElementType'
-import { CONTROL_SYMBOL, CONTROL_TYPE, SHOW_KEY_VAL } from '../dataset/constant/Common'
+import { CONTROL_SYMBOL, CONTROL_TYPE } from '../dataset/constant/Common'
 import { clearInvalidStrArrSpaces } from '../utils/clearInvalidSpaces'
 import moment from 'moment'
 
@@ -27,18 +27,53 @@ let inst: any = null
 // 根据后端返回的json数据动态循环处理表格
 const setJsonTable = (element: IElement, tmplJson: any): IElement => {
   let tableStartLoadingRowIndex: number = !!element.tableStartLoadingRowIndex ? Number(element.tableStartLoadingRowIndex) - 1 : 0,
-    tableJsonData: any = tmplJson[element?.code!]
+    tableJsonData: any = tmplJson[element?.code!],
+    colLen: number = element.cols?.length,
+    columns: string[] = element?.columns!,
+    trElementList: any = JSON.parse(JSON.stringify(element.trArr?.[tableStartLoadingRowIndex])),
+    rowHeight: number = element.rows[tableStartLoadingRowIndex]
 
-  console.log(5555555555, tableStartLoadingRowIndex, tableJsonData)
+  // 删除多余的tr和行宽值
+  element.trArr.splice(tableStartLoadingRowIndex)
+  element.rows.splice(tableStartLoadingRowIndex)
 
-  // for(let i:number = 0; i<tableJsonData.length; i++){
+  // 根据数据动态加载表格
+  for (let obj of tableJsonData) {
+    let curTr: any = [],
+      curTrElement: any = JSON.parse(JSON.stringify(trElementList))
+    for (let t: number = 0; t < colLen; t++) {
+      let curTd: any = !!curTrElement[t] ? curTrElement[t] : { elementList: [] },
+        newElment: IElement = {},
+        firstControlType: number = curTd.elementList[0].controlType
 
-  // }
-  // for (let tr of element.trArr) {
-  //   for (let td of tr) {
-  //     setJsonToElmentFn(td.elementList, tmplJson)
-  //   }
-  // }
+      // 设置当前元素的值
+      newElment.value = !!columns[t] ? obj[columns[t]] : ''
+
+      // 如果是控件，继承控件
+      if (!!firstControlType) {
+        newElment = {
+          ...curTd.elementList[0],
+          ...newElment,
+        }
+
+        // 添加控件符号
+        if (firstControlType == CONTROL_TYPE.TYPE1) {
+          newElment.value = '{' + newElment.value + '}'
+        }
+        if (firstControlType == CONTROL_TYPE.TYPE2) {
+          newElment.value = '[' + newElment.value + ']'
+        }
+      }
+
+      // 设置当前td中的元素
+      curTd.elementList = [{ ...newElment }, { value: '\n' }]
+      curTr.push(curTd)
+    }
+
+    // 添加新的一行tr
+    element.trArr.push(curTr)
+    element.rows.push(rowHeight)
+  }
   return element
 }
 
@@ -56,7 +91,7 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
     // 2、查找表格里面的元素的控件进行赋值
     if (element.type === ElementType.TABLE) {
       // 如果表格绑定的code存在， 并且code对应的数据存在， columns中每列的绑定的字段存在， 则表示是表格动态规则数据，通过数据加载表格
-      if (!!element.code && !!tmplJson[element?.code!]) {
+      if (!!element.code && !!tmplJson[element?.code!] && !!element.columns?.length) {
         element = setJsonTable(element, tmplJson)
       } else {
         for (let tr of element.trArr) {
@@ -114,23 +149,26 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
 
       elementArr.splice(i, 1, ...newElmentArr)
       i += newElmentArr.length - 1
-    } else if (!!element.controlType && !!element.code && !!tmplJson[element.code] && !Array.isArray(element.code)) {
+    } else if (
+      !!element.controlType &&
+      !!element.code &&
+      !!tmplJson[element.code] &&
+      typeof tmplJson[element.code] === 'string'
+    ) {
       // 2、对控件赋值， 必选包含控件code 和 json数据中有对应code的数据
       // 注意: 此处只是针对于code对应的值是字符串 和 对象，抛开数组(数组一般是列表和选择框对应的值，单独走方法)
-      let curData: any =
-          typeof tmplJson[element.code] === 'string'
-            ? splitWithPlaceholders({ str: tmplJson[element.code] })
-            : tmplJson[element.code],
+      let curData: any = splitWithPlaceholders({ str: tmplJson[element.code] }),
         obj: any = {
           key: element.code,
           value: curData,
         }
 
-      // 针对于对象形式的数据，根据配置设置显示code码还是value值
-      if (typeof tmplJson[element.code] === 'object') {
-        if (element?.showKeyVal === SHOW_KEY_VAL.NAME_KEY) obj.value = [curData.name] // 使用名称作为显示值
-        if (element?.showKeyVal === SHOW_KEY_VAL.CODE_KEY) obj.value = [curData.code] // 使用编码作为显示值
-        element.valueAttr = curData
+      // 根据配置设置有关联的字段的code和name
+      if (!!element.interlinkKey && element.interlinkKey.length > 0) {
+        element.valueAttr = {
+          name: tmplJson[element.interlinkKey[0]],
+          code: tmplJson[element.interlinkKey[1]],
+        }
       }
 
       // 针对于时间，按照配置的时间格式进行转换

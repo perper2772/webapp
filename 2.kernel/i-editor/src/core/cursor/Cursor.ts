@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-19 16:23:07
+ * @LastEditTime: 2025-05-26 09:57:24
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -352,6 +352,42 @@ export class Cursor {
           //选项勾选
           this.editor.setPageNo(dataSetCurrent?.renderCoordinate?.startPage - 1)
           this.editor.getEditData().selectEdit(cursorData.currentElement!, cursorData)
+        }
+
+        // 如果是动态渲染的表格，存放触发当前行的数据
+        if (!!cursorData.tableConfigAttr && !!cursorData.tableConfigAttr?.code && !!cursorData.tableId) {
+          let elementList: IElement[] = this.elementList[zone]!.elementList!,
+            curTableElemnt: any = elementList.filter((item: IElement) => item.id == cursorData.tableId),
+            curTrElement: any = curTableElemnt[0]?.trArr[cursorData.rowIndex!],
+            columns: string = cursorData.tableConfigAttr.columns,
+            initialData: any =
+              Number(cursorData.temlIndex!) >= 0
+                ? this.editor.getInitialData()[cursorData.temlIndex!]
+                : this.editor.getInitialData(),
+            startLoadingRowIndex: number = cursorData.tableConfigAttr.tableStartLoadingRowIndex - 1
+
+          if (Number(cursorData?.rowIndex!) - startLoadingRowIndex < 0) return
+
+          let curTrJson: any = JSON.parse(
+            JSON.stringify(
+              initialData.json[cursorData.tableConfigAttr?.code][Number(cursorData?.rowIndex!) - startLoadingRowIndex]
+            )
+          )
+
+          for (let colI: number = 0; colI < curTrElement.length; colI++) {
+            if (!!columns[colI] && curTrJson.hasOwnProperty(columns[colI])) {
+              let tdElement = curTrElement[colI].elementList,
+                tdValue: string = ''
+              for (let j: number = 0; j < tdElement.length; j++) {
+                let obj: IElement = tdElement[j]
+                if (!!obj && !!obj.value && !(j + 1 == tdElement.length && obj.value == WRAP)) {
+                  tdValue += obj.value
+                }
+              }
+              curTrJson[columns[colI]] = tdValue
+            }
+          }
+          cursorData.tableConfigAttr.curTrJson = curTrJson
         }
       }
 
@@ -855,7 +891,8 @@ export class Cursor {
 
       // 筛选表格内容
       let tableElement = dataSetCurrent.elementList![0]
-      curLoc.tableId = dataSetCurrent.elementList![0].id //点击区域是表格，设置点击表格id
+      curLoc.tableId = tableElement.id //点击区域是表格，设置点击表格id
+
       // 第几行
       for (const key in tableElement.DrawHeight) {
         if (
@@ -894,6 +931,15 @@ export class Cursor {
           curLoc.colIndex = Number(key)
         }
       }
+
+      // 绑定了动态数据循环表格的code，存放表格的属性
+      if (!!tableElement.code) {
+        let tableConfigAttr = JSON.parse(JSON.stringify(tableElement))
+        delete tableConfigAttr.DrawHeight
+        delete tableConfigAttr.trArr
+        curLoc.tableConfigAttr = tableConfigAttr
+      }
+
       //筛选合并单元格 merged 点击位置已被合并，merged为合并单元格显示数据行列索引
       if (!!tableElement.trArr[curLoc.rowIndex!][curLoc.colIndex!].merged) {
         let adc = tableElement.trArr[curLoc.rowIndex!][curLoc.colIndex!].merged.split(',')

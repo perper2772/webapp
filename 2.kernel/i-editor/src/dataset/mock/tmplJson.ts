@@ -1,11 +1,10 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-05-21 16:15:34
+ * @LastEditTime: 2025-05-23 13:38:38
  * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
-import { CONTROL_TYPE, SHOW_KEY_VAL } from '../constant/Common'
 import {
   textInput,
   textdateInput,
@@ -14,7 +13,7 @@ import {
   textcheckInput,
   textRadioInput,
 } from '../constant/ElasticArea'
-import { ElementType } from '../enum/ElementType'
+import { textAlign } from '../enum/ElementType'
 
 const elementList = {
   header: [
@@ -22,6 +21,7 @@ const elementList = {
       value: '电子病厉标准系统[总院]',
       fontSize: 28,
       bold: true,
+      textAlign: textAlign.CENTER,
     },
     {
       value: '\n',
@@ -29,8 +29,9 @@ const elementList = {
     {
       value: '病历文书名称',
       fontSize: 22,
-      lineSpace: 3,
+      // lineSpace: 3,
       bold: true,
+      textAlign: textAlign.CENTER,
     },
     {
       value: '\n',
@@ -52,7 +53,7 @@ const elementList = {
     {
       ...textInput,
       placeholder: '页眉年龄',
-      code: 'age',
+      code: 'ageName',
       controlId: 'control_66gdgsaqwrqfarwe',
     },
     {
@@ -105,7 +106,7 @@ const elementList = {
     { value: '  年龄：' },
     {
       ...textInput,
-      code: 'age',
+      code: 'ageName',
       controlId: 'control_bhfdhdfPKOWwYXA634636tsrwgrt3a412',
       placeholder: '年龄',
       value: '{年龄}',
@@ -113,17 +114,18 @@ const elementList = {
     { value: '  性别：' },
     {
       ...textInput,
-      code: 'sex',
+      code: 'sexCode',
       controlId: 'control_bhfdhdfPKOu6yergtesrwgrt3a412',
       placeholder: '性别',
       value: '性别',
-      showKeyVal: SHOW_KEY_VAL.CODE_KEY,
+      eventAttr: 'baseDict',
+      isCode: true,
+      interlinkKey: ['sexName', 'sexCode'],
     },
     {
       ...textInput,
       code: 'GGG',
       placeholder: '事件属性控制测试',
-      eventAttr: 'baseDict',
       controlId: 'control_bPK67WwY523575634677',
       controlType: 1,
     },
@@ -138,7 +140,7 @@ const elementList = {
     },
     {
       ...textInput,
-      code: 'chief1',
+      code: 'chief',
       placeholder: '主诉',
       eventAttr: 'baseDict',
       controlId: 'control_bPKwet235124twet67WwY8d8',
@@ -153,11 +155,12 @@ const elementList = {
     },
     {
       ...textInput,
-      code: 'chief2',
+      code: 'chiefName',
       placeholder: '主诉',
       eventAttr: 'baseDict',
       controlId: 'control_bPK67WwY8d8',
       controlParentId: 'control_bPK67WwY777',
+      interlinkKey: ['chiefName', 'chiefCode'],
     },
     {
       ...textInput,
@@ -168,11 +171,12 @@ const elementList = {
     },
     {
       ...textInput,
-      code: 'chief2',
+      code: 'chiefName',
       placeholder: '主诉',
       eventAttr: 'baseDict',
       controlId: 'control_bPyeryeyweyweK67WwY8d8',
       controlParentId: 'control_bPK67WwY777',
+      interlinkKey: ['chiefName', 'chiefCode'],
     },
     {
       ...textInput,
@@ -203,6 +207,16 @@ const elementList = {
       bold: true,
       color: 'red',
     },
+    { value: '\n' },
+    {
+      ...textInput,
+      code: 'pathologicDiagnosis',
+      placeholder: '科室',
+      eventAttr: 'diagnosis',
+      controlId: 'control_bPK67WwY557grfegmowq677',
+      controlType: 1,
+    },
+    { value: '\n' },
     {
       ...textdateInput,
       code: 'date',
@@ -214,6 +228,7 @@ const elementList = {
       ...textdateInput,
       controlId: 'control_8S0hXzH5OpT0FGKYq',
     },
+    { value: '\n' },
     {
       ...textdropDownBox,
       code: 'dropDownVal',
@@ -223,8 +238,34 @@ const elementList = {
       ...textdropDownBox,
       controlId: 'control_8SSYPKPev674673467hhXzH5OpT0FGKYq',
     },
+    { value: '\n' },
     {
-      ...textcheckInput,
+      ...textInput,
+      code: 'province',
+      placeholder: '省',
+      eventAttr: 'province',
+      controlId: 'control_2321cdsbPweK67WwY523htgkoew7',
+      controlType: 1,
+    },
+    {
+      ...textInput,
+      code: 'city',
+      placeholder: '市',
+      eventAttr: 'city',
+      controlId: 'control_2321cds356ewr6rwer7ll7',
+      controlType: 1,
+    },
+    {
+      ...textInput,
+      code: 'area',
+      placeholder: '区',
+      eventAttr: 'area',
+      controlId: 'control_2321cdsbPweY52fdrfwe7',
+      controlType: 1,
+    },
+    { value: '\n' },
+    {
+      ...textRadioInput,
       option: '男\n女\n未知性别',
       controlId: 'control_8SSYtet352412edasgewhhXzH5OpT0FGKYq',
     },
@@ -261,7 +302,7 @@ const elementList = {
           {
             colIndex: '1',
             borderType: 'none',
-            elementList: [{ value: '初步诊断:', textAlign: 'right' }, { value: '\n' }],
+            elementList: [{ value: '初步诊断:', textAlign: textAlign.RIGHT }, { value: '\n' }],
           },
           {
             borderType: 'none',
@@ -273,7 +314,6 @@ const elementList = {
                 code: 'diaglist',
                 placeholder: '初步诊断',
                 eventAttr: 'diag_import',
-                showKeyVal: SHOW_KEY_VAL.NAME_KEY,
                 controlId: 'control_bPK67WYERYERYwYytryrty8d8',
                 controlType: 2,
               },
@@ -283,37 +323,67 @@ const elementList = {
         ],
       ],
     },
+    { value: '测试数据测试数据测试数据' },
+    { value: '\n' },
+    { value: '\n' },
     {
       type: 'table',
       minWidth: 10,
       minHeight: 20,
-      cols: [400, 230], // 列宽
-      rows: [30], // 行高
-      borderType: 'none', // 边框类型（区分绘制外边框，内边框）
+      cols: [80, 80, 40, 90, 50, 50, 50, 40, 80, 80], // 列宽
+      rows: [25, 25, 25], // 行高
+      borderType: '', // 边框类型（区分绘制外边框，内边框）
+      code: 'surgeryList',
+      tableStartLoadingRowIndex: 2,
+      columns: [
+        'operationCode',
+        'operationTime',
+        'operationLevelName',
+        'operationName',
+        'surgicalDoctor',
+        'surgicalFirstAssistant',
+        'surgicalSecondAssistant',
+        'anesthesiaLevel',
+        'anesthesiaMethod',
+        'anesthesiaDoctor',
+      ],
+      eventAttr: ['baseDict', 'baseDict', 'baseDict', '', 'baseDict'],
       trArr: [
         [
-          {
-            colIndex: '1',
-            borderType: 'none',
-            elementList: [{ value: '初步诊断:', textAlign: 'right' }, { value: '\n' }],
-          },
-          {
-            borderType: 'none',
-            borderPosition: '',
-            colIndex: '2',
-            elementList: [
-              {
-                ...textInput,
-                code: 'diaglist',
-                placeholder: '初步诊断',
-                eventAttr: 'diag_import',
-                showKeyVal: SHOW_KEY_VAL.NAME_KEY,
-                controlId: 'control_bPK67WtwetwetYERYERYwYytryrty8d8',
-                controlType: 2,
-              },
-              { value: '\n' },
-            ],
-          },
+          { elementList: [{ value: '手术操作及编码' }, { value: '\n' }] },
+          { elementList: [{ value: '手术操作及日期' }, { value: '\n' }] },
+          { elementList: [{ value: '手术级别' }, { value: '\n' }] },
+          { elementList: [{ value: '手术及操作名称' }, { value: '\n' }] },
+          { elementList: [{ value: '术者' }, { value: '\n' }] },
+          { elementList: [{ value: '1助' }, { value: '\n' }] },
+          { elementList: [{ value: '2助' }, { value: '\n' }] },
+          { elementList: [{ value: '切口愈合等级' }, { value: '\n' }] },
+          { elementList: [{ value: '麻醉等级' }, { value: '\n' }] },
+          { elementList: [{ value: '麻醉医师' }, { value: '\n' }] },
+        ],
+        [
+          { elementList: [{ value: '\n' }] },
+          { elementList: [{ value: '\n' }] },
+          { elementList: [{ value: '\n' }] },
+          { elementList: [{ value: '\n' }] },
+          { elementList: [{ value: '\n' }] },
+          { elementList: [{ value: '\n' }] },
+          { elementList: [{ value: '\n' }] },
+          { elementList: [{ value: '\n' }] },
+          { elementList: [{ value: '\n' }] },
+          { elementList: [{ value: '\n' }] },
+        ],
+        [
+          { elementList: [{ value: '\n' }] },
+          { elementList: [{ value: '\n' }] },
+          { elementList: [{ value: '\n' }] },
+          { elementList: [{ value: '\n' }] },
+          { elementList: [{ value: '\n' }] },
+          { elementList: [{ value: '\n' }] },
+          { elementList: [{ value: '\n' }] },
+          { elementList: [{ value: '\n' }] },
+          { elementList: [{ value: '\n' }] },
+          { elementList: [{ value: '\n' }] },
         ],
       ],
     },
@@ -353,32 +423,32 @@ const elementList = {
     {
       value:
         '左左左左文字测试中马同为亚太重要发展中国家、新兴市场经济体代表和全球南方重要参与者，两国都致力于维护亚洲家园的和平发展2',
-      textAlign: 'left',
+      textAlign: textAlign.LEFT,
     },
     { value: '\n' },
     {
       value:
         '中中中中中中文字测试中马同为亚太重要发展中国家、新兴市场经济体代表和全球南方重要参与者，两国都致力于维护亚洲家园的和平发展3',
-      textAlign: 'center',
+      textAlign: textAlign.CENTER,
     },
     { value: '\n' },
     {
       value:
         '右右右右右文字测试中马同为亚太重要发展中国家、新兴市场经济体代表和全球南方重要参与者，两国都致力于维护亚洲家园的和平发展4',
-      textAlign: 'right',
+      textAlign: textAlign.RIGHT,
     },
     { value: '\n' },
     {
       value:
         '两端对齐两端对齐两端对齐两端对齐两端对齐文字测试中马同为亚太重要发展中国家、新兴市场经济体代表和全球济体代表和全球南方重要参与者，两国都致力于维护亚洲家园的和平发展5',
-      textAlign: 'end',
+      textAlign: textAlign.END,
       fontSize: 20,
     },
     { value: '\n' },
     {
       value:
         '分散对齐分散对齐分散对齐文字测试中马同为亚太重要发展中国家、新兴市场经济体代表和全球南方重要参与者，两国都致力于维护亚洲家园的和平发展6',
-      textAlign: 'spaceAround',
+      textAlign: textAlign.SPACE_AROUND,
     },
     { value: '\n' },
     {
@@ -607,15 +677,15 @@ const elementList = {
             elementList: [
               {
                 ...textInput,
-                code: 'chief2',
+                code: 'chiefName',
                 eventAttr: 'baseDict',
                 controlId: 'control_bPKfasfgaqwrqw6764646d8',
+                interlinkKey: ['chiefName', 'chiefCode'],
               },
               {
                 ...textInput,
-                code: 'age',
+                code: 'ageName',
                 eventAttr: 'baseDict',
-                showKeyVal: SHOW_KEY_VAL.CODE_KEY,
                 controlId: 'control_bPKfsdt345fssfasf36764646d8',
               },
               { value: '哈哈哈哈哈', fontSize: 14, color: '#ac1919' },
@@ -669,13 +739,24 @@ const elementList = {
             colIndex: '3',
             borderType: 'solid',
             borderPosition: '',
-            elementList: [{ value: '表格的测试文字2' }, { value: '\n' }],
+            elementList: [
+              {
+                ...textInput,
+                code: 'chiefCode',
+                eventAttr: 'baseDict',
+                isCode: true,
+                controlId: 'control_bPKfasfga523523qwrqw6764646d8',
+                interlinkKey: ['chiefName', 'chiefCode'],
+              },
+              { value: '表格的测试文字2' },
+              { value: '\n' },
+            ],
           },
           {
             colIndex: '4',
             borderType: 'solid',
             borderPosition: '',
-            elementList: [{ value: '表格的测试文字2' }, { value: '\n' }],
+            elementList: [{ value: '11表格的测试文字2' }, { value: '\n' }],
           },
         ],
         [
@@ -744,11 +825,12 @@ const elementList = {
     },
     {
       ...textInput,
-      code: 'chief2',
+      code: 'chiefName',
       placeholder: '主诉',
       eventAttr: 'baseDict',
       controlId: 'control_bPK67WwY8d8',
       controlParentId: 'control_bPK67WwY777',
+      interlinkKey: ['chiefName', 'chiefCode'],
     },
     {
       ...textInput,
@@ -759,11 +841,12 @@ const elementList = {
     },
     {
       ...textInput,
-      code: 'chief2',
+      code: 'chiefName',
       placeholder: '主诉',
       eventAttr: 'baseDict',
       controlId: 'control_bPK67WwY8d8',
       controlParentId: 'control_bPK67WwY777',
+      interlinkKey: ['chiefName', 'chiefCode'],
     },
     {
       ...textInput,
@@ -915,27 +998,21 @@ export const tmplJson = [
       date: '2025-02-15',
       time: '2024-12-05 13:23:35',
       dropDownVal: '哈哈哈',
-
-      // 对象格式(编码和值)【一般配置了事件属性的】
-      age: {
-        code: 'FSF5.0002412',
-        name: '12',
-      },
-      sex: {
-        code: 'FSF5.000GRTERG412',
-        name: '男',
-      },
+      ageName: '12',
+      ageCode: 'FSF5.0002412',
+      sexName: '男',
+      sexCode: 'FSF5.000GRTERG412',
+      doctorName: '田野',
+      doctorId: 'DDD.00234',
 
       // 数组格式（单选框 和 复选框 选中的值）
       checkInputVal: ['选项2', '选项3'],
 
       // 大控件套小空控件的格式
-      chiefComplaint: '经过${chief1}治疗,康复情况：${chief2}, 目前和正常${chief2},无任何区别',
-      chief1: '1个月',
-      chief2: {
-        code: 'FSF5.000GRwetwetTERG412',
-        name: '完全康复',
-      },
+      chiefComplaint: '经过${chief}治疗,康复情况：${chiefName}, 目前和正常${chiefName},无任何区别',
+      chief: '1个月',
+      chiefName: '完全康复',
+      chiefCode: 'FSF5.4535TERG412',
 
       // 显示不规则模式（如：病案首页诊断列表）
       diagnoseList: [
@@ -962,12 +1039,40 @@ export const tmplJson = [
           operationName: '阑尾炎手术',
           operationCode: 'fFSF4235',
           operationTime: '2025-02-03',
+          operationLevelName: '一级',
+          operationLevelCode: 'FFF.001',
+          surgicalDoctor: '田野',
+          surgicalDoctorId: 'DD.0412',
+          surgicalFirstAssistantId: 'DFASF53',
+          surgicalFirstAssistant: '刘亦菲',
+          surgicalSecondAssistantId: 'HIg7767',
+          surgicalSecondAssistant: '杨幂',
+          anesthesiaMethodCode: 'ft5235235',
+          anesthesiaMethod: '一级',
+          anesthesiaDoctorId: 'TWE4634634',
+          anesthesiaDoctor: '刘诗诗',
+          anesthesiaLevelCode: 'FASFS63463',
+          anesthesiaLevel: '完全愈合',
         },
         {
           id: null,
           operationName: '心梗手术',
           operationCode: 'GE5462WER',
           operationTime: '2025-02-04',
+          operationLevelName: '二级',
+          operationLevelCode: 'FFF.002',
+          surgicalDoctor: '田野2号',
+          surgicalDoctorId: 'DD.0453512',
+          surgicalFirstAssistantId: 'DFASF53',
+          surgicalFirstAssistant: '刘亦菲',
+          surgicalSecondAssistantId: 'HIg7767',
+          surgicalSecondAssistant: '杨幂',
+          anesthesiaMethodCode: 'ft5235235',
+          anesthesiaMethod: '二级',
+          anesthesiaDoctorId: 'TWE4634634',
+          anesthesiaDoctor: '刘诗诗',
+          anesthesiaLevelCode: 'FASFS63463',
+          anesthesiaLevel: '暂时愈合',
         },
       ],
     },
@@ -992,7 +1097,7 @@ export const tmplJson = [
         { value: '  年龄：' },
         {
           ...textInput,
-          code: 'age',
+          code: 'ageName',
           controlId: 'control_bRWDWr23rfsd234wY745',
           placeholder: '年龄',
           value: '{年龄2}',
@@ -1015,22 +1120,21 @@ export const tmplJson = [
         { value: '\n' },
         {
           ...textInput,
-          code: 'chief2',
+          code: 'chiefName',
           eventAttr: 'baseDict',
           controlId: 'control_bPK6tttwetwe7WwY8d8',
           placeholder: '主诉',
           value: '{r}',
+          interlinkKey: ['chiefName', 'chiefCode'],
         },
       ],
       footer: elementList.footer,
     },
     json: {
       name: '张二',
-      age: {
-        code: 'FSF5.0002412',
-        name: '212',
-      },
-      chief2: '张二二二二',
+      ageName: '212',
+      chiefName: '张二二二二',
+      chiefCode: 'FSF5.000GRwetwetTERG412',
     },
   },
   {
@@ -1053,7 +1157,7 @@ export const tmplJson = [
         { value: '  年龄：' },
         {
           ...textInput,
-          code: 'age',
+          code: 'ageName',
           controlId: 'control_bRWDWrrtetwwet23rfsd234wY745',
           placeholder: '年龄',
           value: '{年龄2}',
@@ -1078,10 +1182,7 @@ export const tmplJson = [
     },
     json: {
       name: '张三',
-      age: {
-        code: 'FSF5.0002412',
-        name: '312',
-      },
+      ageName: '312',
     },
   },
 ]

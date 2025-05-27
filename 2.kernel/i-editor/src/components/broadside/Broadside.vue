@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-13 15:40:25
  * @LastEditors: actor
- * @LastEditTime: 2025-05-20 16:58:51
+ * @LastEditTime: 2025-05-23 15:08:45
  * @FilePath: \wos-web\2.kernel\i-editor\src\components\broadside\Broadside.vue
  * @Description: 侧边编辑栏
 -->
@@ -14,21 +14,47 @@
         <el-tree-select
           ref="treeSelectCode"
           clearable
-          @clear="
-            () => {
-              state.special.code = ''
-            }
-          "
+          @clear="clearCode"
           v-model="state.special.code"
           :data="state.Metadata"
           filterable
-          @change="codeChange"
+          @change="onTreeSelectChange"
           :render-after-expand="false"
           :props="{ label: 'name', value: 'identifier', children: 'children' }"
         />
       </el-form-item>
       <el-form-item label="自定义标识" v-if="props.sideConfig.data.code !== undefined">
         <el-input @change="inputCodeChange" :disabled="state.special.code != ''" v-model="props.sideConfig.data.code" clearable />
+      </el-form-item>
+      <el-form-item label="数据抽取标识" v-if="state.special.code">
+        <el-row :gutter="10">
+          <el-col :span="12">
+            <el-dropdown>
+              <el-input v-model="state.special.interlinkKey[0]" />
+              <template #dropdown>
+                <el-tree
+                  style="width: 200px; max-height: 300px"
+                  :data="state.Metadata"
+                  @current-change="(data: any) => handleInterlinkKeyChange(0, data)"
+                  :props="{ label: 'name', children: 'children' }"
+                />
+              </template>
+            </el-dropdown>
+          </el-col>
+          <el-col :span="12">
+            <el-dropdown>
+              <el-input v-model="state.special.interlinkKey[1]" />
+              <template #dropdown>
+                <el-tree
+                  style="width: 200px; max-height: 300px"
+                  :data="state.Metadata"
+                  :props="{ label: 'name', children: 'children' }"
+                  @current-change="(data: any) => handleInterlinkKeyChange(1, data)"
+                />
+              </template>
+            </el-dropdown>
+          </el-col>
+        </el-row>
       </el-form-item>
       <el-form-item label="关联标识" v-if="props.sideConfig.data.relevancyCode !== undefined">
         <el-input v-model="props.sideConfig.data.relevancyCode" clearable />
@@ -215,7 +241,7 @@
 </template>
 
 <script setup lang="ts">
-  import { nextTick, Ref, ref, watch, defineAsyncComponent, reactive, defineProps, computed, onMounted } from 'vue'
+  import { ref, watch, defineAsyncComponent, reactive, defineProps, computed } from 'vue'
   import {
     textInputOptions,
     textFormat,
@@ -226,11 +252,11 @@
     Metadata,
   } from '../../dataset/constant/ElasticArea' // 引入默认数据
   import { IOptionsType, IsideConfigForm } from '../../interface/IPopupData'
-  import { ElementType, editHandleType } from '../../dataset/enum/ElementType'
+  import { ElementType } from '../../dataset/enum/ElementType'
   import { CONTROL_TYPE, SHOW_KEY_VAL } from '../../dataset/constant/Common'
   import { sideConfirmUp } from '../../core/module/popup'
   import { eventOptions } from '../events/common.ts'
-  import { valueEquals } from 'element-plus'
+
   const DropDownBox = defineAsyncComponent(() => import('../popUpBox/DropDownBox.vue'))
   const props = defineProps({
     sideConfig: {
@@ -254,17 +280,31 @@
       currentColor: '', // 当前点击的颜色选择器
       special: {
         code: '',
+        interlinkKey: [null, null],
       },
     }),
     isSmallControlType = ref<boolean>(false)
 
   watch(
+    () => props.sideConfig.data,
+    () => {
+      console.log(55555, props.sideConfig.data)
+    },
+    {
+      deep: true,
+    }
+  )
+  watch(
     () => props.sideConfig.data.controlId,
     () => {
       if (isCodeValid()) {
         state.special.code = props.sideConfig.data.code
+        if (props.sideConfig.data.hasOwnProperty('interlinkKey')) {
+          state.special.interlinkKey = props.sideConfig.data.interlinkKey
+        }
       } else {
         state.special.code = ''
+        state.special.interlinkKey = [null, null]
       }
     },
     {
@@ -291,9 +331,9 @@
     // 递归查找 Metadata 中是否存在 selectedCode
     const findInTree = (data: any[], value: string): boolean => {
       for (const item of data) {
-        if (item.en === value) return true
-        if (item.childList && item.childList.length > 0) {
-          if (findInTree(item.childList, value)) return true
+        if (item.identifier === value) return true
+        if (item.children && item.children.length) {
+          if (findInTree(item.children, value)) return true
         }
       }
       return false
@@ -301,6 +341,13 @@
 
     return findInTree(state.Metadata, selectedCode)
   }
+
+  const clearCode = () => {
+    state.special.code = ''
+    state.special.interlinkKey[0] = null
+    state.special.interlinkKey[1] = null
+  }
+
   const inputCodeChange = () => {
     if (isCodeValid()) {
       state.special.code = props.sideConfig.data.code
@@ -310,13 +357,36 @@
   const DropDownMouseenter = () => {
     props.inst.getCanvasEvent().removeEvent()
   }
-  const codeChange = (value: string) => {
-    if (value) {
-      props.sideConfig.data.code = value
+
+  const onTreeSelectChange = (val: string) => {
+    if (val) {
+      // 递归查找对象
+      function findNode(data: any[], value: string): any | null {
+        for (const item of data) {
+          if (item.identifier === value) return item
+          if (item.children && item.children.length) {
+            const found = findNode(item.children, value)
+            if (found) return found
+          }
+        }
+        return null
+      }
+
+      const selectedNode = findNode(state.Metadata, val)
+      props.sideConfig.data.code = selectedNode.identifier
+      props.sideConfig.data.isCode = selectedNode.isCode
     } else {
       props.sideConfig.data.code = ''
     }
   }
+
+  const handleInterlinkKeyChange = (index: number, data: any) => {
+    if (data.type == 1) {
+      state.special.interlinkKey[index] = data.identifier
+      props.sideConfig.data['interlinkKey'] = state.special.interlinkKey
+    }
+  }
+
   // 展示颜色选择器
   const colorShow = (event: any, color: string) => {
     state.dropDown = true
