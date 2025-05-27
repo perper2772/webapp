@@ -265,6 +265,15 @@ const elementList = {
     },
     { value: '\n' },
     {
+      ...textInput,
+      code: 'signature',
+      placeholder: '签名组件',
+      eventAttr: 'signature',
+      controlId: 'control_2jkowe35443530fwe7',
+      controlType: 2,
+    },
+    { value: '\n' },
+    {
       ...textRadioInput,
       option: '男\n女\n未知性别',
       code: 'fff',

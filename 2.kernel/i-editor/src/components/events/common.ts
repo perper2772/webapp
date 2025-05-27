@@ -8,6 +8,7 @@ import AreaCascader from './AreaCascader.vue' // 省市区事件组件
 import DiagImport from './DiagImport.vue' // 诊断引入组件
 import DatePanel from './DatePanel.vue' // 日期组件
 import DropDown from './DropDown.vue' // 下拉选项组件
+import Signature from './Signature.vue' // 签名组件
 import { IElement } from '../../interface/IElementList'
 import Editor from '../../core/Editor'
 
@@ -55,6 +56,7 @@ export enum EventAttr {
   DATE = 'date',
   DROPDOWNBOX = 'dropDownBox',
   DIAG_IMPORT = 'diag_import',
+  SIGNATURE = 'signature',
 }
 
 /**
@@ -71,6 +73,7 @@ export const eventOptions: Options[] = [
   { label: '市级录入', value: EventAttr.CITY },
   { label: '区、县级录入', value: EventAttr.AREA },
   { label: '诊断引入', value: EventAttr.DIAG_IMPORT },
+  { label: '签名组件', value: EventAttr.SIGNATURE },
 ]
 
 /**
@@ -114,6 +117,12 @@ export const eventConfig: EventConfig[] = [
     sourceType: EventAttr.DROPDOWNBOX,
     popper: {},
     props: ['option', 'isSelection'],
+  },
+  {
+    component: Signature, //签名
+    sourceType: EventAttr.SIGNATURE,
+    popper: { alignCenter: true },
+    props: [],
   },
 ]
 
@@ -183,7 +192,10 @@ const createPopperBox = (options: PopperBoxOptions) => {
 
   //点击div外部关闭
   function handleClickOutside(event: MouseEvent) {
-    if (!div.contains(event.target as Node)) close()
+    const target = event.target as Node
+    // 如果点击在当前弹窗div内，或者在.el-popper内，不关闭
+    if (div.contains(target) || (target instanceof HTMLElement && target.closest('.el-popper'))) return
+    close()
   }
 
   // 监听点击事件
