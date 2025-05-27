@@ -3,8 +3,8 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-21 14:21:30
- * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawSingleCheck.ts
+ * @LastEditTime: 2025-05-16 17:35:50
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\draw\DrawSingleCheck.ts
  * @Description: 绘制单选复选框
  */
 import Editor from '../Editor'
@@ -48,16 +48,21 @@ export class DrawSingleCheck {
    */
   public drawRadio(ctx: CanvasRenderingContext2D, x: number, y: number, element: IElement) {
     let { defaultFontlineHeight, controlBackGroundColor } = this.editor.getSize().getScaleEditorOption(),
+      whDiffNum: number = element.metrics?.width! - element.metrics?.height!,
       rectSize: number = defaultFontlineHeight! - 2, // 宽高度
-      rectX: number = !!x ? x : 0, //x坐标
+      rectX: number = !!x ? x + (!!whDiffNum && whDiffNum > 0 ? whDiffNum : 0) : 0, //x坐标
       rectY: number = !!y ? y - rectSize - 2 : 0, //y坐标
       isSelect: boolean = !!element.isSelect, //是否被选中
       radius: number = rectSize / 2 // 半径
+
+    ctx.save()
+    ctx.beginPath()
+    ctx.setLineDash([])
     ctx.fillStyle = controlBackGroundColor as string
     ctx.fillRect(x, y - element.metrics!.height!, element.metrics!.width!, element.metrics!.height!)
     // 绘制单选框圆圈
     ctx.translate(0.5, 0.5)
-    ctx.beginPath()
+    // ctx.beginPath()
     ctx.arc(rectX + radius, rectY + radius, radius, 0, Math.PI * 2, false)
     ctx.lineWidth = isSelect ? 2 : 1
     ctx.strokeStyle = isSelect ? '#409eff' : '#000' // 如果选中，填充为蓝色，否则为黑色
@@ -70,8 +75,9 @@ export class DrawSingleCheck {
       ctx.arc(rectX + radius, rectY + radius, radius * 0.5, 0, Math.PI * 2, false)
       ctx.fill()
     }
+    ctx.font = element.style!
     ctx.fillStyle = '#000'
-    ctx.fillText(element.value! as string, x + defaultFontlineHeight!, rectY + rectSize - 3)
+    ctx.fillText(element.value! as string, x + defaultFontlineHeight!, rectY + rectSize - 2)
     ctx.translate(-0.5, -0.5)
   }
 
@@ -85,10 +91,14 @@ export class DrawSingleCheck {
    */
   public drawCheckBox(ctx: CanvasRenderingContext2D, x: number, y: number, element: IElement) {
     let { defaultFontlineHeight, controlBackGroundColor } = this.editor.getSize().getScaleEditorOption(),
+      whDiffNum: number = element.metrics?.width! - element.metrics?.height!,
       rectSize: number = defaultFontlineHeight! - 2, // 宽高度
-      rectX: number = !!x ? x : 0, //x坐标
+      rectX: number = !!x ? x + (!!whDiffNum && whDiffNum > 0 ? whDiffNum : 0) : 0, //x坐标
       rectY: number = !!y ? y - rectSize - 2 : 0, //y坐标
       isSelect: boolean = !!element.isSelect //是否被选中
+    ctx.save()
+    ctx.beginPath()
+    ctx.setLineDash([])
     ctx.fillStyle = controlBackGroundColor as string
     ctx.fillRect(x, y - element.metrics!.height!, element.metrics!.width!, element.metrics!.height!)
     // 绘制矩形边框
@@ -111,8 +121,9 @@ export class DrawSingleCheck {
       //  ctx.closePath(); // 闭合路径，不是必须的但可以确保线条闭合
       ctx.stroke() // 绘制对勾线条
     }
+    ctx.font = element.style!
     ctx.fillStyle = '#000'
-    ctx.fillText(element.value! as string, x + defaultFontlineHeight!, rectY + rectSize - 3)
+    ctx.fillText(element.value! as string, x + defaultFontlineHeight!, rectY + rectSize - 2)
     ctx.translate(-0.5, -0.5)
   }
 }

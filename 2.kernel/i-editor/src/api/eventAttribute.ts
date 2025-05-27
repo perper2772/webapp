@@ -12,7 +12,7 @@ import { fetch } from '../utils/network/vHttp'
 export function getComKeyValue(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/origin/emr/dictCom/getComKeyValue',
+    url: '/hos-emr/origin/emr/dictCom/getComKeyValue',
     params,
   })
 }
@@ -21,7 +21,7 @@ export function getComKeyValue(params: any): Promise<unknown> {
 export function getDictDataEle(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/origin/emr/dictCom/getDictDataEle',
+    url: '/hos-emr/origin/emr/dictCom/getDictDataEle',
     params,
   })
 }
@@ -30,13 +30,23 @@ export function getDictDataEle(params: any): Promise<unknown> {
 export function areaInfoQuery(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/origin/emr/area/queryAreaInfo',
+    url: '/hos-emr/origin/emr/area/queryAreaInfo',
     params,
   })
 }
+
 export function queryDataElementTree(): Promise<unknown> {
   return fetch({
     method: 'post',
     url: '/hos-emr/origin/emr/dataEle/queryDataElementTree',
+  })
+}
+
+//患者诊断查询
+export function selectDiagnoseRecordList(params: any): Promise<unknown> {
+  return fetch({
+    method: 'post',
+    url: '/hos-emr/origin/emr//hospitalizedRegister/selectDiagnoseRecordList',
+    params,
   })
 }

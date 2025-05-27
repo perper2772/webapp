@@ -2,9 +2,9 @@
  * @Author: actor
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-07 14:30:40
- * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawBody.ts
+ * @LastEditors: actor
+ * @LastEditTime: 2025-05-13 14:58:33
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\draw\DrawBody.ts
  * @Description: 绘制信息
  */
 import Editor from '../Editor'
@@ -12,6 +12,7 @@ import { TableDraw } from './TableDraw'
 import { Draw } from './Draw'
 import { DrawHeadFooter } from './DrawHeadFooter'
 import { ElementType } from '../../dataset/enum/ElementType'
+import { EditorZone } from '../../dataset/enum/Editor'
 
 export class DrawBody {
   private editor: Editor
@@ -100,7 +101,7 @@ export class DrawBody {
       } else {
         // 如果当前行不是表格，检查是否需要换页
         if (pageFeedHeight > renderHeight + rowHeight) {
-          if (rowList[index].elementList[0].type == ElementType.PAGE_BREAK) {
+          if (rowList[index]?.elementList[0]?.type == ElementType.PAGE_BREAK) {
             renderHeight = pageFeedHeight
           } else {
             renderHeight += rowHeight // 累加当前行高度到绘制高度
@@ -124,7 +125,7 @@ export class DrawBody {
         }
         // 绘制当前行，如果当前页大于预加载页数，则不绘制
         if (coordPage <= currentPage) {
-          this.draw.render({ ctx, renderHeight, rowList: rowList[index], renderWidth: offsetX })
+          this.draw.render({ ctx, renderHeight, rowList: rowList[index], renderWidth: offsetX, zone: EditorZone.BODY })
         }
       }
     }
@@ -151,13 +152,11 @@ export class DrawBody {
         minWidth: rowList.minWidth, // 最小宽度
         minHeight: rowList.minHeight, // 最小高度
       }
-
     // 初始化行列表的绘制高度
     rowList.DrawHeight = []
     rowList.rows.forEach(() => {
       rowList.DrawHeight.push({ currentPage: 0, startCurrentPage: 0, startRenderHeight: 0, renderHeight: 0 })
     })
-
     // 打印Canvas上下文列表，用于调试目的
     for (let a = 0; a < tableData.length; a++) {
       // 保存当前行的绘制页数
@@ -175,10 +174,9 @@ export class DrawBody {
         let renderWidths = renderWidth // 获取当前单元格开始绘画宽度
         //大约1不是第一个单元格
         if (b > 0) {
-          let col = tableData[a][b].col ? tableData[a][b].col - 1 : 0
           //计算之前占用宽度
           for (let index = 0; index < rowList.cols.length; index++) {
-            if (index < b + col) {
+            if (index < b) {
               renderWidths += rowList.cols[index]
             } else {
               break
@@ -199,6 +197,7 @@ export class DrawBody {
           iMeasurementData,
           preloadPage,
           coordPage,
+          zone: EditorZone.BODY,
         })
         // 渲染完成，更新表格的度量数据
         //单元格是否跨行
@@ -256,5 +255,8 @@ export class DrawBody {
     renderHeight = rowList.DrawHeight[rowList.DrawHeight.length - 1].renderHeight
 
     return { currentPage, renderHeight }
+  }
+  public getDraw() {
+    return this.draw
   }
 }

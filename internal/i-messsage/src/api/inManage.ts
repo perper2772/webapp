@@ -50,6 +50,15 @@ export function findInnerMessageRecordPage(params: any): Promise<unknown> {
   })
 }
 
+//站内消息一键阅读
+export function updateBatchReadStatus(params: any): Promise<unknown> {
+  return fetch({
+    method: 'post',
+    url: '/hit-message/innerMessageRecord/updateBatchReadStatus',
+    params,
+  })
+}
+
 //系统通知分页查询
 export function findSystemNotificationPage(params: any): Promise<unknown> {
   return fetch({
@@ -82,5 +91,21 @@ export function removeSystemNotificationById(params: any): Promise<unknown> {
     method: 'post',
     url: '/hit-message/systemNotification/removeSystemNotificationById',
     params,
+  })
+}
+//推送系统通知
+export function pushSystemNotification(params: any): Promise<unknown> {
+  return fetch({
+    method: 'post',
+    url: '/hit-message/systemNotification/pushSystemNotification',
+    params,
+  })
+}
+
+// 获取患者信息
+export function getPatientInfo(params: any): Promise<unknown> {
+  return fetch({
+    method: 'post',
+    url: `/hit-message/visitRecord/getPatientInfo?visitRecordNo=${params.visitRecordNo}`,
   })
 }

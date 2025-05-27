@@ -17,6 +17,7 @@ APP_GLOBAL.CONFIG = {
   NEED_TOKEN: 'N',
   BASE_URL: 'http://192.168.110.91:9000/api/hit-basis',
   FILE_URL: 'http://127.0.0.1:8020/vframe',
+  WEB_SOCKET_URL: 'http://192.168.110.91:9000/api/hit-message/ws',
   ORG_CODE: 'X00000000000000',
   ORG_NAME: '四川大学华西医院',
   APP_LOGO: './image/logo/kzdz.png',

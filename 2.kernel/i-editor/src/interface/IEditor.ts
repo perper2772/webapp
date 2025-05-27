@@ -2,9 +2,9 @@
  * @Author: actor
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-02 14:24:32
- * @FilePath: \webapp\2.kernel\i-editor\src\interface\IEditor.ts
+ * @LastEditors: actor
+ * @LastEditTime: 2025-05-23 14:44:24
+ * @FilePath: \wos-web\2.kernel\i-editor\src\interface\IEditor.ts
  * @Description: editor 相关的配置约束
  */
 import { EditorMode } from '../dataset/enum/Editor'
@@ -52,19 +52,21 @@ export interface IEditorConfig extends IEditorOption {
 }
 
 export interface ICursorRecordData {
-  x?: number
-  y?: number
-  h?: number
-  page?: number
-  colsIndex?: number
-  rowsIndex?: number
-  currentElement?: IElement
-  dataSetCurrent?: IElement
+  x?: number // 鼠标x轴的位置
+  y?: number // 鼠标y轴的位置
+  h?: number // 鼠标的高度
+  page?: number // 页数
+  colsIndex?: number // 鼠标放置在表格的列线上
+  rowsIndex?: number // 鼠标放置在表格的行线上
+  currentElement?: IElement // 当前光标所在的元素
+  dataSetCurrent?: IElement // 当前行
   prevEl?: IElement // 光标前元素
   nxetEl?: IElement // 光标后元素
   tableId?: string | null // 光标触发的那一个表格id
   colIndex?: string | number // 光标触发的表格的列数索引(tr中td的索引)
   rowIndex?: string | number // 光标触发的表格的行数索引(tr的索引)
+  temlIndex?: string | number // 当前点击触发在那一份文书（主要针对多文书）
+  tableConfigAttr?: any // 表格的相关属性
 }
 
 export interface IMouseDowanStartData {

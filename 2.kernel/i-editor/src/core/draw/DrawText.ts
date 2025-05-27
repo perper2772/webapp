@@ -3,12 +3,14 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-03-31 14:04:15
- * @FilePath: \webapp\2.kernel\i-editor\src\core\draw\DrawText.ts
+ * @LastEditTime: 2025-05-12 10:14:26
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\draw\DrawText.ts
  * @Description: 绘制文字信息
  */
 import Editor from '../Editor'
 import { CONTROL_SYMBOL, WRAP } from '../../dataset/constant/Common'
+import { textAlign } from '../../dataset/enum/ElementType'
+import { IElement } from '../../interface/IElementList'
 
 export class DrawText {
   private editor: Editor
@@ -36,17 +38,65 @@ export class DrawText {
       { defaultFontColor } = this.editor.getSize().getScaleEditorOption()
     // selectionELidArr: string[] = this.editor.getSelectionELidArr()
 
+    // // 针对对齐方式设置每个元素绘制的点（居左可以忽略）
+    // if (!!rowList && rowList.hasOwnProperty('textAlign')) {
+    //   switch (rowList.textAlign) {
+    //     case textAlign.CENTER:
+    //       renderWidth += rowList.surplusWidth / 2
+    //       break
+    //     case textAlign.RIGHT:
+    //       renderWidth += rowList.surplusWidth
+    //       break
+    //     case textAlign.END:
+    //       if (rowList.surplusWidth <= rowList.height && item.id != rowList.elementList[0].id) {
+    //         let i: number = rowList.elementList.findIndex((element: IElement) => element.id === item.id),
+    //           diffNum: number = rowList.surplusWidth / (rowList.elementList.length - 2),
+    //           itemAddWidth: number = diffNum * i
+    //         if (item.value == WRAP) {
+    //           itemAddWidth -= diffNum
+    //         }
+    //         renderWidth += itemAddWidth
+    //       }
+    //       break
+    //     case textAlign.SPACE_AROUND:
+    //       if (item.id != rowList.elementList[0].id) {
+    //         let i: number = rowList.elementList.findIndex((element: IElement) => element.id === item.id),
+    //           diffNum: number = rowList.surplusWidth / (rowList.elementList.length - 2),
+    //           itemAddWidth: number = diffNum * i
+    //         if (item.value == WRAP) {
+    //           itemAddWidth -= diffNum
+    //         }
+    //         renderWidth += itemAddWidth
+    //       }
+    //       break
+    //   }
+    // } else {
+    //   // 默认的时候以两端对齐的方式
+    //   if (!!rowList && rowList.surplusWidth <= rowList.height && item.id != rowList.elementList[0].id) {
+    //     let i: number = rowList.elementList.findIndex((element: IElement) => element.id === item.id),
+    //       diffNum: number = rowList.surplusWidth / (rowList.elementList.length - 2),
+    //       itemAddWidth: number = diffNum * i
+    //     if (item.value == WRAP) {
+    //       itemAddWidth -= diffNum
+    //     }
+    //     renderWidth += itemAddWidth
+    //   }
+    // }
+
     ctx.save()
+    ctx.beginPath()
+
     // 渲染背景色 和 控件标记背景色
     if (item.backgroundColor) {
       ctx.beginPath()
       ctx.fillStyle = item.backgroundColor
-      ctx.fillRect(
-        renderWidth,
-        renderHeight - rowList.height - rowList.ascent / 2 + 1,
-        item.metrics.width,
-        rowList.height + rowList.ascent
-      )
+      // ctx.fillRect(
+      //   renderWidth,
+      //   renderHeight - rowList.height - rowList.ascent / 2 + 1,
+      //   item.metrics.width,
+      //   rowList.height + rowList.ascent
+      // )
+      ctx.fillRect(renderWidth, renderHeight - rowList.height, item.metrics.width, rowList.height)
     }
 
     // 绘制鼠标按下移动选区
@@ -78,13 +128,15 @@ export class DrawText {
         prevValue: any = rowList.elementList[j]
       // 下标
       if (item.sub) {
-        ctx.fillText(item.value, renderWidth, renderHeight + prevValue.metrics.height / 2)
+        ctx.fillText(item.value, renderWidth, renderHeight - prevValue.metrics.height / 2)
       }
       // 上标
       if (item.super) {
-        ctx.fillText(item.value, renderWidth, renderHeight - prevValue.metrics.height / 2)
+        ctx.fillText(item.value, renderWidth, renderHeight + prevValue.metrics.height / 2)
       }
     } else if (item.value == WRAP) {
+      ctx.font = '16px SimSun'
+      ctx.fillStyle = '#aeaeae'
       ctx.fillText('↵', renderWidth, renderHeight)
     } else {
       ctx.fillText(item.value, renderWidth, renderHeight)
@@ -93,10 +145,11 @@ export class DrawText {
     // 渲染下划线 或者 渲染删除线
     if (item.underLine || item.lineThrough) {
       ctx.beginPath()
+      ctx.setLineDash([])
       ctx.imageSmoothingEnabled = false
-      ctx.translate(0.5, 0.5)
+      ctx.strokeStyle = !!item.color ? item.color : defaultFontColor
       ctx.lineWidth = 1
-      ctx.strokeStyle = item.color
+      ctx.translate(0.5, 0.5)
 
       // 不管是下划线还是删除线， lineSkew为true， 起点在X轴的位置都向负方向偏移5个像素（防止绘制每一个信息的线连接处又空隙的问题）
       // 渲染下划线
@@ -111,6 +164,7 @@ export class DrawText {
       }
 
       lineSkew = true
+      ctx.translate(-0.5, -0.5)
       ctx.stroke()
     }
     ctx.restore()

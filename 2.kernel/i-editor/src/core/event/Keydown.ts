@@ -10,15 +10,18 @@ import Editor from '../Editor'
 import { isApple } from '../../dataset/constant/Ua'
 import { EventType } from '../../dataset/enum/EventType'
 import { debounceFn } from '../../utils'
+import { Clipboard } from '../../core/clipboard/Clipboard'
 // 按键监听
 export class Keydown {
   private editor: Editor
+  private clipboard: Clipboard
   private pageContainer: HTMLElement
   private getContainerParentNodeRolling: HTMLElement //滚动节点
   constructor(editor: Editor) {
     this.editor = editor
     this.pageContainer = editor.getContainerParentNode()
     this.getContainerParentNodeRolling = editor.getContainerParentNodeRolling()
+    this.clipboard = new Clipboard(this.editor) // 剪切板
   }
   /**
    * 注册事件监听器。
@@ -77,14 +80,19 @@ export class Keydown {
       console.log('点击了重做键', evt)
     } else if (this.isMod(evt) && evt.key === 'c') {
       //复制 ctrl + c
-      console.log('点击了复制键', evt)
+      evt.preventDefault()
+      this.clipboard.copy()
+    } else if (this.isMod(evt) && evt.key === 'v') {
+      //粘贴 ctrl + v
+      evt.preventDefault()
     } else if (this.isMod(evt) && evt.key === 'x') {
       //剪切 ctrl + x
-      console.log('点击了剪切键', evt)
+      evt.preventDefault()
+      this.clipboard.shear()
     } else if (this.isMod(evt) && evt.key === 'a') {
       //全选 ctrl + a
-      console.log('点击了全选键', evt)
       evt.preventDefault() // 阻止默认行为
+      this.clipboard.selectAll()
     } else if (this.isMod(evt) && evt.key === 's') {
       //保存 ctrl + s
       evt.preventDefault()

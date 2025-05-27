@@ -111,9 +111,9 @@ export const ports = {
           stroke: '#5F95FF',
           strokeWidth: 1,
           fill: '#fff',
-          style: {
-            visibility: 'hidden',
-          },
+          // style: {
+          //   visibility: 'hidden',
+          // },
         },
       },
     },
@@ -126,9 +126,9 @@ export const ports = {
           stroke: '#5F95FF',
           strokeWidth: 1,
           fill: '#fff',
-          style: {
-            visibility: 'hidden',
-          },
+          // style: {
+          //   visibility: 'hidden',
+          // },
         },
       },
     },
@@ -141,9 +141,9 @@ export const ports = {
           stroke: '#5F95FF',
           strokeWidth: 1,
           fill: '#fff',
-          style: {
-            visibility: 'hidden',
-          },
+          // style: {
+          //   visibility: 'hidden',
+          // },
         },
       },
     },
@@ -156,9 +156,9 @@ export const ports = {
           stroke: '#5F95FF',
           strokeWidth: 1,
           fill: '#fff',
-          style: {
-            visibility: 'hidden',
-          },
+          // style: {
+          //   visibility: 'hidden',
+          // },
         },
       },
     },
@@ -167,14 +167,14 @@ export const ports = {
     {
       group: 'top',
     },
-    {
-      group: 'right',
-    },
+    // {
+    //   group: 'right',
+    // },
     {
       group: 'bottom',
     },
-    {
-      group: 'left',
-    },
+    // {
+    //   group: 'left',
+    // },
   ],
 }

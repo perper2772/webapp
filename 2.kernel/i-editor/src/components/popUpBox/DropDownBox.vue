@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-27 17:36:58
  * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-04-11 16:37:21
+ * @LastEditTime: 2025-04-18 16:47:51
  * @FilePath: \webapp\2.kernel\i-editor\src\components\popUpBox\DropDownBox.vue
  * @Description: 下拉框封装
 -->
@@ -20,12 +20,11 @@
         :key="index"
         @click="handleClick(item)"
         :style="labelStyle(item)"
-        @mouseenter="(e) => subitem(e, item)"
         :class="{ options: item.children == null, forbidden: item.forbidden }"
       >
         <slot name="footer" :item="item" :index="index">
           <!-- 默认显示内容 -->
-          <div class="item-content">
+          <div class="item-content" @mouseenter="(e) => subitem(e, item)">
             <p style="padding-right: 4px">
               <svg class="icon svg-icon" aria-hidden="true" v-if="item.icon" style="width: 14px; height: 14px">
                 <use :xlink:href="'#icon-edit-' + item.icon"></use>
@@ -57,7 +56,13 @@
               <use :xlink:href="'#icon-edit-' + item.icon"></use>
             </svg>
           </p>
-          <p>{{ item[props.label ? props.label : 'label'] }}</p>
+          <p>
+            <template v-for="(part, partIndex) in parseLabel(item.label)" :key="partIndex">
+              <!-- 点击输入框，禁止触发handleClick点击事件 -->
+              <el-input-number v-if="part === 'n'" style="width: 30px" v-model="item.num" :controls="false" @click.stop />
+              <span v-else>{{ part }}</span>
+            </template>
+          </p>
         </div>
       </div>
     </div>
@@ -199,7 +204,11 @@
       ...props.labelStyle,
     }
   }
-
+  //  parseLabel 方法检测label中是否有num，如果有则替换为数字输入框
+  const parseLabel = (label: string) => {
+    let parts = label.split('')
+    return parts
+  }
   watch(
     () => props.data,
     (newVal) => {
@@ -262,5 +271,9 @@
   .item-content {
     display: flex;
     width: 100%;
+  }
+  :deep(.el-input__wrapper) {
+    padding-left: 0px !important;
+    padding-right: 0px !important;
   }
 </style>

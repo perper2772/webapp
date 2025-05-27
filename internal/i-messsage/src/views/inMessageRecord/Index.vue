@@ -22,14 +22,21 @@
             <el-option v-for="item in messageTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
-        <el-form-item label="业务类型" prop="businessType">
-          <el-select v-model="state.formData.businessType" filterable clearable placeholder="请选择业务类型" @change="onQuery">
-            <el-option v-for="item in businessTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
-          </el-select>
-        </el-form-item>
-        <el-form-item label="应用类型">
+        <el-form-item label="应用类型" prop="applyType">
           <el-select v-model="state.formData.applyType" filterable clearable placeholder="请选择应用类型" @change="onQuery">
             <el-option v-for="item in applyTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
+          </el-select>
+        </el-form-item>
+        <!-- his业务 -->
+        <el-form-item label="业务类型" prop="businessType" v-if="state.formData.applyType === 'HIS'">
+          <el-select v-model="state.formData.businessType" filterable clearable placeholder="请选择业务类型" @change="onQuery">
+            <el-option v-for="item in businessHISTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
+          </el-select>
+        </el-form-item>
+        <!-- 电子病历 -->
+        <el-form-item label="业务类型" prop="businessType" v-if="state.formData.applyType === 'EMR'">
+          <el-select v-model="state.formData.businessType" filterable clearable placeholder="请选择业务类型" @change="onQuery">
+            <el-option v-for="item in businessEMRTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
         <el-form-item label="阅读状态">
@@ -57,14 +64,15 @@
             {{ getEnumName(messageTypeOptions, scope.row.messageType) }}
           </template>
         </el-table-column>
-        <el-table-column label="业务类型" prop="businessType">
-          <template v-slot="scope">
-            {{ getEnumName(businessTypeOptions, scope.row.businessType) }}
-          </template>
-        </el-table-column>
         <el-table-column label="应用类型" prop="applyType">
           <template v-slot="scope">
             {{ getEnumName(applyTypeOptions, scope.row.applyType) }}
+          </template>
+        </el-table-column>
+        <el-table-column label="业务类型" prop="businessType">
+          <template v-slot="scope">
+            <span v-if="scope.row.applyType === 'HIS'"> {{ getEnumName(businessHISTypeOptions, scope.row.businessType) }}</span>
+            <span v-if="scope.row.applyType === 'EMR'"> {{ getEnumName(businessEMRTypeOptions, scope.row.businessType) }}</span>
           </template>
         </el-table-column>
         <el-table-column label="消息标题" prop="messageTitle" />
@@ -113,7 +121,8 @@
   import { findInnerMessageRecordPage, removeInnerMessageTemplate } from '../../api/inManage'
   import {
     messageTypeOptions,
-    businessTypeOptions,
+    businessHISTypeOptions,
+    businessEMRTypeOptions,
     applyTypeOptions,
     EffectiveState,
     linkTypeOptions,
