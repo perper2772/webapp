@@ -126,7 +126,6 @@ export default class CatchOperator extends ELNode {
       end.setData({ model: new ELEndNode(this) }, { overwrite: true })
       cells.push(this.addNode(end))
       this.endNode = end
-
       ;[condition, ...children].forEach((item: ELNode | undefined, index: number) => {
         const next = item || NodeOperator.create(this, NodeTypeEnum.VIRTUAL, ' ')
         next.toCells(options)
