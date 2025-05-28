@@ -27,7 +27,7 @@
 <script setup lang="ts">
   import { ref, reactive } from 'vue'
   import type { FormInstance } from 'element-plus'
-  import PopoverContent from './PopoverContent.vue'
+  import PopoverContent from '../PopoverContent.vue'
 
   const props = withDefaults(
     defineProps<{

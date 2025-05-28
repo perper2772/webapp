@@ -26,7 +26,7 @@
 <script setup lang="ts">
   import { ref } from 'vue'
   import { areaInfoQuery } from '../../api/eventAttribute.ts'
-  import PopoverContent from './PopoverContent.vue'
+  import PopoverContent from '../PopoverContent.vue'
 
   const props = withDefaults(
     defineProps<{

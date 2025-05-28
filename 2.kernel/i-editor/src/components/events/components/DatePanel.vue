@@ -35,7 +35,7 @@
 <script setup lang="ts">
   import { computed, ref } from 'vue'
   import moment from 'moment'
-  import PopoverContent from './PopoverContent.vue'
+  import PopoverContent from '../PopoverContent.vue'
 
   const props = withDefaults(
     defineProps<{

@@ -29,7 +29,7 @@
   import { ref } from 'vue'
   import { selectDiagnoseRecordList } from '../../api/eventAttribute.ts'
   import { ElMessage } from 'element-plus'
-  import PopoverContent from './PopoverContent.vue'
+  import PopoverContent from '../PopoverContent.vue'
 
   const props = withDefaults(
     defineProps<{

@@ -20,8 +20,8 @@
 
 <script setup lang="ts">
   import { computed, ref } from 'vue'
-  import { clearInvalidStrArrSpaces } from '../../utils/clearInvalidSpaces'
-  import PopoverContent from './PopoverContent.vue'
+  import { clearInvalidStrArrSpaces } from '..../../../utils/clearInvalidSpaces
+  import PopoverContent from '../PopoverContent.vue'
 
   const props = withDefaults(
     defineProps<{

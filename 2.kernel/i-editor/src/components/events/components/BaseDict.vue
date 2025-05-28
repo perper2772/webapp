@@ -47,7 +47,7 @@
   import { reactive, ref } from 'vue'
   import { usePagin } from '@e-hit/shared--hooks'
   import { getDictDataEle } from '../../api/eventAttribute.ts'
-  import PopoverContent from './PopoverContent.vue'
+  import PopoverContent from '../PopoverContent.vue'
 
   const props = withDefaults(
     defineProps<{
