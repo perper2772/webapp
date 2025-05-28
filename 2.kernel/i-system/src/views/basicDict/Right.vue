@@ -44,7 +44,6 @@
     <template #pageFooter>
       <el-pagination
         class="pageFooter"
-        small
         v-model:current-page="pageNum"
         v-model:page-size="pageSize"
         :page-sizes="pageSizes"
@@ -193,7 +192,7 @@
 <style lang="scss" scoped>
   .main-content {
     padding: 0;
-    height: calc(100% - 21px);
+    height: calc(100% - 27px);
   }
   .v-title {
     margin-bottom: 6px;
