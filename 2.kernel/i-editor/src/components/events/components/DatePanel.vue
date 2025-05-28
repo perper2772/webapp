@@ -1,38 +1,41 @@
 <template>
-  <div class="date-panel">
-    <div class="picker-editor">
-      <el-input :value="date" />
-      <el-time-picker v-model="time" value-format="HH:mm:ss" :clearable="false" />
+  <PopoverContent>
+    <div class="date-panel">
+      <div class="picker-editor">
+        <el-input :value="date" />
+        <el-time-picker v-model="time" value-format="HH:mm:ss" :clearable="false" />
+      </div>
+      <el-calendar v-model="calendarDate" class="calendar">
+        <!-- 自定义日历头部 -->
+        <template #header>
+          <div class="left">
+            <!-- 年份减少按钮 -->
+            <el-icon class="d-arrow-left" @click="changeDate(-1, 'year')"><DArrowLeft /></el-icon>
+            <!-- 月份减少按钮 -->
+            <el-icon class="arrow-left" @click="changeDate(-1, 'month')"><ArrowLeft /></el-icon>
+          </div>
+          <!-- 当前年份和月份显示 -->
+          <span class="date"> {{ currentYear }} 年 {{ currentMonth }} 月</span>
+          <div class="right">
+            <!-- 月份增加按钮 -->
+            <el-icon class="d-arrow-right" @click="changeDate(1, 'month')"><ArrowRight /></el-icon>
+            <!-- 年份增加按钮 -->
+            <el-icon class="arrow-right" @click="changeDate(1, 'year')"><DArrowRight /></el-icon>
+          </div>
+        </template>
+      </el-calendar>
     </div>
-    <el-calendar v-model="calendarDate" class="calendar">
-      <!-- 自定义日历头部 -->
-      <template #header>
-        <div class="left">
-          <!-- 年份减少按钮 -->
-          <el-icon class="d-arrow-left" @click="changeDate(-1, 'year')"><DArrowLeft /></el-icon>
-          <!-- 月份减少按钮 -->
-          <el-icon class="arrow-left" @click="changeDate(-1, 'month')"><ArrowLeft /></el-icon>
-        </div>
-        <!-- 当前年份和月份显示 -->
-        <span class="date"> {{ currentYear }} 年 {{ currentMonth }} 月</span>
-        <div class="right">
-          <!-- 月份增加按钮 -->
-          <el-icon class="d-arrow-right" @click="changeDate(1, 'month')"><ArrowRight /></el-icon>
-          <!-- 年份增加按钮 -->
-          <el-icon class="arrow-right" @click="changeDate(1, 'year')"><DArrowRight /></el-icon>
-        </div>
-      </template>
-    </el-calendar>
-    <div class="footer">
+    <template #footer>
       <el-button @click="clear">清除</el-button>
       <el-button @click="submit">确定</el-button>
-    </div>
-  </div>
+    </template>
+  </PopoverContent>
 </template>
 
 <script setup lang="ts">
   import { computed, ref } from 'vue'
   import moment from 'moment'
+  import PopoverContent from '../PopoverContent.vue'
 
   const props = withDefaults(
     defineProps<{

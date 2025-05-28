@@ -1,50 +1,53 @@
 <template>
-  <div class="base-dict">
-    <el-form :model="formData" inline class="form-data" ref="formDataRef" @submit.prevent>
-      <el-form-item label="关键字" prop="keyWord">
-        <el-input v-model="formData.keyWord" @keyup.enter="getData" />
-      </el-form-item>
-      <el-form-item>
-        <el-button type="primary" @click="getData">查询</el-button>
-        <el-button @click="props.confirm?.({ name: '', code: '' })">清除</el-button>
-      </el-form-item>
-    </el-form>
-    <el-table
-      :data="tableData"
-      border
-      highlight-current-row
-      v-loading="tableLoading"
-      class="table"
-      @row-dblclick="rowDblclick"
-      scrollbar-always-on
-    >
-      <el-table-column
-        v-for="column in columns"
-        :key="column.prop"
-        :prop="column.prop"
-        :label="column.label"
-        show-overflow-tooltip
-      />
-    </el-table>
-    <div class="page-footer">
-      <el-pagination
-        v-model:current-page="pageNum"
-        v-model:page-size="pageSize"
-        :page-sizes="pageSizes"
-        background
-        :layout="layout"
-        :total="total"
-        @size-change="handleSizeChange"
-        @current-change="handleCurrentChange"
-      />
+  <PopoverContent>
+    <div class="base-dict">
+      <el-form :model="formData" inline class="form-data" ref="formDataRef" @submit.prevent>
+        <el-form-item label="关键字" prop="keyWord">
+          <el-input v-model="formData.keyWord" @keyup.enter="getData" />
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" @click="getData">查询</el-button>
+          <el-button @click="props.confirm?.({ name: '', code: '' })">清除</el-button>
+        </el-form-item>
+      </el-form>
+      <el-table
+        :data="tableData"
+        border
+        highlight-current-row
+        v-loading="tableLoading"
+        class="table"
+        @row-dblclick="rowDblclick"
+        scrollbar-always-on
+      >
+        <el-table-column
+          v-for="column in columns"
+          :key="column.prop"
+          :prop="column.prop"
+          :label="column.label"
+          show-overflow-tooltip
+        />
+      </el-table>
+      <div class="page-footer">
+        <el-pagination
+          v-model:current-page="pageNum"
+          v-model:page-size="pageSize"
+          :page-sizes="pageSizes"
+          background
+          :layout="layout"
+          :total="total"
+          @size-change="handleSizeChange"
+          @current-change="handleCurrentChange"
+        />
+      </div>
     </div>
-  </div>
+  </PopoverContent>
 </template>
 
 <script setup lang="ts">
   import { reactive, ref } from 'vue'
   import { usePagin } from '@e-hit/shared--hooks'
-  import { getDictDataEle } from '../../api/eventAttribute.ts'
+  import { getDictDataEle } from '../../../api/eventAttribute.ts'
+  import PopoverContent from '../PopoverContent.vue'
 
   const props = withDefaults(
     defineProps<{
@@ -103,10 +106,9 @@
 
 <style scoped lang="scss">
   .base-dict {
-    width: 550px;
+    height: 100%;
     display: flex;
     flex-direction: column;
-    height: 450px;
     .form-data {
       .el-form-item {
         width: initial;

@@ -2,13 +2,13 @@
 import { createApp, h, Component, VNode } from 'vue'
 import install from '@/install.ts' // 自定义插件安装函数
 import Popover from './Popover.vue' // 弹出层容器组件
-import CommonDict from './CommonDict.vue' // 公共字典事件组件
-import BaseDict from './BaseDict.vue' // 基础字典事件组件
-import AreaCascader from './AreaCascader.vue' // 省市区事件组件
-import DiagImport from './DiagImport.vue' // 诊断引入组件
-import DatePanel from './DatePanel.vue' // 日期组件
-import DropDown from './DropDown.vue' // 下拉选项组件
-import Signature from './Signature.vue' // 签名组件
+import CommonDict from './components/CommonDict.vue' // 公共字典事件组件
+import BaseDict from './components/BaseDict.vue' // 基础字典事件组件
+import AreaCascader from './components/AreaCascader.vue' // 省市区事件组件
+import DiagImport from './components/DiagImport.vue' // 诊断引入组件
+import DatePanel from './components/DatePanel.vue' // 日期组件
+import DropDown from './components/DropDown.vue' // 下拉选项组件
+import Signature from './components/Signature.vue' // 签名组件
 import { IElement } from '../../interface/IElementList'
 import Editor from '../../core/Editor'
 
@@ -21,6 +21,9 @@ interface Options {
 /** 弹出框配置参数 */
 interface PopperConfig {
   alignCenter?: boolean
+  title?: string
+  width?: number
+  height?: number
 }
 
 /** 事件配置项类型 */
@@ -85,24 +88,24 @@ export const eventConfig: EventConfig[] = [
   {
     component: BaseDict,
     sourceType: EventAttr.BASEDICT,
-    popper: { alignCenter: true },
+    popper: { alignCenter: true, title: '字典录入', width: 550, height: 450 },
   },
   {
     component: AreaCascader,
     sourceType: [EventAttr.PROVINCE, EventAttr.CITY, EventAttr.AREA], // 支持的事件类型
-    popper: { alignCenter: true },
+    popper: { alignCenter: true, title: '地区录入', width: 550, height: 450 },
     props: ['eventAttr'],
   },
   {
     component: CommonDict,
     sourceType: [EventAttr.PERSONNEL, EventAttr.DEPT, EventAttr.DIAGNOSIS, EventAttr.OPERATION], // 支持的事件类型
-    popper: { alignCenter: true },
+    popper: { alignCenter: true, title: '字典录入', width: 550, height: 450 },
     props: ['eventAttr'],
   },
   {
     component: DiagImport,
     sourceType: EventAttr.DIAG_IMPORT,
-    popper: { alignCenter: true },
+    popper: { alignCenter: true, title: '诊断录入', width: 550, height: 350 },
     props: [],
   },
   /** 自定义组件*/
@@ -121,7 +124,7 @@ export const eventConfig: EventConfig[] = [
   {
     component: Signature, //签名
     sourceType: EventAttr.SIGNATURE,
-    popper: { alignCenter: true },
+    popper: { alignCenter: true, title: '签名' },
     props: [],
   },
 ]
