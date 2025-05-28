@@ -29,6 +29,7 @@
     "build:i-workflow-deploy": "pnpm --dir ./1.deploy/i-workflow-deploy run build",
     "build:i-emr-deploy": "pnpm --dir ./1.deploy/i-emr-deploy run build",
     "build:i-operation-deploy": "pnpm --dir ./1.deploy/i-operation-deploy run build",
+    "build:i-reg-deploy": "pnpm --dir ./1.deploy/i-reg-deploy run build",
     "prepare": "husky install",
     "lint": "lint-staged --allow-empty",
     "docs": "pnpm -C docs dev",
