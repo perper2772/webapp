@@ -1,6 +1,6 @@
 <template>
-  <div class="drop-down">
-    <div class="dropdown-wrap">
+  <PopoverContent>
+    <div class="drop-down">
       <div
         :class="['dropdown-item', { active: selectList.includes(item) }]"
         v-for="item in dropdownList"
@@ -11,16 +11,17 @@
         <el-icon v-if="selectList.includes(item)"><Check /></el-icon>
       </div>
     </div>
-    <div class="footer">
+    <template #footer>
       <el-button type="primary" @click="submit">确定</el-button>
       <el-button @click="clear">清除</el-button>
-    </div>
-  </div>
+    </template>
+  </PopoverContent>
 </template>
 
 <script setup lang="ts">
   import { computed, ref } from 'vue'
   import { clearInvalidStrArrSpaces } from '../../utils/clearInvalidSpaces'
+  import PopoverContent from './PopoverContent.vue'
 
   const props = withDefaults(
     defineProps<{
@@ -72,32 +73,24 @@
 
 <style scoped lang="scss">
   .drop-down {
-    .dropdown-wrap {
+    display: flex;
+    flex-direction: column;
+    min-width: 100px;
+    .dropdown-item {
+      height: 35px;
+      line-height: 35px;
+      cursor: pointer;
+      color: #606266;
       display: flex;
-      flex-direction: column;
-      border-bottom: 1px solid #ebeef5;
-      .dropdown-item {
-        height: 35px;
-        line-height: 35px;
-        padding-left: 10px;
-        cursor: pointer;
-        color: #606266;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        &:hover {
-          background-color: #f5f7fa;
-        }
-      }
-      .active {
-        color: #409eff;
-        font-weight: 700;
+      justify-content: space-between;
+      align-items: center;
+      &:hover {
+        background-color: #f5f7fa;
       }
     }
-    .footer {
-      display: flex;
-      justify-content: center;
-      margin-top: 10px;
+    .active {
+      color: #409eff;
+      font-weight: 700;
     }
   }
 </style>

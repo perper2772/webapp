@@ -1,5 +1,5 @@
 <template>
-  <div class="area-cascader">
+  <PopoverContent>
     <el-table
       :data="tableData"
       border
@@ -17,15 +17,16 @@
         show-overflow-tooltip
       />
     </el-table>
-    <div class="footer">
+    <template #footer>
       <el-button @click="props.confirm?.({ name: '', code: '' })">清除</el-button>
-    </div>
-  </div>
+    </template>
+  </PopoverContent>
 </template>
 
 <script setup lang="ts">
   import { ref } from 'vue'
   import { areaInfoQuery } from '../../api/eventAttribute.ts'
+  import PopoverContent from './PopoverContent.vue'
 
   const props = withDefaults(
     defineProps<{
@@ -73,19 +74,7 @@
 </script>
 
 <style scoped lang="scss">
-  .area-cascader {
-    width: 550px;
-    height: 450px;
-    display: flex;
-    flex-direction: column;
-    .table {
-      flex: 1;
-      height: 0;
-    }
-    .footer {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: 10px;
-    }
+  .table {
+    height: 100%;
   }
 </style>

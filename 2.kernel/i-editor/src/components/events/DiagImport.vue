@@ -1,5 +1,5 @@
 <template>
-  <div class="diag-import">
+  <PopoverContent>
     <el-table
       :data="tableData"
       border
@@ -18,17 +18,18 @@
         show-overflow-tooltip
       />
     </el-table>
-    <div class="footer">
+    <template #footer>
       <el-button type="primary" @click="submit">确定</el-button>
       <el-button @click="clear">清除</el-button>
-    </div>
-  </div>
+    </template>
+  </PopoverContent>
 </template>
 
 <script setup lang="ts">
   import { ref } from 'vue'
   import { selectDiagnoseRecordList } from '../../api/eventAttribute.ts'
   import { ElMessage } from 'element-plus'
+  import PopoverContent from './PopoverContent.vue'
 
   const props = withDefaults(
     defineProps<{
@@ -92,20 +93,7 @@
 </script>
 
 <style scoped lang="scss">
-  .diag-import {
-    width: 550px;
-    display: flex;
-    flex-direction: column;
-    height: 350px;
-    .table {
-      flex: 1;
-      height: 0;
-    }
-    .footer {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: 10px;
-      padding-right: 10px;
-    }
+  .table {
+    height: 100%;
   }
 </style>
