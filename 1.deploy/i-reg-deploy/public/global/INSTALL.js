@@ -475,34 +475,13 @@ APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
   'basis--i-context': 'http://localhost:3080',
   'demo--i-test': 'http://localhost:3081',
-  'i-hos-base': 'http://192.168.124.188:3098',
-  'i-emr': 'http://192.168.124.188:3099',
-  'i-hos-dts': 'http://192.168.124.188:3068', // 医生工作站
-  'i-hos-nurse': 'http://192.168.124.188:3069', // 护士工作站
-  'i-hos-pharmacy': 'http://192.168.124.188:3070', // 药房药库
-  'i-hos-bill': 'http://192.168.124.188:3071', // 账单计费
-  'i-hos-pay': 'http://192.168.124.188:3072', // 支付
-  'i-hos-material': 'http://192.168.124.188:3074', // 材料
-  'i-hos-report': 'http://192.168.124.188:3075', // 报表
-  'i-hos-path': 'http://192.168.124.188:3076', // 临床路径
-  'i-hos-peis': 'http://192.168.124.188:3077', // 体检
+  'i-reg-web': 'http://192.168.124.188:3040',
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {
   'basis--i-context': 'http://localhost:4004',
   'demo--i-test': 'http://localhost:4005',
-  'i-emr': 'http://192.168.110.90/dev/webapp/i-emr',
-  'i-hos-base': 'http://192.168.110.90/dev/webapp/i-hos-base',
-  'i-hos-dts': 'http://192.168.110.90/dev/webapp/i-hos-dts',
-  'i-hos-nurse': 'http://192.168.110.90/dev/webapp/i-hos-nurse',
-  'i-hos-pharmacy': 'http://192.168.110.90/dev/webapp/i-hos-pharmacy',
-  'i-hos-bill': 'http://192.168.110.90/dev/webapp/i-hos-bill',
-  'i-hos-pay': 'http://192.168.110.90/dev/webapp/i-hos-pay',
-  'i-hos-material': 'http://192.168.110.90/dev/webapp/i-hos-material',
-  'i-hos-report': 'http://192.168.110.90/dev/webapp/i-hos-report',
-  'i-hos-path': 'http://192.168.110.90/dev/webapp/i-hos-path',
-  'i-hos-peis': 'http://192.168.110.90/dev/webapp/i-hos-peis',
-  'i-workflow': 'http://192.168.110.90/dev/webapp/i-his-workflow',
+  'i-reg-web': 'http://192.168.110.90/dev/webapp/i-reg-web',
 }
 //注册全局方法
 APP_GLOBAL.FUNC = {}
