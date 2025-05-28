@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-27 17:24:36
+ * @LastEditTime: 2025-05-28 16:48:15
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -137,7 +137,6 @@ export class ConvertToCanvasData {
 
     for (let i: number = 0; i < elementList.length; i++) {
       let itemElement: IElement = elementList[i],
-        nextElement: IElement = i < elementList.length - 2 ? elementList[i + 1] : null,
         prevElement: IElement = i > 0 ? elementList[i - 1] : null
 
       // 遇到表格需要递归进去处理每一个td的节点元素
@@ -148,44 +147,36 @@ export class ConvertToCanvasData {
           }
         }
       } else {
-        // 不是控件标识，直接清除记录中括号的标识
-        // if(!itemElement.controlType){
-        //   bracketCode = ''
-        // }
+        if (
+          (!!itemElement?.controlParentId && prevElement?.controlId) ||
+          (!!itemElement?.controlId && prevElement?.controlParentId)
+        ) {
+          // ----抽取被大括号包的数据
+          if (itemElement?.controlParentId == prevElement?.controlId && !!itemElement?.code) {
+            // 记录有大括号控件的标识， 被大括号所包含的的控件有标识code需要单独抽取数据， 并且还拼接大括号的数据
+            if (!!itemElement.interlinkKey && !!itemElement.valueAttr) {
+              // 抽取控件相关的数据（一般包含code，name）， interlinkKey第一个字段时对应的name，interlinkKey第二个字段对应的code
+              json[itemElement.interlinkKey[0]] = itemElement.valueAttr.name
+              json[itemElement.interlinkKey[1]] = itemElement.valueAttr.code
+            } else if (
+              !!itemElement.type &&
+              (itemElement.type == ElementType.CHECKBOX || itemElement.type == ElementType.RADIO)
+            ) {
+              // 抽取选择框和单选框被选中的数组
+              json[itemElement.code] = JSON.parse(itemElement.selectValue as string)
+            } else {
+              // 抽取普通节点的数据
+              json[itemElement.code] = !!itemElement.value ? itemElement.value : ''
+            }
+            json[bracketCode] += '${' + itemElement.code + '}'
+          } else if (itemElement?.controlId == prevElement?.controlParentId) {
+            json[bracketCode] += !!itemElement.value ? itemElement.value : ''
+          }
+        } else if (!!itemElement?.code) {
+          // 首次遇到大括号， 记录当前的的标识code
+          bracketCode =
+            !!itemElement?.controlType && itemElement?.controlType == CONTROL_TYPE.TYPE2 ? (itemElement.code as string) : ''
 
-        // if(!!itemElement.code && !!itemElement.controlType && itemElement.controlType == CONTROL_TYPE.TYPE2 && !bracketCode){
-        //   // ---- 首次遇到大括号控件，保存记录当前的code，并且抽取数据
-        //   bracketCode = itemElement.code as string
-        //   json[itemElement.code] = !!itemElement.value ? itemElement.value : ""
-
-        // }else if(!!bracketCode && itemElement.controlParentId == prevElement.controlId){
-        //   // ----抽取被大括号包的数据
-        //   // 记录有大括号控件的标识， 被大括号所包含的的控件有标识code需要单独抽取数据， 并且还拼接大括号的数据
-        //   if(!!itemElement.code){
-        //     if(!!itemElement.interlinkKey && !!itemElement.valueAttr){
-        //       // 抽取控件相关的数据（一般包含code，name）， interlinkKey第一个字段时对应的name，interlinkKey第二个字段对应的code
-        //       json[itemElement.interlinkKey[0]]= itemElement.valueAttr.name
-        //       json[itemElement.interlinkKey[1]]= itemElement.valueAttr.code
-        //     }else if(!!itemElement.type && (itemElement.type == ElementType.CHECKBOX || itemElement.type == ElementType.RADIO)){
-        //       // 抽取选择框和单选框被选中的数组
-        //       json[itemElement.code]= JSON.parse(itemElement.selectValue as string)
-        //     }else{
-        //       // 抽取普通节点的数据
-        //       json[itemElement.code]= !!itemElement.value ? itemElement.value : ""
-        //     }
-        //     json[bracketCode] += '${'+ itemElement.code +'}'
-        //   }else{
-        //     let value: string = ''
-        //     if(!!itemElement.type && (itemElement.type == ElementType.CHECKBOX || itemElement.type == ElementType.RADIO)){
-        //       value = itemElement.selectValue as string
-        //     } else{
-        //       value = !!itemElement.value ? (itemElement.value as string) : ""
-        //     }
-        //     json[bracketCode] += value
-        //   }
-
-        // }else
-        if (!!itemElement.code) {
           // ----抽取普通节点的数据
           if (!!itemElement.interlinkKey && !!itemElement.valueAttr) {
             // 抽取控件相关的数据（一般包含code，name）， interlinkKey第一个字段时对应的name，interlinkKey第二个字段对应的code
