@@ -27,7 +27,7 @@
 
 <script setup lang="ts">
   import { ref } from 'vue'
-  import { selectDiagnoseRecordList } from '../../api/eventAttribute.ts'
+  import { selectDiagnoseRecordList } from '../../../api/eventAttribute.ts'
   import { ElMessage } from 'element-plus'
   import PopoverContent from '../PopoverContent.vue'
 
