@@ -146,7 +146,8 @@
     "vue-qr": "^4.0.9",
     "vue-router": "^4.3.3",
     "vuedraggable": "^4.1.0",
-    "wangeditor": "^4.7.15"
+    "wangeditor": "^4.7.15",
+    "pinyin-pro": "^3.26.0"
   },
   "devDependencies": {
     "@types/crypto-js": "^4.2.2",
