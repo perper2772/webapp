@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-05-28 16:52:51
+ * @LastEditTime: 2025-05-28 17:48:45
  * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -188,14 +188,14 @@ const elementList = {
     {
       ...textInput,
       code: 'ZZZZ',
-      placeholder: '主诉',
+      placeholder: 'gew',
       controlId: 'control_bPK67WwY75577',
       controlType: 2,
     },
     {
       ...textInput,
       code: 'LL',
-      placeholder: '主诉',
+      placeholder: 'twetwe',
       eventAttr: 'baseDict',
       controlId: 'control_bPKwet235124twet67WwY878568457854d8',
       controlParentId: 'control_bPK67WwY75577',
@@ -203,7 +203,7 @@ const elementList = {
     {
       ...textInput,
       code: 'ZZZZ',
-      placeholder: '主诉',
+      placeholder: 'gew',
       controlId: 'control_bPK67WwY75577',
       controlType: 2,
     },

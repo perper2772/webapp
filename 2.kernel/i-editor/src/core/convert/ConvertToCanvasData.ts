@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-28 16:48:15
+ * @LastEditTime: 2025-05-29 10:08:24
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -141,9 +141,39 @@ export class ConvertToCanvasData {
 
       // 遇到表格需要递归进去处理每一个td的节点元素
       if (!!itemElement.type && itemElement.type === ElementType.TABLE) {
-        for (let tr of itemElement.trArr) {
-          for (let td of tr) {
-            this.toConvertSaveData({ elementList: td.elementList, json })
+        if (!!itemElement?.code && !!itemElement?.columns!) {
+          let columns: string[] = itemElement?.columns,
+            startRowIndex: number = (itemElement.tableStartLoadingRowIndex ?? 1) - 1
+
+          for (let rIndex: number = startRowIndex; rIndex < itemElement.trArr.length; rIndex++) {
+            let trData: any = itemElement.trArr[rIndex],
+              trJson: any = json[itemElement?.code][rIndex - startRowIndex] ?? {}
+
+            if (!trData || !trData.length) break
+
+            if (!Object.keys(trJson).length) {
+              json[itemElement?.code].push(trJson)
+            }
+
+            for (let cIndex: number = 0; cIndex < trData.length; cIndex++) {
+              let tdData: any = trData[cIndex],
+                tdValue: string = ''
+
+              for (let t: number = 0; t < tdData.elementList.length; t++) {
+                let tdElementValue: string | number = tdData.elementList[t].value
+                if (t + 1 == tdData.elementList.length && tdElementValue == WRAP) {
+                  tdElementValue = ''
+                }
+                tdValue += tdElementValue
+                trJson[columns[cIndex]] = tdValue
+              }
+            }
+          }
+        } else {
+          for (let tr of itemElement.trArr) {
+            for (let td of tr) {
+              this.toConvertSaveData({ elementList: td.elementList, json })
+            }
           }
         }
       } else {
