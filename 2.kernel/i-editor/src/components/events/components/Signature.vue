@@ -169,6 +169,7 @@
         .avatar {
           width: 30px;
           position: relative;
+          margin-bottom: 3px;
         }
       }
 
