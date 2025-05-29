@@ -89,6 +89,7 @@ export const eventConfig: EventConfig[] = [
     component: BaseDict,
     sourceType: EventAttr.BASEDICT,
     popper: { alignCenter: true, title: '字典录入', width: 550, height: 450 },
+    props: ['code'],
   },
   {
     component: AreaCascader,

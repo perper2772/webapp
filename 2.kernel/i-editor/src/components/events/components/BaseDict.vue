@@ -52,6 +52,7 @@
   const props = withDefaults(
     defineProps<{
       confirm: (data: { name: string; code: string }) => void
+      code: ''
     }>(),
     {}
   )
@@ -79,7 +80,7 @@
     tableLoading.value = true
     getDictDataEle({
       ...formData,
-      identifier: 'nation',
+      identifier: props.code,
       pageNum: pageNum.value,
       pageSize: pageSize.value,
     })
