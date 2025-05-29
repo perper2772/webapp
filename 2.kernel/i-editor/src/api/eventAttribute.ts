@@ -46,7 +46,51 @@ export function queryDataElementTree(): Promise<unknown> {
 export function selectDiagnoseRecordList(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hos-emr/origin/emr//hospitalizedRegister/selectDiagnoseRecordList',
+    url: '/hos-emr/origin/emr/hospitalizedRegister/selectDiagnoseRecordList',
+    params,
+  })
+}
+
+//签名保存
+export function saveSign(params: any): Promise<unknown> {
+  return fetch({
+    method: 'post',
+    url: '/hos-emr/origin/emr/sign/saveSign',
+    params,
+  })
+}
+
+//删除签名
+export function deleteSign(id: number): Promise<unknown> {
+  return fetch({
+    method: 'post',
+    url: `/hos-emr/origin/emr/sign/deleteSignById?id=${id}`,
+  })
+}
+
+//签名列表查询
+export function querySignList(params: any): Promise<unknown> {
+  return fetch({
+    method: 'post',
+    url: '/hos-emr/origin/emr/sign/querySignList',
+    params,
+  })
+}
+
+//账号查询用户
+export function beforeLoginGetUserName(params: any): Promise<unknown> {
+  return fetch({
+    method: 'post',
+    url: window.APP_GLOBAL.CONFIG.BASE_URL + '/hit-basis/origin/basis/sysUser/beforeLoginGetUserName',
+    params,
+  })
+}
+
+//用户登录验证
+export function beforeLoginGetRoleList(params: any): Promise<unknown> {
+  return fetch({
+    method: 'post',
+    url: window.APP_GLOBAL.CONFIG.BASE_URL + '/hit-basis/origin/basis/sysUser/beforeLoginGetRoleList',
     params,
   })
 }
