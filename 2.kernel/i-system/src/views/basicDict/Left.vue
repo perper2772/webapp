@@ -21,7 +21,15 @@
       </el-form>
     </template>
     <template #default>
-      <el-table :data="tableData" stripe border highlight-current-row v-loading="tableLoading" @row-click="rowClick">
+      <el-table
+        ref="tableRef"
+        :data="tableData"
+        stripe
+        border
+        highlight-current-row
+        v-loading="tableLoading"
+        @row-click="rowClick"
+      >
         <el-table-column label="序号" type="index" align="center" width="55" />
         <el-table-column label="字典编码" prop="code" />
         <el-table-column label="字典名称" prop="name" />
@@ -57,8 +65,8 @@
   <CategoryFormModal v-model="formModal" @getPage="onQuery" v-if="formModal" :rowData="rowData" />
 </template>
 <script setup lang="ts">
-  import { reactive, ref, watch } from 'vue'
-  import type { FormInstance } from 'element-plus'
+  import { reactive, ref, watch, onMounted } from 'vue'
+  import type { TableInstance, FormInstance } from 'element-plus'
   import { usePagin } from '@e-hit/shared--hooks'
   import { ElMessageBox, ElMessage } from 'element-plus'
   import CategoryFormModal from './CategoryFormModal.vue'
@@ -74,6 +82,7 @@
   })
   const tableData: any = ref([])
   const tableLoading: any = ref(false)
+  const tableRef = ref<TableInstance>() //表格实例
   //获取分页参数
   const { pageNum, pageSize, total, layout, pageSizes, handleSizeChange, handleCurrentChange }: any = usePagin(getData)
   //新增、修改弹窗
@@ -106,7 +115,7 @@
       type: 'warning',
     }).then((): void => {
       dictCategoryDelete({
-        ids: [row.id],
+        id: row.id,
       }).then((res: any): void => {
         let data = res.data
         if (data) {
@@ -134,13 +143,17 @@
       defaultCurrentRow.value = null
       Bus.emit('getPage', {}) // 触发兄弟组件的方法
       if (newVal?.length) {
-        console.log('ddddddddddddddddd')
         defaultCurrentRow.value = newVal[0].id
+        tableRef.value!.setCurrentRow(newVal[0])
         Bus.emit('getPage', newVal[0]) // 触发兄弟组件的方法
       }
     },
     { deep: true }
   )
+  onMounted((): void => {
+    //初始化请求
+    onQuery()
+  })
 </script>
 <style lang="scss" scoped>
   .main-content {

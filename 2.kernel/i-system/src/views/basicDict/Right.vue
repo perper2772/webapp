@@ -21,7 +21,7 @@
       </el-form>
     </template>
     <template #default>
-      <el-table :data="tableData" stripe border highlight-current-row v-loading="tableLoading">
+      <el-table :data="tableData" rowKey="id" stripe border highlight-current-row v-loading="tableLoading">
         <el-table-column label="序号" type="index" align="center" width="55" />
         <el-table-column label="字典项编码" prop="code" />
         <el-table-column label="字典项名称" prop="name" />
@@ -33,27 +33,14 @@
           </template>
         </el-table-column>
 
-        <el-table-column label="操作" width="125">
+        <el-table-column label="操作" width="175">
           <template #default="{ row }">
-            <el-button type="primary" text @click="addModal(null)">新增</el-button>
+            <el-button type="primary" text @click="addModal(row)">新增</el-button>
             <el-button type="primary" text @click="openModal(row)">编辑</el-button>
             <el-button type="danger" text @click="onDelete(row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
-    </template>
-    <template #pageFooter>
-      <el-pagination
-        class="pageFooter"
-        v-model:current-page="pageNum"
-        v-model:page-size="pageSize"
-        :page-sizes="pageSizes"
-        background
-        :layout="layout"
-        :total="total"
-        @size-change="handleSizeChange"
-        @current-change="handleCurrentChange"
-      />
     </template>
   </v-main>
   <!-- 字典大类 新增、修改 -->
@@ -70,7 +57,6 @@
 </template>
 <script setup lang="ts">
   import { reactive, ref, onMounted, onActivated, onDeactivated, onUnmounted } from 'vue'
-  import { usePagin } from '@e-hit/shared--hooks'
   import { ElMessageBox, ElMessage } from 'element-plus'
   import SubclassFormModal from './SubclassFormModal.vue'
   import { dictSubclassPage, dictCategoryDelete } from '../../api/dictManage'
@@ -91,21 +77,15 @@
   })
   const tableData: any = ref([])
   const tableLoading: any = ref(false)
-  //获取分页参数
-  const { pageNum, pageSize, total, layout, pageSizes, handleSizeChange, handleCurrentChange }: any = usePagin(getData)
   function getData(): void {
     tableLoading.value = true
     dictSubclassPage({
       ...formData,
-      pageNum: pageNum.value,
-      pageSize: pageSize.value,
     })
       .then((res: any): void => {
         let data = res.data
-        if (data) {
-          tableData.value = data.records
-          total.value = data.total
-        }
+        console.log(data)
+        tableData.value = data
       })
       .finally((): void => {
         tableLoading.value = false
@@ -118,7 +98,7 @@
       type: 'warning',
     }).then((): void => {
       dictCategoryDelete({
-        ids: [row.id],
+        id: row.id,
       }).then((res: any): void => {
         let data = res.data
         if (data) {
@@ -156,7 +136,6 @@
 
   //查询
   const onQuery = () => {
-    pageNum.value = 1
     getData()
   }
   let executeBusFun = () => {
@@ -164,10 +143,12 @@
       //监听兄弟组件传过来的值
       Bus.on('getPage', (data: any): void => {
         console.log(data)
-        knowName.value = data.name
-        formData.pubTopId = data.id
-        parentData.parentCode = data.code
-        onQuery()
+        if (data.id) {
+          knowName.value = data.name
+          formData.pubTopId = data.id
+          parentData.parentCode = data.code
+          onQuery()
+        }
       })
     })
   }
