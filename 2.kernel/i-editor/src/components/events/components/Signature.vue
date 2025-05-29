@@ -76,6 +76,7 @@
 
   // 账号输入框失焦时，获取用户名
   const handlebBlur = async () => {
+    if (!formData.account) return
     const res: any = await beforeLoginGetUserName({ loginName: formData.account })
     formData.empName = res.data
   }
@@ -92,6 +93,7 @@
         })
 
         if (!userRes.data || !userRes.data.length) return
+
         // 保存签名
         const signRes: any = await saveSign({
           visitRecordNo: 'H241216141043',
@@ -102,11 +104,11 @@
         })
 
         if (signRes.data) {
-          ElMessage({ message: `签名成功`, type: 'success' })
           // 更新签名人列表
           const userNameList = signedList.value.map((i: any) => i.signUserName)
           userNameList.push(formData.empName)
           props.confirm(userNameList.join(','))
+          ElMessage({ message: `签名成功`, type: 'success' })
         }
       }
     })
@@ -117,9 +119,9 @@
     deleteSign(id).then((res: any) => {
       const data = res.data
       if (data) {
-        ElMessage({ message: `取消成功`, type: 'success' })
         const userNameList = signedList.value.filter((i: any) => i.id != id).map((i: any) => i.signUserName)
         props.confirm(userNameList.join(','))
+        ElMessage({ message: `取消成功`, type: 'success' })
       }
     })
   }
