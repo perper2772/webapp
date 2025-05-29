@@ -13,7 +13,7 @@
       </el-form-item>
     </el-form>
     <div v-if="signedList.length">
-      <el-divider border-style="dashed" style="margin: 10px 0" />
+      <el-divider border-style="dashed" style="margin: 0" />
       <div class="auditor-content">
         <div v-for="(item, idx) in signedList" :key="idx" class="auditor-li">
           <div class="avatar-content">
@@ -52,8 +52,11 @@
   const props = withDefaults(
     defineProps<{
       confirm: (data: string) => void
+      code: string
     }>(),
-    {}
+    {
+      code: '',
+    }
   )
 
   const LOGIN_INFO = GET_LOGON(), //登录信息
@@ -66,6 +69,7 @@
     password: '',
   })
 
+  //已签名列表
   const signedList = ref<any>([])
 
   // 表单校验规则
@@ -92,7 +96,10 @@
           loginPassword: tool.EncryptB64(formData.password),
         })
 
-        if (!userRes.data || !userRes.data.length) return
+        if (userRes.code == 'KZ0001') {
+          ElMessage({ message: userRes.message, type: 'error' })
+          return
+        }
 
         // 保存签名
         const signRes: any = await saveSign({
@@ -101,12 +108,15 @@
           medicalRecordId: 408,
           docTempCode: 'EMR090001',
           signUserId: userRes.data[0].empId,
+          signDoctorPos: props.code,
         })
 
         if (signRes.data) {
-          // 更新签名人列表
+          // 已签名列表中提取签名人的姓名
           const userNameList = signedList.value.map((i: any) => i.signUserName)
+          //新增签名姓名到列表中
           userNameList.push(formData.empName)
+          //替换编辑器签名
           props.confirm(userNameList.join(','))
           ElMessage({ message: `签名成功`, type: 'success' })
         }
@@ -119,7 +129,9 @@
     deleteSign(id).then((res: any) => {
       const data = res.data
       if (data) {
+        //已签名列表中过滤掉已取消签名,再提取签名人的姓名
         const userNameList = signedList.value.filter((i: any) => i.id != id).map((i: any) => i.signUserName)
+        //替换编辑器签名
         props.confirm(userNameList.join(','))
         ElMessage({ message: `取消成功`, type: 'success' })
       }
@@ -130,9 +142,7 @@
   const getSignList = () => {
     querySignList({ visitRecordNo: 'H241216141043', medicalRecordId: 408 }).then((res: any) => {
       const data = res.data
-      if (data) {
-        signedList.value = data
-      }
+      if (data) signedList.value = data
     })
   }
 
@@ -150,7 +160,7 @@
     .auditor-li {
       display: flex;
       justify-content: center;
-      margin-bottom: 10px;
+      margin-top: 10px;
       .avatar-content {
         display: flex;
         flex-direction: column;
@@ -159,6 +169,7 @@
         .avatar {
           width: 30px;
           position: relative;
+          margin-bottom: 3px;
         }
       }
 

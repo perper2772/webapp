@@ -92,5 +92,6 @@ export function beforeLoginGetRoleList(params: any): Promise<unknown> {
     method: 'post',
     url: window.APP_GLOBAL.CONFIG.BASE_URL + '/hit-basis/origin/basis/sysUser/beforeLoginGetRoleList',
     params,
+    config: { noPrompt: true },
   })
 }

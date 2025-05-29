@@ -126,7 +126,7 @@ export const eventConfig: EventConfig[] = [
     component: Signature, //签名
     sourceType: EventAttr.SIGNATURE,
     popper: { alignCenter: true, title: '签名', width: 270 },
-    props: [],
+    props: ['code'],
   },
 ]
 
