@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-26 09:57:24
+ * @LastEditTime: 2025-05-29 14:02:05
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -34,6 +34,47 @@ export class Cursor {
       (this.canvasEvent = canvasEvent)
   }
 
+  /**
+   * 获取动态表格触发当前行的json数据
+   * */
+  public getTableRowJson(payload: any): any {
+    let { cursorData } = payload,
+      zone: string = this.editor.getEditorZone(),
+      elementList: IElement[] = this.elementList[zone]!.elementList!,
+      curTableElemnt: any = elementList.filter((item: IElement) => item.id == cursorData.tableId), // 当前触发的表格
+      curTrElement: any = curTableElemnt[0]?.trArr[cursorData.rowIndex!], // 当前触发的tr
+      columns: string = cursorData.tableConfigAttr.columns, //动态表格每列渲染的字段
+      initialData: any =
+        Number(cursorData.temlIndex!) >= 0 ? this.editor.getInitialData()[cursorData.temlIndex!] : this.editor.getInitialData(), // 当前的数据（包含初始化元素和json）
+      startRowIndex: number = cursorData.tableConfigAttr.tableStartLoadingRowIndex - 1, //  动态表格开始加载的位置
+      curTrJson: any = {} // 初始化当前行需要设置的数据
+
+    // 必须触发从开始动态加载的行开始以以后的表格行
+    if (Number(cursorData?.rowIndex!) > startRowIndex) {
+      let curhandleTrJson: any = initialData.json[cursorData.tableConfigAttr?.code][Number(cursorData?.rowIndex!) - startRowIndex]
+
+      if (!!curhandleTrJson) {
+        curTrJson = JSON.parse(JSON.stringify(curhandleTrJson))
+
+        for (let colI: number = 0; colI < curTrElement.length; colI++) {
+          if (!!columns[colI] && curTrJson.hasOwnProperty(columns[colI])) {
+            let tdElement = curTrElement[colI].elementList,
+              tdValue: string = ''
+
+            for (let j: number = 0; j < tdElement.length; j++) {
+              let obj: IElement = tdElement[j]
+              if (!!obj && !!obj.value && !(j + 1 == tdElement.length && obj.value == WRAP)) {
+                tdValue += obj.value
+              }
+            }
+
+            curTrJson[columns[colI]] = tdValue
+          }
+        }
+      }
+    }
+    return curTrJson
+  }
   /**
    * 获取坐标所在的元素的位置
    *
@@ -354,40 +395,9 @@ export class Cursor {
           this.editor.getEditData().selectEdit(cursorData.currentElement!, cursorData)
         }
 
-        // 如果是动态渲染的表格，存放触发当前行的数据
+        // 如果触发的是动态渲染的表格，存放触发当前行的数据
         if (!!cursorData.tableConfigAttr && !!cursorData.tableConfigAttr?.code && !!cursorData.tableId) {
-          let elementList: IElement[] = this.elementList[zone]!.elementList!,
-            curTableElemnt: any = elementList.filter((item: IElement) => item.id == cursorData.tableId),
-            curTrElement: any = curTableElemnt[0]?.trArr[cursorData.rowIndex!],
-            columns: string = cursorData.tableConfigAttr.columns,
-            initialData: any =
-              Number(cursorData.temlIndex!) >= 0
-                ? this.editor.getInitialData()[cursorData.temlIndex!]
-                : this.editor.getInitialData(),
-            startLoadingRowIndex: number = cursorData.tableConfigAttr.tableStartLoadingRowIndex - 1
-
-          if (Number(cursorData?.rowIndex!) - startLoadingRowIndex < 0) return
-
-          let curTrJson: any = JSON.parse(
-            JSON.stringify(
-              initialData.json[cursorData.tableConfigAttr?.code][Number(cursorData?.rowIndex!) - startLoadingRowIndex]
-            )
-          )
-
-          for (let colI: number = 0; colI < curTrElement.length; colI++) {
-            if (!!columns[colI] && curTrJson.hasOwnProperty(columns[colI])) {
-              let tdElement = curTrElement[colI].elementList,
-                tdValue: string = ''
-              for (let j: number = 0; j < tdElement.length; j++) {
-                let obj: IElement = tdElement[j]
-                if (!!obj && !!obj.value && !(j + 1 == tdElement.length && obj.value == WRAP)) {
-                  tdValue += obj.value
-                }
-              }
-              curTrJson[columns[colI]] = tdValue
-            }
-          }
-          cursorData.tableConfigAttr.curTrJson = curTrJson
+          cursorData.tableConfigAttr.curTrJson = this.getTableRowJson({ cursorData })
         }
       }
 
