@@ -13,6 +13,11 @@
     </template>
     <el-form :model="form" ref="formDataRef" :rules="rules" label-width="70" class="formData">
       <el-row>
+        <el-form-item label="应用类型" prop="dictType">
+          <el-select v-model="form.dictType" filterable clearable placeholder="请选择应用类型">
+            <el-option v-for="item in ApplicationType" :key="item.value" :label="item.label" :value="item.value" />
+          </el-select>
+        </el-form-item>
         <el-form-item label="字典名称" prop="name">
           <el-input v-model="form.name" placeholder="请输入字典名称" @change="translationWA($event)" />
         </el-form-item>
@@ -37,6 +42,7 @@
   import { deepAssignObj } from '@e-hit/shared--utils'
   import { pinyin } from 'pinyin-pro'
   import { dictCategoryAdd, dictCategoryEdit } from '../../api/dictManage'
+  import { ApplicationType } from '../../utils/enumApi'
   const props: any = defineProps({
     modelValue: {
       type: Boolean,
@@ -66,6 +72,7 @@
     status: 1,
     pinyin: '',
     type: 0,
+    dictType: 1,
   })
 
   //表单校验

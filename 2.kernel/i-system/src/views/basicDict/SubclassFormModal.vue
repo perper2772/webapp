@@ -59,6 +59,7 @@
     parentName: null,
     pubTopId: null,
     parentCode: null,
+    dictType: null,
   })
 
   const emits = defineEmits(['update:modelValue', 'getPage'])
@@ -88,6 +89,7 @@
     parentId: null,
     pubTopId: null,
     parentCode: '',
+    dictType: null,
   })
   //表单校验
   const rules: any = reactive({
@@ -133,6 +135,7 @@
       form.parentName = props.parentName
       form.pubTopId = props.pubTopId
       form.parentCode = props.parentCode
+      form.dictType = props.dictType
     }
     console.log(form)
   })
