@@ -52,7 +52,7 @@
   const props = withDefaults(
     defineProps<{
       confirm: (data: { name: string; code: string }) => void
-      code: ''
+      code: string
     }>(),
     {}
   )
