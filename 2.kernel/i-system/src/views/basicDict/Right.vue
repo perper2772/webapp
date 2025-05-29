@@ -53,6 +53,7 @@
     :parentName="parentName"
     :parentId="parentId"
     :parentCode="parentCode"
+    :dictType="dictType"
   />
 </template>
 <script setup lang="ts">
@@ -72,6 +73,7 @@
   const parentId: any = ref(null)
   const parentName: any = ref('')
   const parentCode: any = ref('')
+  const dictType: any = ref(null)
   const parentData: any = reactive({
     parentCode: null,
   })
@@ -115,6 +117,7 @@
     parentId.value = formData.pubTopId
     parentName.value = knowName.value
     parentCode.value = parentData.parentCode
+    dictType.value = row.dictType
     formModal.value = true
   }
 
@@ -125,6 +128,7 @@
     parentId.value = row.id
     parentName.value = row.name
     parentCode.value = row.code
+    dictType.value = row.dictType
     formModal.value = true
   }
 
@@ -148,6 +152,8 @@
           formData.pubTopId = data.id
           parentData.parentCode = data.code
           onQuery()
+        } else {
+          tableData.value = []
         }
       })
     })

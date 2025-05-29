@@ -3,6 +3,11 @@
   <v-main>
     <template #header>
       <el-form :model="formData" ref="formDataRef" inline class="formData">
+        <el-form-item label="应用类型" prop="dictType">
+          <el-select v-model="formData.dictType" filterable clearable placeholder="请选择应用类型" @change="onQuery">
+            <el-option v-for="item in ApplicationType" :key="item.value" :label="item.label" :value="item.value" />
+          </el-select>
+        </el-form-item>
         <el-form-item prop="key">
           <el-input
             class="w-200 mr-4"
@@ -72,6 +77,7 @@
   import CategoryFormModal from './CategoryFormModal.vue'
   import { dictCategoryPage, dictCategoryDelete } from '../../api/dictManage'
   import Bus from '../../utils/eventBus.ts'
+  import { ApplicationType } from '../../utils/enumApi'
   const rowData = ref<any>(null)
   const formModal = ref<boolean>(false)
   const formDataRef = ref<FormInstance>() //查询表单实例
@@ -79,6 +85,7 @@
   const formData: any = reactive({
     key: '',
     type: 0,
+    dictType: '',
   })
   const tableData: any = ref([])
   const tableLoading: any = ref(false)
