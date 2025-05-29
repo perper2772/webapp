@@ -42,7 +42,10 @@ export const autoResponse = async (response: AxiosResponse): Promise<any> => {
             let parseData: any = JSON.parse(reader.result as any)
 
             if (errCode.includes(parseData.code)) {
-              message(`${parseData.message}`, 'error', response)
+              // 配置不默认错误提示
+              if (!response.config.noPrompt) {
+                message(`${parseData.message}`, 'error', response)
+              }
               reject()
             }
           }

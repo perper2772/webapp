@@ -16,10 +16,10 @@ nameSpace('APP_GLOBAL')
 //基础配置
 APP_GLOBAL.CONFIG = {
   NEED_TOKEN: 'N',
-  // BASE_URL: 'http://192.168.110.90/api',
+  BASE_URL: 'http://192.168.110.91:9000/api/hit-basis',
   // BASE_URL: 'http://192.168.124.41:8181/api',
   // BASE_URL: 'http://192.168.124.79:8181/api',
-  BASE_URL: 'http://192.168.124.168:8181/api',
+  // BASE_URL: 'http://192.168.124.168:8181/api',
   // BASE_URL: 'http://192.168.124.32:8181/api',
   // BASE_URL:'http://10.8.0.6:8181/api',
   // BASE_URL: 'http://10.8.0.246:8182/api',
@@ -28,10 +28,10 @@ APP_GLOBAL.CONFIG = {
   ORG_CODE: 'X00000000000000',
   ORG_NAME: '四川大学华西医院',
   APP_LOGO: './image/logo/kzdz.png',
-  APP_NAME: '医院信息管理系统',
+  APP_NAME: '一站式预约挂号平台',
   APP_NAME_EN: 'Hospital Information System',
   APP_NAME_ICON: './image/logo/from_title.png',
-  WEB_SOCKET_URL: 'http://192.168.110.91:9000/api/hit-message/ws',
+  WEB_SOCKET_URL: '',
   AVATAR: './image/avatar/Avatar_02.gif',
   //   Holographic_View_URL: 'http://192.168.10.82:60000',
   //   APP_LOGIN_LOGO: '../image/logo/logo_chengan_02.png',
@@ -475,7 +475,7 @@ APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
   'basis--i-context': 'http://localhost:3080',
   'demo--i-test': 'http://localhost:3081',
-  'i-reg-web': 'http://192.168.124.188:3040',
+  'i-reg-web': 'http://localhost:3040',
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {

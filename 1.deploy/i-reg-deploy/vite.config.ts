@@ -61,7 +61,7 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
     },
     server: {
       host: '0.0.0.0',
-      port: 3040,
+      port: 3088,
       open: true,
       cors: true,
       strictPort: false,
