@@ -4,7 +4,7 @@
       <el-form-item label="签名医生" prop="empCode">
         <v-Select
           placeholder="请选择签名医生"
-          url="/hit-basis/origin/basis/sysWorker/pageList"
+          url="/hit-system/origin/system/sysWorker/pageList"
           v-model="formData.empCode"
           v-model:inputlabel="formData.empName"
           code="empCode"
