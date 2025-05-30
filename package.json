@@ -18,6 +18,7 @@
     "dev:i-mdp-deploy": "pnpm --dir ./1.deploy/i-mdp-deploy dev",
     "dev:i-workflow-deploy": "pnpm --dir ./1.deploy/i-workflow-deploy dev",
     "dev:i-emr-deploy": "pnpm --dir ./1.deploy/i-emr-deploy dev",
+    "dev:i-reg-deploy": "pnpm --dir ./1.deploy/i-reg-deploy dev",
     "dev:i-operation-deploy": "pnpm --dir ./1.deploy/i-operation-deploy dev",
     "build:i-const-deploy": "pnpm --dir ./1.deploy/i-const-deploy run build",
     "build:i-his-deploy": "pnpm --dir ./1.deploy/i-his-deploy run build",
@@ -29,6 +30,7 @@
     "build:i-workflow-deploy": "pnpm --dir ./1.deploy/i-workflow-deploy run build",
     "build:i-emr-deploy": "pnpm --dir ./1.deploy/i-emr-deploy run build",
     "build:i-operation-deploy": "pnpm --dir ./1.deploy/i-operation-deploy run build",
+    "build:i-reg-deploy": "pnpm --dir ./1.deploy/i-reg-deploy run build",
     "prepare": "husky install",
     "lint": "lint-staged --allow-empty",
     "docs": "pnpm -C docs dev",
@@ -146,7 +148,8 @@
     "vue-qr": "^4.0.9",
     "vue-router": "^4.3.3",
     "vuedraggable": "^4.1.0",
-    "wangeditor": "^4.7.15"
+    "wangeditor": "^4.7.15",
+    "pinyin-pro": "^3.26.0"
   },
   "devDependencies": {
     "@types/crypto-js": "^4.2.2",

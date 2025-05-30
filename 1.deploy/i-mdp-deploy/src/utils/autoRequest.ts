@@ -31,7 +31,10 @@ export const autoResponse = async (response: AxiosResponse) => {
           reader.onload = () => {
             let parseData = JSON.parse(reader.result)
             if (errCode.includes(parseData.code)) {
-              message(`${parseData.message}`, 'error', response)
+              // 配置不默认错误提示
+              if (!response.config.noPrompt) {
+                message(`${parseData.message}`, 'error', response)
+              }
               reject()
             }
           }

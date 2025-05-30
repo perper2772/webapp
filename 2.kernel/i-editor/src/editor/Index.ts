@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-23 16:18:00
+ * @LastEditTime: 2025-05-27 18:45:23
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -203,6 +203,7 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
         }
       }
     } else if (!!element.controlType) {
+      console.log(123321)
       // 3、对没有json数据的控件赋值
       let value: string = ''
       if (!!element.value) {
@@ -239,19 +240,32 @@ const setJsonToElment = (tmplData: any): any => {
 
   // 循环处理文书模板
   for (let iTmpl of data) {
-    if (!!iTmpl.json && Object.keys(iTmpl.json).length > 0) {
-      // 获取多模版对应的json数据
-      // let tmplJson: any = splitWithPlaceholdersArr({ json: JSON.parse(JSON.stringify(iTmpl.json)) }),
-      let tmplJson: any = iTmpl.json,
-        elementList: IElementList = iTmpl.elementList
+    // if (!!iTmpl.json && Object.keys(iTmpl.json).length > 0) {
+    // 获取多模版对应的json数据
+    // let tmplJson: any = splitWithPlaceholdersArr({ json: JSON.parse(JSON.stringify(iTmpl.json)) }),
+    // let tmplJson: any = iTmpl.json,
+    //   elementList: IElementList = iTmpl.elementList
 
-      // 循环当前文书中的节点数据（页眉，正文，页脚）
-      for (let k in elementList) {
-        let elementArr: IElement[] = elementList[k]
-        // 当前区域的节点是否存在
-        if (!!elementArr && elementArr.length > 0) {
-          elementArr = setJsonToElmentFn(elementArr, tmplJson)
-        }
+    // // 循环当前文书中的节点数据（页眉，正文，页脚）
+    // for (let k in elementList) {
+    //   let elementArr: IElement[] = elementList[k]
+    //   // 当前区域的节点是否存在
+    //   if (!!elementArr && elementArr.length > 0) {
+    //     elementArr = setJsonToElmentFn(elementArr, tmplJson)
+    //   }
+    // }
+    // }
+    // 获取多模版对应的json数据
+    // let tmplJson: any = splitWithPlaceholdersArr({ json: JSON.parse(JSON.stringify(iTmpl.json)) }),
+    let tmplJson: any = iTmpl.json,
+      elementList: IElementList = iTmpl.elementList
+
+    // 循环当前文书中的节点数据（页眉，正文，页脚）
+    for (let k in elementList) {
+      let elementArr: IElement[] = elementList[k]
+      // 当前区域的节点是否存在
+      if (!!elementArr && elementArr.length > 0) {
+        elementArr = setJsonToElmentFn(elementArr, tmplJson)
       }
     }
   }
