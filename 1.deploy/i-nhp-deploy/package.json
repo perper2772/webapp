@@ -7,6 +7,7 @@
     "dev-main": "vite",
     "dev-child:nhp": "pnpm --dir ../../3.project/i-nhp-web run dev",
     "dev-child:epc": "pnpm --dir ../../3.project/i-epc-web run dev",
+    "dev-child:rec": "pnpm --dir ../../3.project/i-rec-web run dev",
     "build": "vite build",
     "preview": "vite preview"
   }

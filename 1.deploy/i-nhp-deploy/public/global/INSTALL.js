@@ -197,6 +197,7 @@ APP_GLOBAL.ENV.DEV = {
   'demo--i-test': 'http://localhost:3081',
   'i-nhp-web': 'http://10.8.0.26:3087',
   'i-epc': 'http://10.8.0.26:3089',
+  'i-rec-web': 'http://192.168.124.188:3090', // 检验检查互认
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {
