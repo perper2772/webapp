@@ -78,6 +78,7 @@
         }
         .p-close {
           cursor: pointer;
+          font-size: 14px;
           color: #909399;
           &:hover {
             color: #409eff;
