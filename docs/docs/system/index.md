@@ -6,7 +6,7 @@
 
 ### 前端主应用
 
-先拉取主框架 `webApp` （http://124.239.143.69:7010/E-HCI-SE/BASIS/webapp.git）, 所有基础组件、公共方法都在主程序下，主应用是所有项目的入口， 切换到 `dev`分支。
+先拉取主框架 `webApp` （http://124.239.143.69:7010/E-HCI-SE/system/webapp.git）, 所有基础组件、公共方法都在主程序下，主应用是所有项目的入口， 切换到 `dev`分支。
 
 ```javascript
 ├─1.deploy

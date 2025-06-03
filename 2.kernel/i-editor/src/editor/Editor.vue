@@ -9,6 +9,7 @@
 -->
 <template>
   <div class="emr-editor">
+    <div style="font-size: 30px" @click="saveClick">保存</div>
     <div ref="refEditMain" :class="['canvas-editor-main w-pct-100 h-pct-100 fx-col-c left-editor']">
       <!-- 顶部工具栏目 -->
       <EditorToolBar />
@@ -162,6 +163,10 @@
       refEditMain.value!.classList.remove(IconClass.FULL_SCREEN)
       refEditMain.value!.classList.add(IconClass.EXIT_FULL_SCREEN)
     }
+  }
+
+  const saveClick = () => {
+    console.log('保存的数据:', EditorInstance().getCanvasData())
   }
 
   // 放大缩小编辑器

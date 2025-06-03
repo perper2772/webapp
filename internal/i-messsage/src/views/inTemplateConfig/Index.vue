@@ -101,7 +101,6 @@
     <template #pageFooter>
       <el-pagination
         class="pageFooter"
-        small
         v-model:current-page="pageNum"
         v-model:page-size="pageSize"
         :page-sizes="pageSizes"

@@ -4,7 +4,7 @@
       "shape": "edge",
       "attrs": {
         "line": {
-          "stroke": "#409EFF",
+          "stroke": "#c1c1c1",
           "targetMarker": {
             "name": "block",
             "width": 12,
@@ -15,7 +15,7 @@
       "id": "78c1cdf6-2b0e-4f80-a342-8101960933c1",
       "zIndex": 0,
       "source": {
-        "cell": "31c0dc24-68c0-472f-bd89-70521236ea69",
+        "cell": "L",
         "port": "5ba46f30-b8e2-46ba-84d5-1ccdd38692dd"
       },
       "target": {
@@ -27,7 +27,7 @@
       "shape": "edge",
       "attrs": {
         "line": {
-          "stroke": "#409EFF",
+          "stroke": "#c1c1c1",
           "targetMarker": {
             "name": "block",
             "width": 12,
@@ -42,14 +42,14 @@
         "port": "db536b79-3788-4bf3-885f-a2b33fbf89fb"
       },
       "target": {
-        "cell": "c82d0f7f-0778-409b-836b-d255a4962b40",
+        "cell": "R",
         "port": "1b4ff3e3-513d-4ae0-80db-4653712d593a"
       }
     },
     {
       "position": {
-        "x": 110,
-        "y": 193
+        "x": 120,
+        "y": 257
       },
       "size": {
         "width": 140,
@@ -69,7 +69,7 @@
             "position": "top",
             "attrs": {
               "circle": {
-                "r": 5,
+                "r": 10,
                 "magnet": true,
                 "stroke": "#5F95FF",
                 "strokeWidth": 1,
@@ -84,7 +84,7 @@
             "position": "right",
             "attrs": {
               "circle": {
-                "r": 5,
+                "r": 10,
                 "magnet": true,
                 "stroke": "#5F95FF",
                 "strokeWidth": 1,
@@ -99,7 +99,7 @@
             "position": "bottom",
             "attrs": {
               "circle": {
-                "r": 5,
+                "r": 10,
                 "magnet": true,
                 "stroke": "#5F95FF",
                 "strokeWidth": 1,
@@ -114,7 +114,7 @@
             "position": "left",
             "attrs": {
               "circle": {
-                "r": 5,
+                "r": 10,
                 "magnet": true,
                 "stroke": "#5F95FF",
                 "strokeWidth": 1,
@@ -137,7 +137,7 @@
           }
         ]
       },
-      "id": "31c0dc24-68c0-472f-bd89-70521236ea69",
+      "id": "L",
       "zIndex": 1
     },
     {
@@ -166,7 +166,7 @@
             "position": "top",
             "attrs": {
               "circle": {
-                "r": 5,
+                "r": 10,
                 "magnet": true,
                 "stroke": "#5F95FF",
                 "strokeWidth": 1,
@@ -181,7 +181,7 @@
             "position": "right",
             "attrs": {
               "circle": {
-                "r": 5,
+                "r": 10,
                 "magnet": true,
                 "stroke": "#5F95FF",
                 "strokeWidth": 1,
@@ -196,7 +196,7 @@
             "position": "bottom",
             "attrs": {
               "circle": {
-                "r": 5,
+                "r": 10,
                 "magnet": true,
                 "stroke": "#5F95FF",
                 "strokeWidth": 1,
@@ -211,7 +211,7 @@
             "position": "left",
             "attrs": {
               "circle": {
-                "r": 5,
+                "r": 10,
                 "magnet": true,
                 "stroke": "#5F95FF",
                 "strokeWidth": 1,
@@ -244,13 +244,7 @@
       },
       "id": "fcbd5883-2857-4c72-9954-97bb24dcd3f4",
       "zIndex": 2,
-      "children": [
-        "2eca79a1-be26-4a82-8bcf-f6590742340c",
-        "c2b952ec-3f5b-4c2a-a180-f217939c9f57",
-        "e07de58a-17e9-4014-84a1-63675ace3713",
-        "291dbd6c-22a4-4350-bb9b-d794d4b877de",
-        "99e76279-9878-4cc8-9cba-16d3792d7e86"
-      ]
+      "children": ["B", "C", "E", "F", "K"]
     },
     {
       "position": {
@@ -275,7 +269,7 @@
             "position": "top",
             "attrs": {
               "circle": {
-                "r": 5,
+                "r": 10,
                 "magnet": true,
                 "stroke": "#5F95FF",
                 "strokeWidth": 1,
@@ -290,7 +284,7 @@
             "position": "right",
             "attrs": {
               "circle": {
-                "r": 5,
+                "r": 10,
                 "magnet": true,
                 "stroke": "#5F95FF",
                 "strokeWidth": 1,
@@ -305,7 +299,7 @@
             "position": "bottom",
             "attrs": {
               "circle": {
-                "r": 5,
+                "r": 10,
                 "magnet": true,
                 "stroke": "#5F95FF",
                 "strokeWidth": 1,
@@ -320,7 +314,7 @@
             "position": "left",
             "attrs": {
               "circle": {
-                "r": 5,
+                "r": 10,
                 "magnet": true,
                 "stroke": "#5F95FF",
                 "strokeWidth": 1,
@@ -343,7 +337,7 @@
           }
         ]
       },
-      "id": "c82d0f7f-0778-409b-836b-d255a4962b40",
+      "id": "R",
       "zIndex": 3
     },
     {
@@ -369,7 +363,7 @@
             "position": "top",
             "attrs": {
               "circle": {
-                "r": 5,
+                "r": 10,
                 "magnet": true,
                 "stroke": "#5F95FF",
                 "strokeWidth": 1,
@@ -384,7 +378,7 @@
             "position": "right",
             "attrs": {
               "circle": {
-                "r": 5,
+                "r": 10,
                 "magnet": true,
                 "stroke": "#5F95FF",
                 "strokeWidth": 1,
@@ -399,7 +393,7 @@
             "position": "bottom",
             "attrs": {
               "circle": {
-                "r": 5,
+                "r": 10,
                 "magnet": true,
                 "stroke": "#5F95FF",
                 "strokeWidth": 1,
@@ -414,7 +408,7 @@
             "position": "left",
             "attrs": {
               "circle": {
-                "r": 5,
+                "r": 10,
                 "magnet": true,
                 "stroke": "#5F95FF",
                 "strokeWidth": 1,
@@ -445,7 +439,7 @@
           }
         ]
       },
-      "id": "2eca79a1-be26-4a82-8bcf-f6590742340c",
+      "id": "B",
       "zIndex": 4,
       "parent": "fcbd5883-2857-4c72-9954-97bb24dcd3f4"
     },
@@ -472,7 +466,7 @@
             "position": "top",
             "attrs": {
               "circle": {
-                "r": 5,
+                "r": 10,
                 "magnet": true,
                 "stroke": "#5F95FF",
                 "strokeWidth": 1,
@@ -487,7 +481,7 @@
             "position": "right",
             "attrs": {
               "circle": {
-                "r": 5,
+                "r": 10,
                 "magnet": true,
                 "stroke": "#5F95FF",
                 "strokeWidth": 1,
@@ -502,7 +496,7 @@
             "position": "bottom",
             "attrs": {
               "circle": {
-                "r": 5,
+                "r": 10,
                 "magnet": true,
                 "stroke": "#5F95FF",
                 "strokeWidth": 1,
@@ -517,7 +511,7 @@
             "position": "left",
             "attrs": {
               "circle": {
-                "r": 5,
+                "r": 10,
                 "magnet": true,
                 "stroke": "#5F95FF",
                 "strokeWidth": 1,
@@ -548,7 +542,7 @@
           }
         ]
       },
-      "id": "c2b952ec-3f5b-4c2a-a180-f217939c9f57",
+      "id": "C",
       "zIndex": 5,
       "parent": "fcbd5883-2857-4c72-9954-97bb24dcd3f4"
     },
@@ -575,7 +569,7 @@
             "position": "top",
             "attrs": {
               "circle": {
-                "r": 5,
+                "r": 10,
                 "magnet": true,
                 "stroke": "#5F95FF",
                 "strokeWidth": 1,
@@ -590,7 +584,7 @@
             "position": "right",
             "attrs": {
               "circle": {
-                "r": 5,
+                "r": 10,
                 "magnet": true,
                 "stroke": "#5F95FF",
                 "strokeWidth": 1,
@@ -605,7 +599,7 @@
             "position": "bottom",
             "attrs": {
               "circle": {
-                "r": 5,
+                "r": 10,
                 "magnet": true,
                 "stroke": "#5F95FF",
                 "strokeWidth": 1,
@@ -620,7 +614,7 @@
             "position": "left",
             "attrs": {
               "circle": {
-                "r": 5,
+                "r": 10,
                 "magnet": true,
                 "stroke": "#5F95FF",
                 "strokeWidth": 1,
@@ -643,7 +637,7 @@
           }
         ]
       },
-      "id": "e07de58a-17e9-4014-84a1-63675ace3713",
+      "id": "E",
       "zIndex": 6,
       "parent": "fcbd5883-2857-4c72-9954-97bb24dcd3f4"
     },
@@ -670,7 +664,7 @@
             "position": "top",
             "attrs": {
               "circle": {
-                "r": 5,
+                "r": 10,
                 "magnet": true,
                 "stroke": "#5F95FF",
                 "strokeWidth": 1,
@@ -685,7 +679,7 @@
             "position": "right",
             "attrs": {
               "circle": {
-                "r": 5,
+                "r": 10,
                 "magnet": true,
                 "stroke": "#5F95FF",
                 "strokeWidth": 1,
@@ -700,7 +694,7 @@
             "position": "bottom",
             "attrs": {
               "circle": {
-                "r": 5,
+                "r": 10,
                 "magnet": true,
                 "stroke": "#5F95FF",
                 "strokeWidth": 1,
@@ -715,7 +709,7 @@
             "position": "left",
             "attrs": {
               "circle": {
-                "r": 5,
+                "r": 10,
                 "magnet": true,
                 "stroke": "#5F95FF",
                 "strokeWidth": 1,
@@ -738,7 +732,7 @@
           }
         ]
       },
-      "id": "291dbd6c-22a4-4350-bb9b-d794d4b877de",
+      "id": "F",
       "zIndex": 7,
       "parent": "fcbd5883-2857-4c72-9954-97bb24dcd3f4"
     },
@@ -746,7 +740,7 @@
       "shape": "edge",
       "attrs": {
         "line": {
-          "stroke": "#409EFF",
+          "stroke": "#c1c1c1",
           "targetMarker": {
             "name": "block",
             "width": 12,
@@ -754,17 +748,248 @@
           }
         }
       },
-      "id": "99e76279-9878-4cc8-9cba-16d3792d7e86",
+      "id": "K",
       "zIndex": 8,
+      "parent": "fcbd5883-2857-4c72-9954-97bb24dcd3f4",
       "source": {
-        "cell": "e07de58a-17e9-4014-84a1-63675ace3713",
+        "cell": "E",
         "port": "1ec7a5c5-dc17-41b3-b736-eb70dcb7ee78"
       },
       "target": {
-        "cell": "291dbd6c-22a4-4350-bb9b-d794d4b877de",
+        "cell": "F",
         "port": "09cf678d-32c2-4b42-88a2-6438ea02c08e"
+      }
+    },
+    {
+      "position": {
+        "x": 970,
+        "y": 96
       },
-      "parent": "fcbd5883-2857-4c72-9954-97bb24dcd3f4"
+      "size": {
+        "width": 140,
+        "height": 64
+      },
+      "view": "vue-shape-view",
+      "shape": "NodeIfComponent",
+      "data": {},
+      "ports": {
+        "groups": {
+          "top": {
+            "position": "top",
+            "attrs": {
+              "circle": {
+                "r": 10,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff"
+              }
+            }
+          },
+          "right": {
+            "position": "right",
+            "attrs": {
+              "circle": {
+                "r": 10,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff"
+              }
+            }
+          },
+          "bottom": {
+            "position": "bottom",
+            "attrs": {
+              "circle": {
+                "r": 10,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff"
+              }
+            }
+          },
+          "left": {
+            "position": "left",
+            "attrs": {
+              "circle": {
+                "r": 10,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff"
+              }
+            }
+          }
+        },
+        "items": [
+          {
+            "group": "top",
+            "id": "f61ff955-d518-40e7-b3d0-4a4cb4b0212f"
+          },
+          {
+            "group": "bottom",
+            "id": "b3968d5c-0a4b-4ad2-bf96-7361bef1b20c"
+          }
+        ]
+      },
+      "id": "c778e02c-c7d4-4c12-bb75-5aefc3769d52",
+      "zIndex": 9
+    },
+    {
+      "position": {
+        "x": 1250,
+        "y": 180
+      },
+      "size": {
+        "width": 140,
+        "height": 64
+      },
+      "view": "vue-shape-view",
+      "shape": "NodeComponent",
+      "data": {},
+      "ports": {
+        "groups": {
+          "top": {
+            "position": "top",
+            "attrs": {
+              "circle": {
+                "r": 10,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff"
+              }
+            }
+          },
+          "right": {
+            "position": "right",
+            "attrs": {
+              "circle": {
+                "r": 10,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff"
+              }
+            }
+          },
+          "bottom": {
+            "position": "bottom",
+            "attrs": {
+              "circle": {
+                "r": 10,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff"
+              }
+            }
+          },
+          "left": {
+            "position": "left",
+            "attrs": {
+              "circle": {
+                "r": 10,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff"
+              }
+            }
+          }
+        },
+        "items": [
+          {
+            "group": "top",
+            "id": "72c9b163-fba7-4d71-a10f-a557b76bb646"
+          },
+          {
+            "group": "bottom",
+            "id": "43df7319-8028-446c-bbb9-bd26d809a363"
+          }
+        ]
+      },
+      "id": "49e49d87-972e-4901-a941-4aaae99be8fb",
+      "zIndex": 10
+    },
+    {
+      "position": {
+        "x": 1250,
+        "y": 30
+      },
+      "size": {
+        "width": 140,
+        "height": 64
+      },
+      "view": "vue-shape-view",
+      "shape": "NodeComponent",
+      "data": {},
+      "ports": {
+        "groups": {
+          "top": {
+            "position": "top",
+            "attrs": {
+              "circle": {
+                "r": 10,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff"
+              }
+            }
+          },
+          "right": {
+            "position": "right",
+            "attrs": {
+              "circle": {
+                "r": 10,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff"
+              }
+            }
+          },
+          "bottom": {
+            "position": "bottom",
+            "attrs": {
+              "circle": {
+                "r": 10,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff"
+              }
+            }
+          },
+          "left": {
+            "position": "left",
+            "attrs": {
+              "circle": {
+                "r": 10,
+                "magnet": true,
+                "stroke": "#5F95FF",
+                "strokeWidth": 1,
+                "fill": "#fff"
+              }
+            }
+          }
+        },
+        "items": [
+          {
+            "group": "top",
+            "id": "1d059837-7ae0-4b45-b59a-7e11d2c688ba"
+          },
+          {
+            "group": "bottom",
+            "id": "e7905439-ab96-4952-baf8-431b9ca9d14c"
+          }
+        ]
+      },
+      "id": "9f8aeb49-c0bc-46ae-b640-270915ca2a0b",
+      "zIndex": 11
     }
   ]
 }
