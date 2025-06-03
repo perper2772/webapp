@@ -4,7 +4,7 @@
       <vMain>
         <template #header>
           <el-form :inline="true" :model="state.formInline" @submit.prevent>
-            <el-form-item label="科室名称">
+            <el-form-item :label="DO + '名称'">
               <el-select v-model="state.formInline.deptId" clearable filterable @change="queryUser" placeholder="请选择科室">
                 <el-option v-for="item in state.Dept_Ary" :key="item.deptId" :label="item.deptName" :value="item.deptId">
                 </el-option>
@@ -76,6 +76,7 @@
 
   const { proxy } = getCurrentInstance()
   const _this = proxy
+  const DO = APP_GLOBAL.CONFIG.PRODUCTORG && APP_GLOBAL.CONFIG.PRODUCTORG == 'MSC' ? '机构' : '科室'
   const state = reactive({
     loading: false,
     wloading: false,

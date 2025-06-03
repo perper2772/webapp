@@ -8,7 +8,7 @@
     "src/**/*.tsx",
     "src/**/*.vue",
     "index.ts",
-    "../../3.project/i-hos-base/src/views/basis/orgDepartmentExtend.vue"
+    "../../3.project/i-hos-base/src/views/system/orgDepartmentExtend.vue"
   ],
   "extends": "../../tsconfig.base.json"
 }

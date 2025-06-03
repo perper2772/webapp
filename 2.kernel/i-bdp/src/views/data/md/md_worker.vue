@@ -3,14 +3,14 @@
     <vMain>
       <template #header>
         <el-form :inline="true" :model="state.formInline" @submit.prevent>
-          <el-form-item label="科室名称" style="width: 180px">
+          <el-form-item :label="DO + '名称'" style="width: 180px">
             <el-select
               v-model="state.formInline.deptId"
               clearable
               filterable
               :filter-method="filterDeptListMethod"
               @change="ChangeDept"
-              placeholder="请选择科室"
+              :placeholder="'请选择' + DO"
             >
               <el-option v-for="item in state.Dept_Ary" :key="item.deptId" :label="item.deptName" :value="item.deptId">
               </el-option>
@@ -138,7 +138,7 @@
             <el-form-item label-width="0px">
               <el-row style="width: 100%">
                 <el-col :span="24">
-                  <el-form-item label="科室/部门" prop="deptId">
+                  <el-form-item :label="DO == '科室' ? '科室/部门' : DO" prop="deptId">
                     <el-select
                       v-model="state.WForm.deptIdList"
                       clearable
@@ -172,7 +172,7 @@
             <el-form-item label-width="0px">
               <el-row style="width: 100%">
                 <el-col :span="24">
-                  <el-form-item label="主科室" prop="empMainDeptId">
+                  <el-form-item :label="'主' + DO" prop="empMainDeptId">
                     <el-select v-model="state.WForm.empMainDeptId" clearable placeholder="请选择" style="width: 100%">
                       <el-option v-for="item in mainDepAry" :key="item.deptId" :label="item.deptName" :value="item.deptId">
                       </el-option>
@@ -433,6 +433,8 @@
   const { proxy } = getCurrentInstance()
   const _this = proxy
   const LOGON = func.GET_LOGON()
+
+  const DO = APP_GLOBAL.CONFIG.PRODUCTORG && APP_GLOBAL.CONFIG.PRODUCTORG == 'MSC' ? '机构' : '科室'
   const state = reactive({
     orgId: LOGON['ORG.ID'],
     LOGON: null,
@@ -480,7 +482,7 @@
       deptIdList: [
         {
           required: true,
-          message: '请选择科室',
+          message: `请选择${DO}`,
           trigger: 'blur',
         },
       ],
@@ -963,6 +965,7 @@
     height: 100%;
     width: 100%;
   }
+
   .userIcon {
     width: 60px;
     height: 60px;
