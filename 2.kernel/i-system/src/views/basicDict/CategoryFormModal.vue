@@ -49,6 +49,7 @@
       default: false,
     },
     rowData: null,
+    dictType: null,
   })
 
   const emits = defineEmits(['update:modelValue', 'getPage'])
@@ -72,7 +73,7 @@
     status: 1,
     pinyin: '',
     type: 0,
-    dictType: 1,
+    dictType: '',
   })
 
   //表单校验
@@ -114,6 +115,7 @@
   onMounted((): void => {
     //编辑赋值
     if (props.rowData) deepAssignObj(form, props.rowData)
+    form.dictType = props.dictType
   })
 </script>
 

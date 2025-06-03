@@ -67,7 +67,7 @@
     </template>
   </v-main>
   <!-- 字典大类 新增、修改 -->
-  <CategoryFormModal v-model="formModal" @getPage="onQuery" v-if="formModal" :rowData="rowData" />
+  <CategoryFormModal v-model="formModal" @getPage="onQuery" v-if="formModal" :rowData="rowData" :dictType="formData.dictType" />
 </template>
 <script setup lang="ts">
   import { reactive, ref, watch, onMounted } from 'vue'
