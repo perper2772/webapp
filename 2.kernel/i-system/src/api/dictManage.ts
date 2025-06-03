@@ -4,7 +4,7 @@ import { fetch } from '../utils/network/vHttp'
 export function dictCategoryPage(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/origin/system/dict/queryDictionaryPage',
+    url: '/origin/basis/dict/queryDictionaryPage',
     params,
   })
 }
@@ -13,7 +13,7 @@ export function dictCategoryPage(params: any): Promise<unknown> {
 export function dictCategoryAdd(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/origin/system/dict/createDictionary',
+    url: '/origin/basis/dict/createDictionary',
     params,
   })
 }
@@ -22,7 +22,7 @@ export function dictCategoryAdd(params: any): Promise<unknown> {
 export function dictCategoryEdit(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/origin/system/dict/updateDictionary',
+    url: '/origin/basis/dict/updateDictionary',
     params,
   })
 }
@@ -31,7 +31,7 @@ export function dictCategoryEdit(params: any): Promise<unknown> {
 export function dictCategoryDelete(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: `/origin/system/dict/deleteDictionaryById?id=${params.id}`,
+    url: `/origin/basis/dict/deleteDictionaryById?id=${params.id}`,
   })
 }
 
@@ -39,7 +39,7 @@ export function dictCategoryDelete(params: any): Promise<unknown> {
 export function dictSubclassPage(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/origin/system/dict/queryDictionaryTree',
+    url: '/origin/basis/dict/queryDictionaryTree',
     params,
   })
 }
