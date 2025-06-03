@@ -33,7 +33,7 @@
           </template>
         </el-table-column>
 
-        <el-table-column label="操作" width="185">
+        <el-table-column label="操作" width="195">
           <template #default="{ row }">
             <el-button type="primary" text @click="addModal(row)">新增</el-button>
             <el-button type="primary" text @click="openModal(row)">编辑</el-button>
