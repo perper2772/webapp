@@ -2,7 +2,7 @@ import { createApp } from 'vue'
 import App from './App.vue'
 
 // 公共css样式
-// import '@e-hit/kernel--i-context/styles/index.scss'
+import '@e-hit/kernel--i-context/styles/index.scss'
 import './styles/index.scss'
 
 //依赖安装

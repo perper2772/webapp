@@ -3,7 +3,7 @@ import { useViewStore } from '@e-hit/shared--stores'
 export default function install(app: App) {
   //缓存组件信息
   const ViewStore = useViewStore()
-  const modules = import.meta.glob('../../../2.kernel/i-hos-system/src/views/**/**.vue')
+  const modules = import.meta.glob('../../../2.kernel/i-system/src/views/**/**.vue')
   let CACHE_MODULES: any = {}
   const _modules: any = modules
   for (const key in _modules) {

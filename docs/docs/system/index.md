@@ -6,7 +6,7 @@
 
 ### 前端主应用
 
-先拉取主框架 `webApp` （http://124.239.143.69:7010/E-HCI-SE/system/webapp.git）, 所有基础组件、公共方法都在主程序下，主应用是所有项目的入口， 切换到 `dev`分支。
+先拉取主框架 `webApp` （http://124.239.143.69:7010/kz-eai-se/framework/wos-web.git）, 所有基础组件、公共方法都在主程序下，主应用是所有项目的入口， 切换到 `dev`分支。
 
 ```javascript
 ├─1.deploy
@@ -48,7 +48,7 @@
 
 ```
  cd 3.project
- git clone http://124.239.143.69:7010/E-HCI-SE/HIS/I_HOS/i-hos-base.git
+ git clone http://124.239.143.69:7010/kz-eai-se/his/I-HOS/i-hos-base.git
 ```
 
 其他模块也是通过 `git` 拉下来，放在 `3.project` 下

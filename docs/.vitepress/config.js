@@ -19,7 +19,7 @@ export default defineConfig({
     nav: [
       {
         text: '主体框架',
-        link: '/docs/hos-system/',
+        link: '/docs/system/',
       },
       // {
       //   text: '基础文档',
