@@ -2,8 +2,12 @@
   <vMain>
     <template #header>
       <el-form :inline="true" :model="state.formInline" @submit.prevent>
-        <el-form-item label="机构名称">
-          <el-input placeholder="根据机构名称模糊匹配" v-model="state.formInline.keyword" @keyup.enter.prevent="onQuery()">
+        <el-form-item :label="GP + '名称'">
+          <el-input
+            :placeholder="'根据' + GP + '名称模糊匹配'"
+            v-model="state.formInline.keyword"
+            @keyup.enter.prevent="onQuery()"
+          >
           </el-input>
         </el-form-item>
         <el-form-item>
@@ -22,12 +26,12 @@
               <el-form-item label-width="-50px">
                 <el-row style="width: 100%">
                   <el-col :span="12">
-                    <el-form-item label="机构地址">
+                    <el-form-item :label="GP + '地址'">
                       <span>{{ props.row.orgAddress }}</span>
                     </el-form-item>
                   </el-col>
                   <el-col :span="12">
-                    <el-form-item label="机构简介">
+                    <el-form-item :label="GP + '简介'">
                       <span>{{ props.row.orgDescription }}</span>
                     </el-form-item>
                   </el-col>
@@ -36,14 +40,14 @@
             </el-form>
           </template>
         </el-table-column>
-        <el-table-column prop="orgName" label="机构名称" width="150"></el-table-column>
-        <el-table-column prop="orgCode" label="机构编码" width="150"></el-table-column>
-        <el-table-column prop="orgForShor" label="机构简称" width="150"></el-table-column>
-        <el-table-column prop="orgPhone" label="机构电话" width="100"></el-table-column>
-        <el-table-column prop="orgType" label="机构类型" width="100" :formatter="formatter_OrgType"></el-table-column>
-        <el-table-column prop="orgLongitude" label="经度坐标" width="80"></el-table-column>
-        <el-table-column prop="orgLatitude" label="纬度坐标" width="80"></el-table-column>
-        <el-table-column prop="orgIsActivate" label="生效状态" :formatter="formatter_active"></el-table-column>
+        <el-table-column prop="orgName" :label="GP + '名称'" min-width="150"></el-table-column>
+        <el-table-column prop="orgCode" :label="GP + '编码'" min-width="150"></el-table-column>
+        <el-table-column prop="orgForShor" :label="GP + '简称'" min-width="150"></el-table-column>
+        <el-table-column prop="orgPhone" v-if="GP == '机构'" label="机构电话" min-width="100"></el-table-column>
+        <el-table-column prop="orgType" :label="GP + '类型'" min-width="100" :formatter="formatter_OrgType"></el-table-column>
+        <el-table-column prop="orgLongitude" v-if="GP == '机构'" min-label="经度坐标" width="80"></el-table-column>
+        <el-table-column prop="orgLatitude" v-if="GP == '机构'" min-label="纬度坐标" width="80"></el-table-column>
+        <el-table-column prop="orgIsActivate" label="生效状态" min-width="60" :formatter="formatter_active"></el-table-column>
         <el-table-column align="center" label="操作" fixed="right" width="100">
           <template #default="scope">
             <el-button @click="onEdit(scope.row)" link type="primary">编辑</el-button>
@@ -69,7 +73,7 @@
   <!-- 表单窗口 -->
   <VWindow v-if="state.FormVisible" v-model="state.FormVisible">
     <template #head>
-      <div>机构信息</div>
+      <div>{{ GP }}信息</div>
     </template>
     <div class="flex-column" style="width: 100%; height: 100%">
       <el-scrollbar style="width: 100%; height: calc(100% - 40px); padding: 4px">
@@ -84,7 +88,7 @@
           <el-form-item label-width="-50px">
             <el-row style="width: 100%">
               <el-col :span="12">
-                <el-form-item label="机构类型" prop="orgType" :required="true">
+                <el-form-item :label="GP + '类型'" prop="orgType" :required="true">
                   <el-radio-group v-model="state.OrgForm.orgType">
                     <el-radio v-for="item in state.Type_Ary" :key="item.CODE" :value="item.CODE">
                       {{ item.VALUE }}
@@ -93,7 +97,7 @@
                 </el-form-item>
               </el-col>
               <el-col :span="12">
-                <el-form-item label="机构编码" prop="orgCode" :required="true">
+                <el-form-item :label="GP + '编码'" prop="orgCode" :required="true">
                   <el-input v-model="state.OrgForm.orgCode" maxlength="100"></el-input>
                 </el-form-item>
               </el-col>
@@ -102,12 +106,12 @@
           <el-form-item label-width="-50px">
             <el-row style="width: 100%">
               <el-col :span="12">
-                <el-form-item label="机构名称" prop="orgName" :required="true">
+                <el-form-item :label="GP + '名称'" prop="orgName" :required="true">
                   <el-input v-model="state.OrgForm.orgName" maxlength="100"></el-input>
                 </el-form-item>
               </el-col>
               <el-col :span="12">
-                <el-form-item label="机构简称" prop="orgForShor">
+                <el-form-item :label="GP + '简称'" prop="orgForShor">
                   <el-input v-model="state.OrgForm.orgForShor" maxlength="100"></el-input>
                 </el-form-item>
               </el-col>
@@ -116,12 +120,12 @@
           <el-form-item label-width="-50px">
             <el-row style="width: 100%">
               <el-col :span="12">
-                <el-form-item label="机构电话" prop="orgPhone">
+                <el-form-item v-if="GP == '机构'" label="机构电话" prop="orgPhone">
                   <el-input v-model="state.OrgForm.orgPhone"></el-input>
                 </el-form-item>
               </el-col>
               <el-col :span="12">
-                <el-form-item label="机构邮箱" prop="orgEmail">
+                <el-form-item v-if="GP == '机构'" label="机构邮箱" prop="orgEmail">
                   <el-input v-model="state.OrgForm.orgEmail"></el-input>
                 </el-form-item>
               </el-col>
@@ -130,7 +134,7 @@
           <el-form-item label-width="-50px">
             <el-row style="width: 100%">
               <el-col :span="24">
-                <el-form-item label="机构地址" prop="orgAddress">
+                <el-form-item v-if="GP == '机构'" label="机构地址" prop="orgAddress">
                   <el-input
                     type="textarea"
                     v-model="state.OrgForm.orgAddress"
@@ -145,7 +149,7 @@
           <el-form-item label-width="-50px">
             <el-row style="width: 100%">
               <el-col :span="24">
-                <el-form-item label="机构简介" prop="orgDescription">
+                <el-form-item :label="GP + '简介'" prop="orgDescription">
                   <el-input
                     type="textarea"
                     v-model="state.OrgForm.orgDescription"
@@ -160,12 +164,12 @@
           <el-form-item label-width="-50px">
             <el-row style="width: 100%">
               <el-col :span="12">
-                <el-form-item label="经度坐标" prop="orgLongitude">
+                <el-form-item v-if="GP == '机构'" label="经度坐标" prop="orgLongitude">
                   <el-input v-model="state.OrgForm.orgLongitude"></el-input>
                 </el-form-item>
               </el-col>
               <el-col :span="12">
-                <el-form-item label="纬度坐标" prop="orgLatitude">
+                <el-form-item v-if="GP == '机构'" label="纬度坐标" prop="orgLatitude">
                   <el-input v-model="state.OrgForm.orgLatitude"></el-input>
                 </el-form-item>
               </el-col>
@@ -219,6 +223,8 @@
 
   const { proxy } = getCurrentInstance()
   const _this = proxy
+  const GP = APP_GLOBAL.CONFIG.PRODUCTORG && APP_GLOBAL.CONFIG.PRODUCTORG == 'MSC' ? '平台' : '机构'
+
   const state = reactive({
     tableH: 400,
     orgQueryLoading: false,

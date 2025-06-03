@@ -1,5 +1,6 @@
 import Index from './src/views/index/index.vue'
 import Login from './src/views/login/login.vue'
+import LoginMSC from './src/views/login/loginMSC.vue'
 import ViewWindow from './src/views/display/view-window.vue'
 
 // 系统框架样式
@@ -32,6 +33,7 @@ export {
   routeJump,
   Index,
   Login,
+  LoginMSC, //区域使用
   ViewWindow,
   formatTilte,
   isNewVersion,

@@ -2,15 +2,15 @@
   <v-main>
     <template #header>
       <el-form :inline="true" :model="state.formInline" @submit.prevent>
-        <el-form-item label="科室名称">
+        <el-form-item :label="+'名称'">
           <el-input
-            placeholder="根据科室名称模糊匹配"
+            placeholder="根据名称模糊匹配"
             v-model="state.formInline.deptName"
             @keyup.enter.prevent="onQuery()"
           ></el-input>
         </el-form-item>
-        <el-form-item label="上级科室">
-          <el-select v-model="state.formInline.deptParentId" clearable filterable placeholder="请选择科室">
+        <el-form-item :label="'上级' + DO">
+          <el-select v-model="state.formInline.deptParentId" clearable filterable :placeholder="'请选择' + DO">
             <el-option v-for="item in state.Dept_Ary" :key="item.deptId" :label="item.deptName" :value="item.deptId"> </el-option>
           </el-select>
         </el-form-item>
@@ -32,13 +32,13 @@
         @row-click="rowClick"
       >
         <el-table-column type="index" width="45"></el-table-column>
-        <el-table-column prop="deptCode" label="科室编码" width="100" :show-overflow-tooltip="true"></el-table-column>
-        <el-table-column prop="deptName" label="科室名称" width="130" :show-overflow-tooltip="true"></el-table-column>
-        <el-table-column prop="deptAddress" label="科室地址" :show-overflow-tooltip="true"></el-table-column>
-        <el-table-column prop="deptParentName" label="上级科室" width="130" :show-overflow-tooltip="true"></el-table-column>
+        <el-table-column prop="deptCode" :label="DO + '编码'" width="100" :show-overflow-tooltip="true"></el-table-column>
+        <el-table-column prop="deptName" :label="DO + '名称'" width="130" :show-overflow-tooltip="true"></el-table-column>
+        <el-table-column prop="deptAddress" :label="DO + '地址'" :show-overflow-tooltip="true"></el-table-column>
+        <el-table-column prop="deptParentName" :label="'上级' + DO" width="130" :show-overflow-tooltip="true"></el-table-column>
         <el-table-column
           prop="deptType"
-          label="科室类型"
+          :label="DO + '类型'"
           width="100"
           :formatter="formatter_DepType"
           :show-overflow-tooltip="true"
@@ -95,7 +95,7 @@
   <!-- 表单窗口 -->
   <VWindow v-if="state.FormVisible" v-model="state.FormVisible" width="500px" height="700px">
     <template #head>
-      <div>科室信息</div>
+      <div>{{ DO }}信息</div>
     </template>
     <div class="flex-column" style="width: 100%; height: 100%">
       <el-scrollbar style="width: 100%; height: calc(100% - 40px); padding: 4px">
@@ -107,25 +107,25 @@
           label-width="120px"
           onsubmit="return false;"
         >
-          <el-form-item label="科室编码" prop="deptCode">
+          <el-form-item :label="DO + '编码'" prop="deptCode">
             <el-input v-model="state.DepForm.deptCode" maxlength="100"></el-input>
           </el-form-item>
-          <el-form-item label="科室名称" prop="deptName">
+          <el-form-item :label="DO + '名称'" prop="deptName">
             <el-input v-model="state.DepForm.deptName" maxlength="50"></el-input>
           </el-form-item>
-          <el-form-item label="科室地址" prop="deptAddress">
+          <el-form-item :label="DO + '地址'" prop="deptAddress">
             <el-input v-model="state.DepForm.deptAddress" maxlength="255"></el-input>
           </el-form-item>
-          <el-form-item label="科室电话" prop="deptTel">
+          <el-form-item :label="DO + '电话'" prop="deptTel">
             <el-input v-model="state.DepForm.deptTel" maxlength="15"></el-input>
           </el-form-item>
-          <el-form-item label="上级科室" prop="deptParentId">
+          <el-form-item :label="'上级' + DO" prop="deptParentId">
             <el-select v-model="state.DepForm.deptParentId" clearable filterable placeholder="请选择">
               <el-option v-for="item in state.SUP_Dep_Ary" :key="item.deptId" :label="item.deptName" :value="item.deptId + ''">
               </el-option>
             </el-select>
           </el-form-item>
-          <el-form-item label="科室类型" prop="deptType">
+          <el-form-item :label="DO + '类型'" :prop="DO == '科室' ? 'deptType' : ''">
             <el-select v-model="state.DepForm.deptType" placeholder="请选择" style="width: 100%">
               <el-option v-for="item in state.Type_Ary" :key="item.CODE" :label="item.NAME" :value="item.CODE"></el-option>
             </el-select>
@@ -212,19 +212,19 @@
               </el-col>
             </el-row>
           </el-form-item> -->
-          <el-form-item label="科别" prop="caty">
+          <el-form-item :label="DO == '科室' ? '科别' : '机构等级'" :prop="DO == '科室' ? 'caty' : ''">
             <el-input v-model="state.DepForm.caty" maxlength="6"></el-input>
           </el-form-item>
-          <el-form-item label="医保医院科室名称" prop="hospDeptName">
+          <el-form-item v-if="DO == '科室'" label="'医保医院科室名称'" prop="hospDeptName">
             <el-input v-model="state.DepForm.hospDeptName" maxlength="100"></el-input>
           </el-form-item>
-          <el-form-item label="科室负责人姓名" prop="deptResperName">
+          <el-form-item :label="DO + '负责人姓名'" prop="deptResperName">
             <el-input v-model="state.DepForm.deptResperName" maxlength="50"></el-input>
           </el-form-item>
-          <el-form-item label="科室负责人电话" prop="deptResperTel">
+          <el-form-item :label="DO + '负责人电话'" prop="deptResperTel">
             <el-input v-model="state.DepForm.deptResperTel" maxlength="50"></el-input>
           </el-form-item>
-          <el-form-item label="科室成立日期" prop="deptEstbdat">
+          <el-form-item :label="DO + '成立日期'" prop="deptEstbdat">
             <el-date-picker
               v-model="state.DepForm.deptEstbdat"
               value-format="YYYY-MM-DD HH:mm:ss"
@@ -252,7 +252,7 @@
           <el-form-item label="技师人数" prop="tecnPsncnt">
             <el-input v-model="state.DepForm.tecnPsncnt" maxlength="4"></el-input>
           </el-form-item> -->
-          <el-form-item label="科室图标" prop="deptIco">
+          <el-form-item :label="DO + '图标'" prop="deptIco">
             <el-tooltip effect="dark" content="只能上传一张jpg/png文件" placement="top">
               <el-upload
                 list-type="picture"
@@ -336,7 +336,7 @@
       callback()
     }
   }
-
+  const DO = APP_GLOBAL.CONFIG.PRODUCTORG && APP_GLOBAL.CONFIG.PRODUCTORG == 'MSC' ? '机构' : '科室'
   const state = reactive({
     LOGON: null,
     Org_Ary: [],
@@ -369,11 +369,11 @@
       // deptIsPhysicalExamination: '',
       // deptIsBeHospitalized: '',
       caty: '', //科别
-      hospDeptName: '', //医保医院科室名称
+      hospDeptName: '', //医保医院名称
       itro: '', //简介
-      deptResperName: '', //科室负责人姓名
-      deptResperTel: '', //科室负责人电话
-      deptEstbdat: '', //科室成立日期
+      deptResperName: '', //负责人姓名
+      deptResperTel: '', //负责人电话
+      deptEstbdat: '', //成立日期
       //aprvBedCnt: '', //批准床位数量
       //poolareaNo: '', //统筹区编号
       //drPsncnt: '', //医师人数
@@ -386,10 +386,10 @@
     },
     fileList: [],
     rules: {
-      deptCode: [{ required: true, message: '请输入科室编码', trigger: 'change' }],
-      deptName: [{ required: true, message: '请输入科室名称', trigger: 'change' }],
-      deptAddress: [{ required: true, message: '请输入科室地址', trigger: 'change' }],
-      hospDeptName: [{ required: true, message: '请输入医保医院科室名称', trigger: 'change' }],
+      deptCode: [{ required: true, message: `请输入${DO}编码`, trigger: 'change' }],
+      deptName: [{ required: true, message: `请输入${DO}名称`, trigger: 'change' }],
+      deptAddress: [{ required: true, message: `请输入${DO}地址`, trigger: 'change' }],
+      hospDeptName: [{ required: true, message: `请输入医保医院${DO}名称`, trigger: 'change' }],
       aprvBedCnt: [{ pattern: /^([0-9][0-9]{0,2}|1000)$/, message: '请输入小于1000的批准床位数量', trigger: 'blur' }],
       drPsncnt: [{ pattern: /^([0-9][0-9]{0,2}|1000)$/, message: '请输入小于1000的正整数', trigger: 'blur' }],
       pharPsncnt: [{ pattern: /^([0-9][0-9]{0,2}|1000)$/, message: '请输入小于1000的正整数', trigger: 'blur' }],
@@ -397,9 +397,9 @@
       tecnPsncnt: [{ pattern: /^([0-9][0-9]{0,2}|1000)$/, message: '请输入小于1000的正整数', trigger: 'blur' }],
 
       caty: [{ required: true, message: '请输入科别', trigger: 'change' }],
-      deptInternationalCode: [{ required: true, message: '请输入国际科室编码', trigger: 'change' }],
-      deptInternationalName: [{ required: true, message: '请输入国际科室名称', trigger: 'change' }],
-      deptType: [{ required: true, message: '请选择科室类型', trigger: 'change' }],
+      deptInternationalCode: [{ required: true, message: `请输入国际${DO}编码`, trigger: 'change' }],
+      deptInternationalName: [{ required: true, message: `请输入国际${DO}名称`, trigger: 'change' }],
+      deptType: [{ required: true, message: `请选择${DO}类型`, trigger: 'change' }],
       deptActivateDate: [{ required: true, message: '请选择生效日期', trigger: 'change' }],
     },
     C_Selection: [],
@@ -565,7 +565,7 @@
       return
     }
     getWardList() //查询病区列表
-    queryAll() //查询所有科室
+    queryAll() //查询所有
     state.FormVisible = true
     state.DepForm['deptActivateDate'] = tool.dateformat(new Date(), 'yyyy-mm-dd hh:mm:ss')
     state.DepForm['orgId'] = state.formInline.orgId
@@ -600,20 +600,20 @@
       // deptIsBeHospitalized: state.DepForm.deptIsBeHospitalized,
       departmentWardList,
       caty: state.DepForm.caty, //科别
-      hospDeptName: state.DepForm.hospDeptName, //医保医院科室名称
+      hospDeptName: state.DepForm.hospDeptName, //医保医院名称
       itro: state.DepForm.itro, //简介
-      deptResperName: state.DepForm.deptResperName, //科室负责人姓名
-      deptResperTel: state.DepForm.deptResperTel, //科室负责人电话
-      deptEstbdat: state.DepForm.deptEstbdat, //科室成立日期
+      deptResperName: state.DepForm.deptResperName, //负责人姓名
+      deptResperTel: state.DepForm.deptResperTel, //负责人电话
+      deptEstbdat: state.DepForm.deptEstbdat, //成立日期
       aprvBedCnt: state.DepForm.aprvBedCnt, //批准床位数量
       // poolareaNo: state.DepForm.poolareaNo, //统筹区编号
       // drPsncnt: state.DepForm.drPsncnt, //医师人数
       // pharPsncnt: state.DepForm.pharPsncnt, //药师人数
       // nursPsncnt: state.DepForm.nursPsncnt, //护士人数
       // tecnPsncnt: state.DepForm.tecnPsncnt, //技师人数
-      deptTel: state.DepForm.deptTel, //科室电话
-      deptIco: state.DepForm.deptIco, //科室图标
-      deptDescription: state.DepForm.deptDescription, //科室描述
+      deptTel: state.DepForm.deptTel, //电话
+      deptIco: state.DepForm.deptIco, //图标
+      deptDescription: state.DepForm.deptDescription, //描述
       // isAllLimitsAuthority: state.DepForm.isAllLimitsAuthority, //全院权限
     }
     //对表单规则校验，校验结果通过发送api请求
@@ -682,9 +682,9 @@
       // pharPsncnt: state.DepForm.pharPsncnt,
       // nursPsncnt: state.DepForm.nursPsncnt,
       // tecnPsncnt: state.DepForm.tecnPsncnt,
-      deptTel: state.DepForm.deptTel, //科室电话
-      deptIco: state.DepForm.deptIco, //科室图标
-      deptDescription: state.DepForm.deptDescription, //科室描述
+      deptTel: state.DepForm.deptTel, //电话
+      deptIco: state.DepForm.deptIco, //图标
+      deptDescription: state.DepForm.deptDescription, //描述
       // isAllLimitsAuthority: state.DepForm.isAllLimitsAuthority, //全院权限
     }
     //对表单规则校验，校验结果通过发送api请求
@@ -714,7 +714,7 @@
     const url = APP_GLOBAL.API['BASIS']['department-delete']
     const params = [row.deptId]
     _this
-      .$confirm('此操作将永久删除【' + row.deptName + '】科室，是否继续？', '提示', {
+      .$confirm('此操作将永久删除【' + row.deptName + '】' + DO + ',是否继续？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning',
@@ -768,7 +768,7 @@
       state.Ward_Ary = res.data || []
     })
   }
-  // 获取科室列表
+  // 获取列表
   const getDeptList = () => {
     // department-listByCondition
     const url = APP_GLOBAL.API['BASIS']['department-findListByCondition']
@@ -781,7 +781,7 @@
     const params = {
       orgId: state.LOGON['ORG.ID'],
       dictCode: 'FH0020',
-      dictName: '科室类型',
+      dictName: DO + '类型',
     }
     return _this.$http.requestJSON('post', url, params).then((response) => {
       if ((response.code = 'KZ0000')) {
@@ -844,6 +844,7 @@
   .just-center {
     justify-content: center;
   }
+
   .userIcon {
     width: 60px;
     height: 60px;
