@@ -15,7 +15,7 @@ hero:
   actions:
     - theme: brand
       text: 框架使用指南
-      link: /docs/hos-system/
+      link: /docs/system/
     - theme: brand
       text: 组件预览
       link: /components/combogrid/combogrid.md
