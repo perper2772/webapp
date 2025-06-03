@@ -18,8 +18,8 @@
         <div v-for="(item, idx) in signedList" :key="idx" class="auditor-li">
           <div class="avatar-content">
             <div class="avatar">
-              <el-avatar :icon="UserFilled" :size="30" />
-              <el-icon class="i-close" title="撤销签名" @click="handleCancel(item.id)"><CircleCloseFilled /></el-icon>
+              <img src="../../../assets/image/doctor.png" class="img" />
+              <el-icon class="close" title="撤销签名" @click="handleCancel(item.id)"><CircleCloseFilled /></el-icon>
             </div>
             <div style="color: #606266"> {{ item.signUserName }}</div>
           </div>
@@ -46,7 +46,6 @@
     beforeLoginGetRoleList,
     deleteSign,
   } from '../../../api/eventAttribute.ts'
-  import { UserFilled } from '@element-plus/icons-vue'
 
   // 组件 props 类型定义
   const props = withDefaults(
@@ -168,18 +167,24 @@
         width: 42px;
         .avatar {
           width: 30px;
+          height: 30px;
           position: relative;
           margin-bottom: 3px;
+          .img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+          }
+          .close {
+            position: absolute;
+            top: -3px;
+            right: -3px;
+            color: #f56c6c;
+            border-radius: 50%;
+            cursor: pointer;
+          }
         }
-      }
-
-      .i-close {
-        position: absolute;
-        top: -3px;
-        right: -3px;
-        color: #f56c6c;
-        border-radius: 50%;
-        cursor: pointer;
       }
     }
   }
