@@ -33,7 +33,7 @@
           </template>
         </el-table-column>
 
-        <el-table-column label="操作" width="175">
+        <el-table-column label="操作" width="185">
           <template #default="{ row }">
             <el-button type="primary" text @click="addModal(row)">新增</el-button>
             <el-button type="primary" text @click="openModal(row)">编辑</el-button>
@@ -112,12 +112,16 @@
   }
   //新增、修改弹窗
   const openModal = (row: any): void => {
+    if (!dictType.value) {
+      ElMessage({ message: `请先选择字典大类`, type: 'warning' })
+      return
+    }
     console.log(row)
     rowData.value = row
     parentId.value = formData.pubTopId
     parentName.value = knowName.value
     parentCode.value = parentData.parentCode
-    dictType.value = row.dictType
+    dictType.value = dictType.value
     formModal.value = true
   }
 
@@ -128,7 +132,7 @@
     parentId.value = row.id
     parentName.value = row.name
     parentCode.value = row.code
-    dictType.value = row.dictType
+    dictType.value = dictType.value
     formModal.value = true
   }
 
@@ -151,9 +155,11 @@
           knowName.value = data.name
           formData.pubTopId = data.id
           parentData.parentCode = data.code
+          dictType.value = data.dictType
           onQuery()
         } else {
           tableData.value = []
+          dictType.value = null
         }
       })
     })
