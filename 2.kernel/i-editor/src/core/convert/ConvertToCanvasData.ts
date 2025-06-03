@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-03 16:33:21
+ * @LastEditTime: 2025-06-03 17:18:07
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -108,6 +108,10 @@ export class ConvertToCanvasData {
     return newElementList
   }
 
+  /**
+   * 判断是不是控件符号
+   * @param value 当前元素的value值
+   */
   public isControlTypeValue(value: string | number) {
     return (
       value == CONTROL_SYMBOL.CONTROL_TYPE_1[0] ||
@@ -129,6 +133,13 @@ export class ConvertToCanvasData {
     // console.log(document.body.appendChild(img))
     return dataUrlList
   }
+
+  /**
+   * 保存的json数据
+   * @param elementList 元素节点
+   * @param json 原json数据
+   * @param newJson 新的json数据
+   */
   public toSaveDatajson(payload: any) {
     let { elementList, json = {}, newJson = {} } = payload,
       bracketCode: string = '', // 记录中括号的code
@@ -145,6 +156,8 @@ export class ConvertToCanvasData {
         if (!!itemElement?.code && !!itemElement?.columns!) {
           let columns: string[] = itemElement?.columns,
             startRowIndex: number = (itemElement.tableStartLoadingRowIndex ?? 1) - 1
+
+          newJson[itemElement?.code] = []
 
           for (let rIndex: number = startRowIndex; rIndex < itemElement.trArr.length; rIndex++) {
             let trData: any = itemElement.trArr[rIndex],
@@ -169,11 +182,13 @@ export class ConvertToCanvasData {
                 trJson[columns[cIndex]] = tdValue
               }
             }
+
+            newJson[itemElement?.code].push(trJson)
           }
         } else {
           for (let tr of itemElement.trArr) {
             for (let td of tr) {
-              this.toConvertSaveData({ elementList: td.elementList, json, newJson })
+              this.toSaveDatajson({ elementList: td.elementList, json, newJson })
             }
           }
         }
@@ -235,6 +250,7 @@ export class ConvertToCanvasData {
 
   /**
    * 把canvau画图的数据属性相同的字符放到一起，便于保存，节约内存
+   * @param elementList 元素节点
    */
   public toConvertSaveData(payload: any): any {
     let { elementList } = payload,
@@ -286,7 +302,8 @@ export class ConvertToCanvasData {
             !!prevValue &&
             prevValue?.toString().length == 1 &&
             (!!prevElment?.controlType || !!prevElment?.hasOwnProperty('controlId')) &&
-            (CONTROL_SYMBOL.CONTROL_TYPE_1.includes(prevValue) || CONTROL_SYMBOL.CONTROL_TYPE_2.includes(prevValue))
+            this.isControlTypeValue(prevValue)
+            // (CONTROL_SYMBOL.CONTROL_TYPE_1.includes(prevValue) || CONTROL_SYMBOL.CONTROL_TYPE_2.includes(prevValue))
           ) {
             prevElment.value = ''
           }
@@ -339,6 +356,10 @@ export class ConvertToCanvasData {
       }
     }
   }
+
+  /**
+   * 获取保存的数据
+   * */
   public toSaveData(): any {
     let elementList: IElementList = this.editor.getElementList(),
       cloneElementList: IElementList = JSON.parse(JSON.stringify(elementList)),
@@ -380,20 +401,32 @@ export class ConvertToCanvasData {
         item.newJson = {}
         if (!!item.elementList || !!Object.keys(item.elementList).length) {
           for (let key in item.elementList) {
-            this.toSaveDatajson({ elementList: item.elementList[key], json: item.json, newJson: item.newJson })
+            this.toSaveDatajson({
+              elementList: item.elementList[key],
+              json: JSON.parse(JSON.stringify(item.json)),
+              newJson: item.newJson,
+            })
           }
         }
+        item.json = JSON.parse(JSON.stringify(item.newJson))
+        delete item.newJson
       }
     } else {
       if (!!initialData.elementList || !!Object.keys(initialData.elementList).length) {
         initialData.newJson = {}
         for (let key in initialData.elementList) {
-          this.toSaveDatajson({ elementList: initialData.elementList[key], json: initialData.json, newJson: initialData.newJson })
+          this.toSaveDatajson({
+            elementList: initialData.elementList[key],
+            json: JSON.parse(JSON.stringify(initialData.json)),
+            newJson: initialData.newJson,
+          })
         }
+        initialData.json = JSON.parse(JSON.stringify(initialData.newJson))
+        delete initialData.newJson
       }
     }
 
-    // console.log(777777777777, initialData)
+    console.log(777777777777, initialData)
     return initialData
   }
 
@@ -402,55 +435,7 @@ export class ConvertToCanvasData {
    */
   public saveData() {
     this.toSaveData()
-    // this.toSaveDatajson()
-
-    // let tmplData: any = [],
-    //   InitData: any = this.editor.getInitialData(),
-    //   isMultTmpl: boolean = typeof InitData === 'object' && Array.isArray(InitData)
-    // if (isMultTmpl) {
-    //   // 多文书
-    //   let itemData: any = {}
-    //   for (let item of InitData) {
-    //     // itemData.json = item.json
-    //     itemData.editorOption = item.editorOption
-    //     itemData.elementList = {
-    //       header: item.elementList.header.elementList,
-    //       body: item.elementList.body.elementList,
-    //       footer: item.elementList.footer.elementList,
-    //     }
-    //     let json: any = {}
-    //     for (let obj of item.json) {
-    //       json[obj.key] = obj.value ? obj.value : ''
-    //     }
-    //     itemData.json = json
-    //     tmplData.push({ ...itemData })
-    //   }
-    // } else if (!!InitData && Object.keys(InitData).length > 0) {
-    //   // 单文书
-    //   let json: any = {}
-    //   for (let obj of InitData.json) {
-    //     json[obj.key] = obj.value ? obj.value : ''
-    //   }
-    //   tmplData = {
-    //     json,
-    //     editorOption: InitData.editorOption,
-    //     elementList: {
-    //       header: InitData.elementList.header.elementList,
-    //       body: InitData.elementList.body.elementList,
-    //       footer: InitData.elementList.footer.elementList,
-    //     },
-    //   }
-    // } else {
-    //   // 空文书
-    //   tmplData = {}
-    // }
-    // console.log('获取保存的数据', InitData)
-
     return {
-      // elementList: this.toSaveData(),
-      // editorOption: this.editor.getSize().getScaleEditorOption(),
-      // json: this.toSaveDatajson(),
-      // baseImagList: this.getCanvasUrl(),
       baseImagList: [''],
       tmplData: this.editor.getInitialData(),
     }
