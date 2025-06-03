@@ -18,6 +18,7 @@ APP_GLOBAL.CONFIG = {
   NEED_TOKEN: 'N',
   // BASE_URL: 'http://192.168.110.90/api',
   BASE_URL: 'http://192.168.110.91:9000/api/hit-basis',
+  MsC_URL: 'http://192.168.110.91:9000/api/hit-data-standard-station',
   FILE_URL: 'http://127.0.0.1:8020/vframe',
   WEB_SOCKET_URL: 'http://192.168.110.91:9000/api/hit-message/ws',
   ORG_CODE: 'X00000000000000',
@@ -35,6 +36,7 @@ APP_GLOBAL.CONFIG = {
   //   Holographic_View_URL: 'http://192.168.10.82:60000',
   //   // APP_LOGO: '../image/logo/logo_chengan_01.png',
   //   APP_LOGIN_LOGO: '../image/logo/logo_chengan_02.png',
+  PRODUCTORG: 'MSC', // 产品编码
 }
 
 //登录页轮播图,后期做配置
@@ -193,8 +195,9 @@ APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
   'basis--i-context': 'http://localhost:3080',
   'demo--i-test': 'http://localhost:3081',
-  'i-nhp-web': 'http://10.8.0.54:3027',
-  'i-epc': 'http://10.8.0.54:3072',
+  'i-nhp-web': 'http://10.8.0.26:3087',
+  'i-epc': 'http://10.8.0.26:3089',
+  'i-rec-web': 'http://192.168.124.188:3090', // 检验检查互认
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {
