@@ -39,9 +39,15 @@ export const flowOptions = (container: HTMLDivElement) => {
       connectionPoint: 'anchor',
       allowBlank: false, // 禁止连接到空白画布
       snap: {
-        radius: 50, //自动吸附半径
+        radius: 30, //自动吸附半径
       },
-      createEdge() {
+      createEdge({ sourceCell }) {
+        console.log(`output->arg`, sourceCell)
+
+        let labels: any = []
+        if (sourceCell.shape === 'NodeIfComponent') {
+          // labels
+        }
         return new Shape.Edge({
           attrs: {
             line: {
@@ -54,6 +60,7 @@ export const flowOptions = (container: HTMLDivElement) => {
               },
             },
           },
+          labels,
         })
       },
       allowMulti({ targetView }) {
@@ -63,23 +70,17 @@ export const flowOptions = (container: HTMLDivElement) => {
         return 'withPort'
       },
       validateMagnet({ e, magnet, view, cell }) {
-        console.log(`thisthisthis`, cell)
-
+        console.log(`thisthisthis`, arguments)
         // 一个节点是否可以连接多条线  IF 一个点可以连接多个线
         console.log(`outgoing->outgoing.`, this.getConnectedEdges(cell, { outgoing: true }))
-        if (cell.shape !== 'NodeIfComponent') {
+        if (!['NodeIfComponent', 'NodeWhileComponent'].includes(cell.shape)) {
           const outs = this.getConnectedEdges(cell, { outgoing: true })
           if (outs && outs.length !== 0) {
-            const targetPortId = magnet.getAttribute('port')
-            const sourceport = outs[0].source.port
-            if (targetPortId === sourceport) return false
+            return false
+            // const targetPortId = magnet.getAttribute('port')
+            // const sourceport = outs[0].source.port
+            // if (targetPortId === sourceport) return false
           }
-          // const incomeLengt = this.getIncomingEdges(cell) as number[]
-          // const outcomeLengt = this.getOutgoingEdges(cell) as number[]
-          // if ((incomeLengt && incomeLengt.length > 1) || (outcomeLengt && outcomeLengt.length > 1)) {
-          //   console.log(`incomeLengt->`,incomeLengt, outcomeLengt)
-          //   return false
-          // }
         }
 
         return true
@@ -96,8 +97,20 @@ export const flowOptions = (container: HTMLDivElement) => {
         sourceCell,
         targetCell,
         type,
-      }) {
+      }: any) {
+        // 是否重复连接判断
+        const edgesList = this.getEdges()
+        const hasList = edgesList.filter((item) => item.source.cell === sourceCell.id)
+        if (hasList.length) {
+          for (let i in hasList) {
+            if (hasList[i].target.cell === targetCell.id) {
+              console.warn('不能重复连接')
+              return false
+            }
+          }
+        }
         // console.log('skywalking', this.getIncomingEdges(sourceCell))
+
         // 不能自己连自己
         if (sourceView.cell.id === targetView.cell.id) {
           console.warn('不能自己连自己')

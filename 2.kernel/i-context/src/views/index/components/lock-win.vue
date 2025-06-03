@@ -183,7 +183,7 @@
   }
 
   #darkbannerwrap {
-    background: url(/public/image/system/aiwrap.png);
+    background: url(/public/image/hos-system/aiwrap.png);
     width: 18px;
     height: 10px;
     margin: 0 0 20px -58px;
