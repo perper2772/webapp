@@ -374,9 +374,14 @@ export class InsertNewData {
         data: { ...newElement[1] },
       })
     } else if (payloads.type == ElementType.TABLE) {
+      //表格数据
       newElement = []
       newElement.push({ ...payload, id: generateRandomString() })
-      //表格数据
+      // 展示侧边框
+      sideConfigFormUp({
+        modelValue: true,
+        data: payload,
+      })
     } else {
       if (cursorElement.inComponent && cursorElement.optionsType != CONTROL_TYPE.TYPE2) {
         // 花括号不能插入
