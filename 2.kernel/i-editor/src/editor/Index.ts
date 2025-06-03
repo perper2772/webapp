@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-03 11:59:07
+ * @LastEditTime: 2025-06-03 14:26:24
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -164,7 +164,6 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
           key: element.code,
           value: curData,
         }
-      console.log(4444444, curData)
       // 根据配置设置有关联的字段的code和name
       if (!!element.interlinkKey && element.interlinkKey.length > 0) {
         element.valueAttr = {
