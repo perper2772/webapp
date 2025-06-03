@@ -1,101 +1,99 @@
 <template>
-  <div class="popper" :style="positionStyle" @click.stop ref="popperRef">
-    <div class="popper-header" v-if="!!title">
-      <span class="title">{{ title }}</span>
-      <span class="close" @click="props.close">
-        <el-icon><Close /></el-icon>
-      </span>
+  <!-- 对话框模式 -->
+  <div class="p-overlay" v-if="model == Model.DIALOG">
+    <div class="p-dialog" :style="{ width: width + 'px', height: height + 'px' }">
+      <div class="p-header" v-if="!!title">
+        <span class="p-title">{{ title }}</span>
+        <span class="p-close" @click="props.close">
+          <el-icon><Close /></el-icon>
+        </span>
+      </div>
+      <component :is="component" />
     </div>
+  </div>
+  <!-- 弹出层模式 -->
+  <div class="p-popper" v-if="model == Model.POPOVER" ref="popperRef" :style="popoverStyle">
     <component :is="component" />
   </div>
 </template>
 <script setup lang="ts">
-  import { CSSProperties, onMounted, ref, VNode, nextTick } from 'vue'
+  import { CSSProperties, ref, VNode, computed } from 'vue'
   import Editor from '../../core/Editor'
+  import { Model } from './common.ts'
 
   const props = withDefaults(
     defineProps<{
       editor: Editor
       component: () => VNode
       close: () => void
-      alignCenter?: boolean
+      model: Model
       title?: string
       width?: number
       height?: number
     }>(),
-    {
-      alignCenter: false,
-    }
+    {}
   )
-
-  // 弹窗定位样式
-  const positionStyle = ref<CSSProperties>({})
 
   // 弹窗组件的 DOM 引用
   const popperRef = ref<HTMLElement>()
 
-  /**
-   * 初始化弹窗位置
-   * 若未居中，则根据 editor 的光标位置定位弹窗
-   */
-  const init = () => {
-    if (!popperRef.value) return
-    if (props.alignCenter) {
-      //居中显示
-      positionStyle.value = {
-        position: 'fixed',
-        zIndex: 2016,
-        left: '50%',
-        marginLeft: '-' + (props.width || popperRef.value.offsetWidth) / 2 + 'px',
-        top: '50%',
-        marginTop: '-' + (props.height || popperRef.value.offsetHeight) / 2 + 'px',
-      }
-    } else {
-      //光标定位显示
-      const { x = 0, y = 0 } = props.editor.getCursorRecordData?.() || {}
-      positionStyle.value = {
-        position: 'absolute',
-        zIndex: 2016,
-        left: `${x - (props.width || popperRef.value.offsetWidth) / 2}px`,
-        top: `${y + 20}px`,
-      }
+  const popoverStyle = computed<CSSProperties>(() => {
+    const { x = 0, y = 0 } = props.editor.getCursorRecordData?.() || {} // 获取光标位置
+    const dWidth = popperRef.value?.offsetWidth || 0 // 获取弹窗的宽度
+    return {
+      left: `${x - (props.width || dWidth) / 2}px`, // 居中显示
+      top: `${y + 20}px`, // 向下偏移20px
+      height: props.height ? `${props.height}px` : 'auto',
+      width: props.width ? `${props.width}px` : 'auto',
     }
-    if (!!props.width) positionStyle.value.width = props.width + 'px'
-    if (!!props.height) positionStyle.value.height = props.height + 'px'
-  }
-
-  onMounted(() => {
-    nextTick(init)
   })
 </script>
 
 <style lang="scss" scoped>
-  .popper {
+  .p-overlay {
+    position: fixed;
+    display: flex;
+    background-color: rgba(0, 0, 0, 0.4);
+    inset: 0;
+    overflow: auto;
+    z-index: 100;
+    .p-dialog {
+      margin: auto;
+      background: #ffffff;
+      border: 1px solid #e4e7ed;
+      box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+      .p-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #e4e7ed;
+        height: 40px;
+        padding: 0 10px;
+        .p-title {
+          font-size: 15px;
+          color: #303133;
+          font-weight: bold;
+        }
+        .p-close {
+          cursor: pointer;
+          font-size: 14px;
+          color: #909399;
+          &:hover {
+            color: #409eff;
+          }
+        }
+      }
+    }
+  }
+  .p-popper {
     background: #ffffff;
     border: 1px solid #e4e7ed;
     box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.2);
     display: flex;
     flex-direction: column;
-
-    .popper-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #e4e7ed;
-      height: 40px;
-      padding: 0 10px;
-      .title {
-        font-size: 15px;
-        color: #303133;
-        font-weight: bold;
-      }
-      .close {
-        cursor: pointer;
-        color: #909399;
-        &:hover {
-          color: #409eff;
-        }
-      }
-    }
+    position: absolute;
+    z-index: 9;
   }
 </style>
