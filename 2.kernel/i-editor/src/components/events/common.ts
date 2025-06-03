@@ -25,7 +25,7 @@ export enum Model {
 }
 
 /** 弹出框配置参数 */
-interface PopperConfig {
+interface PopoverConfig {
   title?: string
   width?: number
   height?: number
@@ -38,7 +38,7 @@ export interface EventConfig {
   /** 支持的事件类型数组 */
   sourceType: string | string[]
   /** 弹出框配置 */
-  popper?: PopperConfig
+  popover?: PopoverConfig
   /** 组件props参数 */
   props?: string[]
   /** 弹出框模式 */
@@ -46,7 +46,7 @@ export interface EventConfig {
 }
 
 /** 弹出框创建参数 */
-interface PopperBoxOptions extends PopperConfig {
+interface PopoverBoxOptions extends PopoverConfig {
   /** 渲染内容区域组件 */
   component: () => VNode
   /** 编辑器实例 */
@@ -98,28 +98,28 @@ export const eventConfig: EventConfig[] = [
     component: BaseDict,
     sourceType: EventAttr.BASEDICT,
     model: Model.DIALOG,
-    popper: { title: '字典录入', width: 550, height: 450 },
+    popover: { title: '字典录入', width: 550, height: 450 },
     props: ['code'],
   },
   {
     component: AreaCascader,
     model: Model.DIALOG,
     sourceType: [EventAttr.PROVINCE, EventAttr.CITY, EventAttr.AREA], // 支持的事件类型
-    popper: { title: '地区录入', width: 550, height: 450 },
+    popover: { title: '地区录入', width: 550, height: 450 },
     props: ['eventAttr'],
   },
   {
     component: CommonDict,
     model: Model.DIALOG,
     sourceType: [EventAttr.PERSONNEL, EventAttr.DEPT, EventAttr.DIAGNOSIS, EventAttr.OPERATION], // 支持的事件类型
-    popper: { title: '字典录入', width: 550, height: 450 },
+    popover: { title: '字典录入', width: 550, height: 450 },
     props: ['eventAttr'],
   },
   {
     component: DiagImport,
     model: Model.DIALOG,
     sourceType: EventAttr.DIAG_IMPORT,
-    popper: { title: '诊断录入', width: 550, height: 350 },
+    popover: { title: '诊断录入', width: 550, height: 350 },
     props: [],
   },
   /** 自定义组件*/
@@ -139,7 +139,7 @@ export const eventConfig: EventConfig[] = [
     component: Signature, //签名
     model: Model.DIALOG,
     sourceType: EventAttr.SIGNATURE,
-    popper: { title: '签名', width: 270 },
+    popover: { title: '签名', width: 270 },
     props: ['code'],
   },
 ]
@@ -149,7 +149,7 @@ export const eventConfig: EventConfig[] = [
  * @param eventType 事件类型
  * @returns Promise 返回用户选择的数据
  */
-export const popperBox = async (editor: Editor, currentEl: IElement | undefined, eventType: EventAttr): Promise<any> => {
+export const popoverBox = async (editor: Editor, currentEl: IElement | undefined, eventType: EventAttr): Promise<any> => {
   return new Promise<any>((resolve) => {
     // 查找匹配的事件
     const eventItem = eventConfig.find((i: EventConfig) =>
@@ -167,8 +167,8 @@ export const popperBox = async (editor: Editor, currentEl: IElement | undefined,
     }
 
     // 创建弹出框实例
-    const app = createPopperBox({
-      ...eventItem.popper,
+    const app = createPopoverBox({
+      ...eventItem.popover,
       model: eventItem.model,
       editor,
       // 渲染内容区域组件
@@ -189,7 +189,7 @@ export const popperBox = async (editor: Editor, currentEl: IElement | undefined,
  * @param options 弹出框配置参数
  * @returns 包含关闭方法的对象
  */
-const createPopperBox = (options: PopperBoxOptions) => {
+const createPopoverBox = (options: PopoverBoxOptions) => {
   // 创建 Vue 应用实例
   const app = createApp(Popover, { ...options, close: close })
 
@@ -212,7 +212,7 @@ const createPopperBox = (options: PopperBoxOptions) => {
   //点击div外部关闭
   function handleClickOutside(event: MouseEvent) {
     const target = event.target as Node
-    // 如果点击在当前弹窗div内，或者在.el-popper内，不关闭
+    // 如果点击在当前弹窗div内不关闭
     if (div.contains(target)) return
     close()
   }
