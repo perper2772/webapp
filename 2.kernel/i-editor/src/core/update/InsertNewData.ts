@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-04 10:17:36
+ * @LastEditTime: 2025-06-04 10:52:01
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -60,13 +60,18 @@ export class InsertNewData {
     if (!!evtType && evtType === EventType.INSERT_ELMENT) {
       newElement.length = 0
       let payloads = payload as IElement
+
       if (cursorElement.optionsType == CONTROL_TYPE.TYPE2) {
         if (
           payloads.type == ElementType.INPUT ||
           payloads.type == ElementType.DROP_DOWN_BOX ||
           payloads.type == ElementType.DATE ||
           payloads.type == ElementType.CHECKBOX ||
-          payloads.type == ElementType.RADIO
+          payloads.type == ElementType.RADIO ||
+          payloads.type == ElementType.BACK_COLOR ||
+          payloads.type == ElementType.QR_CODE ||
+          payloads.type == ElementType.IMAGE ||
+          payloads.type == ElementType.SIGNATURE
         ) {
           newElement = this.newControlElement(newElement, payloads, cursorRecordData, cursorElement) // 处理控件元素
         } else {
