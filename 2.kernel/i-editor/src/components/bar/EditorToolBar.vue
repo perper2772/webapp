@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-16 10:07:46
+ * @LastEditTime: 2025-06-04 10:52:07
  * @FilePath: \wos-web\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -202,7 +202,11 @@
         child.elementType != ElementType.DROP_DOWN_BOX &&
         child.elementType != ElementType.DATE &&
         child.elementType != ElementType.CHECKBOX &&
-        child.elementType != ElementType.RADIO
+        child.elementType != ElementType.RADIO &&
+        child.elementType != ElementType.BACK_COLOR &&
+        child.elementType != ElementType.QR_CODE &&
+        child.elementType != ElementType.IMAGE &&
+        child.elementType != ElementType.SIGNATURE
       ) {
         ElMessage({
           message: '插入失败，此区域不能插入',
