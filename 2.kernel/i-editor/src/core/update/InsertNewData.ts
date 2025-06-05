@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-04 10:52:01
+ * @LastEditTime: 2025-06-05 18:23:06
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -375,8 +375,9 @@ export class InsertNewData {
       })
     } else if (payloads.type == ElementType.TABLE) {
       //表格数据
+      payload = { ...payload, id: generateRandomString() }
       newElement = []
-      newElement.push({ ...payload, id: generateRandomString() })
+      newElement.push(payload)
       // 展示侧边框
       sideConfigFormUp({
         modelValue: true,
