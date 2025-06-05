@@ -75,33 +75,37 @@
         </el-radio-group>
       </el-form-item>
       <!-- 表格 表头配置 -->
-      <el-table
-        :data="props.sideConfig.data.columnsConfig"
-        border
-        v-if="props.sideConfig.data.type == ElementType.TABLE"
-        class="table"
-      >
-        <el-table-column label="序号" type="index" width="50" align="center" />
-        <el-table-column prop="prop" label="字段名" align="center">
-          <template #default="{ row }">
-            <el-form-item>
-              <el-input v-model="row.prop" />
-            </el-form-item>
-          </template>
-        </el-table-column>
-        <el-table-column prop="associatedField" label="关联字段" align="center">
-          <template #default="{ row }">
-            <el-form-item>
-              <el-input v-model="row.associatedField" />
-            </el-form-item>
-          </template>
-        </el-table-column>
-        <el-table-column prop="isCode" label="展示编码" align="center" width="70">
-          <template #default="{ row }">
-            <el-switch v-model="row.isCode" style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949" />
-          </template>
-        </el-table-column>
-      </el-table>
+      <template v-if="props.sideConfig.data.type == ElementType.TABLE">
+        <el-form-item label="数据起始行">
+          <el-input-number v-model="props.sideConfig.data.tableStartLoadingRowIndex" :min="0" style="width: 100px" />
+        </el-form-item>
+        <el-form-item label="插入表格">
+          <el-switch v-model="props.sideConfig.data.insert" />
+        </el-form-item>
+        <el-table :data="props.sideConfig.data.columnsConfig" border class="table">
+          <el-table-column label="序号" type="index" width="50" align="center" />
+          <el-table-column prop="prop" label="字段名" align="center">
+            <template #default="{ row }">
+              <el-form-item>
+                <el-input v-model="row.prop" />
+              </el-form-item>
+            </template>
+          </el-table-column>
+          <el-table-column prop="associatedField" label="关联字段" align="center">
+            <template #default="{ row }">
+              <el-form-item>
+                <el-input v-model="row.associatedField" />
+              </el-form-item>
+            </template>
+          </el-table-column>
+          <el-table-column prop="isCode" label="展示编码" align="center" width="70">
+            <template #default="{ row }">
+              <el-switch v-model="row.isCode" />
+            </template>
+          </el-table-column>
+        </el-table>
+      </template>
+
       <template v-if="isSmallControlType">
         <p class="dotted_line" v-if="props.sideConfig.data.eventAttr != undefined"></p>
         <el-form-item label="事件属性" v-if="props.sideConfig.data.eventAttr != undefined">
