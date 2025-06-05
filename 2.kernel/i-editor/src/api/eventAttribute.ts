@@ -81,7 +81,7 @@ export function querySignList(params: any): Promise<unknown> {
 export function beforeLoginGetUserName(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: window.APP_GLOBAL.CONFIG.BASE_URL + '/hit-basis/origin/basis/sysUser/beforeLoginGetUserName',
+    url: window.APP_GLOBAL.CONFIG.BASE_URL + '/hit-basis/origin/system/sysUser/beforeLoginGetUserName',
     params,
   })
 }
@@ -90,7 +90,7 @@ export function beforeLoginGetUserName(params: any): Promise<unknown> {
 export function beforeLoginGetRoleList(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: window.APP_GLOBAL.CONFIG.BASE_URL + '/hit-basis/origin/basis/sysUser/beforeLoginGetRoleList',
+    url: window.APP_GLOBAL.CONFIG.BASE_URL + '/hit-basis/origin/system/sysUser/beforeLoginGetRoleList',
     params,
     config: { noPrompt: true },
   })
