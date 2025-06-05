@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-23 16:18:00
+ * @LastEditTime: 2025-06-03 14:26:24
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -84,7 +84,9 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
 
   // for (let element of elementArr) {
   for (let i: number = 0; i < elementArr.length; i++) {
-    let element: IElement = elementArr[i]
+    let element: IElement = elementArr[i],
+      nextElement: IElement = i < elementArr.length - 1 ? elementArr[i + 1] : null,
+      prevElement: IElement = i > 0 ? elementArr[i - 1] : null
 
     // 进行表格数据处理，分以下情况：
     // 1、通过数据动态循环对每行中的td赋值，并动态根据数组增加表格行数
@@ -162,7 +164,6 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
           key: element.code,
           value: curData,
         }
-
       // 根据配置设置有关联的字段的code和name
       if (!!element.interlinkKey && element.interlinkKey.length > 0) {
         element.valueAttr = {
@@ -204,7 +205,15 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
       }
     } else if (!!element.controlType) {
       // 3、对没有json数据的控件赋值
-      let value: string = ''
+      let value: string = '',
+        state1: boolean =
+          !!nextElement &&
+          !!prevElement &&
+          nextElement.controlParentId == element.controlId &&
+          prevElement.controlParentId == element.controlId,
+        state2: boolean = !!prevElement && prevElement.controlParentId == element.controlId,
+        state3: boolean = !!nextElement && nextElement.controlParentId == element.controlId
+
       if (!!element.value) {
         let elValue = element!.value as string
         if (
@@ -217,7 +226,15 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
             value = '{' + element.value + '}'
           }
           if (element.controlType == CONTROL_TYPE.TYPE2) {
-            value = '[' + element.value + ']'
+            if (state1) {
+              value = element.value as string
+            } else if (state2) {
+              value = element.value + ']'
+            } else if (state3) {
+              value = '[' + element.value
+            } else {
+              value = '[' + element.value + ']'
+            }
           }
         } else {
           value = element.value as string
@@ -227,7 +244,15 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
           value = '{}'
         }
         if (element.controlType == CONTROL_TYPE.TYPE2) {
-          value = '[]'
+          if (state1) {
+            value = ''
+          } else if (state2) {
+            value = ']'
+          } else if (state3) {
+            value = '['
+          } else {
+            value = '[]'
+          }
         }
       }
       element.value = value
@@ -239,19 +264,32 @@ const setJsonToElment = (tmplData: any): any => {
 
   // 循环处理文书模板
   for (let iTmpl of data) {
-    if (!!iTmpl.json && Object.keys(iTmpl.json).length > 0) {
-      // 获取多模版对应的json数据
-      // let tmplJson: any = splitWithPlaceholdersArr({ json: JSON.parse(JSON.stringify(iTmpl.json)) }),
-      let tmplJson: any = iTmpl.json,
-        elementList: IElementList = iTmpl.elementList
+    // if (!!iTmpl.json && Object.keys(iTmpl.json).length > 0) {
+    // 获取多模版对应的json数据
+    // let tmplJson: any = splitWithPlaceholdersArr({ json: JSON.parse(JSON.stringify(iTmpl.json)) }),
+    // let tmplJson: any = iTmpl.json,
+    //   elementList: IElementList = iTmpl.elementList
 
-      // 循环当前文书中的节点数据（页眉，正文，页脚）
-      for (let k in elementList) {
-        let elementArr: IElement[] = elementList[k]
-        // 当前区域的节点是否存在
-        if (!!elementArr && elementArr.length > 0) {
-          elementArr = setJsonToElmentFn(elementArr, tmplJson)
-        }
+    // // 循环当前文书中的节点数据（页眉，正文，页脚）
+    // for (let k in elementList) {
+    //   let elementArr: IElement[] = elementList[k]
+    //   // 当前区域的节点是否存在
+    //   if (!!elementArr && elementArr.length > 0) {
+    //     elementArr = setJsonToElmentFn(elementArr, tmplJson)
+    //   }
+    // }
+    // }
+    // 获取多模版对应的json数据
+    // let tmplJson: any = splitWithPlaceholdersArr({ json: JSON.parse(JSON.stringify(iTmpl.json)) }),
+    let tmplJson: any = iTmpl.json,
+      elementList: IElementList = iTmpl.elementList
+
+    // 循环当前文书中的节点数据（页眉，正文，页脚）
+    for (let k in elementList) {
+      let elementArr: IElement[] = elementList[k]
+      // 当前区域的节点是否存在
+      if (!!elementArr && elementArr.length > 0) {
+        elementArr = setJsonToElmentFn(elementArr, tmplJson)
       }
     }
   }

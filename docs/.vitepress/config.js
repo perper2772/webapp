@@ -112,12 +112,12 @@ export default defineConfig({
           ],
         },
       ],
-      '/docs/system/': [
-        { text: '基础服务', link: '/docs/system/index.md' },
-        { text: '系统配置', link: '/docs/system/sysconfig.md' },
-        { text: '公共方法', link: '/docs/system/func.md' },
-        { text: 'css样式', link: '/docs/system/css.md' },
-        { text: '子、主应用交互', link: '/docs/system/communicate.md' },
+      '/docs/hos-system/': [
+        { text: '基础服务', link: '/docs/hos-system/index.md' },
+        { text: '系统配置', link: '/docs/hos-system/sysconfig.md' },
+        { text: '公共方法', link: '/docs/hos-system/func.md' },
+        { text: 'css样式', link: '/docs/hos-system/css.md' },
+        { text: '子、主应用交互', link: '/docs/hos-system/communicate.md' },
       ],
       '/docs/designform/': [
         {

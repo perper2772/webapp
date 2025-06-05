@@ -1,10 +1,11 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-05-23 13:38:38
+ * @LastEditTime: 2025-05-28 17:48:45
  * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
+import { id } from 'element-plus/es/locale'
 import {
   textInput,
   textdateInput,
@@ -142,7 +143,6 @@ const elementList = {
       ...textInput,
       code: 'chief',
       placeholder: '主诉',
-      eventAttr: 'baseDict',
       controlId: 'control_bPKwet235124twet67WwY8d8',
       controlParentId: 'control_bPK67WwY777',
     },
@@ -183,6 +183,28 @@ const elementList = {
       code: 'chiefComplaint',
       placeholder: '主诉',
       controlId: 'control_bPK67WwY777',
+      controlType: 2,
+    },
+    {
+      ...textInput,
+      code: 'ZZZZ',
+      placeholder: 'gew',
+      controlId: 'control_bPK67WwY75577',
+      controlType: 2,
+    },
+    {
+      ...textInput,
+      code: 'LL',
+      placeholder: 'twetwe',
+      eventAttr: 'baseDict',
+      controlId: 'control_bPKwet235124twet67WwY878568457854d8',
+      controlParentId: 'control_bPK67WwY75577',
+    },
+    {
+      ...textInput,
+      code: 'ZZZZ',
+      placeholder: 'gew',
+      controlId: 'control_bPK67WwY75577',
       controlType: 2,
     },
     { value: '  姓名：' },
@@ -265,9 +287,20 @@ const elementList = {
     },
     { value: '\n' },
     {
+      ...textInput,
+      code: 'signature',
+      placeholder: '签名组件',
+      eventAttr: 'signature',
+      controlId: 'control_2jkowe35443530fwe7',
+      controlType: 2,
+    },
+    { value: '\n' },
+    {
       ...textRadioInput,
       option: '男\n女\n未知性别',
-      controlId: 'control_8SSYtet352412edasgewhhXzH5OpT0FGKYq',
+      code: 'fff',
+      selectValue: '["女"]',
+      controlId: 'control_8SSYtet377752412edasgewhhXzH5OpT0FGKYq',
     },
     {
       ...textcheckInput,
@@ -362,10 +395,46 @@ const elementList = {
           { elementList: [{ value: '麻醉医师' }, { value: '\n' }] },
         ],
         [
-          { elementList: [{ value: '\n' }] },
-          { elementList: [{ value: '\n' }] },
-          { elementList: [{ value: '\n' }] },
-          { elementList: [{ value: '\n' }] },
+          {
+            elementList: [
+              {
+                ...textInput,
+                code: 'operationCode',
+                placeholder: '手术编码',
+                eventAttr: 'operation',
+                controlId: 'control_bPKwemore327WwY8d8',
+                controlParentId: 'control_bPK67WwY777',
+                isCode: true,
+              },
+            ],
+          },
+          {
+            elementList: [
+              {
+                ...textdateInput,
+                code: 'date',
+                format: 'YYYY-MM-DD HH:mm:ss',
+                value: '',
+                controlId: 'control_8SSYPKPevjjidew234T0F11Yq',
+              },
+            ],
+          },
+          {
+            elementList: [{ value: '\n' }],
+          },
+          {
+            elementList: [
+              {
+                ...textInput,
+                code: 'operationName',
+                placeholder: '手术名称',
+                eventAttr: 'operation',
+                controlId: 'control_bPKwnjiewrZWwY28d8',
+                controlParentId: 'control_bPK67WwY777',
+                isCode: false,
+              },
+            ],
+          },
           { elementList: [{ value: '\n' }] },
           { elementList: [{ value: '\n' }] },
           { elementList: [{ value: '\n' }] },
@@ -814,46 +883,6 @@ const elementList = {
           },
         ],
       ],
-    },
-    { value: '主诉：' },
-    {
-      ...textInput,
-      code: 'chiefComplaint',
-      placeholder: '主诉',
-      controlId: 'control_bPK67WwY777',
-      controlType: 2,
-    },
-    {
-      ...textInput,
-      code: 'chiefName',
-      placeholder: '主诉',
-      eventAttr: 'baseDict',
-      controlId: 'control_bPK67WwY8d8',
-      controlParentId: 'control_bPK67WwY777',
-      interlinkKey: ['chiefName', 'chiefCode'],
-    },
-    {
-      ...textInput,
-      code: 'chiefComplaint',
-      placeholder: '主诉',
-      controlId: 'control_bPK67WwY777',
-      controlType: 2,
-    },
-    {
-      ...textInput,
-      code: 'chiefName',
-      placeholder: '主诉',
-      eventAttr: 'baseDict',
-      controlId: 'control_bPK67WwY8d8',
-      controlParentId: 'control_bPK67WwY777',
-      interlinkKey: ['chiefName', 'chiefCode'],
-    },
-    {
-      ...textInput,
-      code: 'chiefComplaint',
-      placeholder: '主诉',
-      controlId: 'control_bPK67WwY777',
-      controlType: 2,
     },
     { value: '\n' },
     {

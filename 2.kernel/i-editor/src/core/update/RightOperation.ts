@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-04-09 11:20:59
  * @LastEditors: actor
- * @LastEditTime: 2025-05-15 15:02:58
+ * @LastEditTime: 2025-05-27 18:01:45
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\RightOperation.ts
  * @Description: 右键操作
  */
@@ -158,6 +158,8 @@ export class RightOperation {
       } else if (payload.direction == 'bottom') {
         for (let a = 0; a < payload.quantity; a++) {
           let merges: string[] = [] //需要处理的合并单元格
+          perRowData.length = 0
+
           for (let b = 0; b < currentLine.length; b++) {
             let newRowData: any = JSON.parse(JSON.stringify(TablecellDefaultData))
             newRowData.elementList = [

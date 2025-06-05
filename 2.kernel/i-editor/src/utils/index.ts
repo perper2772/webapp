@@ -3,7 +3,7 @@
  * @Date: 2025-04-03 14:47:37
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-21 14:44:38
+ * @LastEditTime: 2025-05-29 18:38:52
  * @FilePath: \wos-web\2.kernel\i-editor\src\utils\index.ts
  * @Description:
  */
@@ -50,7 +50,8 @@ export const excludeAttrFn = (obj: any = {}): boolean => {
 export const splitWithPlaceholders = (payload: any): string[] | undefined => {
   const regex_12 = /([^${}]+)|(\$\{[^{}]*\})/g,
     regex_3 = /\$\{([^}]+)\}/g,
-    { str, type = 1 } = payload
+    { str, type = 1 } = payload,
+    isLastPlaceholderSymbol: boolean = /\$\{[^}]*\}$/.test(str) // 字符串最后是不是以占位符结束的
 
   if (type == 1) {
     let matches = [],
@@ -58,10 +59,13 @@ export const splitWithPlaceholders = (payload: any): string[] | undefined => {
     while ((match = regex_12.exec(str)) !== null) {
       if (match[1]) matches.push(match[1])
     }
+    if (isLastPlaceholderSymbol) matches.push('')
     return matches
   } else {
-    const parts = str.match(type == 2 ? regex_12 : regex_3)
-    return parts ? parts.filter((part: string) => part !== '') : []
+    let parts = str.match(type == 2 ? regex_12 : regex_3)
+    let matches = parts ? parts.filter((part: string) => part !== '') : []
+    if (isLastPlaceholderSymbol && type == 2) matches.push('')
+    return matches
   }
 }
 // export const splitWithPlaceholdersArr = (payload: any): any => {

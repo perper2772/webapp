@@ -16,8 +16,8 @@
       <template v-slot="{ tableHeight }">
         <el-table :data="state.UA_Ary" border highlight-current-row>
           <el-table-column type="index" width="45"></el-table-column>
-          <el-table-column prop="orgName" label="组织/机构"></el-table-column>
-          <el-table-column prop="deptName" label="科室/部门"></el-table-column>
+          <el-table-column prop="orgName" :label="GP"></el-table-column>
+          <el-table-column prop="deptName" :label="DO == '科室' ? '科室/部门' : DO"></el-table-column>
           <el-table-column prop="roleName" label="角色/权限"></el-table-column>
           <el-table-column prop="empName" label="关联人员"></el-table-column>
           <el-table-column prop="posName" label="职位"></el-table-column>
@@ -49,7 +49,7 @@
             <el-form-item label-width="0px">
               <el-row style="width: 100%">
                 <el-col :span="12">
-                  <el-form-item label="组织/机构" prop="orgId">
+                  <el-form-item :label="GP" prop="orgId">
                     <el-select
                       v-model="state.UAform.orgId"
                       clearable
@@ -64,7 +64,7 @@
                   </el-form-item>
                 </el-col>
                 <el-col :span="12">
-                  <el-form-item label="科室/部门" prop="deptId">
+                  <el-form-item :label="DO == '科室' ? '科室/部门' : DO" prop="deptId">
                     <el-select
                       v-model="state.UAform.deptId"
                       clearable
@@ -202,6 +202,8 @@
   const { proxy } = getCurrentInstance()
   const _this = proxy
 
+  const DO = APP_GLOBAL.CONFIG.PRODUCTORG && APP_GLOBAL.CONFIG.PRODUCTORG == 'MSC' ? '组织/机构' : '科室'
+  const GP = APP_GLOBAL.CONFIG.PRODUCTORG && APP_GLOBAL.CONFIG.PRODUCTORG == 'MSC' ? '平台名称' : '组织/机构'
   const state = reactive({
     LOGON: null,
     wheight: '400px',
