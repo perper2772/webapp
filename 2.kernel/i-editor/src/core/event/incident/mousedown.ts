@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 14:39:07
  * @LastEditors: actor
- * @LastEditTime: 2025-05-23 15:10:07
+ * @LastEditTime: 2025-06-05 19:38:35
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\event\incident\mousedown.ts
  * @Description: 鼠标按下事件，用于鼠标按下时触发
  */
@@ -90,16 +90,19 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
       editorCursor.style.display = 'none'
     }
 
-    let cursorElement: ICursorElement = editor.getCursorElement(),
-      tableConfigAttr: any = editor.getCursorRecordData().tableConfigAttr
+    let cursorElement: ICursorElement = editor.getCursorElement()
+    // tableConfigAttr: any = editor.getCursorRecordData().tableConfigAttr
 
-    if (cursorElement.inComponent || !!tableConfigAttr) {
+    if (
+      cursorElement.inComponent ||
+      (!!cursorElement.inheritedTableStyle && Object.keys(cursorElement.inheritedTableStyle).length)
+    ) {
       let sideConfig: any = {}
       if (cursorElement.inComponent) {
         sideConfig = cursorElement.inheritedStyle
       }
-      if (!!tableConfigAttr) {
-        sideConfig.tableConfigAttr = tableConfigAttr
+      if (!!cursorElement.inheritedTableStyle && Object.keys(cursorElement.inheritedTableStyle).length) {
+        sideConfig = cursorElement.inheritedTableStyle
       }
       //点击文本框
       sideConfigFormUp({

@@ -2,9 +2,9 @@
  * @Author: actor
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-02-11 09:51:02
- * @FilePath: \webapp\2.kernel\i-editor\src\core\range\FindBoundaryAttr.ts
+ * @LastEditors: actor
+ * @LastEditTime: 2025-06-05 18:49:05
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\range\FindBoundaryAttr.ts
  * @Description: 查找鼠标定位边界元素的属性
  */
 import Editor from '../Editor'
@@ -61,7 +61,8 @@ export class FindBoundaryAttr {
    */
   public findRangeStyle(payload: IElement[]): IElement | undefined {
     let editor: Editor = this.editor,
-      cursorElement: IElement[] = editor.getCursorElement()
+      cursorElement: any = editor.getCursorElement()
+
     if (!!cursorElement[0] && Object.keys(cursorElement[0]).length > 0) {
       // 向左查找到第一个Value, 并返回当前元素的样式属性
       // 如果当存在value，直接返回当前的样式属性

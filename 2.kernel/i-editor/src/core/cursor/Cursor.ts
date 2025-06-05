@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-04 17:02:07
+ * @LastEditTime: 2025-06-05 19:37:15
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -449,17 +449,21 @@ export class Cursor {
         inComponent: false, //是否组件内
         optionsType: 0, // 1:小括号 2: 大括号,0正文区域
         inheritedStyle: {}, // 继承的样式
+        inheritedTableStyle: {}, // 表格继承的属性样式
         elementIndex: 0,
         zoneWidth,
       },
       prevElIndex: number = 0,
-      nxetElIndex: number = 0
+      nxetElIndex: number = 0,
+      curTable: any = null
 
     if (payload.tableId) {
       let tableInsertion = elementArr.findIndex((item: any) => item.id === payload!.tableId)
       cursorElement.zoneWidth = elementArr[tableInsertion].cols[Number(payload.colIndex)]
-      elementArr = elementArr[tableInsertion].trArr[Number(payload.rowIndex)][Number(payload.colIndex)].elementList!
+      curTable = elementArr[tableInsertion]
+      elementArr = curTable.trArr[Number(payload.rowIndex)][Number(payload.colIndex)].elementList!
     }
+
     // 判断鼠标前元素id是否存在
     if (payload.prevEl && payload.prevEl!.id!) {
       prevElIndex = elementArr.findIndex((item: any) => item.id === payload.prevEl!.id)
@@ -467,10 +471,12 @@ export class Cursor {
         cursorElement.inheritedStyle = payload.prevEl
       }
     }
+
     // 判断鼠标后元素id是否存在
     if (payload.nxetEl && payload.nxetEl!.id!) {
       nxetElIndex = elementArr.findIndex((item: any) => item.id === payload.nxetEl!.id)
     }
+
     if (payload.prevEl && payload.prevEl!.id!) {
       cursorElement.elementIndex = prevElIndex + 1
       //判断是否在组件内
@@ -547,6 +553,20 @@ export class Cursor {
         cursorElement.inheritedStyle = payload.nxetEl!
       }
     }
+
+    // 点击的是表格，并且不是表格里面的控件
+    if (!cursorElement.inComponent && !!curTable && !!Object.keys(curTable).length) {
+      let curTableAttr: any = JSON.parse(JSON.stringify(curTable))
+      delete curTableAttr.DrawHeight
+      delete curTableAttr.trArr
+
+      cursorElement = {
+        ...cursorElement,
+        // inComponent: true,
+        inheritedTableStyle: curTableAttr,
+      }
+    }
+
     this.editor.setCursorElement(cursorElement)
   }
   /**
