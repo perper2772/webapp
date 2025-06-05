@@ -162,6 +162,7 @@ const TableDefaultData: IElement = {
   rows: [],
   type: ElementType.TABLE,
   trArr: [],
+  columnsConfig: [],
 }
 //表格单元格初始化数据
 const TablecellDefaultData: ITableCell = {
