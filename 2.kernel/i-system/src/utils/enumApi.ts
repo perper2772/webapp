@@ -7,4 +7,5 @@ export const ApplicationType = {
   YPTFU: { label: '云平台服务', value: 'YPTFU' },
   QMJK: { label: '全民健康', value: 'QMJK' },
   CFLZ: { label: '处方流转', value: 'CFLZ' },
+  JCJYHRPT: { label: '检查检验互认平台', value: 'JCJYHRPT' },
 }

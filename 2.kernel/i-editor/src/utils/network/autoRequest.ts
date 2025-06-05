@@ -46,6 +46,7 @@ export const autoResponse = async (response: AxiosResponse): Promise<any> => {
               if (!response.config.noPrompt) {
                 message(`${parseData.message}`, 'error', response)
               }
+
               reject()
             }
           }
@@ -62,7 +63,11 @@ export const autoResponse = async (response: AxiosResponse): Promise<any> => {
     if (response.data.code === 'KZ7777') {
       // router.push({ name: 'login' });
     }
-    message(`${response.data.message}`, 'error', response)
+    // 配置不默认错误提示
+    if (!response.config.noPrompt) {
+      message(`${response.data.message}`, 'error', response)
+    }
+
     return { data: null, ...response.data }
   }
 

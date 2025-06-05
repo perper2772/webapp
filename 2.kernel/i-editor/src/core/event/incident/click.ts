@@ -7,7 +7,7 @@
  * @Description: 点击事件
  */
 import { CanvasEvent } from '../CanvasEvent'
-import { popperBox, EventAttr } from '../../../components/events/common'
+import { popoverBox, EventAttr } from '../../../components/events/common'
 import { IElement } from '../../../interface/IElementList'
 import Editor from '../../../core/Editor'
 
@@ -32,7 +32,7 @@ export function click(evt: MouseEvent, host: CanvasEvent): void {
 
   if (Object.values(EventAttr).includes(eventType as EventAttr)) {
     // 如果当前元素存在事件属性，则处理事件
-    popperBox(editor, currentEl, eventType as EventAttr).then((data: { name: string; code: string } | string) => {
+    popoverBox(editor, currentEl, eventType as EventAttr).then((data: { name: string; code: string } | string) => {
       // 如果当前元素存在代码属性，则替换元素数据
       if (!!currentEl && (currentEl?.code || currentEl?.controlId)) {
         // 如果是手术列表，且存在表格ID和表格配置属性

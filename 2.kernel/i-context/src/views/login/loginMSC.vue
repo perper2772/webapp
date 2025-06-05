@@ -328,16 +328,20 @@
       .requestJSON('post', url, params)
       .then((response) => {
         if (response.code == 'KZ0000') {
-          state.LOGON.business = {
-            orgName: response.data.orgMaster.orgName,
-            orgCode: response.data.orgMaster.orgCode,
-            orgId: response.data.orgMaster.id,
-            authorDepCode: response.data.orgDepartment.authorDepCode,
-            authorDepName: response.data.orgDepartment.authorDepName,
-            authorDepId: response.data.orgDepartment.id,
-            emplCode: response.data.emplCode,
-            emplName: response.data.emplName,
-            emplId: response.data.id,
+          try {
+            state.LOGON.business = {
+              orgName: response.data.orgMaster.orgName,
+              orgCode: response.data.orgMaster.orgCode,
+              orgId: response.data.orgMaster.id,
+              authorDepCode: response.data.orgDepartment.authorDepCode,
+              authorDepName: response.data.orgDepartment.authorDepName,
+              authorDepId: response.data.orgDepartment.id,
+              emplCode: response.data.emplCode,
+              emplName: response.data.emplName,
+              emplId: response.data.id,
+            }
+          } catch (error) {
+            console.error(`getOrgEmployeeByParam 返回数据 错误>`, error)
           }
           SET_LOGON(state.LOGON)
           router.push({ name: 'index' })
