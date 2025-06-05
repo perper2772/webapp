@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-05 19:37:15
+ * @LastEditTime: 2025-06-05 20:04:29
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -47,7 +47,7 @@ export class Cursor {
       curTrJson: any = {} // 初始化当前行需要设置的数据
 
     // 必须触发从开始动态加载的行开始以以后的表格行
-    if (Number(cursorData?.rowIndex!) > startRowIndex) {
+    if (Number(cursorData?.rowIndex!) > startRowIndex && !!initialData.json[cursorData.tableConfigAttr?.code]) {
       let curhandleTrJson: any = initialData.json[cursorData.tableConfigAttr?.code][Number(cursorData?.rowIndex!) - startRowIndex]
 
       if (!!curhandleTrJson) {
@@ -728,6 +728,7 @@ export class Cursor {
         let tableConfigAttr = JSON.parse(JSON.stringify(tableElement))
         delete tableConfigAttr.DrawHeight
         delete tableConfigAttr.trArr
+        delete tableConfigAttr.borderType
         curLoc.tableConfigAttr = tableConfigAttr
       }
 

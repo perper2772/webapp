@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-05 18:19:27
+ * @LastEditTime: 2025-06-05 20:05:12
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\EditData.ts
  * @Description: 插入新的元素
  */
@@ -237,10 +237,10 @@ export class EditData {
     } else {
       // 设置表格里面的控件元素
       if (!!payload.id && payload.type === ElementType.TABLE) {
-        for (let itemElement of elementArr) {
-          if (itemElement.id == payload.id) {
-            itemElement = {
-              ...itemElement,
+        for (let index = 0; index < elementArr.length; index++) {
+          if (elementArr[index].id == payload.id) {
+            elementArr[index] = {
+              ...elementArr[index],
               ...payload,
             }
           }

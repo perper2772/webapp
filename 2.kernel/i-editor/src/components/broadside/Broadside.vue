@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-13 15:40:25
  * @LastEditors: actor
- * @LastEditTime: 2025-05-23 15:08:45
+ * @LastEditTime: 2025-06-05 20:07:33
  * @FilePath: \wos-web\2.kernel\i-editor\src\components\broadside\Broadside.vue
  * @Description: 侧边编辑栏
 -->
@@ -83,7 +83,7 @@
           <el-switch v-model="props.sideConfig.data.insert" />
         </el-form-item>
         <el-table :data="props.sideConfig.data.columnsConfig" border class="table">
-          <el-table-column label="序号" type="index" width="50" align="center" />
+          <el-table-column label="列号" type="index" width="50" align="center" />
           <el-table-column prop="prop" label="字段名" align="center">
             <template #default="{ row }">
               <el-form-item>
