@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-27 17:24:36
+ * @LastEditTime: 2025-06-03 17:18:07
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -108,6 +108,10 @@ export class ConvertToCanvasData {
     return newElementList
   }
 
+  /**
+   * 判断是不是控件符号
+   * @param value 当前元素的value值
+   */
   public isControlTypeValue(value: string | number) {
     return (
       value == CONTROL_SYMBOL.CONTROL_TYPE_1[0] ||
@@ -129,75 +133,116 @@ export class ConvertToCanvasData {
     // console.log(document.body.appendChild(img))
     return dataUrlList
   }
+
+  /**
+   * 保存的json数据
+   * @param elementList 元素节点
+   * @param json 原json数据
+   * @param newJson 新的json数据
+   */
   public toSaveDatajson(payload: any) {
-    let { elementList, json = {} } = payload,
-      bracketCode: string = '' // 记录中括号的code
+    let { elementList, json = {}, newJson = {} } = payload,
+      bracketCode: string = '', // 记录中括号的code
+      bracketControlId: string = '' // 记录中括号的控件id
 
     if (!elementList || !Object.keys(elementList).length) return
 
     for (let i: number = 0; i < elementList.length; i++) {
       let itemElement: IElement = elementList[i],
-        nextElement: IElement = i < elementList.length - 2 ? elementList[i + 1] : null,
-        prevElement: IElement = i > 0 ? elementList[i - 1] : null
+        nextElement: IElement = i < elementList.length - 1 ? elementList[i + 1] : null
 
       // 遇到表格需要递归进去处理每一个td的节点元素
       if (!!itemElement.type && itemElement.type === ElementType.TABLE) {
-        for (let tr of itemElement.trArr) {
-          for (let td of tr) {
-            this.toConvertSaveData({ elementList: td.elementList, json })
+        if (!!itemElement?.code && !!itemElement?.columns!) {
+          let columns: string[] = itemElement?.columns,
+            startRowIndex: number = (itemElement.tableStartLoadingRowIndex ?? 1) - 1
+
+          newJson[itemElement?.code] = []
+
+          for (let rIndex: number = startRowIndex; rIndex < itemElement.trArr.length; rIndex++) {
+            let trData: any = itemElement.trArr[rIndex],
+              trJson: any = json[itemElement?.code][rIndex - startRowIndex] ?? {}
+
+            if (!trData || !trData.length) break
+
+            if (!Object.keys(trJson).length) {
+              json[itemElement?.code].push(trJson)
+            }
+
+            for (let cIndex: number = 0; cIndex < trData.length; cIndex++) {
+              let tdData: any = trData[cIndex],
+                tdValue: string = ''
+
+              for (let t: number = 0; t < tdData.elementList.length; t++) {
+                let tdElementValue: string | number = tdData.elementList[t].value
+                if (t + 1 == tdData.elementList.length && tdElementValue == WRAP) {
+                  tdElementValue = ''
+                }
+                tdValue += tdElementValue
+                trJson[columns[cIndex]] = tdValue
+              }
+            }
+
+            newJson[itemElement?.code].push(trJson)
+          }
+        } else {
+          for (let tr of itemElement.trArr) {
+            for (let td of tr) {
+              this.toSaveDatajson({ elementList: td.elementList, json, newJson })
+            }
           }
         }
-      } else {
-        // 不是控件标识，直接清除记录中括号的标识
-        // if(!itemElement.controlType){
-        //   bracketCode = ''
-        // }
+      } else if (!!itemElement?.controlType || !!itemElement?.hasOwnProperty('controlId')) {
+        let isSaveCode: boolean = true
 
-        // if(!!itemElement.code && !!itemElement.controlType && itemElement.controlType == CONTROL_TYPE.TYPE2 && !bracketCode){
-        //   // ---- 首次遇到大括号控件，保存记录当前的code，并且抽取数据
-        //   bracketCode = itemElement.code as string
-        //   json[itemElement.code] = !!itemElement.value ? itemElement.value : ""
+        // 如果当前的控件时包含在大控件里面，并且大控件存在标识，此控件如果没有标识则动态生存一个（因为需要在大控件中对应code字段占位），但是json数据中不需要保存
+        if (!!bracketCode && !itemElement.code) {
+          itemElement.code = generateRandomString(10, true)
+          isSaveCode = false
+        }
 
-        // }else if(!!bracketCode && itemElement.controlParentId == prevElement.controlId){
-        //   // ----抽取被大括号包的数据
-        //   // 记录有大括号控件的标识， 被大括号所包含的的控件有标识code需要单独抽取数据， 并且还拼接大括号的数据
-        //   if(!!itemElement.code){
-        //     if(!!itemElement.interlinkKey && !!itemElement.valueAttr){
-        //       // 抽取控件相关的数据（一般包含code，name）， interlinkKey第一个字段时对应的name，interlinkKey第二个字段对应的code
-        //       json[itemElement.interlinkKey[0]]= itemElement.valueAttr.name
-        //       json[itemElement.interlinkKey[1]]= itemElement.valueAttr.code
-        //     }else if(!!itemElement.type && (itemElement.type == ElementType.CHECKBOX || itemElement.type == ElementType.RADIO)){
-        //       // 抽取选择框和单选框被选中的数组
-        //       json[itemElement.code]= JSON.parse(itemElement.selectValue as string)
-        //     }else{
-        //       // 抽取普通节点的数据
-        //       json[itemElement.code]= !!itemElement.value ? itemElement.value : ""
-        //     }
-        //     json[bracketCode] += '${'+ itemElement.code +'}'
-        //   }else{
-        //     let value: string = ''
-        //     if(!!itemElement.type && (itemElement.type == ElementType.CHECKBOX || itemElement.type == ElementType.RADIO)){
-        //       value = itemElement.selectValue as string
-        //     } else{
-        //       value = !!itemElement.value ? (itemElement.value as string) : ""
-        //     }
-        //     json[bracketCode] += value
-        //   }
+        // 获取当前元素的标识
+        let code: string = itemElement.code as string
 
-        // }else
-        if (!!itemElement.code) {
-          // ----抽取普通节点的数据
+        // ----抽取普通节点的数据(1、大控件号没有出现过；2、如果出现过大控件，且当前的code与记录的大控件code要不一样)
+        if ((!bracketCode || (!!bracketCode && bracketCode != code)) && !!code && isSaveCode) {
           if (!!itemElement.interlinkKey && !!itemElement.valueAttr) {
             // 抽取控件相关的数据（一般包含code，name）， interlinkKey第一个字段时对应的name，interlinkKey第二个字段对应的code
-            json[itemElement.interlinkKey[0]] = itemElement.valueAttr.name
-            json[itemElement.interlinkKey[1]] = itemElement.valueAttr.code
+            newJson[itemElement.interlinkKey[0]] = itemElement.valueAttr.name
+            newJson[itemElement.interlinkKey[1]] = itemElement.valueAttr.code
           } else if (!!itemElement.type && (itemElement.type == ElementType.CHECKBOX || itemElement.type == ElementType.RADIO)) {
             // 抽取选择框和单选框被选中的数组
-            json[itemElement.code] = JSON.parse(itemElement.selectValue as string)
+            newJson[code] = JSON.parse(itemElement.selectValue as string)
           } else {
             // 抽取普通节点的数据
-            json[itemElement.code] = !!itemElement.value ? itemElement.value : ''
+            newJson[code] = !!itemElement.value ? itemElement.value : ''
           }
+        }
+
+        // ----抽取被大控件包的数据（包含拼接到大控件里面的小控件数据）
+        if (!!bracketCode) {
+          // ----抽取被大括号包的数据
+          if (itemElement?.controlParentId) {
+            newJson[bracketCode] += '${' + itemElement.code + '}'
+          } else {
+            newJson[bracketCode] += !!itemElement.value ? itemElement.value : ''
+          }
+        }
+
+        // 首次遇到大控件， 记录当前的的标识code 和 控件id
+        if (!bracketCode && !!itemElement?.controlType && itemElement?.controlType == CONTROL_TYPE.TYPE2) {
+          bracketCode = itemElement.code as string
+          bracketControlId = itemElement.controlId as string
+        }
+
+        // 如果连续记录的大控件结束之后，则需要清除记录的标识和控件id
+        if (
+          !nextElement ||
+          (!!nextElement && !!nextElement?.controlParentId && nextElement.controlParentId != bracketControlId) ||
+          (!!nextElement && !nextElement?.controlParentId && nextElement.controlId != bracketControlId)
+        ) {
+          bracketCode = ''
+          bracketControlId = ''
         }
       }
     }
@@ -205,6 +250,7 @@ export class ConvertToCanvasData {
 
   /**
    * 把canvau画图的数据属性相同的字符放到一起，便于保存，节约内存
+   * @param elementList 元素节点
    */
   public toConvertSaveData(payload: any): any {
     let { elementList } = payload,
@@ -248,6 +294,18 @@ export class ConvertToCanvasData {
           // 遇到选择框（单选和多选）， 排除不需要比较的元素属性
           if (isChecKbox) {
             excludeKey.push(...['width', 'height', 'selectGroupId', 'isSelect', 'isSelectIcon', 'selectValue'])
+          }
+
+          // 遇到上一个控件的value值只是控件符号对应的值，则清空value值
+          let prevValue = prevElment?.value as string
+          if (
+            !!prevValue &&
+            prevValue?.toString().length == 1 &&
+            (!!prevElment?.controlType || !!prevElment?.hasOwnProperty('controlId')) &&
+            this.isControlTypeValue(prevValue)
+            // (CONTROL_SYMBOL.CONTROL_TYPE_1.includes(prevValue) || CONTROL_SYMBOL.CONTROL_TYPE_2.includes(prevValue))
+          ) {
+            prevElment.value = ''
           }
 
           // 比较前后是不是同一个元素或控件
@@ -298,6 +356,10 @@ export class ConvertToCanvasData {
       }
     }
   }
+
+  /**
+   * 获取保存的数据
+   * */
   public toSaveData(): any {
     let elementList: IElementList = this.editor.getElementList(),
       cloneElementList: IElementList = JSON.parse(JSON.stringify(elementList)),
@@ -336,21 +398,35 @@ export class ConvertToCanvasData {
     // 处理赋值json
     if (isMultTmpl) {
       for (let item of initialData) {
+        item.newJson = {}
         if (!!item.elementList || !!Object.keys(item.elementList).length) {
           for (let key in item.elementList) {
-            this.toSaveDatajson({ elementList: item.elementList[key], json: item.json })
+            this.toSaveDatajson({
+              elementList: item.elementList[key],
+              json: JSON.parse(JSON.stringify(item.json)),
+              newJson: item.newJson,
+            })
           }
         }
+        item.json = JSON.parse(JSON.stringify(item.newJson))
+        delete item.newJson
       }
     } else {
       if (!!initialData.elementList || !!Object.keys(initialData.elementList).length) {
+        initialData.newJson = {}
         for (let key in initialData.elementList) {
-          this.toSaveDatajson({ elementList: initialData.elementList[key], json: initialData.json })
+          this.toSaveDatajson({
+            elementList: initialData.elementList[key],
+            json: JSON.parse(JSON.stringify(initialData.json)),
+            newJson: initialData.newJson,
+          })
         }
+        initialData.json = JSON.parse(JSON.stringify(initialData.newJson))
+        delete initialData.newJson
       }
     }
 
-    // console.log(777777777777, initialData)
+    console.log(777777777777, initialData)
     return initialData
   }
 
@@ -359,55 +435,7 @@ export class ConvertToCanvasData {
    */
   public saveData() {
     this.toSaveData()
-    // this.toSaveDatajson()
-
-    // let tmplData: any = [],
-    //   InitData: any = this.editor.getInitialData(),
-    //   isMultTmpl: boolean = typeof InitData === 'object' && Array.isArray(InitData)
-    // if (isMultTmpl) {
-    //   // 多文书
-    //   let itemData: any = {}
-    //   for (let item of InitData) {
-    //     // itemData.json = item.json
-    //     itemData.editorOption = item.editorOption
-    //     itemData.elementList = {
-    //       header: item.elementList.header.elementList,
-    //       body: item.elementList.body.elementList,
-    //       footer: item.elementList.footer.elementList,
-    //     }
-    //     let json: any = {}
-    //     for (let obj of item.json) {
-    //       json[obj.key] = obj.value ? obj.value : ''
-    //     }
-    //     itemData.json = json
-    //     tmplData.push({ ...itemData })
-    //   }
-    // } else if (!!InitData && Object.keys(InitData).length > 0) {
-    //   // 单文书
-    //   let json: any = {}
-    //   for (let obj of InitData.json) {
-    //     json[obj.key] = obj.value ? obj.value : ''
-    //   }
-    //   tmplData = {
-    //     json,
-    //     editorOption: InitData.editorOption,
-    //     elementList: {
-    //       header: InitData.elementList.header.elementList,
-    //       body: InitData.elementList.body.elementList,
-    //       footer: InitData.elementList.footer.elementList,
-    //     },
-    //   }
-    // } else {
-    //   // 空文书
-    //   tmplData = {}
-    // }
-    // console.log('获取保存的数据', InitData)
-
     return {
-      // elementList: this.toSaveData(),
-      // editorOption: this.editor.getSize().getScaleEditorOption(),
-      // json: this.toSaveDatajson(),
-      // baseImagList: this.getCanvasUrl(),
       baseImagList: [''],
       tmplData: this.editor.getInitialData(),
     }

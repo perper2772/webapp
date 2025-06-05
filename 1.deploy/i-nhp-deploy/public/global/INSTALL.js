@@ -195,9 +195,8 @@ APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
   'basis--i-context': 'http://localhost:3080',
   'demo--i-test': 'http://localhost:3081',
-  'i-nhp-web': 'http://10.8.0.26:3087',
-  'i-epc': 'http://10.8.0.26:3089',
-  'i-rec-web': 'http://192.168.124.188:3090', // 检验检查互认
+  'i-nhp-web': 'http://192.168.124.23:3087',
+  'i-epc': 'http://10.8.0.62:3089',
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {
@@ -205,6 +204,7 @@ APP_GLOBAL.ENV.PRO = {
   'demo--i-test': 'http://localhost:4005',
   'i-nhp-web': 'http://192.168.110.90/dev/webapp/i-nhp-web',
   'i-nhp': 'http://10.8.0.110:7000/nhp-esb',
+  'i-epc': 'http://192.168.110.90/dev/webapp/i-epc',
 }
 //注册全局方法
 APP_GLOBAL.FUNC = {}

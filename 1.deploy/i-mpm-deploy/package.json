@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "npm-run-all --parallel dev-main dev-child:*",
     "dev-main": "vite",
-    "dev-child:web": "pnpm --dir ../../3.project/ideal-mpm-web run dev",
+    "dev-child:mpm": "pnpm --dir ../../3.project/ideal-mpm-web run dev",
     "build": "vite build",
     "preview": "vite preview"
   },

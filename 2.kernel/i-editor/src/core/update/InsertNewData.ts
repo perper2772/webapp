@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-23 17:07:50
+ * @LastEditTime: 2025-06-04 10:52:01
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -13,13 +13,10 @@ import { IElement, IElementList, ICursorElement } from '../../interface/IElement
 import { ElementType } from '../../dataset/enum/ElementType'
 import { EventType } from '../../dataset/enum/EventType'
 import { generateRandomString } from '../../utils/generateMixed'
-import { excludeAttrFn } from '../../utils/index'
-import { SHOW_KEY_VAL } from '../../dataset/constant/Common'
 import { clearInvalidStrArrSpaces } from '../../utils/clearInvalidSpaces'
 import { CONTROL_TYPE, CONTROL_SYMBOL } from '../../dataset/constant/Common'
 import { sideConfigFormUp } from '../../core/module/popup'
 import { ElMessage } from 'element-plus'
-import { Size } from '../frame/Size'
 
 export class InsertNewData {
   private editor: Editor
@@ -38,6 +35,7 @@ export class InsertNewData {
       tableInsertion: number = 0,
       newElement: IElement[] = [],
       { defaultFontlineHeight } = this.editor.getSize().getScaleEditorOption()
+
     if (!!evtType && evtType === EventType.INPUT) {
       for (let item of payload as IElement[]) {
         item = { ...cursorElement.inheritedStyle, ...item }
@@ -62,13 +60,18 @@ export class InsertNewData {
     if (!!evtType && evtType === EventType.INSERT_ELMENT) {
       newElement.length = 0
       let payloads = payload as IElement
+
       if (cursorElement.optionsType == CONTROL_TYPE.TYPE2) {
         if (
           payloads.type == ElementType.INPUT ||
           payloads.type == ElementType.DROP_DOWN_BOX ||
           payloads.type == ElementType.DATE ||
           payloads.type == ElementType.CHECKBOX ||
-          payloads.type == ElementType.RADIO
+          payloads.type == ElementType.RADIO ||
+          payloads.type == ElementType.BACK_COLOR ||
+          payloads.type == ElementType.QR_CODE ||
+          payloads.type == ElementType.IMAGE ||
+          payloads.type == ElementType.SIGNATURE
         ) {
           newElement = this.newControlElement(newElement, payloads, cursorRecordData, cursorElement) // 处理控件元素
         } else {
@@ -327,6 +330,7 @@ export class InsertNewData {
 
       // 循环默认值
       for (let index = 0; index < values.length; index++) {
+        let selectGroupId: string = generateRandomString()
         // 循环插入多个元素
         if (values[index].length > 1) {
           for (let n: number = 0; n < values[index].length; n++) {
@@ -340,6 +344,7 @@ export class InsertNewData {
                 isSelectIcon: true,
                 width: 20,
                 height: 15,
+                selectGroupId,
               })
             }
             newElement.push({
@@ -348,6 +353,7 @@ export class InsertNewData {
               controlParentId, // 控件父级控件ID
               value: values[index][n], // 插入的值
               id: generateRandomString(), // 元素ID
+              selectGroupId,
             })
           }
         } else {
@@ -357,6 +363,7 @@ export class InsertNewData {
             controlParentId, // 控件父级控件ID
             value: values[index], // 插入的值
             id: generateRandomString(), // 元素ID
+            selectGroupId,
           })
         }
       }

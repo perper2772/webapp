@@ -16,7 +16,7 @@ nameSpace('APP_GLOBAL')
 //基础配置
 APP_GLOBAL.CONFIG = {
   NEED_TOKEN: 'N',
-  BASE_URL: ' http://192.168.124.6:8181/api',
+  BASE_URL: ' http://192.168.124.13:8181/api',
   FILE_URL: 'http://127.0.0.1:8020/vframe',
   ORG_CODE: 'X00000000000000',
   ORG_NAME: '四川大学华西医院',
@@ -111,7 +111,8 @@ APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
   'basis--i-context': 'http://localhost:3080',
   'demo--i-test': 'http://localhost:3081',
-  'ideal-mpm-web': 'http://192.168.124.12:3098',
+  'ideal-mpm-web': 'http://192.168.124.23:3098',
+  'ideal-nhp': 'http://192.168.124.12:3087',
   // 'i-hos-base': 'http://localhost:3098',
   // 'i-emr': 'http://localhost:3099',
   // 'i-hos-dts': 'http://localhost:3068', // 医生工作站

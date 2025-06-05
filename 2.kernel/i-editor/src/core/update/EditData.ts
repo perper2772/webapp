@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-19 16:25:17
+ * @LastEditTime: 2025-06-04 10:09:26
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\EditData.ts
  * @Description: 插入新的元素
  */
@@ -12,7 +12,6 @@ import { IElement, IElementList } from '../../interface/IElementList'
 import { ElementType } from '../../dataset/enum/ElementType'
 import { EventType } from '../../dataset/enum/EventType'
 import { generateRandomString } from '../../utils/generateMixed'
-import { excludeAttrFn } from '../../utils/index'
 import { clearInvalidStrArrSpaces } from '../../utils/clearInvalidSpaces'
 import { CONTROL_TYPE, CONTROL_SYMBOL } from '../../dataset/constant/Common'
 import { ElMessage } from 'element-plus'
@@ -133,11 +132,13 @@ export class EditData {
             delete elData.metrics
             delete elData.width
             delete elData.height
+            delete elData.isSelectIcon
 
             // 设置新的选择框元素
             for (let selectItem of option) {
               let isSelect: boolean = !!selectValue.includes(selectItem),
                 newElment: IElement[] = [],
+                selectGroupId: string = generateRandomString(),
                 newElmentControlTypeIcon = editor.getComputeElment().render({
                   ...elData,
                   isSelect,
@@ -146,6 +147,7 @@ export class EditData {
                   width: 20,
                   height: 15,
                   id: generateRandomString(),
+                  selectGroupId,
                 })
               for (let val of selectItem) {
                 newElment.push(
@@ -154,6 +156,7 @@ export class EditData {
                     isSelect,
                     id: generateRandomString(),
                     value: val,
+                    selectGroupId,
                   })
                 )
               }
