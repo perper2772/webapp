@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-26 11:08:01
+ * @LastEditTime: 2025-06-05 14:13:54
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -16,7 +16,7 @@ import { DrawSelection } from './DrawSelection'
 import { DrawTextControl } from './DrawTextControl'
 import { DrawSingleCheck } from './DrawSingleCheck'
 import { ElementType } from '../../dataset/enum/ElementType'
-import { CONTROL_SYMBOL, PAGE, WRAP } from '../../dataset/constant/Common'
+import { WRAP } from '../../dataset/constant/Common'
 import { textAlign } from '../../dataset/enum/ElementType'
 import { IElement } from '../../interface/IElementList'
 import { EditType } from '../../dataset/enum/EventType'

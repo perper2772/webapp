@@ -1,14 +1,7 @@
 import Editor from '../Editor'
-import { ElementType } from '../../dataset/enum/ElementType'
+import { ElementType, textAlign } from '../../dataset/enum/ElementType'
 import { DrawSelection } from './DrawSelection'
-import {
-  RightClickOperation,
-  TableInsertion,
-  FormMerging,
-  TableBorders,
-  TableLine,
-  TableDeletion,
-} from '../../dataset/enum/ElementType'
+import { TableBorders, TableLine } from '../../dataset/enum/ElementType'
 import { EditType } from '../../dataset/enum/EventType'
 
 export class TableDraw {
@@ -90,6 +83,12 @@ export class TableDraw {
           endPage: currentPage + 1,
           endY: renderHeight,
         }
+
+        // 表格中的文字内容，如果没有设置对齐方式，默认居左对齐
+        if (!rowList[index].textAlign) {
+          rowList[index].textAlign = textAlign.LEFT
+        }
+
         // 根据当前页和坐标页的关系，决定是否进行渲染
         if (coordPage <= currentPage) {
           Draw.render({
