@@ -3,8 +3,8 @@
  * @Date: 2024-12-05 17:03:28
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-27 10:18:59
- * @FilePath: \webapp\2.kernel\i-editor\src\dataset\mock\editorToolBarJson.ts
+ * @LastEditTime: 2025-06-05 18:46:06
+ * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\mock\editorToolBarJson.ts
  * @Description:
  */
 
@@ -590,6 +590,12 @@ const table: IEditorToolBar[] = [
           { label: '1-7' },
           { label: '1-8' },
           { label: '1-9' },
+          { label: '1-10' },
+          { label: '1-11' },
+          { label: '1-12' },
+          { label: '1-13' },
+          { label: '1-14' },
+          { label: '1-15' },
         ],
       },
       {
@@ -604,6 +610,12 @@ const table: IEditorToolBar[] = [
           { label: '2-7' },
           { label: '2-8' },
           { label: '2-9' },
+          { label: '2-10' },
+          { label: '2-11' },
+          { label: '2-12' },
+          { label: '2-13' },
+          { label: '2-14' },
+          { label: '2-15' },
         ],
       },
       {
@@ -618,6 +630,12 @@ const table: IEditorToolBar[] = [
           { label: '3-7' },
           { label: '3-8' },
           { label: '3-9' },
+          { label: '3-10' },
+          { label: '3-11' },
+          { label: '3-12' },
+          { label: '3-13' },
+          { label: '3-14' },
+          { label: '3-15' },
         ],
       },
       {
@@ -632,6 +650,12 @@ const table: IEditorToolBar[] = [
           { label: '4-7' },
           { label: '4-8' },
           { label: '4-9' },
+          { label: '4-10' },
+          { label: '4-11' },
+          { label: '4-12' },
+          { label: '4-13' },
+          { label: '4-14' },
+          { label: '4-15' },
         ],
       },
       {
@@ -646,6 +670,12 @@ const table: IEditorToolBar[] = [
           { label: '5-7' },
           { label: '5-8' },
           { label: '5-9' },
+          { label: '5-10' },
+          { label: '5-11' },
+          { label: '5-12' },
+          { label: '5-13' },
+          { label: '5-14' },
+          { label: '5-15' },
         ],
       },
       {
@@ -660,6 +690,12 @@ const table: IEditorToolBar[] = [
           { label: '6-7' },
           { label: '6-8' },
           { label: '6-9' },
+          { label: '6-10' },
+          { label: '6-11' },
+          { label: '6-12' },
+          { label: '6-13' },
+          { label: '6-14' },
+          { label: '6-15' },
         ],
       },
       {
@@ -674,6 +710,12 @@ const table: IEditorToolBar[] = [
           { label: '7-7' },
           { label: '7-8' },
           { label: '7-9' },
+          { label: '7-10' },
+          { label: '7-11' },
+          { label: '7-12' },
+          { label: '7-13' },
+          { label: '7-14' },
+          { label: '7-15' },
         ],
       },
       {
@@ -688,6 +730,12 @@ const table: IEditorToolBar[] = [
           { label: '8-7' },
           { label: '8-8' },
           { label: '8-9' },
+          { label: '8-10' },
+          { label: '8-11' },
+          { label: '8-12' },
+          { label: '8-13' },
+          { label: '8-14' },
+          { label: '8-15' },
         ],
       },
       {
@@ -702,6 +750,32 @@ const table: IEditorToolBar[] = [
           { label: '9-7' },
           { label: '9-8' },
           { label: '9-9' },
+          { label: '9-10' },
+          { label: '9-11' },
+          { label: '9-12' },
+          { label: '9-13' },
+          { label: '9-14' },
+          { label: '9-15' },
+        ],
+      },
+      {
+        label: '10',
+        children: [
+          { label: '10-1' },
+          { label: '10-2' },
+          { label: '10-3' },
+          { label: '10-4' },
+          { label: '10-5' },
+          { label: '10-6' },
+          { label: '10-7' },
+          { label: '10-8' },
+          { label: '10-9' },
+          { label: '10-10' },
+          { label: '10-11' },
+          { label: '10-12' },
+          { label: '10-13' },
+          { label: '10-14' },
+          { label: '10-15' },
         ],
       },
     ],

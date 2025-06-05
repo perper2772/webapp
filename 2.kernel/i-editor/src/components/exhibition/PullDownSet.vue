@@ -43,7 +43,7 @@
             @mouseleave="insertTableMouseleave()"
             @mouseenter="insertTableMouseMove(index, i)"
             :key="i"
-            style="padding: 2px; margin: 2px; width: 20px; height: 20px; border: 1px solid #eee"
+            style="margin: 1px; width: 15px; height: 15px; border: 1px solid #eee"
             :class="{
               insertTableActive: state.insertTables[0] >= index && state.insertTables[1] >= i,
               insertTableMouseMove: state.insertTables[2] >= index && state.insertTables[3] >= i,
