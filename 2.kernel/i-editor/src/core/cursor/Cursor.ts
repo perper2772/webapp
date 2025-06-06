@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-06 11:00:09
+ * @LastEditTime: 2025-06-06 11:11:53
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -46,7 +46,6 @@ export class Cursor {
       startRowIndex: number = cursorData.tableConfigAttr.tableStartLoadingRowIndex - 1, //  动态表格开始加载的位置
       curTrJson: any = {} // 初始化当前行需要设置的数据
 
-    console.log(1111111111111111111111)
     // 必须触发从开始动态加载的行开始以以后的表格行
     if (Number(cursorData?.rowIndex!) >= startRowIndex && !!initialData.json[cursorData.tableConfigAttr?.code]) {
       let curhandleTrJson: any = initialData.json[cursorData.tableConfigAttr?.code][Number(cursorData?.rowIndex!) - startRowIndex]

@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-05 18:23:06
+ * @LastEditTime: 2025-06-06 12:14:16
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -14,7 +14,7 @@ import { ElementType } from '../../dataset/enum/ElementType'
 import { EventType } from '../../dataset/enum/EventType'
 import { generateRandomString } from '../../utils/generateMixed'
 import { clearInvalidStrArrSpaces } from '../../utils/clearInvalidSpaces'
-import { CONTROL_TYPE, CONTROL_SYMBOL } from '../../dataset/constant/Common'
+import { CONTROL_TYPE, CONTROL_SYMBOL, WRAP } from '../../dataset/constant/Common'
 import { sideConfigFormUp } from '../../core/module/popup'
 import { ElMessage } from 'element-plus'
 
@@ -137,6 +137,74 @@ export class InsertNewData {
     }
   }
 
+  /**
+   * 替换动态表格整行的数据
+   */
+  public replaceTableRowElement(payload: any) {
+    let { data, elementArr } = payload,
+      cursorRecordData: any = this.editor.getCursorRecordData(),
+      columns: any = cursorRecordData.tableConfigAttr.columns
+
+    // 传进来的新值是undefined，直接返回， 但可以是空值
+    if (!data || (!!data && !Object.keys(data).length) || data == undefined) return
+
+    // 查找需要替换更新的哪一个动态表格的哪一行数据
+    for (let i = 0; i < elementArr.elementList.length; i++) {
+      let item: IElement = elementArr.elementList[i]
+      if (!!cursorRecordData.tableId && !!item.id && item.id === cursorRecordData.tableId) {
+        let curRowElementList: any = item.trArr[cursorRecordData.rowIndex!]
+
+        for (let j: number = 0; j < curRowElementList.length; j++) {
+          let curElemnt: IElement = JSON.parse(JSON.stringify(curRowElementList[j].elementList[0])),
+            newElementList: IElement[] = [],
+            curElemntNewVal: string = data[columns[j].prop]
+
+          // 添加新元素
+          if (!!curElemntNewVal) {
+            for (let n: number = 0; n < curElemntNewVal.length; n++) {
+              let newElement: IElement = {
+                  ...curElemnt,
+                  value: curElemntNewVal[n],
+                },
+                newElementObj = {
+                  ...this.editor.getComputeElment().render(newElement),
+                  id: generateRandomString(),
+                }
+              newElementList.push(newElementObj)
+            }
+          }
+
+          // 是不是控件, 需要在首尾添加空间符号
+          if (!!curElemnt.controlType) {
+            let val1: string = curElemnt.controlType == CONTROL_TYPE.TYPE2 ? '[' : '{',
+              val2: string = curElemnt.controlType == CONTROL_TYPE.TYPE2 ? ']' : '}'
+
+            newElementList.unshift({
+              ...this.editor.getComputeElment().render({ ...curElemnt, value: val1 }),
+              id: generateRandomString(),
+            })
+            newElementList.push({
+              ...this.editor.getComputeElment().render({ ...curElemnt, value: val2 }),
+              id: generateRandomString(),
+            })
+          }
+
+          // 结束后添加一个换行符
+          newElementList.push({
+            ...this.editor.getComputeElment().render({ value: WRAP }),
+            id: generateRandomString(),
+          })
+
+          // 对整个单元格赋值
+          curRowElementList[j].elementList = newElementList
+        }
+      }
+    }
+  }
+
+  /**
+   * 替换单个控件元素
+   */
   public replaceElement(payload: any) {
     let { element, data, temlIndex, elementArr, temlIndexNo = null } = payload,
       code: string = element?.code,
@@ -145,7 +213,7 @@ export class InsertNewData {
       inheritAttr: IElement = {},
       text: string = ''
 
-    // 传进来的新值是undefined，直接返回， 单可以是空值
+    // 传进来的新值是undefined，直接返回， 但可以是空值
     if ((typeof data === 'object' && (data.code == undefined || data.name == undefined)) || data == undefined) return
 
     // 查找需要替换更新的控件
