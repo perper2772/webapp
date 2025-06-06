@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-03 14:26:24
+ * @LastEditTime: 2025-06-06 10:53:45
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -29,7 +29,7 @@ const setJsonTable = (element: IElement, tmplJson: any): IElement => {
   let tableStartLoadingRowIndex: number = !!element.tableStartLoadingRowIndex ? Number(element.tableStartLoadingRowIndex) - 1 : 0,
     tableJsonData: any = tmplJson[element?.code!],
     colLen: number = element.cols?.length,
-    columns: string[] = element?.columns!,
+    columns: any[] = element?.columns!,
     trElementList: any = JSON.parse(JSON.stringify(element.trArr?.[tableStartLoadingRowIndex])),
     rowHeight: number = element.rows[tableStartLoadingRowIndex]
 
@@ -47,7 +47,7 @@ const setJsonTable = (element: IElement, tmplJson: any): IElement => {
         firstControlType: number = curTd.elementList[0].controlType
 
       // 设置当前元素的值
-      newElment.value = !!columns[t] ? obj[columns[t]] : ''
+      newElment.value = !!columns[t].prop ? obj[columns[t].prop] : ''
 
       // 如果是控件，继承控件
       if (!!firstControlType) {

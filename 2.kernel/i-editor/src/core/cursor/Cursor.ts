@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-05 20:04:29
+ * @LastEditTime: 2025-06-06 11:00:09
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -40,21 +40,22 @@ export class Cursor {
       elementList: IElement[] = this.elementList[zone]!.elementList!,
       curTableElemnt: any = elementList.filter((item: IElement) => item.id == cursorData.tableId), // 当前触发的表格
       curTrElement: any = curTableElemnt[0]?.trArr[cursorData.rowIndex!], // 当前触发的tr
-      columns: string = cursorData.tableConfigAttr.columns, //动态表格每列渲染的字段
+      columns: any = cursorData.tableConfigAttr.columns, //动态表格每列渲染的字段
       initialData: any =
         Number(cursorData.temlIndex!) >= 0 ? this.editor.getInitialData()[cursorData.temlIndex!] : this.editor.getInitialData(), // 当前的数据（包含初始化元素和json）
       startRowIndex: number = cursorData.tableConfigAttr.tableStartLoadingRowIndex - 1, //  动态表格开始加载的位置
       curTrJson: any = {} // 初始化当前行需要设置的数据
 
+    console.log(1111111111111111111111)
     // 必须触发从开始动态加载的行开始以以后的表格行
-    if (Number(cursorData?.rowIndex!) > startRowIndex && !!initialData.json[cursorData.tableConfigAttr?.code]) {
+    if (Number(cursorData?.rowIndex!) >= startRowIndex && !!initialData.json[cursorData.tableConfigAttr?.code]) {
       let curhandleTrJson: any = initialData.json[cursorData.tableConfigAttr?.code][Number(cursorData?.rowIndex!) - startRowIndex]
 
       if (!!curhandleTrJson) {
         curTrJson = JSON.parse(JSON.stringify(curhandleTrJson))
 
         for (let colI: number = 0; colI < curTrElement.length; colI++) {
-          if (!!columns[colI] && curTrJson.hasOwnProperty(columns[colI])) {
+          if (!!columns[colI].prop && curTrJson.hasOwnProperty(columns[colI].prop)) {
             let tdElement = curTrElement[colI].elementList,
               tdValue: string = ''
 
@@ -65,7 +66,7 @@ export class Cursor {
               }
             }
 
-            curTrJson[columns[colI]] = tdValue
+            curTrJson[columns[colI].prop] = tdValue
           }
         }
       }

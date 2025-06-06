@@ -1,11 +1,10 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-05-28 17:48:45
+ * @LastEditTime: 2025-06-06 10:54:49
  * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
-import { id } from 'element-plus/es/locale'
 import {
   textInput,
   textdateInput,
@@ -369,16 +368,16 @@ const elementList = {
       tableStartLoadingRowIndex: 2,
       insert: false,
       columns: [
-        { prop: 'surgeryName', associatedField: '', isCode: false },
-        { prop: 'date', associatedField: '', isCode: false },
-        { prop: 'surgeryCode', associatedField: '', isCode: false },
-        { prop: '', associatedField: '', isCode: false },
-        { prop: '', associatedField: '', isCode: false },
-        { prop: '', associatedField: '', isCode: false },
-        { prop: '', associatedField: '', isCode: false },
-        { prop: '', associatedField: '', isCode: false },
-        { prop: '', associatedField: '', isCode: false },
-        { prop: '', associatedField: '', isCode: false },
+        { prop: 'operationCode', associatedField: 'operationName,operationCode', isCode: true },
+        { prop: 'operationTime', associatedField: '', isCode: false },
+        { prop: 'operationLevelName', associatedField: 'operationLevelName,operationLevelCode', isCode: false },
+        { prop: 'operationName', associatedField: 'operationName,operationCode', isCode: false },
+        { prop: 'surgicalDoctor', associatedField: 'surgicalDoctor,surgicalDoctorId', isCode: false },
+        { prop: 'surgicalFirstAssistant', associatedField: 'surgicalFirstAssistant,surgicalFirstAssistantId', isCode: false },
+        { prop: 'surgicalSecondAssistant', associatedField: 'surgicalSecondAssistant,surgicalSecondAssistantId', isCode: false },
+        { prop: 'anesthesiaLevel', associatedField: 'anesthesiaLevel,anesthesiaLevelCode', isCode: false },
+        { prop: 'anesthesiaMethod', associatedField: 'anesthesiaMethod,anesthesiaMethodCode', isCode: false },
+        { prop: 'anesthesiaDoctor', associatedField: 'anesthesiaDoctor,anesthesiaDoctorId', isCode: false },
       ],
       trArr: [
         [
