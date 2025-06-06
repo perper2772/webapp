@@ -268,3 +268,35 @@ export const sizeCalc = (size: number | string) => {
   }
   return size
 }
+
+/**
+ * 下载文件方法
+ * @param {string|Blob} file - 文件地址或 blob 对象
+ * @param {string} [fileName] - 下载文件名（可选）
+ */
+export function downloadFile(res: Response) {
+  const fileName = res.headers.get('Content-Disposition')?.match(/filename="(.+)"/)?.[1] || 'download.xlsx'
+
+  const file = res.data
+
+  if (typeof file === 'string') {
+    // 情况 1：文件是 URL 地址
+    const link = document.createElement('a')
+    link.href = file
+    link.download = fileName || ''
+    link.target = '_blank'
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+  } else if (file instanceof Blob) {
+    // 情况 2：Blob 文件（如接口返回数据）
+    const blobUrl = URL.createObjectURL(file)
+    const link = document.createElement('a')
+    link.href = blobUrl
+    link.download = fileName || 'download'
+    link.click()
+    URL.revokeObjectURL(blobUrl) // 释放内存
+  } else {
+    console.error('Unsupported file type')
+  }
+}

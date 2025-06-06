@@ -177,9 +177,9 @@ export class baseHttp {
       case 'post':
         return this.post(url, data, jsonConfig)
       case 'get':
-        return this.get(url, { params: data })
+        return this.get(url, { params: data, ...config })
       case 'delete':
-        return this.delete(url, { params: data })
+        return this.delete(url, { params: data, ...config })
       case 'put':
         return this.put(url, data, jsonConfig)
       default:

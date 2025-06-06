@@ -16,6 +16,7 @@ import {
   idCardToAge,
   birthdayToAge,
   IsIdCard,
+  downloadFile,
 } from './base'
 import { message, confirm, notify, createBox } from './feedback'
 
@@ -52,6 +53,7 @@ export {
   confirm,
   notify,
   IsIdCard,
+  downloadFile,
   idCardToAge,
   birthdayToAge,
   pointer,
