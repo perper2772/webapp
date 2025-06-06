@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-06 11:11:53
+ * @LastEditTime: 2025-06-06 14:40:06
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -60,7 +60,18 @@ export class Cursor {
 
             for (let j: number = 0; j < tdElement.length; j++) {
               let obj: IElement = tdElement[j]
-              if (!!obj && !!obj.value && !(j + 1 == tdElement.length && obj.value == WRAP)) {
+              if (
+                !!obj &&
+                !!obj.value &&
+                !(j + 1 == tdElement.length && obj.value == WRAP) &&
+                !(
+                  !!obj.controlType &&
+                  (obj.value == CONTROL_SYMBOL.CONTROL_TYPE_1[0] ||
+                    obj.value == CONTROL_SYMBOL.CONTROL_TYPE_1[1] ||
+                    obj.value == CONTROL_SYMBOL.CONTROL_TYPE_2[0] ||
+                    obj.value == CONTROL_SYMBOL.CONTROL_TYPE_2[1])
+                )
+              ) {
                 tdValue += obj.value
               }
             }
