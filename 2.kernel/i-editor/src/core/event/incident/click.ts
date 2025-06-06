@@ -37,40 +37,34 @@ export function click(evt: MouseEvent, host: CanvasEvent): void {
       if (cursorRecordData.tableId && cursorRecordData.tableConfigAttr) {
         const {
           colIndex = 0, // 列索引
-          rowIndex = 0, // 行索引
           tableConfigAttr: { columns, curTrJson }, // 表格配置属性
         } = cursorRecordData
 
-        if (rowIndex) {
-          const colAttr = columns[colIndex] // 获取当前列的属性
-          let json = JSON.parse(JSON.stringify(curTrJson))
-          if (typeof data === 'object') {
-            // 替换当前行的对应列数据
-            json[colAttr.prop] = colAttr.isCode ? data.code : data.name
+        const colAttr = columns[colIndex] // 获取当前列的属性
+        let json = JSON.parse(JSON.stringify(curTrJson))
+        if (typeof data === 'object') {
+          // 替换当前行的对应列数据
+          json[colAttr.prop] = colAttr.isCode ? data.code : data.name
 
-            // 如果当前列有关联字段，则更新关联字段
-            if (!colAttr.associatedField) return
+          // 如果当前列有关联字段，则更新关联字段
+          if (!colAttr.associatedField) return
 
-            const associatedFields = colAttr.associatedField.split(',')
+          const associatedFields = colAttr.associatedField.split(',')
 
-            // 遍历关联字段，查找对应的列并更新数据
-            for (const associatedProp of associatedFields) {
-              // 查找关联字段的列属性
-              const associatedCol = columns.find((col: any) => col.prop === associatedProp)
-              if (!associatedCol) continue // 如果关联字段为空，则跳过
-              json[associatedProp] = associatedCol?.isCode ? data.code : data.name
-            }
-          } else {
-            json[colAttr.prop] = data // 替换当前行的对应列数据
+          // 遍历关联字段，查找对应的列并更新数据
+          for (const associatedProp of associatedFields) {
+            // 查找关联字段的列属性
+            const associatedCol = columns.find((col: any) => col.prop === associatedProp)
+            if (!associatedCol) continue // 如果关联字段为空，则跳过
+            json[associatedProp] = associatedCol?.isCode ? data.code : data.name
           }
-          console.log('替换表格行数据', json)
-          editor.getInsertNewData().replaceTableRowData(json)
+        } else {
+          json[colAttr.prop] = data // 替换当前行的对应列数据
         }
+        editor.getInsertNewData().replaceTableRowData(json)
       } else {
-        // 如果当前元素存在 code 或 controlId，则替换数据
-        if (!!currentEl && (currentEl?.code || currentEl?.controlId)) {
-          editor.getInsertNewData().replaceELData(currentEl, data)
-        }
+        // 如果当前元素不是表格元素，则直接替换当前元素的数据
+        if (currentEl) editor.getInsertNewData().replaceELData(currentEl, data)
       }
     })
   }
