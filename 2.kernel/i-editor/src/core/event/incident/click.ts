@@ -48,19 +48,23 @@ export function click(evt: MouseEvent, host: CanvasEvent): void {
 
           // 如果当前列有关联字段，则更新关联字段
           if (!colAttr.associatedField) return
-
+          // 分割关联字段字符串为数组
           const associatedFields = colAttr.associatedField.split(',')
 
           // 遍历关联字段，查找对应的列并更新数据
           for (const associatedProp of associatedFields) {
             // 查找关联字段的列属性
             const associatedCol = columns.find((col: any) => col.prop === associatedProp)
-            if (!associatedCol) continue // 如果关联字段为空，则跳过
+            // 如果关联字段为空，则跳过
+            if (!associatedCol) continue
+            // 更新关联字段的值
             json[associatedProp] = associatedCol?.isCode ? data.code : data.name
           }
         } else {
-          json[colAttr.prop] = data // 替换当前行的对应列数据
+          // 替换当前行的对应列数据
+          json[colAttr.prop] = data
         }
+        // 替换表格行数据
         editor.getInsertNewData().replaceTableRowData(json)
       } else {
         // 如果当前元素不是表格元素，则直接替换当前元素的数据
