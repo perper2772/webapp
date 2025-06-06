@@ -368,10 +368,10 @@ const elementList = {
       tableStartLoadingRowIndex: 2,
       insert: false,
       columns: [
-        { prop: 'operationCode', associatedField: 'operationName,operationCode', isCode: true },
+        { prop: 'operationCode', associatedField: 'operationName', isCode: true },
         { prop: 'operationTime', associatedField: '', isCode: false },
         { prop: 'operationLevelName', associatedField: 'operationLevelName,operationLevelCode', isCode: false },
-        { prop: 'operationName', associatedField: 'operationName,operationCode', isCode: false },
+        { prop: 'operationName', associatedField: 'operationCode', isCode: false },
         { prop: 'surgicalDoctor', associatedField: 'surgicalDoctor,surgicalDoctorId', isCode: false },
         { prop: 'surgicalFirstAssistant', associatedField: 'surgicalFirstAssistant,surgicalFirstAssistantId', isCode: false },
         { prop: 'surgicalSecondAssistant', associatedField: 'surgicalSecondAssistant,surgicalSecondAssistantId', isCode: false },
@@ -397,7 +397,7 @@ const elementList = {
             elementList: [
               {
                 ...textInput,
-                code: 'operationCode',
+                code: '',
                 placeholder: '手术编码',
                 eventAttr: 'operation',
                 controlId: 'control_bPKwemore327WwY8d8',
@@ -410,7 +410,7 @@ const elementList = {
             elementList: [
               {
                 ...textdateInput,
-                code: 'date',
+                code: '',
                 format: 'YYYY-MM-DD HH:mm:ss',
                 value: '',
                 controlId: 'control_8SSYPKPevjjidew234T0F11Yq',
@@ -424,7 +424,7 @@ const elementList = {
             elementList: [
               {
                 ...textInput,
-                code: 'operationName',
+                code: '',
                 placeholder: '手术名称',
                 eventAttr: 'operation',
                 controlId: 'control_bPKwnjiewrZWwY28d8',

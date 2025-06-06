@@ -344,6 +344,25 @@ export class InsertNewData {
   }
 
   /**
+   * 替换表格行数据
+   * @param data 替换的行数据
+   */
+  public replaceTableRowData(data: any) {
+    let elementList: IElementList = this.editor.getElementList()
+
+    for (let key in elementList) {
+      let elementArr: IElement[] = elementList[key]
+      this.replaceTableRowElement({ data, elementArr })
+    }
+
+    // 设置从第一页渲染
+    this.editor.setPageNo(0)
+
+    // 重新渲染
+    this.editor.render({ isComputeRowAndPage: true })
+  }
+
+  /**
    * 新增控制元素
    * 该方法根据不同的元素类型，将新元素插入到指定位置或展示提示信息
    * 主要处理了图片、条形码、二维码、签名等特殊元素的插入逻辑，并考虑了控件类型的包装

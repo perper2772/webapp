@@ -33,33 +33,42 @@ export function click(evt: MouseEvent, host: CanvasEvent): void {
   if (Object.values(EventAttr).includes(eventType as EventAttr)) {
     // 如果当前元素存在事件属性，则处理事件
     popoverBox(editor, currentEl, eventType as EventAttr).then((data: { name: string; code: string } | string) => {
-      // 如果当前元素存在代码属性，则替换元素数据
-      if (!!currentEl && (currentEl?.code || currentEl?.controlId)) {
-        // 如果是手术列表，且存在表格ID和表格配置属性
-        if (cursorRecordData.tableId && cursorRecordData.tableConfigAttr) {
-          /*需等待配置完善*/
-          const {
-            colIndex = 0, // 列索引
-            rowIndex = 0, // 行索引
-            tableConfigAttr: { columns, curTrJson }, // 表格配置属性
-          } = cursorRecordData
+      // 如果当前元素是表格元素，则更新表格数据
+      if (cursorRecordData.tableId && cursorRecordData.tableConfigAttr) {
+        const {
+          colIndex = 0, // 列索引
+          rowIndex = 0, // 行索引
+          tableConfigAttr: { columns, curTrJson }, // 表格配置属性
+        } = cursorRecordData
 
-          if (rowIndex) {
-            const prop = columns[colIndex]
-            let json = JSON.parse(JSON.stringify(curTrJson))
-            let text = ''
-            if (typeof data === 'object') {
-              // 判断使用code作为显示值，还是name作为显示值
-              text = currentEl?.isCode ? data.code : data.name
-              if (prop == 'operationName') json['operationCode'] = data.code
-              if (prop == 'operationCode') json['operationName'] = data.name
-            } else {
-              text = data // 如果是字符串，直接赋值
+        if (rowIndex) {
+          const colAttr = columns[colIndex] // 获取当前列的属性
+          let json = JSON.parse(JSON.stringify(curTrJson))
+          if (typeof data === 'object') {
+            // 替换当前行的对应列数据
+            json[colAttr.prop] = colAttr.isCode ? data.code : data.name
+
+            // 如果当前列有关联字段，则更新关联字段
+            if (!colAttr.associatedField) return
+
+            const associatedFields = colAttr.associatedField.split(',')
+
+            // 遍历关联字段，查找对应的列并更新数据
+            for (const associatedProp of associatedFields) {
+              // 查找关联字段的列属性
+              const associatedCol = columns.find((col: any) => col.prop === associatedProp)
+              if (!associatedCol) continue // 如果关联字段为空，则跳过
+              json[associatedProp] = associatedCol?.isCode ? data.code : data.name
             }
-            json[prop] = text
-            console.log(json)
+          } else {
+            json[colAttr.prop] = data // 替换当前行的对应列数据
           }
-        } else {
+          console.log('替换表格行数据', json)
+          editor.getInsertNewData().replaceTableRowData(json)
+        }
+      } else {
+        // 如果当前元素存在 code 或 controlId，则替换数据
+        if (!!currentEl && (currentEl?.code || currentEl?.controlId)) {
           editor.getInsertNewData().replaceELData(currentEl, data)
         }
       }
