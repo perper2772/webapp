@@ -16,7 +16,7 @@ nameSpace('APP_GLOBAL')
 //基础配置
 APP_GLOBAL.CONFIG = {
   NEED_TOKEN: 'N',
-  BASE_URL: 'http://192.168.110.91:9203/api/hit-basis/',
+  BASE_URL: 'http://192.168.110.91:9203/api/hit-basis',
   FILE_URL: 'http://127.0.0.1:8020/vframe',
   ORG_CODE: 'X00000000000000',
   ORG_NAME: '四川大学华西医院',
@@ -25,13 +25,7 @@ APP_GLOBAL.CONFIG = {
   APP_NAME_EN: 'CI Platform',
   APP_NAME_ICON: './image/logo/from_title.png',
   AVATAR: './image/avatar/Avatar_02.gif',
-  //   PAY_URL: 'http://192.168.110.75/dev/kzkj/hos/pay',
-  //   FILE_URL: 'http://localhost:8080/dev/kzkj/hos',
-  //   WEB_SOCKET_URL: 'http://192.168.10.103:8083/pro/kzkj/hos',
-  //   Blood_Sugar_URL: 'http://192.168.10.92:8080',
-  //   Nosocomial_Infections_URL: 'http://192.168.10.88:8080',
-  //   Holographic_View_URL: 'http://192.168.10.82:60000',
-  //   // APP_LOGO: '../image/logo/logo_chengan_01.png',
+  // WEB_SOCKET_URL: 'http://192.168.110.91:9000/api/hit-message/ws',
   //   APP_LOGIN_LOGO: '../image/logo/logo_chengan_02.png',
   PRODUCTORG: 'permanent', // 产品编码
 }

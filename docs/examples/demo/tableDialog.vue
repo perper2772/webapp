@@ -1,11 +1,11 @@
 <template>
-  <VWindow title="配置" v-model="dialogVisible" width="460px">
-    <el-form :model="state.menuForm" label-width="45" onsubmit="return false;">
+  <VWindow title="配置" ref="formInRef" v-model="dialogVisible" :rules="rules" width="460px">
+    <el-form :model="state.formIn" label-width="45" onsubmit="return false;">
       <el-form-item label="名称" prop="name">
-        <el-input v-model="state.menuForm.name" />
+        <el-input v-model="state.formIn.name" />
       </el-form-item>
       <el-form-item label="编码" prop="code">
-        <el-input v-model="state.menuForm.code" />
+        <el-input v-model="state.formIn.code" />
       </el-form-item>
     </el-form>
     <template #footer>
@@ -16,13 +16,19 @@
 </template>
 
 <script setup>
-  import { reactive, computed, getCurrentInstance } from 'vue'
+  import { reactive, computed, getCurrentInstance, ref } from 'vue'
 
   const { proxy } = getCurrentInstance()
   const _this = proxy
 
+  const formInRef = ref(null)
+
   // 子组件触发父组件方法
   const emits = defineEmits(['update:modelValue', 'done'])
+
+  const rules = {
+    name: [{ required: true, message: 'Please input Activity name', trigger: 'blur' }],
+  }
 
   // 弹框开关
   const dialogVisible = computed({
@@ -45,19 +51,26 @@
   })
 
   const state = reactive({
-    menuForm: { ...props.form },
+    formIn: { ...props.form },
     loading: false,
   })
 
   // 业务操作
   const onSaveM = function (data) {
-    state.loading = true
+    formInRef.value.validate((valid, fields) => {
+      if (valid) {
+        console.log('submit!')
+        state.loading = true
 
-    setTimeout(() => {
-      // 数据处理后，调用父组件刷新页面
-      emits('done')
-      state.loading = false
-    }, 1000)
+        setTimeout(() => {
+          // 数据处理后，调用父组件刷新页面
+          emits('done')
+          state.loading = false
+        }, 1000)
+      } else {
+        console.log('error submit!', fields)
+      }
+    })
   }
 </script>
 
