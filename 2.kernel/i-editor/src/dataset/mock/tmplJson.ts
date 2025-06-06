@@ -365,22 +365,21 @@ const elementList = {
       minHeight: 20,
       cols: [80, 80, 40, 90, 50, 50, 50, 40, 80, 80], // 列宽
       rows: [25, 25, 25], // 行高
-      borderType: '', // 边框类型（区分绘制外边框，内边框）
       code: 'surgeryList',
       tableStartLoadingRowIndex: 2,
+      insert: false,
       columns: [
-        'operationCode',
-        'operationTime',
-        'operationLevelName',
-        'operationName',
-        'surgicalDoctor',
-        'surgicalFirstAssistant',
-        'surgicalSecondAssistant',
-        'anesthesiaLevel',
-        'anesthesiaMethod',
-        'anesthesiaDoctor',
+        { prop: 'surgeryName', associatedField: '', isCode: false },
+        { prop: 'date', associatedField: '', isCode: false },
+        { prop: 'surgeryCode', associatedField: '', isCode: false },
+        { prop: '', associatedField: '', isCode: false },
+        { prop: '', associatedField: '', isCode: false },
+        { prop: '', associatedField: '', isCode: false },
+        { prop: '', associatedField: '', isCode: false },
+        { prop: '', associatedField: '', isCode: false },
+        { prop: '', associatedField: '', isCode: false },
+        { prop: '', associatedField: '', isCode: false },
       ],
-      eventAttr: ['baseDict', 'baseDict', 'baseDict', '', 'baseDict'],
       trArr: [
         [
           { elementList: [{ value: '手术操作及编码' }, { value: '\n' }] },

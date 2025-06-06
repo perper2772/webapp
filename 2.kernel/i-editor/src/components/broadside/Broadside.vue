@@ -82,7 +82,7 @@
         <el-form-item label="插入表格">
           <el-switch v-model="props.sideConfig.data.insert" />
         </el-form-item>
-        <el-table :data="props.sideConfig.data.columnsConfig" border class="table">
+        <el-table :data="props.sideConfig.data.columns" border class="table">
           <el-table-column label="列号" type="index" width="50" align="center" />
           <el-table-column prop="prop" label="字段名" align="center">
             <template #default="{ row }">
@@ -322,10 +322,10 @@
     () => {
       // 仅在类型为 TABLE 时处理
       if (props.sideConfig.data.type === ElementType.TABLE) {
-        // 若 columnsConfig 非数组或为空，则根据 cols 自动生成默认结构
-        if (!Array.isArray(props.sideConfig.data.columnsConfig) || props.sideConfig.data.columnsConfig.length === 0) {
+        // 若 columns 非数组或为空，则根据 cols 自动生成默认结构
+        if (!Array.isArray(props.sideConfig.data.columns) || props.sideConfig.data.columns.length === 0) {
           const cols = Array.isArray(props.sideConfig.data.cols) ? props.sideConfig.data.cols : []
-          props.sideConfig.data.columnsConfig = cols.map(() => ({
+          props.sideConfig.data.columns = cols.map(() => ({
             prop: '',
             associatedField: '',
             isCode: false,
