@@ -77,7 +77,7 @@ function modifyDeployInstall() {
 
   // 写回文件
   fs.writeFileSync(deployfilePath, newContent, 'utf8')
-  console.log(`\x1b[33m%s\x1b[0m`, `${deployfilePath} 启动服务子应用IP地址修改为 ${localIP} 本地网络服务成功`)
+  console.log(`\x1b[33m%s\x1b[0m`, `${deployfilePath} 子应用IP地址修改为 http://${localIP} `)
 }
 
 function getIpAddress() {
