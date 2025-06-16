@@ -1,7 +1,7 @@
 /*
  * @Date: 2024-12-27 09:41:55
  * @LastEditors: actor
- * @LastEditTime: 2025-06-06 10:54:49
+ * @LastEditTime: 2025-06-16 16:11:42
  * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\mock\tmplJson.ts
  * @Description: 模拟数据
  */
@@ -1003,7 +1003,7 @@ export const tmplJson = [
     },
     editorOption: {
       currentPaper: {
-        name: 'A5',
+        name: 'A4',
         width: Math.floor(210 * (96 / 25.4)),
         height: Math.floor(297 * (96 / 25.4)),
         direction: {

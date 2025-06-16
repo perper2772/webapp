@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-12 11:59:23
+ * @LastEditTime: 2025-06-16 17:06:30
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -34,6 +34,7 @@ import { CanvasEvent } from './event/CanvasEvent'
 import { Keydown } from './event/Keydown'
 import { initializePage } from '../dataset/enum/Editor'
 import { EditorZone } from '../dataset/enum/Editor'
+import { PxMmRate } from '../dataset/enum/ConvertRate'
 
 export default class Editor {
   private initialData: any
@@ -168,9 +169,10 @@ export default class Editor {
   public setEditorOption(data: any): void {
     if (this.editorOption.currentPaper) {
       for (let key in data) {
-        this.editorOption.currentPaper[key] = data[key]
+        this.editorOption.currentPaper[key] = data[key] * PxMmRate.RATE
       }
     }
+    this.setPageNo(0)
 
     console.log('编辑器配置已更新:', this.editorOption)
     // 开始渲染
@@ -178,6 +180,7 @@ export default class Editor {
       isInit: true,
       isSetCursor: false,
       isComputeElment: true,
+      isUpdateCanvasAttr: true,
       loadPage: initializePage.initializePages, //初始化时加载
     })
   }
@@ -487,6 +490,39 @@ export default class Editor {
     this.pageCanvasList!.length = pageNum + clearPageNum
     this.ctxCanvasList!.length = pageNum + clearPageNum
   }
+
+  //重新改变现有画布的大小以及边界值等等
+  public setCanvasStyle() {
+    const pageCanvasList = this.getPageCanvas(),
+      size: Size = this.getSize(),
+      width: number = size.getWidth(),
+      height: number = size.getHeight(),
+      pageGap: number = size.getScaleEditorOption().pageGap!,
+      { scale } = size.getScaleEditorOption()
+
+    for (let index: number = 0; index < pageCanvasList.length; index++) {
+      let canvas: HTMLCanvasElement = pageCanvasList[index]
+      // 设置canvas相关属性
+      canvas.style.width = `${width * scale!}px`
+      canvas.style.height = `${height * scale!}px`
+      canvas.style.marginBottom = `${pageGap * scale!}px`
+      canvas.style.backgroundColor = '#fff'
+      canvas.style.cursor = 'text'
+      canvas.style.display = 'block'
+      canvas.setAttribute('page', String(index + 1))
+
+      // 设置调整分辨率下canvas的宽度
+      const dpr = size.getPagePixelRatio()
+      canvas.width = width * dpr * scale!
+      canvas.height = height * dpr * scale!
+
+      // 初始化上下文配置
+      const ctx: CanvasRenderingContext2D = canvas.getContext('2d')!
+      ctx.scale(scale!, scale!)
+      this.setInitPageContext(ctx)
+    }
+  }
+
   /**
    * 创建cnavas画布
    * @param pageNo 页码
@@ -547,6 +583,7 @@ export default class Editor {
         isComputeRowAndPage = true,
         isLazy = false,
         isInit = false,
+        isUpdateCanvasAttr = false,
         isSourceHistory = false,
         isFirstRender = false,
         evtType,
@@ -613,8 +650,13 @@ export default class Editor {
       // this.createCanvas()
     }
 
+    // 重新改变现有画布的大小以及边界值等等后，更新画布样式
+    if (!!isUpdateCanvasAttr) {
+      this.setCanvasStyle()
+    }
+
     // 清除或者删除多余的画布
-    if (!isInit) {
+    if (!isInit || !!isUpdateCanvasAttr) {
       this.clearPage()
     }
 
