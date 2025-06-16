@@ -224,15 +224,19 @@
         },
       })
     } else if (props.currentElement.elementType == ElementType.PAGE_MARGIN) {
-      EditorInstance().setEditorOption({
-        margin: {
-          name: item.value,
-          marginTop: Math.floor(item.marginTop * PxMmRate.RATE),
-          marginBottom: Math.floor(item.marginBottom * PxMmRate.RATE),
-          marginRight: Math.floor(item.marginRight * PxMmRate.RATE),
-          marginLeft: Math.floor(item.marginLeft * PxMmRate.RATE),
-        },
-      })
+      if (item.label == '自定义') {
+        alert('自定义页面大小功能暂未实现')
+      } else {
+        EditorInstance().setEditorOption({
+          margin: {
+            name: item.value,
+            marginTop: Math.floor(item.marginTop * PxMmRate.RATE),
+            marginBottom: Math.floor(item.marginBottom * PxMmRate.RATE),
+            marginRight: Math.floor(item.marginRight * PxMmRate.RATE),
+            marginLeft: Math.floor(item.marginLeft * PxMmRate.RATE),
+          },
+        })
+      }
     }
   }
   // 颜色选择
