@@ -33,3 +33,12 @@ const GET_LOGON = GET_LOGON()
 import { getMicRoute } from '@e-hit/shared--utils'
 const route = getMicRoute()
 ```
+
+#### 获取当前路由对象信息
+
+`getMicRouter`和 useRouter 是一样的
+
+```js
+import { getMicRouter } from '@e-hit/shared--utils'
+const route = getMicRouter()
+```

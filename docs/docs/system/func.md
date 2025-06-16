@@ -17,7 +17,7 @@ import { getType } from '@e-hit/shared--utils'
 getType('123')
 ```
 
-### `isDef`判断数据非 `nll` 且非 `undefined`
+### `isDef`判断数据非 `null` 且非 `undefined`
 
 ```js
 // 传入字符串123，返回 true 或false，如下示例返回true
@@ -44,9 +44,9 @@ isDef(null)
 deepAssignObj(target, source)
 ```
 
-### `getUrlParam`获取 url 参数
+### `getUrlParam`获取 浏览器地址栏参数
 
-之前系统是根据 `$route.query` 获取 url 参数，现在需要根据 `getUrlParam` 获取 url 参数, `getUrlParam` 方法在 `@e-hit/shared--utils` 中
+之前系统是根据 `$route.query` 获取 url 参数，现在需要根据 `getUrlParam` 获取 url 参数, `getUrlParam` 方法在 `@e-hit/shared--utils` 中。
 
 ```js
 import { getUrlParam } from '@e-hit/shared--utils'
@@ -60,6 +60,8 @@ const id = getUrlParam('id')
 // 如再加一路由地址参数，即可获取对应路由地址上的字段参数
 getUrlParam('字段', '路由')
 ```
+
+如需获取路由参数则可以通过 [获取当前页面的路由信息](./communicate.md#获取当前页面的路由信息) 路由模块中的 `getMicRoute` 方法获取
 
 ### `isParent`从当前节点一级一级往上查找传入的对应节点
 
@@ -157,6 +159,28 @@ routeJump('dts/clinic/doctorAdvice/expenseEntry/expenseEntry.vue', query)
 routeJump('18aed4c9fa0f19befe527b89ce542c85', query)
 ```
 
+常规的页面跳转可以使用以上方法，如从一个页面跳转到另一个无关页面。
+
+当页面需要跳转到一个 `tab公共页面时`, 如一个列表页面需要跳转到公共详情页面，可以展示多个不同的详情页面，则需要在`query` 对象需要添加 `pathId` 属性，`pathId` 为 tab 页面唯一标识，`titleName` 为 tab 页面标题。
+
+```js
+const query = {
+  ...row,
+  pathId: row.id, // tab 页面唯一标识
+  titleName: row.tabName, // tab 页面标题
+}
+
+routeJump('页面路径名 || 路由名', query)
+```
+
+:::tip
+
+1. 需要跳转的详情页面需要在系统中配置路由和相关信息，在工作流管理中可将展示菜单设置为否。
+
+2. 跳转过去的详情页面将 `query` 数据放在 `route.meta` 中， 可通过 [`getMicRoute`](./communicate.md#获取当前页面的路由信息)方法获取
+
+:::
+
 ## 系统 utils 模块
 
 ### `mergeColumnMethod`列单元格合并
@@ -165,7 +189,7 @@ routeJump('18aed4c9fa0f19befe527b89ce542c85', query)
 
 参数二：要合并的字段 ['name','age']
 
-el-table的span-method 方法 回调参数 `{ row, column, rowIndex, columnIndex }`
+el-table 的 span-method 方法 回调参数 `{ row, column, rowIndex, columnIndex }`
 
 ### `sumTotalMethod`表格合计
 
