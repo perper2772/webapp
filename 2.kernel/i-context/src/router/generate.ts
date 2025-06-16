@@ -75,7 +75,8 @@ export function generateRoute(code: string, query = {}, keepAlive?: boolean, rou
 
   const menuKV = ViewStore.GET_KV()
   new Promise((resolve, reject) => {
-    if (!menuKV[code]) return console.warn('不存在路由配置:', code)
+    if (!menuKV[code])
+      return console.warn('不存在路由配置:', code, `如需打开页面是跳转 tab页面， 则需在系统配置组件等相关操作！！！`)
 
     const route = formationRoute(menuKV[code], query)
 
