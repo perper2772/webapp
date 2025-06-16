@@ -163,6 +163,25 @@ export default class Editor {
   public getEditorOption(): IEditorOption {
     return this.editorOption
   }
+
+  //更改编辑器的配置
+  public setEditorOption(data: any): void {
+    if (this.editorOption.currentPaper) {
+      for (let key in data) {
+        this.editorOption.currentPaper[key] = data[key]
+      }
+    }
+
+    console.log('编辑器配置已更新:', this.editorOption)
+    // 开始渲染
+    this.render({
+      isInit: true,
+      isSetCursor: false,
+      isComputeElment: true,
+      loadPage: initializePage.initializePages, //初始化时加载
+    })
+  }
+
   // 在放大或者缩小下的相关编辑器的配置
   public getSize(): Size {
     return this.size

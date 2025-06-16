@@ -204,6 +204,14 @@
         EditorInstance().setEditorEditHandle(item)
       }
     }
+
+    //编辑器的配置
+    if (props.currentElement.elementType == ElementType.PAGE_SIZE) {
+      EditorInstance().setEditorOption({
+        width: item.width,
+        height: item.height,
+      })
+    }
   }
   // 颜色选择
   const clickColorHandle = (playlod: any) => {

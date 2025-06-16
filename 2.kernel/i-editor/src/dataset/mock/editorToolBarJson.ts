@@ -13,6 +13,7 @@ import { IconClass } from '../enum/IconClass'
 import { ElementType, editHandleType, BorderType } from '../enum/ElementType'
 import { ActionType, EditType } from '../enum/EventType'
 import { colorOptions } from '../constant/ElasticArea'
+import { paperConfig } from '../constant/PaperConfig'
 
 // 文件部分对应的数据结构
 const file: IEditorToolBar[] = [
@@ -41,17 +42,22 @@ const file: IEditorToolBar[] = [
     label: '页边距',
     icon: IconClass.PAGE_MARGIN,
     type: editHandleType.DROP_DOWN,
+    children: paperConfig.margin,
   },
   {
     label: '纸张大小',
     icon: IconClass.PAPER_SIZE,
     type: editHandleType.DROP_DOWN,
+    elementType: ElementType.PAGE_SIZE,
+    children: paperConfig.szie,
   },
   {
     label: '纸张方向',
     icon: IconClass.PAPER_ORIENTATION,
     type: editHandleType.DROP_DOWN,
+    elementType: ElementType.PAGE_DIRECTION,
     isRightPartLine: true,
+    children: paperConfig.direction,
   },
   {
     label: '插入页眉',
