@@ -167,14 +167,9 @@ export default class Editor {
 
   //更改编辑器的配置
   public setEditorOption(data: any): void {
-    if (this.editorOption.currentPaper) {
-      for (let key in data) {
-        this.editorOption.currentPaper[key] = data[key] * PxMmRate.RATE
-      }
-    }
-    this.setPageNo(0)
+    this.editorOption.currentPaper = { ...this.editorOption.currentPaper, ...data }
 
-    console.log('编辑器配置已更新:', this.editorOption)
+    this.setPageNo(0)
     // 开始渲染
     this.render({
       isInit: true,

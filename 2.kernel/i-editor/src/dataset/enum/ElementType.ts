@@ -22,6 +22,7 @@ export enum ElementType {
   SEPARATOR = 'separator', // 分隔符(横线)
   PAGE_DIRECTION = 'pageDirection', // 纸张方向
   PAGE_SIZE = 'pageSize', // 纸张大小
+  PAGE_MARGIN = 'pageMargin', // 纸张边距
   PAGE_BREAK = 'pageBreak', // 分页符
   TEXTAREA = 'textarea', // 多行文本输入框(编辑区)
   CHECKBOX = 'checkbox', // 复选框

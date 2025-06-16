@@ -42,6 +42,7 @@ const file: IEditorToolBar[] = [
     label: '页边距',
     icon: IconClass.PAGE_MARGIN,
     type: editHandleType.DROP_DOWN,
+    elementType: ElementType.PAGE_MARGIN,
     children: paperConfig.margin,
   },
   {
