@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-16 17:06:30
+ * @LastEditTime: 2025-06-16 17:31:26
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -516,6 +516,7 @@ export default class Editor {
       ctx.scale(scale!, scale!)
       this.setInitPageContext(ctx)
     }
+    this.setEdtiorParentNodeStyle()
   }
 
   /**
