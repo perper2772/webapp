@@ -111,7 +111,7 @@ APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
   'basis--i-context': 'http://localhost:3080',
   'demo--i-test': 'http://localhost:3081',
-  'ideal-mpm-web': 'http://192.168.124.23:3098',
+  'ideal-mpm-web': 'http://192.168.124.28:3099',
   'ideal-nhp': 'http://192.168.124.12:3087',
   // 'i-hos-base': 'http://localhost:3098',
   // 'i-emr': 'http://localhost:3099',
