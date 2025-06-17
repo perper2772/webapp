@@ -37,6 +37,12 @@
           </el-form-item>
         </el-col>
       </el-row>
+      <el-divider>纸张方向</el-divider>
+      <el-form-item prop="width" label-width="0">
+        <el-radio-group v-model="formData.direction">
+          <el-radio :value="item.value" v-for="item in direction" :key="item.value" border>{{ item.label }}</el-radio>
+        </el-radio-group>
+      </el-form-item>
     </el-form>
     <div class="footer">
       <el-button type="primary" @click="onSubmit">保存</el-button>
@@ -49,6 +55,8 @@
   import { watch, reactive } from 'vue'
   import { dataRecovery } from '../../../core/module/popup'
   import EditorInstance from '../../../editor/Index'
+  import { paperConfig } from '../../../dataset/constant/PaperConfig'
+  import { PaperDirection } from '../../../dataset/enum/Editor'
 
   // 组件属性定义
   const props = withDefaults(
@@ -58,20 +66,24 @@
     {}
   )
 
+  const { direction } = paperConfig
+
   // 页边距设置表单数据
   const formData = reactive({
-    marginTop: 0,
-    marginBottom: 0,
-    marginRight: 0,
-    marginLeft: 0,
-    width: 0,
-    height: 0,
+    marginTop: 0, // 上边距
+    marginBottom: 0, // 下边距
+    marginRight: 0, // 右边距
+    marginLeft: 0, // 左边距
+    width: 0, // 纸张宽度
+    height: 0, // 纸张高度
+    direction: PaperDirection.VERTICAL, // 默认纸张方向为纵向
   })
 
   // 监听弹窗显示状态，初始化表单数据
   watch(
     () => props.visible,
     () => {
+      // 获取当前纸张配置
       const paper = EditorInstance().editorOption.currentPaper
       // 初始化边距
       formData.marginTop = paper.margin.marginTop
@@ -81,6 +93,8 @@
       // 初始化纸张大小
       formData.width = paper.width
       formData.height = paper.height
+      // 初始化纸张方向
+      formData.direction = paper.direction.value
     },
     {
       immediate: true,
@@ -99,6 +113,8 @@
         marginRight: formData.marginRight,
         marginLeft: formData.marginLeft,
       },
+      // 根据选择的方向值查找对应方向对象
+      direction: direction.find((i) => i.value == formData.direction),
     })
     // 关闭弹窗
     dataRecovery()
