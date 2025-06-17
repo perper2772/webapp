@@ -209,7 +209,7 @@
     //编辑器的配置
     if (props.currentElement.elementType == ElementType.PAGE_SIZE) {
       if (item.label == '自定义') {
-        alert('自定义页面大小功能暂未实现')
+        alterpopUp({ width: '400px', visible: true, elementType: ElementType.PAGE_SIZE, title: '页面设置', button: false })
       } else {
         EditorInstance().setEditorOption({
           width: Math.floor(item.width * PxMmRate.RATE),
@@ -218,14 +218,11 @@
       }
     } else if (props.currentElement.elementType == ElementType.PAGE_DIRECTION) {
       EditorInstance().setEditorOption({
-        direction: {
-          label: item.label,
-          value: item.value,
-        },
+        direction: { label: item.label, value: item.value },
       })
     } else if (props.currentElement.elementType == ElementType.PAGE_MARGIN) {
       if (item.label == '自定义') {
-        alert('自定义页面大小功能暂未实现')
+        alterpopUp({ width: '400px', visible: true, elementType: ElementType.PAGE_MARGIN, title: '页面设置', button: false })
       } else {
         EditorInstance().setEditorOption({
           margin: {

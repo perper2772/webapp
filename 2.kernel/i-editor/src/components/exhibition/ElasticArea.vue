@@ -26,6 +26,11 @@
     ></dateSelection>
     <!-- 签名 -->
     <Signature v-show="props.PopUp.elementType == ElementType.SIGNATURE" :data="props.PopUp.data"></Signature>
+    <!-- 页面配置 -->
+    <PageSetting
+      v-show="PopUp.elementType == ElementType.PAGE_SIZE || PopUp.elementType == ElementType.PAGE_MARGIN"
+      :visible="PopUp.visible"
+    />
   </Elastic>
 </template>
 
@@ -37,6 +42,7 @@
   const Elastic = defineAsyncComponent(() => import('../popUpBox/Elastic.vue'))
   const dateSelection = defineAsyncComponent(() => import('./area/dateSelection.vue'))
   const Signature = defineAsyncComponent(() => import('./area/Signature.vue'))
+  const PageSetting = defineAsyncComponent(() => import('./area/PageSetting.vue'))
 
   const props = defineProps({
     PopUp: {
