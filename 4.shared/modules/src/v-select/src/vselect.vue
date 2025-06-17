@@ -59,20 +59,12 @@
     },
   })
 
-  const gateway = import.meta.env.VITE_GATEWAY
-  const hos_emr = import.meta.env.VITE_BASE_URL
-  const hit_basis = import.meta.env.VITE_HIT_BASIS_URL
-  const project_env = import.meta.env.VITE_PROJECT_ENV
-
   watch(
     () => props.params,
     (n, o) => {
-      if (JSON.stringify(n) === JSON.stringify(o) && state.options.length) return
-      if (JSON.stringify(n) === JSON.stringify(o) && props.remote && props.url) return //仅用于远程搜索，避免重复请求
+      if (JSON.stringify(n) === JSON.stringify(o)) return
+      if (JSON.stringify(n) === JSON.stringify(o)) return //仅用于远程搜索，避免重复请求
       initData()
-    },
-    {
-      deep: true,
     }
   )
 
@@ -94,7 +86,7 @@
       console.warn(`dictSelect组件只需传一种数据展示的方法,  url: ${props.url} 和 options 只有一种可以使用`)
     if (!props.url || state.options.length) return
 
-    proxy.$http.requestJSON(props.type, props.url, props.params).then((res) => {
+    proxy.$http.requestJSON(props.type, props.url, props.params, props.requestConfig).then((res) => {
       if (res.data) {
         state.options = Array.isArray(res.data) ? res.data : res.data.records
 

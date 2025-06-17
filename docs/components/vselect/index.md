@@ -40,24 +40,45 @@ vselect/vSelectDemo3
 
 :::
 
+### 获取远程数据
+
+通过 `url` 属性设置远程数据访问地址，用户在输入框中输入内容时，会自动向服务器发送请求获取匹配的选项。
+
+:::demo
+
+vselect/vSelectDemourl
+
+:::
+
+通过 `requestConfig` 属性设置远程数据访问请求设置，默认会与 `axios` 请求参数合并.
+
+此例通过设置 `baseURL` 修改请求基础地址，也可以通过 `headers` 设置请求头.
+
+:::demo
+
+vselect/vSelectDemourlConfig
+
+:::
+
 ## 二、属性
 
-| 参数        | 说明                               | 类型                                   | 默认值 |
-| ----------- | ---------------------------------- | -------------------------------------- | ------ |
-| modelValue  | 绑定值，支持单选或多选             | `string / number / null / Array<any>`  | ''     |
-| inputlabel  | 输入框的标签值，常用于显示选中的项 | ` string / number / null / Array<any>` | null   |
-| placeholder | 输入框的占位符                     | `string `                              | 请选择 |
-| url         | 远程请求数据的接口地址             | `string`                               | ''     |
-| code        | 选项的值字段                       | `string `                              | value  |
-| label       | 选项的标签字段                     | `string`                               | label  |
-| params      | 远程请求时传递的参数               | `Record<string, unknown>`              | {}     |
-| type        | 请求类型，post 或 get              | `string`                               | post   |
-| options     | 本地提供的选项数组                 | `Option[]  `                           | []     |
-| filterable  | 是否启用过滤功能                   | `boolean  `                            | true   |
-| remote      | 是否启用远程搜索                   | `boolean  `                            | false  |
-| autoSelect  | 是否自动选择第一项                 | `boolean `                             | false  |
-| initFetch   | 是否在初始化时自动请求数据         | `boolean `                             | true   |
-| clearable   | 是否显示清除按钮                   | `boolean`                              | true   |
+| 参数          | 说明                               | 类型                                   | 默认值 |
+| ------------- | ---------------------------------- | -------------------------------------- | ------ |
+| modelValue    | 绑定值，支持单选或多选             | `string / number / null / Array<any>`  | ''     |
+| inputlabel    | 输入框的标签值，常用于显示选中的项 | ` string / number / null / Array<any>` | null   |
+| placeholder   | 输入框的占位符                     | `string `                              | 请选择 |
+| url           | 远程请求数据的接口地址             | `string`                               | ''     |
+| code          | 选项的值字段                       | `string `                              | value  |
+| label         | 选项的标签字段                     | `string`                               | label  |
+| params        | 远程请求时传递的参数               | `Record<string, unknown>`              | {}     |
+| type          | 请求类型，post 或 get              | `string`                               | post   |
+| options       | 本地提供的选项数组                 | `Option[] `                            | []     |
+| filterable    | 是否启用过滤功能                   | `boolean `                             | true   |
+| remote        | 是否启用远程搜索                   | `boolean `                             | false  |
+| autoSelect    | 是否自动选择第一项                 | `boolean `                             | false  |
+| initFetch     | 是否在初始化时自动请求数据         | `boolean `                             | true   |
+| clearable     | 是否显示清除按钮                   | `boolean`                              | true   |
+| requestConfig | 自定义设置远程请求参数             | `Object`                               | true   |
 
 ## 三、事件
 

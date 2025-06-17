@@ -115,4 +115,11 @@ export const baseProps = buildProps({
     type: Boolean,
     default: true,
   },
+  /**
+   * @description 自定义请求参数设置
+   */
+  requestConfig: {
+    type: Object,
+    default: () => {},
+  },
 } as const)
