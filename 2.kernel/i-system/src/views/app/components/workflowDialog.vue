@@ -64,7 +64,7 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="生效状态" prop="menuState">
+          <el-form-item label="展示菜单" prop="menuState">
             <el-switch
               active-color="#13ce66"
               inactive-color="#ff4949"

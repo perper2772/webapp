@@ -1,5 +1,5 @@
 //基础组件
-import { usePinia, useElementPlus, useEcharts, useNaiveUI, useIcons5, useVueGridLayout } from '@e-hit/shared--installs'
+import { usePinia, useElementPlus, useVueGridLayout } from '@e-hit/shared--installs'
 //公共模块
 import directives from '@e-hit/shared--directives'
 //应用模块
@@ -10,11 +10,6 @@ import VModule from '@e-hit/shared--modules'
 import router from './router/index.js'
 import { http } from '@e-hit/shared--utils'
 import ElementPlus from 'element-plus'
-// console.log('UnivIcon', window)
-// window.AAAAAAAAAAAA = {
-//   VModule,
-//   useElementPlus
-// }
 
 window.__MICRO_APP_SHARED__ = {
   VModule,
@@ -28,10 +23,7 @@ export default (app: any) => {
   //基础组件
   app.use(usePinia)
   app.use(useElementPlus)
-  app.use(useEcharts)
-  app.use(useNaiveUI)
   app.use(useVueGridLayout)
-  app.use(useIcons5)
   //公共模块
   app.use(directives)
   //注册应用
