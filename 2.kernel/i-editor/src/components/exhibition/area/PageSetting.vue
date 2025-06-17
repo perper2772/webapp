@@ -1,7 +1,20 @@
 <template>
-  <div>
-    <el-form :model="formData" label-width="60px">
-      <el-divider>页面边距</el-divider>
+  <div class="page-setting">
+    <el-form :model="formData" label-width="60px" class="formData">
+      <el-divider style="margin-top: 10px">纸张大小</el-divider>
+      <el-row :gutter="20">
+        <el-col :span="12">
+          <el-form-item label="宽度(W)" prop="width">
+            <el-input-number controls-position="right" v-model="formData.width" style="width: 100%" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="高度(H)" prop="height">
+            <el-input-number controls-position="right" v-model="formData.height" style="width: 100%" />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-divider style="margin-top: 10px">页面边距</el-divider>
       <el-row :gutter="20">
         <el-col :span="12">
           <el-form-item label="上(T)" prop="marginTop">
@@ -24,20 +37,7 @@
           </el-form-item>
         </el-col>
       </el-row>
-      <el-divider>纸张大小</el-divider>
-      <el-row :gutter="20">
-        <el-col :span="12">
-          <el-form-item label="宽度(W)" prop="width">
-            <el-input-number controls-position="right" v-model="formData.width" style="width: 100%" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="高度(H)" prop="height">
-            <el-input-number controls-position="right" v-model="formData.height" style="width: 100%" />
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-divider>纸张方向</el-divider>
+      <el-divider style="margin-top: 10px">纸张方向</el-divider>
       <el-form-item prop="width" label-width="0">
         <el-radio-group v-model="formData.direction">
           <el-radio :value="item.value" v-for="item in direction" :key="item.value" border>{{ item.label }}</el-radio>
@@ -122,9 +122,19 @@
 </script>
 
 <style scoped lang="scss">
-  .footer {
-    display: flex;
-    justify-content: center;
-    margin-top: 20px;
+  .page-setting {
+    border: 1px solid #e4e7ed;
+    .formData {
+      padding: 10px;
+      :deep(.el-divider__text) {
+        font-weight: bold;
+      }
+    }
+    .footer {
+      border-top: 1px solid #e4e7ed;
+      display: flex;
+      justify-content: center;
+      padding: 10px 0;
+    }
   }
 </style>
