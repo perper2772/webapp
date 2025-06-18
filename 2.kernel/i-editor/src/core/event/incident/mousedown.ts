@@ -11,6 +11,9 @@ import { EditType, EventType } from '../../../dataset/enum/EventType'
 import { sideConfigFormUp } from '../../../core/module/popup'
 import { ICursorElement } from '../../../interface/IElementList'
 import { EditorZone } from '../../../dataset/enum/Editor'
+import { createApp, h, Component, VNode } from 'vue'
+import ImgResize from '../../../components/bar/ImgResize.vue'
+
 /**
  * 处理鼠标按下事件
  *
@@ -114,6 +117,41 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
         modelValue: false,
         data: {},
       })
+    }
+
+    // 如果已经存在图片缩放组件，则先移除它
+    if (editor.getContainerParentNode().querySelector('#img-resize-container')) {
+      editor.getContainerParentNode().querySelector('#img-resize-container')!.remove()
+    }
+
+    const cursorRecordData = editor.getCursorRecordData()
+    if (cursorRecordData.currentElement.url) {
+      let top = 0,
+        left = cursorRecordData.x
+
+      if (cursorRecordData.currentElement.id == cursorRecordData.nxetEl.id) {
+        top = cursorRecordData.y - cursorRecordData.h - cursorRecordData.dataSetCurrent.ascent
+      } else {
+        top = cursorRecordData.y + cursorRecordData.dataSetCurrent.ascent / 2
+        left = left - cursorRecordData.currentElement.width
+      }
+
+      // 创建 Vue 应用实例
+      const app = createApp(ImgResize, {
+        top: top,
+        left: left,
+        width: cursorRecordData.currentElement.width,
+        height: cursorRecordData.currentElement.height,
+        imgUrl: cursorRecordData.currentElement.url,
+      })
+
+      // 创建挂载容器
+      const div = document.createElement('div')
+      div.style.display = 'inline-block'
+      div.id = 'img-resize-container'
+      const container = editor.getContainerParentNode()
+      container.appendChild(div)
+      app.mount(div)
     }
   } else if (evt.button === 1) {
     console.log('鼠标中键按下')

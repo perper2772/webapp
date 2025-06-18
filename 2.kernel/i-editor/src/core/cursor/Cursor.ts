@@ -278,8 +278,13 @@ export class Cursor {
         dataSetCurrent.renderCoordinate.endY * scale! -
         curLoc.h
       curLoc.x = cursorPosStartX
+      cursorData = {
+        ...cursorData,
+        ...curLoc,
+      }
       // 存放鼠标的数据
       console.log('光标的位置：', cursorData)
+
       this.editor.setCursorRecordData(cursorData) //
       // 存放当前触发的页数
       this.editor.setPageNo(pageNumber)
