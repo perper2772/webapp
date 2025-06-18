@@ -78,8 +78,10 @@
    * @param handleIndex 手柄索引
    */
   const makeResizable = (pointerE: PointerEvent, handleIndex: number) => {
+    // 阻止默认行为和事件冒泡
     pointerE.preventDefault()
     pointerE.stopPropagation()
+    // 记录初始指针位置和元素尺寸/位置
     const startX = pointerE.clientX
     const startY = pointerE.clientY
     const startWidth = resize.width
