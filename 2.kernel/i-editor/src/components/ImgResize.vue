@@ -56,15 +56,18 @@
     left: () => number
   }
 
-  const handles: Handle[] = [
-    { top: () => -5, left: () => -5 }, // 左上
-    { top: () => -5, left: () => resize.width / 2 - 5 }, // 上中
-    { top: () => -5, left: () => resize.width - 5 }, // 右上
-    { top: () => resize.height / 2 - 5, left: () => resize.width - 5 }, // 右中
-    { top: () => resize.height - 5, left: () => resize.width - 5 }, // 右下
-    { top: () => resize.height - 5, left: () => resize.width / 2 - 5 }, // 下中
-    { top: () => resize.height - 5, left: () => -5 }, // 左下
-    { top: () => resize.height / 2 - 5, left: () => -5 }, // 左中
+  //偏移
+  const offset: number = 5
+
+  const handles: { top: () => number; left: () => number }[] = [
+    { top: () => -offset, left: () => -offset }, // 左上
+    { top: () => -offset, left: () => resize.width / 2 - offset }, // 上中
+    { top: () => -offset, left: () => resize.width - offset }, // 右上
+    { top: () => resize.height / 2 - offset, left: () => resize.width - offset }, // 右中
+    { top: () => resize.height - offset, left: () => resize.width - offset }, // 右下
+    { top: () => resize.height - offset, left: () => resize.width / 2 - offset }, // 下中
+    { top: () => resize.height - offset, left: () => -offset }, // 左下
+    { top: () => resize.height / 2 - offset, left: () => -offset }, // 左中
   ]
 
   /**
@@ -162,9 +165,6 @@
       box-sizing: border-box;
       pointer-events: initial;
       background: #4182d9;
-      transform: scale(1);
-      left: -5px;
-      top: -5px;
     }
     .handle-0 {
       cursor: nw-resize;
