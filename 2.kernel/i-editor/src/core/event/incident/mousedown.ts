@@ -12,7 +12,7 @@ import { sideConfigFormUp } from '../../../core/module/popup'
 import { ICursorElement } from '../../../interface/IElementList'
 import { EditorZone } from '../../../dataset/enum/Editor'
 import { createApp, h, Component, VNode } from 'vue'
-import ImgResize from '../../../components/bar/ImgResize.vue'
+import ImgResize from '../../../components/ImgResize.vue'
 
 /**
  * 处理鼠标按下事件
@@ -119,38 +119,45 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
       })
     }
 
-    // 如果已经存在图片缩放组件，则先移除它
-    if (editor.getContainerParentNode().querySelector('#img-resize-container')) {
-      editor.getContainerParentNode().querySelector('#img-resize-container')!.remove()
+    // 获取光标相关数据
+    const cursorRecordData = editor.getCursorRecordData()
+
+    // 移除已存在的图片调整容器（避免重复）
+    const parentNode = editor.getContainerParentNode()
+    const existResizeContainer = parentNode.querySelector('#img-resize-container') as HTMLDivElement | null
+    if (existResizeContainer) {
+      existResizeContainer.remove()
     }
 
-    const cursorRecordData = editor.getCursorRecordData()
+    // 判断当前元素是否为图片（有 url）
     if (cursorRecordData.currentElement.url) {
-      let top = 0,
-        left = cursorRecordData.x
+      // 计算图片调整组件的定位
+      let top = 0
+      let left = cursorRecordData.x
 
-      if (cursorRecordData.currentElement.id == cursorRecordData.nxetEl.id) {
+      // 判断是否为同一元素，决定 top/left 的计算方式
+      if (cursorRecordData.currentElement.id === cursorRecordData.nxetEl.id) {
         top = cursorRecordData.y - cursorRecordData.h - cursorRecordData.dataSetCurrent.ascent
       } else {
         top = cursorRecordData.y + cursorRecordData.dataSetCurrent.ascent / 2
         left = left - cursorRecordData.currentElement.width
       }
 
-      // 创建 Vue 应用实例
+      // 创建 Vue 应用实例，传递图片及编辑器相关参数
       const app = createApp(ImgResize, {
         top: top,
         left: left,
         width: cursorRecordData.currentElement.width,
         height: cursorRecordData.currentElement.height,
         imgUrl: cursorRecordData.currentElement.url,
+        editor: editor,
       })
 
-      // 创建挂载容器
+      // 创建并挂载容器
       const div = document.createElement('div')
       div.style.display = 'inline-block'
       div.id = 'img-resize-container'
-      const container = editor.getContainerParentNode()
-      container.appendChild(div)
+      parentNode.appendChild(div)
       app.mount(div)
     }
   } else if (evt.button === 1) {

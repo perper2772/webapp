@@ -1,19 +1,13 @@
 <template>
   <div
-    class="resizer-selection"
-    :style="{
-      width: resize.width + 'px',
-      height: resize.height + 'px',
-      top: resize.top + 'px',
-      left: resize.left + 'px',
-    }"
+    class="resize-selection"
+    :style="{ width: resize.width + 'px', height: resize.height + 'px', top: resize.top + 'px', left: resize.left + 'px' }"
   >
-    <img :src="imgUrl" :style="{ width: resize.width + 'px', height: resize.height + 'px' }" />
+    <img :src="imgUrl" style="width: 100%; height: 100%" />
     <div
       v-for="(item, index) in handles"
       :key="index"
-      class="resizer"
-      :class="'handle-' + index"
+      :class="['resize', `handle-${index}`]"
       :style="handleStyle(item)"
       @pointerdown="makeResizable($event, index)"
     ></div>
@@ -21,7 +15,8 @@
 </template>
 
 <script setup lang="ts">
-  import { ref, reactive } from 'vue'
+  import { reactive } from 'vue'
+  import Editor from '../core/Editor'
 
   /**
    * 组件属性定义
@@ -33,6 +28,7 @@
       top: number // 选区顶部位置
       left: number // 选区左侧位置
       imgUrl: string // 图片地址
+      editor: Editor
     }>(),
     {
       width: 0,
@@ -54,7 +50,6 @@
 
   /**
    * 拖拽手柄的类型与位置
-   * direction: 0-同时改变宽高, 1-只改宽, 2-只改高
    */
   type Handle = {
     top: () => number
@@ -79,7 +74,7 @@
 
   /**
    * 拖拽改变宽高的核心方法
-   * @param e1 PointerEvent
+   * @param pointerE PointerEvent
    * @param handleIndex 手柄索引
    */
   const makeResizable = (pointerE: PointerEvent, handleIndex: number) => {
@@ -139,6 +134,7 @@
 
     // 监听鼠标移动事件
     function onPointerUp() {
+      console.log(props.editor)
       document.removeEventListener('pointermove', onPointerMove)
       document.removeEventListener('pointerup', onPointerUp)
     }
@@ -150,10 +146,10 @@
 </script>
 
 <style scoped lang="scss">
-  .resizer-selection {
+  .resize-selection {
     position: absolute;
     border: 1px solid #4182d9;
-    .resizer {
+    .resize {
       position: absolute;
       z-index: 9;
       width: 10px;
