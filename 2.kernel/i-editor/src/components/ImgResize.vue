@@ -56,8 +56,7 @@
     left: () => number
   }
 
-  //偏移
-  const offset: number = 5
+  const offset: number = 5 //偏移
 
   const handles: { top: () => number; left: () => number }[] = [
     { top: () => -offset, left: () => -offset }, // 左上
