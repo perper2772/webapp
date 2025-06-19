@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-16 17:31:26
+ * @LastEditTime: 2025-06-17 11:24:38
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -31,10 +31,10 @@ import { RightOperation } from './update/RightOperation'
 
 import { ConvertToCanvasData } from './convert/ConvertToCanvasData'
 import { CanvasEvent } from './event/CanvasEvent'
+import { KeyboardTabArrow } from './event/KeyboardTabArrow'
 import { Keydown } from './event/Keydown'
 import { initializePage } from '../dataset/enum/Editor'
 import { EditorZone } from '../dataset/enum/Editor'
-import { PxMmRate } from '../dataset/enum/ConvertRate'
 
 export default class Editor {
   private initialData: any
@@ -74,6 +74,7 @@ export default class Editor {
 
   private keydown: Keydown
   private canvasEvent: CanvasEvent
+  private keyboardTabArrow: KeyboardTabArrow
   private drawCoordX: number
   private pageUpdate: number
 
@@ -120,6 +121,7 @@ export default class Editor {
 
     this.canvasEvent = new CanvasEvent(this) // 初始化canvas画布事件
     this.keydown = new Keydown(this) // 初始化keydown按键监听事件
+    this.keyboardTabArrow = new KeyboardTabArrow(this) // 键盘tab 和方向键操作
     this.cursor = new Cursor(this, this.canvasEvent) // 光标位置以及事件
     this.deleteData = new DeleteData(this) // 删除的元素
     this.insertNewData = new InsertNewData(this) // 插入新的元素
@@ -330,6 +332,10 @@ export default class Editor {
   //编辑控件属性
   public getEditData(): EditData {
     return this.editData
+  }
+  //本次懒加载的页数
+  public getKeyboardTabArrow(): KeyboardTabArrow {
+    return this.keyboardTabArrow
   }
   // 绘制的参数
   public getDrawOption(): IDrawOption {
