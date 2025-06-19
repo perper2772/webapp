@@ -102,17 +102,17 @@
         case 0: // 左上
           resize.width = Math.max(0, startWidth - dx)
           resize.height = Math.max(0, startHeight - dy)
-          resize.left = startLeft + dx
-          resize.top = startTop + dy
+          resize.left = Math.min(startLeft + dx, startLeft + startWidth)
+          resize.top = Math.min(startTop + dy, startTop + startHeight)
           break
         case 1: // 上中
           resize.height = Math.max(0, startHeight - dy)
-          resize.top = startTop + dy
+          resize.top = Math.min(startTop + dy, startTop + startHeight)
           break
         case 2: // 右上
           resize.width = Math.max(0, startWidth + dx)
           resize.height = Math.max(0, startHeight - dy)
-          resize.top = startTop + dy
+          resize.top = Math.min(startTop + dy, startTop + startHeight)
           break
         case 3: // 右中
           resize.width = Math.max(0, startWidth + dx)
@@ -127,11 +127,11 @@
         case 6: // 左下
           resize.width = Math.max(0, startWidth - dx)
           resize.height = Math.max(0, startHeight + dy)
-          resize.left = startLeft + dx
+          resize.left = Math.min(startLeft + dx, startLeft + startWidth)
           break
         case 7: // 左中
           resize.width = Math.max(0, startWidth - dx)
-          resize.left = startLeft + dx
+          resize.left = Math.min(startLeft + dx, startLeft + startWidth)
           break
       }
     }
