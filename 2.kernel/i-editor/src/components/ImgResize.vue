@@ -138,7 +138,9 @@
 
     // 监听鼠标移动事件
     function onPointerUp() {
-      console.log(props.editor)
+      console.log(props.editor.getCursorRecordData().currentElement)
+      console.log(resize.width)
+      console.log(resize.height)
       document.removeEventListener('pointermove', onPointerMove)
       document.removeEventListener('pointerup', onPointerUp)
     }
