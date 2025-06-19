@@ -1,19 +1,13 @@
 <template>
   <div
-    class="resizer-selection"
-    :style="{
-      width: resize.width + 'px',
-      height: resize.height + 'px',
-      top: resize.top + 'px',
-      left: resize.left + 'px',
-    }"
+    class="resize-selection"
+    :style="{ width: resize.width + 'px', height: resize.height + 'px', top: resize.top + 'px', left: resize.left + 'px' }"
   >
-    <img :src="imgUrl" :style="{ width: resize.width + 'px', height: resize.height + 'px' }" />
+    <img :src="imgUrl" style="width: 100%; height: 100%" />
     <div
       v-for="(item, index) in handles"
       :key="index"
-      class="resizer"
-      :class="'handle-' + index"
+      :class="['resize', `handle-${index}`]"
       :style="handleStyle(item)"
       @pointerdown="makeResizable($event, index)"
     ></div>
@@ -21,7 +15,8 @@
 </template>
 
 <script setup lang="ts">
-  import { ref, reactive } from 'vue'
+  import { reactive } from 'vue'
+  import Editor from '../core/Editor'
 
   /**
    * 组件属性定义
@@ -33,6 +28,7 @@
       top: number // 选区顶部位置
       left: number // 选区左侧位置
       imgUrl: string // 图片地址
+      editor: Editor
     }>(),
     {
       width: 0,
@@ -54,22 +50,23 @@
 
   /**
    * 拖拽手柄的类型与位置
-   * direction: 0-同时改变宽高, 1-只改宽, 2-只改高
    */
   type Handle = {
     top: () => number
     left: () => number
   }
 
-  const handles: Handle[] = [
-    { top: () => -5, left: () => -5 }, // 左上
-    { top: () => -5, left: () => resize.width / 2 - 5 }, // 上中
-    { top: () => -5, left: () => resize.width - 5 }, // 右上
-    { top: () => resize.height / 2 - 5, left: () => resize.width - 5 }, // 右中
-    { top: () => resize.height - 5, left: () => resize.width - 5 }, // 右下
-    { top: () => resize.height - 5, left: () => resize.width / 2 - 5 }, // 下中
-    { top: () => resize.height - 5, left: () => -5 }, // 左下
-    { top: () => resize.height / 2 - 5, left: () => -5 }, // 左中
+  const offset: number = 5 //偏移
+
+  const handles: { top: () => number; left: () => number }[] = [
+    { top: () => -offset, left: () => -offset }, // 左上
+    { top: () => -offset, left: () => resize.width / 2 - offset }, // 上中
+    { top: () => -offset, left: () => resize.width - offset }, // 右上
+    { top: () => resize.height / 2 - offset, left: () => resize.width - offset }, // 右中
+    { top: () => resize.height - offset, left: () => resize.width - offset }, // 右下
+    { top: () => resize.height - offset, left: () => resize.width / 2 - offset }, // 下中
+    { top: () => resize.height - offset, left: () => -offset }, // 左下
+    { top: () => resize.height / 2 - offset, left: () => -offset }, // 左中
   ]
 
   /**
@@ -79,12 +76,14 @@
 
   /**
    * 拖拽改变宽高的核心方法
-   * @param e1 PointerEvent
+   * @param pointerE PointerEvent
    * @param handleIndex 手柄索引
    */
   const makeResizable = (pointerE: PointerEvent, handleIndex: number) => {
+    // 阻止默认行为和事件冒泡
     pointerE.preventDefault()
     pointerE.stopPropagation()
+    // 记录初始指针位置和元素尺寸/位置
     const startX = pointerE.clientX
     const startY = pointerE.clientY
     const startWidth = resize.width
@@ -103,17 +102,17 @@
         case 0: // 左上
           resize.width = Math.max(0, startWidth - dx)
           resize.height = Math.max(0, startHeight - dy)
-          resize.left = startLeft + dx
-          resize.top = startTop + dy
+          resize.left = Math.min(startLeft + dx, startLeft + startWidth)
+          resize.top = Math.min(startTop + dy, startTop + startHeight)
           break
         case 1: // 上中
           resize.height = Math.max(0, startHeight - dy)
-          resize.top = startTop + dy
+          resize.top = Math.min(startTop + dy, startTop + startHeight)
           break
         case 2: // 右上
           resize.width = Math.max(0, startWidth + dx)
           resize.height = Math.max(0, startHeight - dy)
-          resize.top = startTop + dy
+          resize.top = Math.min(startTop + dy, startTop + startHeight)
           break
         case 3: // 右中
           resize.width = Math.max(0, startWidth + dx)
@@ -128,17 +127,20 @@
         case 6: // 左下
           resize.width = Math.max(0, startWidth - dx)
           resize.height = Math.max(0, startHeight + dy)
-          resize.left = startLeft + dx
+          resize.left = Math.min(startLeft + dx, startLeft + startWidth)
           break
         case 7: // 左中
           resize.width = Math.max(0, startWidth - dx)
-          resize.left = startLeft + dx
+          resize.left = Math.min(startLeft + dx, startLeft + startWidth)
           break
       }
     }
 
     // 监听鼠标移动事件
     function onPointerUp() {
+      console.log(props.editor.getCursorRecordData().currentElement)
+      console.log(resize.width)
+      console.log(resize.height)
       document.removeEventListener('pointermove', onPointerMove)
       document.removeEventListener('pointerup', onPointerUp)
     }
@@ -150,10 +152,10 @@
 </script>
 
 <style scoped lang="scss">
-  .resizer-selection {
+  .resize-selection {
     position: absolute;
     border: 1px solid #4182d9;
-    .resizer {
+    .resize {
       position: absolute;
       z-index: 9;
       width: 10px;
@@ -164,9 +166,6 @@
       box-sizing: border-box;
       pointer-events: initial;
       background: #4182d9;
-      transform: scale(1);
-      left: -5px;
-      top: -5px;
     }
     .handle-0 {
       cursor: nw-resize;
