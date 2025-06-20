@@ -17,7 +17,7 @@
 <script setup lang="ts">
   import { reactive } from 'vue'
   import Editor from '../core/Editor'
-
+  import { IElement } from '../interface/IElementList'
   /**
    * 组件属性定义
    */
@@ -28,7 +28,7 @@
       top: number // 选区顶部位置
       left: number // 选区左侧位置
       imgUrl: string // 图片地址
-      editor: Editor
+      editor: Editor // 编辑器实例
     }>(),
     {
       width: 0,
@@ -51,14 +51,14 @@
   /**
    * 拖拽手柄的类型与位置
    */
-  type Handle = {
+  interface Handle {
     top: () => number
     left: () => number
   }
 
   const offset: number = 5 //偏移
 
-  const handles: { top: () => number; left: () => number }[] = [
+  const handles: Handle[] = [
     { top: () => -offset, left: () => -offset }, // 左上
     { top: () => -offset, left: () => resize.width / 2 - offset }, // 上中
     { top: () => -offset, left: () => resize.width - offset }, // 右上
@@ -92,7 +92,7 @@
     const startLeft = resize.left
 
     /**
-     * 处理不同手柄的拖拽逻辑
+     * 鼠标移动时根据手柄类型调整尺寸和位置
      */
     function onPointerMove(e: PointerEvent) {
       const dx = e.clientX - startX
@@ -136,11 +136,36 @@
       }
     }
 
-    // 监听鼠标移动事件
+    // 鼠标释放时处理尺寸限制和数据同步
     function onPointerUp() {
-      console.log(props.editor.getCursorRecordData().currentElement)
-      console.log(resize.width)
-      console.log(resize.height)
+      // 获取当前光标所在元素及相关属性
+      const { tableId, tableConfigAttr, currentElement, colIndex = 0 } = props.editor.getCursorRecordData(),
+        pageWidth: number = props.editor.getSize().getWidth(),
+        pageHeight: number = props.editor.getSize().getHeight()
+
+      // 计算最大允许宽度
+      let maxWidth = pageWidth
+      if (tableId) {
+        const { cols } = tableConfigAttr
+        maxWidth = Math.min(maxWidth, cols[colIndex])
+      }
+
+      // 限制宽度和高度
+      resize.width = Math.min(resize.width, maxWidth)
+      resize.height = Math.min(resize.height, pageHeight)
+
+      // 构造新的图片元素数据
+      const imgElementData: IElement = {
+        ...currentElement,
+        width: resize.width,
+        height: resize.height,
+        metrics: {
+          ...currentElement?.metrics,
+          width: resize.width,
+          height: resize.height,
+        },
+      }
+      console.log(imgElementData)
       document.removeEventListener('pointermove', onPointerMove)
       document.removeEventListener('pointerup', onPointerUp)
     }
