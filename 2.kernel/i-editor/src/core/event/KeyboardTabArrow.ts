@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-20 14:33:01
+ * @LastEditTime: 2025-06-20 15:21:09
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\event\KeyboardTabArrow.ts
  * @Description: Tab 和 方向 键操作处理
  */
@@ -296,10 +296,12 @@ export class KeyboardTabArrow {
               nxetEl,
             }
           } else {
+            let el: IElement = findRowElementList[0],
+              elIndex: number = elementArr?.elementList?.findIndex((item: IElement) => item?.id === el?.id)
             cursorRecordData = {
               ...cursorRecordData,
-              prevEl,
-              nxetEl: findRowElementList,
+              prevEl: elementArr?.elementList[elIndex - 1],
+              nxetEl: el,
             }
           }
         }
