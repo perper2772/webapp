@@ -140,7 +140,7 @@
     function onPointerUp() {
       // 获取当前光标所在元素及相关属性
       const { tableId, tableConfigAttr, currentElement, colIndex = 0 } = props.editor.getCursorRecordData(),
-        pageWidth: number = props.editor.getSize().getWidth(),
+        pageWidth: number = props.editor.getSize().getInnerWidth(),
         pageHeight: number = props.editor.getSize().getHeight()
 
       // 计算最大允许宽度
