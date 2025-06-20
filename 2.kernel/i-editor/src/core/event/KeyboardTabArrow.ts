@@ -1,0 +1,246 @@
+/*
+ * @Author: actor
+ * @Date: 2024-12-16 16:25:38
+ * @email: 395593455@qq.com
+ * @LastEditors: actor
+ * @LastEditTime: 2025-06-19 18:26:07
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\event\KeyboardTabArrow.ts
+ * @Description: Tab 和 方向 键操作处理
+ */
+import { EditorMode } from '../../dataset/enum/Editor'
+import { ElementType } from '../../dataset/enum/ElementType'
+import { EventType } from '../../dataset/enum/EventType'
+import { ICursorRecordData } from '../../interface/IEditor'
+import { IElementList, IElement } from '../../interface/IElementList'
+import Editor from '../Editor'
+// 按键监听
+export class KeyboardTabArrow {
+  private editor: Editor
+  constructor(editor: Editor) {
+    this.editor = editor
+  }
+
+  public render(eventType: any) {
+    let cursorRecordData: ICursorRecordData = JSON.parse(JSON.stringify(this.editor.getCursorRecordData())),
+      zone: string = this.editor.getEditorZone(),
+      elementList: IElementList = this.editor.getElementList(),
+      curZoneElement: any = elementList[zone],
+      mode: string = this.editor.getEditorOption().mode!
+
+    // 只有编辑器模式和表单模式下才触发
+    if (!!mode && (mode === EditorMode.EDIT || mode === EditorMode.DESIGN || mode === EditorMode.FORM)) {
+      let currentRowElementIndex: number = cursorRecordData.currentRowElementIndex!,
+        currentRowIndex: number = cursorRecordData.currentRowIndex!
+
+      // 当前行的索引存不存在， 如果不存在，则需要计算找到
+      if (currentRowElementIndex === undefined) {
+        let curElementArr: any = JSON.parse(JSON.stringify(curZoneElement))
+
+        //如果是表格，需要找到当前表格处在哪一行
+        if (!!cursorRecordData.tableId) {
+          let curTableElement: any = null
+          for (let j: number = 0; j < curZoneElement.rowList.length; j++) {
+            let item: IElement = curZoneElement.rowList[j].elementList[0]
+            if (!!item.id && item.id == cursorRecordData.tableId) {
+              curTableElement = item
+              currentRowIndex = j
+            }
+          }
+          curElementArr = JSON.parse(
+            JSON.stringify(curTableElement.trArr[cursorRecordData.rowIndex!][cursorRecordData.colIndex!])
+          )
+        }
+
+        // 查找当前元素所处在行的索引
+        for (let r: number = 0; r < curElementArr.rowList.length; r++) {
+          let rowelementList: IElementList = curElementArr.rowList[r].elementList
+          for (let i: number = 0; i < rowelementList.length; i++) {
+            if (!!cursorRecordData.currentElement && rowelementList[i].id === cursorRecordData.currentElement.id) {
+              currentRowElementIndex = r
+              if (!cursorRecordData.tableId) currentRowIndex = r
+            }
+          }
+        }
+
+        // 保存当前行的索引(当前元素所处的行数索引， )
+        cursorRecordData.currentRowElementIndex = currentRowElementIndex
+        cursorRecordData.currentRowIndex = currentRowIndex
+      }
+    }
+
+    // 操作不同tab，和方向键键盘不同的处理
+    switch (eventType) {
+      case EventType.ARROW_UP:
+      case EventType.ARROW_DOWN:
+        this.eventArrowUpOrDown({ cursorRecordData, mode, eventType })
+        break
+    }
+  }
+
+  // 查找当前控件元素的前一个控件或者后一个控件
+  public findControlElement(payload: any) {
+    let { cursorRecordData } = payload
+  }
+
+  // 查找当前需要找的行元素
+  public findRowList(payload: any): any {
+    let { cursorRecordData, elementArr, cloneElementArr, diffNum } = payload,
+      { tableId, currentElement, rowIndex, colIndex, currentRowIndex } = cursorRecordData,
+      needfindRowList: any = {}
+
+    // 循环行
+    rowLoop: for (let j: number = 0; j < elementArr?.rowList?.length; j++) {
+      const elementList: IElement[] = elementArr.rowList[j]?.elementList
+      if (!elementList) continue
+
+      // 循环元素
+      for (const item of elementList) {
+        if (!item) continue
+
+        // 处理表格元素
+        if (item.type === ElementType.TABLE && item.id === tableId) {
+          for (const tr of item.trArr) {
+            for (const td of tr) {
+              const result: any = this.findRowList({ ...payload, elementArr: td })
+              if (result.found) {
+                needfindRowList = result.needfindRowList
+                break rowLoop // 终止所有循环
+              }
+            }
+          }
+          continue
+        }
+
+        // 处理元素
+        if ((!item.type || item.type !== ElementType.TABLE) && item.id === currentElement.id) {
+          const isFirstRow: boolean = j === 0 && diffNum < 0 && tableId,
+            isLastRow: boolean = j === elementArr?.rowList?.length - 1 && diffNum > 0 && tableId
+
+          if (isFirstRow) {
+            // 向上查找(diffNum<0) ： j == 0,
+            //      1、并且表格的id存在， 则表示满足当前条件的时td中的第一行，此时需要找上一个td中的最后一行， 如果表格的rowIndex也是0， 则需要找当前整个表格上一行的数据,
+            //      2、如果表格的id不存在，表示已经是第一行了
+            if (rowIndex > 0) {
+              const tableElement: any = cloneElementArr?.elementList?.find((item: IElement) => item?.id === tableId),
+                prevRow: any = tableElement?.trArr?.[rowIndex - 1]?.[colIndex]
+              needfindRowList = prevRow?.rowList?.slice(-1)[0]
+            } else {
+              needfindRowList =
+                rowIndex == 0 && currentRowIndex > 0 ? cloneElementArr.rowList?.[currentRowIndex - 1] : elementArr.rowList[j]
+            }
+          } else if (isLastRow) {
+            // 向下查找(diffNum>0) ： j+1 == elementArr?.rowList.length
+            //       1、表格的id存在， 则表示满足当前条件的时td中的最后一行，此时需要找下一个td中的第一行， 如果表格的rowIndex是表格行的总数， 则需要找当前整个表格下一行的数据,
+            //       2、如果表格的id不存在，表示已经是最后一行了
+            const tableElement: any = cloneElementArr?.elementList?.find((item: IElement) => item?.id === tableId),
+              trArr: any = tableElement?.trArr
+            if (rowIndex < trArr?.length - 1) {
+              const nextRow: any = tableElement?.trArr?.[rowIndex + 1]?.[colIndex]
+              needfindRowList = nextRow?.rowList?.[0]
+            } else {
+              needfindRowList =
+                rowIndex == trArr?.length - 1 && currentRowIndex < cloneElementArr.rowList?.length - 1
+                  ? cloneElementArr.rowList?.[currentRowIndex + 1]
+                  : elementArr.rowList[j]
+            }
+          } else {
+            // 默认情况处理
+            needfindRowList = elementArr.rowList[j + diffNum]
+          }
+
+          return { found: true, needfindRowList } // 立即返回结果
+        }
+      }
+    }
+
+    return { found: false, needfindRowList }
+  }
+
+  // 向上键盘触发
+  public eventArrowUpOrDown(payload: any) {
+    let { cursorRecordData, mode, eventType } = payload,
+      curElmentIndex: number = 0,
+      curRowElementList: IElement[] = cursorRecordData.dataSetCurrent.elementList,
+      currentElement: IElement = cursorRecordData.currentElement,
+      isCurrentElementcontrol: boolean = !!currentElement.controlId! || !!currentElement.controlType!,
+      zone: string = this.editor.getEditorZone(),
+      elementList: IElementList = this.editor.getElementList(),
+      elementArr: any = elementList[zone]
+
+    if (!!isCurrentElementcontrol && mode === EditorMode.FORM) {
+      this.findControlElement({ cursorRecordData })
+    } else if (mode === EditorMode.EDIT || mode === EditorMode.DESIGN) {
+      // 查找需要的行元素(向上则是向上找上一行，向下则是向下找下一行)
+      let diffNum: number = eventType == EventType.ARROW_UP ? -1 : 1,
+        findRowList: any = this.findRowList({
+          cursorRecordData,
+          elementArr,
+          cloneElementArr: JSON.parse(JSON.stringify(elementArr)),
+          diffNum,
+        })?.needfindRowList,
+        findRowElementList: any = findRowList?.elementList,
+        len: number = findRowElementList?.length,
+        prevEl: IElement = {},
+        nxetEl: IElement = {}
+
+      //查找当前元素在当前行的位置
+      curElmentIndex = curRowElementList.findIndex((item: IElement) => item?.id === currentElement?.id)
+      curElmentIndex = curElmentIndex >= 0 ? curElmentIndex : 0
+
+      if (len) {
+        if (len > 1) {
+          ;(prevEl = findRowElementList[curElmentIndex]), (nxetEl = findRowElementList[curElmentIndex + 1])
+          if (!prevEl || !nxetEl) {
+            prevEl = findRowElementList[len - 2]
+            nxetEl = findRowElementList[len - 1]
+          }
+          cursorRecordData = {
+            ...cursorRecordData,
+            prevEl,
+            nxetEl,
+            currentElement: prevEl,
+            // dataSetCurrent: findRowList,
+          }
+        } else {
+          // 如果当前元素只有一个，并且是表格， 根据鼠标x的位置，找到在第几列
+          if (findRowElementList[0]?.type === ElementType.TABLE) {
+            let table: any = findRowElementList[0],
+              cols: number[] = table.cols,
+              marginLeft: number = this.editor.getSize().getScaleEditorOption()?.currentPaper?.margin?.marginLeft!,
+              x: number = cursorRecordData.x - marginLeft,
+              colIndex: number = 0,
+              offsetX: number = 0,
+              trArr: any = table.trArr
+
+            for (let c: number = 0; c < cols?.length; c++) {
+              offsetX += cols[c]
+              if (offsetX > x || c == cols?.length - 1) {
+                colIndex = c
+                break
+              }
+            }
+            console.log(454545, colIndex)
+            let elementList: IElement[] = trArr[diffNum < 0 ? trArr?.length - 1 : 0][colIndex].elementList
+            prevEl = diffNum < 0 ? elementList[elementList?.length - 2] : {}
+            nxetEl = elementList[diffNum < 0 ? elementList?.length - 1 : 0]
+            cursorRecordData = {
+              ...cursorRecordData,
+              prevEl,
+              nxetEl,
+              currentElement: nxetEl,
+            }
+          }
+        }
+
+        // 如果当前元素只有一个，如：分割线，图片等
+
+        this.editor.setCursorRecordData(cursorRecordData)
+        this.editor.getCursor().getCursorPosition({ evtType: eventType })
+      }
+
+      console.log(2222, findRowElementList)
+      // this.editor.setCursorRecordData(newCursorRecordData)
+      // this.editor.getCursor().getCursorPosition({evtType: eventType})
+    }
+  }
+}

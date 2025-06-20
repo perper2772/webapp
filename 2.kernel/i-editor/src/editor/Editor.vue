@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-14 17:14:31
+ * @LastEditTime: 2025-06-19 18:19:03
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -80,6 +80,7 @@
   import { popUp, dropDownBoxs, sideConfigForm } from '../dataset/constant/PopupData'
   // import { IEditorConfig } from '../interface/IEditor'
   import { IconClass } from '../dataset/enum/IconClass'
+  import { EditorMode } from '../dataset/enum/Editor'
   import { getInterfaceData } from '../utils/callingInterface'
   import EditorInstance from './Index'
 
@@ -93,9 +94,9 @@
    * 父组件值
    */
   const props = defineProps({
-    model: {
+    mode: {
       type: String,
-      default: '',
+      default: EditorMode.EDIT,
     },
     // tmplData 父组件转成字符串的形式传入进来
     tmplData: {
@@ -137,7 +138,7 @@
       nextTick(() => {
         let container: HTMLElement = refCanvasContainer.value!
         // EditorInstance(container, tmplData.value)
-        inst.value = EditorInstance(container, tmplData.value)
+        inst.value = EditorInstance({ container, tmplData: tmplData.value, mode: props.mode })
 
         // 获取编辑器的数据
         // setTimeout(() => {

@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-06 10:53:45
+ * @LastEditTime: 2025-06-17 16:00:15
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -330,8 +330,8 @@ const instTmplDataFn = (tmplData: any) => {
   }
 }
 
-export default function EditorInstance(container?: HTMLElement, tmplData?: any) {
-  console.log('----------文书数据', tmplData)
+export default function EditorInstance(payload?: any) {
+  console.log('----------文书数据', payload)
   /**
    * @param container  编辑器创建的节点
    * @param tmplData   编辑绘制的数据
@@ -348,9 +348,11 @@ export default function EditorInstance(container?: HTMLElement, tmplData?: any) 
   let initialData: any | null = null,
     instData: any | null = null
 
-  if (!!container) {
+  if (!!payload && !!payload.container) {
+    let { container, tmplData, mode } = payload
     let isMultTmpl = typeof tmplData === 'object' && Array.isArray(tmplData)
     let data: any = setJsonToElment(isMultTmpl ? tmplData : [tmplData])
+
     if (isMultTmpl) {
       initialData = []
       for (let itemTmplData of data) {
@@ -368,6 +370,7 @@ export default function EditorInstance(container?: HTMLElement, tmplData?: any) 
         // 在数据中增加一个文书与文书之间的分界标识，tempIndex代表是第几份文书
         initialData[i].elementList.body.elementList.unshift({ tempIndex: i })
         bodyElementList = [...bodyElementList, ...initialData[i].elementList.body.elementList]
+        initialData[i].editorOption.mode = mode
       }
       instData = {
         elementList: {
@@ -381,6 +384,7 @@ export default function EditorInstance(container?: HTMLElement, tmplData?: any) 
       }
     } else {
       // 单文书
+      initialData.editorOption.mode = mode
       instData = initialData
     }
 

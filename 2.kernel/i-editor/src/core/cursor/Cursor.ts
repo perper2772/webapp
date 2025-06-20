@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-06 14:40:06
+ * @LastEditTime: 2025-06-18 17:30:07
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -91,6 +91,7 @@ export class Cursor {
    * @param evtType 通过什么事件类型来定位光标位置的， 不传就默认鼠标移动事件，不会精准定位到某个元素
    */
   public getCursorPosition(payload: any) {
+    console.log(44444444, payload)
     // 初始化数据
     let { x = 0, y = 0, evtType } = payload,
       zone: string = this.editor.getEditorZone(),
@@ -192,7 +193,9 @@ export class Cursor {
         evtType == EventType.INSERT_ELMENT ||
         evtType == EventType.DELETE ||
         evtType == EventType.BACK_SPACE ||
-        evtType == EventType.ENTER
+        evtType == EventType.ENTER ||
+        evtType == EventType.ARROW_UP ||
+        evtType == EventType.ARROW_DOWN
       ) {
         let cursorRecordData: ICursorRecordData = this.editor.getCursorRecordData(),
           curRowListData: any = this.findRowList({ rowList, cursorRecordData })
@@ -232,7 +235,12 @@ export class Cursor {
         }
 
         curlocElData = curRowListData.curlocElData
-        cursorData = cursorRecordData
+        cursorData = {
+          ...cursorRecordData,
+          dataSetCurrent: curRowListData?.curRow,
+          // currentElement: !!cursorRecordData.prevEl ? cursorRecordData.prevEl : cursorRecordData.nxetEl
+          currentElement: cursorRecordData.prevEl,
+        }
         cursorPosStartX += curRowListData.offsetX + initialX
 
         if (!!dataSetCurrent && !!dataSetCurrent.elementList && dataSetCurrent.elementList.length > 0) {
@@ -285,7 +293,7 @@ export class Cursor {
       // 存放鼠标的数据
       console.log('光标的位置：', cursorData)
 
-      this.editor.setCursorRecordData(cursorData) //
+      this.editor.setCursorRecordData(cursorData)
       // 存放当前触发的页数
       this.editor.setPageNo(pageNumber)
       // }
@@ -367,8 +375,8 @@ export class Cursor {
               break
             } else if (
               Object.keys(cursorRecordData).length > 0 &&
-              !!cursorRecordData.nxetEl.id &&
-              cursorRecordData.nxetEl.id == rowData[i].id
+              !!cursorRecordData.nxetEl?.id &&
+              cursorRecordData.nxetEl?.id == rowData[i].id
             ) {
               // 鼠标后元素id存在的情况
               curRow = rowList[r]
@@ -534,7 +542,7 @@ export class Cursor {
           cursorElement.inComponent = true
           cursorElement.inheritedStyle = payload.prevEl!
         }
-      } else if (payload.prevEl!.value == WRAP && payload.nxetEl!.value != WRAP) {
+      } else if (payload.prevEl?.value == WRAP && payload.nxetEl?.value != WRAP) {
         // 换行符，继承后一个元素
         if (payload.nxetEl && payload.nxetEl!.id) {
           let nxetElIndex = elementArr.findIndex((item: any) => item.id === payload.nxetEl!.id)
