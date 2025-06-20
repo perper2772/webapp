@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-20 15:21:09
+ * @LastEditTime: 2025-06-20 17:56:41
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\event\KeyboardTabArrow.ts
  * @Description: Tab 和 方向 键操作处理
  */
@@ -85,6 +85,9 @@ export class KeyboardTabArrow {
   public findElement(payload: any) {
     let { cursorRecordData, elementArr, diffNum } = payload,
       { tableId, currentElement, rowIndex, colIndex, currentRowIndex, nxetEl } = cursorRecordData,
+      zone: string = this.editor.getEditorZone(),
+      elementList: IElementList = this.editor.getElementList(),
+      elementListArr: any = elementList[zone],
       pointEl: IElement = nxetEl,
       pointElObj: any = {}
 
@@ -112,6 +115,84 @@ export class KeyboardTabArrow {
           pointElObj = {
             prevEl: diffNum < 0 ? elementArr?.elementList[j - 2] : item,
             nxetEl: diffNum < 0 ? elementArr?.elementList[j - 1] : elementArr?.elementList[j + 1],
+          }
+
+          // 是不是表格里面的元素
+          if (!!tableId && !pointElObj.nxetEl && !pointEl?.prevEl) {
+            // rowIndex, colIndex,
+            // 查找当前的表格元素
+            let tableElement: any = {},
+              tableElementIndex: number = 0
+            for (let i: number = 0; i < elementListArr?.elementList?.length; i++) {
+              let item: IElement = elementListArr?.elementList?.[i]
+              if (item?.id === tableId) {
+                tableElement = item
+                tableElementIndex = i
+              }
+            }
+
+            // 表格的总行数和总列数
+            let rowNumber: number = tableElement?.trArr?.length - 1,
+              colNumber: number = tableElement?.cols?.length - 1
+
+            // 向前⬅
+            if (diffNum < 0) {
+              if (rowIndex == 0 && colIndex == 0) {
+                pointElObj = {
+                  prevEl: elementListArr?.elementList?.[tableElementIndex - 2],
+                  nxetEl: elementListArr?.elementList?.[tableElementIndex - 1],
+                }
+              } else {
+                // 区分在不在每一行的第一个单元格， 如果在就要找上一行最后一个单元格的元素
+                let elementListArr: IElement[] =
+                  rowIndex > 0 && colIndex === 0
+                    ? tableElement?.trArr?.[rowIndex - 1]?.[colNumber]?.elementList
+                    : tableElement?.trArr?.[rowIndex]?.[colIndex - 1]?.elementList
+
+                pointElObj = {
+                  prevEl: elementListArr?.[elementListArr?.length - 2],
+                  nxetEl: elementListArr?.[elementListArr?.length - 1],
+                }
+              }
+            } else {
+              // 向后➡
+              if (rowIndex == rowNumber && colIndex == colNumber) {
+                pointElObj = {
+                  prevEl: elementListArr?.elementList?.[tableElementIndex],
+                  nxetEl: elementListArr?.elementList?.[tableElementIndex + 1],
+                }
+              } else {
+                // 区分在不在每一行的最后一个单元格， 如果在就要找下一行第一个单元格的元素
+                let elementListArr: IElement[] =
+                  colIndex === colNumber
+                    ? tableElement?.trArr?.[rowIndex + 1]?.[0]?.elementList
+                    : tableElement?.trArr?.[rowIndex]?.[colIndex + 1]?.elementList
+                pointElObj = {
+                  prevEl: {},
+                  nxetEl: elementListArr?.[0],
+                }
+              }
+            }
+          } else if (pointElObj?.prevEl?.type === ElementType.TABLE || pointElObj?.nxetEl?.type === ElementType.TABLE) {
+            // 判断当前存的元素是不是有表格
+            let tableElement: IElement = pointElObj?.nxetEl?.type === ElementType.TABLE ? pointElObj?.nxetEl : pointElObj?.prevEl
+
+            // 向前⬅
+            if (diffNum < 0) {
+              let tdArr: IElement[] = tableElement?.trArr?.[tableElement?.trArr?.length - 1],
+                elementList: IElement[] = tdArr?.[tdArr.length - 1]?.elementList
+              pointElObj = {
+                prevEl: elementList?.[elementList?.length - 2],
+                nxetEl: elementList?.[elementList?.length - 1],
+              }
+            } else {
+              // 向后➡
+              let elementList: IElement[] = tableElement?.trArr?.[0][0]?.elementList
+              pointElObj = {
+                prevEl: {},
+                nxetEl: elementList?.[0],
+              }
+            }
           }
           return { found: true, pointElObj } // 立即返回结果
         }
@@ -207,7 +288,12 @@ export class KeyboardTabArrow {
       diffNum: number = eventType == EventType.ARROW_LEFT ? -1 : 1
 
     console.log(123321, this.findElement({ cursorRecordData, elementArr, diffNum }))
-    let pointElObj: any = this.findElement({ cursorRecordData, elementArr, diffNum }).pointElObj
+    let pointElObj: any = this.findElement({
+      cursorRecordData,
+      elementArr,
+      diffNum,
+      cloneElementArr: JSON.parse(JSON.stringify(elementArr)),
+    }).pointElObj
 
     cursorRecordData = {
       ...cursorRecordData,
