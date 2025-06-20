@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-18 17:30:07
+ * @LastEditTime: 2025-06-20 14:28:29
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -195,7 +195,9 @@ export class Cursor {
         evtType == EventType.BACK_SPACE ||
         evtType == EventType.ENTER ||
         evtType == EventType.ARROW_UP ||
-        evtType == EventType.ARROW_DOWN
+        evtType == EventType.ARROW_DOWN ||
+        evtType == EventType.ARROW_LEFT ||
+        evtType == EventType.ARROW_RIGHT
       ) {
         let cursorRecordData: ICursorRecordData = this.editor.getCursorRecordData(),
           curRowListData: any = this.findRowList({ rowList, cursorRecordData })
