@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-20 17:56:41
+ * @LastEditTime: 2025-06-23 18:16:14
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\event\KeyboardTabArrow.ts
  * @Description: Tab 和 方向 键操作处理
  */
@@ -205,7 +205,7 @@ export class KeyboardTabArrow {
   // 查找当前需要找的行元素
   public findRowList(payload: any): any {
     let { cursorRecordData, elementArr, cloneElementArr, diffNum } = payload,
-      { tableId, currentElement, rowIndex, colIndex, currentRowIndex } = cursorRecordData,
+      { tableId, currentElement, rowIndex, colIndex, nxetEl, prevEl, currentRowIndex, dataSetCurrent } = cursorRecordData,
       curRow: any = {}
 
     // 循环行
@@ -231,8 +231,10 @@ export class KeyboardTabArrow {
           continue
         }
 
+        // 哪一个座位当前的元素来比较
+        let curDataEl: IElement = dataSetCurrent?.elementList?.length == 1 ? nxetEl : prevEl
         // 处理元素
-        if ((!item.type || item.type !== ElementType.TABLE) && item.id === currentElement.id) {
+        if ((!item.type || item.type !== ElementType.TABLE) && item.id === curDataEl.id) {
           const isFirstRow: boolean = j === 0 && diffNum < 0 && tableId,
             isLastRow: boolean = j === elementArr?.rowList?.length - 1 && diffNum > 0 && tableId
 
@@ -337,6 +339,8 @@ export class KeyboardTabArrow {
         prevEl: IElement = {},
         nxetEl: IElement = {}
 
+      console.log(1111111111111, findRowList)
+
       //查找当前元素在当前行的位置
       curElmentIndex = curRowElementList.findIndex((item: IElement) => item?.id === currentElement?.id)
       curElmentIndex = curElmentIndex >= 0 ? curElmentIndex : 0
@@ -362,10 +366,12 @@ export class KeyboardTabArrow {
               cols: number[] = table.cols,
               marginLeft: number = this.editor.getSize().getScaleEditorOption()?.currentPaper?.margin?.marginLeft!,
               x: number = cursorRecordData.x - marginLeft,
-              colIndex: number = 0,
               offsetX: number = 0,
-              trArr: any = table.trArr
+              trArr: any = table.trArr,
+              colIndex: number = 0,
+              rowIndex: number = diffNum < 0 ? trArr?.length - 1 : 0
 
+            // 找到在第几列
             for (let c: number = 0; c < cols?.length; c++) {
               offsetX += cols[c]
               if (offsetX > x || c == cols?.length - 1) {
@@ -373,13 +379,17 @@ export class KeyboardTabArrow {
                 break
               }
             }
-            let elementList: IElement[] = trArr[diffNum < 0 ? trArr?.length - 1 : 0][colIndex].elementList
+
+            let elementList: IElement[] = trArr[rowIndex][colIndex].elementList
             prevEl = diffNum < 0 ? elementList[elementList?.length - 2] : {}
             nxetEl = elementList[diffNum < 0 ? elementList?.length - 1 : 0]
             cursorRecordData = {
               ...cursorRecordData,
               prevEl,
               nxetEl,
+              tableId: table.id,
+              colIndex,
+              rowIndex,
             }
           } else {
             let el: IElement = findRowElementList[0],
@@ -391,6 +401,8 @@ export class KeyboardTabArrow {
             }
           }
         }
+
+        console.log(33333333, JSON.parse(JSON.stringify(cursorRecordData)))
 
         // 设置鼠标当前信息以及计算鼠标位置
         this.editor.setCursorRecordData(cursorRecordData)
