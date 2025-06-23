@@ -77,7 +77,7 @@
       <!-- 表格 表头配置 -->
       <template v-if="props.sideConfig.data.type == ElementType.TABLE">
         <el-form-item label="数据起始行">
-          <el-input-number v-model="props.sideConfig.data.tableStartLoadingRowIndex" :min="0" style="width: 100px" />
+          <el-input-number v-model="props.sideConfig.data.tableStartLoadingRowIndex" :min="1" style="width: 100px" />
         </el-form-item>
         <el-form-item label="插入表格">
           <el-switch v-model="props.sideConfig.data.insert" />
