@@ -321,7 +321,7 @@
   const MscUserInfo = () => {
     let url = APP_GLOBAL.CONFIG.MsC_URL + '/orgEmployee/getOrgEmployeeByParam'
     let params = {
-      emplCode: state.LOGON['userLoginName'],
+      emplCode: state.LOGON['EMP.EMPCODE'],
       orgCode: state.LOGON['DEP.CODE'],
     }
     _this.$http
