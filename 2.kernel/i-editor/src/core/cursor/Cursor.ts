@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-20 14:28:29
+ * @LastEditTime: 2025-06-23 14:15:32
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -202,6 +202,8 @@ export class Cursor {
         let cursorRecordData: ICursorRecordData = this.editor.getCursorRecordData(),
           curRowListData: any = this.findRowList({ rowList, cursorRecordData })
 
+        console.log(22222, curRowListData, cursorRecordData)
+
         if (curRowListData?.curRow?.elementList?.length == 1) {
           curLoc.h = curRowListData.curRow.elementList[0].metrics?.height! + curRowListData.curRow.elementList[0].metrics?.ascent!
         } else if (cursorRecordData.prevEl) {
@@ -319,72 +321,78 @@ export class Cursor {
 
   /**
    * 通过指定的光标的元素找到当前所在的行
+   *  @param rowList 行元素列表
+   *  @param cursorRecordData 所有鼠标位置相关的数据信息
+   *  @param curRow 鼠标所在当前行的元素
+   *  @param curlocElData 当前鼠标前后的元素
+   *  @param offsetX 距离左边的偏移值（主要是在表格内）
    */
   public findRowList(payload: any): any {
-    let { rowList, cursorRecordData } = payload,
-      curRow: IRowList = {},
-      curlocElData: any = {},
-      offsetX: number = 0
+    let { rowList, cursorRecordData, curRow = {}, curlocElData = {}, offsetX = 0 } = payload
 
-    for (let r: number = 0; r < rowList.length; r++) {
-      if (!!Object.keys(curRow).length || !!Object.keys(curlocElData).length) {
-        break
-      }
-
+    curDataLoop: for (let r: number = 0; r < rowList.length; r++) {
+      // 查找指定的行以及鼠标前后的元素
       let rowData: IElement[] = rowList[r].elementList
-      if (!!rowData && !!rowData.length) {
-        for (let i: number = 0; i < rowData.length; i++) {
-          if (!rowData[i].id) {
-            continue
-          }
+      if (!rowData) continue
 
-          // 判断是不是在表格内触发的
-          if (!!cursorRecordData.tableId && !!rowData[i].id && cursorRecordData.tableId === rowData[i].id) {
-            for (let colI: number = 0; colI < cursorRecordData.colIndex; colI++) {
-              offsetX += rowData[i].cols[colI]
-            }
-            let curRowListData: any = this.findRowList({
-              rowList: rowData[i].trArr[Number(cursorRecordData.rowIndex)][Number(cursorRecordData.colIndex)].rowList,
-              cursorRecordData,
-            })
-            curRow = curRowListData.curRow
-            curlocElData = curRowListData.curlocElData
-          } else {
-            if (
-              Object.keys(cursorRecordData).length > 0 &&
-              !!cursorRecordData!.prevEl!.id &&
-              cursorRecordData!.prevEl!.id == rowData[i].id
-            ) {
-              // 鼠标前元素id存在的情况
-              curlocElData.prevEl = rowData[i]
-              if (rowData[i].value === WRAP || rowData.length - 1 == i) {
-                curRow = !!rowList[r + 1] ? rowList[r + 1] : rowList[r]
-                if (
-                  !!curRow &&
-                  !!curRow.elementList &&
-                  curRow.elementList.length > 0 &&
-                  !!rowList[r + 1] &&
-                  !curRow.elementList[0].hasOwnProperty('tempIndex')
-                ) {
-                  curlocElData.nxetEl = curRow.elementList![0]
-                } else {
-                  curlocElData.nxetEl = {}
-                }
-              } else {
-                curRow = rowList[r]
-                curlocElData.nxetEl = rowData[i + 1]
+      for (let i: number = 0; i < rowData.length; i++) {
+        if (!rowData[i].id) continue
+
+        // 判断是不是在表格内触发的
+        if (rowData[i]?.type == ElementType.TABLE) {
+          for (const tr of rowData[i].trArr) {
+            for (let tdI: number = 0; tdI < tr.length; tdI++) {
+              let offsetXNum: number = 0
+              for (let x: number = 0; x < tdI; x++) offsetXNum += rowData[i]?.cols[x]
+
+              let td: any = tr[tdI],
+                result: any = this.findRowList({ ...payload, rowList: td?.rowList, offsetX: offsetXNum })
+              if (result.found) {
+                curRow = result.curRow
+                curlocElData = result.curlocElData
+                offsetX = result.offsetX
+                break curDataLoop // 终止所有循环
               }
-              break
-            } else if (
-              Object.keys(cursorRecordData).length > 0 &&
-              !!cursorRecordData.nxetEl?.id &&
-              cursorRecordData.nxetEl?.id == rowData[i].id
-            ) {
-              // 鼠标后元素id存在的情况
+            }
+          }
+          continue
+        } else {
+          if (Object.keys(cursorRecordData).length > 0 && cursorRecordData?.prevEl?.id == rowData[i]?.id) {
+            // 鼠标前元素id存在的情况
+            curlocElData.prevEl = rowData[i]
+            if (rowData[i].value === WRAP || rowData.length - 1 == i) {
+              curRow = !!rowList[r + 1] ? rowList[r + 1] : rowList[r]
+              if (
+                !!curRow &&
+                !!curRow.elementList &&
+                curRow.elementList.length > 0 &&
+                !!rowList[r + 1] &&
+                !curRow.elementList[0].hasOwnProperty('tempIndex')
+              ) {
+                curlocElData.nxetEl = curRow.elementList![0]
+              } else {
+                curlocElData.nxetEl = {}
+              }
+            } else {
               curRow = rowList[r]
-              curlocElData.prevEl = {}
-              curlocElData.nxetEl = rowData[i]
-              break
+              curlocElData.nxetEl = rowData[i + 1]
+            }
+            return {
+              found: true,
+              curRow,
+              curlocElData,
+              offsetX,
+            }
+          } else if (Object.keys(cursorRecordData).length > 0 && cursorRecordData?.nxetEl?.id == rowData[i]?.id) {
+            // 鼠标后元素id存在的情况
+            curRow = rowList[r]
+            curlocElData.prevEl = {}
+            curlocElData.nxetEl = rowData[i]
+            return {
+              found: true,
+              curRow,
+              curlocElData,
+              offsetX,
             }
           }
         }
@@ -392,6 +400,7 @@ export class Cursor {
     }
 
     return {
+      found: false,
       curRow,
       curlocElData,
       offsetX,
