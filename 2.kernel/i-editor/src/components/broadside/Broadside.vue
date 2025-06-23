@@ -109,7 +109,7 @@
       <template v-if="isSmallControlType">
         <p class="dotted_line" v-if="props.sideConfig.data.eventAttr != undefined"></p>
         <el-form-item label="事件属性" v-if="props.sideConfig.data.eventAttr != undefined">
-          <el-select v-model="props.sideConfig.data.eventAttr">
+          <el-select v-model="props.sideConfig.data.eventAttr" clearable>
             <el-option v-for="item in eventOptions" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>

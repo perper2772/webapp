@@ -130,7 +130,7 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
     }
 
     // 判断当前元素是否为图片（有 url）
-    if (cursorRecordData.currentElement.url) {
+    if (cursorRecordData.currentElement?.url) {
       // 计算图片调整组件的定位
       let top = 0
       let left = cursorRecordData.x
