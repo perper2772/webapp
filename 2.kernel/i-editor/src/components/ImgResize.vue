@@ -1,7 +1,7 @@
 <template>
   <div
     class="resize-selection"
-    :style="{ width: resize.width + 'px', height: resize.height + 'px', top: resize.top + 'px', left: resize.left + 'px' }"
+    :style="{ width: `${resize.width}px`, height: `${resize.height}px`, top: `${resize.top}px`, left: `${resize.left}px` }"
   >
     <img :src="imgUrl" style="width: 100%; height: 100%" />
     <div
