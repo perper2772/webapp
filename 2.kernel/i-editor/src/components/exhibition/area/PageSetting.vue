@@ -84,17 +84,17 @@
     () => props.visible,
     () => {
       // 获取当前纸张配置
-      const paper = EditorInstance().editorOption.currentPaper
+      const paper = EditorInstance()?.editorOption?.currentPaper
       // 初始化边距
-      formData.marginTop = paper.margin.marginTop
-      formData.marginBottom = paper.margin.marginBottom
-      formData.marginLeft = paper.margin.marginLeft
-      formData.marginRight = paper.margin.marginRight
+      formData.marginTop = paper?.margin?.marginTop
+      formData.marginBottom = paper?.margin?.marginBottom
+      formData.marginLeft = paper?.margin?.marginLeft
+      formData.marginRight = paper?.margin?.marginRight
       // 初始化纸张大小
-      formData.width = paper.width
-      formData.height = paper.height
+      formData.width = paper?.width
+      formData.height = paper?.height
       // 初始化纸张方向
-      formData.direction = paper.direction.value
+      formData.direction = paper?.direction?.value
     },
     {
       immediate: true,
