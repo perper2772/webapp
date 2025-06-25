@@ -13,17 +13,19 @@
     :loading="state.loading"
     :remote-method="remoteMethod"
   >
-    <el-option v-for="item in state.options" :value="item[code]" :label="item[label]" :key="item[code]">
-      <span style="float: left">{{ item[label] }}</span>
-      <span style="float: right; color: var(--el-text-color-secondary); font-size: 13px">
-        {{ codeName ? item[codeName] : '' }}
-      </span>
-    </el-option>
+    <slot :options="options">
+      <el-option v-for="item in options" :value="item[code]" :label="item[label]" :key="item[code]">
+        <span style="float: left">{{ item[label] }}</span>
+        <span style="float: right; color: var(--el-text-color-secondary); font-size: 13px">
+          {{ codeName ? item[codeName] : '' }}
+        </span>
+      </el-option>
+    </slot>
   </el-select>
 </template>
 
 <script lang="ts" setup>
-  import { getCurrentInstance, reactive, computed, watch, nextTick } from 'vue'
+  import { getCurrentInstance, reactive, computed, watch, nextTick, ref } from 'vue'
   import { baseProps } from './baseProps'
 
   defineOptions({ name: 'VSelect' })
@@ -33,10 +35,8 @@
 
   const state = reactive<{
     loading: boolean
-    options: Record<string, any>[]
   }>({
     loading: false,
-    options: [],
   })
 
   const emits = defineEmits([
@@ -68,36 +68,38 @@
     }
   )
 
+  const options = ref([{ label: 'optionsoptions', code: '' }])
+
   watch(
     () => props.options,
     (n, o) => {
-      state.options = []
+      options.value = []
       nextTick(() => {
-        state.options = n
+        options.value = n
       })
     }
   )
 
   //初始化请求
   function initData() {
-    state.options = props.options || []
+    options.value = props.options || []
 
     if (props.options && props.url)
       console.warn(`dictSelect组件只需传一种数据展示的方法,  url: ${props.url} 和 options 只有一种可以使用`)
-    if (!props.url || state.options.length) return
+    if (!props.url || options.value.length) return
 
     proxy.$http.requestJSON(props.type, props.url, props.params, props.requestConfig).then((res) => {
       if (res.data) {
-        state.options = Array.isArray(res.data) ? res.data : res.data.records
+        options.value = Array.isArray(res.data) ? res.data : res.data.records
 
         // 当选择数据为空时，自动选中第一条数据
-        if (props.autoSelect && state.options.length && !props.modelValue) {
-          const firstItem = state.options[0]
+        if (props.autoSelect && options.value.length && !props.modelValue) {
+          const firstItem = options.value[0]
           modelinput.value = firstItem[props.code]
           emits('update:inputlabel', firstItem[props.label], firstItem)
         }
 
-        emits('options', state.options)
+        emits('options', options.value)
 
         //加载成功回调方法
         emits('loadComplete')
@@ -115,15 +117,15 @@
     if (props.remote) {
       emits('update:remoteQuery', query)
       if (props.url) {
-        state.options = []
+        options.value = []
         //用于远程搜索
         const { data } = await proxy.$http.requestJSON(props.type, props.url, { ...props.params, [props.remoteName]: query })
         if (data) {
-          state.options = Array.isArray(data) ? data : data.records
+          options.value = Array.isArray(data) ? data : data.records
         }
       }
     } else {
-      // const list = state.options.filter((item) => {
+      // const list = options.value.filter((item) => {
       //   return item[props.label].toLowerCase().includes(query.toLowerCase())
       // })
     }
@@ -143,15 +145,15 @@
   }
 
   const change = (oldvalue: string | Number) => {
-    const item = (props.code && state.options.find((it) => it[props.code] === oldvalue)) || {}
+    const item = (props.code && options.value.find((it) => it[props.code] === oldvalue)) || {}
     props.label && emits('update:inputlabel', item[props.label])
-    emits('change', oldvalue, item, state.options)
+    emits('change', oldvalue, item, options.value)
   }
   watch(
     () => props.modelValue,
     (newVal) => {
       if (!newVal) return
-      const item = state.options.find((it) => it[props.code] === newVal)
+      const item = options.value.find((it) => it[props.code] === newVal)
       if (item) {
         emits('update:inputlabel', item[props.label])
       }
