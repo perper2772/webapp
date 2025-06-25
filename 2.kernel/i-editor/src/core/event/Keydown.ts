@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-19 09:59:09
  * @LastEditors: actor
- * @LastEditTime: 2025-06-16 11:24:50
+ * @LastEditTime: 2025-06-24 13:53:35
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\event\Keydown.ts
  * @Description: 按键监听
  */
@@ -69,7 +69,6 @@ export class Keydown {
       evt.key === EventType.TAB
     ) {
       //tab 和 方向键
-      console.log('键盘tab 和 方向键', evt)
       this.editor.getKeyboardTabArrow().render(evt.key)
     } else if (this.isMod(evt) && evt.key === 'z') {
       //撤销 ctrl + z

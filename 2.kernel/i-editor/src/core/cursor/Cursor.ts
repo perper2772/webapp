@@ -242,8 +242,8 @@ export class Cursor {
         cursorData = {
           ...cursorRecordData,
           dataSetCurrent: curRowListData?.curRow,
-          // currentElement: !!cursorRecordData.prevEl ? cursorRecordData.prevEl : cursorRecordData.nxetEl
-          currentElement: cursorRecordData.prevEl,
+          currentElement: !!cursorRecordData.prevEl ? cursorRecordData.prevEl : cursorRecordData.nxetEl,
+          // currentElement: cursorRecordData.prevEl,
         }
         cursorPosStartX += curRowListData.offsetX + initialX
 
