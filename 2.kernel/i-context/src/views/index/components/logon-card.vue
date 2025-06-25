@@ -66,16 +66,30 @@ const LOGON = computed(() => SessionStore.GET_LOGON())
 const Initializer = function () {
   state.LOGON = func.GET_LOGON()
   if (state.LOGON) {
-    state.data = [
-      { label: '用户账号', value: state.LOGON['USER.CODE'] },
-      { label: '用户名称', value: state.LOGON['USER.NAME'] },
-      { label: APP_GLOBAL.CONFIG.PRODUCTORG == 'MSC' ? '平台编码' : '组织编码', value: state.LOGON['ORG.CODE'] },
-      { label: APP_GLOBAL.CONFIG.PRODUCTORG == 'MSC' ? '平台名称' : '组织名称', value: state.LOGON['ORG.NAME'] },
-      { label: APP_GLOBAL.CONFIG.PRODUCTORG == 'MSC' ? '组织编码' : '科室编码', value: state.LOGON['DEP.CODE'] },
-      { label: APP_GLOBAL.CONFIG.PRODUCTORG == 'MSC' ? '组织名称' : '科室名称', value: state.LOGON['DEP.NAME'] },
-      { label: '角色编码', value: state.LOGON['ROLE.CODE'] },
-      { label: '角色名称', value: state.LOGON['ROLE.NAME'] },
-    ]
+    if (APP_GLOBAL.CONFIG.PRODUCTORG == 'MSC') {
+      state.data = [
+        { label: '用户账号', value: state.LOGON['business']['emplCode'] },
+        { label: '用户名称', value: state.LOGON['business']['emplName'] },
+        { label: '组织编码', value: state.LOGON['business']['orgCode'] },
+        { label: '组织名称', value: state.LOGON['business']['orgName'] },
+        { label: '科室编码', value: state.LOGON['business']['authorDepCode'] },
+        { label: '科室名称', value: state.LOGON['business']['authorDepName'] },
+        { label: '角色编码', value: state.LOGON['ROLE.CODE'] },
+        { label: '角色名称', value: state.LOGON['ROLE.NAME'] },
+      ]
+    } else {
+      state.data = [
+        { label: '用户账号', value: state.LOGON['USER.CODE'] },
+        { label: '用户名称', value: state.LOGON['USER.NAME'] },
+        { label: '组织编码', value: state.LOGON['ORG.CODE'] },
+        { label: '组织名称', value: state.LOGON['ORG.NAME'] },
+        { label: '科室编码', value: state.LOGON['DEP.CODE'] },
+        { label: '科室名称', value: state.LOGON['DEP.NAME'] },
+        { label: '角色编码', value: state.LOGON['ROLE.CODE'] },
+        { label: '角色名称', value: state.LOGON['ROLE.NAME'] },
+      ]
+    }
+
   }
 }
 watch(
