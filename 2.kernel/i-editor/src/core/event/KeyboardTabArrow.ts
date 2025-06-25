@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-25 16:40:53
+ * @LastEditTime: 2025-06-25 19:08:51
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\event\KeyboardTabArrow.ts
  * @Description: Tab 和 方向 键操作处理
  */
@@ -24,7 +24,7 @@ export class KeyboardTabArrow {
     let cursorRecordData: ICursorRecordData = JSON.parse(JSON.stringify(this.editor.getCursorRecordData())),
       mode: string = this.editor.getEditorOption().mode!
 
-    // 操作不同tab，和方向键键盘不同的处理
+    // 操作tab，和不同方向键键盘不同的处理
     switch (eventType) {
       case EventType.ARROW_UP:
       case EventType.ARROW_DOWN:
@@ -76,7 +76,8 @@ export class KeyboardTabArrow {
           // 是不是表格里面的元素
           if (!!tableId && !pointElObj.nxetEl && !pointEl?.prevEl) {
             // rowIndex, colIndex,
-            // 查找当前的表格元素
+
+            // 查找当前的表格元素并保留元素和当前表格的索引位置
             let tableElement: any = {},
               tableElementIndex: number = 0
             for (let i: number = 0; i < elementListArr?.elementList?.length; i++) {
@@ -97,17 +98,28 @@ export class KeyboardTabArrow {
                 pointElObj = {
                   prevEl: elementListArr?.elementList?.[tableElementIndex - 2],
                   nxetEl: elementListArr?.elementList?.[tableElementIndex - 1],
+                  tableId: null,
+                  rowIndex: 0,
+                  colIndex: 0,
                 }
               } else {
                 // 区分在不在每一行的第一个单元格， 如果在就要找上一行最后一个单元格的元素
-                let elementListArr: IElement[] =
-                  rowIndex > 0 && colIndex === 0
-                    ? tableElement?.trArr?.[rowIndex - 1]?.[colNumber]?.elementList
-                    : tableElement?.trArr?.[rowIndex]?.[colIndex - 1]?.elementList
+                let trIndex: number = rowIndex > 0 && colIndex === 0 ? rowIndex - 1 : rowIndex,
+                  tdIndex: number = rowIndex > 0 && colIndex === 0 ? colNumber : colIndex,
+                  curTdElmentList: IElement[] = tableElement?.trArr?.[trIndex]?.[tdIndex]?.elementList
+
+                // 如果在当前td中第一个元素，并且当前的列数不等于0，则需要到上一个td中
+                if (nxetEl?.id == curTdElmentList?.[0].id && tdIndex != 0) {
+                  tdIndex--
+                  curTdElmentList = tableElement?.trArr?.[trIndex]?.[tdIndex]?.elementList
+                }
 
                 pointElObj = {
-                  prevEl: elementListArr?.[elementListArr?.length - 2],
-                  nxetEl: elementListArr?.[elementListArr?.length - 1],
+                  prevEl: curTdElmentList?.[curTdElmentList?.length - 2],
+                  nxetEl: curTdElmentList?.[curTdElmentList?.length - 1],
+                  tableId,
+                  rowIndex: trIndex,
+                  colIndex: tdIndex,
                 }
               }
             } else {
@@ -116,37 +128,56 @@ export class KeyboardTabArrow {
                 pointElObj = {
                   prevEl: elementListArr?.elementList?.[tableElementIndex],
                   nxetEl: elementListArr?.elementList?.[tableElementIndex + 1],
+                  tableId: null,
+                  rowIndex: 0,
+                  colIndex: 0,
                 }
               } else {
                 // 区分在不在每一行的最后一个单元格， 如果在就要找下一行第一个单元格的元素
-                let elementListArr: IElement[] =
-                  colIndex === colNumber
-                    ? tableElement?.trArr?.[rowIndex + 1]?.[0]?.elementList
-                    : tableElement?.trArr?.[rowIndex]?.[colIndex + 1]?.elementList
+                let trIndex: number = colIndex === colNumber ? rowIndex + 1 : rowIndex,
+                  tdIndex: number = colIndex === colNumber ? 0 : colIndex,
+                  curTdElmentList: IElement[] = tableElement?.trArr?.[trIndex]?.[tdIndex]?.elementList
+
+                // 如果在当前td中最后一个元素，并且当前的列数不等于总列数，则需要到下一个td中
+                if (nxetEl?.id == curTdElmentList[curTdElmentList?.length - 1]?.id && tdIndex != colNumber) {
+                  tdIndex++
+                  curTdElmentList = tableElement?.trArr?.[trIndex]?.[tdIndex]?.elementList
+                }
                 pointElObj = {
-                  prevEl: {},
-                  nxetEl: elementListArr?.[0],
+                  prevEl: null,
+                  nxetEl: curTdElmentList?.[0],
+                  tableId,
+                  rowIndex: trIndex,
+                  colIndex: tdIndex,
                 }
               }
             }
           } else if (pointElObj?.prevEl?.type === ElementType.TABLE || pointElObj?.nxetEl?.type === ElementType.TABLE) {
-            // 判断当前存的元素是不是有表格
+            // 取当前临近的表格元素
             let tableElement: IElement = pointElObj?.nxetEl?.type === ElementType.TABLE ? pointElObj?.nxetEl : pointElObj?.prevEl
+            // 保存当前表格的id
+            pointElObj.tableId = tableElement?.id
 
-            // 向前⬅
+            // diffNum<0 向前⬅;   diffNum>0 向后➡
             if (diffNum < 0) {
               let tdArr: IElement[] = tableElement?.trArr?.[tableElement?.trArr?.length - 1],
-                elementList: IElement[] = tdArr?.[tdArr.length - 1]?.elementList
+                curTdElmentList: IElement[] = tdArr?.[tdArr?.length - 1]?.elementList
               pointElObj = {
-                prevEl: elementList?.[elementList?.length - 2],
-                nxetEl: elementList?.[elementList?.length - 1],
+                ...pointElObj,
+                prevEl: curTdElmentList?.[curTdElmentList?.length - 2],
+                nxetEl: curTdElmentList?.[curTdElmentList?.length - 1],
+                rowIndex: tableElement?.trArr?.length - 1,
+                colIndex: tdArr?.length - 1,
               }
             } else {
               // 向后➡
-              let elementList: IElement[] = tableElement?.trArr?.[0][0]?.elementList
+              let curTdElmentList: IElement[] = tableElement?.trArr?.[0][0]?.elementList
               pointElObj = {
-                prevEl: {},
-                nxetEl: elementList?.[0],
+                ...pointElObj,
+                prevEl: null,
+                nxetEl: curTdElmentList?.[0],
+                rowIndex: 0,
+                colIndex: 0,
               }
             }
           }
@@ -272,15 +303,14 @@ export class KeyboardTabArrow {
   // 左右键盘触发
   public eventArrowleftOrRight(payload: any) {
     let { cursorRecordData, mode, eventType } = payload,
-      curRowElementList: IElement[] = cursorRecordData.dataSetCurrent.elementList,
-      currentElement: IElement = cursorRecordData.currentElement,
-      isControl: boolean = !!currentElement.controlId! || !!currentElement.controlType!,
+      // curRowElementList: IElement[] = cursorRecordData.dataSetCurrent.elementList,
+      // currentElement: IElement = cursorRecordData.currentElement,
+      // isControl: boolean = !!currentElement.controlId! || !!currentElement.controlType!,
       zone: string = this.editor.getEditorZone(),
       elementList: IElementList = this.editor.getElementList(),
       elementArr: any = elementList[zone],
       diffNum: number = eventType == EventType.ARROW_LEFT ? -1 : 1
 
-    console.log(123321, this.findElement({ cursorRecordData, elementArr, diffNum }))
     let pointElObj: any = this.findElement({
       cursorRecordData,
       elementArr,
@@ -292,6 +322,7 @@ export class KeyboardTabArrow {
       ...cursorRecordData,
       ...pointElObj,
     }
+    console.log(123321, pointElObj)
 
     // 设置鼠标当前信息以及计算鼠标位置
     this.editor.setCursorRecordData(cursorRecordData)
@@ -317,7 +348,7 @@ export class KeyboardTabArrow {
       elementArr: any = elementList[zone]
 
     if (!!isControl && mode === EditorMode.FORM) {
-      this.findElement({ cursorRecordData })
+      // this.findElement({ cursorRecordData })
     } else if (mode === EditorMode.EDIT || mode === EditorMode.DESIGN) {
       // 查找需要的行元素(向上则是向上找上一行，向下则是向下找下一行)
       let diffNum: number = eventType == EventType.ARROW_UP ? -1 : 1,
