@@ -188,8 +188,8 @@ export class TableDraw {
         )
         // 被合并的行，结束位置为合并行数之和
         if (tableData[a][b].row) {
-          drawingData.endY = DrawHeight[a + tableData[a][b].row - 1].renderHeight
-          drawingData.endPage = DrawHeight[a + tableData[a][b].row - 1].currentPage
+          drawingData.endY = DrawHeight[a + tableData[a][b].row - 1]?.renderHeight
+          drawingData.endPage = DrawHeight[a + tableData[a][b].row - 1]?.currentPage
         } else {
           drawingData.endY = DrawHeight[a].renderHeight
           drawingData.endPage = DrawHeight[a].currentPage

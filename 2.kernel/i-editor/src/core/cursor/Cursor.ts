@@ -274,9 +274,9 @@ export class Cursor {
           }
         }
         pageNumber =
-          dataSetCurrent.renderCoordinate?.startPage > 0
-            ? dataSetCurrent.renderCoordinate.startPage - 1
-            : dataSetCurrent.renderCoordinate.startPage
+          dataSetCurrent?.renderCoordinate?.startPage > 0
+            ? dataSetCurrent?.renderCoordinate?.startPage - 1
+            : dataSetCurrent?.renderCoordinate?.startPage
 
         if (zone == EditorZone.HEADER || zone == EditorZone.FOOTER) {
           pageNumber = pageNo
@@ -287,7 +287,7 @@ export class Cursor {
 
       curLoc.y =
         (currentPaper!.height! * pageNumber + pageGap! * pageNumber) * scale! +
-        dataSetCurrent.renderCoordinate.endY * scale! -
+        dataSetCurrent?.renderCoordinate?.endY * scale! -
         curLoc.h
       curLoc.x = cursorPosStartX
       cursorData = {
