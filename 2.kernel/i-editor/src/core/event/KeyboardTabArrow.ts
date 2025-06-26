@@ -3,10 +3,11 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-26 10:17:05
+ * @LastEditTime: 2025-06-26 15:23:46
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\event\KeyboardTabArrow.ts
  * @Description: Tab 和 方向 键操作处理
  */
+import { CONTROL_SYMBOL } from '../../dataset/constant/Common'
 import { EditorMode } from '../../dataset/enum/Editor'
 import { ElementType } from '../../dataset/enum/ElementType'
 import { EventType } from '../../dataset/enum/EventType'
@@ -34,7 +35,89 @@ export class KeyboardTabArrow {
       case EventType.ARROW_RIGHT:
         this.eventArrowleftOrRight({ cursorRecordData, mode, eventType })
         break
+      case EventType.TAB:
+        this.eventTab({ cursorRecordData, mode, eventType })
+        break
     }
+  }
+
+  //
+  public findControlElement(payload: any) {
+    let { cursorRecordData, elementArr, diffNum, r, d, id, trLen, tdLen } = payload,
+      { tableId, rowIndex, colIndex, nxetEl, prevEl } = cursorRecordData,
+      zone: string = this.editor.getEditorZone(),
+      elementList: IElementList = this.editor.getElementList(),
+      elementListArr: any = elementList[zone],
+      pointEl: IElement = nxetEl,
+      pointElObj: any = {}
+
+    const targetEl: IElement | undefined = !!prevEl ? prevEl : nxetEl
+    const targetElId: string = !!tableId ? tableId : targetEl?.id
+    const targetElIndex: number = elementArr?.elementList?.findIndex((item: IElement) => item.id === targetElId)
+    // diffNum<0 向前⬅;   diffNum>0 向后➡
+    const isBackward: boolean = diffNum < 0
+
+    // 循环元素
+    let elListLen: number = elementArr?.elementList?.length
+    elLoop: for (let j: number = targetElIndex; isBackward ? j >= 0 : j < elListLen; isBackward ? j-- : j++) {
+      const item: IElement = elementArr?.elementList[j]
+      if (!item || !item?.id) continue
+
+      // 处理表格元素
+      if (item.type === ElementType.TABLE) {
+        let trLen: number = item?.trArr?.length
+
+        for (let r: number = rowIndex; isBackward ? r >= 0 : r < trLen; isBackward ? r-- : r++) {
+          let tr: any = item?.trArr?.[r]
+          let tdLen: number = tr?.length
+          let dStartIndex: number = r != rowIndex ? (isBackward ? tdLen - 1 : 0) : colIndex
+
+          for (let d: number = dStartIndex; isBackward ? d >= 0 : d < tdLen; isBackward ? d-- : d++) {
+            let td: any = tr[d]
+            const result: any = this.findControlElement({ ...payload, elementArr: td, r, d, trLen, tdLen, id: item?.id })
+            if (result.found) {
+              pointElObj = result.pointElObj
+              break elLoop // 终止所有循环
+            }
+          }
+        }
+        continue
+      } else {
+        let isControl: boolean = !!item?.controlId! || !!item?.controlType!,
+          isValsStartMark: boolean =
+            item?.value == CONTROL_SYMBOL.CONTROL_TYPE_1[0] || item?.value == CONTROL_SYMBOL.CONTROL_TYPE_2[0],
+          isDiffControlId = item?.controlId! != targetEl?.controlId!,
+          // targetElIndex: number = elementArr?.elementList.findIndex((item: IElement) => item?.id === targetEl?.id),
+          isFindControl: boolean = isControl && isDiffControlId && isValsStartMark
+
+        // console.log(555, r, d, id,  trLen, tdLen )
+        // targetElIndex 大于等于0，说当前的元素在当前所有元素中间
+        // 向前⬅ 找的控件元素如果也在其中， 索引位置一定比当前元素的索引位置小
+        // 向后➡ 找的控件元素如果也在其中， 索引位置一定比当前元素的索引位置大
+        // if(targetElIndex>=0){
+        //   let itemElIndex: number = elementArr?.elementList.findIndex((obj: IElement) => item?.id === obj?.id)
+        //   if(isFindControl && isBackward &&  ){
+
+        //   }
+
+        // }
+
+        // 向前⬅ 找的是当前元素前面最近的一个控件的开始元素位置
+        // 向后➡ 找的是当前元素后面最近的一个控件的开始元素位置
+        if (isFindControl) {
+          pointElObj = {
+            prevEl: item,
+            nxetEl: elementArr?.elementList[j + 1],
+            tableId: !!id ? id : null,
+            rowIndex: !!r ? r : 0,
+            colIndex: !!d ? d : 0,
+          }
+          return { found: true, pointElObj } // 立即返回结果
+        }
+      }
+    }
+
+    return { found: false, pointElObj }
   }
 
   // 查找当前控件元素的前一个控件或者后一个控件
@@ -46,8 +129,6 @@ export class KeyboardTabArrow {
       elementListArr: any = elementList[zone],
       pointEl: IElement = nxetEl,
       pointElObj: any = {}
-
-    // console.log(66666666, cursorRecordData, elementArr, diffNum)
 
     // 循环元素
     elLoop: for (let j: number = 0; j < elementArr?.elementList?.length; j++) {
@@ -298,6 +379,30 @@ export class KeyboardTabArrow {
       }
     }
     return { found: false, tableId, rowIndex, colIndex }
+  }
+
+  // tab 键触发
+  public eventTab(payload: any) {
+    let { cursorRecordData, eventType } = payload,
+      zone: string = this.editor.getEditorZone(),
+      elementList: IElementList = this.editor.getElementList(),
+      elementArr: any = elementList[zone],
+      pointElObj: any = this.findControlElement({
+        cursorRecordData,
+        elementArr,
+        diffNum: 1,
+        cloneElementArr: JSON.parse(JSON.stringify(elementArr)),
+      }).pointElObj
+
+    // console.log(22222, pointElObj)
+    cursorRecordData = {
+      ...cursorRecordData,
+      ...pointElObj,
+    }
+
+    // 设置鼠标当前信息以及计算鼠标位置
+    this.editor.setCursorRecordData(cursorRecordData)
+    this.editor.getCursor().getCursorPosition({ evtType: eventType })
   }
 
   // 左右键盘触发
