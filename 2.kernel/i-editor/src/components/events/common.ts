@@ -1,5 +1,6 @@
 // 引入 Vue 相关函数和组件
 import { createApp, h, Component, VNode } from 'vue'
+import { ElementType } from '../../dataset/enum/ElementType'
 import install from '@/install.ts' // 自定义插件安装函数
 import Popover from './Popover.vue' // 弹出层容器组件
 import CommonDict from './components/CommonDict.vue' // 公共字典事件组件
@@ -9,6 +10,7 @@ import DiagImport from './components/DiagImport.vue' // 诊断引入组件
 import DatePanel from './components/DatePanel.vue' // 日期组件
 import DropDown from './components/DropDown.vue' // 下拉选项组件
 import Signature from './components/Signature.vue' // 签名组件
+import MenstrualHistory from './components/MenstrualHistory.vue' // 月经史
 import { IElement } from '../../interface/IElementList'
 import Editor from '../../core/Editor'
 
@@ -66,9 +68,10 @@ export enum EventAttr {
   CITY = 'city',
   AREA = 'area',
   DATE = 'date',
-  DROPDOWNBOX = 'dropDownBox',
-  DIAG_IMPORT = 'diag_import',
-  SIGNATURE = 'signature',
+  DIAG_IMPORT = 'diagImport',
+  DROPDOWNBOX = ElementType.DROP_DOWN_BOX,
+  SIGNATURE = ElementType.SIGNATURE,
+  MENSTRUAL_HISTORY = ElementType.MENSTRUAL_HISTORY,
 }
 
 /**
@@ -140,6 +143,13 @@ export const eventConfig: EventConfig[] = [
     model: Model.DIALOG,
     sourceType: EventAttr.SIGNATURE,
     popover: { title: '签名', width: 270 },
+    props: ['code'],
+  },
+  {
+    component: MenstrualHistory, //月经史
+    model: Model.DIALOG,
+    sourceType: EventAttr.MENSTRUAL_HISTORY,
+    popover: { title: '月经史', width: 400 },
     props: ['code'],
   },
 ]

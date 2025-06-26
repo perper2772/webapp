@@ -45,7 +45,7 @@
   const dateSelection = defineAsyncComponent(() => import('./area/dateSelection.vue'))
   const Signature = defineAsyncComponent(() => import('./area/Signature.vue'))
   const PageSetting = defineAsyncComponent(() => import('./area/PageSetting.vue'))
-  const MenstrualHistory = defineAsyncComponent(() => import('./area/MenstrualHistory.vue'))
+  const MenstrualHistory = defineAsyncComponent(() => import('../events/components/MenstrualHistory.vue'))
   const props = defineProps({
     PopUp: {
       type: Object as () => IPopUp,

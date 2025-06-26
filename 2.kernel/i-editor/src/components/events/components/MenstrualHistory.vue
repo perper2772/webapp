@@ -107,6 +107,7 @@
           type: ElementType.BAR_CODE,
           width: 91,
           height: 68,
+          eventAttr: ElementType.MENSTRUAL_HISTORY,
         },
       })
     })

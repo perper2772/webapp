@@ -46,16 +46,15 @@ export function dblclick(evt: MouseEvent, host: CanvasEvent) {
   ;(spanInfo as HTMLSpanElement).style.display = 'none'
   ;(evt.target as HTMLCanvasElement).style.cursor = 'text'
 
-  eventPopup(host)
+  eventPopup(editor)
 }
 
 /**
  * 处理弹出事件（如弹窗选择等），根据当前元素类型和表格配置进行数据更新
  * @param host CanvasEvent - 画布事件对象
  */
-const eventPopup = (host: CanvasEvent) => {
-  const editor: Editor = host.getEditor(), // 获取编辑器实例
-    cursorRecordData = editor.getCursorRecordData(), // 获取当前光标记录数据
+export const eventPopup = (editor: Editor) => {
+  const cursorRecordData = editor.getCursorRecordData(), // 获取当前光标记录数据
     currentEl: IElement | undefined = cursorRecordData.currentElement, // 当前元素
     eventType: string | string[] = currentEl?.eventAttr || currentEl?.type || '' // 获取当前元素的事件属性或类型
 
