@@ -8,6 +8,7 @@
  */
 import { CanvasEvent } from '../CanvasEvent'
 import { EditType, EventType } from '../../../dataset/enum/EventType'
+import { ElementType } from '../../../dataset/enum/ElementType'
 import { sideConfigFormUp } from '../../../core/module/popup'
 import { ICursorElement } from '../../../interface/IElementList'
 import { EditorZone } from '../../../dataset/enum/Editor'
@@ -130,7 +131,7 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
     }
 
     // 判断当前元素是否为图片（有 url）
-    if (cursorRecordData.currentElement?.url) {
+    if (cursorRecordData.currentElement?.url && cursorRecordData.currentElement?.eventAttr != ElementType.MENSTRUAL_HISTORY) {
       // 计算图片调整组件的定位
       let top = 0
       let left = cursorRecordData.x
