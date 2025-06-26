@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-26 17:14:09
+ * @LastEditTime: 2025-06-26 17:31:38
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\event\KeyboardTabArrow.ts
  * @Description: Tab 和 方向 键操作处理
  */
@@ -420,10 +420,9 @@ export class KeyboardTabArrow {
         (diffNum < 0 &&
           (prevEl?.value === CONTROL_SYMBOL.CONTROL_TYPE_1[0] || prevEl?.value === CONTROL_SYMBOL.CONTROL_TYPE_2[0])) ||
         (diffNum > 0 &&
-          (nxetEl?.value === CONTROL_SYMBOL.CONTROL_TYPE_1[1] || nxetEl?.value === CONTROL_SYMBOL.CONTROL_TYPE_2[1])),
-      isFindControl: boolean = !!isControl && isControlSymbol && mode === EditorMode.FORM
+          (nxetEl?.value === CONTROL_SYMBOL.CONTROL_TYPE_1[1] || nxetEl?.value === CONTROL_SYMBOL.CONTROL_TYPE_2[1]))
 
-    if (isFindControl) {
+    if (!!isControl && mode === EditorMode.FORM && isControlSymbol) {
       let pointElObj: any = this.findControlElement({
         cursorRecordData,
         elementArr,
@@ -438,7 +437,11 @@ export class KeyboardTabArrow {
       this.editor.setCursorRecordData(cursorRecordData)
       this.editor.getCursor().getCursorPosition({ evtType: eventType })
       // this.findElement({ cursorRecordData })
-    } else if (mode === EditorMode.EDIT || mode === EditorMode.DESIGN || !isFindControl) {
+    } else if (
+      mode === EditorMode.EDIT ||
+      mode === EditorMode.DESIGN ||
+      (!!isControl && mode === EditorMode.FORM && !isControlSymbol)
+    ) {
       let pointElObj: any = this.findElement({
         cursorRecordData,
         elementArr,
