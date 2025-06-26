@@ -31,6 +31,8 @@
       v-show="PopUp.elementType == ElementType.PAGE_SIZE || PopUp.elementType == ElementType.PAGE_MARGIN"
       :visible="PopUp.visible"
     />
+    <!-- 月经史 -->
+    <MenstrualHistory v-show="PopUp.elementType == ElementType.MENSTRUAL_HISTORY" :visible="PopUp.visible" />
   </Elastic>
 </template>
 
@@ -43,7 +45,7 @@
   const dateSelection = defineAsyncComponent(() => import('./area/dateSelection.vue'))
   const Signature = defineAsyncComponent(() => import('./area/Signature.vue'))
   const PageSetting = defineAsyncComponent(() => import('./area/PageSetting.vue'))
-
+  const MenstrualHistory = defineAsyncComponent(() => import('./area/MenstrualHistory.vue'))
   const props = defineProps({
     PopUp: {
       type: Object as () => IPopUp,

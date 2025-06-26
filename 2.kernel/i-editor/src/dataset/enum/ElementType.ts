@@ -32,6 +32,10 @@ export enum ElementType {
   DIALOG = 'dialog', // 弹框
   FILE = 'file', // 文件
   EDIT = 'edit', // 编辑
+  MENSTRUAL_HISTORY = 'menstrualHistory', // 月经史
+  TOOTH_POSITION = 'toothPosition', // 牙位图
+  FETAL_HEART_POSITION = 'fetalHeartPosition', // 胎心位置
+  SPECIAL_SYMBOL = 'specialSymbol', // 特殊符号
 
   CONTROL = 'control', // 功能控件
   CHECKBOX_GROUP = 'checkboxGroup', // 复选框组
