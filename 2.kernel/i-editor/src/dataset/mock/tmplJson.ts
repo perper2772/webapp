@@ -345,7 +345,7 @@ const elementList = {
                 ...textInput,
                 code: 'diaglist',
                 placeholder: '初步诊断',
-                eventAttr: 'diag_import',
+                eventAttr: 'diagImport',
                 controlId: 'control_bPK67WYERYERYwYytryrty8d8',
                 controlType: 2,
               },

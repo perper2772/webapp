@@ -1,5 +1,6 @@
 <template>
   <div
+    @dblclick="eventPopup(editor)"
     class="resize-selection"
     :style="{ width: `${resize.width}px`, height: `${resize.height}px`, top: `${resize.top}px`, left: `${resize.left}px` }"
   >
@@ -18,6 +19,8 @@
   import { reactive } from 'vue'
   import Editor from '../core/Editor'
   import { IElement } from '../interface/IElementList'
+  import { eventPopup } from '../core/event/incident/dblclick'
+
   /**
    * 组件属性定义
    */
