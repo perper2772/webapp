@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-26 15:23:46
+ * @LastEditTime: 2025-06-26 17:14:09
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\event\KeyboardTabArrow.ts
  * @Description: Tab 和 方向 键操作处理
  */
@@ -25,19 +25,21 @@ export class KeyboardTabArrow {
     let cursorRecordData: ICursorRecordData = JSON.parse(JSON.stringify(this.editor.getCursorRecordData())),
       mode: string = this.editor.getEditorOption().mode!
 
-    // 操作tab，和不同方向键键盘不同的处理
-    switch (eventType) {
-      case EventType.ARROW_UP:
-      case EventType.ARROW_DOWN:
-        this.eventArrowUpOrDown({ cursorRecordData, mode, eventType })
-        break
-      case EventType.ARROW_LEFT:
-      case EventType.ARROW_RIGHT:
-        this.eventArrowleftOrRight({ cursorRecordData, mode, eventType })
-        break
-      case EventType.TAB:
-        this.eventTab({ cursorRecordData, mode, eventType })
-        break
+    if (mode == EditorMode.DESIGN || mode == EditorMode.EDIT || mode == EditorMode.FORM) {
+      // 操作tab，和不同方向键键盘不同的处理
+      switch (eventType) {
+        case EventType.ARROW_UP:
+        case EventType.ARROW_DOWN:
+          this.eventArrowUpOrDown({ cursorRecordData, mode, eventType })
+          break
+        case EventType.ARROW_LEFT:
+        case EventType.ARROW_RIGHT:
+          this.eventArrowleftOrRight({ cursorRecordData, mode, eventType })
+          break
+        case EventType.TAB:
+          this.eventTab({ cursorRecordData, mode, eventType })
+          break
+      }
     }
   }
 
@@ -408,17 +410,35 @@ export class KeyboardTabArrow {
   // 左右键盘触发
   public eventArrowleftOrRight(payload: any) {
     let { cursorRecordData, mode, eventType } = payload,
-      // curRowElementList: IElement[] = cursorRecordData.dataSetCurrent.elementList,
-      currentElement: IElement = cursorRecordData?.currentElement,
+      { currentElement, prevEl, nxetEl } = cursorRecordData,
       isControl: boolean = !!currentElement?.controlId! || !!currentElement?.controlType!,
       zone: string = this.editor.getEditorZone(),
       elementList: IElementList = this.editor.getElementList(),
       elementArr: any = elementList[zone],
-      diffNum: number = eventType == EventType.ARROW_LEFT ? -1 : 1
+      diffNum: number = eventType == EventType.ARROW_LEFT ? -1 : 1,
+      isControlSymbol: boolean =
+        (diffNum < 0 &&
+          (prevEl?.value === CONTROL_SYMBOL.CONTROL_TYPE_1[0] || prevEl?.value === CONTROL_SYMBOL.CONTROL_TYPE_2[0])) ||
+        (diffNum > 0 &&
+          (nxetEl?.value === CONTROL_SYMBOL.CONTROL_TYPE_1[1] || nxetEl?.value === CONTROL_SYMBOL.CONTROL_TYPE_2[1])),
+      isFindControl: boolean = !!isControl && isControlSymbol && mode === EditorMode.FORM
 
-    if (!!isControl && mode === EditorMode.FORM) {
+    if (isFindControl) {
+      let pointElObj: any = this.findControlElement({
+        cursorRecordData,
+        elementArr,
+        diffNum,
+        cloneElementArr: JSON.parse(JSON.stringify(elementArr)),
+      }).pointElObj
+      cursorRecordData = {
+        ...cursorRecordData,
+        ...pointElObj,
+      }
+      // 设置鼠标当前信息以及计算鼠标位置
+      this.editor.setCursorRecordData(cursorRecordData)
+      this.editor.getCursor().getCursorPosition({ evtType: eventType })
       // this.findElement({ cursorRecordData })
-    } else if (mode === EditorMode.EDIT || mode === EditorMode.DESIGN) {
+    } else if (mode === EditorMode.EDIT || mode === EditorMode.DESIGN || !isFindControl) {
       let pointElObj: any = this.findElement({
         cursorRecordData,
         elementArr,
@@ -451,7 +471,19 @@ export class KeyboardTabArrow {
       elementArr: any = elementList[zone]
 
     if (!!isControl && mode === EditorMode.FORM) {
-      // this.findElement({ cursorRecordData })
+      let pointElObj: any = this.findControlElement({
+        cursorRecordData,
+        elementArr,
+        diffNum: eventType == EventType.ARROW_UP ? -1 : 1,
+        cloneElementArr: JSON.parse(JSON.stringify(elementArr)),
+      }).pointElObj
+      cursorRecordData = {
+        ...cursorRecordData,
+        ...pointElObj,
+      }
+      // 设置鼠标当前信息以及计算鼠标位置
+      this.editor.setCursorRecordData(cursorRecordData)
+      this.editor.getCursor().getCursorPosition({ evtType: eventType })
     } else if (mode === EditorMode.EDIT || mode === EditorMode.DESIGN) {
       // 查找需要的行元素(向上则是向上找上一行，向下则是向下找下一行)
       let diffNum: number = eventType == EventType.ARROW_UP ? -1 : 1,
