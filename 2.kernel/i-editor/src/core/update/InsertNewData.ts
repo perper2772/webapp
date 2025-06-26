@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-06 12:14:16
+ * @LastEditTime: 2025-06-26 18:41:53
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -70,6 +70,7 @@ export class InsertNewData {
           payloads.type == ElementType.RADIO ||
           payloads.type == ElementType.BACK_COLOR ||
           payloads.type == ElementType.QR_CODE ||
+          payloads.type == ElementType.BAR_CODE ||
           payloads.type == ElementType.IMAGE ||
           payloads.type == ElementType.SIGNATURE
         ) {
@@ -381,7 +382,7 @@ export class InsertNewData {
     cursorElement: ICursorElement
   ) {
     // 插入新元素
-    let payloads = payload as IElement
+    let payloads = JSON.parse(JSON.stringify(payload as IElement))
     // 获取默认值和占位符的值
     //处理图片、条形码、二维码、签名
     if (

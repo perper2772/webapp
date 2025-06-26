@@ -117,8 +117,8 @@
               data: mensesData,
               url: canvasData,
               type: ElementType.BAR_CODE,
-              width: 91,
-              height: 68,
+              width: 105,
+              height: 48,
               eventAttr: ElementType.MENSTRUAL_HISTORY,
             },
           })
@@ -159,9 +159,13 @@
     .menses-img {
       text-align: center;
       display: inline-block;
-      padding: 10px;
+      padding: 0 5px;
       position: absolute;
       left: -999px;
+      * {
+        font-size: 16px;
+        line-height: 16px;
+      }
     }
 
     .footer {
