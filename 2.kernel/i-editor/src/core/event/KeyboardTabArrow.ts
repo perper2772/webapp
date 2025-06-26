@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-25 19:08:51
+ * @LastEditTime: 2025-06-26 10:17:05
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\event\KeyboardTabArrow.ts
  * @Description: Tab 和 方向 键操作处理
  */
@@ -75,8 +75,6 @@ export class KeyboardTabArrow {
 
           // 是不是表格里面的元素
           if (!!tableId && !pointElObj.nxetEl && !pointEl?.prevEl) {
-            // rowIndex, colIndex,
-
             // 查找当前的表格元素并保留元素和当前表格的索引位置
             let tableElement: any = {},
               tableElementIndex: number = 0
@@ -153,31 +151,33 @@ export class KeyboardTabArrow {
               }
             }
           } else if (pointElObj?.prevEl?.type === ElementType.TABLE || pointElObj?.nxetEl?.type === ElementType.TABLE) {
-            // 取当前临近的表格元素
-            let tableElement: IElement = pointElObj?.nxetEl?.type === ElementType.TABLE ? pointElObj?.nxetEl : pointElObj?.prevEl
-            // 保存当前表格的id
-            pointElObj.tableId = tableElement?.id
+            // 获取相邻的表格元素（优先取下一个元素）
+            const tableElement: IElement | undefined =
+              pointElObj?.nxetEl?.type === ElementType.TABLE ? pointElObj.nxetEl : pointElObj?.prevEl
 
+            // 保存当前表格ID（如果存在）
+            if (tableElement?.id) pointElObj.tableId = tableElement.id
+
+            // 根据diffNum方向处理表格导航
             // diffNum<0 向前⬅;   diffNum>0 向后➡
-            if (diffNum < 0) {
-              let tdArr: IElement[] = tableElement?.trArr?.[tableElement?.trArr?.length - 1],
-                curTdElmentList: IElement[] = tdArr?.[tdArr?.length - 1]?.elementList
+            const isBackward: boolean = diffNum < 0
+            const { trArr } = tableElement || {}
+
+            // 对当前找到的元素进行保存
+            if (trArr?.length) {
+              const lastRowIndex: number = trArr.length - 1,
+                lastColIndex: number = trArr[lastRowIndex]?.length - 1,
+                targetRow: number = isBackward ? lastRowIndex : 0,
+                targetCol: number = isBackward ? lastColIndex : 0,
+                targetCell: any = trArr[targetRow]?.[targetCol],
+                elementList: any = targetCell?.elementList
+
               pointElObj = {
                 ...pointElObj,
-                prevEl: curTdElmentList?.[curTdElmentList?.length - 2],
-                nxetEl: curTdElmentList?.[curTdElmentList?.length - 1],
-                rowIndex: tableElement?.trArr?.length - 1,
-                colIndex: tdArr?.length - 1,
-              }
-            } else {
-              // 向后➡
-              let curTdElmentList: IElement[] = tableElement?.trArr?.[0][0]?.elementList
-              pointElObj = {
-                ...pointElObj,
-                prevEl: null,
-                nxetEl: curTdElmentList?.[0],
-                rowIndex: 0,
-                colIndex: 0,
+                prevEl: isBackward ? elementList?.[elementList.length - 2] : null,
+                nxetEl: isBackward ? elementList?.[elementList.length - 1] : elementList?.[0],
+                rowIndex: targetRow,
+                colIndex: targetCol,
               }
             }
           }
@@ -304,34 +304,32 @@ export class KeyboardTabArrow {
   public eventArrowleftOrRight(payload: any) {
     let { cursorRecordData, mode, eventType } = payload,
       // curRowElementList: IElement[] = cursorRecordData.dataSetCurrent.elementList,
-      // currentElement: IElement = cursorRecordData.currentElement,
-      // isControl: boolean = !!currentElement.controlId! || !!currentElement.controlType!,
+      currentElement: IElement = cursorRecordData?.currentElement,
+      isControl: boolean = !!currentElement?.controlId! || !!currentElement?.controlType!,
       zone: string = this.editor.getEditorZone(),
       elementList: IElementList = this.editor.getElementList(),
       elementArr: any = elementList[zone],
       diffNum: number = eventType == EventType.ARROW_LEFT ? -1 : 1
 
-    let pointElObj: any = this.findElement({
-      cursorRecordData,
-      elementArr,
-      diffNum,
-      cloneElementArr: JSON.parse(JSON.stringify(elementArr)),
-    }).pointElObj
+    if (!!isControl && mode === EditorMode.FORM) {
+      // this.findElement({ cursorRecordData })
+    } else if (mode === EditorMode.EDIT || mode === EditorMode.DESIGN) {
+      let pointElObj: any = this.findElement({
+        cursorRecordData,
+        elementArr,
+        diffNum,
+        cloneElementArr: JSON.parse(JSON.stringify(elementArr)),
+      }).pointElObj
 
-    cursorRecordData = {
-      ...cursorRecordData,
-      ...pointElObj,
+      cursorRecordData = {
+        ...cursorRecordData,
+        ...pointElObj,
+      }
+
+      // 设置鼠标当前信息以及计算鼠标位置
+      this.editor.setCursorRecordData(cursorRecordData)
+      this.editor.getCursor().getCursorPosition({ evtType: eventType })
     }
-    console.log(123321, pointElObj)
-
-    // 设置鼠标当前信息以及计算鼠标位置
-    this.editor.setCursorRecordData(cursorRecordData)
-    this.editor.getCursor().getCursorPosition({ evtType: eventType })
-    // if (!!isControl && mode === EditorMode.FORM) {
-    //   this.findElement({ cursorRecordData, elementArr, diffNum})
-    // } else if (mode === EditorMode.EDIT || mode === EditorMode.DESIGN){
-
-    // }
   }
 
   // 上下键盘触发
