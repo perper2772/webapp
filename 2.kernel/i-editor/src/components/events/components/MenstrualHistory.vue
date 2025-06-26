@@ -1,118 +1,142 @@
 <template>
   <div class="menstrual-history">
     <div class="menses">
-      <el-row align="center">
+      <el-row align="middle">
         <el-col :span="24">
           月经持续
-          <el-input-number v-model="computedMenses.mensesDay1" class="mx-4" :min="0" controls-position="right" />
+          <el-input-number v-model="mensesData.mensesDay1" class="mx-4" :min="0" controls-position="right" />
           ~
-          <el-input-number v-model="computedMenses.mensesDay2" class="mx-4" :min="0" controls-position="right" />
+          <el-input-number v-model="mensesData.mensesDay2" class="mx-4" :min="0" controls-position="right" />
           天
         </el-col>
       </el-row>
-      <el-row align="center">
+      <el-row align="middle">
         <el-col :span="10">
           初潮周期
-          <el-input-number v-model="computedMenses.menarcheAge" class="mx-4" :min="0" controls-position="right" />
+          <el-input-number v-model="mensesData.menarcheAge" class="mx-4" :min="0" controls-position="right" />
           岁
         </el-col>
         <el-col :span="4">———</el-col>
         <el-col :span="10">
           绝经年龄
-          <el-input-number v-model="computedMenses.menopauseAge" class="mx-4" :min="0" controls-position="right" />
+          <el-input-number v-model="mensesData.menopauseAge" class="mx-4" :min="0" controls-position="right" />
           岁
         </el-col>
       </el-row>
-      <el-row align="center">
+      <el-row align="middle">
         <el-col :span="24">
           生理周期
-          <el-input-number v-model="computedMenses.menstrualCycleAge1" class="mx-4" :min="0" controls-position="right" />
+          <el-input-number v-model="mensesData.menstrualCycleAge1" class="mx-4" :min="0" controls-position="right" />
           ~
-          <el-input-number v-model="computedMenses.menstrualCycleAge2" class="mx-4" :min="0" controls-position="right" />
+          <el-input-number v-model="mensesData.menstrualCycleAge2" class="mx-4" :min="0" controls-position="right" />
           天
         </el-col>
       </el-row>
     </div>
     <div class="menses-img" ref="mensesImgRef">
       <div>
-        <span>{{ computedMenses.mensesDay1 }}</span>
+        <span>{{ mensesData.mensesDay1 }}</span>
         -
-        <span>{{ computedMenses.mensesDay2 }}</span>
+        <span>{{ mensesData.mensesDay2 }}</span>
         天
       </div>
       <div>
-        <span>{{ computedMenses.menarcheAge }}</span>
+        <span>{{ mensesData.menarcheAge }}</span>
         ———
-        <span>{{ computedMenses.menopauseAge }}</span>
+        <span>{{ mensesData.menopauseAge }}</span>
         岁
       </div>
       <div>
-        <span>{{ computedMenses.menstrualCycleAge1 }}</span>
+        <span>{{ mensesData.menstrualCycleAge1 }}</span>
         -
-        <span>{{ computedMenses.menstrualCycleAge2 }}</span>
+        <span>{{ mensesData.menstrualCycleAge2 }}</span>
         天
       </div>
     </div>
     <div class="footer">
-      <el-button type="primary" @click="onSubmit">保存</el-button>
-      <el-button @click="dataRecovery">取消</el-button>
+      <el-button type="primary" @click="onSubmit" :loading="loading">确定</el-button>
+      <el-button @click="onClose">取消</el-button>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-  import { watch, ref, reactive } from 'vue'
+  import { ref, reactive } from 'vue'
   import { dataRecovery } from '../../../core/module/popup'
   import html2canvas from 'html2canvas'
   import { initialization } from '../../../core/module/popup'
   import { ElementType } from '../../../dataset/enum/ElementType'
 
-  // 组件属性定义
+  /**
+   * 月经史数据类型定义
+   */
+  interface MenstrualHistoryData {
+    mensesDay1: number
+    mensesDay2: number
+    menstrualCycleAge1: number
+    menstrualCycleAge2: number
+    menarcheAge: number
+    menopauseAge: number
+  }
+
+  // 组件属性定义，支持外部关闭和数据传入
   const props = withDefaults(
     defineProps<{
-      visible: boolean // 控制弹窗显示
+      close?: () => void
+      data?: MenstrualHistoryData
     }>(),
-    {}
-  )
-
-  const mensesImgRef = ref()
-
-  const computedMenses = reactive({
-    mensesDay1: 0,
-    mensesDay2: 0,
-    menstrualCycleAge1: 0,
-    menstrualCycleAge2: 0,
-    menarcheAge: 0,
-    menopauseAge: 0,
-  })
-
-  // 监听弹窗显示状态，初始化表单数据
-  watch(
-    () => props.visible,
-    () => {},
     {
-      immediate: true,
+      data: () => ({
+        mensesDay1: 0,
+        mensesDay2: 0,
+        menstrualCycleAge1: 0,
+        menstrualCycleAge2: 0,
+        menarcheAge: 0,
+        menopauseAge: 0,
+      }),
     }
   )
 
-  // 保存按钮点击事件
+  const mensesImgRef = ref<HTMLElement | null>(null) // 用于截图的 DOM 引用
+  const loading = ref<boolean>(false)
+  const mensesData = reactive<MenstrualHistoryData>(props.data)
+
+  /**
+   * 提交表单，生成图片并回调
+   */
   const onSubmit = () => {
-    html2canvas(mensesImgRef.value).then((canvas: HTMLCanvasElement) => {
-      const canvasData: string = canvas.toDataURL('image/jpeg', 1.0)
-      initialization({
-        modelValue: true,
-        data: {
-          ...computedMenses,
-          url: canvasData,
-          type: ElementType.BAR_CODE,
-          width: 91,
-          height: 68,
-          eventAttr: ElementType.MENSTRUAL_HISTORY,
-        },
-      })
-    })
+    loading.value = true
+    setTimeout(() => {
+      if (mensesImgRef.value) {
+        html2canvas(mensesImgRef.value).then((canvas: HTMLCanvasElement) => {
+          loading.value = false
+          const canvasData: string = canvas.toDataURL('image/jpeg', 1.0)
+          initialization({
+            modelValue: true,
+            data: {
+              data: mensesData,
+              url: canvasData,
+              type: ElementType.BAR_CODE,
+              width: 91,
+              height: 68,
+              eventAttr: ElementType.MENSTRUAL_HISTORY,
+            },
+          })
+        })
+      } else {
+        loading.value = false
+      }
+    }, 50)
+
     // 关闭弹窗
-    dataRecovery()
+    onClose()
+  }
+
+  /**
+   * 关闭弹窗，优先调用外部 close
+   */
+  const onClose = () => {
+    props.close?.() ?? dataRecovery()
   }
 </script>
 

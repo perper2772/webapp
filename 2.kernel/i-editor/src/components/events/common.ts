@@ -150,7 +150,7 @@ export const eventConfig: EventConfig[] = [
     model: Model.DIALOG,
     sourceType: EventAttr.MENSTRUAL_HISTORY,
     popover: { title: '月经史', width: 400 },
-    props: ['code'],
+    props: ['data'],
   },
 ]
 
@@ -185,6 +185,7 @@ export const popoverBox = async (editor: Editor, currentEl: IElement | undefined
       component: () =>
         h(eventItem.component, {
           ...componentProps,
+          close: () => app.close(),
           confirm: (data: any) => {
             resolve(data) // 提交数据
             app.close() // 关闭弹出框
