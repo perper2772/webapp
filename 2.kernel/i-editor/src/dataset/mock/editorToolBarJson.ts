@@ -545,35 +545,43 @@ const feature: IEditorToolBar[] = [
 
 // 表达式部分对应的数据结构
 const medicalExpression: IEditorToolBar[] = [
-  {
-    label: '体温单',
-    icon: IconClass.TEMPERATURE,
-  },
-  {
-    label: '新生儿体温单',
-    icon: IconClass.NEW_BORN_TEMPERATURE,
-  },
-  {
-    label: '产程图',
-    icon: IconClass.PARTOGRAM,
-    isRightPartLine: true,
-  },
+  //   {
+  //     label: '体温单',
+  //     icon: IconClass.TEMPERATURE,
+  //   },
+  //   {
+  //     label: '新生儿体温单',
+  //     icon: IconClass.NEW_BORN_TEMPERATURE,
+  //   },
+  //   {
+  //     label: '产程图',
+  //     icon: IconClass.PARTOGRAM,
+  //     isRightPartLine: true,
+  //   },
   {
     label: '月经史',
     icon: IconClass.MENSTRUAL,
+    elementType: ElementType.MENSTRUAL_HISTORY,
+    type: editHandleType.DIALOG,
   },
   {
     label: '牙位图',
     icon: IconClass.TOOTH,
+    elementType: ElementType.TOOTH_POSITION,
+    type: editHandleType.DIALOG,
   },
   {
     label: '胎心位置',
     icon: IconClass.FETAL_HEART,
     isRightPartLine: true,
+    elementType: ElementType.FETAL_HEART_POSITION,
+    type: editHandleType.DIALOG,
   },
   {
     label: '特殊符号',
     icon: IconClass.SPECIAL_SYMBOL,
+    elementType: ElementType.SPECIAL_SYMBOL,
+    type: editHandleType.DIALOG,
   },
 ]
 
