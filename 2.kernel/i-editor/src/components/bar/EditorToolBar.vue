@@ -247,6 +247,14 @@
         state.PopUp.button = false
       }
 
+      //点击特殊符号
+      if (ElementType.SPECIAL_SYMBOL == child.elementType) {
+        // 设置弹出框的宽度、可见性、按钮状态和数据
+        state.PopUp.width = '715px'
+        state.PopUp.visible = true
+        state.PopUp.button = false
+      }
+
       // 更新弹出框的状态
       alterpopUp(state.PopUp)
     } else {
