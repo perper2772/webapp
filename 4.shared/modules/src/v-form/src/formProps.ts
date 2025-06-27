@@ -58,11 +58,11 @@ export const formProps = buildProps({
   },
   model: {
     type: Object,
-    default: () => {},
+    default: () => ({}),
   },
   rules: {
     type: Object,
-    default: () => {},
+    default: () => ({}),
   },
   showMessage: {
     type: Boolean,
