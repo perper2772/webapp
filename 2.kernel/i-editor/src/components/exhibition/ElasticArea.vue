@@ -33,6 +33,8 @@
     />
     <!-- 月经史 -->
     <MenstrualHistory v-show="PopUp.elementType == ElementType.MENSTRUAL_HISTORY" :visible="PopUp.visible" />
+    <!-- 特殊符号 -->
+    <SpecialSymbol v-show="PopUp.elementType == ElementType.SPECIAL_SYMBOL" :visible="PopUp.visible" />
   </Elastic>
 </template>
 
@@ -46,6 +48,7 @@
   const Signature = defineAsyncComponent(() => import('./area/Signature.vue'))
   const PageSetting = defineAsyncComponent(() => import('./area/PageSetting.vue'))
   const MenstrualHistory = defineAsyncComponent(() => import('../events/components/MenstrualHistory.vue'))
+  const SpecialSymbol = defineAsyncComponent(() => import('./area/SpecialSymbol.vue'))
   const props = defineProps({
     PopUp: {
       type: Object as () => IPopUp,
