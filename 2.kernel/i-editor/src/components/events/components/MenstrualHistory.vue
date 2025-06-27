@@ -119,10 +119,8 @@
             return true
           },
         }).then((canvas: HTMLCanvasElement) => {
-          console.log(1)
           loading.value = false
           const canvasData: string = canvas.toDataURL('image/jpeg', 1.0)
-
           if (props.close) {
             // 编辑器内替换图片元素
             const { currentElement } = EditorInstance().getCursorRecordData()
