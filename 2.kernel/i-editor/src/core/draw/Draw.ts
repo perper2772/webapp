@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-05 14:13:54
+ * @LastEditTime: 2025-06-27 10:19:28
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\draw\Draw.ts
  * @Description: 绘制信息
  */
@@ -114,7 +114,10 @@ export class Draw {
         (item.type === ElementType.IMAGE ||
           item.type === ElementType.BAR_CODE ||
           item.type === ElementType.QR_CODE ||
-          item.type === ElementType.SIGNATURE)
+          item.type === ElementType.SIGNATURE ||
+          item.type == ElementType.TOOTH ||
+          item.type == ElementType.MENSTRUAL ||
+          item.type == ElementType.FETUS)
       ) {
         // 绘制图片
         this.drawImage.render({ ctx, renderWidth, renderHeight, item })

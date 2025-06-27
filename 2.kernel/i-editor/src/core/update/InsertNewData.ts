@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-26 18:41:53
+ * @LastEditTime: 2025-06-27 10:21:22
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -33,8 +33,7 @@ export class InsertNewData {
       cursorRecordData: ICursorRecordData = editor.getCursorRecordData(), // 获取光标记录数据
       cursorElement: ICursorElement = editor.getCursorElement(),
       tableInsertion: number = 0,
-      newElement: IElement[] = [],
-      { defaultFontlineHeight } = this.editor.getSize().getScaleEditorOption()
+      newElement: IElement[] = []
 
     if (!!evtType && evtType === EventType.INPUT) {
       for (let item of payload as IElement[]) {
@@ -46,6 +45,7 @@ export class InsertNewData {
         })
       }
     }
+
     if (!!evtType && evtType === EventType.ENTER) {
       for (let item of payload as IElement[]) {
         item = { ...cursorElement.inheritedStyle, ...item }
@@ -56,6 +56,7 @@ export class InsertNewData {
         })
       }
     }
+
     // 插入新的控件元素
     if (!!evtType && evtType === EventType.INSERT_ELMENT) {
       newElement.length = 0
@@ -93,13 +94,6 @@ export class InsertNewData {
       for (let item of newElement) {
         item = this.editor.getComputeElment().render(item)
         item.metrics!.defaultWidth = item.metrics!.width
-        // if (item.type == ElementType.CHECKBOX || item.type == ElementType.RADIO) {
-        //   if (!CONTROL_SYMBOL.CONTROL_TYPE_1.includes(item.value as string)) {
-        //     item.metrics!.width = item.metrics!.width! + defaultFontlineHeight!
-        //   }
-        // } else {
-        //   item.metrics!.defaultWidth = item.metrics!.width
-        // }
       }
     }
 
@@ -389,7 +383,10 @@ export class InsertNewData {
       payloads.type == ElementType.IMAGE ||
       payloads.type == ElementType.BAR_CODE ||
       payloads.type == ElementType.QR_CODE ||
-      payloads.type == ElementType.SIGNATURE
+      payloads.type == ElementType.SIGNATURE ||
+      payloads.type == ElementType.TOOTH ||
+      payloads.type == ElementType.MENSTRUAL ||
+      payloads.type == ElementType.FETUS
     ) {
       // 处理图片、条形码、二维码、签名
       newElement.push({ ...payloads, id: generateRandomString() })

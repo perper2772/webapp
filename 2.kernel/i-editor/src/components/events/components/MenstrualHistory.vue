@@ -116,7 +116,7 @@
             data: {
               data: mensesData,
               url: canvasData,
-              type: ElementType.BAR_CODE,
+              type: ElementType.MENSTRUAL,
               width: 105,
               height: 48,
               eventAttr: ElementType.MENSTRUAL_HISTORY,
