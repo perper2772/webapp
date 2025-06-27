@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-27 10:21:22
+ * @LastEditTime: 2025-06-27 10:46:39
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -195,6 +195,31 @@ export class InsertNewData {
         }
       }
     }
+  }
+
+  // 替换单个图形类的元素
+  public replaceImageElement(payload: any) {
+    let elementList: IElementList = this.editor.getElementList(),
+      zone: string = this.editor.getEditorZone(),
+      elementArr: any = elementList[zone],
+      cursorData: ICursorRecordData = this.editor.getCursorRecordData(),
+      newElementArr: any = elementArr
+
+    // 如果是表格里面， 查找到是表格中多少行多少列的数据
+    if (!!cursorData?.tableId) {
+      let tableElement: IElement = elementArr?.elementList?.find((item: IElement) => item?.id === cursorData?.tableId)
+      newElementArr = tableElement?.trArr?.[cursorData?.rowIndex!][cursorData?.colIndex!]
+    }
+
+    // 找到元素并且替换
+    let index: number = newElementArr?.elementList?.findIndex((obj: IElement) => obj?.id === payload?.id)
+    if (index !== -1) newElementArr?.elementList?.splice(index, 1, payload)
+
+    // 设置从第一页渲染
+    this.editor.setPageNo(0)
+
+    // 重新渲染
+    this.editor.render({ isComputeRowAndPage: true })
   }
 
   /**
