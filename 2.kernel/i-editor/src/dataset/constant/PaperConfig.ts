@@ -88,6 +88,7 @@ export const paperConfig: Readonly<IPaperConfig> = {
     { label: '二等分', value: '二等分', width: 241, height: 140 },
     { label: '三等分', value: '三等分', width: 241, height: 93 },
     { label: '新三联', value: '新三联', width: 241, height: 93.1 },
+    { label: '自定义', value: '自定义' },
   ],
   margin: [
     // 边界值设置项

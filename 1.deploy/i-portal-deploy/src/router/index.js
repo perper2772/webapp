@@ -1,7 +1,7 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import NProgress from 'nprogress'
 import 'nprogress/nprogress.css'
-import Home from '../views/home/index.vue'
+import Home from '@/views/home/index.vue'
 import { Index, LoginMSC, ViewWindow } from '@e-hit/kernel--i-context'
 //ViewManager
 import { useAppStore, useNoteStore, useSessionStore, useViewStore } from '@e-hit/shared--stores'

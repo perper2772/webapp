@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-09 10:28:32
+ * @LastEditTime: 2025-06-06 10:00:38
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\EditSetting.ts
  * @Description: 编辑操作设置
  */
@@ -43,21 +43,22 @@ export class EditSetting {
           payload.editType == EditType.COPY ||
           payload.editType == EditType.SHEAR ||
           payload.editType == EditType.SELECT_ALL), // 剪切板功能
+      tableSelection: any = this.editor.getTableSelection(),
       isEdit: Boolean = false
+
     // 判断是否可以进入编辑操作设置
-    if (!!editType_textAlgin) {
-      isEdit = !!editType_textAlgin
-    } else if (!!editType_superOrSub) {
+    if (!!editType_superOrSub) {
       isEdit = !!editType_superOrSub && !!selectionELidArr.length && selectionELidArr.length == 1
-    } else if (!!editType_clearAll) {
-      isEdit = !!editType_clearAll
-    } else if (!!editType_clipboard) {
-      isEdit = !!editType_clipboard
-    } else {
-      isEdit = !!selectionELidArr.length && (!!payload.action || !!payload.editType)
+    } else if (
+      !!editType_textAlgin ||
+      !!editType_clearAll ||
+      !!editType_clipboard ||
+      (!!tableSelection && !!Object.keys(tableSelection).length) ||
+      (!!selectionELidArr.length && (!!payload.action || !!payload.editType))
+    ) {
+      isEdit = true
     }
 
-    console.log(77777, payload)
     if (!isEdit) return
 
     let cursorRecordData: ICursorRecordData = this.editor.getCursorRecordData(),
@@ -87,14 +88,38 @@ export class EditSetting {
       // 设置上下标的时候， 如果选区的节点大于了1个的时候，直接返回
       if ((payload.editType == EditType.SUB || payload.editType == EditType.SUPER) && selectionELidArr.length > 1) return
 
-      // 判断是不是设置表格里面的元素
-      if (!!cursorRecordData.tableId) {
+      // 判断是不是设置表格里面的元素(不是选择了多个单元格， 只是某一个单元格里面的元素)
+      if (!!cursorRecordData.tableId && !Object.keys(tableSelection).length) {
         let curTableElment: any = elementList.filter((item: IElement) => item.id === cursorRecordData.tableId)
         newElementList = curTableElment[0].trArr[cursorRecordData.rowIndex!][cursorRecordData.colIndex!].elementList
       }
 
-      // 对齐操作设置
-      if (editType_textAlgin) {
+      // 设置表格多个选区的里面元素的样式
+      if (!!tableSelection && !!Object.keys(tableSelection).length && !!tableSelection.tableId) {
+        let startEl: any = tableSelection.startEl,
+          endEl: any = tableSelection.endEl
+
+        for (let itemElement of newElementList) {
+          if (!!itemElement.id && itemElement.id == tableSelection.tableId) {
+            for (let trI: number = 0; trI < itemElement.trArr.length; trI++) {
+              if (startEl.rowIndex <= trI && endEl.rowIndex >= trI) {
+                for (let tdI: number = 0; tdI < itemElement.trArr[trI].length; tdI++) {
+                  if (startEl.colIndex <= tdI && endEl.colIndex >= tdI) {
+                    for (let eI: number = 0; eI < itemElement.trArr[trI][tdI].elementList.length; eI++) {
+                      itemElement.trArr[trI][tdI].elementList[eI] = {
+                        ...itemElement.trArr[trI][tdI].elementList[eI],
+                        ...this.settingStyle({ element: itemElement.trArr[trI][tdI].elementList[eI], style: payload }),
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      } else if (editType_textAlgin) {
+        // 对齐操作设置
+        // 设置被选中的元素的对齐方式
         // 设置对齐方式
         let { paragraphStartIndex, paragraphEndIndex } = this.editor
             .getComputeParagraphStartEndElement()
@@ -105,6 +130,7 @@ export class EditSetting {
         if (!!paragraphEndElment.value && paragraphEndElment.value == WRAP) {
           endIndex = paragraphEndIndex + 1
         }
+
         for (let i = paragraphStartIndex; i <= endIndex; i++) {
           newElementList[i] = {
             ...newElementList[i],
@@ -114,7 +140,7 @@ export class EditSetting {
       } else {
         // 字体相关的样式
         newElementList.forEach((element: IElement, i: number) => {
-          if (!!element.id && selectionELidArr.includes(element.id)) {
+          if (!!element.id && (selectionELidArr.includes(element.id) || selectionELidArr == EditType.SELECT_ALL)) {
             // 清空格式
             if (payload.editType == EditType.CLEAR_STYLE) {
               newElementList[i] = this.editor.getComputeElment().render({ value: element.value, id: element.id })
@@ -145,6 +171,7 @@ export class EditSetting {
     let newStyle: IElement = {},
       element: IElement = payload.element,
       { defaultFontSize } = this.editor.getSize().getScaleEditorOption()
+
     switch (payload.style.editType) {
       // 设置字体
       case EditType.FONT:

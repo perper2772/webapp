@@ -20,6 +20,9 @@ export enum ElementType {
   SUPER = 'super', // 上标
   SUB = 'sub', // 下标
   SEPARATOR = 'separator', // 分隔符(横线)
+  PAGE_DIRECTION = 'pageDirection', // 纸张方向
+  PAGE_SIZE = 'pageSize', // 纸张大小
+  PAGE_MARGIN = 'pageMargin', // 纸张边距
   PAGE_BREAK = 'pageBreak', // 分页符
   TEXTAREA = 'textarea', // 多行文本输入框(编辑区)
   CHECKBOX = 'checkbox', // 复选框
@@ -29,6 +32,10 @@ export enum ElementType {
   DIALOG = 'dialog', // 弹框
   FILE = 'file', // 文件
   EDIT = 'edit', // 编辑
+  MENSTRUAL_HISTORY = 'menstrualHistory', // 月经史
+  TOOTH_POSITION = 'toothPosition', // 牙位图
+  FETAL_HEART_POSITION = 'fetalHeartPosition', // 胎心位置
+  SPECIAL_SYMBOL = 'specialSymbol', // 特殊符号
 
   CONTROL = 'control', // 功能控件
   CHECKBOX_GROUP = 'checkboxGroup', // 复选框组

@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-13 15:40:25
  * @LastEditors: actor
- * @LastEditTime: 2025-05-23 15:08:45
+ * @LastEditTime: 2025-06-05 20:07:33
  * @FilePath: \wos-web\2.kernel\i-editor\src\components\broadside\Broadside.vue
  * @Description: 侧边编辑栏
 -->
@@ -74,10 +74,42 @@
           </template>
         </el-radio-group>
       </el-form-item>
+      <!-- 表格 表头配置 -->
+      <template v-if="props.sideConfig.data.type == ElementType.TABLE">
+        <el-form-item label="数据起始行">
+          <el-input-number v-model="props.sideConfig.data.tableStartLoadingRowIndex" :min="1" style="width: 100px" />
+        </el-form-item>
+        <el-form-item label="插入表格">
+          <el-switch v-model="props.sideConfig.data.insert" />
+        </el-form-item>
+        <el-table :data="props.sideConfig.data.columns" border class="table">
+          <el-table-column label="列号" type="index" width="50" align="center" />
+          <el-table-column prop="prop" label="字段名" align="center">
+            <template #default="{ row }">
+              <el-form-item>
+                <el-input v-model="row.prop" />
+              </el-form-item>
+            </template>
+          </el-table-column>
+          <el-table-column prop="associatedField" label="关联字段" align="center">
+            <template #default="{ row }">
+              <el-form-item>
+                <el-input v-model="row.associatedField" />
+              </el-form-item>
+            </template>
+          </el-table-column>
+          <el-table-column prop="isCode" label="展示编码" align="center" width="70">
+            <template #default="{ row }">
+              <el-switch v-model="row.isCode" />
+            </template>
+          </el-table-column>
+        </el-table>
+      </template>
+
       <template v-if="isSmallControlType">
         <p class="dotted_line" v-if="props.sideConfig.data.eventAttr != undefined"></p>
         <el-form-item label="事件属性" v-if="props.sideConfig.data.eventAttr != undefined">
-          <el-select v-model="props.sideConfig.data.eventAttr">
+          <el-select v-model="props.sideConfig.data.eventAttr" clearable>
             <el-option v-for="item in eventOptions" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
@@ -288,7 +320,18 @@
   watch(
     () => props.sideConfig.data,
     () => {
-      console.log(55555, props.sideConfig.data)
+      // 仅在类型为 TABLE 时处理
+      if (props.sideConfig.data.type === ElementType.TABLE) {
+        // 若 columns 非数组或为空，则根据 cols 自动生成默认结构
+        if (!Array.isArray(props.sideConfig.data.columns) || props.sideConfig.data.columns.length === 0) {
+          const cols = Array.isArray(props.sideConfig.data.cols) ? props.sideConfig.data.cols : []
+          props.sideConfig.data.columns = cols.map(() => ({
+            prop: '',
+            associatedField: '',
+            isCode: false,
+          }))
+        }
+      }
     },
     {
       deep: true,
@@ -321,6 +364,7 @@
       deep: true,
     }
   )
+
   // 定义一个计算属性来获取正确的格式选项
   const defaultTextFormat = computed(() => {
     return props.sideConfig.data.type === ElementType.INPUT ? textFormat : dateLayout
@@ -461,5 +505,10 @@
     height: 1px;
     border-bottom: 1px dashed #cbcbcb;
     margin-bottom: 15px;
+  }
+  .table {
+    .el-form-item {
+      margin-bottom: 0;
+    }
   }
 </style>

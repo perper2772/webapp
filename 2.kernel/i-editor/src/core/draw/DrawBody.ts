@@ -203,20 +203,20 @@ export class DrawBody {
         //单元格是否跨行
         if (tableData[a][b].row) {
           //是否大于当前页数
-          if (rowList.DrawHeight[a + tableData[a][b].row - 1].currentPage < postPlotData.currentPage) {
+          if (rowList.DrawHeight?.[a + tableData[a][b].row - 1]?.currentPage! < postPlotData?.currentPage) {
             rowList.DrawHeight[a + tableData[a][b].row - 1].currentPage = postPlotData.currentPage
             rowList.DrawHeight[a + tableData[a][b].row - 1].renderHeight = postPlotData.renderHeight
-          } else if (rowList.DrawHeight[a + tableData[a][b].row - 1].renderHeight < postPlotData.renderHeight) {
+          } else if (rowList.DrawHeight?.[a + tableData[a][b]?.row - 1]?.renderHeight < postPlotData?.renderHeight) {
             //
             rowList.DrawHeight[a + tableData[a][b].row - 1].renderHeight = postPlotData.renderHeight
           }
         } else {
-          if (rowList.DrawHeight[a].currentPage < postPlotData.currentPage) {
+          if (rowList.DrawHeight[a]?.currentPage < postPlotData?.currentPage) {
             rowList.DrawHeight[a].currentPage = postPlotData.currentPage
             rowList.DrawHeight[a].renderHeight = postPlotData.renderHeight
           } else if (
-            rowList.DrawHeight[a].currentPage == postPlotData.currentPage &&
-            rowList.DrawHeight[a].renderHeight < postPlotData.renderHeight
+            rowList.DrawHeight[a]?.currentPage == postPlotData?.currentPage &&
+            rowList.DrawHeight[a]?.renderHeight < postPlotData?.renderHeight
           ) {
             rowList.DrawHeight[a].renderHeight = postPlotData.renderHeight
           }
