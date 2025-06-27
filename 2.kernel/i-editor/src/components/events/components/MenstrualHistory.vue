@@ -112,7 +112,14 @@
     loading.value = true
     setTimeout(() => {
       if (mensesImgRef.value) {
-        html2canvas(mensesImgRef.value).then((canvas: HTMLCanvasElement) => {
+        html2canvas(mensesImgRef.value, {
+          useCORS: true,
+          ignoreElements: (e) => {
+            if (e.contains(mensesImgRef.value) || (mensesImgRef.value && mensesImgRef.value.contains(e))) return false
+            return true
+          },
+        }).then((canvas: HTMLCanvasElement) => {
+          console.log(1)
           loading.value = false
           const canvasData: string = canvas.toDataURL('image/jpeg', 1.0)
 
