@@ -122,6 +122,8 @@
     "git-revision-webpack-plugin": "^5.0.0",
     "handsontable": "^12.1.2",
     "highlight.js": "^11.7.0",
+    "html2canvas": "^1.4.1",
+    "husky": "^8.0.3",
     "insert-css": "^2.0.0",
     "interactjs": "^1.10.27",
     "js-cookie": "^3.0.5",

@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-04 10:52:01
+ * @LastEditTime: 2025-06-27 10:46:39
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -14,7 +14,7 @@ import { ElementType } from '../../dataset/enum/ElementType'
 import { EventType } from '../../dataset/enum/EventType'
 import { generateRandomString } from '../../utils/generateMixed'
 import { clearInvalidStrArrSpaces } from '../../utils/clearInvalidSpaces'
-import { CONTROL_TYPE, CONTROL_SYMBOL } from '../../dataset/constant/Common'
+import { CONTROL_TYPE, CONTROL_SYMBOL, WRAP } from '../../dataset/constant/Common'
 import { sideConfigFormUp } from '../../core/module/popup'
 import { ElMessage } from 'element-plus'
 
@@ -33,8 +33,7 @@ export class InsertNewData {
       cursorRecordData: ICursorRecordData = editor.getCursorRecordData(), // 获取光标记录数据
       cursorElement: ICursorElement = editor.getCursorElement(),
       tableInsertion: number = 0,
-      newElement: IElement[] = [],
-      { defaultFontlineHeight } = this.editor.getSize().getScaleEditorOption()
+      newElement: IElement[] = []
 
     if (!!evtType && evtType === EventType.INPUT) {
       for (let item of payload as IElement[]) {
@@ -46,6 +45,7 @@ export class InsertNewData {
         })
       }
     }
+
     if (!!evtType && evtType === EventType.ENTER) {
       for (let item of payload as IElement[]) {
         item = { ...cursorElement.inheritedStyle, ...item }
@@ -56,6 +56,7 @@ export class InsertNewData {
         })
       }
     }
+
     // 插入新的控件元素
     if (!!evtType && evtType === EventType.INSERT_ELMENT) {
       newElement.length = 0
@@ -70,6 +71,7 @@ export class InsertNewData {
           payloads.type == ElementType.RADIO ||
           payloads.type == ElementType.BACK_COLOR ||
           payloads.type == ElementType.QR_CODE ||
+          payloads.type == ElementType.BAR_CODE ||
           payloads.type == ElementType.IMAGE ||
           payloads.type == ElementType.SIGNATURE
         ) {
@@ -92,13 +94,6 @@ export class InsertNewData {
       for (let item of newElement) {
         item = this.editor.getComputeElment().render(item)
         item.metrics!.defaultWidth = item.metrics!.width
-        // if (item.type == ElementType.CHECKBOX || item.type == ElementType.RADIO) {
-        //   if (!CONTROL_SYMBOL.CONTROL_TYPE_1.includes(item.value as string)) {
-        //     item.metrics!.width = item.metrics!.width! + defaultFontlineHeight!
-        //   }
-        // } else {
-        //   item.metrics!.defaultWidth = item.metrics!.width
-        // }
       }
     }
 
@@ -137,6 +132,99 @@ export class InsertNewData {
     }
   }
 
+  /**
+   * 替换动态表格整行的数据
+   */
+  public replaceTableRowElement(payload: any) {
+    let { data, elementArr } = payload,
+      cursorRecordData: any = this.editor.getCursorRecordData(),
+      columns: any = cursorRecordData.tableConfigAttr.columns
+
+    // 传进来的新值是undefined，直接返回， 但可以是空值
+    if (!data || (!!data && !Object.keys(data).length) || data == undefined) return
+
+    // 查找需要替换更新的哪一个动态表格的哪一行数据
+    for (let i = 0; i < elementArr.elementList.length; i++) {
+      let item: IElement = elementArr.elementList[i]
+      if (!!cursorRecordData.tableId && !!item.id && item.id === cursorRecordData.tableId) {
+        let curRowElementList: any = item.trArr[cursorRecordData.rowIndex!]
+
+        for (let j: number = 0; j < curRowElementList.length; j++) {
+          let curElemnt: IElement = JSON.parse(JSON.stringify(curRowElementList[j].elementList[0])),
+            newElementList: IElement[] = [],
+            curElemntNewVal: string = data[columns[j].prop]
+
+          // 添加新元素
+          if (!!curElemntNewVal) {
+            for (let n: number = 0; n < curElemntNewVal.length; n++) {
+              let newElement: IElement = {
+                  ...curElemnt,
+                  value: curElemntNewVal[n],
+                },
+                newElementObj = {
+                  ...this.editor.getComputeElment().render(newElement),
+                  id: generateRandomString(),
+                }
+              newElementList.push(newElementObj)
+            }
+          }
+
+          // 是不是控件, 需要在首尾添加空间符号
+          if (!!curElemnt.controlType) {
+            let val1: string = curElemnt.controlType == CONTROL_TYPE.TYPE2 ? '[' : '{',
+              val2: string = curElemnt.controlType == CONTROL_TYPE.TYPE2 ? ']' : '}'
+
+            newElementList.unshift({
+              ...this.editor.getComputeElment().render({ ...curElemnt, value: val1 }),
+              id: generateRandomString(),
+            })
+            newElementList.push({
+              ...this.editor.getComputeElment().render({ ...curElemnt, value: val2 }),
+              id: generateRandomString(),
+            })
+          }
+
+          // 结束后添加一个换行符
+          newElementList.push({
+            ...this.editor.getComputeElment().render({ value: WRAP }),
+            id: generateRandomString(),
+          })
+
+          // 对整个单元格赋值
+          curRowElementList[j].elementList = newElementList
+        }
+      }
+    }
+  }
+
+  // 替换单个图形类的元素
+  public replaceImageElement(payload: any) {
+    let elementList: IElementList = this.editor.getElementList(),
+      zone: string = this.editor.getEditorZone(),
+      elementArr: any = elementList[zone],
+      cursorData: ICursorRecordData = this.editor.getCursorRecordData(),
+      newElementArr: any = elementArr
+
+    // 如果是表格里面， 查找到是表格中多少行多少列的数据
+    if (!!cursorData?.tableId) {
+      let tableElement: IElement = elementArr?.elementList?.find((item: IElement) => item?.id === cursorData?.tableId)
+      newElementArr = tableElement?.trArr?.[cursorData?.rowIndex!][cursorData?.colIndex!]
+    }
+
+    // 找到元素并且替换
+    let index: number = newElementArr?.elementList?.findIndex((obj: IElement) => obj?.id === payload?.id)
+    if (index !== -1) newElementArr?.elementList?.splice(index, 1, payload)
+
+    // 设置从第一页渲染
+    this.editor.setPageNo(0)
+
+    // 重新渲染
+    this.editor.render({ isComputeRowAndPage: true })
+  }
+
+  /**
+   * 替换单个控件元素
+   */
   public replaceElement(payload: any) {
     let { element, data, temlIndex, elementArr, temlIndexNo = null } = payload,
       code: string = element?.code,
@@ -145,7 +233,7 @@ export class InsertNewData {
       inheritAttr: IElement = {},
       text: string = ''
 
-    // 传进来的新值是undefined，直接返回， 单可以是空值
+    // 传进来的新值是undefined，直接返回， 但可以是空值
     if ((typeof data === 'object' && (data.code == undefined || data.name == undefined)) || data == undefined) return
 
     // 查找需要替换更新的控件
@@ -276,6 +364,25 @@ export class InsertNewData {
   }
 
   /**
+   * 替换表格行数据
+   * @param data 替换的行数据
+   */
+  public replaceTableRowData(data: any) {
+    let elementList: IElementList = this.editor.getElementList()
+
+    for (let key in elementList) {
+      let elementArr: IElement[] = elementList[key]
+      this.replaceTableRowElement({ data, elementArr })
+    }
+
+    // 设置从第一页渲染
+    this.editor.setPageNo(0)
+
+    // 重新渲染
+    this.editor.render({ isComputeRowAndPage: true })
+  }
+
+  /**
    * 新增控制元素
    * 该方法根据不同的元素类型，将新元素插入到指定位置或展示提示信息
    * 主要处理了图片、条形码、二维码、签名等特殊元素的插入逻辑，并考虑了控件类型的包装
@@ -294,14 +401,17 @@ export class InsertNewData {
     cursorElement: ICursorElement
   ) {
     // 插入新元素
-    let payloads = payload as IElement
+    let payloads = JSON.parse(JSON.stringify(payload as IElement))
     // 获取默认值和占位符的值
     //处理图片、条形码、二维码、签名
     if (
       payloads.type == ElementType.IMAGE ||
       payloads.type == ElementType.BAR_CODE ||
       payloads.type == ElementType.QR_CODE ||
-      payloads.type == ElementType.SIGNATURE
+      payloads.type == ElementType.SIGNATURE ||
+      payloads.type == ElementType.TOOTH ||
+      payloads.type == ElementType.MENSTRUAL ||
+      payloads.type == ElementType.FETUS
     ) {
       // 处理图片、条形码、二维码、签名
       newElement.push({ ...payloads, id: generateRandomString() })
@@ -374,9 +484,15 @@ export class InsertNewData {
         data: { ...newElement[1] },
       })
     } else if (payloads.type == ElementType.TABLE) {
-      newElement = []
-      newElement.push({ ...payload, id: generateRandomString() })
       //表格数据
+      payload = { ...payload, id: generateRandomString() }
+      newElement = []
+      newElement.push(payload)
+      // 展示侧边框
+      sideConfigFormUp({
+        modelValue: true,
+        data: payload,
+      })
     } else {
       if (cursorElement.inComponent && cursorElement.optionsType != CONTROL_TYPE.TYPE2) {
         // 花括号不能插入
