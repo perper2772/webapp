@@ -2,15 +2,19 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-18 14:39:07
  * @LastEditors: actor
- * @LastEditTime: 2025-05-23 15:10:07
+ * @LastEditTime: 2025-06-05 19:38:35
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\event\incident\mousedown.ts
  * @Description: 鼠标按下事件，用于鼠标按下时触发
  */
 import { CanvasEvent } from '../CanvasEvent'
 import { EditType, EventType } from '../../../dataset/enum/EventType'
+import { ElementType } from '../../../dataset/enum/ElementType'
 import { sideConfigFormUp } from '../../../core/module/popup'
 import { ICursorElement } from '../../../interface/IElementList'
 import { EditorZone } from '../../../dataset/enum/Editor'
+import { createApp, h, Component, VNode } from 'vue'
+import ImgResize from '../../../components/ImgResize.vue'
+
 /**
  * 处理鼠标按下事件
  *
@@ -90,16 +94,19 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
       editorCursor.style.display = 'none'
     }
 
-    let cursorElement: ICursorElement = editor.getCursorElement(),
-      tableConfigAttr: any = editor.getCursorRecordData().tableConfigAttr
+    let cursorElement: ICursorElement = editor.getCursorElement()
+    // tableConfigAttr: any = editor.getCursorRecordData().tableConfigAttr
 
-    if (cursorElement.inComponent || !!tableConfigAttr) {
+    if (
+      cursorElement.inComponent ||
+      (!!cursorElement.inheritedTableStyle && Object.keys(cursorElement.inheritedTableStyle).length)
+    ) {
       let sideConfig: any = {}
       if (cursorElement.inComponent) {
         sideConfig = cursorElement.inheritedStyle
       }
-      if (!!tableConfigAttr) {
-        sideConfig.tableConfigAttr = tableConfigAttr
+      if (!!cursorElement.inheritedTableStyle && Object.keys(cursorElement.inheritedTableStyle).length) {
+        sideConfig = cursorElement.inheritedTableStyle
       }
       //点击文本框
       sideConfigFormUp({
@@ -111,6 +118,48 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
         modelValue: false,
         data: {},
       })
+    }
+
+    // 获取光标相关数据
+    const cursorRecordData = editor.getCursorRecordData()
+
+    // 移除已存在的图片调整容器（避免重复）
+    const parentNode = editor.getContainerParentNode()
+    const existResizeContainer = parentNode.querySelector('#img-resize-container') as HTMLDivElement | null
+    if (existResizeContainer) {
+      existResizeContainer.remove()
+    }
+
+    // 判断当前元素是否为图片（有 url）
+    if (cursorRecordData.currentElement?.url && cursorRecordData.currentElement?.eventAttr != ElementType.MENSTRUAL_HISTORY) {
+      // 计算图片调整组件的定位
+      let top = 0
+      let left = cursorRecordData.x
+
+      // 判断是否为同一元素，决定 top/left 的计算方式
+      if (cursorRecordData.currentElement.id === cursorRecordData.nxetEl.id) {
+        top = cursorRecordData.y - cursorRecordData.h - cursorRecordData.dataSetCurrent.ascent
+      } else {
+        top = cursorRecordData.y + cursorRecordData.dataSetCurrent.ascent / 2
+        left = left - cursorRecordData.currentElement.width
+      }
+
+      // 创建 Vue 应用实例，传递图片及编辑器相关参数
+      const app = createApp(ImgResize, {
+        top: top,
+        left: left,
+        width: cursorRecordData.currentElement.width,
+        height: cursorRecordData.currentElement.height,
+        imgUrl: cursorRecordData.currentElement.url,
+        editor: editor,
+      })
+
+      // 创建并挂载容器
+      const div = document.createElement('div')
+      div.style.display = 'inline-block'
+      div.id = 'img-resize-container'
+      parentNode.appendChild(div)
+      app.mount(div)
     }
   } else if (evt.button === 1) {
     console.log('鼠标中键按下')

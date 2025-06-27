@@ -238,6 +238,15 @@
         state.PopUp.button = false
         state.PopUp.data = { ...textSignatureInput } // 初始化签名数据
       }
+
+      //点击月经史
+      if (ElementType.MENSTRUAL_HISTORY == child.elementType) {
+        // 设置弹出框的宽度、可见性、按钮状态和数据
+        state.PopUp.width = '400px'
+        state.PopUp.visible = true
+        state.PopUp.button = false
+      }
+
       // 更新弹出框的状态
       alterpopUp(state.PopUp)
     } else {
