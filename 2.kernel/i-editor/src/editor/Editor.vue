@@ -3,13 +3,12 @@
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-19 18:19:03
+ * @LastEditTime: 2025-06-27 17:30:05
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
 <template>
   <div class="emr-editor">
-    <div style="font-size: 30px" @click="saveClick">保存</div>
     <div ref="refEditMain" :class="['canvas-editor-main w-pct-100 h-pct-100 fx-col-c left-editor']">
       <!-- 顶部工具栏目 -->
       <EditorToolBar />
@@ -40,11 +39,11 @@
       </div>
 
       <!-- 底部栏 -->
-      <EditorBottomBar
+      <!-- <EditorBottomBar
         :scale="!!tmplData.scale ? tmplData.scale : editorOption.scale"
         @updateFullScreen="getUpdateFullScreen"
         @updateEditorScale="getUpdateEditorScale"
-      />
+      /> -->
       <!-- 弹出框 -->
       <ElasticArea :PopUp="state.PopUp"></ElasticArea>
       <!-- 下拉框 -->
@@ -137,6 +136,7 @@
       tmplData.value = tmplJson
       nextTick(() => {
         let container: HTMLElement = refCanvasContainer.value!
+        console.log(333, refCanvasContainer.value!.parentNode?.parentNode)
         // EditorInstance(container, tmplData.value)
         inst.value = EditorInstance({ container, tmplData: tmplData.value, mode: props.mode })
 
@@ -164,10 +164,6 @@
       refEditMain.value!.classList.remove(IconClass.FULL_SCREEN)
       refEditMain.value!.classList.add(IconClass.EXIT_FULL_SCREEN)
     }
-  }
-
-  const saveClick = () => {
-    console.log('保存的数据:', EditorInstance().getCanvasData())
   }
 
   // 放大缩小编辑器
@@ -247,7 +243,7 @@
     }
   }
   .canvas-editor-main {
-    border: 1px solid var(--whiteBlue);
+    border: 1px solid var(--lightGray);
     position: relative;
   }
 
