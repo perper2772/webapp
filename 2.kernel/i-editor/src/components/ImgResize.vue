@@ -165,7 +165,9 @@
           height: resize.height,
         },
       }
-      console.log(imgElementData)
+
+      props.editor.getInsertNewData().replaceImageElement(imgElementData)
+
       document.removeEventListener('pointermove', onPointerMove)
       document.removeEventListener('pointerup', onPointerUp)
     }
