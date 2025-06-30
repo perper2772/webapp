@@ -29,6 +29,7 @@
       left: number // 选区左侧位置
       imgUrl: string // 图片地址
       editor: Editor // 编辑器实例
+      removeImageResize: (container: HTMLDivElement) => void // 移除图片调整组件方法
     }>(),
     {
       width: 0,
@@ -165,9 +166,11 @@
           height: resize.height,
         },
       }
-
+      // 替换编辑器中的图片元素
       props.editor.getInsertNewData().replaceImageElement(imgElementData)
-
+      // 移除图片调整组件
+      props.removeImageResize(props.editor.getContainerParentNode() as HTMLDivElement)
+      // 移除事件监听
       document.removeEventListener('pointermove', onPointerMove)
       document.removeEventListener('pointerup', onPointerUp)
     }
