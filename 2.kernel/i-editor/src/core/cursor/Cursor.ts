@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-26 13:56:07
+ * @LastEditTime: 2025-06-30 15:02:43
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -864,7 +864,11 @@ export class Cursor {
 
         //如果当前元素为最后一个元素，则当前元素为当前光标所在元素
         if (index + 1 == curRowElementList.length) {
-          curLoc.currentElement = dataSetCurrentElment
+          curLoc.currentElement = {
+            ...dataSetCurrentElment,
+            x: curLoc.x,
+            y: curLoc.y,
+          }
 
           if (dataSetCurrentElment.value == WRAP) {
             curLoc.nxetEl = dataSetCurrentElment
@@ -889,7 +893,15 @@ export class Cursor {
           }
         }
       } else {
-        curLoc.currentElement = dataSetCurrentElment
+        // 保留当前触发的元素的位置
+        let offsetXY = {
+          x: curLoc.x,
+          y: dataSetCurrent.renderCoordinate.endY - dataSetCurrent?.height! - dataSetCurrent?.ascent! / 2,
+        }
+        curLoc.currentElement = {
+          ...dataSetCurrentElment,
+          offsetXY,
+        }
 
         let currentVal: string | number = dataSetCurrentElment.value!,
           isControlEndSymbol = !!currentVal
