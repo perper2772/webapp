@@ -199,6 +199,7 @@ APP_GLOBAL.ENV.PRO = {
   'basis--i-context': 'http://localhost:4004',
   'demo--i-test': 'http://localhost:4005',
   'i-epc': 'http://192.168.110.90/dev/webapp/i-epc',
+  'i-emr': 'http://192.168.110.90/dev/webapp/i-emr',
 }
 //注册全局方法
 APP_GLOBAL.FUNC = {}
