@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-17 16:00:15
+ * @LastEditTime: 2025-06-27 17:26:55
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -390,6 +390,14 @@ export default function EditorInstance(payload?: any) {
 
     // 清空容器
     container.innerHTML = ''
+
+    // 计算容器的宽度来放大canvas画布
+    let { width } = container?.parentNode?.parentNode?.getBoundingClientRect(),
+      curPaper = instData?.editorOption?.currentPaper
+
+    if (!!width && width > curPaper?.width) {
+      instData.editorOption.scale = Math.floor((width / curPaper?.width) * 100) / 100 - 0.01
+    }
 
     // 初始化编辑器实例
     console.log('编辑器绘制的数据：', instData, '原始数据：', initialData)

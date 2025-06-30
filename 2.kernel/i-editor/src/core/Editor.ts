@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-17 11:24:38
+ * @LastEditTime: 2025-06-27 17:16:55
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -413,7 +413,7 @@ export default class Editor {
       mainEdtiorContainer = this.container?.parentNode as HTMLDivElement
     mainEdtiorContainer!.style.position = 'relative'
     mainEdtiorContainer!.style.width = `${width * scale!}px`
-    mainEdtiorContainer!.style.margin = '5px auto 0'
+    // mainEdtiorContainer!.style.margin = '5px auto 0'
   }
   /**
    * 初始化上下文配置
