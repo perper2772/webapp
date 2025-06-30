@@ -151,21 +151,23 @@
         maxWidth = Math.min(maxWidth, cols[colIndex])
       }
 
+      // 获取缩放比例
+      const scale: number = props.editor.getSize().getScaleEditorOption().scale ?? 1
+
       // 限制宽度和高度
-      resize.width = Math.min(resize.width, maxWidth)
-      resize.height = Math.min(resize.height, pageHeight)
+      resize.width = Number((Math.min(resize.width, maxWidth) / scale).toFixed(2))
+      resize.height = Number((Math.min(resize.height, pageHeight) / scale).toFixed(2))
+
+      // 组装新的图片尺寸数据
+      const sizes = { width: resize.width, height: resize.height }
 
       // 构造新的图片元素数据
       const imgElementData: IElement = {
         ...currentElement,
-        width: resize.width,
-        height: resize.height,
-        metrics: {
-          ...currentElement?.metrics,
-          width: resize.width,
-          height: resize.height,
-        },
+        ...sizes,
+        metrics: { ...currentElement?.metrics, ...sizes },
       }
+
       // 替换编辑器中的图片元素
       props.editor.getInsertNewData().replaceImageElement(imgElementData)
       // 移除图片调整组件
