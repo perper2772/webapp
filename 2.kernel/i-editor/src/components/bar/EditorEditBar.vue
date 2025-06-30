@@ -3,13 +3,13 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-04-25 15:33:30
- * @FilePath: \webapp\2.kernel\i-editor\src\components\bar\EditorEditBar.vue
+ * @LastEditTime: 2025-06-27 17:18:42
+ * @FilePath: \wos-web\2.kernel\i-editor\src\components\bar\EditorEditBar.vue
  * @Description: 编辑器工具
 -->
 <template>
   <div class="editor-Editbar w-pct-100">
-    <div :class="['editbar pt-10 pb-10 fx-row-str fx-w fx-j-c']" v-show="editBarJson.length > 0">
+    <div :class="['editbar pt-10 pb-10 fx-row-str fx-w']" v-show="editBarJson.length > 0">
       <div
         v-for="child of editBarJson"
         :key="child.label"
@@ -126,6 +126,7 @@
 <style scoped lang="scss">
   .editor-Editbar {
     background-color: var(--lightGray);
+    border-bottom: 1px solid var(--mediumgray);
 
     .toolbar-tabs-item {
       border-bottom: 2px solid transparent;
@@ -140,6 +141,7 @@
     }
 
     .editbar {
+      background-color: var(--white);
       .editbar-item {
         > div {
           &:hover {

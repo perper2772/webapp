@@ -124,11 +124,7 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
     const cursorRecordData = editor.getCursorRecordData()
 
     // 移除已存在的图片调整容器（避免重复）
-    const parentNode = editor.getContainerParentNode()
-    const existResizeContainer = parentNode.querySelector('#img-resize-container') as HTMLDivElement | null
-    if (existResizeContainer) {
-      existResizeContainer.remove()
-    }
+    removeImageResize(container)
 
     // 判断当前元素是否为图片（有 url）
     if (cursorRecordData.currentElement?.url && cursorRecordData.currentElement?.eventAttr != ElementType.MENSTRUAL_HISTORY) {
@@ -152,16 +148,27 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
         height: cursorRecordData.currentElement.height,
         imgUrl: cursorRecordData.currentElement.url,
         editor: editor,
+        removeImageResize: removeImageResize,
       })
 
       // 创建并挂载容器
       const div = document.createElement('div')
       div.style.display = 'inline-block'
       div.id = 'img-resize-container'
-      parentNode.appendChild(div)
+      container.appendChild(div)
       app.mount(div)
     }
   } else if (evt.button === 1) {
     console.log('鼠标中键按下')
+  }
+}
+
+/** * 移除图片调整组件
+ * @param container 编辑器容器
+ */
+const removeImageResize = (container: HTMLDivElement) => {
+  const existResizeContainer = container.querySelector('#img-resize-container') as HTMLDivElement | null
+  if (existResizeContainer) {
+    existResizeContainer.remove()
   }
 }
