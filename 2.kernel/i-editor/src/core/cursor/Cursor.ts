@@ -866,8 +866,8 @@ export class Cursor {
         if (index + 1 == curRowElementList.length) {
           curLoc.currentElement = {
             ...dataSetCurrentElment,
-            x: curLoc.x,
-            y: curLoc.y,
+            x: curLoc.x * scale!,
+            y: curLoc.y * scale!,
           }
 
           if (dataSetCurrentElment.value == WRAP) {
@@ -895,8 +895,8 @@ export class Cursor {
       } else {
         // 保留当前触发的元素的位置
         let offsetXY = {
-          x: curLoc.x,
-          y: dataSetCurrent.renderCoordinate.endY - dataSetCurrent?.height! - dataSetCurrent?.ascent! / 2,
+          x: curLoc.x * scale!,
+          y: (dataSetCurrent.renderCoordinate.endY - dataSetCurrent?.height! - dataSetCurrent?.ascent! / 2) * scale!,
         }
         curLoc.currentElement = {
           ...dataSetCurrentElment,
