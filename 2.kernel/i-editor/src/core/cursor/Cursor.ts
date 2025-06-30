@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-04 17:02:07
+ * @LastEditTime: 2025-06-26 13:56:07
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -40,32 +40,43 @@ export class Cursor {
       elementList: IElement[] = this.elementList[zone]!.elementList!,
       curTableElemnt: any = elementList.filter((item: IElement) => item.id == cursorData.tableId), // 当前触发的表格
       curTrElement: any = curTableElemnt[0]?.trArr[cursorData.rowIndex!], // 当前触发的tr
-      columns: string = cursorData.tableConfigAttr.columns, //动态表格每列渲染的字段
+      columns: any = cursorData.tableConfigAttr.columns, //动态表格每列渲染的字段
       initialData: any =
         Number(cursorData.temlIndex!) >= 0 ? this.editor.getInitialData()[cursorData.temlIndex!] : this.editor.getInitialData(), // 当前的数据（包含初始化元素和json）
       startRowIndex: number = cursorData.tableConfigAttr.tableStartLoadingRowIndex - 1, //  动态表格开始加载的位置
       curTrJson: any = {} // 初始化当前行需要设置的数据
 
     // 必须触发从开始动态加载的行开始以以后的表格行
-    if (Number(cursorData?.rowIndex!) > startRowIndex) {
+    if (Number(cursorData?.rowIndex!) >= startRowIndex && !!initialData.json[cursorData.tableConfigAttr?.code]) {
       let curhandleTrJson: any = initialData.json[cursorData.tableConfigAttr?.code][Number(cursorData?.rowIndex!) - startRowIndex]
 
       if (!!curhandleTrJson) {
         curTrJson = JSON.parse(JSON.stringify(curhandleTrJson))
 
         for (let colI: number = 0; colI < curTrElement.length; colI++) {
-          if (!!columns[colI] && curTrJson.hasOwnProperty(columns[colI])) {
+          if (!!columns[colI].prop && curTrJson.hasOwnProperty(columns[colI].prop)) {
             let tdElement = curTrElement[colI].elementList,
               tdValue: string = ''
 
             for (let j: number = 0; j < tdElement.length; j++) {
               let obj: IElement = tdElement[j]
-              if (!!obj && !!obj.value && !(j + 1 == tdElement.length && obj.value == WRAP)) {
+              if (
+                !!obj &&
+                !!obj.value &&
+                !(j + 1 == tdElement.length && obj.value == WRAP) &&
+                !(
+                  !!obj.controlType &&
+                  (obj.value == CONTROL_SYMBOL.CONTROL_TYPE_1[0] ||
+                    obj.value == CONTROL_SYMBOL.CONTROL_TYPE_1[1] ||
+                    obj.value == CONTROL_SYMBOL.CONTROL_TYPE_2[0] ||
+                    obj.value == CONTROL_SYMBOL.CONTROL_TYPE_2[1])
+                )
+              ) {
                 tdValue += obj.value
               }
             }
 
-            curTrJson[columns[colI]] = tdValue
+            curTrJson[columns[colI].prop] = tdValue
           }
         }
       }
@@ -80,6 +91,7 @@ export class Cursor {
    * @param evtType 通过什么事件类型来定位光标位置的， 不传就默认鼠标移动事件，不会精准定位到某个元素
    */
   public getCursorPosition(payload: any) {
+    console.log(44444444, payload)
     // 初始化数据
     let { x = 0, y = 0, evtType } = payload,
       zone: string = this.editor.getEditorZone(),
@@ -181,10 +193,17 @@ export class Cursor {
         evtType == EventType.INSERT_ELMENT ||
         evtType == EventType.DELETE ||
         evtType == EventType.BACK_SPACE ||
-        evtType == EventType.ENTER
+        evtType == EventType.ENTER ||
+        evtType == EventType.ARROW_UP ||
+        evtType == EventType.ARROW_DOWN ||
+        evtType == EventType.ARROW_LEFT ||
+        evtType == EventType.ARROW_RIGHT ||
+        evtType == EventType.TAB
       ) {
         let cursorRecordData: ICursorRecordData = this.editor.getCursorRecordData(),
           curRowListData: any = this.findRowList({ rowList, cursorRecordData })
+
+        console.log(22222, curRowListData, cursorRecordData)
 
         if (curRowListData?.curRow?.elementList?.length == 1) {
           curLoc.h = curRowListData.curRow.elementList[0].metrics?.height! + curRowListData.curRow.elementList[0].metrics?.ascent!
@@ -221,7 +240,12 @@ export class Cursor {
         }
 
         curlocElData = curRowListData.curlocElData
-        cursorData = cursorRecordData
+        cursorData = {
+          ...cursorRecordData,
+          dataSetCurrent: curRowListData?.curRow,
+          currentElement: !!cursorRecordData.prevEl ? cursorRecordData.prevEl : cursorRecordData.nxetEl,
+          // currentElement: cursorRecordData.prevEl,
+        }
         cursorPosStartX += curRowListData.offsetX + initialX
 
         if (!!dataSetCurrent && !!dataSetCurrent.elementList && dataSetCurrent.elementList.length > 0) {
@@ -251,9 +275,9 @@ export class Cursor {
           }
         }
         pageNumber =
-          dataSetCurrent.renderCoordinate?.startPage > 0
-            ? dataSetCurrent.renderCoordinate.startPage - 1
-            : dataSetCurrent.renderCoordinate.startPage
+          dataSetCurrent?.renderCoordinate?.startPage > 0
+            ? dataSetCurrent?.renderCoordinate?.startPage - 1
+            : dataSetCurrent?.renderCoordinate?.startPage
 
         if (zone == EditorZone.HEADER || zone == EditorZone.FOOTER) {
           pageNumber = pageNo
@@ -264,12 +288,17 @@ export class Cursor {
 
       curLoc.y =
         (currentPaper!.height! * pageNumber + pageGap! * pageNumber) * scale! +
-        dataSetCurrent.renderCoordinate.endY * scale! -
+        dataSetCurrent?.renderCoordinate?.endY * scale! -
         curLoc.h
       curLoc.x = cursorPosStartX
+      cursorData = {
+        ...cursorData,
+        ...curLoc,
+      }
       // 存放鼠标的数据
       console.log('光标的位置：', cursorData)
-      this.editor.setCursorRecordData(cursorData) //
+
+      this.editor.setCursorRecordData(cursorData)
       // 存放当前触发的页数
       this.editor.setPageNo(pageNumber)
       // }
@@ -293,72 +322,78 @@ export class Cursor {
 
   /**
    * 通过指定的光标的元素找到当前所在的行
+   *  @param rowList 行元素列表
+   *  @param cursorRecordData 所有鼠标位置相关的数据信息
+   *  @param curRow 鼠标所在当前行的元素
+   *  @param curlocElData 当前鼠标前后的元素
+   *  @param offsetX 距离左边的偏移值（主要是在表格内）
    */
   public findRowList(payload: any): any {
-    let { rowList, cursorRecordData } = payload,
-      curRow: IRowList = {},
-      curlocElData: any = {},
-      offsetX: number = 0
+    let { rowList, cursorRecordData, curRow = {}, curlocElData = {}, offsetX = 0 } = payload
 
-    for (let r: number = 0; r < rowList.length; r++) {
-      if (!!Object.keys(curRow).length || !!Object.keys(curlocElData).length) {
-        break
-      }
-
+    curDataLoop: for (let r: number = 0; r < rowList.length; r++) {
+      // 查找指定的行以及鼠标前后的元素
       let rowData: IElement[] = rowList[r].elementList
-      if (!!rowData && !!rowData.length) {
-        for (let i: number = 0; i < rowData.length; i++) {
-          if (!rowData[i].id) {
-            continue
-          }
+      if (!rowData) continue
 
-          // 判断是不是在表格内触发的
-          if (!!cursorRecordData.tableId && !!rowData[i].id && cursorRecordData.tableId === rowData[i].id) {
-            for (let colI: number = 0; colI < cursorRecordData.colIndex; colI++) {
-              offsetX += rowData[i].cols[colI]
-            }
-            let curRowListData: any = this.findRowList({
-              rowList: rowData[i].trArr[Number(cursorRecordData.rowIndex)][Number(cursorRecordData.colIndex)].rowList,
-              cursorRecordData,
-            })
-            curRow = curRowListData.curRow
-            curlocElData = curRowListData.curlocElData
-          } else {
-            if (
-              Object.keys(cursorRecordData).length > 0 &&
-              !!cursorRecordData!.prevEl!.id &&
-              cursorRecordData!.prevEl!.id == rowData[i].id
-            ) {
-              // 鼠标前元素id存在的情况
-              curlocElData.prevEl = rowData[i]
-              if (rowData[i].value === WRAP || rowData.length - 1 == i) {
-                curRow = !!rowList[r + 1] ? rowList[r + 1] : rowList[r]
-                if (
-                  !!curRow &&
-                  !!curRow.elementList &&
-                  curRow.elementList.length > 0 &&
-                  !!rowList[r + 1] &&
-                  !curRow.elementList[0].hasOwnProperty('tempIndex')
-                ) {
-                  curlocElData.nxetEl = curRow.elementList![0]
-                } else {
-                  curlocElData.nxetEl = {}
-                }
-              } else {
-                curRow = rowList[r]
-                curlocElData.nxetEl = rowData[i + 1]
+      for (let i: number = 0; i < rowData.length; i++) {
+        if (!rowData[i].id) continue
+
+        // 判断是不是在表格内触发的
+        if (rowData[i]?.type == ElementType.TABLE) {
+          for (const tr of rowData[i].trArr) {
+            for (let tdI: number = 0; tdI < tr.length; tdI++) {
+              let offsetXNum: number = 0
+              for (let x: number = 0; x < tdI; x++) offsetXNum += rowData[i]?.cols[x]
+
+              let td: any = tr[tdI],
+                result: any = this.findRowList({ ...payload, rowList: td?.rowList, offsetX: offsetXNum })
+              if (result.found) {
+                curRow = result.curRow
+                curlocElData = result.curlocElData
+                offsetX = result.offsetX
+                break curDataLoop // 终止所有循环
               }
-              break
-            } else if (
-              Object.keys(cursorRecordData).length > 0 &&
-              !!cursorRecordData.nxetEl.id &&
-              cursorRecordData.nxetEl.id == rowData[i].id
-            ) {
-              // 鼠标后元素id存在的情况
+            }
+          }
+          continue
+        } else {
+          if (Object.keys(cursorRecordData).length > 0 && cursorRecordData?.prevEl?.id == rowData[i]?.id) {
+            // 鼠标前元素id存在的情况
+            curlocElData.prevEl = rowData[i]
+            if (rowData[i].value === WRAP || rowData.length - 1 == i) {
+              curRow = !!rowList[r + 1] ? rowList[r + 1] : rowList[r]
+              if (
+                !!curRow &&
+                !!curRow.elementList &&
+                curRow.elementList.length > 0 &&
+                !!rowList[r + 1] &&
+                !curRow.elementList[0].hasOwnProperty('tempIndex')
+              ) {
+                curlocElData.nxetEl = curRow.elementList![0]
+              } else {
+                curlocElData.nxetEl = {}
+              }
+            } else {
               curRow = rowList[r]
-              curlocElData.prevEl = {}
-              curlocElData.nxetEl = rowData[i]
-              break
+              curlocElData.nxetEl = rowData[i + 1]
+            }
+            return {
+              found: true,
+              curRow,
+              curlocElData,
+              offsetX,
+            }
+          } else if (Object.keys(cursorRecordData).length > 0 && cursorRecordData?.nxetEl?.id == rowData[i]?.id) {
+            // 鼠标后元素id存在的情况
+            curRow = rowList[r]
+            curlocElData.prevEl = {}
+            curlocElData.nxetEl = rowData[i]
+            return {
+              found: true,
+              curRow,
+              curlocElData,
+              offsetX,
             }
           }
         }
@@ -366,6 +401,7 @@ export class Cursor {
     }
 
     return {
+      found: false,
       curRow,
       curlocElData,
       offsetX,
@@ -449,17 +485,21 @@ export class Cursor {
         inComponent: false, //是否组件内
         optionsType: 0, // 1:小括号 2: 大括号,0正文区域
         inheritedStyle: {}, // 继承的样式
+        inheritedTableStyle: {}, // 表格继承的属性样式
         elementIndex: 0,
         zoneWidth,
       },
       prevElIndex: number = 0,
-      nxetElIndex: number = 0
+      nxetElIndex: number = 0,
+      curTable: any = null
 
     if (payload.tableId) {
       let tableInsertion = elementArr.findIndex((item: any) => item.id === payload!.tableId)
       cursorElement.zoneWidth = elementArr[tableInsertion].cols[Number(payload.colIndex)]
-      elementArr = elementArr[tableInsertion].trArr[Number(payload.rowIndex)][Number(payload.colIndex)].elementList!
+      curTable = elementArr[tableInsertion]
+      elementArr = curTable.trArr[Number(payload.rowIndex)][Number(payload.colIndex)].elementList!
     }
+
     // 判断鼠标前元素id是否存在
     if (payload.prevEl && payload.prevEl!.id!) {
       prevElIndex = elementArr.findIndex((item: any) => item.id === payload.prevEl!.id)
@@ -467,10 +507,12 @@ export class Cursor {
         cursorElement.inheritedStyle = payload.prevEl
       }
     }
+
     // 判断鼠标后元素id是否存在
     if (payload.nxetEl && payload.nxetEl!.id!) {
       nxetElIndex = elementArr.findIndex((item: any) => item.id === payload.nxetEl!.id)
     }
+
     if (payload.prevEl && payload.prevEl!.id!) {
       cursorElement.elementIndex = prevElIndex + 1
       //判断是否在组件内
@@ -512,7 +554,7 @@ export class Cursor {
           cursorElement.inComponent = true
           cursorElement.inheritedStyle = payload.prevEl!
         }
-      } else if (payload.prevEl!.value == WRAP && payload.nxetEl!.value != WRAP) {
+      } else if (payload.prevEl?.value == WRAP && payload.nxetEl?.value != WRAP) {
         // 换行符，继承后一个元素
         if (payload.nxetEl && payload.nxetEl!.id) {
           let nxetElIndex = elementArr.findIndex((item: any) => item.id === payload.nxetEl!.id)
@@ -547,6 +589,20 @@ export class Cursor {
         cursorElement.inheritedStyle = payload.nxetEl!
       }
     }
+
+    // 点击的是表格，并且不是表格里面的控件
+    if (!cursorElement.inComponent && !!curTable && !!Object.keys(curTable).length) {
+      let curTableAttr: any = JSON.parse(JSON.stringify(curTable))
+      delete curTableAttr.DrawHeight
+      delete curTableAttr.trArr
+
+      cursorElement = {
+        ...cursorElement,
+        // inComponent: true,
+        inheritedTableStyle: curTableAttr,
+      }
+    }
+
     this.editor.setCursorElement(cursorElement)
   }
   /**
@@ -708,6 +764,7 @@ export class Cursor {
         let tableConfigAttr = JSON.parse(JSON.stringify(tableElement))
         delete tableConfigAttr.DrawHeight
         delete tableConfigAttr.trArr
+        delete tableConfigAttr.borderType
         curLoc.tableConfigAttr = tableConfigAttr
       }
 

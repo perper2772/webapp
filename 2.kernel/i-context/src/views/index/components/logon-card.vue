@@ -66,16 +66,29 @@
   const Initializer = function () {
     state.LOGON = func.GET_LOGON()
     if (state.LOGON) {
-      state.data = [
-        { label: '用户账号', value: state.LOGON['USER.CODE'] },
-        { label: '用户名称', value: state.LOGON['USER.NAME'] },
-        { label: '组织编码', value: state.LOGON['ORG.CODE'] },
-        { label: '组织名称', value: state.LOGON['ORG.NAME'] },
-        { label: '科室编码', value: state.LOGON['DEP.CODE'] },
-        { label: '科室名称', value: state.LOGON['DEP.NAME'] },
-        { label: '角色编码', value: state.LOGON['ROLE.CODE'] },
-        { label: '角色名称', value: state.LOGON['ROLE.NAME'] },
-      ]
+      if (APP_GLOBAL.CONFIG.PRODUCTORG == 'MSC') {
+        state.data = [
+          { label: '用户账号', value: state.LOGON['business']['emplCode'] },
+          { label: '用户名称', value: state.LOGON['business']['emplName'] },
+          { label: '组织编码', value: state.LOGON['business']['orgCode'] },
+          { label: '组织名称', value: state.LOGON['business']['orgName'] },
+          { label: '科室编码', value: state.LOGON['business']['authorDepCode'] },
+          { label: '科室名称', value: state.LOGON['business']['authorDepName'] },
+          { label: '角色编码', value: state.LOGON['ROLE.CODE'] },
+          { label: '角色名称', value: state.LOGON['ROLE.NAME'] },
+        ]
+      } else {
+        state.data = [
+          { label: '用户账号', value: state.LOGON['USER.CODE'] },
+          { label: '用户名称', value: state.LOGON['USER.NAME'] },
+          { label: '组织编码', value: state.LOGON['ORG.CODE'] },
+          { label: '组织名称', value: state.LOGON['ORG.NAME'] },
+          { label: '科室编码', value: state.LOGON['DEP.CODE'] },
+          { label: '科室名称', value: state.LOGON['DEP.NAME'] },
+          { label: '角色编码', value: state.LOGON['ROLE.CODE'] },
+          { label: '角色名称', value: state.LOGON['ROLE.NAME'] },
+        ]
+      }
     }
   }
   watch(
@@ -93,6 +106,7 @@
     justify-content: flex-start;
     align-items: center;
   }
+
   .user-action {
     width: 100%;
     padding-top: 16px;
@@ -100,21 +114,27 @@
     align-items: flex-start;
     flex-wrap: wrap;
   }
+
   .el-border {
     border: 1px solid var(--thene-color);
   }
+
   .el-border:hover {
     border: 1px solid var(--primary-color);
   }
+
   .el-border:active {
     border: 1px solid var(--primary-color);
   }
+
   .el-border:disabled {
     border: 1px solid var(--thene-color);
   }
+
   .el-border:disabled:hover {
     border: 1px solid var(--thene-color);
   }
+
   .el-border:disabled:active {
   }
 </style>

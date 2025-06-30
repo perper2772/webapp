@@ -1,9 +1,9 @@
 /*
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2024-12-19 09:59:09
- * @LastEditors: 李开浪 997041674@qq.com
- * @LastEditTime: 2025-03-28 16:45:17
- * @FilePath: \webapp\2.kernel\i-editor\src\core\event\Keydown.ts
+ * @LastEditors: actor
+ * @LastEditTime: 2025-06-24 13:53:35
+ * @FilePath: \wos-web\2.kernel\i-editor\src\core\event\Keydown.ts
  * @Description: 按键监听
  */
 import Editor from '../Editor'
@@ -58,20 +58,18 @@ export class Keydown {
     } else if (evt.key === EventType.DELETE) {
       // 向后删除
       this.editor.getDeleteData().deleteOldData(EventType.DELETE)
-    } else if (evt.key === 'Enter') {
+    } else if (evt.key === EventType.ENTER) {
       //回车
       this.editor.getInsertNewData().insertAfterData([{ value: '\n' }], EventType.ENTER)
-      console.log('点击了Enter键', evt)
-    } else if (evt.key === 'ArrowLeft') {
-      //左方向键
-      console.log('点击了左方向键', evt)
-      this.editor.getCanvasData()
-    } else if (evt.key === 'ArrowRight') {
-      //右方向键
-      console.log('点击了右方向键', evt)
-    } else if (evt.key === 'ArrowUp' || evt.key === 'ArrowDown') {
-      //上方向键 下方向键
-      console.log('点击了上方向键', evt)
+    } else if (
+      evt.key === EventType.ARROW_LEFT ||
+      evt.key === EventType.ARROW_RIGHT ||
+      evt.key === EventType.ARROW_UP ||
+      evt.key === EventType.ARROW_DOWN ||
+      evt.key === EventType.TAB
+    ) {
+      //tab 和 方向键
+      this.editor.getKeyboardTabArrow().render(evt.key)
     } else if (this.isMod(evt) && evt.key === 'z') {
       //撤销 ctrl + z
       console.log('点击了撤销键', evt)
@@ -102,9 +100,6 @@ export class Keydown {
       evt.preventDefault()
       // 取消选中
       console.log('点击了取消选中键', evt)
-    } else if (evt.key === 'Tab') {
-      //制表符
-      console.log('点击了制表11111111111符', evt)
     }
   }
 

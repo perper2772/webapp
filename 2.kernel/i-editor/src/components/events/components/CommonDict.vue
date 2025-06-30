@@ -78,7 +78,7 @@
 
   // 事件类型与字典类型映射表
   const dictType: Record<string, { type: string; nameKey: string; codeKey: string }> = {
-    personnel: { type: 'employment', nameKey: 'name', codeKey: 'code' },
+    personnel: { type: 'employment', nameKey: 'value', codeKey: 'key' },
     dept: { type: 'department', nameKey: 'name', codeKey: 'code' },
     diagnosis: { type: 'diagnosis', nameKey: 'value', codeKey: 'key' },
     operation: { type: 'surgery', nameKey: 'value', codeKey: 'key' },

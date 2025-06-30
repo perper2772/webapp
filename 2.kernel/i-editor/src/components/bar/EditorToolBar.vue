@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 17:17:00
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-04 10:52:07
+ * @LastEditTime: 2025-06-27 16:46:25
  * @FilePath: \wos-web\2.kernel\i-editor\src\components\bar\EditorToolBar.vue
  * @Description: 编辑器工具
 -->
@@ -238,6 +238,23 @@
         state.PopUp.button = false
         state.PopUp.data = { ...textSignatureInput } // 初始化签名数据
       }
+
+      //点击月经史
+      if (ElementType.MENSTRUAL_HISTORY == child.elementType) {
+        // 设置弹出框的宽度、可见性、按钮状态和数据
+        state.PopUp.width = '400px'
+        state.PopUp.visible = true
+        state.PopUp.button = false
+      }
+
+      //点击特殊符号
+      if (ElementType.SPECIAL_SYMBOL == child.elementType) {
+        // 设置弹出框的宽度、可见性、按钮状态和数据
+        state.PopUp.width = '715px'
+        state.PopUp.visible = true
+        state.PopUp.button = false
+      }
+
       // 更新弹出框的状态
       alterpopUp(state.PopUp)
     } else {
@@ -362,8 +379,9 @@
 
 <style scoped lang="scss">
   .editor-toolbar {
-    background-color: var(--whiteGray);
-    box-shadow: 0 0 5px var(--darkgray);
+    background-color: var(--white);
+    // box-shadow: 0 0 5px var(--darkgray);
+    border-bottom: 1px solid var(--mediumgray);
 
     .toolbar-tabs-item {
       border-bottom: 2px solid transparent;

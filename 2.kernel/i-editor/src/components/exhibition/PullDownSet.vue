@@ -43,7 +43,7 @@
             @mouseleave="insertTableMouseleave()"
             @mouseenter="insertTableMouseMove(index, i)"
             :key="i"
-            style="padding: 2px; margin: 2px; width: 20px; height: 20px; border: 1px solid #eee"
+            style="margin: 1px; width: 15px; height: 15px; border: 1px solid #eee"
             :class="{
               insertTableActive: state.insertTables[0] >= index && state.insertTables[1] >= i,
               insertTableMouseMove: state.insertTables[2] >= index && state.insertTables[3] >= i,
@@ -106,6 +106,7 @@
   import { alterpopUp, popUpConfirmed, initialization, dataRecovery } from '../../core/module/popup'
   import EditorInstance from '../../editor/Index'
   import { ActionType, EditType } from '../../dataset/enum/EventType'
+  import { PxMmRate } from '../../dataset/enum/ConvertRate'
 
   const DropDownBox = defineAsyncComponent(() => import('../popUpBox/DropDownBox.vue'))
   const props = defineProps({
@@ -202,6 +203,36 @@
       console.log(1111111111, item)
       if (!item.children) {
         EditorInstance().setEditorEditHandle(item)
+      }
+    }
+
+    //编辑器的配置
+    if (props.currentElement.elementType == ElementType.PAGE_SIZE) {
+      if (item.label == '自定义') {
+        alterpopUp({ width: '400px', visible: true, elementType: ElementType.PAGE_SIZE, title: '页面设置', button: false })
+      } else {
+        EditorInstance().setEditorOption({
+          width: Math.floor(item.width * PxMmRate.RATE),
+          height: Math.floor(item.height * PxMmRate.RATE),
+        })
+      }
+    } else if (props.currentElement.elementType == ElementType.PAGE_DIRECTION) {
+      EditorInstance().setEditorOption({
+        direction: { label: item.label, value: item.value },
+      })
+    } else if (props.currentElement.elementType == ElementType.PAGE_MARGIN) {
+      if (item.label == '自定义') {
+        alterpopUp({ width: '400px', visible: true, elementType: ElementType.PAGE_MARGIN, title: '页面设置', button: false })
+      } else {
+        EditorInstance().setEditorOption({
+          margin: {
+            name: item.value,
+            marginTop: Math.floor(item.marginTop * PxMmRate.RATE),
+            marginBottom: Math.floor(item.marginBottom * PxMmRate.RATE),
+            marginRight: Math.floor(item.marginRight * PxMmRate.RATE),
+            marginLeft: Math.floor(item.marginLeft * PxMmRate.RATE),
+          },
+        })
       }
     }
   }
