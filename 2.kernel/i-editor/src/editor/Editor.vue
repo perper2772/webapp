@@ -3,13 +3,12 @@
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-19 18:19:03
+ * @LastEditTime: 2025-06-27 17:40:45
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
 <template>
   <div class="emr-editor">
-    <div style="font-size: 30px" @click="saveClick">保存</div>
     <div ref="refEditMain" :class="['canvas-editor-main w-pct-100 h-pct-100 fx-col-c left-editor']">
       <!-- 顶部工具栏目 -->
       <EditorToolBar />
@@ -40,11 +39,11 @@
       </div>
 
       <!-- 底部栏 -->
-      <EditorBottomBar
+      <!-- <EditorBottomBar
         :scale="!!tmplData.scale ? tmplData.scale : editorOption.scale"
         @updateFullScreen="getUpdateFullScreen"
         @updateEditorScale="getUpdateEditorScale"
-      />
+      /> -->
       <!-- 弹出框 -->
       <ElasticArea :PopUp="state.PopUp"></ElasticArea>
       <!-- 下拉框 -->
@@ -56,6 +55,7 @@
       </DropDownBox>
     </div>
     <div
+      v-if="props.mode === EditorMode.DESIGN"
       class="right-config"
       :class="{
         'slide-in': state.sideConfigForm.modelValue,
@@ -75,11 +75,11 @@
   import '../assets/font/iconfont.scss'
   import EditorToolBar from '../components/bar/EditorToolBar.vue'
   import EditorEditBar from '../components/bar/EditorEditBar.vue'
-  import EditorBottomBar from '../components/bar/EditorBottomBar.vue'
-  import { editorOption } from '../dataset/constant/Editor'
+  // import EditorBottomBar from '../components/bar/EditorBottomBar.vue'
+  // import { editorOption } from '../dataset/constant/Editor'
   import { popUp, dropDownBoxs, sideConfigForm } from '../dataset/constant/PopupData'
   // import { IEditorConfig } from '../interface/IEditor'
-  import { IconClass } from '../dataset/enum/IconClass'
+  // import { IconClass } from '../dataset/enum/IconClass'
   import { EditorMode } from '../dataset/enum/Editor'
   import { getInterfaceData } from '../utils/callingInterface'
   import EditorInstance from './Index'
@@ -96,7 +96,7 @@
   const props = defineProps({
     mode: {
       type: String,
-      default: EditorMode.EDIT,
+      default: EditorMode.DESIGN,
     },
     // tmplData 父组件转成字符串的形式传入进来
     tmplData: {
@@ -156,25 +156,21 @@
    * 函数方法
    */
   // 是否全屏显示
-  const getUpdateFullScreen = (val: boolean) => {
-    if (val) {
-      refEditMain.value!.classList.remove(IconClass.EXIT_FULL_SCREEN)
-      refEditMain.value!.classList.add(IconClass.FULL_SCREEN)
-    } else {
-      refEditMain.value!.classList.remove(IconClass.FULL_SCREEN)
-      refEditMain.value!.classList.add(IconClass.EXIT_FULL_SCREEN)
-    }
-  }
-
-  const saveClick = () => {
-    console.log('保存的数据:', EditorInstance().getCanvasData())
-  }
+  // const getUpdateFullScreen = (val: boolean) => {
+  //   if (val) {
+  //     refEditMain.value!.classList.remove(IconClass.EXIT_FULL_SCREEN)
+  //     refEditMain.value!.classList.add(IconClass.FULL_SCREEN)
+  //   } else {
+  //     refEditMain.value!.classList.remove(IconClass.FULL_SCREEN)
+  //     refEditMain.value!.classList.add(IconClass.EXIT_FULL_SCREEN)
+  //   }
+  // }
 
   // 放大缩小编辑器
-  const getUpdateEditorScale = (val: number) => {
-    tmplData.value.scale = val
-    // tmplJsonFn()
-  }
+  // const getUpdateEditorScale = (val: number) => {
+  //   tmplData.value.scale = val
+  //   // tmplJsonFn()
+  // }
 
   // const handleMin = () => {
   //   editorOption.scale! -= 0.1
@@ -247,12 +243,12 @@
     }
   }
   .canvas-editor-main {
-    border: 1px solid var(--whiteBlue);
+    border: 1px solid var(--lightGray);
     position: relative;
   }
 
   .editor-main {
-    background-color: var(--lightGray);
+    background-color: #f5f5f5;
     margin: 0 auto;
     overflow: auto;
     .canvas-container {
