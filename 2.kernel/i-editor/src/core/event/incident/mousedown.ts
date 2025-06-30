@@ -134,8 +134,8 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
       const scale: number = editor.getSize().getScaleEditorOption().scale ?? 1
       // 创建 Vue 应用实例，传递图片及编辑器相关参数
       const app = createApp(ImgResize, {
-        top: currentElement.offsetXY.y * scale,
-        left: currentElement.offsetXY.x * scale,
+        top: currentElement.offsetXY.y,
+        left: currentElement.offsetXY.x,
         width: currentElement.width * scale,
         height: currentElement.height * scale,
         imgUrl: currentElement.url,

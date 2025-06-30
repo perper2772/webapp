@@ -38,13 +38,15 @@
   const popperRef = ref<HTMLElement>()
 
   const popoverStyle = computed<CSSProperties>(() => {
-    const { x = 0, y = 0 } = props.editor.getCursorRecordData?.() || {} // 获取光标位置
-    const dWidth = popperRef.value?.offsetWidth || 0 // 获取弹窗的宽度
+    const { x = 0, y = 0, currentElement } = props.editor.getCursorRecordData(), // 获取光标位置和当前元素
+      { ascent, height } = currentElement.metrics, // 获取字体的上升高度和行高
+      scale: number = props.editor.getSize().getScaleEditorOption().scale!, // 获取缩放比例
+      dWidth = popperRef.value?.offsetWidth || 0 // 获取弹窗的宽度
     return {
       left: `${x - (props.width || dWidth) / 2}px`, // 居中显示
-      top: `${y + 20}px`, // 向下偏移20px
-      height: props.height ? `${props.height}px` : 'auto',
-      width: props.width ? `${props.width}px` : 'auto',
+      top: `${y + (height + ascent) * scale}px`, // 在光标下方显示
+      height: props.height ? `${props.height}px` : 'auto', // 设置高度
+      width: props.width ? `${props.width}px` : 'auto', // 设置宽度
     }
   })
 </script>
