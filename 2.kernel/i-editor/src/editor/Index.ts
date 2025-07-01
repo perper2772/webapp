@@ -281,8 +281,8 @@ const setJsonToElment = (tmplData: any): any => {
     // }
     // 获取多模版对应的json数据
     // let tmplJson: any = splitWithPlaceholdersArr({ json: JSON.parse(JSON.stringify(iTmpl.json)) }),
-    let tmplJson: any = iTmpl.json,
-      elementList: IElementList = iTmpl.elementList
+    let tmplJson: any = iTmpl?.json,
+      elementList: IElementList = iTmpl?.elementList
 
     // 循环当前文书中的节点数据（页眉，正文，页脚）
     for (let k in elementList) {

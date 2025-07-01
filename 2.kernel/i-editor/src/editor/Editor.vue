@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-27 17:40:45
+ * @LastEditTime: 2025-07-01 16:55:06
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -126,15 +126,16 @@
   watch(
     () => props.tmplData,
     () => {
+      if (!props.tmplData) return
       // console.log('----------传入到编辑器的数据', JSON.parse(props.tmplData))
       // 传入到编辑器数据(JSON.parse(props.tmplData))的三种类型：
       // 1、数组 ———— 多个文书
       // 2、对象 ———— 单个文书
       // 3、空对象或者字符串 ———— 新增的文书
-      // tmplData.value = JSON.parse(props.tmplData)
+      tmplData.value = JSON.parse(props.tmplData)
       // console.log(22222222, tmplData.value)
       // 模拟数据
-      tmplData.value = tmplJson
+      // tmplData.value = tmplJson
       nextTick(() => {
         let container: HTMLElement = refCanvasContainer.value!
         // EditorInstance(container, tmplData.value)
