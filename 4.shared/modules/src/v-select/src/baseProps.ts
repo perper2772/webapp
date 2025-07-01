@@ -85,7 +85,7 @@ export const baseProps = buildProps({
    */
   params: {
     type: Object,
-    default: () => {},
+    default: () => ({}),
   },
   /**
    * @description 请求后端接口的类型，默认 post
@@ -114,5 +114,12 @@ export const baseProps = buildProps({
   clearable: {
     type: Boolean,
     default: true,
+  },
+  /**
+   * @description 自定义请求参数设置
+   */
+  requestConfig: {
+    type: Object,
+    default: () => ({}),
   },
 } as const)

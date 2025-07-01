@@ -202,6 +202,25 @@ export class baseHttp {
         return false
     }
   }
+
+  public requestDown<T = any>(method: string = 'post', url: string, data: any, config = {}): Promise<AxiosResponse<Result<T>>> {
+    method = method.toLowerCase()
+    const jsonConfig = {
+      headers: {
+        'Access-Control-Allow-Origin': '*',
+        'Content-Type': 'application/json',
+      },
+      responseType: 'blob',
+      //默认请求参数转换对象转json
+      transformRequest: [
+        function transformRequest(data: any) {
+          return JSON.stringify(data)
+        },
+      ],
+      ...config,
+    }
+    return this.request(method, url, data, { ...jsonConfig, ...config })
+  }
 }
 
 // 默认导出http实例

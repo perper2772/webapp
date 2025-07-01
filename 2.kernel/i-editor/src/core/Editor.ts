@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-12 11:59:23
+ * @LastEditTime: 2025-06-27 17:16:55
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -31,6 +31,7 @@ import { RightOperation } from './update/RightOperation'
 
 import { ConvertToCanvasData } from './convert/ConvertToCanvasData'
 import { CanvasEvent } from './event/CanvasEvent'
+import { KeyboardTabArrow } from './event/KeyboardTabArrow'
 import { Keydown } from './event/Keydown'
 import { initializePage } from '../dataset/enum/Editor'
 import { EditorZone } from '../dataset/enum/Editor'
@@ -73,6 +74,7 @@ export default class Editor {
 
   private keydown: Keydown
   private canvasEvent: CanvasEvent
+  private keyboardTabArrow: KeyboardTabArrow
   private drawCoordX: number
   private pageUpdate: number
 
@@ -119,6 +121,7 @@ export default class Editor {
 
     this.canvasEvent = new CanvasEvent(this) // 初始化canvas画布事件
     this.keydown = new Keydown(this) // 初始化keydown按键监听事件
+    this.keyboardTabArrow = new KeyboardTabArrow(this) // 键盘tab 和方向键操作
     this.cursor = new Cursor(this, this.canvasEvent) // 光标位置以及事件
     this.deleteData = new DeleteData(this) // 删除的元素
     this.insertNewData = new InsertNewData(this) // 插入新的元素
@@ -163,6 +166,22 @@ export default class Editor {
   public getEditorOption(): IEditorOption {
     return this.editorOption
   }
+
+  //更改编辑器的配置
+  public setEditorOption(data: any): void {
+    this.editorOption.currentPaper = { ...this.editorOption.currentPaper, ...data }
+
+    this.setPageNo(0)
+    // 开始渲染
+    this.render({
+      isInit: true,
+      isSetCursor: false,
+      isComputeElment: true,
+      isUpdateCanvasAttr: true,
+      loadPage: initializePage.initializePages, //初始化时加载
+    })
+  }
+
   // 在放大或者缩小下的相关编辑器的配置
   public getSize(): Size {
     return this.size
@@ -314,6 +333,10 @@ export default class Editor {
   public getEditData(): EditData {
     return this.editData
   }
+  //本次懒加载的页数
+  public getKeyboardTabArrow(): KeyboardTabArrow {
+    return this.keyboardTabArrow
+  }
   // 绘制的参数
   public getDrawOption(): IDrawOption {
     return this.drawOption
@@ -390,7 +413,7 @@ export default class Editor {
       mainEdtiorContainer = this.container?.parentNode as HTMLDivElement
     mainEdtiorContainer!.style.position = 'relative'
     mainEdtiorContainer!.style.width = `${width * scale!}px`
-    mainEdtiorContainer!.style.margin = '5px auto 0'
+    // mainEdtiorContainer!.style.margin = '5px auto 0'
   }
   /**
    * 初始化上下文配置
@@ -468,6 +491,40 @@ export default class Editor {
     this.pageCanvasList!.length = pageNum + clearPageNum
     this.ctxCanvasList!.length = pageNum + clearPageNum
   }
+
+  //重新改变现有画布的大小以及边界值等等
+  public setCanvasStyle() {
+    const pageCanvasList = this.getPageCanvas(),
+      size: Size = this.getSize(),
+      width: number = size.getWidth(),
+      height: number = size.getHeight(),
+      pageGap: number = size.getScaleEditorOption().pageGap!,
+      { scale } = size.getScaleEditorOption()
+
+    for (let index: number = 0; index < pageCanvasList.length; index++) {
+      let canvas: HTMLCanvasElement = pageCanvasList[index]
+      // 设置canvas相关属性
+      canvas.style.width = `${width * scale!}px`
+      canvas.style.height = `${height * scale!}px`
+      canvas.style.marginBottom = `${pageGap * scale!}px`
+      canvas.style.backgroundColor = '#fff'
+      canvas.style.cursor = 'text'
+      canvas.style.display = 'block'
+      canvas.setAttribute('page', String(index + 1))
+
+      // 设置调整分辨率下canvas的宽度
+      const dpr = size.getPagePixelRatio()
+      canvas.width = width * dpr * scale!
+      canvas.height = height * dpr * scale!
+
+      // 初始化上下文配置
+      const ctx: CanvasRenderingContext2D = canvas.getContext('2d')!
+      ctx.scale(scale!, scale!)
+      this.setInitPageContext(ctx)
+    }
+    this.setEdtiorParentNodeStyle()
+  }
+
   /**
    * 创建cnavas画布
    * @param pageNo 页码
@@ -528,6 +585,7 @@ export default class Editor {
         isComputeRowAndPage = true,
         isLazy = false,
         isInit = false,
+        isUpdateCanvasAttr = false,
         isSourceHistory = false,
         isFirstRender = false,
         evtType,
@@ -594,8 +652,13 @@ export default class Editor {
       // this.createCanvas()
     }
 
+    // 重新改变现有画布的大小以及边界值等等后，更新画布样式
+    if (!!isUpdateCanvasAttr) {
+      this.setCanvasStyle()
+    }
+
     // 清除或者删除多余的画布
-    if (!isInit) {
+    if (!isInit || !!isUpdateCanvasAttr) {
       this.clearPage()
     }
 

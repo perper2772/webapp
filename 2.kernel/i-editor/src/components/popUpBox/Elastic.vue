@@ -109,6 +109,7 @@
     z-index: 1000;
     background-color: rgba(0, 0, 0, 0.5); // 半透明背景
     display: inline-block;
+    box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.2);
   }
 
   .content {

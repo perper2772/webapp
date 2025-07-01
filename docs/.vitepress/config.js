@@ -128,6 +128,10 @@ export default defineConfig({
           text: 'electron 设计',
           link: '/docs/designform/electron',
         },
+        {
+          text: '打印插件',
+          link: '/docs/designform/printd',
+        },
       ],
     },
   },

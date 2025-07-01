@@ -19,6 +19,7 @@ export interface IPaperOption extends ILabelValue, IConstant {
 export interface ICurrentPaper extends IPaperOption {
   direction?: ILabelValue // 纵横向
   margin?: IPaperOption // 边距值
+  [key: string]: any // 循环对象对应的key
 }
 
 export interface IPaperConfig {

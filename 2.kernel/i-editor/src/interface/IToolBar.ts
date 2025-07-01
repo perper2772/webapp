@@ -9,7 +9,9 @@
  */
 
 import { ILabelValue } from './ICommon'
-export interface IToolBar extends ILabelValue {
+import { IPaperOption } from './IPaperConfig'
+
+export interface IToolBar extends ILabelValue, IPaperOption {
   icon?: string // 图标
   type?: string // 操作类型(例如: 触发下拉框组件， 弹窗组件。。。)
   elementType?: string // 当前元素的标识类型（例如：是文本框，下拉框。。。）
@@ -17,7 +19,7 @@ export interface IToolBar extends ILabelValue {
   keyboard?: string // 快捷键
   isRightPartLine?: boolean // 右侧分割线
   isBottomPartLine?: boolean // 下侧分割线
-  width?: string // 宽度
+  width?: number // 宽度
   columnNumber?: number // 列数
   forbidden?: boolean //禁用 默认false
   num?: number // 数目，例如 插入多行时  表示

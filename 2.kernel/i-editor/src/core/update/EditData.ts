@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-04 10:09:26
+ * @LastEditTime: 2025-06-05 20:05:12
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\EditData.ts
  * @Description: 插入新的元素
  */
@@ -34,75 +34,175 @@ export class EditData {
       cursorElement = this.editor.getCursorElement(),
       cursorRecordData = this.editor.getCursorRecordData()
 
-    if (!!cursorRecordData.tableId) {
-      let tableElementArr: IElement[] = elementArr.filter((item: IElement) => item.id == cursorRecordData.tableId)
-      elementArr = tableElementArr[0].trArr[cursorRecordData.rowIndex!][cursorRecordData.colIndex!].elementList
-    }
+    if (!!payload.controlId) {
+      // 设置表格里面的控件元素
+      if (!!cursorRecordData.tableId) {
+        let tableElementArr: IElement[] = elementArr.filter((item: IElement) => item.id == cursorRecordData.tableId)
+        elementArr = tableElementArr[0].trArr[cursorRecordData.rowIndex!][cursorRecordData.colIndex!].elementList
+      }
 
-    // 遍历数组，查找是否有相同数据
-    for (let index = 0; index < elementArr.length; index++) {
-      // 判断修改的相同的控件，并重新设置器相关属性
-      if (elementArr[index].controlId === payload.controlId) {
-        indexsss = index
-        // 判断是否有文本框类型
-        if (!!controlType && payload.type === ElementType.INPUT) {
-          // 判断是否是同一种文本框类型
-          if (controlType == elementArr[index].controlType) {
-            // if (
-            //   elementArr[index].value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] &&
-            //   elementArr[index].value != CONTROL_SYMBOL.CONTROL_TYPE_2[0] &&
-            //   elementArr[index].value != CONTROL_SYMBOL.CONTROL_TYPE_1[1] &&
-            //   elementArr[index].value != CONTROL_SYMBOL.CONTROL_TYPE_2[1]
-            // ) {
-            // 替换匹配到的元素
-            elementArr[index] = {
-              ...payload,
-              value: elementArr[index].value,
-              id: elementArr[index].id,
-              metrics: elementArr[index].metrics,
-            }
-            // }
-          } else {
-            if (controlType == CONTROL_TYPE.TYPE1) {
-              for (let a = index; a < elementArr.length; a++) {
-                if (elementArr[a].controlParentId == elementArr[index].controlId) {
-                  modifyNot = false
-                  ElMessage({
-                    message: '修改失败，不能改变为花括号！',
-                    type: 'warning',
-                  })
-                  break
-                } else if (elementArr[a].controlId != elementArr[index].controlId) {
-                  break
+      // 遍历数组，查找是否有相同数据
+      for (let index = 0; index < elementArr.length; index++) {
+        // 判断修改的相同的控件，并重新设置器相关属性
+        if (elementArr[index].controlId === payload.controlId) {
+          indexsss = index
+          // 判断是否有文本框类型
+          if (!!controlType && payload.type === ElementType.INPUT) {
+            // 判断是否是同一种文本框类型
+            if (controlType == elementArr[index].controlType) {
+              // if (
+              //   elementArr[index].value != CONTROL_SYMBOL.CONTROL_TYPE_1[0] &&
+              //   elementArr[index].value != CONTROL_SYMBOL.CONTROL_TYPE_2[0] &&
+              //   elementArr[index].value != CONTROL_SYMBOL.CONTROL_TYPE_1[1] &&
+              //   elementArr[index].value != CONTROL_SYMBOL.CONTROL_TYPE_2[1]
+              // ) {
+              // 替换匹配到的元素
+              elementArr[index] = {
+                ...payload,
+                value: elementArr[index].value,
+                id: elementArr[index].id,
+                metrics: elementArr[index].metrics,
+              }
+              // }
+            } else {
+              if (controlType == CONTROL_TYPE.TYPE1) {
+                for (let a = index; a < elementArr.length; a++) {
+                  if (elementArr[a].controlParentId == elementArr[index].controlId) {
+                    modifyNot = false
+                    ElMessage({
+                      message: '修改失败，不能改变为花括号！',
+                      type: 'warning',
+                    })
+                    break
+                  } else if (elementArr[a].controlId != elementArr[index].controlId) {
+                    break
+                  }
                 }
               }
-            }
-            if (!modifyNot) break
+              if (!modifyNot) break
 
-            // 改变文本框类型
-            // 判断是否是花括号类型
-            if (
-              elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_1[0] ||
-              elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_2[0]
-            ) {
-              if (elementArr[index].controlType != payload.controlType) {
-                // 替换匹配到的元素
-                elementArr[index].value =
-                  elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_1[0]
-                    ? CONTROL_SYMBOL.CONTROL_TYPE_2[0]
-                    : CONTROL_SYMBOL.CONTROL_TYPE_1[0]
-                elementArr[index].controlType = payload.controlType
+              // 改变文本框类型
+              // 判断是否是花括号类型
+              if (
+                elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_1[0] ||
+                elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_2[0]
+              ) {
+                if (elementArr[index].controlType != payload.controlType) {
+                  // 替换匹配到的元素
+                  elementArr[index].value =
+                    elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_1[0]
+                      ? CONTROL_SYMBOL.CONTROL_TYPE_2[0]
+                      : CONTROL_SYMBOL.CONTROL_TYPE_1[0]
+                  elementArr[index].controlType = payload.controlType
+                }
+              } else if (
+                elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_1[1] ||
+                elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_2[1]
+              ) {
+                if (elementArr[index].controlType != payload.controlType) {
+                  elementArr[index].value =
+                    elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_1[1]
+                      ? CONTROL_SYMBOL.CONTROL_TYPE_2[1]
+                      : CONTROL_SYMBOL.CONTROL_TYPE_1[1]
+                  elementArr[index].controlType = payload.controlType
+                }
+              } else {
+                elementArr[index] = {
+                  ...payload,
+                  value: elementArr[index].value,
+                  id: elementArr[index].id,
+                  metrics: elementArr[index].metrics,
+                }
+                this.editor.setCursorElement({ ...cursorElement, optionsType: payload.controlType })
               }
-            } else if (
-              elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_1[1] ||
-              elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_2[1]
+            }
+          } else if (!!controlType && (payload.type === ElementType.CHECKBOX || payload.type === ElementType.RADIO)) {
+            // 遍历到控件最后一个的时候再设置复选框和单选框
+            let element: IElement = elementArr[index]
+
+            if (
+              !!element.value &&
+              (element.value == CONTROL_SYMBOL.CONTROL_TYPE_1[1] || element.value == CONTROL_SYMBOL.CONTROL_TYPE_2[1])
             ) {
-              if (elementArr[index].controlType != payload.controlType) {
-                elementArr[index].value =
-                  elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_1[1]
-                    ? CONTROL_SYMBOL.CONTROL_TYPE_2[1]
-                    : CONTROL_SYMBOL.CONTROL_TYPE_1[1]
-                elementArr[index].controlType = payload.controlType
+              let selectValue: string[] = !!payload?.selectValue ? JSON.parse(payload?.selectValue) : [],
+                option: string[] = clearInvalidStrArrSpaces(payload.option.split('\n')),
+                newElmentArr: IElement[] = [],
+                elData: IElement = JSON.parse(JSON.stringify(payload))
+
+              // 删除不需要的属性
+              delete elData.style
+              delete elData.metrics
+              delete elData.width
+              delete elData.height
+              delete elData.isSelectIcon
+
+              // 设置新的选择框元素
+              for (let selectItem of option) {
+                let isSelect: boolean = !!selectValue.includes(selectItem),
+                  newElment: IElement[] = [],
+                  selectGroupId: string = generateRandomString(),
+                  newElmentControlTypeIcon = editor.getComputeElment().render({
+                    ...elData,
+                    isSelect,
+                    value: '',
+                    isSelectIcon: true,
+                    width: 20,
+                    height: 15,
+                    id: generateRandomString(),
+                    selectGroupId,
+                  })
+                for (let val of selectItem) {
+                  newElment.push(
+                    editor.getComputeElment().render({
+                      ...elData,
+                      isSelect,
+                      id: generateRandomString(),
+                      value: val,
+                      selectGroupId,
+                    })
+                  )
+                }
+                newElmentArr.push(newElmentControlTypeIcon, ...newElment)
+              }
+
+              // 添加空间符号
+              newElmentArr.unshift(
+                editor.getComputeElment().render({
+                  ...elData,
+                  value: element.controlType == CONTROL_TYPE.TYPE1 ? '{' : '[',
+                  id: generateRandomString(),
+                })
+              )
+              newElmentArr.push(
+                editor.getComputeElment().render({
+                  ...elData,
+                  value: element.controlType == CONTROL_TYPE.TYPE1 ? '}' : ']',
+                  id: generateRandomString(),
+                })
+              )
+
+              // 在指定的位置设置单复选框的元素
+              elementArr.splice(index, 1, ...newElmentArr)
+              index += newElmentArr.length - 1
+              break
+            } else {
+              elementArr.splice(index, 1)
+              index--
+            }
+          } else {
+            if (payload.type == ElementType.DROP_DOWN_BOX && elementArr[index].format != payload.format) {
+              if (elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_1[0]) {
+                elementArr[index].format = payload.format
+              } else if (elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_1[1]) {
+                elementArr[index].format = payload.format
+                payload.defaultValue = this.formatDate(payload.defaultValue, payload.format || 'yyyy-MM-dd HH:mm:ss') as string
+                for (let i = 0; i < payload.defaultValue.length; i++) {
+                  elementArr.splice(index, 0, { ...payload, value: payload.defaultValue[i] })
+                  index = index + 1
+                }
+              } else {
+                elementArr.splice(index, 1)
+                index = index - 1
               }
             } else {
               elementArr[index] = {
@@ -114,124 +214,40 @@ export class EditData {
               this.editor.setCursorElement({ ...cursorElement, optionsType: payload.controlType })
             }
           }
-        } else if (!!controlType && (payload.type === ElementType.CHECKBOX || payload.type === ElementType.RADIO)) {
-          // 遍历到控件最后一个的时候再设置复选框和单选框
-          let element: IElement = elementArr[index]
-
-          if (
-            !!element.value &&
-            (element.value == CONTROL_SYMBOL.CONTROL_TYPE_1[1] || element.value == CONTROL_SYMBOL.CONTROL_TYPE_2[1])
-          ) {
-            let selectValue: string[] = !!payload?.selectValue ? JSON.parse(payload?.selectValue) : [],
-              option: string[] = clearInvalidStrArrSpaces(payload.option.split('\n')),
-              newElmentArr: IElement[] = [],
-              elData: IElement = JSON.parse(JSON.stringify(payload))
-
-            // 删除不需要的属性
-            delete elData.style
-            delete elData.metrics
-            delete elData.width
-            delete elData.height
-            delete elData.isSelectIcon
-
-            // 设置新的选择框元素
-            for (let selectItem of option) {
-              let isSelect: boolean = !!selectValue.includes(selectItem),
-                newElment: IElement[] = [],
-                selectGroupId: string = generateRandomString(),
-                newElmentControlTypeIcon = editor.getComputeElment().render({
-                  ...elData,
-                  isSelect,
-                  value: '',
-                  isSelectIcon: true,
-                  width: 20,
-                  height: 15,
-                  id: generateRandomString(),
-                  selectGroupId,
-                })
-              for (let val of selectItem) {
-                newElment.push(
-                  editor.getComputeElment().render({
-                    ...elData,
-                    isSelect,
-                    id: generateRandomString(),
-                    value: val,
-                    selectGroupId,
-                  })
-                )
-              }
-              newElmentArr.push(newElmentControlTypeIcon, ...newElment)
-            }
-
-            // 添加空间符号
-            newElmentArr.unshift(
-              editor.getComputeElment().render({
-                ...elData,
-                value: element.controlType == CONTROL_TYPE.TYPE1 ? '{' : '[',
-                id: generateRandomString(),
-              })
-            )
-            newElmentArr.push(
-              editor.getComputeElment().render({
-                ...elData,
-                value: element.controlType == CONTROL_TYPE.TYPE1 ? '}' : ']',
-                id: generateRandomString(),
-              })
-            )
-
-            // 在指定的位置设置单复选框的元素
-            elementArr.splice(index, 1, ...newElmentArr)
-            index += newElmentArr.length - 1
-            break
-          } else {
-            elementArr.splice(index, 1)
-            index--
+        } else if (elementArr[index].controlParentId === payload.controlId) {
+          // 如果设置的是中括号，包含在中括号里面的小括号的样式需要继承中括号的样式
+          let inheritStyle: any = {
+            border: payload.border,
+            borderColor: payload.borderColor,
+            borderType: payload.borderType,
+            borderWidth: payload.borderWidth,
+            backgroundColor: payload.backgroundColor,
+            color: payload.color,
           }
-        } else {
-          if (payload.type == ElementType.DROP_DOWN_BOX && elementArr[index].format != payload.format) {
-            if (elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_1[0]) {
-              elementArr[index].format = payload.format
-            } else if (elementArr[index].value == CONTROL_SYMBOL.CONTROL_TYPE_1[1]) {
-              elementArr[index].format = payload.format
-              payload.defaultValue = this.formatDate(payload.defaultValue, payload.format || 'yyyy-MM-dd HH:mm:ss') as string
-              for (let i = 0; i < payload.defaultValue.length; i++) {
-                elementArr.splice(index, 0, { ...payload, value: payload.defaultValue[i] })
-                index = index + 1
-              }
-            } else {
-              elementArr.splice(index, 1)
-              index = index - 1
-            }
-          } else {
+          elementArr[index] = {
+            ...elementArr[index],
+            ...inheritStyle,
+          }
+        } else if (indexsss != 0 && payload.controlId != elementArr[index].controlParentId) {
+          // 遍历到控件结束之后，就不再继续遍历
+          break
+        }
+      }
+      this.editor.setCursorElement({ ...cursorElement, optionsType: payload.controlType })
+    } else {
+      // 设置表格里面的控件元素
+      if (!!payload.id && payload.type === ElementType.TABLE) {
+        for (let index = 0; index < elementArr.length; index++) {
+          if (elementArr[index].id == payload.id) {
             elementArr[index] = {
+              ...elementArr[index],
               ...payload,
-              value: elementArr[index].value,
-              id: elementArr[index].id,
-              metrics: elementArr[index].metrics,
             }
-            this.editor.setCursorElement({ ...cursorElement, optionsType: payload.controlType })
           }
         }
-      } else if (elementArr[index].controlParentId === payload.controlId) {
-        // 如果设置的是中括号，包含在中括号里面的小括号的样式需要继承中括号的样式
-        let inheritStyle: any = {
-          border: payload.border,
-          borderColor: payload.borderColor,
-          borderType: payload.borderType,
-          borderWidth: payload.borderWidth,
-          backgroundColor: payload.backgroundColor,
-          color: payload.color,
-        }
-        elementArr[index] = {
-          ...elementArr[index],
-          ...inheritStyle,
-        }
-      } else if (indexsss != 0 && payload.controlId != elementArr[index].controlParentId) {
-        // 遍历到控件结束之后，就不再继续遍历
-        break
       }
     }
-    this.editor.setCursorElement({ ...cursorElement, optionsType: payload.controlType })
+
     // 判断是否重新渲染
     if (modifyNot) {
       editor.render({

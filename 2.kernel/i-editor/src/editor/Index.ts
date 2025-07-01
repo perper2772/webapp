@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-03 14:26:24
+ * @LastEditTime: 2025-06-27 17:26:55
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -29,7 +29,7 @@ const setJsonTable = (element: IElement, tmplJson: any): IElement => {
   let tableStartLoadingRowIndex: number = !!element.tableStartLoadingRowIndex ? Number(element.tableStartLoadingRowIndex) - 1 : 0,
     tableJsonData: any = tmplJson[element?.code!],
     colLen: number = element.cols?.length,
-    columns: string[] = element?.columns!,
+    columns: any[] = element?.columns!,
     trElementList: any = JSON.parse(JSON.stringify(element.trArr?.[tableStartLoadingRowIndex])),
     rowHeight: number = element.rows[tableStartLoadingRowIndex]
 
@@ -47,7 +47,7 @@ const setJsonTable = (element: IElement, tmplJson: any): IElement => {
         firstControlType: number = curTd.elementList[0].controlType
 
       // 设置当前元素的值
-      newElment.value = !!columns[t] ? obj[columns[t]] : ''
+      newElment.value = !!columns[t].prop ? obj[columns[t].prop] : ''
 
       // 如果是控件，继承控件
       if (!!firstControlType) {
@@ -330,8 +330,8 @@ const instTmplDataFn = (tmplData: any) => {
   }
 }
 
-export default function EditorInstance(container?: HTMLElement, tmplData?: any) {
-  console.log('----------文书数据', tmplData)
+export default function EditorInstance(payload?: any) {
+  console.log('----------文书数据', payload)
   /**
    * @param container  编辑器创建的节点
    * @param tmplData   编辑绘制的数据
@@ -348,9 +348,11 @@ export default function EditorInstance(container?: HTMLElement, tmplData?: any) 
   let initialData: any | null = null,
     instData: any | null = null
 
-  if (!!container) {
+  if (!!payload && !!payload.container) {
+    let { container, tmplData, mode } = payload
     let isMultTmpl = typeof tmplData === 'object' && Array.isArray(tmplData)
     let data: any = setJsonToElment(isMultTmpl ? tmplData : [tmplData])
+
     if (isMultTmpl) {
       initialData = []
       for (let itemTmplData of data) {
@@ -368,6 +370,7 @@ export default function EditorInstance(container?: HTMLElement, tmplData?: any) 
         // 在数据中增加一个文书与文书之间的分界标识，tempIndex代表是第几份文书
         initialData[i].elementList.body.elementList.unshift({ tempIndex: i })
         bodyElementList = [...bodyElementList, ...initialData[i].elementList.body.elementList]
+        initialData[i].editorOption.mode = mode
       }
       instData = {
         elementList: {
@@ -381,11 +384,20 @@ export default function EditorInstance(container?: HTMLElement, tmplData?: any) 
       }
     } else {
       // 单文书
+      initialData.editorOption.mode = mode
       instData = initialData
     }
 
     // 清空容器
     container.innerHTML = ''
+
+    // 计算容器的宽度来放大canvas画布
+    let { width } = container?.parentNode?.parentNode?.getBoundingClientRect(),
+      curPaper = instData?.editorOption?.currentPaper
+
+    if (!!width && width > curPaper?.width) {
+      instData.editorOption.scale = Math.floor((width / curPaper?.width) * 100) / 100 - 0.01
+    }
 
     // 初始化编辑器实例
     console.log('编辑器绘制的数据：', instData, '原始数据：', initialData)

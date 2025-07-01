@@ -154,15 +154,17 @@ const Signature: ISignature = {
 }
 //表格初始化数据
 const TableDefaultData: IElement = {
+  code: '',
   placeholder: '表格', // 描述值
-  borderType: '', //边框类型
   minWidth: 20, //单元格最小宽度
   minHeight: 20, //单元格最小高度
-  borderColor: '', //边框颜色
   cols: [],
   rows: [],
   type: ElementType.TABLE,
   trArr: [],
+  columns: [],
+  insert: false, // 是否插入表格
+  tableStartLoadingRowIndex: 1, // 表格开始加载行索引
 }
 //表格单元格初始化数据
 const TablecellDefaultData: ITableCell = {

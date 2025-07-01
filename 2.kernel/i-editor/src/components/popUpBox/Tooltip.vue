@@ -102,6 +102,8 @@
         let placement: string = props.placement
         let elementBoundingClientRect: DOMRect = props.mousePosition
         let tooltipBoundingClientRect: DOMRect = (refTooltipElement.value as Element).getBoundingClientRect()
+
+        if (!elementBoundingClientRect || !tooltipBoundingClientRect) return
         switch (placement) {
           case 'top':
             state.arrowTop = tooltipBoundingClientRect.height - 5 + 'px'
