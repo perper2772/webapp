@@ -427,7 +427,6 @@ export class ConvertToCanvasData {
       }
     }
 
-    console.log(777777777777, initialData)
     return initialData
   }
 
