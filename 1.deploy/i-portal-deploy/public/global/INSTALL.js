@@ -24,7 +24,7 @@ APP_GLOBAL.CONFIG = {
   ORG_CODE: 'X00000000000000',
   ORG_NAME: '四川大学华西医院',
   APP_LOGO: './image/logo/kzdz.png',
-  APP_NAME: '全民健康信息化平台',
+  APP_NAME: '授权中心',
   APP_NAME_EN: 'Hospital Information System',
   APP_NAME_ICON: './image/logo/from_title.png',
   AVATAR: './image/avatar/Avatar_02.gif',
@@ -195,7 +195,7 @@ APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
   'basis--i-context': 'http://10.8.0.54:3080/',
   'demo--i-test': 'http://10.8.0.54:3081/',
-  'i-portal-web': 'http://10.8.0.54:3078/',
+  'i-portal-web': 'http://10.8.0.54:3087/',
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {
