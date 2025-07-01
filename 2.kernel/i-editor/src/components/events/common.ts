@@ -185,6 +185,7 @@ export const popoverBox = async (editor: Editor, currentEl: IElement | undefined
       component: () =>
         h(eventItem.component, {
           ...componentProps,
+          editor,
           close: () => app.close(),
           confirm: (data: any) => {
             resolve(data) // 提交数据
