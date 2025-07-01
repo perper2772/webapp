@@ -68,6 +68,8 @@
     if (state.LOGON) {
       if (APP_GLOBAL.CONFIG.PRODUCTORG == 'MSC') {
         state.data = [
+          { label: '平台编码', value: state.LOGON['ORG.CODE'] },
+          { label: '平台名称', value: state.LOGON['ORG.NAME'] },
           { label: '用户账号', value: state.LOGON['business']['emplCode'] },
           { label: '用户名称', value: state.LOGON['business']['emplName'] },
           { label: '组织编码', value: state.LOGON['business']['orgCode'] },

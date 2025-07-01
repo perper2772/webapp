@@ -66,17 +66,18 @@
   import html2canvas from 'html2canvas'
   import { initialization } from '../../../core/module/popup'
   import { ElementType } from '../../../dataset/enum/ElementType'
+  import EditorInstance from '../../../editor/Index'
 
   /**
    * 月经史数据类型定义
    */
   interface MenstrualHistoryData {
-    mensesDay1: number
-    mensesDay2: number
-    menstrualCycleAge1: number
-    menstrualCycleAge2: number
-    menarcheAge: number
-    menopauseAge: number
+    mensesDay1: number // 月经持续天数起始
+    mensesDay2: number // 月经持续天数结束
+    menstrualCycleAge1: number // 生理周期起始天数
+    menstrualCycleAge2: number // 生理周期结束天数
+    menarcheAge: number // 初潮年龄
+    menopauseAge: number // 绝经年龄
   }
 
   // 组件属性定义，支持外部关闭和数据传入
@@ -97,8 +98,11 @@
     }
   )
 
-  const mensesImgRef = ref<HTMLElement | null>(null) // 用于截图的 DOM 引用
+  /** 用于截图的 DOM 引用 */
+  const mensesImgRef = ref<HTMLElement | null>(null)
+  /** 按钮 loading 状态 */
   const loading = ref<boolean>(false)
+  /** 月经史表单数据 */
   const mensesData = reactive<MenstrualHistoryData>(props.data)
 
   /**
@@ -108,28 +112,47 @@
     loading.value = true
     setTimeout(() => {
       if (mensesImgRef.value) {
-        html2canvas(mensesImgRef.value).then((canvas: HTMLCanvasElement) => {
+        html2canvas(mensesImgRef.value, {
+          useCORS: true,
+          ignoreElements: (e) => {
+            if (e.contains(mensesImgRef.value) || (mensesImgRef.value && mensesImgRef.value.contains(e))) return false
+            return true
+          },
+        }).then((canvas: HTMLCanvasElement) => {
           loading.value = false
           const canvasData: string = canvas.toDataURL('image/jpeg', 1.0)
-          initialization({
-            modelValue: true,
-            data: {
-              data: mensesData,
-              url: canvasData,
-              type: ElementType.MENSTRUAL,
-              width: 105,
-              height: 48,
-              eventAttr: ElementType.MENSTRUAL_HISTORY,
-            },
-          })
+          if (props.close) {
+            // 编辑器内替换图片元素
+            const { currentElement } = EditorInstance().getCursorRecordData()
+            EditorInstance()
+              .getInsertNewData()
+              .replaceImageElement({
+                ...currentElement,
+                data: { ...mensesData },
+                url: canvasData,
+              })
+          } else {
+            // 弹窗模式下初始化数据
+            const paramsData = {
+              modelValue: true,
+              data: {
+                data: { ...mensesData },
+                url: canvasData,
+                type: ElementType.MENSTRUAL,
+                width: 105,
+                height: 48,
+                eventAttr: ElementType.MENSTRUAL_HISTORY,
+              },
+            }
+            initialization(paramsData)
+          }
+          // 关闭弹窗
+          onClose()
         })
       } else {
         loading.value = false
       }
     }, 50)
-
-    // 关闭弹窗
-    onClose()
   }
 
   /**
