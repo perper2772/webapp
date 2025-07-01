@@ -205,6 +205,8 @@ APP_GLOBAL.ENV.PRO = {
   'i-nhp-web': 'http://192.168.110.90/dev/webapp/i-nhp-web',
   'i-nhp': 'http://10.8.0.110:7000/nhp-esb',
   'i-epc': 'http://192.168.110.90/dev/webapp/i-epc',
+  'i-rec-web': 'http://192.168.110.90/dev/webapp/i-rec-web',
+  'i-hos-base': 'http://192.168.110.90/dev/webapp/i-hos-base',
 }
 //注册全局方法
 APP_GLOBAL.FUNC = {}
