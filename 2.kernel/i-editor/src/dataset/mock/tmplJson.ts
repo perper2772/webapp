@@ -262,11 +262,19 @@ const elementList = {
     { value: '\n' },
     {
       ...textInput,
+      code: 'address',
+      placeholder: '地址',
+      controlId: 'control_bPK67WwY7776346',
+      controlType: 2,
+    },
+    {
+      ...textInput,
       code: 'province',
       placeholder: '省',
       eventAttr: 'province',
       controlId: 'control_2321cdsbPweK67WwY523htgkoew7',
       controlType: 1,
+      controlParentId: 'control_bPK67WwY7776346',
     },
     {
       ...textInput,
@@ -275,6 +283,7 @@ const elementList = {
       eventAttr: 'city',
       controlId: 'control_2321cds356ewr6rwer7ll7',
       controlType: 1,
+      controlParentId: 'control_bPK67WwY7776346',
     },
     {
       ...textInput,
@@ -283,6 +292,14 @@ const elementList = {
       eventAttr: 'area',
       controlId: 'control_2321cdsbPweY52fdrfwe7',
       controlType: 1,
+      controlParentId: 'control_bPK67WwY7776346',
+    },
+    {
+      ...textInput,
+      code: 'address',
+      placeholder: '地址',
+      controlId: 'control_bPK67WwY7776346',
+      controlType: 2,
     },
     { value: '\n' },
     {

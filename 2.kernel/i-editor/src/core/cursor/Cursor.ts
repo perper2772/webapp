@@ -3,7 +3,7 @@
  * @Date: 2024-10-28 17:24:53
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-30 15:02:43
+ * @LastEditTime: 2025-07-01 15:20:34
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\cursor\Cursor.ts
  * @Description: 计算相关的位置以及配置变化
  */
@@ -91,7 +91,6 @@ export class Cursor {
    * @param evtType 通过什么事件类型来定位光标位置的， 不传就默认鼠标移动事件，不会精准定位到某个元素
    */
   public getCursorPosition(payload: any) {
-    console.log(44444444, payload)
     // 初始化数据
     let { x = 0, y = 0, evtType } = payload,
       zone: string = this.editor.getEditorZone(),
@@ -203,8 +202,6 @@ export class Cursor {
         let cursorRecordData: ICursorRecordData = this.editor.getCursorRecordData(),
           curRowListData: any = this.findRowList({ rowList, cursorRecordData })
 
-        console.log(22222, curRowListData, cursorRecordData)
-
         if (curRowListData?.curRow?.elementList?.length == 1) {
           curLoc.h = curRowListData.curRow.elementList[0].metrics?.height! + curRowListData.curRow.elementList[0].metrics?.ascent!
         } else if (cursorRecordData.prevEl) {
@@ -286,6 +283,12 @@ export class Cursor {
         curLoc.h = curLoc.h * scale!
       }
 
+      let gcElement: any = []
+      // 触发的是被大括号包裹的小控件， 查找被包括的所有小控件需要的属性配置（联动的控件）
+      if (cursorData?.currentElement?.controlParentId && cursorData?.currentElement?.controlId) {
+        gcElement = this.findGangedControl(cursorData)
+      }
+
       curLoc.y =
         (currentPaper!.height! * pageNumber + pageGap! * pageNumber) * scale! +
         dataSetCurrent?.renderCoordinate?.endY * scale! -
@@ -294,16 +297,20 @@ export class Cursor {
       cursorData = {
         ...cursorData,
         ...curLoc,
+        gcElement,
       }
+
       // 存放鼠标的数据
       console.log('光标的位置：', cursorData)
-
       this.editor.setCursorRecordData(cursorData)
+
       // 存放当前触发的页数
       this.editor.setPageNo(pageNumber)
-      // }
+
+      // 设置鼠标和当前元素
       this.setCursor(curLoc)
       this.setCursorElement(cursorData, innerWidth)
+
       return curLoc
     } else {
       curLoc.zone = EditorZone.BODY
@@ -406,6 +413,37 @@ export class Cursor {
       curlocElData,
       offsetX,
     }
+  }
+
+  /**
+   * 如果光标触发的是被大括号包含的小括号，查找连续被大括号包含的小括号
+   */
+  public findGangedControl(payload: any): any {
+    let editor: Editor = this.editor, // 编辑器实例
+      zone: string = editor.getEditorZone(),
+      elementList: IElementList = editor.getElementList(), // 所有canvas编辑器的配置项
+      elementArr: IElement[] = elementList[zone].elementList!, // 页眉、正文、页尾区域数据
+      { tableId, currentElement } = payload,
+      gcElement: any = []
+
+    // 判断是不是在表格内
+    if (tableId) {
+      let curTableIndex: number = elementArr.findIndex((item: any) => item?.id === tableId),
+        curTable = elementArr[curTableIndex]
+      elementArr = curTable.trArr[Number(payload.rowIndex)][Number(payload.colIndex)].elementList!
+    }
+
+    //  查找被大括号包裹的所有小空间需要的属性配置
+    for (let item of elementArr) {
+      if (item?.controlParentId == currentElement?.controlParentId && item?.value == CONTROL_SYMBOL.CONTROL_TYPE_1[0]) {
+        gcElement.push({
+          code: item.code,
+          eventAttr: item.eventAttr,
+          valueAttr: item.valueAttr,
+        })
+      }
+    }
+    return gcElement
   }
 
   /**
