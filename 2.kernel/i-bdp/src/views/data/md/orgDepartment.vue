@@ -705,7 +705,7 @@ const initDictInfo = function (row, event, column) {
   const params = {
     orgId: state.LOGON['ORG.ID'],
     dictCode: 'FH0020',
-    dictName: APP_GLOBAL.CONFIG.PRODUCTORG == 'MSC' ? null : DO + '类型',
+    dictName: APP_GLOBAL.CONFIG.PRODUCTORG == 'MSC' ? null : '科室类型',
   }
   return _this.$http.requestJSON('post', url, params).then((response) => {
     if ((response.code = 'KZ0000')) {
