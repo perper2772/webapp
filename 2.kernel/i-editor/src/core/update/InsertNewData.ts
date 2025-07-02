@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-27 10:46:39
+ * @LastEditTime: 2025-07-01 13:50:02
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -282,6 +282,14 @@ export class InsertNewData {
           i--
         }
 
+        // 大括号包含了小括号，最后结束是大括号和小括号（}]）的情况
+        if (
+          item?.value == CONTROL_SYMBOL.CONTROL_TYPE_1[1] &&
+          elementArr.elementList[i + 1]?.value == CONTROL_SYMBOL.CONTROL_TYPE_2[1]
+        ) {
+          break
+        }
+
         // 删除之后，在删除的地方添加新的内容
         if (Object.keys(inheritAttr).length > 0) {
           // 根据返回结果类型处理字符串
@@ -307,7 +315,7 @@ export class InsertNewData {
             if (j == addElLen + 1) {
               val = inheritAttr.controlType == CONTROL_TYPE.TYPE2 ? ']' : '}'
             }
-            inheritAttr.value = val
+            // inheritAttr.value = val
 
             let newElement: IElement = JSON.parse(JSON.stringify(inheritAttr))
             newElement.value = val

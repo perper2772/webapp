@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-27 17:26:55
+ * @LastEditTime: 2025-07-02 12:10:39
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -154,27 +154,35 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
     } else if (
       !!element.controlType &&
       !!element.code &&
-      !!tmplJson[element.code] &&
+      !!tmplJson.hasOwnProperty(element.code) &&
       typeof tmplJson[element.code] === 'string'
     ) {
-      // 2、对控件赋值， 必选包含控件code 和 json数据中有对应code的数据
+      // !!element.controlType &&
+      // !!element.code &&
+      // !!tmplJson[element.code]  &&
+      // typeof tmplJson[element.code] === 'string'
+
+      // 2、对控件赋值， 必选包含控件code 和 json数据中有对应code(json中对应的code可能有值， 可能为空，null等)
       // 注意: 此处只是针对于code对应的值是字符串 和 对象，抛开数组(数组一般是列表和选择框对应的值，单独走方法)
       let curData: any = splitWithPlaceholders({ str: tmplJson[element.code] }),
         obj: any = {
           key: element.code,
           value: curData,
         }
+
       // 根据配置设置有关联的字段的code和name
       if (!!element.interlinkKey && element.interlinkKey.length > 0) {
+        let name: any = tmplJson[element.interlinkKey[0]],
+          code: any = tmplJson[element.interlinkKey[1]]
         element.valueAttr = {
-          name: tmplJson[element.interlinkKey[0]],
-          code: tmplJson[element.interlinkKey[1]],
+          name: !!name ? name : '',
+          code: !!code ? code : '',
         }
       }
 
       // 针对于时间，按照配置的时间格式进行转换
       if (!!element.type && element.type == 'date' && !!element.format) {
-        obj.value = obj.value.map((item: string) => (item = moment(item).format(element.format)))
+        obj.value = obj.value.map((item: string) => (item = moment(item, element.format).format(element.format)))
       }
 
       // 对当前控件赋值
@@ -281,8 +289,8 @@ const setJsonToElment = (tmplData: any): any => {
     // }
     // 获取多模版对应的json数据
     // let tmplJson: any = splitWithPlaceholdersArr({ json: JSON.parse(JSON.stringify(iTmpl.json)) }),
-    let tmplJson: any = iTmpl.json,
-      elementList: IElementList = iTmpl.elementList
+    let tmplJson: any = iTmpl?.json,
+      elementList: IElementList = iTmpl?.elementList
 
     // 循环当前文书中的节点数据（页眉，正文，页脚）
     for (let k in elementList) {

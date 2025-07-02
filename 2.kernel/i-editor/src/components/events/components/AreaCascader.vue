@@ -27,11 +27,12 @@
   import { ref } from 'vue'
   import { areaInfoQuery } from '../../../api/eventAttribute.ts'
   import PopoverContent from '../PopoverContent.vue'
-
+  import Editor from '../../../core/Editor'
   const props = withDefaults(
     defineProps<{
       confirm: (data: { name: string; code: string }) => void
       eventAttr: 'province' | 'city' | 'area'
+      editor: Editor
     }>(),
     {
       eventAttr: 'province',
@@ -47,11 +48,26 @@
     { label: '名称', prop: 'name' },
   ]
 
-  //获取表格数据
+  // 获取地区数据
   const getData = () => {
-    let parentId: number = 100000
+    let parentId: number | null = null
+    const { gcElement }: any = props.editor.getCursorRecordData()
+
+    if (props.eventAttr === 'province') parentId = 100000
+
+    if (props.eventAttr === 'city') {
+      // 查找省份的 code 作为父级 id
+      const item = gcElement.find((i: any) => i.eventAttr === 'province')
+      if (item?.valueAttr) parentId = item.valueAttr.code
+    }
+    if (props.eventAttr === 'area') {
+      // 查找城市的 code 作为父级 id
+      const item = gcElement.find((i: any) => i.eventAttr === 'city')
+      if (item?.valueAttr) parentId = item.valueAttr.code
+    }
 
     tableLoading.value = true
+
     areaInfoQuery({ parentId: parentId })
       .then((res: any) => {
         const data = res.data

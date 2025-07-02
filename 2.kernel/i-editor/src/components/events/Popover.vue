@@ -4,7 +4,7 @@
     <div class="p-dialog" :style="{ width: width + 'px', height: height + 'px' }">
       <div class="p-header" v-if="!!title">
         <span class="p-title">{{ title }}</span>
-        <span class="p-close" @click="props.close">
+        <span class="p-close" @click="close">
           <el-icon><Close /></el-icon>
         </span>
       </div>
@@ -34,17 +34,25 @@
     {}
   )
 
+  // 获取编辑器实例和弹窗的宽度、高度
+  const { editor, width, height } = props
+
   // 弹窗组件的 DOM 引用
   const popperRef = ref<HTMLElement>()
 
+  /**
+   * 计算弹出层样式
+   */
   const popoverStyle = computed<CSSProperties>(() => {
-    const { x = 0, y = 0 } = props.editor.getCursorRecordData?.() || {} // 获取光标位置
-    const dWidth = popperRef.value?.offsetWidth || 0 // 获取弹窗的宽度
+    const { x = 0, y = 0, currentElement } = editor.getCursorRecordData(), // 获取光标位置和当前元素
+      { ascent, height: elH } = currentElement.metrics, // 获取字体的上升高度和行高
+      scale: number = editor.getSize().getScaleEditorOption().scale!, // 获取缩放比例
+      dWidth = popperRef.value?.offsetWidth || 0 // 获取弹窗的宽度
     return {
-      left: `${x - (props.width || dWidth) / 2}px`, // 居中显示
-      top: `${y + 20}px`, // 向下偏移20px
-      height: props.height ? `${props.height}px` : 'auto',
-      width: props.width ? `${props.width}px` : 'auto',
+      left: `${x - (width || dWidth) / 2}px`, // 居中显示
+      top: `${y + (elH + ascent) * scale}px`, // 在光标下方显示
+      height: height ? `${height}px` : 'auto', // 设置高度
+      width: width ? `${width}px` : 'auto', // 设置宽度
     }
   })
 </script>

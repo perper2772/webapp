@@ -140,6 +140,10 @@
               </el-select>
             </el-form-item>
 
+            <el-form-item label="角色性质" clearable prop="roleNature">
+              <v-dictionary v-model="state.Data_Form.roleNature" code="FH00203" />
+            </el-form-item>
+
             <el-form-item label="生效状态" prop="roleStatus">
               <el-switch
                 active-color="#13ce66"
@@ -185,6 +189,7 @@
       roleStatus: '',
       workFlowId: '',
       roleHome: '',
+      roleNature: '',
     },
     saveLoading: false,
     rules: {
@@ -223,15 +228,7 @@
     ckkeys: [],
     exkeys: [],
   })
-  const formatter_flow = function (row, column) {
-    if (state.WFAry && row.workFlowId) {
-      let formatData = state.WFAry.filter((data) => data.id == row.workFlowId)
-      if (formatData.length > 0) {
-        return state.WFAry.filter((data) => data.id == row.workFlowId)[0].name
-      }
-    }
-    return ''
-  }
+
   const formatter_status = function (row, column) {
     return row.roleStatus ? '生效' : '不生效'
   }
@@ -248,13 +245,6 @@
   const reset = () => {
     state.formInline.keyword = ''
     onQuery()
-  }
-  const notify = function (msg, type) {
-    _this.$notify({
-      title: '提示',
-      message: msg || '消息',
-      type: type || 'success',
-    })
   }
 
   const C_SelectionChange = function (selection) {
