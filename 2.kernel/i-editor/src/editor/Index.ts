@@ -182,7 +182,7 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
 
       // 针对于时间，按照配置的时间格式进行转换
       if (!!element.type && element.type == 'date' && !!element.format) {
-        obj.value = obj.value.map((item: string) => (item = moment(item).format(element.format)))
+        obj.value = obj.value.map((item: string) => (item = moment(item, element.format).format(element.format)))
       }
 
       // 对当前控件赋值
