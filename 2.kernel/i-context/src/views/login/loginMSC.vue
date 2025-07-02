@@ -263,7 +263,8 @@
 
   const verify = () => {
     state.loading = true
-    return UA_VERIFY(state.form.USER_CODE, state.form.USER_PWD, state.accId, { orgCode: APP_GLOBAL.CONFIG.PRODUCTORG })
+
+    return UA_VERIFY(state.form.USER_CODE, state.form.USER_PWD, state.accId, )
       .then((data) => {
         return new Promise((resolve, reject) => {
           state.TOKEN = data.userToken
@@ -313,9 +314,24 @@
       if (state.cookieUser == true) {
         setCookie('User.UserCode', state.form.USER_CODE, 7)
       }
-      // SET_LOGON(state.LOGON)
-      // router.push({ name: 'index' })
-      MscUserInfo()
+          state.LOGON.business = {
+              orgName: state.LOGON.deptName,
+              orgCode: state.LOGON.deptCode,
+              orgId: state.LOGON.deptId,
+          emplCode:  state.LOGON.empCode,
+              emplName:  state.LOGON.empName,
+              emplId: state.LOGON.empId,
+              //平台名称
+              platformName: state.LOGON.orgName,
+              //平台编码
+              platformCode: state.LOGON.orgCode,
+              //平台id
+              platformId: state.LOGON.orgId,
+            }
+      SET_LOGON(state.LOGON)
+      router.push({ name: 'index' })
+
+      // MscUserInfo()
     }
   }, 500)
   const MscUserInfo = () => {

@@ -13,8 +13,8 @@
     <template #default>
       <el-table :data="state.UA_Ary" border :height="268" highlight-current-row @current-change="CurrentChange">
         <el-table-column type="index" width="45"></el-table-column>
-        <el-table-column prop="orgName" label="组织/机构"></el-table-column>
-        <el-table-column prop="deptName" label="科室/部门"></el-table-column>
+        <el-table-column prop="orgName" :label="state.productorg=='MSC'?'平台':'组织/机构'"></el-table-column>
+        <el-table-column prop="deptName" :label="state.productorg=='MSC'?'机构':'科室/部门'"></el-table-column>
         <el-table-column prop="roleName" label="角色/权限"></el-table-column>
         <el-table-column label="操作" fixed="right" width="80">
           <template #default="scope">
@@ -63,6 +63,7 @@
     Total: 1,
     PageSize: 20,
     CurPage: 1,
+    productorg:APP_GLOBAL.CONFIG.PRODUCTORG
   })
 
   const onQuery = function () {
