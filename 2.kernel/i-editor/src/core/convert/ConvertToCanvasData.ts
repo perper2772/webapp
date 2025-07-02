@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-07-02 11:29:52
+ * @LastEditTime: 2025-07-02 12:05:48
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -208,6 +208,16 @@ export class ConvertToCanvasData {
         if ((!bracketCode || (!!bracketCode && bracketCode != code)) && !!code && isSaveCode) {
           // if (!!itemElement.interlinkKey && !!itemElement.valueAttr) {
           if (!!itemElement.interlinkKey) {
+            // 如果当前的控件值为空了，说明把值删了， 此时也要清除 itemElement.valueAttr 的name 和code
+            if (!!itemElement.value) {
+              itemElement.valueAttr = {
+                ...itemElement.valueAttr,
+                name: itemElement.value,
+              }
+            } else {
+              itemElement.valueAttr = { name: '', code: '' }
+            }
+
             // 抽取控件相关的数据（一般包含code，name）， interlinkKey第一个字段时对应的name，interlinkKey第二个字段对应的code
             let name: any = itemElement?.valueAttr?.name,
               code: any = itemElement?.valueAttr?.code
@@ -428,6 +438,9 @@ export class ConvertToCanvasData {
         delete initialData.newJson
       }
     }
+
+    // 复原放大的倍数
+    initialData.editorOption.scale = 1
 
     console.log('保存的数据', initialData)
     return initialData
