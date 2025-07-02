@@ -550,59 +550,164 @@ importers:
 
   2.kernel/i-system: {}
 
-  3.project/i-emr:
+  3.project/i-epc-web:
     dependencies:
-      '@element-plus/utils':
-        specifier: ^0.0.5
-        version: 0.0.5(vue@3.4.38(typescript@5.8.3))
-      dom-to-image-more:
-        specifier: ^3.3.0
-        version: 3.6.0
-      echarts:
-        specifier: ^5.5.0
-        version: 5.6.0
-      pinyin-pro:
-        specifier: ^3.26.0
-        version: 3.26.0
-      sortablejs:
-        specifier: ^1.15.0
-        version: 1.15.6
-      vue-pdf-embed:
-        specifier: ^2.1.1
-        version: 2.1.2(vue@3.4.38(typescript@5.8.3))
-    devDependencies:
-      '@types/jsbarcode':
-        specifier: ^3.11.4
-        version: 3.11.4
-      '@types/vue':
-        specifier: ^2.0.0
-        version: 2.0.0(typescript@5.8.3)
-      '@vitejs/plugin-vue':
-        specifier: ^5.0.4
-        version: 5.2.4(vite@5.4.19(@types/node@20.19.2)(sass@1.89.2)(terser@5.43.1))(vue@3.4.38(typescript@5.8.3))
-      d3-6:
-        specifier: npm:d3@^6.7.0
-        version: d3@6.7.0
+      '@interactjs/actions':
+        specifier: ^1.10.11
+        version: 1.10.27(@interactjs/core@1.10.27(@interactjs/utils@1.10.27))(@interactjs/utils@1.10.27)
+      '@interactjs/auto-start':
+        specifier: ^1.10.11
+        version: 1.10.27(@interactjs/core@1.10.27(@interactjs/utils@1.10.27))(@interactjs/utils@1.10.27)
+      '@interactjs/dev-tools':
+        specifier: ^1.10.11
+        version: 1.10.27(@interactjs/modifiers@1.10.27(@interactjs/core@1.10.27(@interactjs/utils@1.10.27))(@interactjs/utils@1.10.27))(@interactjs/utils@1.10.27)(typescript@5.8.3)
+      '@interactjs/interact':
+        specifier: ^1.10.11
+        version: 1.10.27
+      '@interactjs/modifiers':
+        specifier: ^1.10.11
+        version: 1.10.27(@interactjs/core@1.10.27(@interactjs/utils@1.10.27))(@interactjs/utils@1.10.27)
+      '@kjgl77/datav-vue3':
+        specifier: ^1.3.3
+        version: 1.7.4(vue@3.5.17(typescript@5.8.3))
+      '@tinymce/tinymce-vue':
+        specifier: ^4.0.4
+        version: 4.0.7(vue@3.5.17(typescript@5.8.3))
+      '@vicons/ionicons5':
+        specifier: ^0.12.0
+        version: 0.12.0
+      '@vicons/utils':
+        specifier: ^0.1.4
+        version: 0.1.4(vue@3.5.17(typescript@5.8.3))
+      '@vue-office/docx':
+        specifier: ^1.6.0
+        version: 1.6.3(vue-demi@0.14.10(vue@3.5.17(typescript@5.8.3)))(vue@3.5.17(typescript@5.8.3))
+      '@vue-office/excel':
+        specifier: ^1.6.0
+        version: 1.7.14(vue-demi@0.14.10(vue@3.5.17(typescript@5.8.3)))(vue@3.5.17(typescript@5.8.3))
+      '@vueuse/core':
+        specifier: ^9.1.0
+        version: 9.13.0(vue@3.5.17(typescript@5.8.3))
+      '@wangeditor/editor':
+        specifier: ^5.1.1
+        version: 5.1.23
+      '@wangeditor/editor-for-vue':
+        specifier: ^5.1.11
+        version: 5.1.12(@wangeditor/editor@5.1.23)(vue@3.5.17(typescript@5.8.3))
+      ace-builds:
+        specifier: ^1.35.0
+        version: 1.43.0
+      better-scroll:
+        specifier: ^2.4.2
+        version: 2.5.1
       d3-shape:
-        specifier: ^3.1.0
+        specifier: 3.1.0
         version: 3.1.0
-      dayjs:
-        specifier: ^1.10.4
-        version: 1.11.13
+      docx-preview:
+        specifier: ^0.3.3
+        version: 0.3.5
+      element-resize-detector:
+        specifier: ^1.2.4
+        version: 1.2.4
       html2canvas:
         specifier: ^1.4.1
         version: 1.4.1
-      jsbarcode:
-        specifier: ^3.11.6
-        version: 3.12.1
+      interactjs:
+        specifier: ^1.10.11
+        version: 1.10.27
+      jquery:
+        specifier: ^3.7.1
+        version: 3.7.1
+      jsonp:
+        specifier: ^0.2.1
+        version: 0.2.1
+      jszip:
+        specifier: ^3.10.1
+        version: 3.10.1
       moment:
         specifier: ^2.29.4
         version: 2.30.1
-      print-js:
-        specifier: ^1.6.0
-        version: 1.6.0
+      package:
+        specifier: ^1.0.1
+        version: 1.0.1
+      pako:
+        specifier: ^2.1.0
+        version: 2.1.0
+      particles.vue3:
+        specifier: ^1.40.2
+        version: 1.43.1(vue@3.5.17(typescript@5.8.3))
+      pinyin-pro:
+        specifier: ^3.13.2
+        version: 3.26.0
+      pretty-quick:
+        specifier: ^3.1.0
+        version: 3.3.1(prettier@3.6.2)
+      script-loader:
+        specifier: ^0.7.2
+        version: 0.7.2
+      sortablejs:
+        specifier: ^1.15.0
+        version: 1.15.6
+      tinymce:
+        specifier: ^5.10.5
+        version: 5.10.9
+      ts-md5:
+        specifier: ^1.3.1
+        version: 1.3.1
+      vuedraggable:
+        specifier: ^4.1.0
+        version: 4.1.0(vue@3.5.17(typescript@5.8.3))
+      wangeditor:
+        specifier: ^4.7.15
+        version: 4.7.15
+      webpack:
+        specifier: ^5.0.0
+        version: 5.99.9(esbuild@0.21.5)
+      x2js:
+        specifier: ^3.4.4
+        version: 3.4.4
+    devDependencies:
+      '@rollup/plugin-dynamic-import-vars':
+        specifier: ^1.4.1
+        version: 1.4.4(rollup@4.44.1)
+      '@types/js-cookie':
+        specifier: ^2.2.6
+        version: 2.2.7
+      '@vitejs/plugin-legacy':
+        specifier: ^4.1.1
+        version: 4.1.1(terser@5.43.1)(vite@5.4.19(@types/node@20.19.2)(sass@1.89.2)(terser@5.43.1))
+      file-saver:
+        specifier: ^2.0.5
+        version: 2.0.5
+      jsbarcode:
+        specifier: ^3.11.6
+        version: 3.12.1
+      pinia-plugin-persistedstate:
+        specifier: ^3.2.0
+        version: 3.2.3(pinia@2.1.7(typescript@5.8.3)(vue@3.5.17(typescript@5.8.3)))
+      terser:
+        specifier: ^5.19.2
+        version: 5.43.1
+      type-fest:
+        specifier: ^4.8.2
+        version: 4.41.0
+      unplugin-auto-import:
+        specifier: ^0.15.1
+        version: 0.15.3(@vueuse/core@9.13.0(vue@3.5.17(typescript@5.8.3)))(rollup@4.44.1)
+      vfonts:
+        specifier: 0.0.3
+        version: 0.0.3
+      vite-plugin-compression:
+        specifier: ^0.5.1
+        version: 0.5.1(vite@5.4.19(@types/node@20.19.2)(sass@1.89.2)(terser@5.43.1))
+      vite-plugin-style-import:
+        specifier: ^1.0.0
+        version: 1.4.1(vite@5.4.19(@types/node@20.19.2)(sass@1.89.2)(terser@5.43.1))
+      xlsx:
+        specifier: https://cdn.sheetjs.com/xlsx-0.20.0/xlsx-0.20.0.tgz
+        version: https://cdn.sheetjs.com/xlsx-0.20.0/xlsx-0.20.0.tgz
 
-  3.project/i-epc-web:
+  3.project/i-mdp-web:
     dependencies:
       '@element-plus/icons':
         specifier: 0.0.11
@@ -727,6 +832,9 @@ importers:
       handsontable:
         specifier: ^12.1.2
         version: 12.4.0
+      highlight.js:
+        specifier: ^11.7.0
+        version: 11.11.1
       html2canvas:
         specifier: ^1.4.1
         version: 1.4.1
@@ -742,9 +850,6 @@ importers:
       jsonp:
         specifier: ^0.2.1
         version: 0.2.1
-      jszip:
-        specifier: ^3.10.1
-        version: 3.10.1
       lodash:
         specifier: ^4.17.21
         version: 4.17.21
@@ -1348,6 +1453,388 @@ importers:
         specifier: https://cdn.sheetjs.com/xlsx-0.20.0/xlsx-0.20.0.tgz
         version: https://cdn.sheetjs.com/xlsx-0.20.0/xlsx-0.20.0.tgz
 
+  3.project/i-portal-web:
+    dependencies:
+      '@codemirror/lang-sql':
+        specifier: ^6.9.0
+        version: 6.9.0
+      '@element-plus/icons':
+        specifier: 0.0.11
+        version: 0.0.11
+      '@element-plus/icons-vue':
+        specifier: ^2.1.0
+        version: 2.3.1(vue@3.4.38(typescript@5.8.3))
+      '@handsontable/vue3':
+        specifier: ^12.1.2
+        version: 12.4.0(handsontable@12.4.0)(vue@3.4.38(typescript@5.8.3))
+      '@interactjs/actions':
+        specifier: ^1.10.11
+        version: 1.10.27(@interactjs/core@1.10.27(@interactjs/utils@1.10.27))(@interactjs/utils@1.10.27)
+      '@interactjs/auto-start':
+        specifier: ^1.10.11
+        version: 1.10.27(@interactjs/core@1.10.27(@interactjs/utils@1.10.27))(@interactjs/utils@1.10.27)
+      '@interactjs/dev-tools':
+        specifier: ^1.10.11
+        version: 1.10.27(@interactjs/modifiers@1.10.27(@interactjs/core@1.10.27(@interactjs/utils@1.10.27))(@interactjs/utils@1.10.27))(@interactjs/utils@1.10.27)(typescript@5.8.3)
+      '@interactjs/interact':
+        specifier: ^1.10.11
+        version: 1.10.27
+      '@interactjs/modifiers':
+        specifier: ^1.10.11
+        version: 1.10.27(@interactjs/core@1.10.27(@interactjs/utils@1.10.27))(@interactjs/utils@1.10.27)
+      '@kjgl77/datav-vue3':
+        specifier: ^1.3.3
+        version: 1.7.4(vue@3.4.38(typescript@5.8.3))
+      '@sentry/vue':
+        specifier: ^7.75.0
+        version: 7.120.3(vue@3.4.38(typescript@5.8.3))
+      '@tinymce/tinymce-vue':
+        specifier: ^4.0.4
+        version: 4.0.7(vue@3.4.38(typescript@5.8.3))
+      '@vicons/ionicons5':
+        specifier: ^0.12.0
+        version: 0.12.0
+      '@vicons/utils':
+        specifier: ^0.1.4
+        version: 0.1.4(vue@3.4.38(typescript@5.8.3))
+      '@vue-office/docx':
+        specifier: ^1.6.0
+        version: 1.6.3(vue-demi@0.14.10(vue@3.4.38(typescript@5.8.3)))(vue@3.4.38(typescript@5.8.3))
+      '@vue-office/excel':
+        specifier: ^1.6.0
+        version: 1.7.14(vue-demi@0.14.10(vue@3.4.38(typescript@5.8.3)))(vue@3.4.38(typescript@5.8.3))
+      '@vue/compiler-sfc':
+        specifier: ^3.2.36
+        version: 3.5.17
+      '@vue/shared':
+        specifier: ^3.3.4
+        version: 3.5.17
+      '@vueuse/core':
+        specifier: ^9.1.0
+        version: 9.13.0(vue@3.4.38(typescript@5.8.3))
+      '@wangeditor/editor':
+        specifier: ^5.1.1
+        version: 5.1.23
+      '@wangeditor/editor-for-vue':
+        specifier: ^5.1.11
+        version: 5.1.12(@wangeditor/editor@5.1.23)(vue@3.4.38(typescript@5.8.3))
+      ace-builds:
+        specifier: ^1.35.0
+        version: 1.43.0
+      axios:
+        specifier: ^1.4.0
+        version: 1.10.0
+      babel-core:
+        specifier: ^6.26.3
+        version: 6.26.3
+      better-scroll:
+        specifier: ^2.4.2
+        version: 2.5.1
+      bignumber.js:
+        specifier: ^9.1.1
+        version: 9.3.0
+      codemirror-editor-vue3:
+        specifier: ^2.8.0
+        version: 2.8.0(codemirror@6.0.2)(diff-match-patch@1.0.5)(vue@3.4.38(typescript@5.8.3))
+      crypto-js:
+        specifier: ^4.0.0
+        version: 4.2.0
+      cryptojs:
+        specifier: ^2.5.3
+        version: 2.5.3
+      d3:
+        specifier: 6.7.0
+        version: 6.7.0
+      d3-shape:
+        specifier: 3.1.0
+        version: 3.1.0
+      dayjs:
+        specifier: ^1.11.3
+        version: 1.11.13
+      deepmerge:
+        specifier: ^4.2.2
+        version: 4.3.1
+      docx-preview:
+        specifier: ^0.3.3
+        version: 0.3.5
+      echarts:
+        specifier: ^5.4.2
+        version: 5.6.0
+      echarts-liquidfill:
+        specifier: ^3.1.0
+        version: 3.1.0(echarts@5.6.0)
+      echarts-wordcloud:
+        specifier: ^2.0.0
+        version: 2.1.0(echarts@5.6.0)
+      element-resize-detector:
+        specifier: ^1.2.4
+        version: 1.2.4
+      eslint:
+        specifier: ^7.28.0
+        version: 7.32.0
+      eslint-plugin-vue:
+        specifier: ^7.10.0
+        version: 7.20.0(eslint@7.32.0)
+      exports-loader:
+        specifier: ^3.0.0
+        version: 3.1.0(webpack@5.99.9(esbuild@0.21.5))
+      git-revision-webpack-plugin:
+        specifier: ^5.0.0
+        version: 5.0.0(webpack@5.99.9(esbuild@0.21.5))
+      handsontable:
+        specifier: ^12.1.2
+        version: 12.4.0
+      html2canvas:
+        specifier: ^1.4.1
+        version: 1.4.1
+      interactjs:
+        specifier: ^1.10.11
+        version: 1.10.27
+      jquery:
+        specifier: ^3.7.1
+        version: 3.7.1
+      js-cookie:
+        specifier: ^2.2.1
+        version: 2.2.1
+      jsonp:
+        specifier: ^0.2.1
+        version: 0.2.1
+      jsplumb:
+        specifier: ^2.15.6
+        version: 2.15.6
+      jszip:
+        specifier: ^3.10.1
+        version: 3.10.1
+      lodash:
+        specifier: ^4.17.21
+        version: 4.17.21
+      lodash-es:
+        specifier: ^4.17.21
+        version: 4.17.21
+      lodash-unified:
+        specifier: ^1.0.2
+        version: 1.0.3(@types/lodash-es@4.17.12)(lodash-es@4.17.21)(lodash@4.17.21)
+      mitt:
+        specifier: ^3.0.0
+        version: 3.0.1
+      moment:
+        specifier: ^2.29.4
+        version: 2.30.1
+      naive-ui:
+        specifier: ^2.31.0
+        version: 2.42.0(vue@3.4.38(typescript@5.8.3))
+      nprogress:
+        specifier: ^0.2.0
+        version: 0.2.0
+      package:
+        specifier: ^1.0.1
+        version: 1.0.1
+      pako:
+        specifier: ^2.1.0
+        version: 2.1.0
+      particles.vue3:
+        specifier: ^1.40.2
+        version: 1.43.1(vue@3.4.38(typescript@5.8.3))
+      pinia:
+        specifier: 2.0.0-rc.10
+        version: 2.0.0-rc.10(typescript@5.8.3)(vue@3.4.38(typescript@5.8.3))
+      pinia-plugin-persist:
+        specifier: ^1.0.0
+        version: 1.0.0(pinia@2.0.0-rc.10(typescript@5.8.3)(vue@3.4.38(typescript@5.8.3)))(vue@3.4.38(typescript@5.8.3))
+      pinyin-pro:
+        specifier: ^3.13.2
+        version: 3.26.0
+      pretty-quick:
+        specifier: ^3.1.0
+        version: 3.3.1(prettier@3.6.2)
+      qs:
+        specifier: ^6.10.1
+        version: 6.14.0
+      screenfull:
+        specifier: ^5.1.0
+        version: 5.2.0
+      script-loader:
+        specifier: ^0.7.2
+        version: 0.7.2
+      sm-crypto:
+        specifier: ^0.3.11
+        version: 0.3.13
+      sortablejs:
+        specifier: ^1.15.0
+        version: 1.15.6
+      sql-formatter:
+        specifier: ^15.6.2
+        version: 15.6.6
+      tinymce:
+        specifier: ^5.10.5
+        version: 5.10.9
+      ts-md5:
+        specifier: ^1.3.1
+        version: 1.3.1
+      uuid:
+        specifier: ^9.0.0
+        version: 9.0.1
+      vue:
+        specifier: ^3.3.4
+        version: 3.4.38(typescript@5.8.3)
+      vue-draggable-next:
+        specifier: ^2.1.1
+        version: 2.2.1(sortablejs@1.15.6)(vue@3.4.38(typescript@5.8.3))
+      vue-grid-layout:
+        specifier: ^3.0.0-beta1
+        version: 3.0.0-beta1(@interactjs/core@1.10.27(@interactjs/utils@1.10.27))(@interactjs/utils@1.10.27)(typescript@5.8.3)
+      vue-qr:
+        specifier: ^4.0.9
+        version: 4.0.9
+      vue-router:
+        specifier: ^4.0.8
+        version: 4.5.1(vue@3.4.38(typescript@5.8.3))
+      vuedraggable:
+        specifier: ^4.1.0
+        version: 4.1.0(vue@3.4.38(typescript@5.8.3))
+      wangeditor:
+        specifier: ^4.7.15
+        version: 4.7.15
+      webpack:
+        specifier: ^5.0.0
+        version: 5.99.9(esbuild@0.21.5)
+      x2js:
+        specifier: ^3.4.4
+        version: 3.4.4
+    devDependencies:
+      '@rollup/plugin-dynamic-import-vars':
+        specifier: ^1.4.1
+        version: 1.4.4(rollup@4.44.1)
+      '@types/crypto-js':
+        specifier: ^4.0.2
+        version: 4.2.2
+      '@types/eslint':
+        specifier: ^8.44.1
+        version: 8.56.12
+      '@types/js-cookie':
+        specifier: ^2.2.6
+        version: 2.2.7
+      '@types/lodash':
+        specifier: ^4.14.182
+        version: 4.17.19
+      '@types/lodash-es':
+        specifier: ^4.17.6
+        version: 4.17.12
+      '@types/node':
+        specifier: ^15.14.9
+        version: 15.14.9
+      '@types/nprogress':
+        specifier: ^0.2.0
+        version: 0.2.3
+      '@types/qs':
+        specifier: ^6.9.6
+        version: 6.14.0
+      '@typescript-eslint/eslint-plugin':
+        specifier: ^6.2.1
+        version: 6.21.0(@typescript-eslint/parser@6.21.0(eslint@7.32.0)(typescript@5.8.3))(eslint@7.32.0)(typescript@5.8.3)
+      '@typescript-eslint/parser':
+        specifier: ^6.2.1
+        version: 6.21.0(eslint@7.32.0)(typescript@5.8.3)
+      '@vitejs/plugin-legacy':
+        specifier: ^4.1.1
+        version: 4.1.1(terser@5.43.1)(vite@4.5.14(@types/node@15.14.9)(sass@1.89.2)(terser@5.43.1))
+      '@vitejs/plugin-vue':
+        specifier: ^3.0.3
+        version: 3.2.0(vite@4.5.14(@types/node@15.14.9)(sass@1.89.2)(terser@5.43.1))(vue@3.4.38(typescript@5.8.3))
+      '@vue/runtime-core':
+        specifier: ^3.3.4
+        version: 3.5.17
+      babel-polyfill:
+        specifier: ^6.26.0
+        version: 6.26.0
+      eslint-config-airbnb-base:
+        specifier: ^15.0.0
+        version: 15.0.0(eslint-plugin-import@2.32.0(@typescript-eslint/parser@6.21.0(eslint@7.32.0)(typescript@5.8.3))(eslint@7.32.0))(eslint@7.32.0)
+      eslint-config-prettier:
+        specifier: ^8.10.0
+        version: 8.10.0(eslint@7.32.0)
+      eslint-import-resolver-alias:
+        specifier: ^1.1.2
+        version: 1.1.2(eslint-plugin-import@2.32.0(@typescript-eslint/parser@6.21.0(eslint@7.32.0)(typescript@5.8.3))(eslint@7.32.0))
+      eslint-plugin-import:
+        specifier: ^2.28.0
+        version: 2.32.0(@typescript-eslint/parser@6.21.0(eslint@7.32.0)(typescript@5.8.3))(eslint@7.32.0)
+      eslint-plugin-prettier:
+        specifier: ^5.0.0
+        version: 5.5.1(@types/eslint@8.56.12)(eslint-config-prettier@8.10.0(eslint@7.32.0))(eslint@7.32.0)(prettier@3.6.2)
+      file-saver:
+        specifier: ^2.0.5
+        version: 2.0.5
+      husky:
+        specifier: ^8.0.3
+        version: 8.0.3
+      jsbarcode:
+        specifier: ^3.11.6
+        version: 3.12.1
+      jspdf:
+        specifier: ^2.5.1
+        version: 2.5.2
+      lint-staged:
+        specifier: ^13.2.3
+        version: 13.3.0(enquirer@2.4.1)
+      pinia-plugin-persistedstate:
+        specifier: ^3.2.0
+        version: 3.2.3(pinia@2.0.0-rc.10(typescript@5.8.3)(vue@3.4.38(typescript@5.8.3)))
+      prettier:
+        specifier: ^3.0.1
+        version: 3.6.2
+      sass:
+        specifier: ^1.64.2
+        version: 1.89.2
+      terser:
+        specifier: ^5.19.2
+        version: 5.43.1
+      type-fest:
+        specifier: ^4.8.2
+        version: 4.41.0
+      typescript:
+        specifier: ^5.1.6
+        version: 5.8.3
+      unplugin-auto-import:
+        specifier: ^0.15.1
+        version: 0.15.3(@vueuse/core@9.13.0(vue@3.4.38(typescript@5.8.3)))(rollup@4.44.1)
+      unplugin-vue-components:
+        specifier: ^0.19.9
+        version: 0.19.9(@babel/parser@7.27.7)(@babel/traverse@7.27.7)(esbuild@0.21.5)(rollup@4.44.1)(vite@4.5.14(@types/node@15.14.9)(sass@1.89.2)(terser@5.43.1))(vue@3.4.38(typescript@5.8.3))(webpack@5.99.9(esbuild@0.21.5))
+      unplugin-vue-define-options:
+        specifier: ^1.3.14
+        version: 1.5.5(vue@3.4.38(typescript@5.8.3))
+      vfonts:
+        specifier: 0.0.3
+        version: 0.0.3
+      vite:
+        specifier: ^4.4.8
+        version: 4.5.14(@types/node@15.14.9)(sass@1.89.2)(terser@5.43.1)
+      vite-plugin-compression:
+        specifier: ^0.5.1
+        version: 0.5.1(vite@4.5.14(@types/node@15.14.9)(sass@1.89.2)(terser@5.43.1))
+      vite-plugin-html:
+        specifier: ^2.0.7
+        version: 2.1.2(vite@4.5.14(@types/node@15.14.9)(sass@1.89.2)(terser@5.43.1))
+      vite-plugin-style-import:
+        specifier: ^1.0.0
+        version: 1.4.1(vite@4.5.14(@types/node@15.14.9)(sass@1.89.2)(terser@5.43.1))
+      vite-plugin-svg-icons:
+        specifier: ^0.7.1
+        version: 0.7.1(vite@4.5.14(@types/node@15.14.9)(sass@1.89.2)(terser@5.43.1))
+      vue-eslint-parser:
+        specifier: ^7.6.0
+        version: 7.11.0(eslint@7.32.0)
+      vue-style-loader:
+        specifier: ^4.1.3
+        version: 4.1.3
+      vue-tsc:
+        specifier: ^1.8.19
+        version: 1.8.27(typescript@5.8.3)
+      xlsx:
+        specifier: https://cdn.sheetjs.com/xlsx-0.20.0/xlsx-0.20.0.tgz
+        version: https://cdn.sheetjs.com/xlsx-0.20.0/xlsx-0.20.0.tgz
+
   3.project/i-rec-web:
     dependencies:
       '@element-plus/icons-vue':
@@ -1679,11 +2166,11 @@ importers:
         specifier: ^1.40.2
         version: 1.43.1(vue@3.4.38(typescript@5.8.3))
       pinia:
-        specifier: 2.0.0-rc.10
-        version: 2.0.0-rc.10(typescript@5.8.3)(vue@3.4.38(typescript@5.8.3))
+        specifier: 2.1.7
+        version: 2.1.7(typescript@5.8.3)(vue@3.4.38(typescript@5.8.3))
       pinia-plugin-persist:
         specifier: ^1.0.0
-        version: 1.0.0(pinia@2.0.0-rc.10(typescript@5.8.3)(vue@3.4.38(typescript@5.8.3)))(vue@3.4.38(typescript@5.8.3))
+        version: 1.0.0(pinia@2.1.7(typescript@5.8.3)(vue@3.4.38(typescript@5.8.3)))(vue@3.4.38(typescript@5.8.3))
       pinyin-pro:
         specifier: ^3.13.2
         version: 3.26.0
@@ -1735,6 +2222,9 @@ importers:
       vuedraggable:
         specifier: ^4.1.0
         version: 4.1.0(vue@3.4.38(typescript@5.8.3))
+      vxe-table:
+        specifier: 4.13.6
+        version: 4.13.6(vue@3.4.38(typescript@5.8.3))
       wangeditor:
         specifier: ^4.7.15
         version: 4.7.15
@@ -1822,7 +2312,7 @@ importers:
         version: 13.3.0(enquirer@2.4.1)
       pinia-plugin-persistedstate:
         specifier: ^3.2.0
-        version: 3.2.3(pinia@2.0.0-rc.10(typescript@5.8.3)(vue@3.4.38(typescript@5.8.3)))
+        version: 3.2.3(pinia@2.1.7(typescript@5.8.3)(vue@3.4.38(typescript@5.8.3)))
       prettier:
         specifier: ^3.0.1
         version: 3.6.2
@@ -3280,11 +3770,6 @@ packages:
     resolution: {integrity: sha512-iKQXSxXu131Ai+I9Ymtcof9WId7kaXvB1+WRfAfpQCW7UiAMYgdNDqb/u0hgTo2Yq3MwC4MWJnNuTBEpG8r7+A==}
     deprecated: Please use @element-plus/icons-vue instead.
 
-  '@element-plus/utils@0.0.5':
-    resolution: {integrity: sha512-te1xzcbDbLZlA3qNvbvK7ARIQWsgWUvxpdNwe2z6KV4llFMg6/yCRY36c1B4uwq6tGEEheruWxwSLQjDVvhtrw==}
-    peerDependencies:
-      vue: 3.1.1
-
   '@emotion/hash@0.8.0':
     resolution: {integrity: sha512-kBJtf7PH6aWwZ6fka3zQ0p6SBYzx4fl1LoZXE2RrnYST9Xljm7WfKJrU4g/Xr3Beg72MLrp1AWNUmuYJTL7Cow==}
 
@@ -4409,9 +4894,6 @@ packages:
   '@types/js-cookie@2.2.7':
     resolution: {integrity: sha512-aLkWa0C0vO5b4Sr798E26QgOkss68Un0bLjs7u9qxzPT5CG+8DuNTffWES58YzJs3hrVAOs1wonycqEBqNJubA==}
 
-  '@types/jsbarcode@3.11.4':
-    resolution: {integrity: sha512-VBcpTAnEMH0Gbh8JpV14CgOtJjCYjsvR2FoDRyoYPE0gUxtApf8N4c+HKEOyz/iiIZkMzqrzBA3XX7+KgKxxsA==}
-
   '@types/json-schema@7.0.15':
     resolution: {integrity: sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA==}
 
@@ -4495,10 +4977,6 @@ packages:
 
   '@types/unist@3.0.3':
     resolution: {integrity: sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==}
-
-  '@types/vue@2.0.0':
-    resolution: {integrity: sha512-WDElkBv/o4lVwu6wYHB06AXs4Xo2fwDjJUpvPRc1QQdzkUSiGFjrYuSCy8raxLE5FObgKq8ND7R5gSZTFLK60w==}
-    deprecated: This is a stub types definition for vuejs (https://github.com/vuejs/vue). vuejs provides its own type definitions, so you don't need @types/vue installed!
 
   '@types/web-bluetooth@0.0.16':
     resolution: {integrity: sha512-oh8q2Zc32S6gd/j50GowEjKLoOVOwHP/bWVjKJInBwQqdOYMdPrf1oVlelTlyfFK3CKxL1uahMDAr+vy8T7yMQ==}
@@ -6344,9 +6822,6 @@ packages:
 
   dom-serializer@2.0.0:
     resolution: {integrity: sha512-wIkAryiqt/nV5EQKqQpo3SToSOV9J0DnbJqwK7Wv/Trc92zIAYZ4FlMu+JPFW1DfGFt81ZTCGgDEabffXeLyJg==}
-
-  dom-to-image-more@3.6.0:
-    resolution: {integrity: sha512-0BB0M9gRRP7znKBNLRAvNyWnkDIzSgMSDcS7WdPDzPnWhW2YJqxUR/dCHiJ2HdCV3K2rVky5Vba8UF31mvrCuQ==}
 
   dom-zindex@1.0.6:
     resolution: {integrity: sha512-FKWIhiU96bi3xpP9ewRMgANsoVmMUBnMnmpCT6dPMZOunVYJQmJhSRruoI0XSPoHeIif3kyEuiHbFrOJwEJaEA==}
@@ -8461,9 +8936,6 @@ packages:
   normalize-wheel-es@1.2.0:
     resolution: {integrity: sha512-Wj7+EJQ8mSuXr2iWfnujrimU35R2W4FAErEyTmJoJ7ucwTn2hOUSsRehMb5RSYkxXGTM7Y9QpvPmp++w5ftoJw==}
 
-  normalize-wheel@1.0.1:
-    resolution: {integrity: sha512-1OnlAPZ3zgrk8B91HyRj+eVv+kS5u+Z0SCsak6Xil/kmgEia50ga7zfkumayonZrImffAxPU/5WcyGhzetHNPA==}
-
   normalize.css@8.0.1:
     resolution: {integrity: sha512-qizSNPO93t1YUuUhP22btGOo3chcvDFqFaj2TRybP0DMxkHOCTYwp3n34fel4a31ORXy4m1Xq0Gyqpb5m33qIg==}
 
@@ -8931,9 +9403,6 @@ packages:
     hasBin: true
     peerDependencies:
       prettier: ^2.0.0
-
-  print-js@1.6.0:
-    resolution: {integrity: sha512-BfnOIzSKbqGRtO4o0rnj/K3681BSd2QUrsIZy/+WdCIugjIswjmx3lDEZpXB2ruGf9d4b3YNINri81+J0FsBWg==}
 
   prism-theme-vars@0.2.5:
     resolution: {integrity: sha512-/D8gBTScYzi9afwE6v3TC1U/1YFZ6k+ly17mtVRdLpGy7E79YjJJWkXFgUDHJ2gDksV/ZnXF7ydJ4TvoDm2z/Q==}
@@ -12271,13 +12740,6 @@ snapshots:
 
   '@element-plus/icons@0.0.11': {}
 
-  '@element-plus/utils@0.0.5(vue@3.4.38(typescript@5.8.3))':
-    dependencies:
-      lodash: 4.17.21
-      normalize-wheel: 1.0.1
-      resize-observer-polyfill: 1.5.1
-      vue: 3.4.38(typescript@5.8.3)
-
   '@emotion/hash@0.8.0': {}
 
   '@emotion/unitless@0.7.5': {}
@@ -13423,10 +13885,6 @@ snapshots:
 
   '@types/js-cookie@2.2.7': {}
 
-  '@types/jsbarcode@3.11.4':
-    dependencies:
-      '@types/node': 20.19.2
-
   '@types/json-schema@7.0.15': {}
 
   '@types/json5@0.0.29': {}
@@ -13498,12 +13956,6 @@ snapshots:
   '@types/unist@2.0.11': {}
 
   '@types/unist@3.0.3': {}
-
-  '@types/vue@2.0.0(typescript@5.8.3)':
-    dependencies:
-      vue: 3.4.38(typescript@5.8.3)
-    transitivePeerDependencies:
-      - typescript
 
   '@types/web-bluetooth@0.0.16': {}
 
@@ -14176,10 +14628,20 @@ snapshots:
       vue: 3.4.38(typescript@5.8.3)
       vue-demi: 0.14.10(vue@3.4.38(typescript@5.8.3))
 
+  '@vue-office/docx@1.6.3(vue-demi@0.14.10(vue@3.5.17(typescript@5.8.3)))(vue@3.5.17(typescript@5.8.3))':
+    dependencies:
+      vue: 3.5.17(typescript@5.8.3)
+      vue-demi: 0.14.10(vue@3.5.17(typescript@5.8.3))
+
   '@vue-office/excel@1.7.14(vue-demi@0.14.10(vue@3.4.38(typescript@5.8.3)))(vue@3.4.38(typescript@5.8.3))':
     dependencies:
       vue: 3.4.38(typescript@5.8.3)
       vue-demi: 0.14.10(vue@3.4.38(typescript@5.8.3))
+
+  '@vue-office/excel@1.7.14(vue-demi@0.14.10(vue@3.5.17(typescript@5.8.3)))(vue@3.5.17(typescript@5.8.3))':
+    dependencies:
+      vue: 3.5.17(typescript@5.8.3)
+      vue-demi: 0.14.10(vue@3.5.17(typescript@5.8.3))
 
   '@vue/babel-helper-vue-transform-on@1.4.0': {}
 
@@ -14454,6 +14916,12 @@ snapshots:
     transitivePeerDependencies:
       - '@vue/composition-api'
       - vue
+
+  '@vxe-ui/core@4.1.5(vue@3.4.38(typescript@5.8.3))':
+    dependencies:
+      dom-zindex: 1.0.6
+      vue: 3.4.38(typescript@5.8.3)
+      xe-utils: 3.7.5
 
   '@vxe-ui/core@4.1.5(vue@3.5.17(typescript@5.8.3))':
     dependencies:
@@ -16055,8 +16523,6 @@ snapshots:
       domelementtype: 2.3.0
       domhandler: 5.0.3
       entities: 4.5.0
-
-  dom-to-image-more@3.6.0: {}
 
   dom-zindex@1.0.6: {}
 
@@ -17944,7 +18410,7 @@ snapshots:
 
   jest-worker@27.5.1:
     dependencies:
-      '@types/node': 15.14.9
+      '@types/node': 20.19.2
       merge-stream: 2.0.0
       supports-color: 8.1.1
 
@@ -18887,8 +19353,6 @@ snapshots:
 
   normalize-wheel-es@1.2.0: {}
 
-  normalize-wheel@1.0.1: {}
-
   normalize.css@8.0.1: {}
 
   npm-run-all@4.1.5:
@@ -19222,6 +19686,10 @@ snapshots:
     dependencies:
       pinia: 2.0.0-rc.10(typescript@5.8.3)(vue@3.4.38(typescript@5.8.3))
 
+  pinia-plugin-persistedstate@3.2.3(pinia@2.1.7(typescript@5.8.3)(vue@3.4.38(typescript@5.8.3))):
+    dependencies:
+      pinia: 2.1.7(typescript@5.8.3)(vue@3.4.38(typescript@5.8.3))
+
   pinia-plugin-persistedstate@3.2.3(pinia@2.1.7(typescript@5.8.3)(vue@3.5.17(typescript@5.8.3))):
     dependencies:
       pinia: 2.1.7(typescript@5.8.3)(vue@3.5.17(typescript@5.8.3))
@@ -19372,8 +19840,6 @@ snapshots:
       picomatch: 3.0.1
       prettier: 3.6.2
       tslib: 2.8.1
-
-  print-js@1.6.0: {}
 
   prism-theme-vars@0.2.5: {}
 
@@ -21832,9 +22298,21 @@ snapshots:
       vooks: 0.2.12(vue@3.4.38(typescript@5.8.3))
       vue: 3.4.38(typescript@5.8.3)
 
+  vxe-pc-ui@4.6.38(vue@3.4.38(typescript@5.8.3)):
+    dependencies:
+      '@vxe-ui/core': 4.1.5(vue@3.4.38(typescript@5.8.3))
+    transitivePeerDependencies:
+      - vue
+
   vxe-pc-ui@4.6.38(vue@3.5.17(typescript@5.8.3)):
     dependencies:
       '@vxe-ui/core': 4.1.5(vue@3.5.17(typescript@5.8.3))
+    transitivePeerDependencies:
+      - vue
+
+  vxe-table@4.13.6(vue@3.4.38(typescript@5.8.3)):
+    dependencies:
+      vxe-pc-ui: 4.6.38(vue@3.4.38(typescript@5.8.3))
     transitivePeerDependencies:
       - vue
 
