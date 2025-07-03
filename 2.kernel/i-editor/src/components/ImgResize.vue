@@ -146,7 +146,7 @@
 
       // 计算最大允许宽度
       let maxWidth = pageWidth
-      if (tableId) {
+      if (tableId && tableConfigAttr) {
         const { cols } = tableConfigAttr
         maxWidth = Math.min(maxWidth, cols[colIndex])
       }
