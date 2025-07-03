@@ -23,21 +23,21 @@
     <template #default>
       <el-table :data="tableData" rowKey="id" stripe border highlight-current-row v-loading="tableLoading">
         <el-table-column label="序号" type="index" align="center" width="55" />
-        <el-table-column label="字典项编码" prop="code" />
-        <el-table-column label="字典项名称" prop="name" />
-        <el-table-column label="标准码" prop="standardCode" />
-        <el-table-column label="三方编码" prop="tripSysCode" />
-        <el-table-column label="状态" prop="status">
+        <el-table-column label="字典项编码" prop="code" show-overflow-tooltip />
+        <el-table-column label="字典项名称" prop="name" show-overflow-tooltip />
+        <el-table-column label="标准码" prop="standardCode" show-overflow-tooltip />
+        <el-table-column label="三方编码" prop="tripSysCode" show-overflow-tooltip />
+        <el-table-column label="状态" prop="status" width="60">
           <template v-slot="scope">
             <el-tag :type="scope.row.status == 1 ? 'success' : 'info'">{{ scope.row.status == 1 ? '已生效' : '未生效' }}</el-tag>
           </template>
         </el-table-column>
 
-        <el-table-column label="操作" width="195">
+        <el-table-column label="操作" width="125">
           <template #default="{ row }">
-            <el-button type="primary" text @click="addModal(row)">新增</el-button>
-            <el-button type="primary" text @click="openModal(row)">编辑</el-button>
-            <el-button type="danger" text @click="onDelete(row)">删除</el-button>
+            <el-button type="primary" link @click="addModal(row)">新增</el-button>
+            <el-button type="primary" link @click="openModal(row)">编辑</el-button>
+            <el-button type="danger" link @click="onDelete(row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
