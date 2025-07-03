@@ -121,6 +121,22 @@ const checkUA = function (row) {
       // const DefAccess = GET_DEFAULT_UA(state.ACCESS)
 
       state.LOGON = UA_FORMAT({ ...res.data, accId: row.accId }, true)
+      if (APP_GLOBAL.CONFIG.PRODUCTORG === 'MSC') {
+        state.LOGON.business = {
+          orgName: state.LOGON.deptName,
+          orgCode: state.LOGON.deptCode,
+          orgId: state.LOGON.deptId,
+          emplCode: state.LOGON.empCode,
+          emplName: state.LOGON.empName,
+          emplId: state.LOGON.empId,
+          //平台名称
+          platformName: state.LOGON.orgName,
+          //平台编码
+          platformCode: state.LOGON.orgCode,
+          //平台id
+          platformId: state.LOGON.orgId,
+        }
+      }
       func.SET_TOKEN(res.data.userToken)
       func.SET_LOGON(state.LOGON, true)
       ViewStore.CLEAR_VIEWS()
