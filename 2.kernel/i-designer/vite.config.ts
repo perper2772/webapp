@@ -6,7 +6,7 @@ export default defineConfig({
   publicDir: false,
   build: {
     //打包文件目录
-    outDir: 'lib',
+    outDir: 'dist',
     //压缩
     minify: true,
     //css分离
@@ -20,8 +20,7 @@ export default defineConfig({
     },
     rollupOptions: {
       // 排除打包的库
-      external: ['vue', 'element-plus', '@element-plus/icons-vue', 'lodash', 'axios'],
-      input: ['/src/index.ts'],
+      external: ['vue', 'element-plus', '@element-plus/icons-vue'],
       output: {
         globals: {
           vue: 'Vue',
