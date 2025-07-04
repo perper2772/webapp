@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-07-04 11:09:47
+ * @LastEditTime: 2025-07-04 16:33:20
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -66,7 +66,12 @@ const setJsonTable = (element: IElement, tmplJson: any): IElement => {
       }
 
       // 设置当前td中的元素
-      curTd.elementList = [{ ...newElment }, { value: '\n' }]
+      if (Object.keys(newElment)[0] == 'value' && Object.keys(newElment).length == 1) {
+        curTd.elementList = [{ value: '\n' }]
+      } else {
+        curTd.elementList = [{ ...newElment }, { value: '\n' }]
+      }
+
       curTr.push(curTd)
     }
 
