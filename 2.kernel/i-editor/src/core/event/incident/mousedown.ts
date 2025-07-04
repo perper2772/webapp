@@ -14,6 +14,7 @@ import { ICursorElement } from '../../../interface/IElementList'
 import { EditorZone } from '../../../dataset/enum/Editor'
 import { createApp, h, Component, VNode } from 'vue'
 import ImgResize from '../../../components/ImgResize.vue'
+import { ICursorRecordData } from '../../../interface/IEditor'
 
 /**
  * 处理鼠标按下事件
@@ -121,32 +122,23 @@ export function mousedown(evt: MouseEvent, host: CanvasEvent) {
     }
 
     // 获取光标相关数据
-    const cursorRecordData = editor.getCursorRecordData()
+    const cursorRecordData: ICursorRecordData = editor.getCursorRecordData(),
+      currentElement = cursorRecordData.currentElement
 
     // 移除已存在的图片调整容器（避免重复）
     removeImageResize(container)
 
     // 判断当前元素是否为图片（有 url）
-    if (cursorRecordData.currentElement?.url && cursorRecordData.currentElement?.eventAttr != ElementType.MENSTRUAL_HISTORY) {
-      // 计算图片调整组件的定位
-      let top = 0
-      let left = cursorRecordData.x
-
-      // 判断是否为同一元素，决定 top/left 的计算方式
-      if (cursorRecordData.currentElement.id === cursorRecordData.nxetEl.id) {
-        top = cursorRecordData.y - cursorRecordData.h - cursorRecordData.dataSetCurrent.ascent
-      } else {
-        top = cursorRecordData.y + cursorRecordData.dataSetCurrent.ascent / 2
-        left = left - cursorRecordData.currentElement.width
-      }
-
+    if (currentElement?.url && currentElement?.eventAttr != ElementType.MENSTRUAL_HISTORY) {
+      // 获取缩放比例
+      const scale: number = editor.getSize().getScaleEditorOption().scale ?? 1
       // 创建 Vue 应用实例，传递图片及编辑器相关参数
       const app = createApp(ImgResize, {
-        top: top,
-        left: left,
-        width: cursorRecordData.currentElement.width,
-        height: cursorRecordData.currentElement.height,
-        imgUrl: cursorRecordData.currentElement.url,
+        top: currentElement.offsetXY.y,
+        left: currentElement.offsetXY.x,
+        width: currentElement.width * scale,
+        height: currentElement.height * scale,
+        imgUrl: currentElement.url,
         editor: editor,
         removeImageResize: removeImageResize,
       })

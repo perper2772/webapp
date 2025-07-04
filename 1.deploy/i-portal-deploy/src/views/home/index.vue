@@ -276,8 +276,9 @@
     z-index: 999;
   }
   .content-box {
-    padding: 4rem 18rem 3rem;
+    padding: 4rem 0 3rem;
     width: 60rem;
+    margin: auto;
     box-sizing: content-box;
     .content-top-messageBox {
       display: flex;

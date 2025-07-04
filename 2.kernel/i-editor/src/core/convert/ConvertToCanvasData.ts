@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-23 15:45:08
+ * @LastEditTime: 2025-07-02 12:05:48
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -204,13 +204,25 @@ export class ConvertToCanvasData {
 
         // 获取当前元素的标识
         let code: string = itemElement.code as string
-
         // ----抽取普通节点的数据(1、大控件号没有出现过；2、如果出现过大控件，且当前的code与记录的大控件code要不一样)
         if ((!bracketCode || (!!bracketCode && bracketCode != code)) && !!code && isSaveCode) {
-          if (!!itemElement.interlinkKey && !!itemElement.valueAttr) {
+          // if (!!itemElement.interlinkKey && !!itemElement.valueAttr) {
+          if (!!itemElement.interlinkKey) {
+            // 如果当前的控件值为空了，说明把值删了， 此时也要清除 itemElement.valueAttr 的name 和code
+            if (!!itemElement.value) {
+              itemElement.valueAttr = {
+                ...itemElement.valueAttr,
+                name: itemElement.value,
+              }
+            } else {
+              itemElement.valueAttr = { name: '', code: '' }
+            }
+
             // 抽取控件相关的数据（一般包含code，name）， interlinkKey第一个字段时对应的name，interlinkKey第二个字段对应的code
-            newJson[itemElement.interlinkKey[0]] = itemElement.valueAttr.name
-            newJson[itemElement.interlinkKey[1]] = itemElement.valueAttr.code
+            let name: any = itemElement?.valueAttr?.name,
+              code: any = itemElement?.valueAttr?.code
+            newJson[itemElement.interlinkKey[0]] = !!name ? name : ''
+            newJson[itemElement.interlinkKey[1]] = !!code ? code : ''
           } else if (!!itemElement.type && (itemElement.type == ElementType.CHECKBOX || itemElement.type == ElementType.RADIO)) {
             // 抽取选择框和单选框被选中的数组
             newJson[code] = JSON.parse(itemElement.selectValue as string)
@@ -427,7 +439,10 @@ export class ConvertToCanvasData {
       }
     }
 
-    console.log(777777777777, initialData)
+    // 复原放大的倍数
+    initialData.editorOption.scale = 1
+
+    console.log('保存的数据', initialData)
     return initialData
   }
 

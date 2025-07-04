@@ -68,16 +68,14 @@
     if (state.LOGON) {
       if (APP_GLOBAL.CONFIG.PRODUCTORG == 'MSC') {
         state.data = [
-          { label: '平台编码', value: state.LOGON['ORG.CODE'] },
-          { label: '平台名称', value: state.LOGON['ORG.NAME'] },
-          { label: '用户账号', value: state.LOGON['business']['emplCode'] },
-          { label: '用户名称', value: state.LOGON['business']['emplName'] },
+          { label: '平台编码', value: state.LOGON['business']['platformCode'] },
+          { label: '平台名称', value: state.LOGON['business']['platformName'] },
           { label: '组织编码', value: state.LOGON['business']['orgCode'] },
           { label: '组织名称', value: state.LOGON['business']['orgName'] },
-          { label: '科室编码', value: state.LOGON['business']['authorDepCode'] },
-          { label: '科室名称', value: state.LOGON['business']['authorDepName'] },
           { label: '角色编码', value: state.LOGON['ROLE.CODE'] },
           { label: '角色名称', value: state.LOGON['ROLE.NAME'] },
+          { label: '用户编码', value: state.LOGON['business']['emplCode'] },
+          { label: '用户名称', value: state.LOGON['business']['emplName'] },
         ]
       } else {
         state.data = [

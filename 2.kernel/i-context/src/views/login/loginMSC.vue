@@ -64,14 +64,14 @@
           :row-key="'accId'"
           :data="state.UA_Ary"
           :height="250"
-          :width="460"
+          :width="500"
           class="logon-roles"
           autoSelect
           :columns="[
-            { prop: 'deptName', title: '机构', width: '120' },
-            { prop: 'empName', title: '姓名', width: '120' },
-            { prop: 'roleName', title: '角色', width: '' },
-            { prop: 'orgName', title: '平台' },
+            { prop: 'orgName', title: '平台', width: '120' },
+            { prop: 'deptName', title: '机构', width: '100' },
+            { prop: 'roleName', title: '角色', width: '100' },
+            { prop: 'empName', title: '姓名', width: '100' },
           ]"
           pagination
           :request-event="['change', 'enter']"
@@ -175,7 +175,7 @@
     if (state.form.USER_CODE) {
       const params = {
         loginName: state.form.USER_CODE,
-        orgCode: APP_GLOBAL.CONFIG.PRODUCTORG, // 产品CODE
+        // orgCode: APP_GLOBAL.CONFIG.PRODUCTORG, // 产品CODE
       }
       _this.$http.requestJSON('post', url, params, { noPrompt: true }).then((response) => {
         if (response.code === 'KZ0000') {
@@ -211,7 +211,7 @@
         loginName: state.form.USER_CODE,
         loginPassword: EncryptB64(state.form.USER_PWD),
         // loginPassword: state.form.USER_PWD,
-        orgCode: APP_GLOBAL.CONFIG.PRODUCTORG, // 产品CODE
+        // orgCode: APP_GLOBAL.CONFIG.PRODUCTORG, // 产品CODE
       }
       state.listloading = true
       await _this.$http
@@ -263,7 +263,8 @@
 
   const verify = () => {
     state.loading = true
-    return UA_VERIFY(state.form.USER_CODE, state.form.USER_PWD, state.accId, { orgCode: APP_GLOBAL.CONFIG.PRODUCTORG })
+
+    return UA_VERIFY(state.form.USER_CODE, state.form.USER_PWD, state.accId)
       .then((data) => {
         return new Promise((resolve, reject) => {
           state.TOKEN = data.userToken
@@ -313,9 +314,24 @@
       if (state.cookieUser == true) {
         setCookie('User.UserCode', state.form.USER_CODE, 7)
       }
-      // SET_LOGON(state.LOGON)
-      // router.push({ name: 'index' })
-      MscUserInfo()
+      state.LOGON.business = {
+        orgName: state.LOGON.deptName,
+        orgCode: state.LOGON.deptCode,
+        orgId: state.LOGON.deptId,
+        emplCode: state.LOGON.empCode,
+        emplName: state.LOGON.empName,
+        emplId: state.LOGON.empId,
+        //平台名称
+        platformName: state.LOGON.orgName,
+        //平台编码
+        platformCode: state.LOGON.orgCode,
+        //平台id
+        platformId: state.LOGON.orgId,
+      }
+      SET_LOGON(state.LOGON)
+      router.push({ name: 'index' })
+
+      // MscUserInfo()
     }
   }, 500)
   const MscUserInfo = () => {

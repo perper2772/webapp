@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-25 16:30:13
+ * @LastEditTime: 2025-06-30 15:03:25
  * @FilePath: \wos-web\2.kernel\i-editor\src\interface\IEditor.ts
  * @Description: editor 相关的配置约束
  */
@@ -58,7 +58,7 @@ export interface ICursorRecordData {
   page?: number // 页数
   colsIndex?: number // 鼠标放置在表格的列线上
   rowsIndex?: number // 鼠标放置在表格的行线上
-  currentElement?: IElement // 当前光标所在的元素
+  currentElement?: any // 当前光标所在的元素
   dataSetCurrent?: any // 当前行
   prevEl?: IElement // 光标前元素
   nxetEl?: IElement // 光标后元素
