@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-07-04 16:33:20
+ * @LastEditTime: 2025-07-04 17:00:53
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -44,10 +44,16 @@ const setJsonTable = (element: IElement, tmplJson: any): IElement => {
     for (let t: number = 0; t < colLen; t++) {
       let curTd: any = !!curTrElement[t] ? curTrElement[t] : { elementList: [] },
         newElment: IElement = {},
-        firstControlType: number = curTd.elementList[0].controlType
+        firstControl: IElement = curTd.elementList[0],
+        firstControlType: number = firstControl?.controlType!
 
       // 设置当前元素的值
-      newElment.value = !!columns[t].prop ? obj[columns[t].prop] : ''
+      newElment.value = !!columns[t].prop && !!obj[columns[t].prop] ? obj[columns[t].prop] : ''
+
+      // 针对于时间，按照配置的时间格式进行转换
+      if (!!firstControl.type && firstControl.type == ElementType.DATE && !!firstControl.format && newElment.value) {
+        newElment.value = moment(newElment.value, firstControl.format).format(firstControl.format)
+      }
 
       // 如果是控件，继承控件
       if (!!firstControlType) {
@@ -186,7 +192,7 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
       }
 
       // 针对于时间，按照配置的时间格式进行转换
-      if (!!element.type && element.type == 'date' && !!element.format) {
+      if (!!element.type && element.type == ElementType.DATE && !!element.format) {
         obj.value = obj.value.map((item: string) => (item = moment(item, element.format).format(element.format)))
       }
 
