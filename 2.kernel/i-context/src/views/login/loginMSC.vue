@@ -135,7 +135,7 @@ const getName = () => {
   if (state.form.USER_CODE) {
     const params = {
       loginName: state.form.USER_CODE,
-      orgCode: APP_GLOBAL.CONFIG.PRODUCTORG, // 产品CODE
+      // orgCode: APP_GLOBAL.CONFIG.PRODUCTORG, // 产品CODE
     }
     _this.$http.requestJSON('post', url, params, { noPrompt: true }).then((response) => {
       if (response.code === 'KZ0000') {
@@ -171,7 +171,7 @@ const getRoleList = async function () {
       loginName: state.form.USER_CODE,
       loginPassword: EncryptB64(state.form.USER_PWD),
       // loginPassword: state.form.USER_PWD,
-      orgCode: APP_GLOBAL.CONFIG.PRODUCTORG, // 产品CODE
+      // orgCode: APP_GLOBAL.CONFIG.PRODUCTORG, // 产品CODE
     }
     state.listloading = true
     await _this.$http
