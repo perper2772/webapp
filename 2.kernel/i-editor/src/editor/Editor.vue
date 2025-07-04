@@ -98,6 +98,10 @@
       type: String,
       default: EditorMode.DESIGN,
     },
+    zoomAuto: {
+      type: Boolean,
+      default: false,
+    },
     // tmplData 父组件转成字符串的形式传入进来
     tmplData: {
       type: String,
@@ -139,7 +143,7 @@
       nextTick(() => {
         let container: HTMLElement = refCanvasContainer.value!
         // EditorInstance(container, tmplData.value)
-        inst.value = EditorInstance({ container, tmplData: tmplData.value, mode: props.mode })
+        inst.value = EditorInstance({ container, tmplData: tmplData.value, mode: props.mode, zoomAuto: props.zoomAuto })
 
         // 获取编辑器的数据
         // setTimeout(() => {

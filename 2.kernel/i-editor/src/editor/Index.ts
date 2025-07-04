@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-07-04 10:49:37
+ * @LastEditTime: 2025-07-04 11:09:47
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -357,7 +357,7 @@ export default function EditorInstance(payload?: any) {
     instData: any | null = null
 
   if (!!payload && !!payload.container) {
-    let { container, tmplData, mode } = payload
+    let { container, tmplData, mode, zoomAuto } = payload
     let isMultTmpl = typeof tmplData === 'object' && Array.isArray(tmplData)
     let data: any = setJsonToElment(isMultTmpl ? tmplData : [tmplData])
 
@@ -399,12 +399,15 @@ export default function EditorInstance(payload?: any) {
     // 清空容器
     container.innerHTML = ''
 
-    // 计算容器的宽度来放大canvas画布
-    let { width } = container?.parentNode?.parentNode?.getBoundingClientRect(),
-      curPaper = instData?.editorOption?.currentPaper
+    // 根据zoomAuto来判断是否根据容器的宽度来放大canvas画布
+    if (zoomAuto) {
+      let { width } = container?.parentNode?.parentNode?.getBoundingClientRect(),
+        curPaper: any = instData?.editorOption?.currentPaper,
+        scale: number = Math.floor((width / curPaper!.width!) * 100) / 100 - 0.01
 
-    if (!!width && width > curPaper?.width) {
-      instData.editorOption.scale = Math.floor((width / curPaper?.width) * 100) / 100 - 0.01
+      instData.editorOption.scale = !!scale && scale > 1 ? scale : 1
+    } else {
+      instData.editorOption.scale = 1
     }
 
     // 初始化编辑器实例
