@@ -42,13 +42,13 @@ const sideConfigForm: IsideConfigForm = reactive({
   elementType: '',
 })
 
-// 配置的是中括号，怎需要重置的配置属性
+// 配置的是中括号，需要重置的配置属性
 const resetConfigAttr = {
   format: '',
   required: false,
   isEdit: true,
-  minWidth: 0,
-  maxWidth: 0,
+  // minWidth: 0,
+  // maxWidth: 0,
   eventAttr: '',
 }
 
