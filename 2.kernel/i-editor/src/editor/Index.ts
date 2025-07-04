@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-07-02 12:10:39
+ * @LastEditTime: 2025-07-04 10:49:37
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -93,7 +93,7 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
     // 2、查找表格里面的元素的控件进行赋值
     if (element.type === ElementType.TABLE) {
       // 如果表格绑定的code存在， 并且code对应的数据存在， columns中每列的绑定的字段存在， 则表示是表格动态规则数据，通过数据加载表格
-      if (!!element.code && !!tmplJson[element?.code!] && !!element.columns?.length) {
+      if (!!element.code && !!tmplJson[element?.code!] && !!tmplJson[element?.code!]?.length && !!element.columns?.length) {
         element = setJsonTable(element, tmplJson)
       } else {
         for (let tr of element.trArr) {
