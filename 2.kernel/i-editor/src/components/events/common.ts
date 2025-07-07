@@ -10,6 +10,7 @@ import DiagImport from './components/DiagImport.vue' // 诊断引入组件
 import DatePanel from './components/DatePanel.vue' // 日期组件
 import DropDown from './components/DropDown.vue' // 下拉选项组件
 import Signature from './components/Signature.vue' // 签名组件
+import StandardDictCode from './components/StandardDictCode.vue' // 标准码字典
 import MenstrualHistory from './components/MenstrualHistory.vue' // 月经史
 import { IElement } from '../../interface/IElementList'
 import Editor from '../../core/Editor'
@@ -69,6 +70,7 @@ export enum EventAttr {
   AREA = 'area',
   DATE = 'date',
   DIAG_IMPORT = 'diagImport',
+  STANDARD_DICT_CODE = 'standardDictCode',
   DROPDOWNBOX = ElementType.DROP_DOWN_BOX,
   SIGNATURE = ElementType.SIGNATURE,
   MENSTRUAL_HISTORY = ElementType.MENSTRUAL_HISTORY,
@@ -89,6 +91,7 @@ export const eventOptions: Options[] = [
   { label: '区、县级录入', value: EventAttr.AREA },
   { label: '诊断引入', value: EventAttr.DIAG_IMPORT },
   { label: '签名组件', value: EventAttr.SIGNATURE },
+  { label: '标准码字典', value: EventAttr.STANDARD_DICT_CODE },
 ]
 
 /**
@@ -101,7 +104,7 @@ export const eventConfig: EventConfig[] = [
     component: BaseDict,
     sourceType: EventAttr.BASEDICT,
     model: Model.DIALOG,
-    popover: { title: '字典录入', width: 550, height: 450 },
+    popover: { title: '基础字典', width: 550, height: 450 },
     props: ['code'],
   },
   {
@@ -115,7 +118,7 @@ export const eventConfig: EventConfig[] = [
     component: CommonDict,
     model: Model.DIALOG,
     sourceType: [EventAttr.PERSONNEL, EventAttr.DEPT, EventAttr.DIAGNOSIS, EventAttr.OPERATION], // 支持的事件类型
-    popover: { title: '字典录入', width: 550, height: 450 },
+    popover: { title: '公共字典', width: 550, height: 450 },
     props: ['eventAttr'],
   },
   {
@@ -124,6 +127,13 @@ export const eventConfig: EventConfig[] = [
     sourceType: EventAttr.DIAG_IMPORT,
     popover: { title: '诊断录入', width: 550, height: 350 },
     props: [],
+  },
+  {
+    component: StandardDictCode,
+    model: Model.DIALOG,
+    sourceType: EventAttr.STANDARD_DICT_CODE,
+    popover: { title: '标准码字典', width: 550, height: 450 },
+    props: ['code'],
   },
   /** 自定义组件*/
   {

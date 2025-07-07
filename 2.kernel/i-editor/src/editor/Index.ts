@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-07-02 12:10:39
+ * @LastEditTime: 2025-07-04 17:00:53
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -44,10 +44,16 @@ const setJsonTable = (element: IElement, tmplJson: any): IElement => {
     for (let t: number = 0; t < colLen; t++) {
       let curTd: any = !!curTrElement[t] ? curTrElement[t] : { elementList: [] },
         newElment: IElement = {},
-        firstControlType: number = curTd.elementList[0].controlType
+        firstControl: IElement = curTd.elementList[0],
+        firstControlType: number = firstControl?.controlType!
 
       // 设置当前元素的值
-      newElment.value = !!columns[t].prop ? obj[columns[t].prop] : ''
+      newElment.value = !!columns[t].prop && !!obj[columns[t].prop] ? obj[columns[t].prop] : ''
+
+      // 针对于时间，按照配置的时间格式进行转换
+      if (!!firstControl.type && firstControl.type == ElementType.DATE && !!firstControl.format && newElment.value) {
+        newElment.value = moment(newElment.value, firstControl.format).format(firstControl.format)
+      }
 
       // 如果是控件，继承控件
       if (!!firstControlType) {
@@ -66,7 +72,12 @@ const setJsonTable = (element: IElement, tmplJson: any): IElement => {
       }
 
       // 设置当前td中的元素
-      curTd.elementList = [{ ...newElment }, { value: '\n' }]
+      if (Object.keys(newElment)[0] == 'value' && Object.keys(newElment).length == 1) {
+        curTd.elementList = [{ value: '\n' }]
+      } else {
+        curTd.elementList = [{ ...newElment }, { value: '\n' }]
+      }
+
       curTr.push(curTd)
     }
 
@@ -93,7 +104,7 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
     // 2、查找表格里面的元素的控件进行赋值
     if (element.type === ElementType.TABLE) {
       // 如果表格绑定的code存在， 并且code对应的数据存在， columns中每列的绑定的字段存在， 则表示是表格动态规则数据，通过数据加载表格
-      if (!!element.code && !!tmplJson[element?.code!] && !!element.columns?.length) {
+      if (!!element.code && !!tmplJson[element?.code!] && !!tmplJson[element?.code!]?.length && !!element.columns?.length) {
         element = setJsonTable(element, tmplJson)
       } else {
         for (let tr of element.trArr) {
@@ -181,7 +192,7 @@ const setJsonToElmentFn = (elementArr: any, tmplJson: any): any => {
       }
 
       // 针对于时间，按照配置的时间格式进行转换
-      if (!!element.type && element.type == 'date' && !!element.format) {
+      if (!!element.type && element.type == ElementType.DATE && !!element.format) {
         obj.value = obj.value.map((item: string) => (item = moment(item, element.format).format(element.format)))
       }
 
@@ -357,7 +368,7 @@ export default function EditorInstance(payload?: any) {
     instData: any | null = null
 
   if (!!payload && !!payload.container) {
-    let { container, tmplData, mode } = payload
+    let { container, tmplData, mode, zoomAuto } = payload
     let isMultTmpl = typeof tmplData === 'object' && Array.isArray(tmplData)
     let data: any = setJsonToElment(isMultTmpl ? tmplData : [tmplData])
 
@@ -399,12 +410,15 @@ export default function EditorInstance(payload?: any) {
     // 清空容器
     container.innerHTML = ''
 
-    // 计算容器的宽度来放大canvas画布
-    let { width } = container?.parentNode?.parentNode?.getBoundingClientRect(),
-      curPaper = instData?.editorOption?.currentPaper
+    // 根据zoomAuto来判断是否根据容器的宽度来放大canvas画布
+    if (zoomAuto) {
+      let { width } = container?.parentNode?.parentNode?.getBoundingClientRect(),
+        curPaper: any = instData?.editorOption?.currentPaper,
+        scale: number = Math.floor((width / curPaper!.width!) * 100) / 100 - 0.01
 
-    if (!!width && width > curPaper?.width) {
-      instData.editorOption.scale = Math.floor((width / curPaper?.width) * 100) / 100 - 0.01
+      instData.editorOption.scale = !!scale && scale > 1 ? scale : 1
+    } else {
+      instData.editorOption.scale = 1
     }
 
     // 初始化编辑器实例
