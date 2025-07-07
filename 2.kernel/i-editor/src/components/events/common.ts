@@ -173,6 +173,7 @@ export const popoverBox = async (editor: Editor, currentEl: IElement | undefined
   return new Promise<any>((resolve) => {
     // 查找匹配的事件
     const eventItem = eventConfig.find((i: EventConfig) =>
+      // 如果 sourceType 是数组，则检查是否包含 eventType，否则直接比较
       Array.isArray(i.sourceType) ? i.sourceType.includes(eventType) : i.sourceType === eventType
     )
 
