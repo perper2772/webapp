@@ -179,11 +179,12 @@ export const popoverBox = async (editor: Editor, currentEl: IElement | undefined
 
     if (!eventItem) return
 
-    // 提取当前元素的属性，匹配事件配置中定义的 props
+    // 用于存储组件的 props 参数
     const componentProps: Record<string, any> = {}
-    if (eventItem.props) {
-      for (const key in currentEl) {
-        if (eventItem.props.includes(key)) componentProps[key] = currentEl[key]
+    // 如果 eventItem 有 props 属性且 currentEl 存在，则将 currentEl 的对应属性赋值给 componentProps
+    if (eventItem.props?.length && currentEl) {
+      for (const key of eventItem.props) {
+        if (key in currentEl) componentProps[key] = currentEl[key]
       }
     }
 
