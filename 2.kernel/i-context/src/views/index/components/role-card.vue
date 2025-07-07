@@ -24,62 +24,69 @@
       </el-table>
     </template>
     <template #pageFooter>
-      <el-pagination background @size-change="SizeChange" @current-change="CurChange" :current-page="state.CurPage"
-        :page-sizes="[20, 50, 100]" :page-size="state.PageSize" layout="total, sizes, prev, pager, next"
-        :total="state.Total">
+      <el-pagination
+        background
+        @size-change="SizeChange"
+        @current-change="CurChange"
+        :current-page="state.CurPage"
+        :page-sizes="[20, 50, 100]"
+        :page-size="state.PageSize"
+        layout="total, sizes, prev, pager, next"
+        :total="state.Total"
+      >
       </el-pagination>
     </template>
   </v-main>
 </template>
 
 <script setup>
-import { inject, reactive, getCurrentInstance, computed } from 'vue'
-import { useAppStore, useViewStore } from '@e-hit/shared--stores'
-import { useRouter } from 'vue-router'
-import { func } from '@e-hit/shared--utils'
-import { UA_FORMAT } from '../../login/login'
-import { removeLoadEvent } from '../index.ts'
-const router = useRouter()
-let { proxy } = getCurrentInstance()
-const _this = proxy
-const AppStore = useAppStore()
-const theme = computed(() => {
-  return AppStore.GET_THEME()
-})
-const ViewStore = useViewStore()
-const props = defineProps({})
-const state = reactive({
-  LOGON: null,
-  keyword: '',
-  CurUA: null,
-  UA_Ary: [],
-  Total: 1,
-  PageSize: 20,
-  CurPage: 1,
-  productorg: APP_GLOBAL.CONFIG.PRODUCTORG
-})
+  import { inject, reactive, getCurrentInstance, computed } from 'vue'
+  import { useAppStore, useViewStore } from '@e-hit/shared--stores'
+  import { useRouter } from 'vue-router'
+  import { func } from '@e-hit/shared--utils'
+  import { UA_FORMAT } from '../../login/login'
+  import { removeLoadEvent } from '../index.ts'
+  const router = useRouter()
+  let { proxy } = getCurrentInstance()
+  const _this = proxy
+  const AppStore = useAppStore()
+  const theme = computed(() => {
+    return AppStore.GET_THEME()
+  })
+  const ViewStore = useViewStore()
+  const props = defineProps({})
+  const state = reactive({
+    LOGON: null,
+    keyword: '',
+    CurUA: null,
+    UA_Ary: [],
+    Total: 1,
+    PageSize: 20,
+    CurPage: 1,
+    productorg: APP_GLOBAL.CONFIG.PRODUCTORG,
+  })
 
-const onQuery = function () {
-  let LOGON = func.GET_LOGON()
-  if (LOGON) {
-    const url = APP_GLOBAL.API['BASIS']['user-access-query']
-    const params = {
-      keyword: state.keyword,
-      userId: LOGON['USER.ID'],
-      // access_id: '',
-      roleNature: APP_GLOBAL.CONFIG.PRODUCTORG === 'MSC' ? func.GET_LOGON()["roleNature"] : null,
-      pageNum: state.CurPage,
-      pageSize: state.PageSize,
+  const onQuery = function () {
+    let LOGON = func.GET_LOGON()
+    if (LOGON) {
+      const url = APP_GLOBAL.API['BASIS']['user-access-query']
+      const params = {
+        keyword: state.keyword,
+        userId: LOGON['USER.ID'],
+        // access_id: '',
+        roleNature: APP_GLOBAL.CONFIG.PRODUCTORG === 'MSC' ? func.GET_LOGON()['roleNature'] : null,
+        pageNum: state.CurPage,
+        pageSize: state.PageSize,
+      }
+      return _this.$http.requestJSON('post', url, params).then((response) => {
+        const { records, total } = response.data || {}
+        state.UA_Ary = records || []
+        state.Total = total
+      })
+    } else {
+      state.UA_Ary = []
     }
-    return _this.$http.requestJSON('post', url, params).then((response) => {
-      const { records, total } = response.data || {}
-      state.UA_Ary = records || []
-      state.Total = total
-    })
-  } else {
-    state.UA_Ary = []
-  }
-  /*
+    /*
   String sql="SELECT A.UA_ID AS UA_ID,A.USER_ID AS USER_ID,A.ROLE_ID AS ROLE_ID,A.DEP_ID AS DEP_ID,A.EMPL_ID AS EMPL_ID,A.ISDEFAULT,"
          +" B.ROLE_CODE AS ROLE_CODE,B.ROLE_NAME AS ROLE_NAME,B.ROLE_HOME AS ROLE_HOME,B.ROLE_WF,"
          +" C.Dep_Code,C.Dep_Name,"
@@ -104,74 +111,78 @@ const onQuery = function () {
       }
   sql +=" ORDER BY CAST(X.ROLE_ID AS DECIMAL) ASC";
   */
-}
+  }
 
-const emits = defineEmits(['reset', 'InitHeader'])
+  const emits = defineEmits(['reset', 'InitHeader'])
 
-const checkUA = function (row) {
-  if (state.LOGON.accId === row.accId)
-    return proxy.$message({ type: 'warning', message: `当前科室为${row.deptName},不需要切换` })
+  const checkUA = function (row) {
+    if (state.LOGON.accId === row.accId)
+      return proxy.$message({ type: 'warning', message: `当前科室为${row.deptName},不需要切换` })
 
-  const url = APP_GLOBAL.API['BASE']['user-role-login']
-  const params = { loginName: state.LOGON['USER.CODE'], accId: row.accId, type: APP_GLOBAL.CONFIG.PRODUCTORG === 'MSC' ? 1 : null }
+    const url = APP_GLOBAL.API['BASE']['user-role-login']
+    const params = {
+      loginName: state.LOGON['USER.CODE'],
+      accId: row.accId,
+      type: APP_GLOBAL.CONFIG.PRODUCTORG === 'MSC' ? 1 : null,
+    }
 
-  proxy.$http.requestJSON('post', url, params).then((res) => {
-    if (res.data) {
-      // state.ACCESS = data.ACCESS
-      // const DefAccess = GET_DEFAULT_UA(state.ACCESS)
+    proxy.$http.requestJSON('post', url, params).then((res) => {
+      if (res.data) {
+        // state.ACCESS = data.ACCESS
+        // const DefAccess = GET_DEFAULT_UA(state.ACCESS)
 
-      state.LOGON = UA_FORMAT({ ...res.data, accId: row.accId }, true)
-      if (APP_GLOBAL.CONFIG.PRODUCTORG === 'MSC') {
-        state.LOGON.business = {
-          orgName: state.LOGON.deptName,
-          orgCode: state.LOGON.deptCode,
-          orgId: state.LOGON.deptId,
-          emplCode: state.LOGON.empCode,
-          emplName: state.LOGON.empName,
-          emplId: state.LOGON.empId,
-          //平台名称
-          platformName: state.LOGON.orgName,
-          //平台编码
-          platformCode: state.LOGON.orgCode,
-          //平台id
-          platformId: state.LOGON.orgId,
+        state.LOGON = UA_FORMAT({ ...res.data, accId: row.accId }, true)
+        if (APP_GLOBAL.CONFIG.PRODUCTORG === 'MSC') {
+          state.LOGON.business = {
+            orgName: state.LOGON.deptName,
+            orgCode: state.LOGON.deptCode,
+            orgId: state.LOGON.deptId,
+            emplCode: state.LOGON.empCode,
+            emplName: state.LOGON.empName,
+            emplId: state.LOGON.empId,
+            //平台名称
+            platformName: state.LOGON.orgName,
+            //平台编码
+            platformCode: state.LOGON.orgCode,
+            //平台id
+            platformId: state.LOGON.orgId,
+          }
+        }
+        func.SET_TOKEN(res.data.userToken)
+        func.SET_LOGON(state.LOGON, true)
+        ViewStore.CLEAR_VIEWS()
+
+        removeLoadEvent()
+        window.location.reload()
+        proxy.$message({ type: 'success', message: '科室切换成功' })
+
+        emits('reset')
+        if (state.LOGON) {
+          router.push({ name: 'index' })
         }
       }
-      func.SET_TOKEN(res.data.userToken)
-      func.SET_LOGON(state.LOGON, true)
-      ViewStore.CLEAR_VIEWS()
+    })
+  }
 
-      removeLoadEvent()
-      window.location.reload()
-      proxy.$message({ type: 'success', message: '科室切换成功' })
+  const CurrentChange = (row) => {
+    state.CurUA = row
+  }
+  const SizeChange = function (val) {
+    state.CurPage = 1
+    state.PageSize = val
+    onQuery()
+  }
 
-      emits('reset')
-      if (state.LOGON) {
-        router.push({ name: 'index' })
-      }
-    }
-  })
-}
+  const CurChange = function (page) {
+    state.CurPage = page
+    onQuery()
+  }
 
-const CurrentChange = (row) => {
-  state.CurUA = row
-}
-const SizeChange = function (val) {
-  state.CurPage = 1
-  state.PageSize = val
-  onQuery()
-}
-
-const CurChange = function (page) {
-  state.CurPage = page
-  onQuery()
-}
-
-const Initializer = function () {
-  state.LOGON = func.GET_LOGON()
-  onQuery()
-}
-Initializer()
+  const Initializer = function () {
+    state.LOGON = func.GET_LOGON()
+    onQuery()
+  }
+  Initializer()
 </script>
 
 <style lang="scss" scoped></style>

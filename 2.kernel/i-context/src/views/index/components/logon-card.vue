@@ -36,104 +36,105 @@
 </template>
 
 <script setup>
-import { reactive, getCurrentInstance, computed, watch } from 'vue'
-import { http, tool, func } from '@e-hit/shared--utils'
-import RolesCard from './role-card.vue'
-import { useViewStore, useSessionStore } from '@e-hit/shared--stores'
-const { proxy } = getCurrentInstance()
-const _this = proxy
-const props = defineProps({})
-const emits = defineEmits(['resetHeader'])
-//const {global,item,index} = toRefs(props)
-const SessionStore = useSessionStore()
+  import { reactive, getCurrentInstance, computed, watch } from 'vue'
+  import { http, tool, func } from '@e-hit/shared--utils'
+  import RolesCard from './role-card.vue'
+  import { useViewStore, useSessionStore } from '@e-hit/shared--stores'
+  const { proxy } = getCurrentInstance()
+  const _this = proxy
+  const props = defineProps({})
+  const emits = defineEmits(['resetHeader'])
+  //const {global,item,index} = toRefs(props)
+  const SessionStore = useSessionStore()
 
-const state = reactive({
-  Avatar: './image/avatar/Avatar.jpg',
-  UserVisible: false,
-  AccessVisible: false,
-  data: [],
-  LOGON: null,
-})
-const initUser = function () {
-  state.UserVisible = true
-}
-const initAccess = function () {
-  state.AccessVisible = true
-}
+  const state = reactive({
+    Avatar: './image/avatar/Avatar.jpg',
+    UserVisible: false,
+    AccessVisible: false,
+    data: [],
+    LOGON: null,
+  })
+  const initUser = function () {
+    state.UserVisible = true
+  }
+  const initAccess = function () {
+    state.AccessVisible = true
+  }
 
-const LOGON = computed(() => SessionStore.GET_LOGON())
+  const LOGON = computed(() => SessionStore.GET_LOGON())
 
-const Initializer = function () {
-  state.LOGON = func.GET_LOGON()
-  if (state.LOGON) {
-    if (APP_GLOBAL.CONFIG.PRODUCTORG == 'MSC') {
-      state.data = [
-        { label: '平台编码', value: state.LOGON['business']['platformCode'] },
-        { label: '平台名称', value: state.LOGON['business']['platformName'] },
-        { label: '组织编码', value: state.LOGON['business']['orgCode'] },
-        { label: '组织名称', value: state.LOGON['business']['orgName'] },
-        { label: '角色编码', value: state.LOGON['ROLE.CODE'] },
-        { label: '角色名称', value: state.LOGON['ROLE.NAME'] },
-        { label: '用户编码', value: state.LOGON['business']['emplCode'] },
-        { label: '用户名称', value: state.LOGON['business']['emplName'] },
-      ]
-    } else {
-      state.data = [
-        { label: '用户账号', value: state.LOGON['USER.CODE'] },
-        { label: '用户名称', value: state.LOGON['USER.NAME'] },
-        { label: '组织编码', value: state.LOGON['ORG.CODE'] },
-        { label: '组织名称', value: state.LOGON['ORG.NAME'] },
-        { label: '科室编码', value: state.LOGON['DEP.CODE'] },
-        { label: '科室名称', value: state.LOGON['DEP.NAME'] },
-        { label: '角色编码', value: state.LOGON['ROLE.CODE'] },
-        { label: '角色名称', value: state.LOGON['ROLE.NAME'] },
-      ]
+  const Initializer = function () {
+    state.LOGON = func.GET_LOGON()
+    if (state.LOGON) {
+      if (APP_GLOBAL.CONFIG.PRODUCTORG == 'MSC') {
+        state.data = [
+          { label: '平台编码', value: state.LOGON['business']['platformCode'] },
+          { label: '平台名称', value: state.LOGON['business']['platformName'] },
+          { label: '组织编码', value: state.LOGON['business']['orgCode'] },
+          { label: '组织名称', value: state.LOGON['business']['orgName'] },
+          { label: '角色编码', value: state.LOGON['ROLE.CODE'] },
+          { label: '角色名称', value: state.LOGON['ROLE.NAME'] },
+          { label: '用户编码', value: state.LOGON['business']['emplCode'] },
+          { label: '用户名称', value: state.LOGON['business']['emplName'] },
+        ]
+      } else {
+        state.data = [
+          { label: '用户账号', value: state.LOGON['USER.CODE'] },
+          { label: '用户名称', value: state.LOGON['USER.NAME'] },
+          { label: '组织编码', value: state.LOGON['ORG.CODE'] },
+          { label: '组织名称', value: state.LOGON['ORG.NAME'] },
+          { label: '科室编码', value: state.LOGON['DEP.CODE'] },
+          { label: '科室名称', value: state.LOGON['DEP.NAME'] },
+          { label: '角色编码', value: state.LOGON['ROLE.CODE'] },
+          { label: '角色名称', value: state.LOGON['ROLE.NAME'] },
+        ]
+      }
     }
   }
-}
-watch(
-  () => SessionStore.GET_LOGON(),
-  () => {
-    Initializer()
-  }
-)
-Initializer()
+  watch(
+    () => SessionStore.GET_LOGON(),
+    () => {
+      Initializer()
+    }
+  )
+  Initializer()
 </script>
 
 <style rel="stylesheet/scss" lang="scss" scoped>
-.user-avatar {
-  width: 120px;
-  justify-content: flex-start;
-  align-items: center;
-}
+  .user-avatar {
+    width: 120px;
+    justify-content: flex-start;
+    align-items: center;
+  }
 
-.user-action {
-  width: 100%;
-  padding-top: 16px;
-  justify-content: space-around;
-  align-items: flex-start;
-  flex-wrap: wrap;
-}
+  .user-action {
+    width: 100%;
+    padding-top: 16px;
+    justify-content: space-around;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
 
-.el-border {
-  border: 1px solid var(--thene-color);
-}
+  .el-border {
+    border: 1px solid var(--thene-color);
+  }
 
-.el-border:hover {
-  border: 1px solid var(--primary-color);
-}
+  .el-border:hover {
+    border: 1px solid var(--primary-color);
+  }
 
-.el-border:active {
-  border: 1px solid var(--primary-color);
-}
+  .el-border:active {
+    border: 1px solid var(--primary-color);
+  }
 
-.el-border:disabled {
-  border: 1px solid var(--thene-color);
-}
+  .el-border:disabled {
+    border: 1px solid var(--thene-color);
+  }
 
-.el-border:disabled:hover {
-  border: 1px solid var(--thene-color);
-}
+  .el-border:disabled:hover {
+    border: 1px solid var(--thene-color);
+  }
 
-.el-border:disabled:active {}
+  .el-border:disabled:active {
+  }
 </style>

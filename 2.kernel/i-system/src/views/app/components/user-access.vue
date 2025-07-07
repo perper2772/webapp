@@ -45,125 +45,105 @@
     <VWindow v-if="state.UAFormVisible" v-model="state.UAFormVisible" title="访问设置" :width="760">
       <div class="flex-column" style="width: 100%; height: 100%">
         <el-scrollbar style="width: 100%; height: calc(100% - 40px); padding: 4px">
-          <el-form :model="state.UAform" ref="Data_Form" :rules="state.rules" label-width="100px" onsubmit="return false;">
-            <el-form-item label-width="0px">
-              <el-row style="width: 100%">
-                <el-col :span="12">
-                  <el-form-item :label="GP" prop="orgId">
-                    <el-select
-                      v-model="state.UAform.orgId"
-                      clearable
-                      filterable
-                      @change="ChangeOrg"
-                      placeholder="请选择"
-                      style="width: 100%"
-                    >
-                      <el-option v-for="item in state.OrgAry" :key="item.orgId" :label="item.orgName" :value="item.orgId">
-                      </el-option>
-                    </el-select>
-                  </el-form-item>
-                </el-col>
-                <el-col :span="12">
-                  <el-form-item :label="DO == '科室' ? '科室/部门' : DO" prop="deptId">
-                    <el-select
-                      v-model="state.UAform.deptId"
-                      clearable
-                      filterable
-                      @change="ChangeDept"
-                      placeholder="请选择"
-                      style="width: 100%"
-                    >
-                      <el-option v-for="item in state.DepAry" :key="item.deptId" :label="item.deptName" :value="item.deptId">
-                      </el-option>
-                    </el-select>
-                  </el-form-item>
-                </el-col>
-              </el-row>
-            </el-form-item>
+          <el-form :model="state.UAform" ref="Data_Form" inline :rules="state.rules" label-width="100px" onsubmit="return false;">
+            <el-row style="width: 100%">
+              <el-col :span="12">
+                <el-form-item :label="GP" prop="orgId">
+                  <el-select
+                    v-model="state.UAform.orgId"
+                    clearable
+                    filterable
+                    @change="ChangeOrg"
+                    placeholder="请选择"
+                    style="width: 100%"
+                  >
+                    <el-option v-for="item in state.OrgAry" :key="item.orgId" :label="item.orgName" :value="item.orgId">
+                    </el-option>
+                  </el-select>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item :label="DO == '科室' ? '科室/部门' : DO" prop="deptId">
+                  <el-select
+                    v-model="state.UAform.deptId"
+                    clearable
+                    filterable
+                    @change="ChangeDept"
+                    placeholder="请选择"
+                    style="width: 100%"
+                  >
+                    <el-option v-for="item in state.DepAry" :key="item.deptId" :label="item.deptName" :value="item.deptId">
+                    </el-option>
+                  </el-select>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="关联人员" clearable prop="empId">
+                  <el-select v-model="state.UAform.empId" clearable filterable placeholder="请选择" style="width: 100%">
+                    <el-option v-for="item in state.WorkerAry" :key="item.empId" :label="item.empName" :value="item.empId">
+                    </el-option>
+                  </el-select>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="角色/权限" prop="roleId">
+                  <el-select v-model="state.UAform.roleId" clearable filterable placeholder="请选择" style="width: 100%">
+                    <el-option v-for="item in state.RoleAry" :key="item.roleId" :label="item.roleName" :value="item.roleId">
+                    </el-option>
+                  </el-select>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="生效时间" prop="accEffectTime">
+                  <el-date-picker
+                    v-model="state.UAform.accEffectTime"
+                    type="datetime"
+                    format="YYYY 年 MM 月 DD 日 HH 时 mm 分 ss 秒"
+                    value-format="YYYY-MM-DD HH:mm:ss"
+                    placeholder="选择生效时间"
+                    style="width: 100%"
+                  />
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="失效时间" prop="accExpiryTime">
+                  <el-date-picker
+                    v-model="state.UAform.accExpiryTime"
+                    type="datetime"
+                    format="YYYY 年 MM 月 DD 日 HH 时 mm 分 ss 秒"
+                    value-format="YYYY-MM-DD HH:mm:ss"
+                    placeholder="选择失效时间"
+                    style="width: 100%"
+                  >
+                  </el-date-picker>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="使用状态" prop="accStatus">
+                  <el-select v-model="state.UAform.accStatus" clearable placeholder="使用状态">
+                    <el-option v-for="item in state.StateAry" :key="item.code" :label="item.name" :value="item.code"> </el-option>
+                  </el-select>
+                </el-form-item>
+              </el-col>
 
-            <el-form-item label-width="0px">
-              <el-row style="width: 100%">
-                <el-col :span="12">
-                  <el-form-item label="关联人员" clearable prop="empId">
-                    <el-select v-model="state.UAform.empId" clearable filterable placeholder="请选择" style="width: 100%">
-                      <el-option v-for="item in state.WorkerAry" :key="item.empId" :label="item.empName" :value="item.empId">
-                      </el-option>
-                    </el-select>
-                  </el-form-item>
-                </el-col>
-                <el-col :span="12">
-                  <el-form-item label="角色/权限" prop="roleId">
-                    <el-select v-model="state.UAform.roleId" clearable filterable placeholder="请选择" style="width: 100%">
-                      <el-option v-for="item in state.RoleAry" :key="item.roleId" :label="item.roleName" :value="item.roleId">
-                      </el-option>
-                    </el-select>
-                  </el-form-item>
-                </el-col>
-              </el-row>
-            </el-form-item>
-            <el-form-item label-width="0px">
-              <el-row style="width: 100%">
-                <el-col :span="12">
-                  <el-form-item label="生效时间" prop="accEffectTime">
-                    <el-date-picker
-                      v-model="state.UAform.accEffectTime"
-                      type="datetime"
-                      format="YYYY 年 MM 月 DD 日 HH 时 mm 分 ss 秒"
-                      value-format="YYYY-MM-DD HH:mm:ss"
-                      placeholder="选择生效时间"
-                      style="width: 100%"
-                    />
-                  </el-form-item>
-                </el-col>
-                <el-col :span="12">
-                  <el-form-item label="失效时间" prop="accExpiryTime">
-                    <el-date-picker
-                      v-model="state.UAform.accExpiryTime"
-                      type="datetime"
-                      format="YYYY 年 MM 月 DD 日 HH 时 mm 分 ss 秒"
-                      value-format="YYYY-MM-DD HH:mm:ss"
-                      placeholder="选择失效时间"
-                      style="width: 100%"
-                    >
-                    </el-date-picker>
-                  </el-form-item>
-                </el-col>
-              </el-row>
-            </el-form-item>
-            <el-form-item label-width="0px">
-              <el-row style="width: 100%">
-                <el-col :span="12">
-                  <el-form-item label="使用状态" prop="accStatus">
-                    <el-select v-model="state.UAform.accStatus" clearable placeholder="使用状态">
-                      <el-option v-for="item in state.StateAry" :key="item.code" :label="item.name" :value="item.code">
-                      </el-option>
-                    </el-select>
-                  </el-form-item>
-                </el-col>
+              <el-col :span="12">
+                <el-form-item label="职位" prop="posId">
+                  <el-select v-model="state.UAform.posId" clearable filterable placeholder="请选择" style="width: 100%">
+                    <el-option v-for="item in state.PosAry" :key="item.posId" :label="item.posName" :value="item.posId">
+                    </el-option>
+                  </el-select>
+                </el-form-item>
+              </el-col>
 
-                <el-col :span="12">
-                  <el-form-item label="职位" prop="posId">
-                    <el-select v-model="state.UAform.posId" clearable filterable placeholder="请选择" style="width: 100%">
-                      <el-option v-for="item in state.PosAry" :key="item.posId" :label="item.posName" :value="item.posId">
-                      </el-option>
-                    </el-select>
-                  </el-form-item>
-                </el-col>
-              </el-row>
-            </el-form-item>
-
-            <el-form-item label-width="0px">
-              <el-row style="width: 100%">
-                <el-col :span="12">
-                  <el-form-item label="默认登录" prop="accLogonDefault">
-                    <el-radio-group v-model="state.UAform.accLogonDefault">
-                      <el-radio :value="'1'">是</el-radio>
-                      <el-radio :value="'0'">否</el-radio>
-                    </el-radio-group>
-                  </el-form-item>
-                </el-col>
-              </el-row>
-            </el-form-item>
+              <el-col :span="12">
+                <el-form-item label="默认登录" prop="accLogonDefault">
+                  <el-radio-group v-model="state.UAform.accLogonDefault">
+                    <el-radio :value="'1'">是</el-radio>
+                    <el-radio :value="'0'">否</el-radio>
+                  </el-radio-group>
+                </el-form-item>
+              </el-col>
+            </el-row>
           </el-form>
         </el-scrollbar>
         <div class="flex-row" style="justify-content: center; align-items: center; height: 40px; padding: 5px">
@@ -205,9 +185,7 @@
   const DO = APP_GLOBAL.CONFIG.PRODUCTORG && APP_GLOBAL.CONFIG.PRODUCTORG == 'MSC' ? '组织/机构' : '科室'
   const GP = APP_GLOBAL.CONFIG.PRODUCTORG && APP_GLOBAL.CONFIG.PRODUCTORG == 'MSC' ? '平台名称' : '组织/机构'
   const state = reactive({
-    LOGON: null,
-    wheight: '400px',
-    wwidth: '400px',
+    LOGON: { orgId: '' },
     C_Selection: [],
     User: props.User,
     formInline: {
@@ -390,7 +368,8 @@
     const params = {
       code: keyword,
       name: keyword,
-      pageNum: 0,
+      orgId: state.LOGON.orgId,
+      pageNum: 1,
       pageSize: 1000,
     }
     return _this.$http
@@ -402,7 +381,6 @@
   }
   const initDep = function (ORG_ID) {
     const url = APP_GLOBAL.API['BASE']['department-listByCondition']
-    console.log(`initDep->url`, url)
     const keyword = ''
     const params = {
       code: keyword,
@@ -619,24 +597,13 @@
       })
   }
 
-  const resize = function () {
-    //设置表格和表单高度
-    var height = window.innerHeight * 0.35
-    var width = window.innerWidth * 0.5
-    state.wheight = height + 'px'
-    state.wwidth = width + 'px'
-  }
   const Initializer = function () {
     state.LOGON = func.GET_LOGON()
-    window.addEventListener('resize', function () {
-      resize()
-    })
-    nextTick(function () {
-      initOrg()
-      initRoles()
-      initPosition()
-      resize()
-    })
+
+    console.log(`LOGON->state.`, state.LOGON)
+    initOrg()
+    initRoles()
+    initPosition()
   }
   onMounted(() => {
     Initializer()

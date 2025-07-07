@@ -27,25 +27,12 @@
           show-overflow-tooltip
         />
       </el-table>
-      <div class="page-footer">
-        <el-pagination
-          v-model:current-page="pageNum"
-          v-model:page-size="pageSize"
-          :page-sizes="pageSizes"
-          background
-          :layout="layout"
-          :total="total"
-          @size-change="handleSizeChange"
-          @current-change="handleCurrentChange"
-        />
-      </div>
     </div>
   </PopoverContent>
 </template>
 
 <script setup lang="ts">
   import { reactive, ref } from 'vue'
-  import { usePagin } from '@e-hit/shared--hooks'
   import { getDictDataEle } from '../../../api/eventAttribute.ts'
   import PopoverContent from '../PopoverContent.vue'
 
@@ -59,9 +46,6 @@
 
   const tableData = ref<[]>([]) // 表格数据
   const tableLoading = ref<boolean>(false) // 表格加载状态
-
-  // 分页 hook 初始化
-  const { pageNum, pageSize, total, layout, pageSizes, handleSizeChange, handleCurrentChange }: any = usePagin(getData)
 
   // 搜索表单数据
   const formData = reactive({
@@ -81,14 +65,13 @@
     getDictDataEle({
       ...formData,
       identifier: props.code,
-      pageNum: pageNum.value,
-      pageSize: pageSize.value,
+      pageNum: 1,
+      pageSize: 100,
     })
       .then((res: any) => {
         const data = res.data
         if (data) {
           tableData.value = data.records
-          total.value = data.total
         }
       })
       .finally(() => {
