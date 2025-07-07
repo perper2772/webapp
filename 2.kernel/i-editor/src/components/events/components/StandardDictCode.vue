@@ -54,8 +54,8 @@
 
   // 表格列配置
   const columns = [
-    { label: '标准码', prop: 'code' },
-    { label: '名称', prop: 'name' },
+    { label: '标准码', prop: 'name' },
+    { label: '名称', prop: 'standardCode' },
   ]
 
   //获取表格数据

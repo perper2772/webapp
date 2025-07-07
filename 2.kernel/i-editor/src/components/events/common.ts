@@ -49,7 +49,7 @@ export interface EventConfig {
 }
 
 /** 弹出框创建参数 */
-interface PopoverBoxOptions extends PopoverConfig {
+interface PopoverBoxConfig extends PopoverConfig {
   /** 渲染内容区域组件 */
   component: () => VNode
   /** 编辑器实例 */
@@ -173,21 +173,23 @@ export const popoverBox = async (editor: Editor, currentEl: IElement | undefined
   return new Promise<any>((resolve) => {
     // 查找匹配的事件
     const eventItem = eventConfig.find((i: EventConfig) =>
+      // 如果 sourceType 是数组，则检查是否包含 eventType，否则直接比较
       Array.isArray(i.sourceType) ? i.sourceType.includes(eventType) : i.sourceType === eventType
     )
 
     if (!eventItem) return
 
-    // 提取当前元素的属性，匹配事件配置中定义的 props
+    // 用于存储组件的 props 参数
     const componentProps: Record<string, any> = {}
-    if (eventItem.props) {
-      for (const key in currentEl) {
-        if (eventItem.props.includes(key)) componentProps[key] = currentEl[key]
+    // 如果 eventItem 有 props 属性且 currentEl 存在，则将 currentEl 的对应属性赋值给 componentProps
+    if (eventItem.props?.length && currentEl) {
+      for (const key of eventItem.props) {
+        if (key in currentEl) componentProps[key] = currentEl[key]
       }
     }
 
     // 创建弹出框实例
-    const app = createPopoverBox({
+    const popoverInstance = createPopoverBox({
       ...eventItem.popover,
       model: eventItem.model,
       editor,
@@ -196,10 +198,10 @@ export const popoverBox = async (editor: Editor, currentEl: IElement | undefined
         h(eventItem.component, {
           ...componentProps,
           editor,
-          close: () => app.close(),
+          close: () => popoverInstance.close(),
           confirm: (data: any) => {
             resolve(data) // 提交数据
-            app.close() // 关闭弹出框
+            popoverInstance.close() // 关闭弹出框
           },
         }),
     })
@@ -208,27 +210,27 @@ export const popoverBox = async (editor: Editor, currentEl: IElement | undefined
 
 /**
  * 创建自定义弹出框
- * @param options 弹出框配置参数
+ * @param config 弹出框配置参数
  * @returns 包含关闭方法的对象
  */
-const createPopoverBox = (options: PopoverBoxOptions) => {
+const createPopoverBox = (config: PopoverBoxConfig) => {
   // 创建 Vue 应用实例
-  const app = createApp(Popover, { ...options, close: close })
+  const popoverApp = createApp(Popover, { ...config, close: close })
 
-  install(app) // 安装自定义插件
+  install(popoverApp) // 安装自定义插件
 
   // 创建挂载容器
   const div = document.createElement('div')
   div.style.display = 'inline-block'
-  const container = options.editor.getContainerParentNode()
+  const container = config.editor.getContainerParentNode()
   container.appendChild(div)
-  app.mount(div)
+  popoverApp.mount(div)
 
   /** 关闭并销毁弹出框 */
   function close() {
-    app.unmount()
+    popoverApp.unmount()
     container.removeChild(div)
-    if (options.model == Model.POPOVER) document.removeEventListener('mousedown', handleClickOutside)
+    if (config.model == Model.POPOVER) document.removeEventListener('mousedown', handleClickOutside)
   }
 
   //点击div外部关闭
@@ -240,7 +242,7 @@ const createPopoverBox = (options: PopoverBoxOptions) => {
   }
 
   // 监听点击事件
-  if (options.model == Model.POPOVER) document.addEventListener('mousedown', handleClickOutside)
+  if (config.model == Model.POPOVER) document.addEventListener('mousedown', handleClickOutside)
   return {
     close,
   }
