@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-07-04 17:00:53
+ * @LastEditTime: 2025-07-08 12:30:07
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -302,6 +302,45 @@ const setJsonToElment = (tmplData: any): any => {
     // let tmplJson: any = splitWithPlaceholdersArr({ json: JSON.parse(JSON.stringify(iTmpl.json)) }),
     let tmplJson: any = iTmpl?.json,
       elementList: IElementList = iTmpl?.elementList
+
+    if (!!tmplJson) {
+      // 处理不规则的表格数据（例如： 病案首页的诊断列表）
+      for (let key of Object.keys(tmplJson)) {
+        // 如果配的属性的可以为空的时候，直接删除
+        if (key == '') {
+          delete tmplJson[key]
+        }
+
+        let arr: any = tmplJson[key],
+          isHandleSpecial: boolean = false
+
+        if (Array.isArray(arr)) {
+          for (let i: number = 0; i < arr.length; i++) {
+            // 如果遍历完了第一条，没有需要特殊处理了，就不再往下循环
+            if (i > 0 && !isHandleSpecial) break
+
+            // 初始化保存每一条数据的属性
+            let obj: any = arr[i],
+              objkEY: String = ''
+
+            for (let ik of Object.keys(obj)) {
+              // 查找每一条的数据属性，按指定的规则拼接k，看看再tmplJson中存不存在拼接的属性
+              objkEY = ik
+              let k: string = key + '_' + objkEY + '_' + i
+
+              // 代表在tmplJson中有需要特殊处理的数据，如果有则需要遍历完当前的数据去设置tmplJson中属性的值
+              if (!!tmplJson.hasOwnProperty(k) && !isHandleSpecial) isHandleSpecial = true
+
+              // 对tmplJson中需要特殊处理的字段进行赋值
+              if (isHandleSpecial && !!tmplJson.hasOwnProperty(k)) tmplJson[k] = obj[ik]
+            }
+
+            // 遍历一个数组完后，重新初始化变量
+            if (i == arr.length - 1) isHandleSpecial = false
+          }
+        }
+      }
+    }
 
     // 循环当前文书中的节点数据（页眉，正文，页脚）
     for (let k in elementList) {
