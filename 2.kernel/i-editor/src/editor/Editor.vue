@@ -187,7 +187,7 @@
 
   const getEditor = () => {
     // let saveData = EditorInstance().getCanvasData()
-    let saveData = inst.value.getCanvasData()
+    let saveData = inst.value
     return saveData
   }
 
