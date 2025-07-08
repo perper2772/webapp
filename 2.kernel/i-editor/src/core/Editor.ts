@@ -18,7 +18,7 @@ import { Position } from './position/Position'
 import { ComputePage } from './frame/ComputePage'
 import { ComputeMouseSelection } from './frame/ComputeMouseSelection'
 import { ComputeParagraphStartEndElement } from './frame/ComputeParagraphStartEndElement'
-import { EditType } from '../dataset/enum/EventType'
+import { EditType, EventType } from '../dataset/enum/EventType'
 import { DrawBody } from './draw/DrawBody'
 import { DrawHeadFooter } from './draw/DrawHeadFooter'
 
@@ -310,6 +310,20 @@ export default class Editor {
     })
     return text
   }
+
+  /**
+   * 向编辑器插入新文本
+   * @param text - 要插入的文本，可以是字符串或包含 value 字段的对象数组
+   */
+  public insertNewText(text: string | { value: string }[]) {
+    // 如果传入的是字符串，则转换为对象数组格式
+    if (typeof text === 'string') {
+      text = [{ value: text }]
+    }
+    // 调用插入数据的方法，插入文本并触发输入事件
+    this.insertNewData.insertAfterData(text, EventType.INPUT)
+  }
+
   /**
    * 设置当前表格的选区
    */

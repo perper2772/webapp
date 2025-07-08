@@ -401,9 +401,7 @@
    * @param flag 选中的符号字符串
    */
   const checkAddItem = (flag: string): void => {
-    EditorInstance()
-      .getInsertNewData()
-      .insertAfterData([{ value: flag }], EventType.INPUT)
+    EditorInstance().insertNewText(flag)
     // 关闭弹窗
     dataRecovery()
   }

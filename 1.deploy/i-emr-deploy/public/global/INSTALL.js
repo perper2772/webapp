@@ -18,6 +18,7 @@ APP_GLOBAL.CONFIG = {
   BASE_URL: 'http://192.168.110.91:9000/api/hit-basis',
   FILE_URL: 'http://127.0.0.1:8020/vframe',
   WEB_SOCKET_URL: 'http://192.168.110.91:9000/api/hit-message/ws',
+  MESSAGE_URL: 'http://192.168.110.91:9000/api',
   ORG_CODE: 'X00000000000000',
   ORG_NAME: '四川大学华西医院',
   APP_LOGO: './image/logo/kzdz.png',
@@ -73,9 +74,9 @@ APP_GLOBAL.LOGIN = ''
 //应用地址--开发
 APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
-  'basis--i-context': 'http://localhost:3080',
-  'i-hos-base': 'http://localhost:3098',
-  'i-emr': 'http://localhost:3099',
+  'basis--i-context': 'http://10.8.0.42:3080/',
+  'i-hos-base': 'http://10.8.0.42:3098/',
+  'i-emr': 'http://10.8.0.42:3099/',
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {

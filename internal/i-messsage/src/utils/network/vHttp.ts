@@ -22,7 +22,7 @@ const isEnvProduction: boolean = process.env.NODE_ENV === 'production'
 
 // 基础 API 地址配置
 const BASEAPI: string = isEnvProduction
-  ? APP_GLOBAL.CONFIG.BASE_URL // 生产环境使用全局配置
+  ? APP_GLOBAL.CONFIG.MESSAGE_URL // 生产环境使用全局配置
   : apiUrl // 开发环境使用代理路径
 
 // 创建基础 HTTP 实例

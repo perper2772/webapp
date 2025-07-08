@@ -3,7 +3,7 @@
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-07-01 16:55:06
+ * @LastEditTime: 2025-07-08 13:50:14
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
@@ -98,6 +98,10 @@
       type: String,
       default: EditorMode.DESIGN,
     },
+    zoomAuto: {
+      type: Boolean,
+      default: false,
+    },
     // tmplData 父组件转成字符串的形式传入进来
     tmplData: {
       type: String,
@@ -139,7 +143,7 @@
       nextTick(() => {
         let container: HTMLElement = refCanvasContainer.value!
         // EditorInstance(container, tmplData.value)
-        inst.value = EditorInstance({ container, tmplData: tmplData.value, mode: props.mode })
+        inst.value = EditorInstance({ container, tmplData: tmplData.value, mode: props.mode, zoomAuto: props.zoomAuto })
 
         // 获取编辑器的数据
         // setTimeout(() => {
@@ -184,7 +188,7 @@
 
   const getEditor = () => {
     // let saveData = EditorInstance().getCanvasData()
-    let saveData = inst.value.getCanvasData()
+    let saveData = inst.value
     return saveData
   }
 
