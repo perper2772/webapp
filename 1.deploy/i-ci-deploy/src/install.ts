@@ -5,7 +5,8 @@ import directives from '@e-hit/shared--directives'
 //应用模块
 import { useIContext, useISystem, useIBdp, useEventBus, useMicroApp } from '@e-hit/shared--installs'
 import VModule from '@e-hit/shared--modules'
-// import '@e-hit/shared--modules/lib/style.css'
+import '@e-hit/shared--modules/dist/style.css'
+
 //基础路由
 import router from './router/index.js'
 import { http } from '@e-hit/shared--utils'

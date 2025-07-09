@@ -103,7 +103,7 @@
   import { useRouter } from 'vue-router'
   import { vFocus } from '@e-hit/shared--directives'
   import { debounce } from 'lodash-es' //防抖
-  import { ElMessage, ElNotification } from 'element-plus'
+  import { ElMessage } from 'element-plus'
   const router = useRouter()
 
   const { VITE_APP_NAME, VITE_APP_NAME_EN } = import.meta.env
@@ -141,11 +141,6 @@
   })
   const { proxy } = getCurrentInstance()
   const _this = proxy
-
-  const SESSION = {
-    TOKEN: 'admin',
-    LOGON: {},
-  }
 
   function nextAndPrvData(row) {
     state.accId = row.accId
