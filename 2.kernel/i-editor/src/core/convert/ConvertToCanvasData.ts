@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-07-09 16:23:34
+ * @LastEditTime: 2025-07-09 17:22:25
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -469,14 +469,14 @@ export class ConvertToCanvasData {
       }
     }
 
-    // 复原放大的倍数
-    if (Array.isArray(initialData)) {
-      for (let item of initialData) {
-        item.editorOption.scale = 1
-      }
-    } else {
-      initialData.editorOption.scale = 1
-    }
+    // // 复原放大的倍数
+    // if (Array.isArray(initialData)) {
+    //   for (let item of initialData) {
+    //     item.editorOption.scale = 1
+    //   }
+    // } else {
+    //   initialData.editorOption.scale = 1
+    // }
 
     console.log('保存的数据', initialData)
     return initialData
