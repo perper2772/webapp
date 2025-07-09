@@ -3,12 +3,13 @@
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-07-08 13:50:14
+ * @LastEditTime: 2025-07-09 15:49:08
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
 <template>
   <div class="emr-editor">
+    <!-- <el-button @click='handleSave'>保存</el-button> -->
     <div ref="refEditMain" :class="['canvas-editor-main w-pct-100 h-pct-100 fx-col-c left-editor']">
       <!-- 顶部工具栏目 -->
       <EditorToolBar />
@@ -184,6 +185,10 @@
   // const handleAdd = () => {
   //   editorOption.scale! += 0.1
   //   tt()
+  // }
+
+  // const handleSave = ()=>{
+  //    console.log('保存的数据:', EditorInstance().getCanvasData())
   // }
 
   const getEditor = () => {
