@@ -51,6 +51,7 @@ APP_GLOBAL.ENV.DEV = {
   'demo--i-test': 'http://10.8.0.102:3081/',
   'i-nhp-web': 'http://10.8.0.102:3087/',
   'i-epc': 'http://10.8.0.102:3089/',
+  'i-hos-base': 'http://10.8.0.102:3098/',
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {

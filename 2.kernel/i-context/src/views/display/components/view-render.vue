@@ -74,7 +74,7 @@
     MA_SYNC_DATA,
     MA_INIT_ACTION,
     MA_WACTH_GLOBALSTORE,
-  } from '@e-hit/shared--hooks/src/use-microapp'
+  } from '@e-hit/shared--hooks'
 
   const ViewStore = useViewStore()
   import { useRoute, useRouter } from 'vue-router'

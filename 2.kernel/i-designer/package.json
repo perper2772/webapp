@@ -1,6 +1,5 @@
 {
   "name": "@e-hit/shared--i-designer",
-  "private": true,
   "version": "0.0.0-alpha.0",
   "type": "module",
   "scripts": {
@@ -25,16 +24,16 @@
     "url": "git+https://github.com/lfange/form-design.git"
   },
   "funding": "https://github.com/sponsors/lfange",
-  "main": "./lib/v-form-designer.es.js",
-  "module": "./src/index.ts",
+  "main": "dist/v-form-designer.cjs.js",
+  "module": "dist/v-form-designer.es.js",
   "files": [
     "dist"
   ],
   "exports": {
-    "./lib/style.css": "./lib/style.css",
+    "./dist/style.css": "./dist/style.css",
     ".": {
-      "default": "./src/index.ts",
-      "import": "./src/index.ts",
+      "default": "./dist/v-form-designer.es.js",
+      "import": "./dist/v-form-designer.es.js",
       "require": "./dist/v-form-designer.cjs.js"
     }
   },
@@ -42,19 +41,10 @@
     "ace-builds": "^1.4.14"
   },
   "devDependencies": {
-    "@antfu/eslint-config": "^0.18.9",
-    "@iconify/json": "^2.1.31",
-    "@iconify/utils": "^1.0.32",
-    "postcss": "^8.4.12",
-    "postcss-html": "^1.3.0",
-    "postcss-scss": "^4.0.3",
-    "rollup": "^2.70.1",
-    "stylelint": "^14.6.1",
-    "stylelint-config-recess-order": "^3.0.0",
-    "stylelint-config-standard-scss": "^3.0.0",
-    "stylelint-config-standard-vue": "^1.0.0",
-    "unocss": "^0.30.11",
-    "vite-plugin-libcss": "^1.0.5"
+    "vuedraggable": "^4.1.0"
+  },
+  "peerDependencies": {
+    "vue": "^3.2.0"
   },
   "engines": {
     "node": ">=18"
