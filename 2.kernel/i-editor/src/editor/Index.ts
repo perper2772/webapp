@@ -381,10 +381,12 @@ const instTmplDataFn = (tmplData: any) => {
     _json = tmplData.json
   }
 
+  // extraJson 是后端保存的数据， 对于编辑器无任何作用，在保存的时候再传给后端
   return {
     elementList: _elementList,
     editorOption: _editorOption,
     json: _json,
+    ...(!!tmplData?.extraJson && { extraJson: tmplData.extraJson }),
   }
 }
 

@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-07-08 17:04:28
+ * @LastEditTime: 2025-07-09 10:37:23
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -392,7 +392,6 @@ export class ConvertToCanvasData {
           obj[key2] = keyVal
           newArr[n] = obj
           datJson[key1] = newArr
-          console.log(5555555555555, keySplitArr)
         }
       }
     }
