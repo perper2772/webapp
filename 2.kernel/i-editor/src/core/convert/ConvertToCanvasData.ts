@@ -221,8 +221,9 @@ export class ConvertToCanvasData {
             // 抽取控件相关的数据（一般包含code，name）， interlinkKey第一个字段时对应的name，interlinkKey第二个字段对应的code
             let name: any = itemElement?.valueAttr?.name,
               code: any = itemElement?.valueAttr?.code
-            newJson[itemElement.interlinkKey[0]] = !!name ? name : ''
-            newJson[itemElement.interlinkKey[1]] = !!code ? code : ''
+
+            if (!!itemElement.interlinkKey[0]) newJson[itemElement.interlinkKey[0]] = !!name ? name : ''
+            if (!!itemElement.interlinkKey[1]) newJson[itemElement.interlinkKey[1]] = !!code ? code : ''
           } else if (!!itemElement.type && (itemElement.type == ElementType.CHECKBOX || itemElement.type == ElementType.RADIO)) {
             // 抽取选择框和单选框被选中的数组
             newJson[code] = JSON.parse(itemElement.selectValue as string)
