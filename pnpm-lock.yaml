@@ -1,5 +1,9 @@
 lockfileVersion: '6.0'
 
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
 importers:
 
   .:
@@ -113,8 +117,8 @@ importers:
         specifier: 0.0.0-alpha.0
         version: 0.0.0-alpha.0(pinia@2.1.7)
       '@e-hit/shared--utils':
-        specifier: 0.0.0-alpha.5
-        version: 0.0.0-alpha.5(@types/lodash-es@4.17.12)(lodash@4.17.21)(typescript@5.4.5)(vue@3.4.38)
+        specifier: 0.0.0-alpha.18
+        version: 0.0.0-alpha.18(@types/lodash-es@4.17.12)(lodash@4.17.21)(typescript@5.4.5)(vue@3.4.38)
       '@element-plus/icons-vue':
         specifier: ^2.3.1
         version: 2.3.1(vue@3.4.38)
@@ -1183,8 +1187,8 @@ packages:
       - typescript
     dev: false
 
-  /@e-hit/shared--utils@0.0.0-alpha.5(@types/lodash-es@4.17.12)(lodash@4.17.21)(typescript@5.4.5)(vue@3.4.38):
-    resolution: {integrity: sha512-cacRKoDwMjXLDCQ1iTVxosFRAxZoKfEnUy5CCs6AENjWqDJLLO59fw9bHA8MF3PVlLy+g9VSTdOSwi46MRIeTQ==}
+  /@e-hit/shared--utils@0.0.0-alpha.18(@types/lodash-es@4.17.12)(lodash@4.17.21)(typescript@5.4.5)(vue@3.4.38):
+    resolution: {integrity: sha512-bEW3lGgKgvYBozNYMrNLCrZpNCqkk15tKIXm4gQKmJw0XybrWWEw1FS07cSXtwhD9xaKsIp0kCxlxC5+Licrcg==}
     peerDependencies:
       vue: ^3.2.37
     dependencies:
@@ -2310,6 +2314,7 @@ packages:
 
   /@types/raf@3.4.3:
     resolution: {integrity: sha512-c4YAvMedbPZ5tEyxzQdMoOhhJ4RD3rngZIdwC2/qDN3d7JpEhB6fiBRKVY1lg5B7Wk+uPBjn5f39j1/2MY1oOw==}
+    requiresBuild: true
     dev: true
     optional: true
 
@@ -6625,6 +6630,7 @@ packages:
 
   /performance-now@2.1.0:
     resolution: {integrity: sha512-7EAHlyLHI56VEIdK57uwHdHKIaAGbnXPiw0yWbarQZOKaKpvUIgW0jWRVLiatnM+XXlSwsanIBH/hzGMJulMow==}
+    requiresBuild: true
     dev: true
     optional: true
 
@@ -6869,6 +6875,7 @@ packages:
 
   /raf@3.4.1:
     resolution: {integrity: sha512-Sq4CW4QhwOHE8ucn6J34MqtZCeWFP2aQSmrlroYgqAV1PjStIhJXxYuTgUIfkEk7zTLjmIjLmU5q+fbD1NnOJA==}
+    requiresBuild: true
     dependencies:
       performance-now: 2.1.0
     dev: true
@@ -7562,6 +7569,7 @@ packages:
 
   /regenerator-runtime@0.13.11:
     resolution: {integrity: sha512-kY1AZVr2Ra+t+piVaJ4gxaFaReZVH40AKNo7UCX6W+dEwBo/2oZJzqfuN1qLq1oL45o56cPaTXELwrTh8Fpggg==}
+    requiresBuild: true
     dev: true
     optional: true
 
@@ -7660,6 +7668,7 @@ packages:
   /rgbcolor@1.0.1:
     resolution: {integrity: sha512-9aZLIrhRaD97sgVhtJOW6ckOEh6/GnvQtdVNfdZ6s67+3/XwLS9lBcQYzEEhYVeUowN7pRzMLsyGhK2i/xvWbw==}
     engines: {node: '>= 0.8.15'}
+    requiresBuild: true
     dev: true
     optional: true
 
@@ -8068,6 +8077,7 @@ packages:
   /stackblur-canvas@2.7.0:
     resolution: {integrity: sha512-yf7OENo23AGJhBriGx0QivY5JP6Y1HbrrDI6WLt6C5auYZXlQrheoY8hD4ibekFKz1HOfE48Ww8kMWMnJD/zcQ==}
     engines: {node: '>=0.1.14'}
+    requiresBuild: true
     dev: true
     optional: true
 
@@ -8286,6 +8296,7 @@ packages:
   /svg-pathdata@6.0.3:
     resolution: {integrity: sha512-qsjeeq5YjBZ5eMdFuUa4ZosMLxgr5RZ+F+Y1OrDhuOCEInRMA3x74XdBtggJcj9kOeInz0WE+LgCPDkZFlBYJw==}
     engines: {node: '>=12.0.0'}
+    requiresBuild: true
     dev: true
     optional: true
 
