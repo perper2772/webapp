@@ -16,14 +16,9 @@ nameSpace('APP_GLOBAL')
 //基础配置
 APP_GLOBAL.CONFIG = {
   NEED_TOKEN: 'N',
-  BASE_URL: 'http://192.168.110.91:9000/api/hit-basis',
-  // BASE_URL: 'http://192.168.124.41:8181/api',
-  // BASE_URL: 'http://192.168.124.79:8181/api',
-  // BASE_URL: 'http://192.168.124.168:8181/api',
-  // BASE_URL: 'http://192.168.124.32:8181/api',
-  // BASE_URL:'http://10.8.0.6:8181/api',
-  // BASE_URL: 'http://10.8.0.246:8182/api',
-  // BASE_URL: 'http://192.168.110.90:8181/api',
+  BASE_URL: 'http://192.168.110.123:30001/api/hit-basis',
+  REG_URL: 'http://192.168.110.123:30001/api/hit-applet',
+  HIT_URL: 'http://192.168.110.123:30001/api/hit-data-standard-station',
   FILE_URL: 'http://127.0.0.1:8020/vframe',
   ORG_CODE: 'X00000000000000',
   ORG_NAME: '四川大学华西医院',

@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-07-02 12:05:48
+ * @LastEditTime: 2025-07-09 17:22:25
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -207,7 +207,7 @@ export class ConvertToCanvasData {
         // ----抽取普通节点的数据(1、大控件号没有出现过；2、如果出现过大控件，且当前的code与记录的大控件code要不一样)
         if ((!bracketCode || (!!bracketCode && bracketCode != code)) && !!code && isSaveCode) {
           // if (!!itemElement.interlinkKey && !!itemElement.valueAttr) {
-          if (!!itemElement.interlinkKey) {
+          if (!!itemElement.interlinkKey && itemElement?.interlinkKey?.length > 0) {
             // 如果当前的控件值为空了，说明把值删了， 此时也要清除 itemElement.valueAttr 的name 和code
             if (!!itemElement.value) {
               itemElement.valueAttr = {
@@ -221,8 +221,9 @@ export class ConvertToCanvasData {
             // 抽取控件相关的数据（一般包含code，name）， interlinkKey第一个字段时对应的name，interlinkKey第二个字段对应的code
             let name: any = itemElement?.valueAttr?.name,
               code: any = itemElement?.valueAttr?.code
-            newJson[itemElement.interlinkKey[0]] = !!name ? name : ''
-            newJson[itemElement.interlinkKey[1]] = !!code ? code : ''
+
+            if (!!itemElement.interlinkKey[0]) newJson[itemElement.interlinkKey[0]] = !!name ? name : ''
+            if (!!itemElement.interlinkKey[1]) newJson[itemElement.interlinkKey[1]] = !!code ? code : ''
           } else if (!!itemElement.type && (itemElement.type == ElementType.CHECKBOX || itemElement.type == ElementType.RADIO)) {
             // 抽取选择框和单选框被选中的数组
             newJson[code] = JSON.parse(itemElement.selectValue as string)
@@ -371,6 +372,34 @@ export class ConvertToCanvasData {
   }
 
   /**
+   * 处理不规则表格的数据
+   */
+  public handleIrregularTableJson(newJson: any, json: any): any {
+    // 处理不规则的表格数据(例如病案首页诊断列表)
+    // 控件配置的字段结构是： xxx_ccc_n; xxx是标识列表的字段名称，ccc表示列表中每一条对象里面的字段，n表示是列表的第几条(索引)
+    let datJson: any = newJson
+    if (!!datJson && !!Object.keys(datJson).length) {
+      for (let key of Object.keys(datJson)) {
+        let keyVal: any = datJson[key],
+          keySplitArr: string[] = key.split('_')
+
+        if (typeof keyVal == 'string' && keySplitArr?.length == 3 && typeof Number(keySplitArr[2]) == 'number') {
+          let key1: string = keySplitArr[0],
+            key2: string = keySplitArr[1],
+            n: number = Number(keySplitArr[2]),
+            newArr: any = !!json?.[key1] && !!json?.[key1]?.length ? json?.[key1] : [],
+            obj: any = !!newArr?.[n] && !!Object.keys(newArr?.[n]).length ? newArr?.[n] : {}
+
+          obj[key2] = keyVal
+          newArr[n] = obj
+          datJson[key1] = newArr
+        }
+      }
+    }
+    return datJson
+  }
+
+  /**
    * 获取保存的数据
    * */
   public toSaveData(): any {
@@ -421,7 +450,8 @@ export class ConvertToCanvasData {
             })
           }
         }
-        item.json = JSON.parse(JSON.stringify(item.newJson))
+        let dataJson: any = this.handleIrregularTableJson(item.newJson, item.json)
+        item.json = JSON.parse(JSON.stringify(dataJson))
         delete item.newJson
       }
     } else {
@@ -434,13 +464,20 @@ export class ConvertToCanvasData {
             newJson: initialData.newJson,
           })
         }
-        initialData.json = JSON.parse(JSON.stringify(initialData.newJson))
+        let dataJson: any = this.handleIrregularTableJson(initialData.newJson, initialData.json)
+        initialData.json = JSON.parse(JSON.stringify(dataJson))
         delete initialData.newJson
       }
     }
 
-    // 复原放大的倍数
-    initialData.editorOption.scale = 1
+    // // 复原放大的倍数
+    // if (Array.isArray(initialData)) {
+    //   for (let item of initialData) {
+    //     item.editorOption.scale = 1
+    //   }
+    // } else {
+    //   initialData.editorOption.scale = 1
+    // }
 
     console.log('保存的数据', initialData)
     return initialData

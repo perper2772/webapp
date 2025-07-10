@@ -22,7 +22,7 @@ const constRouter = [
   {
     path: '/login',
     name: 'login',
-    component: LoginMSC, //Home, //LoginMSC, //Login ViewManager
+    component: LoginMSC, //LoginMSC, //Login ViewManager
   },
   {
     path: '/index',

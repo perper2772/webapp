@@ -3,12 +3,13 @@
  * @Date: 2024-12-05 11:09:16
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-07-01 16:55:06
+ * @LastEditTime: 2025-07-09 15:49:08
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Editor.vue
  * @Description: 编辑器
 -->
 <template>
   <div class="emr-editor">
+    <!-- <el-button @click='handleSave'>保存</el-button> -->
     <div ref="refEditMain" :class="['canvas-editor-main w-pct-100 h-pct-100 fx-col-c left-editor']">
       <!-- 顶部工具栏目 -->
       <EditorToolBar />
@@ -98,6 +99,10 @@
       type: String,
       default: EditorMode.DESIGN,
     },
+    zoomAuto: {
+      type: Boolean,
+      default: false,
+    },
     // tmplData 父组件转成字符串的形式传入进来
     tmplData: {
       type: String,
@@ -139,7 +144,7 @@
       nextTick(() => {
         let container: HTMLElement = refCanvasContainer.value!
         // EditorInstance(container, tmplData.value)
-        inst.value = EditorInstance({ container, tmplData: tmplData.value, mode: props.mode })
+        inst.value = EditorInstance({ container, tmplData: tmplData.value, mode: props.mode, zoomAuto: props.zoomAuto })
 
         // 获取编辑器的数据
         // setTimeout(() => {
@@ -182,9 +187,13 @@
   //   tt()
   // }
 
+  // const handleSave = ()=>{
+  //    console.log('保存的数据:', EditorInstance().getCanvasData())
+  // }
+
   const getEditor = () => {
     // let saveData = EditorInstance().getCanvasData()
-    let saveData = inst.value.getCanvasData()
+    let saveData = inst.value
     return saveData
   }
 
