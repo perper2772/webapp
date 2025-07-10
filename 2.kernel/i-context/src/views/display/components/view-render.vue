@@ -151,6 +151,18 @@
     state.microData.BASEURL = window.APP_GLOBAL.CONFIG.BASE_URL
   }
 
+  // 是否自定义子应用地址
+  function getcacheServer() {
+    const customemServer = window.localStorage.getItem('customemServer')
+    if (customemServer) {
+      const serverList = JSON.parse(customemServer)
+      if (serverList[state.data.appCode]) {
+        return serverList[state.data.appCode]
+      }
+    }
+    return APP_GLOBAL.ENV.PRO[state.data.appCode]
+  }
+
   function renderComponent() {
     state.path = state.data.modPath
     console.log(`打开应用`, state.data.appCode, state.path)
@@ -187,8 +199,9 @@
       if (import.meta.env.DEV) {
         state.appUrl = APP_GLOBAL.ENV.DEV[state.data.appCode]
       } else {
-        state.appUrl = APP_GLOBAL.ENV.PRO[state.data.appCode]
+        state.appUrl = getcacheServer()
       }
+
       const items = route.meta.view.appView.appViewUnits.find((it) => it.modPath === state.path)
 
       // 向子应用发送数据

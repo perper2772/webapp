@@ -47,16 +47,14 @@ APP_GLOBAL.LOGIN = ''
 //应用地址--开发
 APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
-  'ci-web': 'http://10.8.0.102:3066/',
-  'demo--i-test': 'http://10.8.0.102:3081/',
-  'i-nhp-web': 'http://10.8.0.102:3087/',
-  'i-epc': 'http://10.8.0.102:3089/',
+  'ci-web': 'http://192.168.124.99:3066/',
+  'demo--i-test': 'http://192.168.124.99:3081/',
+  'i-nhp-web': 'http://192.168.124.99:3087/',
+  'i-epc': 'http://192.168.124.99:3089/',
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {
   'ci-web': 'http://192.168.110.90/dev/webapp/ci-web',
-  'basis--i-context': 'http://localhost:4004',
-  'demo--i-test': 'http://localhost:4005',
 }
 //注册全局方法
 APP_GLOBAL.FUNC = {}
