@@ -3,7 +3,7 @@
  * @Date: 2025-05-08 17:07:09
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-09 10:59:56
+ * @LastEditTime: 2025-07-09 16:10:42
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\clipboard\Clipboard.ts
  * @Description:
  */
@@ -55,9 +55,10 @@ export class Clipboard {
     const text: string | null = localStorage.getItem('copyData')
     if (text) {
       // 将文本拆分为字符数组，并映射为对象数组
-      const textList = text.split('').map((i: string) => ({ value: i }))
+      // const textList = text.split('').map((i: string) => ({ value: i }))
       // 调用插入方法，将文本插入到光标位置
-      this.insertNewData.insertAfterData(textList, EventType.INPUT)
+      // this.insertNewData.insertAfterData(textList, EventType.INPUT)
+      this.insertNewData.insertAfterData({ value: text }, EventType.INPUT)
     }
   }
 

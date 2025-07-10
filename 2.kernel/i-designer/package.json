@@ -1,7 +1,7 @@
 {
   "name": "@e-hit/shared--i-designer",
   "private": true,
-  "version": "1.0.0",
+  "version": "0.0.0-alpha.0",
   "type": "module",
   "scripts": {
     "preview": "vite preview",
@@ -35,7 +35,7 @@
     ".": {
       "default": "./src/index.ts",
       "import": "./src/index.ts",
-      "require": "./lib/v-form-designer.cjs.js"
+      "require": "./dist/v-form-designer.cjs.js"
     }
   },
   "dependencies": {
@@ -57,6 +57,6 @@
     "vite-plugin-libcss": "^1.0.5"
   },
   "engines": {
-    "node": ">=14"
+    "node": ">=18"
   }
 }

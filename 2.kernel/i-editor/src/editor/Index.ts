@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-07-08 12:30:07
+ * @LastEditTime: 2025-07-10 13:53:15
  * @FilePath: \wos-web\2.kernel\i-editor\src\editor\Index.ts
  * @Description: 初始化构造编辑器
  */
@@ -320,7 +320,7 @@ const setJsonToElment = (tmplData: any): any => {
             if (i > 0 && !isHandleSpecial) break
 
             // 初始化保存每一条数据的属性
-            let obj: any = arr[i],
+            let obj: any = !!arr[i] && arr[i] != null && arr[i] != undefined ? arr[i] : {},
               objkEY: String = ''
 
             for (let ik of Object.keys(obj)) {
@@ -381,10 +381,12 @@ const instTmplDataFn = (tmplData: any) => {
     _json = tmplData.json
   }
 
+  // extraJson 是后端保存的数据， 对于编辑器无任何作用，在保存的时候再传给后端
   return {
     elementList: _elementList,
     editorOption: _editorOption,
     json: _json,
+    ...(!!tmplData?.extraJson && { extraJson: tmplData.extraJson }),
   }
 }
 

@@ -10,10 +10,10 @@ import 'element-plus/theme-chalk/dark/css-vars.css'
 import * as ElementPlusIconsVue from '@element-plus/icons-vue'
 
 import { useComponents } from './useComponents'
-import { http } from '@e-hit/shared--utils'
+// import { http } from '@e-hit/shared--utils'
 
 // 基于element-plus二次封装基础组件
-import svmp from '@e-hit/shared--modules'
+// import svmp from '@e-hit/shared--modules'
 import '@e-hit/shared--modules/lib/style.css'
 // import svmps from 'svmp'
 // import '../../public/css/index.css'
@@ -38,7 +38,7 @@ export default {
     }
 
     // 全局注册基础组件
-    ctx.app.use(svmp)
-    ctx.app.config.globalProperties.$http = http
+    // ctx.app.use(svmp)
+    // ctx.app.config.globalProperties.$http = http
   },
 }
