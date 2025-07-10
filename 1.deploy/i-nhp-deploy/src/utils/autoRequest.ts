@@ -1,8 +1,9 @@
 import type { AxiosInstance, AxiosRequestConfig, InternalAxiosRequestConfig, AxiosResponse, AxiosError } from 'axios'
 import { message } from '@e-hit/shared--utils'
-
 // import storage from '@e-hit/shared--utils'
-
+import { func } from "@e-hit/shared--utils";
+import { createBaseRouter } from '@e-hit/kernel--i-context'
+const router = createBaseRouter()
 /**
  * 后端code异常统一处理
  */
@@ -45,11 +46,10 @@ export const autoResponse = async (response: AxiosResponse) => {
     }
     return Promise.resolve(response)
   }
-
   // 暂未登录或token已经过期 单独处理
   if (errCode.includes(response.data.code)) {
     if (response.data.code === 'KZ7777') {
-      // router.push({ name: 'login' });
+      router.push({ name: 'login' });
     }
     // 配置不默认错误提示
     if (!response.config.noPrompt) {
