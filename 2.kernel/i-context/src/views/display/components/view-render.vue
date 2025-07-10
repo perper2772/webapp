@@ -163,6 +163,16 @@
     return APP_GLOBAL.ENV.PRO[state.data.appCode]
   }
 
+  // 根据不同环境设置子应用地址
+  function setMicroAppUrl() {
+    if (import.meta.env.DEV) {
+      state.appUrl = APP_GLOBAL.ENV.DEV[state.data.appCode]
+    } else {
+      state.appUrl = getcacheServer()
+    }
+    return state.appUrl
+  }
+
   function renderComponent() {
     state.path = state.data.modPath
     console.log(`打开应用`, state.data.appCode, state.path)
@@ -196,11 +206,7 @@
       initMicroData()
 
       const microAppId = state.data.appCode // 'microApp_'+tool.guid(16)
-      if (import.meta.env.DEV) {
-        state.appUrl = APP_GLOBAL.ENV.DEV[state.data.appCode]
-      } else {
-        state.appUrl = getcacheServer()
-      }
+      setMicroAppUrl()
 
       const items = route.meta.view.appView.appViewUnits.find((it) => it.modPath === state.path)
 
@@ -279,7 +285,7 @@
 
   const handleError = function (err) {
     console.log(`handleError->err`, err)
-    ElMessage.warning(`加载子应用${state.data.appCode}失败，请检查${state.data.appCode}服务是否启动！！！`)
+    ElMessage.error(`加载子应用 ${state.data.appCode} 失败，请检查 ${setMicroAppUrl()} 服务是否启动！！！`)
   }
 
   const handleDataChange = () => {
