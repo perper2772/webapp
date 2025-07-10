@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-16 14:16:40
+ * @LastEditTime: 2025-07-10 10:44:37
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -248,8 +248,14 @@ export class ComputeRowList {
           recordComputedSomeMinWdthControlId = ''
           recordControlMinWidthFullWidth = 0
         }
+
         // 记录遍历连续相同的的小括号控件, 判断内容有没有超过最大宽度值，超过最大宽度值的内容不再显示（宽度为0）
-        if (!!element.controlId && !!element.maxWidth && element.maxWidth > 0) {
+        if (
+          !!element.controlId &&
+          !!element.maxWidth &&
+          element.maxWidth > 0 &&
+          element?.value != CONTROL_SYMBOL.CONTROL_TYPE_1[1]
+        ) {
           if (
             !!recordComputedSomeMaxWdthControlId &&
             recordComputedSomeMaxWdthControlId == element.controlId &&
