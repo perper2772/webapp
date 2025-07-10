@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-05 20:05:12
+ * @LastEditTime: 2025-07-09 17:24:07
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\EditData.ts
  * @Description: 插入新的元素
  */
@@ -128,6 +128,8 @@ export class EditData {
                 option: string[] = clearInvalidStrArrSpaces(payload.option.split('\n')),
                 newElmentArr: IElement[] = [],
                 elData: IElement = JSON.parse(JSON.stringify(payload))
+
+              console.log(1111111111, selectValue)
 
               // 删除不需要的属性
               delete elData.style
@@ -354,10 +356,22 @@ export class EditData {
     let node = 0
     // 遍历元素数组，寻找与payload匹配的元素
     for (let index = 0; index < elementArr.length; index++) {
+      if (node == 1) {
+        // 找到当前选中的元素之后，后面的元素就不需要再进行判断了
+        break
+      }
+
       // 检查当前元素的controlId是否与payload的controlId匹配
       if (elementArr[index].controlId && elementArr[index].controlId == payload.controlId) {
-        // 如果是单选框且不是当前选中的元素，则取消其选中状态
-        if (payload.type == ElementType.RADIO && elementArr[index].selectGroupId != payload.selectGroupId) {
+        // 不管市单选框还是复选框， 只要市控件符号的都设置为false
+        if (
+          !!elementArr[index]?.value &&
+          (CONTROL_SYMBOL.CONTROL_TYPE_1.includes(elementArr[index]?.value as string) ||
+            CONTROL_SYMBOL.CONTROL_TYPE_2.includes(elementArr[index]?.value as string))
+        ) {
+          elementArr[index].isSelect = false
+        } else if (payload.type == ElementType.RADIO && elementArr[index].selectGroupId != payload.selectGroupId) {
+          // 如果是单选框且不是当前选中的元素，则取消其选中状态
           elementArr[index].isSelect = false
         } else if (elementArr[index].selectGroupId == payload.selectGroupId) {
           // 如果是复选框，则切换其选中状态；如果是其他类型，则直接选中
@@ -366,12 +380,16 @@ export class EditData {
           } else {
             elementArr[index].isSelect = true
           }
-          // 标记已找到并处理目标元素
+        }
+
+        // 处理好当前的选择框控件后，记录以下，就不再向后找了
+        if (
+          !elementArr[index + 1]?.controlId ||
+          !elementArr[index + 1]?.controlType ||
+          (!!elementArr[index + 1].controlId && elementArr[index + 1].controlId != payload.controlId)
+        ) {
           node = 1
         }
-      } else if (node == 1) {
-        // 找到当前选中的元素之后，后面的元素就不需要再进行判断了
-        break
       }
     }
   }

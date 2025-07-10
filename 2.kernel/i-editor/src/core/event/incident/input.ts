@@ -15,9 +15,10 @@ import { EventType } from '../../../dataset/enum/EventType'
  * @param host 画布事件对象
  */
 export function input(data: string, host: CanvasEvent) {
-  let editor: any = (host as any).editor,
-    inputData = data.split('').map((value: string) => {
-      return { value }
-    })
-  editor.getInsertNewData().insertAfterData(inputData, EventType.INPUT)
+  let editor: any = (host as any).editor
+  // inputData = data.split('').map((value: string) => {
+  //   return { value }
+  // })
+  // editor.getInsertNewData().insertAfterData(inputData, EventType.INPUT)
+  editor.getInsertNewData().insertAfterData(data, EventType.INPUT)
 }

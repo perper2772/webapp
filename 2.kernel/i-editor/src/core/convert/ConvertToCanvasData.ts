@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-07-09 10:37:23
+ * @LastEditTime: 2025-07-09 17:22:25
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -221,8 +221,9 @@ export class ConvertToCanvasData {
             // 抽取控件相关的数据（一般包含code，name）， interlinkKey第一个字段时对应的name，interlinkKey第二个字段对应的code
             let name: any = itemElement?.valueAttr?.name,
               code: any = itemElement?.valueAttr?.code
-            newJson[itemElement.interlinkKey[0]] = !!name ? name : ''
-            newJson[itemElement.interlinkKey[1]] = !!code ? code : ''
+
+            if (!!itemElement.interlinkKey[0]) newJson[itemElement.interlinkKey[0]] = !!name ? name : ''
+            if (!!itemElement.interlinkKey[1]) newJson[itemElement.interlinkKey[1]] = !!code ? code : ''
           } else if (!!itemElement.type && (itemElement.type == ElementType.CHECKBOX || itemElement.type == ElementType.RADIO)) {
             // 抽取选择框和单选框被选中的数组
             newJson[code] = JSON.parse(itemElement.selectValue as string)
@@ -469,8 +470,14 @@ export class ConvertToCanvasData {
       }
     }
 
-    // 复原放大的倍数
-    initialData.editorOption.scale = 1
+    // // 复原放大的倍数
+    // if (Array.isArray(initialData)) {
+    //   for (let item of initialData) {
+    //     item.editorOption.scale = 1
+    //   }
+    // } else {
+    //   initialData.editorOption.scale = 1
+    // }
 
     console.log('保存的数据', initialData)
     return initialData
