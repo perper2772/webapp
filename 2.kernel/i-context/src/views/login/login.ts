@@ -1,4 +1,4 @@
-import { tool, func } from '@e-hit/shared--utils'
+import { tool, func, EncryptB64 } from '@e-hit/shared--utils'
 import { http } from '@e-hit/shared--utils'
 import { APP_GLOBAL } from '@e-hit/shared--constants'
 //用户登录验证
@@ -6,7 +6,7 @@ export const UA_VERIFY = (USER_CODE: string, USER_PWD: string, UA_ID: string, pa
   return new Promise((resolve, reject) => {
     //用户密码验证
     const url = APP_GLOBAL.API['BASE']['login']
-    const params = { loginName: USER_CODE, loginPassword: USER_PWD ? tool.EncryptB64(USER_PWD) : null, accId: UA_ID, ...paramObj }
+    const params = { loginName: USER_CODE, loginPassword: USER_PWD ? EncryptB64(USER_PWD) : null, accId: UA_ID, ...paramObj }
     http
       .requestJSON('post', url, params)
       .then((response) => {

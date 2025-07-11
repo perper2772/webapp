@@ -93,7 +93,9 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
         { find: '@', replacement: pathResolve('src') },
         { find: '@public', replacement: pathResolve('public') },
         // { find: '@e-hit/shared--modules', replacement: path.resolve('E:/work/basesys/basedocs/packages/modules') },
-        // { find: '@e-hit/shared--utils', replacement: path.resolve('E:/work/basesys/basedocs/packages/utils') },
+        { find: '@e-hit/shared--utils', replacement: path.resolve('E:/work/basesys/basedocs/packages/utils') },
+        { find: '@e-hit/shared--stores', replacement: path.resolve('E:/work/basesys/basedocs/packages/stores') },
+        { find: '@e-hit/shared--installs', replacement: path.resolve('E:/work/basesys/basedocs/packages/installs') },
         // 解决警告You are running the esm-bundler build of vue-i18n. It is recommended to configure your bundler to explicitly replace feature flag globals with boolean literals to get proper tree-shaking in the final bundle.
         /*{
           find: 'vue-i18n',

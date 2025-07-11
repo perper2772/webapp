@@ -65,6 +65,7 @@ constRouter.forEach((item) => {
 router.beforeEach((to, from, next) => {
   // NProgress.start()
 
+  console.log(`beforeEach->1`)
   // 设置浏览器标题
   formatTilte(to)
 
@@ -73,7 +74,9 @@ router.beforeEach((to, from, next) => {
     resetPinia()
   }
 
+  console.log(`output->resetPinia`)
   const SessionStore = useSessionStore()
+  console.log(`GET_LOCK()->se`, SessionStore.GET_LOCK())
   if (SessionStore.GET_LOCK() && to.name !== 'login') {
     console.log('页面已锁定,无法跳转')
     next(false)

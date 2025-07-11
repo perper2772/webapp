@@ -1,9 +1,5 @@
 lockfileVersion: '6.0'
 
-settings:
-  autoInstallPeers: true
-  excludeLinksFromLockfile: false
-
 importers:
 
   .:
@@ -97,19 +93,19 @@ importers:
         version: 0.0.0-alpha.0
       '@e-hit/shared--directives':
         specifier: 0.0.0-alpha.0
-        version: 0.0.0-alpha.0(vue@3.4.38)
+        version: 0.0.0-alpha.0
       '@e-hit/shared--hooks':
-        specifier: 0.0.0-alpha.2
-        version: 0.0.0-alpha.2
+        specifier: 0.0.0-alpha.0
+        version: 0.0.0-alpha.0
       '@e-hit/shared--i-designer':
         specifier: 0.0.0-alpha.0
         version: link:2.kernel/i-designer
       '@e-hit/shared--installs':
-        specifier: 0.0.0-alpha.2
-        version: 0.0.0-alpha.2
+        specifier: 0.0.0-alpha.0
+        version: 0.0.0-alpha.0
       '@e-hit/shared--modules':
-        specifier: ^0.0.0-alpha.0
-        version: 0.0.0-alpha.0(@types/lodash-es@4.17.12)(codemirror@6.0.1)(lodash@4.17.21)(typescript@5.4.5)(vue@3.4.38)
+        specifier: 0.0.0-alpha.0
+        version: 0.0.0-alpha.0(codemirror@6.0.1)(vue@3.4.38)
       '@e-hit/shared--plugins':
         specifier: 0.0.0-alpha.0
         version: 0.0.0-alpha.0
@@ -117,8 +113,8 @@ importers:
         specifier: 0.0.0-alpha.0
         version: 0.0.0-alpha.0(pinia@2.1.7)
       '@e-hit/shared--utils':
-        specifier: 0.0.0-alpha.18
-        version: 0.0.0-alpha.18(@types/lodash-es@4.17.12)(lodash@4.17.21)(typescript@5.4.5)(vue@3.4.38)
+        specifier: 0.0.0-alpha.0
+        version: 0.0.0-alpha.0(@types/lodash-es@4.17.12)(lodash@4.17.21)(typescript@5.4.5)(vue@3.4.38)
       '@element-plus/icons-vue':
         specifier: ^2.3.1
         version: 2.3.1(vue@3.4.38)
@@ -172,7 +168,7 @@ importers:
         version: 1.2.4
       git-revision-webpack-plugin:
         specifier: ^5.0.0
-        version: 5.0.0(webpack@5.99.9)
+        version: 5.0.0(webpack@5.100.0)
       html2canvas:
         specifier: ^1.4.1
         version: 1.4.1
@@ -241,7 +237,7 @@ importers:
         version: 6.1.1(codemirror@6.0.1)(vue@3.4.38)
       vue-draggable-next:
         specifier: ^2.2.1
-        version: 2.2.1(sortablejs@1.15.0)(vue@3.4.38)
+        version: 2.2.1(sortablejs@1.15.6)(vue@3.4.38)
       vue-draggable-plus:
         specifier: ^0.5.3
         version: 0.5.3(@types/sortablejs@1.15.8)
@@ -264,9 +260,6 @@ importers:
         specifier: ^4.7.15
         version: 4.7.15
     devDependencies:
-      '@types/crypto-js':
-        specifier: ^4.2.2
-        version: 4.2.2
       '@types/eslint':
         specifier: ^8.56.10
         version: 8.56.10
@@ -409,11 +402,8 @@ importers:
 
   2.kernel/i-designer:
     dependencies:
-      ace-builds:
-        specifier: ^1.4.14
-        version: 1.4.14
       vue:
-        specifier: ^3.2.0
+        specifier: ^3.4.38
         version: 3.4.38(typescript@5.4.5)
     devDependencies:
       vuedraggable:
@@ -1095,33 +1085,25 @@ packages:
     dev: false
 
   /@e-hit/shared--constants@0.0.0-alpha.0:
-    resolution: {integrity: sha512-A0E4fXrJjMQwhPnUrQzMV99Elr3uy3i7QPHC8Tb/dXixPqsIOUHOHD//p6QPqyusuT5a9TJtwndvHb6qq1gEwg==}
+    resolution: {integrity: sha512-OpCo0mIfyNEwffz867wKgIh6/wa9KlHaspg2uATih4efULbKk72J/x4V8THU6zkaxp3ixvNkvfH0TXVZSSLZeg==}
     dev: false
 
-  /@e-hit/shared--directives@0.0.0-alpha.0(vue@3.4.38):
-    resolution: {integrity: sha512-HvKtJI7J1DE5oRtQZSJdJQRNfk68IAfNU9BPozHU1HQM6+P1ET+umuevAxI+jle/66ms3Djqyiu1j3aYxiR6cg==}
-    peerDependencies:
-      vue: ^3.2.37
-    dependencies:
-      vue: 3.4.38(typescript@5.4.5)
+  /@e-hit/shared--directives@0.0.0-alpha.0:
+    resolution: {integrity: sha512-Y7HPLXZpLPxJl+FQcKoQDngw0wLab96TIPswsLTjmmevUwErEIefvioNlxlfcOA348wHmf2OkFGZSezhxX/48A==}
     dev: false
 
   /@e-hit/shared--hooks@0.0.0-alpha.0:
-    resolution: {integrity: sha512-/sx6dqO6uFodQeiusCR6bJZUI463TA5qx1V4Hh5U8RM+4o1jev0NkekAJnSBkz7muiLY/sVIcbGIy2mtiW5bcg==}
+    resolution: {integrity: sha512-Bd4bDx7sN5EjrMVWNsxOtnem1i+iA5+pw6D15/FMXEs8wQvxi/Ads73kWhCdCHR3eegIsDgbo+TMfx91cPsSUA==}
     dev: false
 
-  /@e-hit/shared--hooks@0.0.0-alpha.2:
-    resolution: {integrity: sha512-I9LZBFBSGbFWy96ng/TdF6tVCHFASL3npvB7in+p+Bw0318LmxMgvuuiVBN0OVv1ZYPXaKV7u2YZLXPdgYKgCg==}
+  /@e-hit/shared--installs@0.0.0-alpha.0:
+    resolution: {integrity: sha512-mXSXmG+1p5TqqWZGUb+CIFVK3fC6mSDoiOdeqCR55+Zz2IRt8ROKF3iRF+ldw47Z8QaLPq/h9shDn/VAWu5yXw==}
     dev: false
 
-  /@e-hit/shared--installs@0.0.0-alpha.2:
-    resolution: {integrity: sha512-NlplP8+JqzYaXE4KFePQyY6fxBMv5G/M0LiqPw+W68E5KRdrtDi8+QVyR5ohPiG3xr52sosdnRdLiE01C8Kilg==}
-    dev: false
-
-  /@e-hit/shared--modules@0.0.0-alpha.0(@types/lodash-es@4.17.12)(codemirror@6.0.1)(lodash@4.17.21)(typescript@5.4.5)(vue@3.4.38):
-    resolution: {integrity: sha512-RiU8te2PMvV1ZXg+O+MQrjq8ZWEGS/Fcr8xg4wFignV+oJ7mPAi6miqhmWSNkMjFieMn3EQzfCa04LayCNeeeA==}
+  /@e-hit/shared--modules@0.0.0-alpha.0(codemirror@6.0.1)(vue@3.4.38):
+    resolution: {integrity: sha512-+9JZ6uaQICMmtmXrp9bqW5ai1jzP9I5Aw7++gPauuUWPC0dTQRwjpdWmXMfnUPjLrzyKZgP1OWxwjYezv8QSCA==}
     peerDependencies:
-      vue: ^3.2.37
+      vue: ^3.4.38
     dependencies:
       '@codemirror/lang-java': 6.0.1
       '@codemirror/lang-javascript': 6.2.2
@@ -1130,77 +1112,37 @@ packages:
       '@codemirror/lang-yaml': 6.1.2
       '@codemirror/language': 6.10.2
       '@codemirror/theme-one-dark': 6.1.2
-      '@e-hit/shared--hooks': 0.0.0-alpha.0
-      '@e-hit/shared--utils': 0.0.0-alpha.0(@types/lodash-es@4.17.12)(lodash@4.17.21)(typescript@5.4.5)(vue@3.4.38)
       vue: 3.4.38(typescript@5.4.5)
       vue-codemirror: 6.1.1(codemirror@6.0.1)(vue@3.4.38)
     transitivePeerDependencies:
-      - '@types/lodash-es'
       - codemirror
-      - debug
-      - lodash
-      - typescript
     dev: false
 
   /@e-hit/shared--plugins@0.0.0-alpha.0:
-    resolution: {integrity: sha512-KityTk+UnWFk7KfwO8ojhjUmz8mMPPf3/YbP1paXHWLBFZsGN3VMsxymk8jutGZYYlbjvIQ7SSoMNMfAE/smGA==}
+    resolution: {integrity: sha512-uEVhwTkHsSLDrJRe0O8jmoj/yc3p/ZVx6/rn9RF4VzGvGr4WSbgTgkRGi7pTdcBVSdoRxTcz4xrdqoZhDIMByw==}
     dependencies:
       crypto-js: 4.2.0
     dev: false
 
   /@e-hit/shared--stores@0.0.0-alpha.0(pinia@2.1.7):
-    resolution: {integrity: sha512-O7oremuOZ79C40arfUp3NJ7xcxFbNyk8hBKTSRW9SYL7a5pBL6bcDmEn5Oyb3o1yjVkuA3gRF2cRC04SKm0IEA==}
+    resolution: {integrity: sha512-ahv9W+bk/m97e1/TRFPWgDTzvDDWfQI0L1nEjL00S0WX23NzUyn/VzsCxwlgSH/IC2sm8zBneDXPqmBPO1wSJQ==}
     peerDependencies:
       pinia: ^3.0.3
     dependencies:
       pinia: 2.1.7(typescript@5.4.5)(vue@3.4.38)
     dev: false
 
-  /@e-hit/shared--stores@0.0.0-alpha.0(pinia@3.0.3):
-    resolution: {integrity: sha512-O7oremuOZ79C40arfUp3NJ7xcxFbNyk8hBKTSRW9SYL7a5pBL6bcDmEn5Oyb3o1yjVkuA3gRF2cRC04SKm0IEA==}
-    peerDependencies:
-      pinia: ^3.0.3
-    dependencies:
-      pinia: 3.0.3(typescript@5.4.5)(vue@3.4.38)
-    dev: false
-
   /@e-hit/shared--utils@0.0.0-alpha.0(@types/lodash-es@4.17.12)(lodash@4.17.21)(typescript@5.4.5)(vue@3.4.38):
-    resolution: {integrity: sha512-v26S+Nd+JvQdp6Obao8zlhUEK1dM4jye2r/LHFeENlfmoLmPOShmQ9lMpai5lQD4YDoZMkJ5VGck7gmdEUf7aA==}
+    resolution: {integrity: sha512-/+dhvuafJTIKWMTBTb2zHDXnRrWdBBh6VSRaMF3ixJ00EGPrnPsWvUHtURrFOMjLJxN6qnwQO1E4h0wEbIS3yw==}
     peerDependencies:
-      vue: ^3.2.37
+      vue: ^3.4.38
     dependencies:
-      '@e-hit/shared--stores': 0.0.0-alpha.0(pinia@3.0.3)
       '@vueuse/core': 13.5.0(vue@3.4.38)
       axios: 1.10.0
       bignumber.js: 9.3.0
-      crypto-js: 4.2.0
       lodash-es: 4.17.21
       lodash-unified: 1.0.3(@types/lodash-es@4.17.12)(lodash-es@4.17.21)(lodash@4.17.21)
       pinia: 3.0.3(typescript@5.4.5)(vue@3.4.38)
-      qs: 6.14.0
-      ts-md5: 2.0.1
-      vue: 3.4.38(typescript@5.4.5)
-    transitivePeerDependencies:
-      - '@types/lodash-es'
-      - debug
-      - lodash
-      - typescript
-    dev: false
-
-  /@e-hit/shared--utils@0.0.0-alpha.18(@types/lodash-es@4.17.12)(lodash@4.17.21)(typescript@5.4.5)(vue@3.4.38):
-    resolution: {integrity: sha512-bEW3lGgKgvYBozNYMrNLCrZpNCqkk15tKIXm4gQKmJw0XybrWWEw1FS07cSXtwhD9xaKsIp0kCxlxC5+Licrcg==}
-    peerDependencies:
-      vue: ^3.2.37
-    dependencies:
-      '@e-hit/shared--stores': 0.0.0-alpha.0(pinia@3.0.3)
-      '@vueuse/core': 13.5.0(vue@3.4.38)
-      axios: 1.10.0
-      bignumber.js: 9.3.0
-      crypto-js: 4.2.0
-      lodash-es: 4.17.21
-      lodash-unified: 1.0.3(@types/lodash-es@4.17.12)(lodash-es@4.17.21)(lodash@4.17.21)
-      pinia: 3.0.3(typescript@5.4.5)(vue@3.4.38)
-      qs: 6.14.0
       ts-md5: 2.0.1
       vue: 3.4.38(typescript@5.4.5)
     transitivePeerDependencies:
@@ -2252,10 +2194,6 @@ packages:
     engines: {node: '>=10.13.0'}
     dev: true
 
-  /@types/crypto-js@4.2.2:
-    resolution: {integrity: sha512-sDOLlVbHhXpAUAL0YHDUUwDZf3iN4Bwi4W6a0W0b+QcAezUbRtH4FVb+9J4h+XFPW7l/gQ9F8qC7P+Ec4k8QVQ==}
-    dev: true
-
   /@types/eslint-scope@3.7.7:
     resolution: {integrity: sha512-MzMFlSLBqNF2gcHWO0G1vP/YQyfvrxZ0bF+u7mzUdZ1/xK4A4sru+nraZz5i3iEIk1l1uyicaDVTB4QbbEkAYg==}
     dependencies:
@@ -2314,7 +2252,6 @@ packages:
 
   /@types/raf@3.4.3:
     resolution: {integrity: sha512-c4YAvMedbPZ5tEyxzQdMoOhhJ4RD3rngZIdwC2/qDN3d7JpEhB6fiBRKVY1lg5B7Wk+uPBjn5f39j1/2MY1oOw==}
-    requiresBuild: true
     dev: true
     optional: true
 
@@ -3011,8 +2948,13 @@ packages:
     resolution: {integrity: sha512-NuHqBY1PB/D8xU6s/thBgOAiAP7HOYDQ32+BFZILJ8ivkUkAHQnWfn6WhL79Owj1qmUnoN/YPhktdIoucipkAQ==}
     dev: false
 
-  /ace-builds@1.4.14:
-    resolution: {integrity: sha512-NBOQlm9+7RBqRqZwimpgquaLeTJFayqb9UEPtTkpC3TkkwDnlsT/TwsCC0svjt9kEZ6G9mH5AEOHSz6Q/HrzQQ==}
+  /acorn-import-phases@1.0.3(acorn@8.15.0):
+    resolution: {integrity: sha512-jtKLnfoOzm28PazuQ4dVBcE9Jeo6ha1GAJvq3N0LlNOszmTfx+wSycBehn+FN0RnyeR77IBxN/qVYMw0Rlj0Xw==}
+    engines: {node: '>=10.13.0'}
+    peerDependencies:
+      acorn: ^8.14.0
+    dependencies:
+      acorn: 8.15.0
     dev: false
 
   /acorn-jsx@5.3.2(acorn@8.15.0):
@@ -3134,7 +3076,7 @@ packages:
       '@rc-component/trigger': 2.2.7(react-dom@18.3.1)(react@18.3.1)
       classnames: 2.5.1
       copy-to-clipboard: 3.3.3
-      dayjs: 1.11.13
+      dayjs: 1.11.11
       rc-cascader: 3.34.0(react-dom@18.3.1)(react@18.3.1)
       rc-checkbox: 3.5.0(react-dom@18.3.1)(react@18.3.1)
       rc-collapse: 3.9.0(react-dom@18.3.1)(react@18.3.1)
@@ -3150,7 +3092,7 @@ packages:
       rc-motion: 2.9.5(react-dom@18.3.1)(react@18.3.1)
       rc-notification: 5.6.4(react-dom@18.3.1)(react@18.3.1)
       rc-pagination: 5.1.0(react-dom@18.3.1)(react@18.3.1)
-      rc-picker: 4.11.3(date-fns@2.30.0)(dayjs@1.11.13)(moment@2.30.1)(react-dom@18.3.1)(react@18.3.1)
+      rc-picker: 4.11.3(date-fns@2.30.0)(dayjs@1.11.11)(moment@2.30.1)(react-dom@18.3.1)(react@18.3.1)
       rc-progress: 4.0.0(react-dom@18.3.1)(react@18.3.1)
       rc-rate: 2.13.1(react-dom@18.3.1)(react@18.3.1)
       rc-resize-observer: 1.4.3(react-dom@18.3.1)(react@18.3.1)
@@ -3597,7 +3539,7 @@ packages:
     hasBin: true
     dependencies:
       caniuse-lite: 1.0.30001727
-      electron-to-chromium: 1.5.180
+      electron-to-chromium: 1.5.182
       node-releases: 2.0.19
       update-browserslist-db: 1.1.3(browserslist@4.25.1)
 
@@ -4302,8 +4244,8 @@ packages:
       jake: 10.9.2
     dev: true
 
-  /electron-to-chromium@1.5.180:
-    resolution: {integrity: sha512-ED+GEyEh3kYMwt2faNmgMB0b8O5qtATGgR4RmRsIp4T6p7B8vdMbIedYndnvZfsaXvSzegtpfqRMDNCjjiSduA==}
+  /electron-to-chromium@1.5.182:
+    resolution: {integrity: sha512-Lv65Btwv9W4J9pyODI6EWpdnhfvrve/us5h1WspW8B2Fb0366REPtY3hX7ounk1CkV/TBjWCEvCBBbYbmV0qCA==}
 
   /element-plus@2.9.0(vue@3.4.38):
     resolution: {integrity: sha512-ccOFXKsauo2dtokAr4OX7gZsb7TuAoVxA2zGRZo5o2yyDDBLBaZxOoFQPoxITSLcHbBfQuNDGK5Iag5hnyKkZA==}
@@ -5123,13 +5065,13 @@ packages:
     engines: {node: '>=0.10.0'}
     dev: true
 
-  /git-revision-webpack-plugin@5.0.0(webpack@5.99.9):
+  /git-revision-webpack-plugin@5.0.0(webpack@5.100.0):
     resolution: {integrity: sha512-RptQN/4UKcEPkCBmRy8kLPo5i8MnF8+XfAgFYN9gbwmKLTLx4YHsQw726H+C5+sIGDixDkmGL3IxPA2gKo+u4w==}
     engines: {node: '>=10'}
     peerDependencies:
       webpack: ^5.0.0
     dependencies:
-      webpack: 5.99.9
+      webpack: 5.100.0
     dev: false
 
   /glob-parent@5.1.2:
@@ -6630,7 +6572,6 @@ packages:
 
   /performance-now@2.1.0:
     resolution: {integrity: sha512-7EAHlyLHI56VEIdK57uwHdHKIaAGbnXPiw0yWbarQZOKaKpvUIgW0jWRVLiatnM+XXlSwsanIBH/hzGMJulMow==}
-    requiresBuild: true
     dev: true
     optional: true
 
@@ -6854,13 +6795,6 @@ packages:
       side-channel: 1.1.0
     dev: false
 
-  /qs@6.14.0:
-    resolution: {integrity: sha512-YWWTjgABSKcvs/nWBi9PycY/JiPJqOD4JA6o9Sej2AtvSGarXxKC3OQSk4pAarbdQlKAh5D4FCQkJNkW+GAn3w==}
-    engines: {node: '>=0.6'}
-    dependencies:
-      side-channel: 1.1.0
-    dev: false
-
   /query-string@4.3.4:
     resolution: {integrity: sha512-O2XLNDBIg1DnTOa+2XrIwSiXEV8h2KImXUnjhhn2+UsvZ+Es2uyd5CCRTNQlDGbzUQOW3aYCBx9rVA6dzsiY7Q==}
     engines: {node: '>=0.10.0'}
@@ -6875,7 +6809,6 @@ packages:
 
   /raf@3.4.1:
     resolution: {integrity: sha512-Sq4CW4QhwOHE8ucn6J34MqtZCeWFP2aQSmrlroYgqAV1PjStIhJXxYuTgUIfkEk7zTLjmIjLmU5q+fbD1NnOJA==}
-    requiresBuild: true
     dependencies:
       performance-now: 2.1.0
     dev: true
@@ -7148,7 +7081,7 @@ packages:
       react-dom: 18.3.1(react@18.3.1)
     dev: false
 
-  /rc-picker@4.11.3(date-fns@2.30.0)(dayjs@1.11.13)(moment@2.30.1)(react-dom@18.3.1)(react@18.3.1):
+  /rc-picker@4.11.3(date-fns@2.30.0)(dayjs@1.11.11)(moment@2.30.1)(react-dom@18.3.1)(react@18.3.1):
     resolution: {integrity: sha512-MJ5teb7FlNE0NFHTncxXQ62Y5lytq6sh5nUw0iH8OkHL/TjARSEvSHpr940pWgjGANpjCwyMdvsEV55l5tYNSg==}
     engines: {node: '>=8.x'}
     peerDependencies:
@@ -7172,7 +7105,7 @@ packages:
       '@rc-component/trigger': 2.2.7(react-dom@18.3.1)(react@18.3.1)
       classnames: 2.5.1
       date-fns: 2.30.0
-      dayjs: 1.11.13
+      dayjs: 1.11.11
       moment: 2.30.1
       rc-overflow: 1.4.1(react-dom@18.3.1)(react@18.3.1)
       rc-resize-observer: 1.4.3(react-dom@18.3.1)(react@18.3.1)
@@ -7569,7 +7502,6 @@ packages:
 
   /regenerator-runtime@0.13.11:
     resolution: {integrity: sha512-kY1AZVr2Ra+t+piVaJ4gxaFaReZVH40AKNo7UCX6W+dEwBo/2oZJzqfuN1qLq1oL45o56cPaTXELwrTh8Fpggg==}
-    requiresBuild: true
     dev: true
     optional: true
 
@@ -7668,7 +7600,6 @@ packages:
   /rgbcolor@1.0.1:
     resolution: {integrity: sha512-9aZLIrhRaD97sgVhtJOW6ckOEh6/GnvQtdVNfdZ6s67+3/XwLS9lBcQYzEEhYVeUowN7pRzMLsyGhK2i/xvWbw==}
     engines: {node: '>= 0.8.15'}
-    requiresBuild: true
     dev: true
     optional: true
 
@@ -7990,8 +7921,8 @@ packages:
   /sortablejs@1.14.0:
     resolution: {integrity: sha512-pBXvQCs5/33fdN1/39pPL0NZF20LeRbLQ5jtnheIPN9JQAaufGjKdWduZn4U7wCtVuzKhmRkI0DFYHYRbB2H1w==}
 
-  /sortablejs@1.15.0:
-    resolution: {integrity: sha512-bv9qgVMjUMf89wAvM6AxVvS/4MX3sPeN0+agqShejLU5z5GX4C75ow1O2e5k4L6XItUyAK3gH6AxSbXrOM5e8w==}
+  /sortablejs@1.15.6:
+    resolution: {integrity: sha512-aNfiuwMEpfBM/CN6LY0ibyhxPfPbyFeBTYJKCvzkJ2GkUpazIt3H+QIPAMHwqQ7tMKaHz1Qj+rJJCqljnf4p3A==}
     dev: false
 
   /source-map-js@1.2.1:
@@ -8077,7 +8008,6 @@ packages:
   /stackblur-canvas@2.7.0:
     resolution: {integrity: sha512-yf7OENo23AGJhBriGx0QivY5JP6Y1HbrrDI6WLt6C5auYZXlQrheoY8hD4ibekFKz1HOfE48Ww8kMWMnJD/zcQ==}
     engines: {node: '>=0.1.14'}
-    requiresBuild: true
     dev: true
     optional: true
 
@@ -8296,7 +8226,6 @@ packages:
   /svg-pathdata@6.0.3:
     resolution: {integrity: sha512-qsjeeq5YjBZ5eMdFuUa4ZosMLxgr5RZ+F+Y1OrDhuOCEInRMA3x74XdBtggJcj9kOeInz0WE+LgCPDkZFlBYJw==}
     engines: {node: '>=12.0.0'}
-    requiresBuild: true
     dev: true
     optional: true
 
@@ -8327,7 +8256,7 @@ packages:
     engines: {node: '>=6'}
     dev: false
 
-  /terser-webpack-plugin@5.3.14(webpack@5.99.9):
+  /terser-webpack-plugin@5.3.14(webpack@5.100.0):
     resolution: {integrity: sha512-vkZjpUjb6OMS7dhV+tILUW6BhpDR7P2L/aQSAv+Uwk+m8KATX9EccViHTJR2qDtACKPIYndLGCyl3FMo+r2LMw==}
     engines: {node: '>= 10.13.0'}
     peerDependencies:
@@ -8348,7 +8277,7 @@ packages:
       schema-utils: 4.3.2
       serialize-javascript: 6.0.2
       terser: 5.43.1
-      webpack: 5.99.9
+      webpack: 5.100.0
     dev: false
 
   /terser@4.8.1:
@@ -8815,13 +8744,13 @@ packages:
       vue: 3.4.38(typescript@5.4.5)
     dev: false
 
-  /vue-draggable-next@2.2.1(sortablejs@1.15.0)(vue@3.4.38):
+  /vue-draggable-next@2.2.1(sortablejs@1.15.6)(vue@3.4.38):
     resolution: {integrity: sha512-EAMS1IRHF0kZO0o5PMOinsQsXIqsrKT1hKmbICxG3UEtn7zLFkLxlAtajcCcUTisNvQ6TtCB5COjD9a1raNADw==}
     peerDependencies:
       sortablejs: ^1.14.0
       vue: ^3.2.2
     dependencies:
-      sortablejs: 1.15.0
+      sortablejs: 1.15.6
       vue: 3.4.38(typescript@5.4.5)
     dev: false
 
@@ -8962,8 +8891,8 @@ packages:
       vue: 3.4.38(typescript@5.4.5)
     dev: false
 
-  /vxe-pc-ui@4.7.1(vue@3.4.38):
-    resolution: {integrity: sha512-qoLyuF/fyPlg+/1M5IP9W4t8mXA+EjMAikfXVJb6wa+Km2q8HWLBgoVu4QepO23oiTdLUQnHaE88w6lj0rUOlg==}
+  /vxe-pc-ui@4.7.5(vue@3.4.38):
+    resolution: {integrity: sha512-OwxCow82IUfeyllUuVNRPWsm12pwIkxJIPvBKHO2ET7lFlaHXc5SkEBpeeUkw9SYDLsiKyIifJG/Eit30kaotQ==}
     dependencies:
       '@vxe-ui/core': 4.2.2(vue@3.4.38)
     transitivePeerDependencies:
@@ -8973,7 +8902,7 @@ packages:
   /vxe-table@4.13.6(vue@3.4.38):
     resolution: {integrity: sha512-gPTXJET+X1NOZY9PAviuMMdBoj4Fx6TQEwurPrWAd7sEKYUZuEdI8Y8eOBI2fbp2rpN1K+PgTCxsPPxLaljfoQ==}
     dependencies:
-      vxe-pc-ui: 4.7.1(vue@3.4.38)
+      vxe-pc-ui: 4.7.5(vue@3.4.38)
     transitivePeerDependencies:
       - vue
     dev: false
@@ -9007,8 +8936,8 @@ packages:
     resolution: {integrity: sha512-66/V2i5hQanC51vBQKPH4aI8NMAcBW59FVBs+rC7eGHupMyfn34q7rZIE+ETlJ+XTevqfUhVVBgSUNSW2flEUQ==}
     dev: true
 
-  /webpack@5.99.9:
-    resolution: {integrity: sha512-brOPwM3JnmOa+7kd3NsmOUOwbDAj8FT9xDsG3IW0MgbN9yZV7Oi/s/+MNQ/EcSMqw7qfoRyXPoeEWT8zLVdVGg==}
+  /webpack@5.100.0:
+    resolution: {integrity: sha512-H8yBSBTk+BqxrINJnnRzaxU94SVP2bjd7WmA+PfCphoIdDpeQMJ77pq9/4I7xjLq38cB1bNKfzYPZu8pB3zKtg==}
     engines: {node: '>=10.13.0'}
     hasBin: true
     peerDependencies:
@@ -9024,6 +8953,7 @@ packages:
       '@webassemblyjs/wasm-edit': 1.14.1
       '@webassemblyjs/wasm-parser': 1.14.1
       acorn: 8.15.0
+      acorn-import-phases: 1.0.3(acorn@8.15.0)
       browserslist: 4.25.1
       chrome-trace-event: 1.0.4
       enhanced-resolve: 5.18.2
@@ -9038,7 +8968,7 @@ packages:
       neo-async: 2.6.2
       schema-utils: 4.3.2
       tapable: 2.2.2
-      terser-webpack-plugin: 5.3.14(webpack@5.99.9)
+      terser-webpack-plugin: 5.3.14(webpack@5.100.0)
       watchpack: 2.4.4
       webpack-sources: 3.3.3
     transitivePeerDependencies:
