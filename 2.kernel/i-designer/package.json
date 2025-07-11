@@ -37,14 +37,12 @@
       "require": "./dist/v-form-designer.cjs.js"
     }
   },
-  "dependencies": {
-    "ace-builds": "^1.4.14"
-  },
+  "dependencies": {},
   "devDependencies": {
     "vuedraggable": "^4.1.0"
   },
   "peerDependencies": {
-    "vue": "^3.2.0"
+    "vue": "^3.4.38"
   },
   "engines": {
     "node": ">=18"
