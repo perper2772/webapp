@@ -10,7 +10,7 @@
 import { IEditorConfig, IEditorOption, IMouseDowanStartData, ICursorRecordData } from '../interface/IEditor'
 import { IElement, IElementList, ICursorElement } from '../interface/IElementList'
 import { IDrawOption } from '../interface/IDraw'
-
+import { Md5 } from 'ts-md5'
 import { Size } from './frame/Size'
 import { ComputeElment } from './frame/ComputeElment'
 import { ComputeRowList } from './frame/ComputeRowList'
@@ -246,6 +246,11 @@ export default class Editor {
   // canvas画布事件
   public getCanvasEvent() {
     return this.canvasEvent
+  }
+  // 获取编辑器的绘制数据的MD5加密值
+  public getJsonEncryption() {
+    const saveData = new ConvertToCanvasData(this).saveData()
+    return Md5.hashStr(JSON.stringify(saveData.tmplData))
   }
   //绘制坐标更新
   public getDrawCoordX(drawCoordX: number, clientHeight: number) {
