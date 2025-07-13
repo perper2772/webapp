@@ -3,7 +3,7 @@ import path from 'path'
 import { defineConfig, loadEnv, UserConfigExport, ConfigEnv } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
-import { createVersion } from './builds/version'
+// import { createVersion } from './builds/version'
 import myVitePlugin from './plugin'
 //import AutoImport from 'unplugin-auto-import/vite'
 //import Components from 'unplugin-vue-components/vite'
@@ -19,7 +19,7 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
   const isEnvProduction = mode === 'production'
 
   // 只有生产环境创建 版本号
-  if (isEnvProduction) createVersion()
+  // if (isEnvProduction) createVersion()
 
   //开发环境代理地址
   const PROXY_URL = isEnvProduction ? '/' : env.VITE_BASE_URL
@@ -93,9 +93,11 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
         { find: '@', replacement: pathResolve('src') },
         { find: '@public', replacement: pathResolve('public') },
         // { find: '@e-hit/shared--modules', replacement: path.resolve('E:/work/basesys/basedocs/packages/modules') },
-        { find: '@e-hit/shared--utils', replacement: path.resolve('E:/work/basesys/basedocs/packages/utils') },
-        { find: '@e-hit/shared--stores', replacement: path.resolve('E:/work/basesys/basedocs/packages/stores') },
-        { find: '@e-hit/shared--installs', replacement: path.resolve('E:/work/basesys/basedocs/packages/installs') },
+        // { find: '@e-hit/shared--utils', replacement: path.resolve('E:/work/basesys/basedocs/packages/utils') },
+
+        // { find: '@e-hit/shared--modules', replacement: path.resolve('E:/work/Kezhuo/front/wos-e-hit/packages/modules') },
+        { find: '@e-hit/shared--utils', replacement: path.resolve('E:/work/Kezhuo/front/wos-e-hit/packages/utils') },
+        // { find: '@e-hit/shared--stores', replacement: path.resolve('E:/work/Kezhuo/front/wos-e-hit/packages/stores') },
         // 解决警告You are running the esm-bundler build of vue-i18n. It is recommended to configure your bundler to explicitly replace feature flag globals with boolean literals to get proper tree-shaking in the final bundle.
         /*{
           find: 'vue-i18n',
@@ -107,7 +109,7 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
     // 引入第三方的配置
     optimizeDeps: {
       include: [],
-      exclude: ['@e-hit/shared--modules', '@e-hit/shared--utils'],
+      exclude: [],
     },
     build: {
       target: 'esnext',

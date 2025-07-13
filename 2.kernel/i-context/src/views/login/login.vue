@@ -286,7 +286,6 @@
   }
 
   const login = debounce(() => {
-    router.push({ name: 'index' })
     if (!state.form.USER_CODE) {
       _this.$util.message('请输入账号', 'error')
       return
@@ -308,18 +307,38 @@
       if (state.cookieUser == true) {
         setCookie('User.UserCode', state.form.USER_CODE, 7)
       }
-      console.log(`output->TOKEN`, 1111111)
-      // const logs = {
-      //   LOGON: state.LOGON,
-      //   TOKEN: state.TOKEN,
-      // }
-      SET_TOKEN(state.TOKEN)
-      // window.sessionStorage.setItem('SessionStore', JSON.stringify(logs))
-      // window.sessionStorage.setItem('Authorization', JSON.stringify(state.TOKEN))
-      SET_LOGON(state.LOGON)
+
+      const logins = {
+        LOGON: state.LOGON,
+        TOKEN: state.TOKEN,
+      }
+      window.sessionStorage.setItem('SessionStore', JSON.stringify(logins))
+      window.sessionStorage.setItem('Authorization', JSON.stringify(state.TOKEN))
+      // SET_TOKEN(state.TOKEN)
+      // SET_LOGON(state.LOGON)
       router.push({ name: 'index' })
     }
   }, 500)
+
+  const filterUA = function () {
+    //如果没有验证用户,尝试查询一次
+    state.loading = true
+    if (!state.TOKEN) {
+      verify().then(() => {
+        state.UA_Ary = JSON.parse(JSON.stringify(state.ACCESS))
+        state.loading = false
+      })
+    } else {
+      let treeArr = JSON.parse(JSON.stringify(state.ACCESS))
+      state.UA_Ary = _this.$tool.filterTree({ value: state.filterText, data: treeArr, prop: 'deptName', filter: true })
+      state.loading = false
+    }
+  }
+
+  const rowDblclick = function (row) {
+    state.LOGON = UA_FORMAT(state.USER, row)
+    state.filterText = row['deptName']
+  }
 
   const resize = function () {
     state.wh = window.innerHeight + 'px'
