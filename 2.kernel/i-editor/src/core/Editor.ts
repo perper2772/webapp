@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-06-27 17:16:55
+ * @LastEditTime: 2025-07-14 15:32:45
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -38,6 +38,8 @@ import { EditorZone } from '../dataset/enum/Editor'
 
 export default class Editor {
   private initialData: any
+  private initialSaveData: any
+  private failToSaveTempIds: string[] | number[]
   private container: HTMLElement
   private editorZone: string
   private editorOption: IEditorOption
@@ -92,6 +94,8 @@ export default class Editor {
      * 注意：在注册属性和事件的时候，一定要注意使用的先后顺序！！！
      * */
     this.initialData = initialData // 初始数据
+    this.initialSaveData = {} // 初始化完成之后先获取一份保存的数据(用来和用户保存或者切换病历来判断文书有没有变化)
+    this.failToSaveTempIds = [] // 初始化完成之后先获取一份保存的数据(用来和用户保存或者切换病历来判断文书有没有变化)
     this.container = container // 加载canvas画布的容器
     this.editorZone = EditorZone.BODY // 当前可操作编辑的区域
     this.editorOption = data.editorOption! // canvas编辑器的配置项
@@ -149,6 +153,14 @@ export default class Editor {
   // 初始数据
   public getInitialData(): any {
     return this.initialData
+  }
+  // 获取初始化完成的时候保存一份文书数据（用来比较后面文书有没有变化过）
+  public getInitialSaveData(): any {
+    return this.initialSaveData
+  }
+  // 获取保存失败的文书id数组
+  public getFailToSaveTempIds(): any {
+    return this.failToSaveTempIds
   }
   // 编辑器canvas容器节点
   public getContainer(): HTMLElement {
@@ -379,8 +391,17 @@ export default class Editor {
    * */
   // 编辑器的绘制数据
   public setElementList(val: IElementList) {
-    return (this.elementList = val)
-  } // 设置页码
+    this.elementList = val
+  }
+  // 初始化完成后获取一份数据保存起来
+  public setInitialSaveData(val: any) {
+    this.initialSaveData = val
+  }
+  // 记录保存时报的文书（文书id）
+  public setFailToSaveTempIds(val: string[]) {
+    this.failToSaveTempIds = val
+  }
+  // 设置页码
   public setPageNo(val: number) {
     this.pageNo = val
   }
@@ -689,6 +710,14 @@ export default class Editor {
     if (isSetCursor) {
       console.log('定位光标', evtType, this.getCursorRecordData())
       this.getCursor().getCursorPosition({ evtType })
+    }
+
+    // 初始化渲染完成后获取一份保存好的数据
+    if (isInit) {
+      setTimeout(() => {
+        const saveData: any = new ConvertToCanvasData(this).saveData()
+        this.setInitialSaveData(JSON.parse(JSON.stringify(saveData.tmplData)))
+      })
     }
   }
 }

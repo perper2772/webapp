@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-07-09 17:22:25
+ * @LastEditTime: 2025-07-14 15:33:17
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -14,6 +14,7 @@ import { generateRandomString } from '../../utils/generateMixed'
 import { excludeAttrFn } from '../../utils/index'
 import { CONTROL_SYMBOL, CONTROL_TYPE, WRAP } from '../../dataset/constant/Common'
 import { ElementType } from '../../dataset/enum/ElementType'
+import { Md5 } from 'ts-md5'
 
 export class ConvertToCanvasData {
   private editor: Editor
@@ -406,6 +407,7 @@ export class ConvertToCanvasData {
     let elementList: IElementList = this.editor.getElementList(),
       cloneElementList: IElementList = JSON.parse(JSON.stringify(elementList)),
       initialData: any = this.editor.getInitialData(),
+      initialSaveData: any = this.editor.getInitialSaveData(),
       isMultTmpl = typeof initialData === 'object' && Array.isArray(initialData)
 
     //处理节点元素
@@ -453,6 +455,7 @@ export class ConvertToCanvasData {
         let dataJson: any = this.handleIrregularTableJson(item.newJson, item.json)
         item.json = JSON.parse(JSON.stringify(dataJson))
         delete item.newJson
+        delete item.isChange
       }
     } else {
       if (!!initialData.elementList || !!Object.keys(initialData.elementList).length) {
@@ -467,6 +470,7 @@ export class ConvertToCanvasData {
         let dataJson: any = this.handleIrregularTableJson(initialData.newJson, initialData.json)
         initialData.json = JSON.parse(JSON.stringify(dataJson))
         delete initialData.newJson
+        delete initialData.isChange
       }
     }
 
@@ -479,7 +483,65 @@ export class ConvertToCanvasData {
     //   initialData.editorOption.scale = 1
     // }
 
-    console.log('保存的数据', initialData)
+    // 保存的时候， 文书没有更新不需要保存
+    // 更新后保存成功之后，再次保存不需要保存
+    // 保存的时候接口错误， 再点击保存可以保存
+
+    // 与初始化渲染完成保存的initialSaveData进行对比， 看看文书有没有发生变化
+    // isChange为true，则表示需要保存， isChange为fasle表示不需要保存
+    if (!!initialSaveData && Object.keys(initialSaveData).length > 0) {
+      // 查看有没有保存失败的文书
+      let failToSaveTempIds: string[] | null = this.editor.getFailToSaveTempIds()
+      console.log(222222222, failToSaveTempIds)
+
+      // 判断是单文书还是多文书
+      if (Array.isArray(initialData)) {
+        // 多文书
+
+        // 查找保存失败的文书
+        if (!!failToSaveTempIds && !!failToSaveTempIds?.length) {
+          for (let item of initialData) item.isChange = failToSaveTempIds.includes(item?.extraJson?.medicalRecordId)
+        } else {
+          let isChange: boolean = Md5.hashStr(JSON.stringify(initialSaveData)) === Md5.hashStr(JSON.stringify(initialData))
+          // 如果都是一样的， 则多文书的每一份文书都不要保存
+          if (isChange) {
+            for (let item of initialData) item.isChange = false
+          } else {
+            // 如果不一样，则找出变化的文书，然后进行保存
+            for (let tn: number = 0; tn < initialData.length; tn++) {
+              let item: any = initialData[tn],
+                initItem: any = initialSaveData[tn],
+                isItemChange: boolean = Md5.hashStr(JSON.stringify(item)) === Md5.hashStr(JSON.stringify(initItem))
+              item.isChange = !isItemChange
+            }
+          }
+        }
+      } else {
+        // 单文书
+
+        // 查找保存失败的文书
+        if (!!failToSaveTempIds && !!failToSaveTempIds?.length) {
+          initialData.isChange = initialData?.extraJson?.medicalRecordId == failToSaveTempIds[0]
+        } else {
+          let isChange: boolean = Md5.hashStr(JSON.stringify(initialSaveData)) === Md5.hashStr(JSON.stringify(initialData))
+          initialData.isChange = !isChange
+        }
+      }
+
+      // 处理对比完需不需要更新的文书之后： 1、需要清掉之前保存失败的文id数组； 2、缓存一份，下次保存进来进行对比的数据
+      let cloneInitialData: any = JSON.parse(JSON.stringify(initialData))
+      if (Array.isArray(cloneInitialData)) {
+        for (let item of cloneInitialData) delete item.isChange
+      } else {
+        delete cloneInitialData.isChange
+      }
+      this.editor.setInitialSaveData(cloneInitialData)
+      this.editor.setFailToSaveTempIds([])
+    }
+
+    console.log('原数据', initialSaveData)
+    console.log('新的数据（保存的数据）', initialData)
+
     return initialData
   }
 
