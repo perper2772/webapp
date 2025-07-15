@@ -4,12 +4,12 @@ enum PlatformType {
 }
 
 export enum CodeType {
-  Vue = 'vue',
+  Vuee = 'vue',
   Html = 'html',
 }
 
 export default function (widgetForm: any, codeType: CodeType, platformType?: Element) {
-  if (codeType === CodeType.Vue) {
+  if (codeType === CodeType.Vuee) {
     return `<template>
   ${`<el-generate-form ref="generateFormRef" :data="widgetForm">
   </el-generate-form>
@@ -62,7 +62,7 @@ export default defineComponent({
     <script src="https://unpkg.com/vue-form-create/dist/formCreate.umd.min.js"></script>
     <script src="https://unpkg.com/ace-builds/src-noconflict/ace.js"></script>
     ${'<script src="https://unpkg.com/element-plus/lib/index.full.js"></script>'}
-    <script>
+    <script type="module">
       const { createApp, reactive, toRefs } = Vue
 
       createApp({

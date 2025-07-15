@@ -63,7 +63,7 @@ export const formationRoute = (item: any, query = {}) => {
       query: isResolveQuery,
       ...query,
     },
-    component: () => import('../views/display/view-resolver.vue'),
+    // component: () => import('../views/display/view-resolver.vue'),
   }
 
   return route

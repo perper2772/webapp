@@ -1,11 +1,12 @@
 import { withInstall } from '@e-hit/shared--utils'
-import type { Plugin } from 'vue'
 import { Print } from './utils/print'
 
-import designForm from './design/designForm.vue'
-import generateForm from './design/generateForm.vue'
-import displayForm from './components/displayForm.vue'
-
+import designForms from './design/designForm.vue'
+import generateForms from './design/generateForm.vue'
+import displayForms from './components/displayForm.vue'
+export const designForm = withInstall(designForms)
+export const generateForm = withInstall(generateForms)
+export const displayForm = withInstall(displayForms)
 // import designForm1 from './design/designForm.vue'
 // import generateForm1 from './design/generateForm.vue'
 // import displayForm1 from './components/displayForm.vue'
@@ -16,7 +17,7 @@ import displayForm from './components/displayForm.vue'
 // export * from  './design/designForm.vue'
 // export * from './design/generateForm.vue'
 // export * from './components/displayForm.vue'
-export { designForm, generateForm, displayForm, Print }
+export { Print }
 // export default [
 //   designForm,
 //   generateForm,

@@ -119,7 +119,7 @@
 </template>
 
 <script lang="ts">
-  import { defineComponent, reactive, PropType, toRefs, computed, watchEffect, provide, onMounted, getCurrentInstance } from 'vue'
+  import { defineComponent, reactive, PropType, toRefs, computed, watchEffect, provide, getCurrentInstance } from 'vue'
   import { ElMessage } from 'element-plus'
   import { defaultsDeep } from 'lodash'
   import CodeEditor from '../components/CodeEditor.vue'
@@ -225,7 +225,7 @@
         generateJsonTemplate: JSON.stringify(widgetForm, null, 2),
         dataJsonTemplate: '',
         dataCodeTemplate: '',
-        codeLanguage: CodeType.Vue,
+        codeLanguage: CodeType.Vuee,
         jsonEg: JSON.stringify(widgetForm, null, 2),
         form: {},
         activeBar: 'components',
@@ -265,13 +265,13 @@
         (state.generateJsonTemplate = JSON.stringify(state.widgetForm, null, 2)) && (state.generateJsonVisible = true)
 
       const handleGenerateCode = () => {
-        state.codeLanguage = CodeType.Vue
+        state.codeLanguage = CodeType.Vuee
         state.dataCodeVisible = true
       }
 
       watchEffect(() => {
         if (state.dataCodeVisible) {
-          state.dataCodeTemplate = generateCode(state.widgetForm, CodeType.Vue)!
+          state.dataCodeTemplate = generateCode(state.widgetForm, CodeType.Vuee)!
         }
       })
 

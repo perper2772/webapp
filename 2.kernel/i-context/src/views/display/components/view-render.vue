@@ -9,13 +9,13 @@
         <span>{{ state.data.label }}</span>
       </div>
       <div class="cover-all">
-        <displayForm
+        <!-- <displayForm
           v-if="state.data.modType === 'vform' || !/\.vue$/.test(state.path)"
           v-model="state.form"
           :formId="state.path"
-        />
+        /> -->
         <template
-          v-else-if="
+          v-if="
             state.data.appCode &&
             (state.data.appCode.indexOf('kernel--') !== -1 || state.data.appCode.indexOf('internal--') != '-1')
           "
@@ -66,7 +66,7 @@
   import { VIcon } from '@e-hit/shared--modules'
   import microApp from '@micro-zoe/micro-app'
   import { ElMessage } from 'element-plus'
-  import { displayForm } from '@e-hit/shared--i-designer'
+  // import { displayForm } from '@e-hit/shared--i-designer'
   import {
     MA_SET_DATA,
     MA_SET_NAV,

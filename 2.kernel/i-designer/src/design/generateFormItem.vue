@@ -13,14 +13,14 @@
 <script lang="ts">
   import { computed, defineAsyncComponent, inject, markRaw, PropType, ref, defineComponent, watch } from 'vue'
   import SvgIcon from '../components/SvgIcon.vue'
-  import RichTextEditor from '../components/RichTextEditor.vue'
+  // import RichTextEditor from '../components/RichTextEditor.vue'
   import { WidgetForm } from '../config'
 
   export default defineComponent({
     name: 'generateFormItem',
     components: {
       SvgIcon,
-      RichTextEditor,
+      // RichTextEditor,
     },
     props: {
       config: {

@@ -30,13 +30,12 @@
 <script setup>
   import { inject, toRefs, reactive, onMounted, ref, nextTick, watch, computed, getCurrentInstance } from 'vue'
   import { useRouter, useRoute } from 'vue-router'
-  import { http, tool, func, message } from '@e-hit/shared--utils'
+  import { tool, func, message } from '@e-hit/shared--utils'
   import { useViewStore, useSessionStore } from '@e-hit/shared--stores'
-  import { VWindow, VIcon } from '@e-hit/shared--modules'
   const SessionStore = useSessionStore()
   const ViewStore = useViewStore()
   const router = useRouter()
-  import { UA_VERIFY, GET_DEFAULT_UA, UA_FORMAT } from '../../login/login.ts'
+  import { UA_VERIFY, UA_FORMAT } from '../../login/login.ts'
 
   const state = reactive({
     visible: false,

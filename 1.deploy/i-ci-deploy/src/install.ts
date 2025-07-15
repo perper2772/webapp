@@ -11,7 +11,7 @@ import piniaPluginPersist from 'pinia-plugin-persist'
 //基础路由
 import router from './router/index.js'
 import { http } from '@e-hit/shared--utils'
-import ElementPlus from 'element-plus'
+import '@e-hit/shared--i-designer/dist/style.css'
 
 export default (app: any) => {
   //事件总线

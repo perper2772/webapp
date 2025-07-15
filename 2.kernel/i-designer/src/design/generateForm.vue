@@ -46,7 +46,7 @@
   import { ElMessage } from 'element-plus'
   import generateFormItem from './generateFormItem.vue'
   import widgetFormItem from './generateFormItem.vue'
-  import * as element from '../config'
+  import { widgetForm } from '../config'
   import '../styles/index.scss'
   import renderForm from './renderForm.vue'
   import { generateDialogue } from './components/generateDialogue'
@@ -61,7 +61,7 @@
     props: {
       data: {
         type: Object,
-        default: element.widgetForm,
+        default: widgetForm,
       },
       value: {
         type: Object,
@@ -80,7 +80,7 @@
         generateFormRef: null as any,
         model: {} as any,
         rules: {} as any,
-        widgetForm: (props.data && props.data) ?? element.widgetForm,
+        widgetForm: (props.data && props.data) ?? widgetForm,
         dialogueConfig: { visible: false, list: [], options: { title: '' } } as any,
       })
 
@@ -197,7 +197,7 @@
 
       // 初始化
       const initialize = () => {
-        state.widgetForm = (props.data && props.data) ?? element.widgetForm
+        state.widgetForm = (props.data && props.data) ?? widgetForm
         generateModel(state.widgetForm?.list ?? [])
         generateOptions(state.widgetForm?.list ?? [])
       }
@@ -241,7 +241,7 @@
       }
 
       // 组件
-      const Modules = import.meta.glob('../v_modules/**/**.vue')
+      const Modules = {}
       const $api = computed(() => ({
         openDialogue,
       }))

@@ -5,7 +5,7 @@
   "scripts": {
     "preview": "vite preview",
     "dev": "vite build -w",
-    "build": "vite build ",
+    "build": "vite build",
     "play": "vite playground --open",
     "play:build": "vite build playground",
     "release": "npx bumpp --commit --tag --push"
@@ -24,25 +24,23 @@
     "url": "git+https://github.com/lfange/form-design.git"
   },
   "funding": "https://github.com/sponsors/lfange",
-  "main": "dist/v-form-designer.cjs.js",
-  "module": "./src/index.ts",
-  "files": [
-    "dist"
-  ],
+  "style": "dist/style.css",
+  "main": "dist/shared--i-designer.cjs",
+  "module": "dist/shared--i-designer.js",
   "exports": {
     "./dist/style.css": "./dist/style.css",
     ".": {
-      "default": "./src/index.ts",
-      "import": "./src/index.ts",
-      "require": "./dist/v-form-designer.cjs.js"
+      "import": "./dist/shared--i-designer.js",
+      "require": "./dist/shared--i-designer.cjs"
     }
   },
+  "files": [
+    "dist"
+  ],
   "dependencies": {},
-  "devDependencies": {
-    "vuedraggable": "^4.1.0"
-  },
+  "devDependencies": {},
   "peerDependencies": {
-    "vue": "^3.4.38"
+    "vue": "^3.5.17"
   },
   "engines": {
     "node": ">=18"
