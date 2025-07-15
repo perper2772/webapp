@@ -111,7 +111,6 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
     optimizeDeps: {
       include: [],
       exclude: [],
-      exclude: [],
     },
     build: {
       target: 'esnext',
