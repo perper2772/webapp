@@ -27,7 +27,6 @@ export default defineConfig({
         'lodash-es',
         'wangeditor',
         'lodash',
-        'vue-prism-editor',
       ],
       // output: {
       //   globals: {

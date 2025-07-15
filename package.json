@@ -100,7 +100,6 @@
     "vue-codemirror": "^6.1.1",
     "vue-draggable-plus": "^0.5.3",
     "vue-grid-layout": "3.0.0-beta1",
-    "vue-prism-editor": "2.0.0-alpha.2",
     "vue-router": "^4.3.3",
     "vuedraggable": "^4.1.0",
     "wangeditor": "^4.7.15"

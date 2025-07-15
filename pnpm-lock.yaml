@@ -172,9 +172,6 @@ importers:
       vue-grid-layout:
         specifier: 3.0.0-beta1
         version: 3.0.0-beta1(@interactjs/core@1.10.27)(@interactjs/utils@1.10.27)(typescript@5.4.5)
-      vue-prism-editor:
-        specifier: 2.0.0-alpha.2
-        version: 2.0.0-alpha.2(vue@3.5.17)
       vue-router:
         specifier: ^4.3.3
         version: 4.3.3(vue@3.5.17)
@@ -5550,15 +5547,6 @@ packages:
       - '@interactjs/core'
       - '@interactjs/utils'
       - typescript
-    dev: false
-
-  /vue-prism-editor@2.0.0-alpha.2(vue@3.5.17):
-    resolution: {integrity: sha512-Gu42ba9nosrE+gJpnAEuEkDMqG9zSUysIR8SdXUw8MQKDjBnnNR9lHC18uOr/ICz7yrA/5c7jHJr9lpElODC7w==}
-    engines: {node: '>=10'}
-    peerDependencies:
-      vue: ^3.0.0
-    dependencies:
-      vue: 3.5.17(typescript@5.4.5)
     dev: false
 
   /vue-router@4.3.3(vue@3.5.17):
