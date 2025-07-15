@@ -38,12 +38,11 @@
     "dist"
   ],
   "dependencies": {
-    "vuedraggable": "^2.24.3"
+    "vuedraggable": "^4.1.0",
+    "wangeditor": "^4.7.15"
   },
   "devDependencies": {},
-  "peerDependencies": {
-    "vue": "^3.5.17"
-  },
+  "peerDependencies": {},
   "engines": {
     "node": ">=18"
   }

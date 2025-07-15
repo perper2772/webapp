@@ -72,7 +72,7 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
     server: {
       host: '0.0.0.0',
       port: 3088,
-      open: true,
+      open: false,
       cors: true,
       strictPort: false,
       https: false,
@@ -116,12 +116,12 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
       target: 'esnext',
       outDir: buildPath || 'dist',
       assetsDir: 'static',
-      assetsInlineLimit: 5096,
+      // assetsInlineLimit: 5096,
       cssCodeSplit: true,
-      manifest: true,
+      // manifest: true,
       // Terser 相对较慢，但大多数情况下构建后的文件体积更小。ESbuild 最小化混淆更快但构建后的文件相对更大。
       minify: !isEnvProduction ? 'esbuild' : 'terser',
-      chunkSizeWarningLimit: 1500,
+      // chunkSizeWarningLimit: 1500,
       rollupOptions: {
         output: {
           chunkFileNames: 'static/js/[name]-[hash].js',
