@@ -4,7 +4,6 @@ import { defineConfig, loadEnv, UserConfigExport, ConfigEnv } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
 // import { createVersion } from './builds/version'
-import myVitePlugin from './plugin'
 //import AutoImport from 'unplugin-auto-import/vite'
 //import Components from 'unplugin-vue-components/vite'
 //import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
@@ -111,6 +110,7 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
     // 引入第三方的配置
     optimizeDeps: {
       include: [],
+      exclude: [],
       exclude: [],
     },
     build: {

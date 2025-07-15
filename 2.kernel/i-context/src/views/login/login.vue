@@ -313,26 +313,6 @@
     }
   }, 500)
 
-  const filterUA = function () {
-    //如果没有验证用户,尝试查询一次
-    state.loading = true
-    if (!state.TOKEN) {
-      verify().then(() => {
-        state.UA_Ary = JSON.parse(JSON.stringify(state.ACCESS))
-        state.loading = false
-      })
-    } else {
-      let treeArr = JSON.parse(JSON.stringify(state.ACCESS))
-      state.UA_Ary = _this.$tool.filterTree({ value: state.filterText, data: treeArr, prop: 'deptName', filter: true })
-      state.loading = false
-    }
-  }
-
-  const rowDblclick = function (row) {
-    state.LOGON = UA_FORMAT(state.USER, row)
-    state.filterText = row['deptName']
-  }
-
   const resize = function () {
     state.wh = window.innerHeight + 'px'
   }

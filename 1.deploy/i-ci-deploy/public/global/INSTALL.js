@@ -47,9 +47,9 @@ APP_GLOBAL.LOGIN = ''
 //应用地址--开发
 APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
-  'ci-web': 'http://10.8.0.102:3066/',
-  'demo--i-test': 'http://10.8.0.102:3081/',
-  'i-hos-base': 'http://10.8.0.102:3098/',
+  'ci-web': 'http://10.8.0.162:3066/',
+  'demo--i-test': 'http://10.8.0.162:3081/',
+  'i-hos-base': 'http://10.8.0.162:3098/',
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {
