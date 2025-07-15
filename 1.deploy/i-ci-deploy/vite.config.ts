@@ -131,8 +131,13 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
         manualChunks: function (id) {
           //静态资源分拆打包
           if (id.includes('node_modules')) {
-            return id.toString().split('node_modules/')[1].split('/')[0].toString()
+            const parts = id.toString().split('node_modules/')[1]
+            if (parts) {
+              const chunk = parts.split('/')[0]
+              return chunk || null
+            }
           }
+          return null
         },
         onwarn(warning, warn) {
           console.warn(`[rollup warning] ${warning.message}`)
