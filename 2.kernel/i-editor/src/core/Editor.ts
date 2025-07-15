@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-07-14 15:32:45
+ * @LastEditTime: 2025-07-15 11:02:20
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -715,8 +715,26 @@ export default class Editor {
     // 初始化渲染完成后获取一份保存好的数据
     if (isInit) {
       setTimeout(() => {
-        const saveData: any = new ConvertToCanvasData(this).saveData()
-        this.setInitialSaveData(JSON.parse(JSON.stringify(saveData.tmplData)))
+        let saveData: any = new ConvertToCanvasData(this).saveData()?.tmplData,
+          isDataSync: boolean = false
+
+        // 数据同步之后才视为初始化时改变，需要保存的
+        // 判断是单文书还是多文书
+        if (Array.isArray(saveData)) {
+          for (let item of saveData) {
+            if (!!item?.isDataSync) item.isChange = isDataSync = true
+          }
+        } else {
+          if (!!saveData?.isDataSync) saveData.isChange = isDataSync = true
+        }
+
+        // 如果时数据同步，缓存的文书设置为空
+        if (isDataSync) {
+          this.setInitialSaveData({})
+          this.setFailToSaveTempIds([])
+        } else {
+          this.setInitialSaveData(JSON.parse(JSON.stringify(saveData)))
+        }
       })
     }
   }
