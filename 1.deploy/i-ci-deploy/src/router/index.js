@@ -8,7 +8,7 @@ import { func } from '@e-hit/shared--utils'
 import { createBaseRouter } from '@e-hit/kernel--i-context'
 import { formatTilte, refreshDirection } from '@e-hit/kernel--i-context'
 
-import { LiteFlow } from '@e-hit/internal--i-operation'
+// import { LiteFlow } from '@e-hit/internal--i-operation'
 // 简单配置  进度条
 // NProgress.inc(0.2)
 // NProgress.configure({ easing: 'ease', speed: 500, showSpinner: true })
@@ -51,11 +51,11 @@ const constRouter = [
     name: 'vdesigner',
     component: () => import('./designer.vue'),
   },
-  {
-    path: '/liteflow',
-    name: 'liteflow',
-    component: LiteFlow,
-  },
+  // {
+  //   path: '/liteflow',
+  //   name: 'liteflow',
+  //   component: LiteFlow,
+  // },
 ]
 
 constRouter.forEach((item) => {
@@ -64,8 +64,6 @@ constRouter.forEach((item) => {
 
 router.beforeEach((to, from, next) => {
   // NProgress.start()
-
-  console.log(`beforeEach->1`)
   // 设置浏览器标题
   formatTilte(to)
 
@@ -74,9 +72,7 @@ router.beforeEach((to, from, next) => {
     resetPinia()
   }
 
-  console.log(`output->resetPinia`)
   const SessionStore = useSessionStore()
-  console.log(`GET_LOCK()->se`, SessionStore.GET_LOCK())
   if (SessionStore.GET_LOCK() && to.name !== 'login') {
     console.log('页面已锁定,无法跳转')
     next(false)
