@@ -1,10 +1,16 @@
-## 包文件
+### @e-hit/shared--i-designer
+
+#### 安装
+
+```bash
+pnpm add @e-hit/shared--i-designer
+```
+
+#### 使用
 
 ```js
-// 打版本
-npm version 1.0.0-beta.0
-// 打tag
-npm publish --tag beta
-// 更新版本
-npm version prerelease --preid beta
+import { displayForm } from '@e-hit/shared--i-designer'
+import '@e-hit/shared--i-designer/dist/style.css'
+
+;<displayForm ref='displayFormRef' />
 ```

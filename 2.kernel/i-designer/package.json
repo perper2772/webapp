@@ -2,6 +2,7 @@
   "name": "@e-hit/shared--i-designer",
   "version": "0.0.0-alpha.0",
   "type": "module",
+  "description": "动态表单， 基于 Vue3 Element Plus 可拖拽生成表单!!",
   "scripts": {
     "preview": "vite preview",
     "dev": "vite build -w",
@@ -11,6 +12,8 @@
     "release": "npx bumpp --commit --tag --push"
   },
   "keywords": [
+    "vue3",
+    "element-plus",
     "designer"
   ],
   "homepage": "https://github.com/lfange/form-design#readme",
