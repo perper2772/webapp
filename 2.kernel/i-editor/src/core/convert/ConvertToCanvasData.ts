@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-07-16 12:34:00
+ * @LastEditTime: 2025-07-16 14:48:55
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -205,6 +205,7 @@ export class ConvertToCanvasData {
 
         // 获取当前元素的标识
         let code: string = itemElement.code as string
+
         // ----抽取普通节点的数据(1、大控件号没有出现过；2、如果出现过大控件，且当前的code与记录的大控件code要不一样)
         if ((!bracketCode || (!!bracketCode && bracketCode != code)) && !!code && isSaveCode) {
           // if (!!itemElement.interlinkKey && !!itemElement.valueAttr) {
@@ -306,9 +307,30 @@ export class ConvertToCanvasData {
             isChecKbox: boolean =
               !!curElement.type && (curElement.type == ElementType.CHECKBOX || curElement.type == ElementType.RADIO)
 
-          // 遇到选择框（单选和多选）， 排除不需要比较的元素属性
+          // 排除不需要比较的元素属性
           if (isChecKbox) {
+            // 遇到选择框（单选和多选）， 排除不需要比较的元素属性
             excludeKey.push(...['width', 'height', 'selectGroupId', 'isSelect', 'isSelectIcon', 'selectValue'])
+          } else if (!!curElement?.controlType) {
+            // 遇到控件， 需要排除的属性， 例如：{1123}， 其他字体样式都一样， 但是2的字体不一样
+            // 如果不排除一些属性， 在保存处理节点的时候就是： {11}，{2}，{3}， 如果有code， 此时抽取数据就是：xxxx: 3, 需要相同的后面会覆盖前面的
+            excludeKey.push(
+              ...[
+                'fontFamily',
+                'fontSize',
+                'color',
+                'backgroundColor',
+                'bold',
+                'italic',
+                'underLine',
+                'lineThrough',
+                'actualSize',
+                'border',
+                'borderColor',
+                'borderType',
+                'borderRadius',
+              ]
+            )
           }
 
           // 遇到上一个控件的value值只是控件符号对应的值，则清空value值
@@ -353,7 +375,8 @@ export class ConvertToCanvasData {
             prevElment.selectValue = JSON.stringify(selectValue)
             elementList.splice(i, 1)
             i--
-          } else if (isTrue && !!curElement.value && prevElment.value != WRAP && curElement.value != WRAP) {
+          } else if (isTrue && !!curElement.value) {
+            // } else if (isTrue && !!curElement.value && prevElment.value != WRAP && curElement.value != WRAP) {
             // 处理连续相同的元素
             let isControlVal: boolean = this.isControlTypeValue(curElement.value)
             if (this.isControlTypeValue(prevElment.value as string)) {
