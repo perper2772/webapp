@@ -3,7 +3,7 @@
  * @Date: 2024-12-18 15:30:06
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-07-10 10:44:37
+ * @LastEditTime: 2025-07-15 18:42:27
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\frame\ComputeRowList.ts
  * @Description: 计算文本信息每一行的数据
  */
@@ -315,7 +315,8 @@ export class ComputeRowList {
                 prevElement!.metrics!.defaultWidth! += measureTexts.metrics!.width!
 
                 // 更新元素的宽度
-                element.metrics!.width! = element.metrics!.width! - measureTexts.metrics!.width!
+                let elMesW: number = element.metrics!.width! - measureTexts.metrics!.width!
+                element.metrics!.width! = !!elMesW && elMesW >= 0 ? elMesW : element.metrics!.width!
               } else {
                 // 结束循环
                 break
