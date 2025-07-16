@@ -68,8 +68,8 @@ importers:
         specifier: 0.0.0-alpha.0
         version: 0.0.0-alpha.0(codemirror@6.0.1)(vue@3.5.17)
       '@e-hit/shared--plugins':
-        specifier: 0.0.0-alpha.1
-        version: 0.0.0-alpha.1
+        specifier: 0.0.0-alpha.2
+        version: 0.0.0-alpha.2
       '@e-hit/shared--stores':
         specifier: 0.0.0-alpha.1
         version: 0.0.0-alpha.1(pinia@2.1.7)
@@ -796,8 +796,8 @@ packages:
       - codemirror
     dev: false
 
-  /@e-hit/shared--plugins@0.0.0-alpha.1:
-    resolution: {integrity: sha512-axncUkqpnP5JLKgoR7FTDvVRVP5dgxhVL8E5/wrnqYbrL/yRkxho0WSWJVUFVqRqyQv888H3TAGEy39Z06pi/A==}
+  /@e-hit/shared--plugins@0.0.0-alpha.2:
+    resolution: {integrity: sha512-5jvICtYyrV0Bo9Unhufv0lz8TQC5KLPJYYP8Gg2DLMOFD8G3QpuCvu8qwG3fQ6ou79afzFxVy8p5TiUsxD6qxQ==}
     dependencies:
       crypto-js: 4.2.0
     dev: false
