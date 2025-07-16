@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-07-15 11:02:20
+ * @LastEditTime: 2025-07-16 14:09:57
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\Editor.ts
  * @Description: 构造编辑器以及绘制canvas
  */
@@ -730,7 +730,7 @@ export default class Editor {
 
         // 如果时数据同步，缓存的文书设置为空
         if (isDataSync) {
-          this.setInitialSaveData({})
+          this.setInitialSaveData([{}])
           this.setFailToSaveTempIds([])
         } else {
           this.setInitialSaveData(JSON.parse(JSON.stringify(saveData)))

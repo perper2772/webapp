@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-07-15 11:00:50
+ * @LastEditTime: 2025-07-16 12:34:00
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -534,6 +534,11 @@ export class ConvertToCanvasData {
       } else {
         delete cloneInitialData.isChange
       }
+
+      // 对比文书后， 删除不需要的属性
+      delete cloneInitialData.isDataSync
+      delete initialData.isDataSync
+
       this.editor.setInitialSaveData(cloneInitialData)
       this.editor.setFailToSaveTempIds([])
     }
