@@ -1,9 +1,5 @@
 lockfileVersion: '6.0'
 
-settings:
-  autoInstallPeers: true
-  excludeLinksFromLockfile: false
-
 importers:
 
   .:
@@ -72,14 +68,14 @@ importers:
         specifier: 0.0.0-alpha.0
         version: 0.0.0-alpha.0(codemirror@6.0.1)(vue@3.5.17)
       '@e-hit/shared--plugins':
-        specifier: 0.0.0-alpha.0
-        version: 0.0.0-alpha.0
+        specifier: 0.0.0-alpha.1
+        version: 0.0.0-alpha.1
       '@e-hit/shared--stores':
-        specifier: 0.0.0-alpha.0
-        version: 0.0.0-alpha.0(pinia@2.1.7)
+        specifier: 0.0.0-alpha.1
+        version: 0.0.0-alpha.1(pinia@2.1.7)
       '@e-hit/shared--utils':
-        specifier: 0.0.0-alpha.0
-        version: 0.0.0-alpha.0(@types/lodash-es@4.17.12)(lodash@4.17.21)(pinia@2.1.7)(vue@3.5.17)
+        specifier: 0.0.0-alpha.1
+        version: 0.0.0-alpha.1(@types/lodash-es@4.17.12)(lodash@4.17.21)(vue@3.5.17)
       '@element-plus/icons-vue':
         specifier: ^2.3.1
         version: 2.3.1(vue@3.5.17)
@@ -800,24 +796,23 @@ packages:
       - codemirror
     dev: false
 
-  /@e-hit/shared--plugins@0.0.0-alpha.0:
-    resolution: {integrity: sha512-uEVhwTkHsSLDrJRe0O8jmoj/yc3p/ZVx6/rn9RF4VzGvGr4WSbgTgkRGi7pTdcBVSdoRxTcz4xrdqoZhDIMByw==}
+  /@e-hit/shared--plugins@0.0.0-alpha.1:
+    resolution: {integrity: sha512-axncUkqpnP5JLKgoR7FTDvVRVP5dgxhVL8E5/wrnqYbrL/yRkxho0WSWJVUFVqRqyQv888H3TAGEy39Z06pi/A==}
     dependencies:
       crypto-js: 4.2.0
     dev: false
 
-  /@e-hit/shared--stores@0.0.0-alpha.0(pinia@2.1.7):
-    resolution: {integrity: sha512-1V8yod8RerS3VKJMb6VzdlWDqCEmUmx+ErEt9BzIvsxUTPVPErsPU1HQIX8jaEupZCmA2bbEVIxcg1/Kbd6KVA==}
+  /@e-hit/shared--stores@0.0.0-alpha.1(pinia@2.1.7):
+    resolution: {integrity: sha512-BOPBbcSjcqNhzQBiXZmeZsIfyimaEj0fK+DKzUq6F7h5rlF0EWbCbi0i9UiFx4QVbE8gl7Sx3zjIVyObAhbU+A==}
     peerDependencies:
       pinia: ^2.1.7
     dependencies:
       pinia: 2.1.7(typescript@5.4.5)(vue@3.5.17)
     dev: false
 
-  /@e-hit/shared--utils@0.0.0-alpha.0(@types/lodash-es@4.17.12)(lodash@4.17.21)(pinia@2.1.7)(vue@3.5.17):
-    resolution: {integrity: sha512-/cYOXK9NMWitX5yfXQkeSBZQ7HGNkbujrVGt+38ffnwqtuktTCCcDrKLBd6WubAvXCKBLCuQZUwth4EctvHUQw==}
+  /@e-hit/shared--utils@0.0.0-alpha.1(@types/lodash-es@4.17.12)(lodash@4.17.21)(vue@3.5.17):
+    resolution: {integrity: sha512-u0bvIWDJJ1gWcQIRuGqH1e+PEX/wcKlMOrFhkqpRpkPzUaW7xR2jkoQ+rbfNyICMlrlaRJts8BMVEe4qxYrcKg==}
     peerDependencies:
-      pinia: ^2.1.7
       vue: ^3.4.38
     dependencies:
       '@vueuse/core': 13.5.0(vue@3.5.17)
@@ -825,7 +820,6 @@ packages:
       bignumber.js: 9.3.1
       lodash-es: 4.17.21
       lodash-unified: 1.0.3(@types/lodash-es@4.17.12)(lodash-es@4.17.21)(lodash@4.17.21)
-      pinia: 2.1.7(typescript@5.4.5)(vue@3.5.17)
       ts-md5: 2.0.1
       vue: 3.5.17(typescript@5.4.5)
     transitivePeerDependencies:
@@ -2489,7 +2483,7 @@ packages:
     hasBin: true
     dependencies:
       caniuse-lite: 1.0.30001727
-      electron-to-chromium: 1.5.183
+      electron-to-chromium: 1.5.185
       node-releases: 2.0.19
       update-browserslist-db: 1.1.3(browserslist@4.25.1)
     dev: true
@@ -2909,8 +2903,8 @@ packages:
       jake: 10.9.2
     dev: true
 
-  /electron-to-chromium@1.5.183:
-    resolution: {integrity: sha512-vCrDBYjQCAEefWGjlK3EpoSKfKbT10pR4XXPdn65q7snuNOZnthoVpBfZPykmDapOKfoD+MMIPG8ZjKyyc9oHA==}
+  /electron-to-chromium@1.5.185:
+    resolution: {integrity: sha512-dYOZfUk57hSMPePoIQ1fZWl1Fkj+OshhEVuPacNKWzC1efe56OsHY3l/jCfiAgIICOU3VgOIdoq7ahg7r7n6MQ==}
     dev: true
 
   /element-plus@2.9.0(vue@3.5.17):
@@ -5608,8 +5602,8 @@ packages:
       vue: 3.5.17(typescript@5.4.5)
     dev: false
 
-  /vxe-pc-ui@4.7.11(vue@3.5.17):
-    resolution: {integrity: sha512-TOIsilt/bzj5B9IkppMaDSujdYt/aQ3N+w7iokNqnKu7oVxFVmZsKfsYmpnmme/+qAbcUYWod5DW1Gj6+lABmA==}
+  /vxe-pc-ui@4.7.12(vue@3.5.17):
+    resolution: {integrity: sha512-/CRsrMqgTh8hbGi5B8jk5DAR+a78jrBIjwRGaCUbYdFuyvHHNMoY47WY+KEM2YCtf0KeBSs4X6Z0v0fqSy6xHQ==}
     dependencies:
       '@vxe-ui/core': 4.2.3(vue@3.5.17)
     transitivePeerDependencies:
@@ -5619,7 +5613,7 @@ packages:
   /vxe-table@4.13.6(vue@3.5.17):
     resolution: {integrity: sha512-gPTXJET+X1NOZY9PAviuMMdBoj4Fx6TQEwurPrWAd7sEKYUZuEdI8Y8eOBI2fbp2rpN1K+PgTCxsPPxLaljfoQ==}
     dependencies:
-      vxe-pc-ui: 4.7.11(vue@3.5.17)
+      vxe-pc-ui: 4.7.12(vue@3.5.17)
     transitivePeerDependencies:
       - vue
     dev: false

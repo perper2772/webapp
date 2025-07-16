@@ -65,7 +65,7 @@
   import { VIcon } from '@e-hit/shared--modules'
   import ViewRender from '../display/components/view-render.vue'
   import { func } from '@e-hit/shared--utils'
-  import useTheme from '@e-hit/shared--hooks/src/use-theme'
+  import { useTheme } from '@e-hit/shared--hooks'
   const { theme } = useTheme()
   const router = useRouter()
 

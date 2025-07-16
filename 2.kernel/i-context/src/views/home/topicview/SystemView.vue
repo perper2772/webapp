@@ -59,7 +59,7 @@
     onBeforeUpdate, // 在组件修改之前执行的函数
     onUpdated,
   } from 'vue'
-  import useTheme from '@e-hit/shared--hooks/src/use-theme'
+  import { useTheme } from '@e-hit/shared--hooks'
   const { theme } = useTheme()
   import { Hydrograph, VIcon } from '@e-hit/shared--modules'
   const { proxy } = getCurrentInstance()

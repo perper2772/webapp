@@ -1,7 +1,9 @@
-import Index from './src/views/index/index.vue'
-import Login from './src/views/login/login.vue'
-import LoginMSC from './src/views/login/loginMSC.vue'
-import ViewWindow from './src/views/display/view-window.vue'
+import { withInstall } from '@e-hit/shared--utils'
+
+import Index1 from './src/views/index/index.vue'
+import Login1 from './src/views/login/login.vue'
+import LoginMSC1 from './src/views/login/loginMSC.vue'
+import ViewWindow1 from './src/views/display/view-window.vue'
 
 // 系统框架样式
 /*
@@ -26,18 +28,17 @@ import SystemView from './src/views/home/topicview/SystemView.vue'
 import { createBaseRouter, routeJump, formatTilte, refreshDirection } from './src/router/index'
 
 // 版本管理
-import { isNewVersion, updateAsync } from './src/utils'
+export * from './src/utils'
+
+export const Index = withInstall(Index1)
+export const Login = withInstall(Login1)
+export const LoginMSC = withInstall(LoginMSC1)
+export const ViewWindow = withInstall(ViewWindow1)
 
 export {
   createBaseRouter,
   routeJump,
-  Index,
-  Login,
-  LoginMSC, //区域使用
-  ViewWindow,
   formatTilte,
-  isNewVersion,
-  updateAsync,
   refreshDirection,
   /*RoleCard,Logoncard,MsgCard,ShortCut,
     Flow,Executor,Designer,

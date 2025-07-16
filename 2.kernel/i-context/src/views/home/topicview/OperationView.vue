@@ -62,7 +62,7 @@
   } from 'vue'
   const { proxy } = getCurrentInstance()
   const _this = proxy
-  import useTheme from '@e-hit/shared--hooks/src/use-theme'
+  import { useTheme } from '@e-hit/shared--hooks'
   const { theme } = useTheme()
 
   import { HexagonA, RectangleA, VIcon } from '@e-hit/shared--modules'

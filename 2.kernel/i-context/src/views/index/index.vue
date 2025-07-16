@@ -27,13 +27,7 @@
           </div>
           <!-- 内部弹窗 -->
           <template v-for="item in VWindowViews" :key="item.name">
-            <VWindow
-              v-model="item.meta.visible"
-              :title="item.meta.title"
-              :height="state.VW_H"
-              :width="state.VW_W"
-              @close="CloseVWindow(item)"
-            >
+            <VWindow v-model="item.meta.visible" :title="item.meta.title" width="65vw" height="68vh" @close="CloseVWindow(item)">
               <div class="flex-column" style="width: 100%; height: 100%">
                 <view-resolver v-model="item.meta.view"></view-resolver>
               </div>
@@ -93,12 +87,11 @@
   const state = reactive({
     LOGON: func.GET_LOGON(),
     calcVW: 'calc(100% - 280px)',
-    VW_H: '400px',
-    VW_W: '600px',
     bodyHeight: 0,
     layoutwidth: '280px',
     cacheRouters: [],
   })
+
   const theme = computed(() => AppStore.GET_THEME())
   const AppConfig = computed(() => AppStore.GET_CONFIG())
   const zoom = computed(() => AppStore.zoom)
@@ -162,16 +155,6 @@
 
   const LOGON = computed(() => SessionStore.GET_LOGON())
 
-  const scaleHeight = computed(() => {
-    let VW_H = window.innerHeight
-    return (VW_H / zoom.value / VW_H) * 100 + '%'
-  })
-
-  const scaleWidth = computed(() => {
-    let VW_W = window.innerWidth
-    return (VW_W / zoom.value / VW_W) * 100 + '%'
-  })
-
   watch(LOGON, (newValue, oldValue) => {
     //直接监听
     let LOGON = newValue
@@ -191,15 +174,6 @@
     // 初始化websocket
     wsStore.connect()
   })
-
-  import microApp from '@micro-zoe/micro-app'
-
-  window.microApp?.addDataListener((a) => {
-    console.log('3234fdsfdataListener', a)
-  }, true)
-  microApp.addGlobalDataListener((a) => {
-    console.log('addGlobalDataListener', a)
-  })
 </script>
 
 <style lang="scss" scoped>
@@ -209,8 +183,6 @@
     overflow: hidden;
     transform-origin: top left;
     transform: scale(v-bind('zoom'));
-    height: v-bind('scaleHeight');
-    width: v-bind('scaleWidth');
     position: relative;
   }
 

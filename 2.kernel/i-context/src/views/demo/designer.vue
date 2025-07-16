@@ -5,30 +5,14 @@
 </template>
 
 <script setup>
-  import {
-    inject,
-    ref,
-    toRefs,
-    reactive,
-    getCurrentInstance,
-    computed,
-    defineComponent,
-    nextTick,
-    watch,
-    onBeforeMount, // 在组件挂载之前执行的函数
-    onMounted,
-    onBeforeUpdate, // 在组件修改之前执行的函数
-    onUpdated,
-    onBeforeUnmount, // 在组件卸载之前执行的函数
-    onUnmounted,
-  } from 'vue'
+  import { reactive, onMounted } from 'vue'
 
   import { func } from '@e-hit/shared--utils'
   import { useRouter, useRoute } from 'vue-router'
   import { VIcon } from '@e-hit/shared--modules'
   import adaptor from './adaptor.vue'
 
-  import useTheme from '@e-hit/shared--hooks/src/use-theme'
+  import { useTheme } from '@e-hit/shared--hooks'
   const { theme } = useTheme()
   const router = useRouter()
   const route = useRoute()
@@ -76,8 +60,4 @@
       },
     ],
   })
-
-  onMounted(() => {})
 </script>
-
-<style rel="stylesheet/scss" lang="scss" scoped></style>

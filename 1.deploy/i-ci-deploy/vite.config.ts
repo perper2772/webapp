@@ -94,6 +94,7 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
         // { find: '@e-hit/shared--modules', replacement: path.resolve('E:/work/basesys/basedocs/packages/modules') },
         // { find: '@e-hit/shared--utils', replacement: path.resolve('E:/work/basesys/basedocs/packages/utils') },
         // { find: '@e-hit/shared--installs', replacement: path.resolve('E:/work/basesys/basedocs/packages/installs') },
+        // { find: '@e-hit/shared--plugins', replacement: path.resolve('E:/work/basesys/basedocs/packages/plugins') },
         // { find: '@e-hit/shared--stores', replacement: path.resolve('E:/work/basesys/basedocs/packages/stores') },
 
         // { find: '@e-hit/shared--modules', replacement: path.resolve('E:/work/Kezhuo/front/wos-e-hit/packages/modules') },
