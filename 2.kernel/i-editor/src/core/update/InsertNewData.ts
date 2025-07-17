@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-07-01 13:50:02
+ * @LastEditTime: 2025-07-09 16:01:21
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\update\InsertNewData.ts
  * @Description: 插入新的元素
  */
@@ -25,7 +25,7 @@ export class InsertNewData {
     this.editor = editor
   }
 
-  public insertAfterData(payload: IElement | IElement, evtType?: string) {
+  public insertAfterData(payload: IElement | string, evtType?: string) {
     let editor: Editor = this.editor, // 编辑器实例
       elementList: IElementList = editor.getElementList(), // 所有canvas编辑器的配置项
       editorZone: string = editor.getEditorZone(), // 当前可操作编辑的区域
@@ -36,7 +36,8 @@ export class InsertNewData {
       newElement: IElement[] = []
 
     if (!!evtType && evtType === EventType.INPUT) {
-      for (let item of payload as IElement[]) {
+      const textList = payload.split('').map((i: string) => ({ value: i }))
+      for (let item of textList as IElement[]) {
         item = { ...cursorElement.inheritedStyle, ...item }
         item = this.editor.getComputeElment().render(item)
         newElement.push({

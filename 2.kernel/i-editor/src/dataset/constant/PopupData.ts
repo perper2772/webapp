@@ -2,7 +2,7 @@
  * @Author: 李开浪 997041674@qq.com
  * @Date: 2025-01-03 11:55:13
  * @LastEditors: actor
- * @LastEditTime: 2025-05-12 16:26:13
+ * @LastEditTime: 2025-07-10 11:49:00
  * @FilePath: \wos-web\2.kernel\i-editor\src\dataset\constant\PopupData.ts
  * @Description:下拉弹出框数据定义
  */
@@ -47,8 +47,8 @@ const resetConfigAttr = {
   format: '',
   required: false,
   isEdit: true,
-  // minWidth: 0,
-  // maxWidth: 0,
+  minWidth: 0,
+  maxWidth: 0,
   eventAttr: '',
 }
 

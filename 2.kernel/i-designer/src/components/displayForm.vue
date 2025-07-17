@@ -32,6 +32,7 @@
   import { reactive, ref, getCurrentInstance, computed, watch } from 'vue'
   import generateForm from '../design/generateForm.vue'
   import { VMain } from '@e-hit/shared--modules'
+  import { getDynamicComponentsMetadataPage } from '../api/form'
 
   const generateFormRef = ref()
 
@@ -44,7 +45,7 @@
     const html = `<!doctype html>
                   <html lang="en">${head}<body>${printContentElementHtml}</body></html>`
 
-    fetch('http://localhost:3001/print', {
+    fetch('http://localhost:16888/print', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -124,13 +125,7 @@
       pageNum: 1,
     }
 
-    // 在子应用使用主应用的接口地址
-    let url = APP_GLOBAL.API['FORM_URL']['dynamicMetadataGetDynamicComponentsMetadataPage']
-    if (window.rawWindow) {
-      url = window.rawWindow.APP_GLOBAL.API['FORM_URL']['dynamicMetadataGetDynamicComponentsMetadataPage']
-    }
-    proxy.$http
-      .requestJSON('post', url, dynamicFormsMetaDataParam)
+    getDynamicComponentsMetadataPage(dynamicFormsMetaDataParam, getBaseUrl())
       .then((res) => {
         if (res.code == 'KZ0000') {
           state.data = res.data.records
@@ -234,6 +229,13 @@
       .finally(() => {
         state.loading = false
       })
+  }
+
+  function getBaseUrl() {
+    if (window.rawWindow) {
+      return window.rawWindow.APP_GLOBAL.CONFIG.BASE_URL
+    }
+    return APP_GLOBAL.CONFIG.BASE_URL
   }
 
   defineExpose({

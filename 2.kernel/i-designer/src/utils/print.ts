@@ -1,4 +1,4 @@
-interface PrintConfig {
+export interface PrintConfig {
   fileName?: string
   title?: string
   deviceName?: string

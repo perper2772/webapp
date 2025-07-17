@@ -73,6 +73,15 @@
           </el-button>
         </el-tooltip>
       </div>
+      <!-- 自定义远程服务设置 -->
+      <div class="headers-right-box">
+        <el-tooltip content="自定义服务设置" placement="left-start">
+          <el-button text @click="state.drawer_server = true" :style="{ padding: '0' }">
+            <v-icon value="el#Setting" :size="'18px'" />
+            <span class="headers-right-box-msg">自定义服务</span>
+          </el-button>
+        </el-tooltip>
+      </div>
       <!-- 用户锁屏 -->
       <div class="headers-right-box">
         <el-tooltip content="用户锁屏" placement="left-start">
@@ -121,6 +130,10 @@
     <el-drawer :with-header="false" v-model="state.drawer_change_theme" direction="rtl" size="400px">
       <AppSetting :height="state.vh" v-if="state.drawer_change_theme"></AppSetting>
     </el-drawer>
+
+    <!-- 自定义服务设置 -->
+    <AutoServer v-model="state.drawer_server" />
+
     <!-- 切换角色窗口 -->
     <v-window v-if="state.UaVisible" v-model="state.UaVisible" width="900px" title="角色切换">
       <div class="flex-column" style="width: 100%; height: 100%">
@@ -159,6 +172,7 @@
   import MsgCard from './msg-card.vue'
   import RoleCard from './role-card.vue'
   import ChangePassword from './ChangePassword.vue'
+  import AutoServer from './autoServer.vue'
 
   const router = useRouter()
   const curRoute = useRoute()
@@ -167,6 +181,7 @@
 
   const state = reactive({
     drawer_change_theme: false,
+    drawer_server: false,
     UaVisible: false,
     isFullscreen: false,
     isLock: false,

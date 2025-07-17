@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-07-02 12:05:48
+ * @LastEditTime: 2025-07-16 14:48:55
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\convert\ConvertToCanvasData.ts
  * @Description: 处理canvas画图数据以及保存的数据
  */
@@ -14,6 +14,7 @@ import { generateRandomString } from '../../utils/generateMixed'
 import { excludeAttrFn } from '../../utils/index'
 import { CONTROL_SYMBOL, CONTROL_TYPE, WRAP } from '../../dataset/constant/Common'
 import { ElementType } from '../../dataset/enum/ElementType'
+import { Md5 } from 'ts-md5'
 
 export class ConvertToCanvasData {
   private editor: Editor
@@ -204,10 +205,11 @@ export class ConvertToCanvasData {
 
         // 获取当前元素的标识
         let code: string = itemElement.code as string
+
         // ----抽取普通节点的数据(1、大控件号没有出现过；2、如果出现过大控件，且当前的code与记录的大控件code要不一样)
         if ((!bracketCode || (!!bracketCode && bracketCode != code)) && !!code && isSaveCode) {
           // if (!!itemElement.interlinkKey && !!itemElement.valueAttr) {
-          if (!!itemElement.interlinkKey) {
+          if (!!itemElement.interlinkKey && itemElement?.interlinkKey?.length > 0) {
             // 如果当前的控件值为空了，说明把值删了， 此时也要清除 itemElement.valueAttr 的name 和code
             if (!!itemElement.value) {
               itemElement.valueAttr = {
@@ -221,8 +223,9 @@ export class ConvertToCanvasData {
             // 抽取控件相关的数据（一般包含code，name）， interlinkKey第一个字段时对应的name，interlinkKey第二个字段对应的code
             let name: any = itemElement?.valueAttr?.name,
               code: any = itemElement?.valueAttr?.code
-            newJson[itemElement.interlinkKey[0]] = !!name ? name : ''
-            newJson[itemElement.interlinkKey[1]] = !!code ? code : ''
+
+            if (!!itemElement.interlinkKey[0]) newJson[itemElement.interlinkKey[0]] = !!name ? name : ''
+            if (!!itemElement.interlinkKey[1]) newJson[itemElement.interlinkKey[1]] = !!code ? code : ''
           } else if (!!itemElement.type && (itemElement.type == ElementType.CHECKBOX || itemElement.type == ElementType.RADIO)) {
             // 抽取选择框和单选框被选中的数组
             newJson[code] = JSON.parse(itemElement.selectValue as string)
@@ -304,9 +307,30 @@ export class ConvertToCanvasData {
             isChecKbox: boolean =
               !!curElement.type && (curElement.type == ElementType.CHECKBOX || curElement.type == ElementType.RADIO)
 
-          // 遇到选择框（单选和多选）， 排除不需要比较的元素属性
+          // 排除不需要比较的元素属性
           if (isChecKbox) {
+            // 遇到选择框（单选和多选）， 排除不需要比较的元素属性
             excludeKey.push(...['width', 'height', 'selectGroupId', 'isSelect', 'isSelectIcon', 'selectValue'])
+          } else if (!!curElement?.controlType) {
+            // 遇到控件， 需要排除的属性， 例如：{1123}， 其他字体样式都一样， 但是2的字体不一样
+            // 如果不排除一些属性， 在保存处理节点的时候就是： {11}，{2}，{3}， 如果有code， 此时抽取数据就是：xxxx: 3, 需要相同的后面会覆盖前面的
+            excludeKey.push(
+              ...[
+                'fontFamily',
+                'fontSize',
+                'color',
+                'backgroundColor',
+                'bold',
+                'italic',
+                'underLine',
+                'lineThrough',
+                'actualSize',
+                'border',
+                'borderColor',
+                'borderType',
+                'borderRadius',
+              ]
+            )
           }
 
           // 遇到上一个控件的value值只是控件符号对应的值，则清空value值
@@ -351,7 +375,8 @@ export class ConvertToCanvasData {
             prevElment.selectValue = JSON.stringify(selectValue)
             elementList.splice(i, 1)
             i--
-          } else if (isTrue && !!curElement.value && prevElment.value != WRAP && curElement.value != WRAP) {
+          } else if (isTrue && !!curElement.value) {
+            // } else if (isTrue && !!curElement.value && prevElment.value != WRAP && curElement.value != WRAP) {
             // 处理连续相同的元素
             let isControlVal: boolean = this.isControlTypeValue(curElement.value)
             if (this.isControlTypeValue(prevElment.value as string)) {
@@ -371,12 +396,41 @@ export class ConvertToCanvasData {
   }
 
   /**
+   * 处理不规则表格的数据
+   */
+  public handleIrregularTableJson(newJson: any, json: any): any {
+    // 处理不规则的表格数据(例如病案首页诊断列表)
+    // 控件配置的字段结构是： xxx_ccc_n; xxx是标识列表的字段名称，ccc表示列表中每一条对象里面的字段，n表示是列表的第几条(索引)
+    let datJson: any = newJson
+    if (!!datJson && !!Object.keys(datJson).length) {
+      for (let key of Object.keys(datJson)) {
+        let keyVal: any = datJson[key],
+          keySplitArr: string[] = key.split('_')
+
+        if (typeof keyVal == 'string' && keySplitArr?.length == 3 && typeof Number(keySplitArr[2]) == 'number') {
+          let key1: string = keySplitArr[0],
+            key2: string = keySplitArr[1],
+            n: number = Number(keySplitArr[2]),
+            newArr: any = !!json?.[key1] && !!json?.[key1]?.length ? json?.[key1] : [],
+            obj: any = !!newArr?.[n] && !!Object.keys(newArr?.[n]).length ? newArr?.[n] : {}
+
+          obj[key2] = keyVal
+          newArr[n] = obj
+          datJson[key1] = newArr
+        }
+      }
+    }
+    return datJson
+  }
+
+  /**
    * 获取保存的数据
    * */
   public toSaveData(): any {
     let elementList: IElementList = this.editor.getElementList(),
       cloneElementList: IElementList = JSON.parse(JSON.stringify(elementList)),
       initialData: any = this.editor.getInitialData(),
+      initialSaveData: any = this.editor.getInitialSaveData(),
       isMultTmpl = typeof initialData === 'object' && Array.isArray(initialData)
 
     //处理节点元素
@@ -421,8 +475,10 @@ export class ConvertToCanvasData {
             })
           }
         }
-        item.json = JSON.parse(JSON.stringify(item.newJson))
+        let dataJson: any = this.handleIrregularTableJson(item.newJson, item.json)
+        item.json = JSON.parse(JSON.stringify(dataJson))
         delete item.newJson
+        delete item.isChange
       }
     } else {
       if (!!initialData.elementList || !!Object.keys(initialData.elementList).length) {
@@ -434,15 +490,85 @@ export class ConvertToCanvasData {
             newJson: initialData.newJson,
           })
         }
-        initialData.json = JSON.parse(JSON.stringify(initialData.newJson))
+        let dataJson: any = this.handleIrregularTableJson(initialData.newJson, initialData.json)
+        initialData.json = JSON.parse(JSON.stringify(dataJson))
         delete initialData.newJson
+        delete initialData.isChange
       }
     }
 
-    // 复原放大的倍数
-    initialData.editorOption.scale = 1
+    // // 复原放大的倍数
+    // if (Array.isArray(initialData)) {
+    //   for (let item of initialData) {
+    //     item.editorOption.scale = 1
+    //   }
+    // } else {
+    //   initialData.editorOption.scale = 1
+    // }
 
-    console.log('保存的数据', initialData)
+    // 保存的时候， 文书没有更新不需要保存
+    // 更新后保存成功之后，再次保存不需要保存
+    // 保存的时候接口错误， 再点击保存可以保存
+
+    // 与初始化渲染完成保存的initialSaveData进行对比， 看看文书有没有发生变化
+    // isChange为true，则表示需要保存， isChange为fasle表示不需要保存
+    if (!!initialSaveData && Object.keys(initialSaveData).length > 0) {
+      // 查看有没有保存失败的文书
+      let failToSaveTempIds: string[] | null = this.editor.getFailToSaveTempIds()
+
+      // 判断是单文书还是多文书
+      if (Array.isArray(initialData)) {
+        // 多文书
+
+        // 查找保存失败的文书
+        if (!!failToSaveTempIds && !!failToSaveTempIds?.length) {
+          for (let item of initialData) item.isChange = failToSaveTempIds.includes(item?.extraJson?.medicalRecordId)
+        } else {
+          let isChange: boolean = Md5.hashStr(JSON.stringify(initialSaveData)) === Md5.hashStr(JSON.stringify(initialData))
+          // 如果都是一样的， 则多文书的每一份文书都不要保存
+          if (isChange) {
+            for (let item of initialData) item.isChange = false
+          } else {
+            // 如果不一样，则找出变化的文书，然后进行保存
+            for (let tn: number = 0; tn < initialData.length; tn++) {
+              let item: any = initialData[tn],
+                initItem: any = initialSaveData[tn],
+                isItemChange: boolean = Md5.hashStr(JSON.stringify(item)) === Md5.hashStr(JSON.stringify(initItem))
+              item.isChange = !isItemChange
+            }
+          }
+        }
+      } else {
+        // 单文书
+
+        // 查找保存失败的文书
+        if (!!failToSaveTempIds && !!failToSaveTempIds?.length) {
+          initialData.isChange = initialData?.extraJson?.medicalRecordId == failToSaveTempIds[0]
+        } else {
+          let isChange: boolean = Md5.hashStr(JSON.stringify(initialSaveData)) === Md5.hashStr(JSON.stringify(initialData))
+          initialData.isChange = !isChange
+        }
+      }
+
+      // 处理对比完需不需要更新的文书之后： 1、需要清掉之前保存失败的文id数组； 2、缓存一份，下次保存进来进行对比的数据
+      let cloneInitialData: any = JSON.parse(JSON.stringify(initialData))
+      if (Array.isArray(cloneInitialData)) {
+        for (let item of cloneInitialData) delete item.isChange
+      } else {
+        delete cloneInitialData.isChange
+      }
+
+      // 对比文书后， 删除不需要的属性
+      delete cloneInitialData.isDataSync
+      delete initialData.isDataSync
+
+      this.editor.setInitialSaveData(cloneInitialData)
+      this.editor.setFailToSaveTempIds([])
+    }
+
+    console.log('原数据', initialSaveData)
+    console.log('新的数据（保存的数据）', initialData)
+
     return initialData
   }
 

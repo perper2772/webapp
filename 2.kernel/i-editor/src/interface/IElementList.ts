@@ -3,7 +3,7 @@
  * @Date: 2024-10-14 14:47:18
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-22 17:04:29
+ * @LastEditTime: 2025-07-10 10:05:01
  * @FilePath: \wos-web\2.kernel\i-editor\src\interface\IElementList.ts
  * @Description: 编辑画图的数据(canvas的页面内容)
  */
@@ -16,7 +16,7 @@ type Base64Image = any & {
 export interface IAscentAndDescent {
   ascent?: number // 上升的距离（文本顶部到行框顶部的距离）
   // descent?: number // 下降的距离（文本底部到行框底部的距离）
-  isZeroWidth?: boolean // 当前元素是否实际占用画布的宽度（主要用于判断有咩有超过最大宽度）
+  isZeroWidth?: boolean // 当前元素是否实际占用画布的宽度（主要用于判断有没有超过最大宽度）
 }
 
 export interface IMetrics extends IWidthHeight, IAscentAndDescent {

@@ -1,6 +1,0 @@
-export { a as designForm, f as displayForm, c as generateForm } from './index.js'
-import 'vue'
-import 'element-plus'
-import 'lodash'
-import 'axios'
-import '@element-plus/icons-vue'
