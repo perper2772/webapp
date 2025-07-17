@@ -16,21 +16,6 @@
     "esModuleInterop": true,
     "lib": ["esnext", "dom", "DOM.Iterable"]
   },
-  "include": [
-    "2.context/**/*.ts",
-    "2.context/**/*.d.ts",
-    "2.context/**/*.tsx",
-    "2.context/**/*.vue",
-
-    "3.project/**/*.ts",
-    "3.project/**/*.d.ts",
-    "3.project/**/*.tsx",
-    "3.project/**/*.vue",
-    
-    "4.shared/**/*.ts",
-    "4.shared/**/*.d.ts",
-    "4.shared/**/*.tsx",
-    "4.shared/**/*.vue"
-  ],
+  "include": ["2.context/**/*.ts", "2.context/**/*.d.ts", "2.context/**/*.tsx", "2.context/**/*.vue"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }
