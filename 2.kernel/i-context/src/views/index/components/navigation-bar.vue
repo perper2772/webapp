@@ -15,7 +15,7 @@
 <script setup>
   import { ref, watch, onMounted } from 'vue'
   import { useViewStore } from '@e-hit/shared--stores'
-  import useTheme from '@e-hit/shared--hooks/src/use-theme'
+  import { useTheme } from '@e-hit/shared--hooks'
   const { theme } = useTheme()
   import { useRouter, useRoute } from 'vue-router'
 

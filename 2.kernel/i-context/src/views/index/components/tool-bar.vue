@@ -163,7 +163,7 @@
   import { useViewStore, useSessionStore } from '@e-hit/shared--stores'
   import { VIcon, VWindow } from '@e-hit/shared--modules'
   import { http, tool, func } from '@e-hit/shared--utils'
-  import useTheme from '@e-hit/shared--hooks/src/use-theme'
+  import { useTheme } from '@e-hit/shared--hooks'
   const { theme } = useTheme()
   import { useRouter, useRoute } from 'vue-router'
   import AppSetting from './AppSetting.vue'

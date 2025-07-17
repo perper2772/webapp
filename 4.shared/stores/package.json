@@ -1,7 +1,0 @@
-{
-  "name": "@e-hit/shared--stores",
-  "private": true,
-  "version": "1.0.0",
-  "type": "module",
-  "main": "index.ts"
-}

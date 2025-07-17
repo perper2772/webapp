@@ -8,7 +8,6 @@
     "dev-main": "vite",
     "prebuild": "npm run clean",
     "build": "vite build",
-    "clean": "rimraf dist",
     "preview": "vite preview"
   }
 }

@@ -1,7 +1,7 @@
 <template>
   <!-- <div v-if="isExternal" :style="styleExternalIcon" class="svg-external-icon svg-icon" v-on="$attrs" />
   <img  v-else :src="getSvgUrl()" alt="logo" class="svg-icon" /> -->
-  <el-icon v-if="isExternal" style="" class="svg-external-icon svg-icon" :class="svgClass"><Rank /></el-icon>
+  <el-icon v-if="isExternall" style="" class="svg-external-icon svg-icon" :class="svgClass"><Rank /></el-icon>
   <el-icon v-else class="svg-icon" :class="svgClass">
     <component :is="iconName" />
   </el-icon>
@@ -9,7 +9,7 @@
 
 <script lang="ts">
   import { defineComponent, computed } from 'vue'
-  import * as utils from '../utils'
+  import { isExternal } from '../utils'
   export default defineComponent({
     name: 'SvgIcon',
     props: {
@@ -23,7 +23,7 @@
       },
     },
     setup(props) {
-      const isExternal = computed(() => utils.isExternal(props.iconClass))
+      const isExternall = computed(() => isExternal(props.iconClass))
       const iconName = computed(() => `${props.iconClass}`)
       const svgClass = computed(() => {
         if (props.className) {
@@ -44,7 +44,7 @@
       }
 
       return {
-        isExternal,
+        isExternall,
         iconName,
         svgClass,
         styleExternalIcon,

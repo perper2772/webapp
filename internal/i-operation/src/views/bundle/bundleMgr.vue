@@ -304,7 +304,7 @@
 
   import { http, tool, func } from '@e-hit/shared--utils'
   import { VueDraggable } from 'vue-draggable-plus'
-  import useTheme from '@e-hit/shared--hooks/src/use-theme'
+  import { useTheme } from '@e-hit/shared--hooks'
   const { theme } = useTheme()
   const state = reactive({
     File_FormVisible: false,

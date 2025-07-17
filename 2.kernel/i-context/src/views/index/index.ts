@@ -30,8 +30,6 @@ const GetAppConfig = function () {
   })
 }
 
-import adminMenu from './adminMenu.json' // admin 菜单
-import systemMenu from './system.json' // system 菜单
 import { generateRoute, createBaseRouter } from '../../router'
 
 // 系统初始化操作

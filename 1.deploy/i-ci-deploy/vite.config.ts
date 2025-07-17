@@ -1,9 +1,9 @@
 import { resolve } from 'path'
+import path from 'path'
 import { defineConfig, loadEnv, UserConfigExport, ConfigEnv } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
-import { createVersion } from './builds/version'
-import myVitePlugin from './plugin'
+// import { createVersion } from './builds/version'
 //import AutoImport from 'unplugin-auto-import/vite'
 //import Components from 'unplugin-vue-components/vite'
 //import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
@@ -18,7 +18,7 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
   const isEnvProduction = mode === 'production'
 
   // 只有生产环境创建 版本号
-  if (isEnvProduction) createVersion()
+  // if (isEnvProduction) createVersion()
 
   //开发环境代理地址
   const PROXY_URL = isEnvProduction ? '/' : env.VITE_BASE_URL
@@ -72,7 +72,7 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
     server: {
       host: '0.0.0.0',
       port: 3088,
-      open: true,
+      open: false,
       cors: true,
       strictPort: false,
       https: false,
@@ -91,6 +91,15 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
       alias: [
         { find: '@', replacement: pathResolve('src') },
         { find: '@public', replacement: pathResolve('public') },
+        // { find: '@e-hit/shared--modules', replacement: path.resolve('E:/work/basesys/basedocs/packages/modules') },
+        // { find: '@e-hit/shared--utils', replacement: path.resolve('E:/work/basesys/basedocs/packages/utils') },
+        // { find: '@e-hit/shared--installs', replacement: path.resolve('E:/work/basesys/basedocs/packages/installs') },
+        // { find: '@e-hit/shared--plugins', replacement: path.resolve('E:/work/basesys/basedocs/packages/plugins') },
+        // { find: '@e-hit/shared--stores', replacement: path.resolve('E:/work/basesys/basedocs/packages/stores') },
+
+        // { find: '@e-hit/shared--modules', replacement: path.resolve('E:/work/Kezhuo/front/wos-e-hit/packages/modules') },
+        // { find: '@e-hit/shared--utils', replacement: path.resolve('E:/work/Kezhuo/front/wos-e-hit/packages/utils') },
+        // { find: '@e-hit/shared--stores', replacement: path.resolve('E:/work/Kezhuo/front/wos-e-hit/packages/stores') },
         // 解决警告You are running the esm-bundler build of vue-i18n. It is recommended to configure your bundler to explicitly replace feature flag globals with boolean literals to get proper tree-shaking in the final bundle.
         /*{
           find: 'vue-i18n',
@@ -108,12 +117,12 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
       target: 'esnext',
       outDir: buildPath || 'dist',
       assetsDir: 'static',
-      assetsInlineLimit: 2048,
+      // assetsInlineLimit: 5096,
       cssCodeSplit: true,
-      manifest: true,
+      // manifest: true,
       // Terser 相对较慢，但大多数情况下构建后的文件体积更小。ESbuild 最小化混淆更快但构建后的文件相对更大。
       minify: !isEnvProduction ? 'esbuild' : 'terser',
-      chunkSizeWarningLimit: 1500,
+      // chunkSizeWarningLimit: 1500,
       rollupOptions: {
         output: {
           chunkFileNames: 'static/js/[name]-[hash].js',
@@ -123,8 +132,16 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
         manualChunks: function (id) {
           //静态资源分拆打包
           if (id.includes('node_modules')) {
-            return id.toString().split('node_modules/')[1].split('/')[0].toString()
+            const parts = id.toString().split('node_modules/')[1]
+            if (parts) {
+              const chunk = parts.split('/')[0]
+              return chunk || null
+            }
           }
+          return null
+        },
+        onwarn(warning, warn) {
+          console.warn(`[rollup warning] ${warning.message}`)
         },
       },
       terserOptions: {

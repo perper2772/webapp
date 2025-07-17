@@ -123,7 +123,7 @@
   import { http, tool, func } from '@e-hit/shared--utils'
   import { VWindow, VIcon } from '@e-hit/shared--modules'
   import { generateRoute } from '../../../router/index'
-  import useTheme from '@e-hit/shared--hooks/src/use-theme'
+  import { useTheme } from '@e-hit/shared--hooks'
   const { theme } = useTheme()
   const router = useRouter()
 

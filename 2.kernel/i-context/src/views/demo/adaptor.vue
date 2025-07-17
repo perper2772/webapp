@@ -94,7 +94,7 @@
 
   import { func } from '@e-hit/shared--utils'
   import { useRouter, useRoute } from 'vue-router'
-  import useTheme from '@e-hit/shared--hooks/src/use-theme'
+  import { useTheme } from '@e-hit/shared--hooks'
   const { theme } = useTheme()
   const router = useRouter()
   const route = useRoute()

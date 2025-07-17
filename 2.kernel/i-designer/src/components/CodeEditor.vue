@@ -1,5 +1,6 @@
 <template>
-  <PrismEditor
+  <textarea v-model="code" :readonly="readonly" />
+  <!-- <PrismEditor
     v-model="code"
     max-h-xl
     class="form-design-editor"
@@ -10,20 +11,11 @@
     "
     :readonly="readonly"
     line-numbers
-  />
+  /> -->
 </template>
 
 <script lang="ts" setup>
   import { computed } from 'vue'
-  import { PrismEditor } from 'vue-prism-editor'
-  import 'vue-prism-editor/dist/prismeditor.min.css'
-
-  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-  // @ts-expect-error
-  import { highlight, languages } from 'prismjs/components/prism-core'
-  import 'prismjs/components/prism-clike'
-  import 'prismjs/components/prism-json'
-  import 'prismjs/themes/prism-tomorrow.css'
 
   const {
     language = 'json',
