@@ -6,7 +6,7 @@
       </el-form-item>
     </el-form>
 
-    <div style="text-align: center; margin-top: 52vh">
+    <div style="text-align: center; margin-top: 60px">
       <el-button type="primary" :loading="state.loading" @click="setCUstomServer">保存</el-button>
       <el-button :loading="state.loading" @click="dialogVisible = false">取消</el-button>
       <el-button :loading="state.loading" @click="reset">恢复所有服务</el-button>

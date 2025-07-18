@@ -1,6 +1,6 @@
 {
   "name": "@e-hit/shared--i-designer",
-  "version": "0.0.0-alpha.0",
+  "version": "0.0.0-alpha.1",
   "type": "module",
   "description": "动态表单， 基于 Vue3 Element Plus 可拖拽生成表单!!",
   "scripts": {
