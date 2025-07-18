@@ -331,7 +331,7 @@
         modelValue: false,
         data: {
           type: child.elementType,
-          value: PAGE,
+          value: '',
           height: 0,
           width: EditorInstance().getCursorElement().zoneWidth,
         },
