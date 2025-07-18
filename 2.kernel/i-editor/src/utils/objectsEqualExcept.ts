@@ -3,7 +3,7 @@
  * @Date: 2024-12-16 16:25:38
  * @email: 395593455@qq.com
  * @LastEditors: actor
- * @LastEditTime: 2025-05-26 15:10:00
+ * @LastEditTime: 2025-07-18 15:21:40
  * @FilePath: \wos-web\2.kernel\i-editor\src\utils\objectsEqualExcept.ts
  * @Description: 对象比较
  */
@@ -39,10 +39,17 @@ export const objectsEqualExcept = (obj1: any, obj2: any, ignoredPropArr: string[
   // 检查所有非忽略键是否相等(数组和对象转成字符串比较)
   for (const key of keys1) {
     if (!isIncludesKey(ignoredPropArr, key)) {
+      // if (
+      //   !obj2.hasOwnProperty(key) ||
+      //   (typeof obj1[key] == 'string' && obj1[key] !== obj2[key]) ||
+      //   (typeof obj1[key] == 'object' && JSON.stringify(obj1[key]) !== JSON.stringify(obj2[key]))
+      // ) {
+      //   return false
+      // }
       if (
         !obj2.hasOwnProperty(key) ||
-        (typeof obj1[key] == 'string' && obj1[key] !== obj2[key]) ||
-        (typeof obj1[key] == 'object' && JSON.stringify(obj1[key]) !== JSON.stringify(obj2[key]))
+        (typeof obj1[key] == 'object' && JSON.stringify(obj1[key]) !== JSON.stringify(obj2[key])) ||
+        obj1[key] !== obj2[key]
       ) {
         return false
       }
