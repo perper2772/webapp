@@ -1,6 +1,6 @@
 {
   "name": "@e-hit/kernel--i-editor",
-  "version": "v1.0.1",
+  "version": "0.0.5",
   "type": "module",
   "description": "基于Cnavas开发的电子病历编辑器",
   "author": "Actor",
@@ -17,11 +17,19 @@
     "element-plus",
     "editor"
   ],
-  "license": "MIT",
-  "module": "index.ts",
+  "main": "dist/kernel--i-editor.cjs",
+  "module": "dist/kernel--i-editor.js",
+  "exports": {
+    "./dist/style.css": "./dist/style.css",
+    ".": {
+      "import": "./dist/kernel--i-editor.js",
+      "require": "./dist/kernel--i-editor.cjs"
+    }
+  },
   "files": [
     "dist"
   ],
+  "license": "MIT",
   "engines": {
     "node": ">=18"
   }
