@@ -7,7 +7,7 @@
  * @FilePath: \wos-web\2.kernel\i-editor\src\core\draw\DrawSeparator.ts
  * @Description: 绘制分隔线
  */
-import { BorderType } from '../../dataset/enum/ElementType'
+import { BorderType, ElementType } from '../../dataset/enum/ElementType'
 import { PAGE } from '../../dataset/constant/Common'
 export class DrawSeparator {
   /**
@@ -66,7 +66,7 @@ export class DrawSeparator {
       ctx.lineTo(renderWidth + item.metrics.width, renderHeight - item.metrics.height / 2 + item.borderWidth * 3)
       ctx.stroke()
       ctx.translate(-0.5, -0.5)
-    } else if (item.value == PAGE) {
+    } else if (item.type == ElementType.PAGE_BREAK) {
       // 绘制换页符
       ctx.beginPath()
       ctx.translate(0.5, 0.5)

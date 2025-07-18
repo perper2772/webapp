@@ -192,7 +192,7 @@
           borderType: item.value,
           borderWidth: 1,
           borderColor: '#000000',
-          value: item.value,
+          value: '',
           width: EditorInstance().getCursorElement().zoneWidth,
           type: ElementType.SEPARATOR,
         },
