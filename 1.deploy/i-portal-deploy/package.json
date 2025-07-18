@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "scripts": {
-    "dev": "npm-run-all --parallel dev-main dev-child:*",
+    "dev": "vite",
     "dev-main": "vite",
     "dev-child:portal": "pnpm --dir ../../3.project/i-portal-web run dev",
     "build": "vite build",

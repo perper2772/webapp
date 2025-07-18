@@ -85,7 +85,7 @@
   import { VIcon } from '@e-hit/shared--modules'
   import { UA_VERIFY, UA_FORMAT, GET_DEFAULT_UA } from './login.ts'
   //import AppTitle from '../index/components/app-title.vue'
-  import useTheme from '@e-hit/shared--hooks/src/use-theme'
+  import { useTheme } from '@e-hit/shared--hooks'
   const { theme } = useTheme()
   const router = useRouter()
   const state = reactive({

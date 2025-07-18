@@ -3,9 +3,8 @@
   "private": true,
   "version": "0.0.0",
   "scripts": {
-    "dev": "npm-run-all --parallel dev-main dev-child:*",
-    "dev-main": "vite",
-    "dev-child:nhp": "pnpm --dir ../../3.project/i-nhp-web run dev",
+    "dev": "vite",
+    "start": "vite",
     "build": "vite build",
     "preview": "vite preview"
   }

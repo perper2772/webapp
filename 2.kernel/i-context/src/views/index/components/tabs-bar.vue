@@ -37,7 +37,7 @@
   import { useRouter, useRoute } from 'vue-router'
   import { VScrollPane, VIcon } from '@e-hit/shared--modules'
   import { useViewStore } from '@e-hit/shared--stores'
-  import useTheme from '@e-hit/shared--hooks/src/use-theme'
+  import { useTheme } from '@e-hit/shared--hooks'
   import { computedLayout } from '../../display/computedLayout.js'
   const { theme } = useTheme()
   const router = useRouter()

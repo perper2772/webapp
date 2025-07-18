@@ -1,7 +1,0 @@
-{
-  "compilerOptions": {
-    "typeRoots": ["src/typings", "node_modules/@types"]
-  },
-  "include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.tsx", "src/**/*.vue", "index.d.ts", "index.ts"],
-  "extends": "../../tsconfig.base.json"
-}

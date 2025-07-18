@@ -62,10 +62,10 @@
   } from 'vue'
   const { proxy } = getCurrentInstance()
   const _this = proxy
-  import useTheme from '@e-hit/shared--hooks/src/use-theme'
+  import { useTheme } from '@e-hit/shared--hooks'
   const { theme } = useTheme()
 
-  import { HexagonA, RectangleA, VIcon } from '@e-hit/shared--modules'
+  // import { HexagonA, RectangleA, VIcon } from '@e-hit/shared--modules'
 
   const props = defineProps({})
   // 定义局部自定义指令，这里是在 setup 标签下编写，指令名称以 v 开头，无需额外注册逻辑

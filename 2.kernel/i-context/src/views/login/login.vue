@@ -103,7 +103,7 @@
   import { useRouter } from 'vue-router'
   import { vFocus } from '@e-hit/shared--directives'
   import { debounce } from 'lodash-es' //防抖
-  import { ElMessage, ElNotification } from 'element-plus'
+  import { ElMessage } from 'element-plus'
   const router = useRouter()
 
   const { VITE_APP_NAME, VITE_APP_NAME_EN } = import.meta.env
@@ -141,11 +141,6 @@
   })
   const { proxy } = getCurrentInstance()
   const _this = proxy
-
-  const SESSION = {
-    TOKEN: 'admin',
-    LOGON: {},
-  }
 
   function nextAndPrvData(row) {
     state.accId = row.accId
@@ -317,26 +312,6 @@
       router.push({ name: 'index' })
     }
   }, 500)
-
-  const filterUA = function () {
-    //如果没有验证用户,尝试查询一次
-    state.loading = true
-    if (!state.TOKEN) {
-      verify().then(() => {
-        state.UA_Ary = JSON.parse(JSON.stringify(state.ACCESS))
-        state.loading = false
-      })
-    } else {
-      let treeArr = JSON.parse(JSON.stringify(state.ACCESS))
-      state.UA_Ary = _this.$tool.filterTree({ value: state.filterText, data: treeArr, prop: 'deptName', filter: true })
-      state.loading = false
-    }
-  }
-
-  const rowDblclick = function (row) {
-    state.LOGON = UA_FORMAT(state.USER, row)
-    state.filterText = row['deptName']
-  }
 
   const resize = function () {
     state.wh = window.innerHeight + 'px'

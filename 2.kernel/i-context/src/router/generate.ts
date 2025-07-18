@@ -3,9 +3,9 @@ import { getUrlParam, GET_LOGON } from '@e-hit/shared--utils'
 
 // 设置浏览器标题
 export const formatTilte = (route) => {
-  const SessionStore = useSessionStore()
-  if (!SessionStore.GET_LOGON()['USER.NAME']) return (document.title = APP_GLOBAL?.CONFIG.APP_NAME)
   try {
+    const SessionStore = useSessionStore()
+    if (!SessionStore.GET_LOGON()['USER.NAME']) return (document.title = APP_GLOBAL?.CONFIG.APP_NAME)
     document.title = `${SessionStore?.GET_LOGON()['EMP.NAME']} ${
       !!SessionStore.GET_LOGON().deptName ? SessionStore.GET_LOGON().deptName : SessionStore.GET_LOGON()['DEP.NAME']
     } ${SessionStore.GET_LOGON()['ROLE.NAME']}`
@@ -63,7 +63,7 @@ export const formationRoute = (item: any, query = {}) => {
       query: isResolveQuery,
       ...query,
     },
-    component: () => import('../views/display/view-resolver.vue'),
+    // component: () => import('../views/display/view-resolver.vue'),
   }
 
   return route
