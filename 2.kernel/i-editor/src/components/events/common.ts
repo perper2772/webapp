@@ -1,7 +1,7 @@
 // 引入 Vue 相关函数和组件
 import { createApp, h, Component, VNode } from 'vue'
 import { ElementType } from '../../dataset/enum/ElementType'
-import install from '@/install.ts' // 自定义插件安装函数
+// import install from '@/install.ts' // 自定义插件安装函数
 import Popover from './Popover.vue' // 弹出层容器组件
 import CommonDict from './components/CommonDict.vue' // 公共字典事件组件
 import BaseDict from './components/BaseDict.vue' // 基础字典事件组件
@@ -217,7 +217,7 @@ const createPopoverBox = (config: PopoverBoxConfig) => {
   // 创建 Vue 应用实例
   const popoverApp = createApp(Popover, { ...config, close: close })
 
-  install(popoverApp) // 安装自定义插件
+  //   install(popoverApp) // 安装自定义插件
 
   // 创建挂载容器
   const div = document.createElement('div')

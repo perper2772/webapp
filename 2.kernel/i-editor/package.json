@@ -1,12 +1,39 @@
 {
   "name": "@e-hit/kernel--i-editor",
-  "private": true,
-  "version": "1.0.0",
+  "version": "v1.0.5",
   "type": "module",
-  "module": "index.ts",
+  "description": "基于Cnavas开发的电子病历编辑器",
+  "author": "Actor",
   "scripts": {
-    "dev": "vite",
+    "preview": "vite preview",
+    "dev": "vite build -w",
     "build": "vite build",
-    "preview": "vite preview"
+    "play": "vite playground --open",
+    "play:build": "vite build playground"
+  },
+  "keywords": [
+    "canvas",
+    "vue3",
+    "element-plus",
+    "editor"
+  ],
+  "main": "dist/kernel--i-editor.cjs",
+  "module": "dist/kernel--i-editor.js",
+  "exports": {
+    "./dist/style.css": "./dist/style.css",
+    ".": {
+      "import": "./dist/kernel--i-editor.js",
+      "require": "./dist/kernel--i-editor.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ts-md5": "^2.0.1"
   }
 }

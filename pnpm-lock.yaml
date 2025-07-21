@@ -1,5 +1,9 @@
 lockfileVersion: '6.0'
 
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
 importers:
 
   .:
@@ -154,6 +158,9 @@ importers:
       screenfull:
         specifier: ^6.0.2
         version: 6.0.2
+      ts-md5:
+        specifier: ^2.0.1
+        version: 2.0.1
       uuid:
         specifier: ^9.0.0
         version: 9.0.0
@@ -310,7 +317,11 @@ importers:
         specifier: ^4.7.15
         version: 4.7.15
 
-  2.kernel/i-editor: {}
+  2.kernel/i-editor:
+    dependencies:
+      ts-md5:
+        specifier: ^2.0.1
+        version: 2.0.1
 
   2.kernel/i-system: {}
 
