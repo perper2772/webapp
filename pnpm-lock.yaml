@@ -304,15 +304,6 @@ importers:
 
   2.kernel/i-context: {}
 
-  2.kernel/i-designer:
-    dependencies:
-      vuedraggable:
-        specifier: ^4.1.0
-        version: 4.1.0(vue@3.5.17)
-      wangeditor:
-        specifier: ^4.7.15
-        version: 4.7.15
-
   2.kernel/i-editor:
     dependencies:
       ts-md5:
@@ -2096,14 +2087,14 @@ packages:
       - vue
     dev: false
 
-  /@vxe-ui/core@4.2.3(vue@3.5.17):
-    resolution: {integrity: sha512-OV57p4jGstB6o16k7GmECWg6kZ4UVrsU2ize4YYA11MtIQm1WWyF+gSJd/hpRLg05nIXhE5xr2kdoITY4vzvJA==}
+  /@vxe-ui/core@4.2.5(vue@3.5.17):
+    resolution: {integrity: sha512-K/0ae1VoCaVHZTnV3rUFsQdkwCU6dKjbFVtf0bvVRCYG5v+KrKbvFBSkqdnGT7sDoeotPVjL/WjBbl64RpHs3w==}
     peerDependencies:
       vue: ^3.2.0
     dependencies:
       dom-zindex: 1.0.6
       vue: 3.5.17(typescript@5.4.5)
-      xe-utils: 3.7.7
+      xe-utils: 3.7.8
     dev: false
 
   /@xicons/utils@0.1.4:
@@ -2299,7 +2290,7 @@ packages:
     resolution: {integrity: sha512-/1xYAC4MP/HEG+3duIhFr4ZQXR4sQXOIe+o6sdqzeykGLx6Upp/1p8MHqhINOvGeP7xyNHe7tsiJByc4SSVUxw==}
     dependencies:
       follow-redirects: 1.15.9
-      form-data: 4.0.3
+      form-data: 4.0.4
       proxy-from-env: 1.1.0
     transitivePeerDependencies:
       - debug
@@ -2309,7 +2300,7 @@ packages:
     resolution: {integrity: sha512-2A8QhOMrbomlDuiLeK9XibIBzuHeRcqqNOHp0Cyp5EoJ1IFDh+XZH3A6BkXtv0K4gFGCI0Y4BM7B1wOEi0Rmgw==}
     dependencies:
       follow-redirects: 1.15.9
-      form-data: 4.0.3
+      form-data: 4.0.4
       proxy-from-env: 1.1.0
     transitivePeerDependencies:
       - debug
@@ -2500,7 +2491,7 @@ packages:
     hasBin: true
     dependencies:
       caniuse-lite: 1.0.30001727
-      electron-to-chromium: 1.5.185
+      electron-to-chromium: 1.5.187
       node-releases: 2.0.19
       update-browserslist-db: 1.1.3(browserslist@4.25.1)
     dev: true
@@ -2920,8 +2911,8 @@ packages:
       jake: 10.9.2
     dev: true
 
-  /electron-to-chromium@1.5.185:
-    resolution: {integrity: sha512-dYOZfUk57hSMPePoIQ1fZWl1Fkj+OshhEVuPacNKWzC1efe56OsHY3l/jCfiAgIICOU3VgOIdoq7ahg7r7n6MQ==}
+  /electron-to-chromium@1.5.187:
+    resolution: {integrity: sha512-cl5Jc9I0KGUoOoSbxvTywTa40uspGJt/BDBoDLoxJRSBpWh4FFXBsjNRHfQrONsV/OoEjDfHUmZQa2d6Ze4YgA==}
     dev: true
 
   /element-plus@2.9.0(vue@3.5.17):
@@ -3493,8 +3484,8 @@ packages:
       is-callable: 1.2.7
     dev: true
 
-  /form-data@4.0.3:
-    resolution: {integrity: sha512-qsITQPfmvMOSAdeyZ+12I1c+CKSstAFAwu+97zrnWAbIr5u8wfsExUzCesVLC8NgHuRUqNN4Zy6UPWUTRGslcA==}
+  /form-data@4.0.4:
+    resolution: {integrity: sha512-KrGhL9Q4zjj0kiUt5OO4Mr/A/jlI2jDYs5eHBpYHPcBEVSiipAvn2Ko2HnPe20rmcuuvMHNdZFp+4IlGTMF0Ow==}
     engines: {node: '>= 6'}
     dependencies:
       asynckit: 0.4.0
@@ -5619,10 +5610,10 @@ packages:
       vue: 3.5.17(typescript@5.4.5)
     dev: false
 
-  /vxe-pc-ui@4.7.12(vue@3.5.17):
-    resolution: {integrity: sha512-/CRsrMqgTh8hbGi5B8jk5DAR+a78jrBIjwRGaCUbYdFuyvHHNMoY47WY+KEM2YCtf0KeBSs4X6Z0v0fqSy6xHQ==}
+  /vxe-pc-ui@4.7.18(vue@3.5.17):
+    resolution: {integrity: sha512-A7BTJz2NyMDVFyxOAdEaWchlgU47mzgDd/EPg20GgnLvOKPKjTGTZPbQP2g75iOETKXggj0LZMxIM27hfusrbg==}
     dependencies:
-      '@vxe-ui/core': 4.2.3(vue@3.5.17)
+      '@vxe-ui/core': 4.2.5(vue@3.5.17)
     transitivePeerDependencies:
       - vue
     dev: false
@@ -5630,7 +5621,7 @@ packages:
   /vxe-table@4.13.6(vue@3.5.17):
     resolution: {integrity: sha512-gPTXJET+X1NOZY9PAviuMMdBoj4Fx6TQEwurPrWAd7sEKYUZuEdI8Y8eOBI2fbp2rpN1K+PgTCxsPPxLaljfoQ==}
     dependencies:
-      vxe-pc-ui: 4.7.12(vue@3.5.17)
+      vxe-pc-ui: 4.7.18(vue@3.5.17)
     transitivePeerDependencies:
       - vue
     dev: false
@@ -5729,8 +5720,8 @@ packages:
       strip-ansi: 7.1.0
     dev: true
 
-  /xe-utils@3.7.7:
-    resolution: {integrity: sha512-5suEb7N5fVsO9V14KIpFvIIrTgtnjUf3XizzQHWynYn2zO8ytQ/+I5CX8zQNZD8zpEyuvcBuDmDw0v0L7pZZpA==}
+  /xe-utils@3.7.8:
+    resolution: {integrity: sha512-V/k6B/ASYir6yLYhp62DnM17po9u1N9mou/rn4if5WoFCsAO49JpCiVpkDpwCv4zxGfWmhWgzmz4FytWF+pDVw==}
     dev: false
 
   /xml-name-validator@4.0.0:
@@ -5752,7 +5743,3 @@ packages:
     resolution: {integrity: sha512-rVksvsnNCdJ/ohGc6xgPwyN8eheCxsiLM8mxuE/t/mOVqJewPuO1miLpTHQiRgTKCLexL4MeAFVagts7HmNZ2Q==}
     engines: {node: '>=10'}
     dev: true
-
-settings:
-  autoInstallPeers: true
-  excludeLinksFromLockfile: false

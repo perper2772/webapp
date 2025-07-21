@@ -16,6 +16,7 @@
 
 <script setup>
   import { reactive, ref, computed } from 'vue'
+  import { message } from '@e-hit/shared--utils'
 
   // 子组件触发父组件方法
   const emits = defineEmits(['update:modelValue', 'done'])
@@ -74,9 +75,10 @@
   }
 
   const reset = () => {
+    message('恢复成功')
     for (let key of Object.keys(autoServerList.value)) {
       autoServerList.value[key] = ''
     }
-    window.localStorage.setItem('customemServer', null)
+    window.localStorage.removeItem('customemServer')
   }
 </script>
