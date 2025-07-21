@@ -1,9 +1,5 @@
 lockfileVersion: '6.0'
 
-settings:
-  autoInstallPeers: true
-  excludeLinksFromLockfile: false
-
 importers:
 
   .:
@@ -64,7 +60,7 @@ importers:
         version: 0.0.0-alpha.0
       '@e-hit/shared--i-designer':
         specifier: 0.0.0-alpha.0
-        version: link:2.kernel/i-designer
+        version: 0.0.0-alpha.0(vue@3.5.17)
       '@e-hit/shared--installs':
         specifier: 0.0.0-alpha.0
         version: 0.0.0-alpha.0(pinia-plugin-persist@1.0.0)
@@ -779,6 +775,16 @@ packages:
 
   /@e-hit/shared--hooks@0.0.0-alpha.0:
     resolution: {integrity: sha512-Bd4bDx7sN5EjrMVWNsxOtnem1i+iA5+pw6D15/FMXEs8wQvxi/Ads73kWhCdCHR3eegIsDgbo+TMfx91cPsSUA==}
+    dev: false
+
+  /@e-hit/shared--i-designer@0.0.0-alpha.0(vue@3.5.17):
+    resolution: {integrity: sha512-+tiuD7LhXBei4feS3lRlP5kq7N2/2N6o7Ke6LniXWEyB5yUav6xkNPpn468dwuGd7f5hePI8b6T2ngTyOWYb/g==}
+    engines: {node: '>=18'}
+    dependencies:
+      vuedraggable: 4.1.0(vue@3.5.17)
+      wangeditor: 4.7.15
+    transitivePeerDependencies:
+      - vue
     dev: false
 
   /@e-hit/shared--installs@0.0.0-alpha.0(pinia-plugin-persist@1.0.0):
@@ -5746,3 +5752,7 @@ packages:
     resolution: {integrity: sha512-rVksvsnNCdJ/ohGc6xgPwyN8eheCxsiLM8mxuE/t/mOVqJewPuO1miLpTHQiRgTKCLexL4MeAFVagts7HmNZ2Q==}
     engines: {node: '>=10'}
     dev: true
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
