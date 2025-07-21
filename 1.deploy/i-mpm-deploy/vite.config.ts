@@ -1,7 +1,7 @@
 import { resolve } from 'path'
 import { defineConfig, loadEnv, UserConfigExport, ConfigEnv } from 'vite'
 import vue from '@vitejs/plugin-vue'
-import { createVersion } from './builds/version'
+// import { createVersion } from './builds/version'
 //import AutoImport from 'unplugin-auto-import/vite'
 //import Components from 'unplugin-vue-components/vite'
 //import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
@@ -16,7 +16,7 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
   const isEnvProduction = mode === 'production'
 
   // 只有生产环境创建 版本号
-  if (isEnvProduction) createVersion()
+  // if (isEnvProduction) createVersion()
 
   //开发环境代理地址
   const PROXY_URL = isEnvProduction ? '/' : env.VITE_BASE_URL
