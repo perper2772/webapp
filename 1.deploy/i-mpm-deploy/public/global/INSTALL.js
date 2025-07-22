@@ -109,21 +109,10 @@ APP_GLOBAL.LOGIN = ''
 //应用地址--开发
 APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
-  'basis--i-context': 'http://localhost:3080',
-  'demo--i-test': 'http://localhost:3081',
-  'ideal-mpm-web': 'http://192.168.124.28:3099',
-  'ideal-nhp': 'http://192.168.124.12:3087',
-  // 'i-hos-base': 'http://localhost:3098',
-  // 'i-emr': 'http://localhost:3099',
-  // 'i-hos-dts': 'http://localhost:3068', // 医生工作站
-  // 'i-hos-nurse': 'http://localhost:3069', // 护士工作站
-  // 'i-hos-pharmacy': 'http://localhost:3070', // 药房药库
-  // 'i-hos-bill': 'http://localhost:3071', // 账单计费
-  // 'i-hos-pay': 'http://localhost:3072', // 支付
-  // 'i-hos-material': 'http://localhost:3074', // 材料
-  // 'i-hos-report': 'http://localhost:3075', // 报表
-  // 'i-hos-path': 'http://localhost:3076', // 临床路径
-  // 'i-hos-peis': 'http://localhost:3077', // 体检
+  'basis--i-context': 'http://10.8.0.6:3080/',
+  'demo--i-test': 'http://10.8.0.6:3081/',
+  'ideal-mpm-web': 'http://10.8.0.6:3098/',
+  'ideal-nhp': 'http://10.8.0.6:3087/',
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {
