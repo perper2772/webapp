@@ -57,7 +57,7 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
 
   return defineConfig({
     // 基础路径，配合vue-router的createWebHashHistory使用
-    base: `${buildSpecifyPath}`,
+    base: `./`,
     publicDir: 'public',
     plugins,
     define: {
