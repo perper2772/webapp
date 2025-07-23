@@ -1,4 +1,4 @@
-<template>
+<!-- <template>
   <div class="w-h-p100">
     <div v-loading="state.loading" element-loading-text="正在登录中..." class="w-h-p100">
       <span v-if="!state.isNotToken">正在登录中...</span>
@@ -163,4 +163,4 @@
   }
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped></style> -->
