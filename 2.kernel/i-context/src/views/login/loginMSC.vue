@@ -109,8 +109,10 @@
   const { VITE_APP_NAME, VITE_APP_NAME_EN } = import.meta.env
 
   const state = reactive({
-    vname: VITE_APP_NAME,
-    vname_sub: VITE_APP_NAME_EN,
+    // vname: VITE_APP_NAME,
+    // vname_sub: VITE_APP_NAME_EN,
+      vname:  APP_GLOBAL.CONFIG.APP_NAME,
+    vname_sub: APP_GLOBAL.CONFIG.APP_NAME_EN,
     wh: '400px',
     initialIndex: 0,
     foucs: null,

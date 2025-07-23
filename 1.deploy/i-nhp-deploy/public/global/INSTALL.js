@@ -25,7 +25,7 @@ APP_GLOBAL.CONFIG = {
   ORG_CODE: 'X00000000000000',
   ORG_NAME: '四川大学华西医院',
   APP_LOGO: './image/logo/kzdz.png',
-  APP_NAME: '全民健康信息化平台',
+  APP_NAME: '全民健康平台',
   APP_NAME_EN: 'Hospital Information System',
   APP_NAME_ICON: './image/logo/from_title.png',
   AVATAR: './image/avatar/Avatar_02.gif',
@@ -42,6 +42,31 @@ APP_GLOBAL.CONFIG = {
 
 //登录页轮播图,后期做配置
 APP_GLOBAL.CAROUSEL = [{ fit: 'fill', url: './image/carousel/login.png' }]
+let ApplicationList = [
+  { name: '药品综合监管平台', path: 'ypjg-yp', en: 'Drug Comprehensive Platform' },
+  { name: '区域分级诊疗平台', path: 'fjzl-fj', en: 'Graded diagnosis Platform' },
+  { name: '健康宣教平台', path: 'jkxj-xj', en: 'Health Education Platform' },
+  { name: '区域数据资源中心', path: 'sjzy-dz', en: 'Data Resources Center' },
+  { name: '全民健康平台', path: 'nhp-qm', en: 'National Health Platform' },
+  { name: '统一身份认证中心', path: 'sqzx-ss', en: 'Authentication Center' },
+  { name: '检查检验互认平台', path: 'jcjyhr-jy', en: 'Mutual Recognition Platform' },
+  { name: '区域决策分析中心', path: 'jjfx-jc', en: 'Decision Analysis Center' },
+  { name: '数据研判决策一体化平台', path: 'ypjcpt-jc', en: 'Data Integration Platform' },
+  { name: '区域医疗中心', path: 'localhost', en: 'MSC' },
+]
+
+//获取当前页面的URL
+let fullURL = window.location.href;
+
+let filters = ApplicationList.find(item => {
+  //fullURL 中 包含 item.path
+  return fullURL.indexOf(item.path) > -1
+})
+if (filters) {
+  APP_GLOBAL.CONFIG.APP_NAME = filters.name
+  APP_GLOBAL.CONFIG.APP_NAME_EN = filters.en
+}
+
 
 APP_GLOBAL.APP_LOGIN_ICON = {
   userIcon: './image/icon/user.png',
@@ -196,7 +221,7 @@ APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
   'basis--i-context': 'http://10.8.0.58:3080/',
   'demo--i-test': 'http://10.8.0.58:3081/',
-  'i-nhp-web': 'http://10.8.0.58:3087/',
+  'i-nhp-web': 'http://192.168.1.7:3087/',
   'i-epc': 'http://10.8.0.58:3089/',
 }
 //应用地址--发布
