@@ -1,3 +1,7 @@
+<template>
+  <div>1</div>
+</template>
+
 <!-- <template>
   <div class="w-h-p100">
     <div v-loading="state.loading" element-loading-text="正在登录中..." class="w-h-p100">
