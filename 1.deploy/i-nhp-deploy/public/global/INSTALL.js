@@ -209,6 +209,7 @@ APP_GLOBAL.ENV.PRO = {
   'i-rec-web': 'http://192.168.110.90/dev/webapp/i-rec-web',
   'i-hos-base': 'http://192.168.110.90/dev/webapp/i-hos-base',
   'i-portal-web': 'http://192.168.110.90/dev/webapp/i-portal-web',
+  'i-emr': 'http://192.168.110.90/dev/webapp/i-emr',
 }
 //注册全局方法
 APP_GLOBAL.FUNC = {}
