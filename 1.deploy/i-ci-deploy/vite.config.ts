@@ -114,7 +114,7 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
       exclude: [],
     },
     build: {
-      target: 'esnext',
+      target: [],
       outDir: buildPath || 'dist',
       assetsDir: 'static',
       // assetsInlineLimit: 5096,
@@ -122,28 +122,6 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
       // manifest: true,
       // Terser 相对较慢，但大多数情况下构建后的文件体积更小。ESbuild 最小化混淆更快但构建后的文件相对更大。
       minify: !isEnvProduction ? 'esbuild' : 'terser',
-      // chunkSizeWarningLimit: 1500,
-      rollupOptions: {
-        output: {
-          chunkFileNames: 'static/js/[name]-[hash].js',
-          entryFileNames: 'static/js/[name]-[hash].js',
-          assetFileNames: 'static/[ext]/[name]-[hash].[ext]',
-        },
-        manualChunks: function (id) {
-          //静态资源分拆打包
-          if (id.includes('node_modules')) {
-            const parts = id.toString().split('node_modules/')[1]
-            if (parts) {
-              const chunk = parts.split('/')[0]
-              return chunk || null
-            }
-          }
-          return null
-        },
-        onwarn(warning, warn) {
-          console.warn(`[rollup warning] ${warning.message}`)
-        },
-      },
       terserOptions: {
         compress: {
           // 生产环境去除console

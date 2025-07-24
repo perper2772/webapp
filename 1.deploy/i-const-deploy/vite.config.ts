@@ -110,20 +110,6 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
       cssCodeSplit: true,
       // Terser 相对较慢，但大多数情况下构建后的文件体积更小。ESbuild 最小化混淆更快但构建后的文件相对更大。
       minify: !isEnvProduction ? 'esbuild' : 'terser',
-      chunkSizeWarningLimit: 1500,
-      rollupOptions: {
-        output: {
-          chunkFileNames: 'static/js/[name]-[hash].js',
-          entryFileNames: 'static/js/[name]-[hash].js',
-          assetFileNames: 'static/[ext]/[name]-[hash].[ext]',
-        },
-        manualChunks: function (id) {
-          //静态资源分拆打包
-          if (id.includes('node_modules')) {
-            return id.toString().split('node_modules/')[1].split('/')[0].toString()
-          }
-        },
-      },
       terserOptions: {
         compress: {
           // 生产环境去除console
