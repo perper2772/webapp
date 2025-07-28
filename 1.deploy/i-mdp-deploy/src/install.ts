@@ -15,15 +15,9 @@ export default (app: any) => {
   //基础组件
   app.use(usePinia)
   app.use(useElementPlus)
-  app.use(useNaiveUI)
-  app.use(useVueGridLayout)
-  app.use(useIcons5)
   //公共模块
   app.use(directives)
   //注册应用
-  app.use(useIContext)
-  app.use(useISystem)
-  app.use(useIBdp)
   //注册路由
   app.use(router)
   app.use(useMicroApp)

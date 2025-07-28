@@ -215,6 +215,10 @@
           tool.message('登出成功!', 'success')
           //跳转到登录
           router.replace({ name: 'login' })
+          if (APP_GLOBAL.CONFIG.SSO) {
+            // 跳转到 http://192.168.110.90/base/kzkj-official-web/#/
+            window.location.href = APP_GLOBAL.CONFIG.SSO_URL
+          }
         })
       })
       .catch(() => {
@@ -229,6 +233,7 @@
     justify-content: flex-end;
     align-items: center;
   }
+
   .tool-bar-box {
     transition: all 0.5s;
     transform-origin: center center;
@@ -240,6 +245,7 @@
     height: 100vh !important;
     overflow: hidden;
   }
+
   .headers-avatar {
     width: 32px;
     height: 32px;
@@ -256,16 +262,19 @@
     display: flex;
     justify-content: center;
     align-items: center;
+
     p {
       margin: 0;
       padding: 0 10px;
       line-height: 1.4em;
       font-family: '思源黑体 CN Regular';
+
       span {
         &:nth-of-type(2) {
           display: block;
         }
       }
+
       &:nth-of-type(2) {
         border-left: 1px solid #d8d8d8;
         font-weight: bold;
@@ -274,6 +283,7 @@
       }
     }
   }
+
   .headers-dropDown {
     position: fixed;
     top: 48px;
@@ -287,6 +297,7 @@
     width: 95px;
     flex-direction: column;
     transition: all 0.2s;
+
     &::before {
       content: '';
       display: block;
@@ -312,12 +323,14 @@
       z-index: -13;
       background: transparent;
     }
+
     &.active {
       height: auto;
       overflow: initial;
       padding: 5px;
     }
   }
+
   .headers-dropDown {
     position: fixed;
     top: 48px;
@@ -331,6 +344,7 @@
     width: 95px;
     flex-direction: column;
     transition: all 0.2s;
+
     &::before {
       content: '';
       display: block;
@@ -356,12 +370,14 @@
       z-index: -13;
       background: transparent;
     }
+
     &.active {
       height: auto;
       overflow: initial;
       padding: 5px;
     }
   }
+
   .headers-right-box {
     transition: all 0.5s;
     transform-origin: center center;

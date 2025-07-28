@@ -2,7 +2,7 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 import NProgress from 'nprogress'
 import 'nprogress/nprogress.css'
 
-import { Index, LoginMSC, ViewWindow } from '@e-hit/kernel--i-context'
+import { Index, LoginMSC, sso, ViewWindow } from '@e-hit/kernel--i-context'
 //ViewManager
 import { useAppStore, useNoteStore, useSessionStore, useViewStore } from '@e-hit/shared--stores'
 import { func } from '@e-hit/shared--utils'
@@ -23,6 +23,11 @@ const constRouter = [
     path: '/login',
     name: 'login',
     component: LoginMSC, //Login ViewManager
+  },
+  {
+    path: '/sso',
+    name: 'sso',
+    component: sso, //Login ViewManager
   },
   {
     path: '/index',
@@ -64,12 +69,12 @@ router.beforeEach((to, from, next) => {
   }
 
   const SessionStore = useSessionStore()
-  if (SessionStore.GET_LOCK() && to.name !== 'login') {
+  if (SessionStore.GET_LOCK() && to.name !== 'login' && to.name !== 'sso') {
     console.log('页面已锁定,无法跳转')
     next(false)
   } else {
     const TOKEN = func.GET_TOKEN()
-    if (!TOKEN && to.name !== 'login') {
+    if (!TOKEN && to.name !== 'login' && to.name !== 'sso') {
       next({ name: 'login' })
     } else {
       if (to.matched.length === 0) {
