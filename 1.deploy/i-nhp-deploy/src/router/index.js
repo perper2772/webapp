@@ -2,7 +2,7 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 import NProgress from 'nprogress'
 import 'nprogress/nprogress.css'
 
-import { Index, LoginMSC,sso, ViewWindow } from '@e-hit/kernel--i-context'
+import { Index, LoginMSC, sso, ViewWindow } from '@e-hit/kernel--i-context'
 //ViewManager
 import { useAppStore, useNoteStore, useSessionStore, useViewStore } from '@e-hit/shared--stores'
 import { func } from '@e-hit/shared--utils'
@@ -24,7 +24,7 @@ const constRouter = [
     name: 'login',
     component: LoginMSC, //Login ViewManager
   },
-    {
+  {
     path: '/sso',
     name: 'sso',
     component: sso, //Login ViewManager

@@ -1,8 +1,6 @@
 <template>
   <div class="w-h-p100">
-    <div class="be-logging" v-loading="state.logging" :element-loading-text="state.loggingText">
-      正在登录中...
-    </div>
+    <div class="be-logging" v-loading="state.logging" :element-loading-text="state.loggingText"> 正在登录中... </div>
   </div>
 </template>
 
@@ -224,6 +222,37 @@ const ssoLogin = (ticket) => {
         },
       })
     }
+    _this.$http.requestJSON('post', url, params).then((response) => {
+      if (response.code === 'KZ0000') {
+        state.loggingText == '登录成功，正在跳转...'
+        SET_TOKEN(response.data.userToken)
+        state.LOGON = UA_FORMAT({ ...response.data, accId: state.accId }, true)
+        state.LOGON.business = {
+          orgName: state.LOGON.deptName,
+          orgCode: state.LOGON.deptCode,
+          orgId: state.LOGON.deptId,
+          emplCode: state.LOGON.empCode,
+          emplName: state.LOGON.empName,
+          emplId: state.LOGON.empId,
+          //平台名称
+          platformName: state.LOGON.orgName,
+          //平台编码
+          platformCode: state.LOGON.orgCode,
+          //平台id
+          platformId: state.LOGON.orgId,
+        }
+        APP_GLOBAL.CONFIG.SSO = true
+        SET_LOGON(state.LOGON)
+        router.push({ name: 'index' })
+      } else {
+        ElMessageBox.alert(`登录失败,${response.message}`, '提示', {
+          confirmButtonText: 'OK',
+          callback: () => {
+            window.location.href = APP_GLOBAL.CONFIG.SSO_URL
+          },
+        })
+      }
+    })
   })
 }
 onMounted(() => {

@@ -56,9 +56,9 @@ let ApplicationList = [
 ]
 
 //获取当前页面的URL
-let fullURL = window.location.href;
+let fullURL = window.location.href
 
-let filters = ApplicationList.find(item => {
+let filters = ApplicationList.find((item) => {
   //fullURL 中 包含 item.path
   return fullURL.indexOf(item.path) > -1
 })
@@ -66,7 +66,6 @@ if (filters) {
   APP_GLOBAL.CONFIG.APP_NAME = filters.name
   APP_GLOBAL.CONFIG.APP_NAME_EN = filters.en
 }
-
 
 APP_GLOBAL.APP_LOGIN_ICON = {
   userIcon: './image/icon/user.png',

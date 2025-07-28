@@ -147,7 +147,7 @@
 </template>
 
 <script setup>
-import { reactive, onMounted, nextTick, computed,getCurrentInstance } from 'vue'
+import { reactive, onMounted, nextTick, computed, getCurrentInstance } from 'vue'
 import { useViewStore, useSessionStore } from '@e-hit/shared--stores'
 import { VIcon, VWindow } from '@e-hit/shared--modules'
 import { http, tool, func } from '@e-hit/shared--utils'
@@ -218,10 +218,8 @@ const logout = function () {
         }
       })
     })
-    .catch(() => {
-      tool.message('已取消!', 'info')
-    })
 }
+
 </script>
 <style lang="scss" scoped>
 .tool-bar {
