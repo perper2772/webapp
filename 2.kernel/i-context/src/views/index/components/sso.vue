@@ -213,14 +213,14 @@ const ssoLogin = (ticket) => {
         //平台id
         platformId: state.LOGON.orgId,
       }
-      APP_GLOBAL.CONFIG.SSO = true
       SET_LOGON(state.LOGON)
+      sessionStorage.setItem('SSO_URL', route.query.ssoUrl)
       router.push({ name: 'index' })
     } else {
       ElMessageBox.alert(`登录失败,${response.message}`, '提示', {
         confirmButtonText: 'OK',
         callback: () => {
-          window.location.href = APP_GLOBAL.CONFIG.SSO_URL
+          window.location.href = route.query.ssoUrl
         },
       })
     }

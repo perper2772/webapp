@@ -17,6 +17,7 @@ APP_GLOBAL.API = {
     //用户
     'before-role-list-query': APP_GLOBAL.CONFIG.BASE_URL + '/origin/system/sysUser/beforeLoginGetRoleList', //用户角色菜单查询
     login: APP_GLOBAL.CONFIG.BASE_URL + '/origin/system/sysUser/login', // 登录
+
     'before-login-getName': APP_GLOBAL.CONFIG.BASE_URL + '/origin/system/sysUser/beforeLoginGetUserName', //登录根据账号查用户名
     'user-query': APP_GLOBAL.CONFIG.BASE_URL + '/origin/system/sysUser/pageList', //用户查询
     'user-delete': APP_GLOBAL.CONFIG.BASE_URL + '/origin/system/sysUser/deleteByIds', //用户删除

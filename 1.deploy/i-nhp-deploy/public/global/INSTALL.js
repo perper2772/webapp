@@ -38,8 +38,6 @@ APP_GLOBAL.CONFIG = {
   //   // APP_LOGO: '../image/logo/logo_chengan_01.png',
   //   APP_LOGIN_LOGO: '../image/logo/logo_chengan_02.png',
   PRODUCTORG: 'MSC', // 产品编码
-  SSO: false, // 是否启是SSO登录
-  SSO_URL: 'http://192.168.110.90/base/kzkj-official-web/#/',
 }
 
 //登录页轮播图,后期做配置
@@ -223,7 +221,7 @@ APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
   'basis--i-context': 'http://10.8.0.58:3080/',
   'demo--i-test': 'http://10.8.0.58:3081/',
-  'i-nhp-web': 'http://192.168.1.7:3087/',
+  'i-nhp-web': 'http://localhost:3087/',
   'i-epc': 'http://10.8.0.58:3089/',
 }
 //应用地址--发布
