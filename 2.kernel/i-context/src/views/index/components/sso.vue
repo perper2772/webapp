@@ -1,5 +1,9 @@
 <template>
-  <div>1</div>
+  <div class="w-h-p100">
+    <div class="be-logging" v-loading="state.logging" :element-loading-text="state.loggingText">
+      正在登录中...
+    </div>
+  </div>
 </template>
 
 <!-- <template>
@@ -165,6 +169,84 @@
         state.loading = false
       })
   }
-</script>
+</script>-->
+<script setup>
+import { reactive, onMounted, ref, getCurrentInstance } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
+import { SET_TOKEN, SET_LOGON } from '@e-hit/shared--utils'
+import { UA_VERIFY, UA_FORMAT } from '../../login/login'
 
-<style lang="scss" scoped></style> -->
+const router = useRouter()
+const route = useRoute()
+const instance = getCurrentInstance()
+const _this = instance?.proxy
+const state = reactive({
+  LOGON: {},
+  logging: false,
+  loggingText: '登录中...',
+})
+const ssoLogin = (ticket) => {
+  state.logging = true
+  state.loggingText = '登录中...'
+  const url = APP_GLOBAL.API['BASIS']['login']
+  let params = {
+    type: 2,
+    ticket: ticket
+  }
+  _this.$http.requestJSON('post', url, params).then((response) => {
+    if (response.code === 'KZ0000') {
+      state.loggingText == '登录成功，正在跳转...'
+      SET_TOKEN(response.data.userToken)
+      state.LOGON = UA_FORMAT({ ...response.data, accId: state.accId }, true)
+      state.LOGON.business = {
+        orgName: state.LOGON.deptName,
+        orgCode: state.LOGON.deptCode,
+        orgId: state.LOGON.deptId,
+        emplCode: state.LOGON.empCode,
+        emplName: state.LOGON.empName,
+        emplId: state.LOGON.empId,
+        //平台名称
+        platformName: state.LOGON.orgName,
+        //平台编码
+        platformCode: state.LOGON.orgCode,
+        //平台id
+        platformId: state.LOGON.orgId,
+      }
+      APP_GLOBAL.CONFIG.SSO = true
+      SET_LOGON(state.LOGON)
+      router.push({ name: 'index' })
+    } else {
+      ElMessageBox.alert(`登录失败,${response.message}`, '提示', {
+        confirmButtonText: 'OK',
+        callback: () => {
+          window.location.href = APP_GLOBAL.CONFIG.SSO_URL
+        },
+      })
+    }
+  })
+}
+onMounted(() => {
+  // 获取  路由参数 //voucher
+  const ticket = route.query.voucher
+  ssoLogin(ticket)
+})
+</script>
+<style lang="scss" scoped>
+.w-h-p100 {
+  width: 100%;
+  height: 100%;
+
+  .be-logging {
+    font-size: 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+    width: 130px;
+    height: 50px;
+    line-height: 50px;
+  }
+}
+</style>

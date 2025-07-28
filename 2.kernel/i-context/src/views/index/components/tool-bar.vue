@@ -25,37 +25,28 @@
     </div>
 
     <!-- 下拉按钮 -->
-    <div
-      class="headers-dropDown-icon"
-      @mouseenter="
-        () => {
-          state.isHeadDropDown = true
-        }
-      "
-    >
-      <el-button
-        :style="{
-          padding: '3px 3px',
-          borderRadius: '50%',
-          background: '#F5F5F5',
-          borderColor: '#F5F5F5',
-          height: 'auto',
-          marginRight: '10px',
-        }"
-      >
+    <div class="headers-dropDown-icon" @mouseenter="
+      () => {
+        state.isHeadDropDown = true
+      }
+    ">
+      <el-button :style="{
+        padding: '3px 3px',
+        borderRadius: '50%',
+        background: '#F5F5F5',
+        borderColor: '#F5F5F5',
+        height: 'auto',
+        marginRight: '10px',
+      }">
         <v-icon value="el#arrow-down" color="#606266" />
       </el-button>
     </div>
 
-    <div
-      class="headers-right headers-dropDown"
-      :class="state.isHeadDropDown ? 'active' : ''"
-      @mouseleave="
-        () => {
-          state.isHeadDropDown = false
-        }
-      "
-    >
+    <div class="headers-right headers-dropDown" :class="state.isHeadDropDown ? 'active' : ''" @mouseleave="
+      () => {
+        state.isHeadDropDown = false
+      }
+    ">
       <div class="headers-right-box">
         <el-tooltip content="切换角色" placement="left-start">
           <el-button text @click="initUA" :style="{ padding: '0' }">
@@ -147,229 +138,242 @@
     </VWindow>
 
     <!-- 计算器 -->
-    <v-calc
-      :visible="state.calcVisible"
-      @closeCalculator="
-        (flag) => {
-          state.calcVisible = flag
-        }
-      "
-    />
+    <v-calc :visible="state.calcVisible" @closeCalculator="
+      (flag) => {
+        state.calcVisible = flag
+      }
+    " />
   </div>
 </template>
 
 <script setup>
-  import { reactive, onMounted, nextTick, computed } from 'vue'
-  import { useViewStore, useSessionStore } from '@e-hit/shared--stores'
-  import { VIcon, VWindow } from '@e-hit/shared--modules'
-  import { http, tool, func } from '@e-hit/shared--utils'
-  import { useTheme } from '@e-hit/shared--hooks'
-  const { theme } = useTheme()
-  import { useRouter, useRoute } from 'vue-router'
-  import AppSetting from './AppSetting.vue'
-  import LogonCard from './logon-card.vue'
-  import MessageRecord from './messageRecord.vue'
-  import MsgCard from './msg-card.vue'
-  import RoleCard from './role-card.vue'
-  import ChangePassword from './ChangePassword.vue'
-  import AutoServer from './autoServer.vue'
+import { reactive, onMounted, nextTick, computed } from 'vue'
+import { useViewStore, useSessionStore } from '@e-hit/shared--stores'
+import { VIcon, VWindow } from '@e-hit/shared--modules'
+import { http, tool, func } from '@e-hit/shared--utils'
+import { useTheme } from '@e-hit/shared--hooks'
+const { theme } = useTheme()
+import { useRouter, useRoute } from 'vue-router'
+import AppSetting from './AppSetting.vue'
+import LogonCard from './logon-card.vue'
+import MessageRecord from './messageRecord.vue'
+import MsgCard from './msg-card.vue'
+import RoleCard from './role-card.vue'
+import ChangePassword from './ChangePassword.vue'
+import AutoServer from './autoServer.vue'
 
-  const router = useRouter()
-  const curRoute = useRoute()
-  const ViewStore = useViewStore()
-  const SessionStore = useSessionStore()
+const router = useRouter()
+const curRoute = useRoute()
+const ViewStore = useViewStore()
+const SessionStore = useSessionStore()
 
-  const state = reactive({
-    drawer_change_theme: false,
-    drawer_server: false,
-    UaVisible: false,
-    isFullscreen: false,
-    isLock: false,
-    vh: '100%',
-    isChangePassword: false,
-    isHeadDropDown: false,
-    isLock: false,
-    avatar: APP_GLOBAL.CONFIG.AVATAR,
-    isHeadDropDown: false,
-    calcVisible: false,
-  })
+const state = reactive({
+  drawer_change_theme: false,
+  drawer_server: false,
+  UaVisible: false,
+  isFullscreen: false,
+  isLock: false,
+  vh: '100%',
+  isChangePassword: false,
+  isHeadDropDown: false,
+  isLock: false,
+  avatar: APP_GLOBAL.CONFIG.AVATAR,
+  isHeadDropDown: false,
+  calcVisible: false,
+})
 
-  const LOGON = computed(() => func.GET_LOGON())
+const LOGON = computed(() => func.GET_LOGON())
 
-  const initUA = function () {
-    state.UaVisible = true
-  }
+const initUA = function () {
+  state.UaVisible = true
+}
 
-  //锁屏
-  const lockwindow = function () {
-    func.SET_LOCK(LOGON.value['USER.ID'], true)
-    SessionStore.SET_LOCK(true)
-  }
+//锁屏
+const lockwindow = function () {
+  func.SET_LOCK(LOGON.value['USER.ID'], true)
+  SessionStore.SET_LOCK(true)
+}
 
-  const logout = function () {
-    tool
-      .confirm('确认登出?')
-      .then(() => {
-        func.REMOVE_TOKEN()
-        ViewStore.CLEAR_VIEWS().then(() => {
-          tool.message('登出成功!', 'success')
-          //跳转到登录
-          router.replace({ name: 'login' })
-        })
+const logout = function () {
+  tool
+    .confirm('确认登出?')
+    .then(() => {
+      func.REMOVE_TOKEN()
+      ViewStore.CLEAR_VIEWS().then(() => {
+        tool.message('登出成功!', 'success')
+        //跳转到登录
+        router.replace({ name: 'login' })
+        if (APP_GLOBAL.CONFIG.SSO) {
+          // 跳转到 http://192.168.110.90/base/kzkj-official-web/#/
+          window.location.href = APP_GLOBAL.CONFIG.SSO_URL
+        }
       })
-      .catch(() => {
-        tool.message('已取消!', 'info')
-      })
-  }
+    })
+    .catch(() => {
+      tool.message('已取消!', 'info')
+    })
+}
 </script>
 <style lang="scss" scoped>
-  .tool-bar {
-    width: 100%;
-    height: 100%;
-    justify-content: flex-end;
-    align-items: center;
-  }
-  .tool-bar-box {
-    transition: all 0.5s;
-    transform-origin: center center;
-    margin-right: 5px;
-    margin-left: 5px;
-  }
+.tool-bar {
+  width: 100%;
+  height: 100%;
+  justify-content: flex-end;
+  align-items: center;
+}
 
-  .el-drawer__body {
-    height: 100vh !important;
-    overflow: hidden;
-  }
-  .headers-avatar {
-    width: 32px;
-    height: 32px;
-    background-position: center -8px;
-    background-repeat: no-repeat;
-    background-size: 100px;
-    border: 1px solid rgba(0, 0, 0, 0.18);
-    border-radius: 4px;
-    margin-left: 10px;
-  }
+.tool-bar-box {
+  transition: all 0.5s;
+  transform-origin: center center;
+  margin-right: 5px;
+  margin-left: 5px;
+}
 
-  .headers-avatar-info {
-    font-size: var(--theme-font-size);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    p {
-      margin: 0;
-      padding: 0 10px;
-      line-height: 1.4em;
-      font-family: '思源黑体 CN Regular';
-      span {
-        &:nth-of-type(2) {
-          display: block;
-        }
-      }
+.el-drawer__body {
+  height: 100vh !important;
+  overflow: hidden;
+}
+
+.headers-avatar {
+  width: 32px;
+  height: 32px;
+  background-position: center -8px;
+  background-repeat: no-repeat;
+  background-size: 100px;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 4px;
+  margin-left: 10px;
+}
+
+.headers-avatar-info {
+  font-size: var(--theme-font-size);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  p {
+    margin: 0;
+    padding: 0 10px;
+    line-height: 1.4em;
+    font-family: '思源黑体 CN Regular';
+
+    span {
       &:nth-of-type(2) {
-        border-left: 1px solid #d8d8d8;
-        font-weight: bold;
-        line-height: 30px;
-        font-size: 1.4rem;
+        display: block;
       }
     }
+
+    &:nth-of-type(2) {
+      border-left: 1px solid #d8d8d8;
+      font-weight: bold;
+      line-height: 30px;
+      font-size: 1.4rem;
+    }
   }
-  .headers-dropDown {
-    position: fixed;
-    top: 48px;
-    right: 5px;
-    height: 0;
-    overflow: hidden;
-    box-shadow: 0px 0px 6px rgb(0 0 0 / 30%);
-    z-index: 999;
+}
+
+.headers-dropDown {
+  position: fixed;
+  top: 48px;
+  right: 5px;
+  height: 0;
+  overflow: hidden;
+  box-shadow: 0px 0px 6px rgb(0 0 0 / 30%);
+  z-index: 999;
+  background: #fff;
+  border-radius: 2px;
+  width: 95px;
+  flex-direction: column;
+  transition: all 0.2s;
+
+  &::before {
+    content: '';
+    display: block;
+    width: 10px;
+    height: 10px;
+    position: absolute;
+    right: 10px;
+    top: -5px;
+    z-index: -13;
     background: #fff;
-    border-radius: 2px;
-    width: 95px;
-    flex-direction: column;
-    transition: all 0.2s;
-    &::before {
-      content: '';
-      display: block;
-      width: 10px;
-      height: 10px;
-      position: absolute;
-      right: 10px;
-      top: -5px;
-      z-index: -13;
-      background: #fff;
-      transform: rotate(45deg);
-      box-shadow: -2px -2px 2px hsl(0deg 0% 0% / 10%);
-    }
-
-    &::after {
-      content: '';
-      display: block;
-      width: 60px;
-      height: 50px;
-      position: absolute;
-      left: 0;
-      top: -48px;
-      z-index: -13;
-      background: transparent;
-    }
-    &.active {
-      height: auto;
-      overflow: initial;
-      padding: 5px;
-    }
+    transform: rotate(45deg);
+    box-shadow: -2px -2px 2px hsl(0deg 0% 0% / 10%);
   }
-  .headers-dropDown {
-    position: fixed;
-    top: 48px;
-    right: 5px;
-    height: 0;
-    overflow: hidden;
-    box-shadow: 0px 0px 6px rgb(0 0 0 / 30%);
-    z-index: 999;
+
+  &::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 50px;
+    position: absolute;
+    left: 0;
+    top: -48px;
+    z-index: -13;
+    background: transparent;
+  }
+
+  &.active {
+    height: auto;
+    overflow: initial;
+    padding: 5px;
+  }
+}
+
+.headers-dropDown {
+  position: fixed;
+  top: 48px;
+  right: 5px;
+  height: 0;
+  overflow: hidden;
+  box-shadow: 0px 0px 6px rgb(0 0 0 / 30%);
+  z-index: 999;
+  background: #fff;
+  border-radius: 2px;
+  width: 95px;
+  flex-direction: column;
+  transition: all 0.2s;
+
+  &::before {
+    content: '';
+    display: block;
+    width: 10px;
+    height: 10px;
+    position: absolute;
+    right: 10px;
+    top: -5px;
+    z-index: -13;
     background: #fff;
-    border-radius: 2px;
-    width: 95px;
-    flex-direction: column;
-    transition: all 0.2s;
-    &::before {
-      content: '';
-      display: block;
-      width: 10px;
-      height: 10px;
-      position: absolute;
-      right: 10px;
-      top: -5px;
-      z-index: -13;
-      background: #fff;
-      transform: rotate(45deg);
-      box-shadow: -2px -2px 2px hsl(0deg 0% 0% / 10%);
-    }
-
-    &::after {
-      content: '';
-      display: block;
-      width: 60px;
-      height: 50px;
-      position: absolute;
-      left: 0;
-      top: -48px;
-      z-index: -13;
-      background: transparent;
-    }
-    &.active {
-      height: auto;
-      overflow: initial;
-      padding: 5px;
-    }
-  }
-  .headers-right-box {
-    transition: all 0.5s;
-    transform-origin: center center;
-    margin: 5px;
+    transform: rotate(45deg);
+    box-shadow: -2px -2px 2px hsl(0deg 0% 0% / 10%);
   }
 
-  .headers-right-box-msg {
-    color: #333 !important;
-    padding-left: 5px;
+  &::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 50px;
+    position: absolute;
+    left: 0;
+    top: -48px;
+    z-index: -13;
+    background: transparent;
   }
+
+  &.active {
+    height: auto;
+    overflow: initial;
+    padding: 5px;
+  }
+}
+
+.headers-right-box {
+  transition: all 0.5s;
+  transform-origin: center center;
+  margin: 5px;
+}
+
+.headers-right-box-msg {
+  color: #333 !important;
+  padding-left: 5px;
+}
 </style>

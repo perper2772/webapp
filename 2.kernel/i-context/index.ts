@@ -2,7 +2,8 @@ import { withInstall } from '@e-hit/shared--utils'
 
 import Index1 from './src/views/index/index.vue'
 import Login1 from './src/views/login/login.vue'
-import LoginMSC1 from './src/views/login/loginMSC.vue'
+import LoginMsc from './src/views/login/loginMSC.vue'
+import ssoMsc from './src/views/index/components/sso.vue'
 import ViewWindow1 from './src/views/display/view-window.vue'
 
 // 系统框架样式
@@ -32,7 +33,8 @@ export * from './src/utils'
 
 export const Index = withInstall(Index1)
 export const Login = withInstall(Login1)
-export const LoginMSC = withInstall(LoginMSC1)
+export const LoginMSC = withInstall(LoginMsc)
+export const sso = withInstall(ssoMsc)
 export const ViewWindow = withInstall(ViewWindow1)
 
 export {

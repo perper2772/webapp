@@ -25,8 +25,8 @@ APP_GLOBAL.CONFIG = {
   ORG_CODE: 'X00000000000000',
   ORG_NAME: '四川大学华西医院',
   APP_LOGO: './image/logo/kzdz.png',
-  APP_NAME: '全民健康平台',
-  APP_NAME_EN: 'Hospital Information System',
+  APP_NAME: '全民健康信息化平台',
+  APP_NAME_EN: 'National Health Platform',
   APP_NAME_ICON: './image/logo/from_title.png',
   AVATAR: './image/avatar/Avatar_02.gif',
   //   PAY_URL: 'http://192.168.110.75/dev/kzkj/hos/pay',
@@ -38,6 +38,8 @@ APP_GLOBAL.CONFIG = {
   //   // APP_LOGO: '../image/logo/logo_chengan_01.png',
   //   APP_LOGIN_LOGO: '../image/logo/logo_chengan_02.png',
   PRODUCTORG: 'MSC', // 产品编码
+  SSO: false, // 是否启是SSO登录
+  SSO_URL: 'http://192.168.110.90/base/kzkj-official-web/#/',
 }
 
 //登录页轮播图,后期做配置
@@ -47,12 +49,12 @@ let ApplicationList = [
   { name: '区域分级诊疗平台', path: 'fjzl-fj', en: 'Graded diagnosis Platform' },
   { name: '健康宣教平台', path: 'jkxj-xj', en: 'Health Education Platform' },
   { name: '区域数据资源中心', path: 'sjzy-dz', en: 'Data Resources Center' },
-  { name: '全民健康平台', path: 'nhp-qm', en: 'National Health Platform' },
+  { name: '全民健康信息化平台', path: 'nhp-qm', en: 'National Health Platform' },
   { name: '统一身份认证中心', path: 'sqzx-ss', en: 'Authentication Center' },
   { name: '检查检验互认平台', path: 'jcjyhr-jy', en: 'Mutual Recognition Platform' },
   { name: '区域决策分析中心', path: 'jjfx-jc', en: 'Decision Analysis Center' },
   { name: '数据研判决策一体化平台', path: 'ypjcpt-jc', en: 'Data Integration Platform' },
-  { name: '区域医疗中心', path: 'localhost', en: 'MSC' },
+  { name: '全民健康信息化平台', path: 'localhost', en: 'National Health Platform' },
 ]
 
 //获取当前页面的URL
