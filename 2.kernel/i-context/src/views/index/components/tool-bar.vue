@@ -203,19 +203,17 @@ const logout = function () {
     .then(() => {
       let loginOut = APP_GLOBAL.CONFIG.BASE_URL + "/origin/system/sysUser/loginOut"
       _this.$http.requestJSON('post', loginOut, {}).then((response) => {
-        if (response.code === 'KZ0000') {
-          func.REMOVE_TOKEN()
-          ViewStore.CLEAR_VIEWS().then(() => {
-            tool.message('登出成功!', 'success')
-            //跳转到登录
-            let SSO_URL = sessionStorage.getItem("SSO_URL")
-            if (SSO_URL) {
-              window.location.href = SSO_URL
-            } else {
-              router.replace({ name: 'login' })
-            }
-          })
-        }
+        func.REMOVE_TOKEN()
+        ViewStore.CLEAR_VIEWS().then(() => {
+          tool.message('登出成功!', 'success')
+          //跳转到登录
+          let SSO_URL = sessionStorage.getItem("SSO_URL")
+          if (SSO_URL) {
+            window.location.href = SSO_URL
+          } else {
+            router.replace({ name: 'login' })
+          }
+        })
       })
     })
 }
