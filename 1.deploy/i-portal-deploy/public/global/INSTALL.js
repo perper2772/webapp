@@ -199,11 +199,11 @@ APP_GLOBAL.ENV.DEV = {
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {
-  'basis--i-context': 'http://localhost:4004',
-  'demo--i-test': 'http://localhost:4005',
-  'i-portal-web': 'http://192.168.110.90/dev/webapp/i-portal-web',
-  'i-portal': 'http://10.8.0.110:7000/portal-esb',
-  'i-epc': 'http://192.168.110.90/dev/webapp/i-epc',
+  'basis--i-context': 'http://localhost:4004/',
+  'demo--i-test': 'http://localhost:4005/',
+  'i-portal-web': 'http://192.168.110.90/dev/webapp/i-portal-web/',
+  'i-portal': 'http://10.8.0.110:7000/portal-esb/',
+  'i-epc': 'http://192.168.110.90/dev/webapp/i-epc/',
 }
 //注册全局方法
 APP_GLOBAL.FUNC = {}

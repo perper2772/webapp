@@ -191,17 +191,15 @@ APP_GLOBAL.LOGIN = ''
 //应用地址--开发
 APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
-  'basis--i-context': 'http://localhost:3080',
-  'demo--i-test': 'http://localhost:3081',
-  'i-epc': 'http://10.8.0.54:3089',
+  'basis--i-context': 'http://localhost:3080/',
+  'demo--i-test': 'http://localhost:3081/',
+  'i-epc': 'http://10.8.0.54:3089/',
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {
-  'basis--i-context': 'http://localhost:4004',
-  'demo--i-test': 'http://localhost:4005',
-  'i-epc': 'http://192.168.110.90/dev/webapp/i-epc',
-  'i-emr': 'http://192.168.110.90/dev/webapp/i-emr',
-  'i-rec-web': 'http://192.168.110.90/dev/webapp/i-rec-web',
+  'i-epc': 'http://192.168.110.90/dev/webapp/i-epc/',
+  'i-emr': 'http://192.168.110.90/dev/webapp/i-emr/',
+  'i-rec-web': 'http://192.168.110.90/dev/webapp/i-rec-web/',
 }
 //注册全局方法
 APP_GLOBAL.FUNC = {}

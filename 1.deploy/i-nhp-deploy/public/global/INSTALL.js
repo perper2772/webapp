@@ -225,15 +225,15 @@ APP_GLOBAL.ENV.DEV = {
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {
-  'basis--i-context': 'http://localhost:4004',
-  'demo--i-test': 'http://localhost:4005',
-  'i-nhp-web': 'http://192.168.110.90/dev/webapp/i-nhp-web',
-  'i-nhp': 'http://10.8.0.110:7000/nhp-esb',
-  'i-epc': 'http://192.168.110.90/dev/webapp/i-epc',
-  'i-rec-web': 'http://192.168.110.90/dev/webapp/i-rec-web',
-  'i-hos-base': 'http://192.168.110.90/dev/webapp/i-hos-base',
-  'i-portal-web': 'http://192.168.110.90/dev/webapp/i-portal-web',
-  'i-emr': 'http://192.168.110.90/dev/webapp/i-emr',
+  'basis--i-context': 'http://localhost:4004/',
+  'demo--i-test': 'http://localhost:4005/',
+  'i-nhp-web': 'http://192.168.110.90/dev/webapp/i-nhp-web/',
+  'i-nhp': 'http://10.8.0.110:7000/nhp-esb/',
+  'i-epc': 'http://192.168.110.90/dev/webapp/i-epc/',
+  'i-rec-web': 'http://192.168.110.90/dev/webapp/i-rec-web/',
+  'i-hos-base': 'http://192.168.110.90/dev/webapp/i-hos-base/',
+  'i-portal-web': 'http://192.168.110.90/dev/webapp/i-portal-web/',
+  'i-emr': 'http://192.168.110.90/dev/webapp/i-emr/',
 }
 //注册全局方法
 APP_GLOBAL.FUNC = {}
