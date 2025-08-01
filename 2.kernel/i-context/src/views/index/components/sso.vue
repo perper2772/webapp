@@ -1,6 +1,6 @@
 <template>
   <div class="w-h-p100">
-    <div class="be-logging" v-loading="state.logging" :element-loading-text="state.loggingText"> 正在登录中... </div>
+    <div class="be-logging" v-loading="state.logging" :element-loading-text="state.loggingText"> </div>
   </div>
 </template>
 
@@ -211,14 +211,14 @@
           //平台id
           platformId: state.LOGON.orgId,
         }
-        APP_GLOBAL.CONFIG.SSO = true
         SET_LOGON(state.LOGON)
+        sessionStorage.setItem('SSO_URL', route.query.ssoUrl)
         router.push({ name: 'index' })
       } else {
         ElMessageBox.alert(`登录失败,${response.message}`, '提示', {
           confirmButtonText: 'OK',
           callback: () => {
-            window.location.href = APP_GLOBAL.CONFIG.SSO_URL
+            window.location.href = route.query.ssoUrl
           },
         })
       }

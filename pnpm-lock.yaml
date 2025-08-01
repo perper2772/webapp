@@ -6,10 +6,10 @@ importers:
     dependencies:
       '@codemirror/lang-java':
         specifier: ^6.0.1
-        version: 6.0.1
+        version: 6.0.2
       '@codemirror/lang-javascript':
         specifier: ^6.2.2
-        version: 6.2.2
+        version: 6.2.4
       '@codemirror/lang-vue':
         specifier: ^0.1.3
         version: 0.1.3
@@ -21,10 +21,10 @@ importers:
         version: 6.1.2
       '@codemirror/language':
         specifier: ^6.10.2
-        version: 6.10.2
+        version: 6.11.2
       '@codemirror/theme-one-dark':
         specifier: ^6.1.2
-        version: 6.1.2
+        version: 6.1.3
       '@e-hit/internal--i-messsage':
         specifier: workspace:^
         version: link:internal/i-messsage
@@ -90,22 +90,22 @@ importers:
         version: 0.1.4(vue@3.5.17)
       '@vue/shared':
         specifier: ^3.4.27
-        version: 3.4.27
+        version: 3.5.18
       '@vueuse/core':
         specifier: ^10.11.0
-        version: 10.11.0(vue@3.5.17)
+        version: 10.11.1(vue@3.5.17)
       axios:
         specifier: ^1.7.2
-        version: 1.7.2
+        version: 1.11.0
       codemirror:
         specifier: ^6.0.1
-        version: 6.0.1
+        version: 6.0.2
       deepmerge:
         specifier: ^4.3.1
         version: 4.3.1
       element-plus:
         specifier: ^2.9.0
-        version: 2.9.0(vue@3.5.17)
+        version: 2.10.4(vue@3.5.17)
       element-resize-detector:
         specifier: ^1.2.4
         version: 1.2.4
@@ -138,7 +138,7 @@ importers:
         version: 0.2.0
       pinia:
         specifier: 2.1.7
-        version: 2.1.7(typescript@5.4.5)(vue@3.5.17)
+        version: 2.1.7(typescript@5.8.3)(vue@3.5.17)
       pinia-plugin-persist:
         specifier: ^1.0.0
         version: 1.0.0(pinia@2.1.7)(vue@3.5.17)
@@ -147,7 +147,7 @@ importers:
         version: 3.26.0
       prismjs:
         specifier: ^1.29.0
-        version: 1.29.0
+        version: 1.30.0
       qs:
         specifier: ^6.14.0
         version: 6.14.0
@@ -159,25 +159,25 @@ importers:
         version: 2.0.1
       uuid:
         specifier: ^9.0.0
-        version: 9.0.0
+        version: 9.0.1
       vkbeautify:
         specifier: ^0.99.3
         version: 0.99.3
       vue:
         specifier: 3.5.17
-        version: 3.5.17(typescript@5.4.5)
+        version: 3.5.17(typescript@5.8.3)
       vue-codemirror:
         specifier: ^6.1.1
-        version: 6.1.1(codemirror@6.0.1)(vue@3.5.17)
+        version: 6.1.1(codemirror@6.0.2)(vue@3.5.17)
       vue-draggable-plus:
         specifier: ^0.5.3
-        version: 0.5.3(@types/sortablejs@1.15.8)
+        version: 0.5.6(@types/sortablejs@1.15.8)
       vue-grid-layout:
         specifier: 3.0.0-beta1
-        version: 3.0.0-beta1(@interactjs/core@1.10.27)(@interactjs/utils@1.10.27)(typescript@5.4.5)
+        version: 3.0.0-beta1(@interactjs/core@1.10.27)(@interactjs/utils@1.10.27)(typescript@5.8.3)
       vue-router:
         specifier: ^4.3.3
-        version: 4.3.3(vue@3.5.17)
+        version: 4.5.1(vue@3.5.17)
       vuedraggable:
         specifier: ^4.1.0
         version: 4.1.0(vue@3.5.17)
@@ -187,34 +187,34 @@ importers:
     devDependencies:
       '@types/lodash':
         specifier: ^4.17.5
-        version: 4.17.5
+        version: 4.17.20
       '@types/lodash-es':
         specifier: ^4.17.12
         version: 4.17.12
       '@types/node':
         specifier: ^20.14.2
-        version: 20.14.2
+        version: 20.19.9
       '@types/nprogress':
         specifier: ^0.2.3
         version: 0.2.3
       '@typescript-eslint/eslint-plugin':
         specifier: ^7.13.0
-        version: 7.13.0(@typescript-eslint/parser@7.13.0)(eslint@9.4.0)(typescript@5.4.5)
+        version: 7.18.0(@typescript-eslint/parser@7.18.0)(eslint@9.32.0)(typescript@5.8.3)
       '@typescript-eslint/parser':
         specifier: ^7.13.0
-        version: 7.13.0(eslint@9.4.0)(typescript@5.4.5)
+        version: 7.18.0(eslint@9.32.0)(typescript@5.8.3)
       '@vitejs/plugin-vue':
         specifier: ^5.0.5
-        version: 5.0.5(vite@5.3.0)(vue@3.5.17)
+        version: 5.2.4(vite@5.4.19)(vue@3.5.17)
       '@vitejs/plugin-vue-jsx':
         specifier: ^1.3.9
-        version: 1.3.9
+        version: 1.3.10
       '@vue/compiler-sfc':
         specifier: ^3.4.27
-        version: 3.4.27
+        version: 3.5.18
       '@vue/runtime-core':
         specifier: ^3.4.27
-        version: 3.4.27
+        version: 3.5.18
       babel-core:
         specifier: ^6.26.3
         version: 6.26.3
@@ -223,52 +223,52 @@ importers:
         version: 6.26.0
       eslint:
         specifier: ^9.4.0
-        version: 9.4.0
+        version: 9.32.0
       eslint-config-airbnb-base:
         specifier: ^15.0.0
-        version: 15.0.0(eslint-plugin-import@2.29.1)(eslint@9.4.0)
+        version: 15.0.0(eslint-plugin-import@2.32.0)(eslint@9.32.0)
       eslint-config-prettier:
         specifier: ^9.1.0
-        version: 9.1.0(eslint@9.4.0)
+        version: 9.1.2(eslint@9.32.0)
       eslint-import-resolver-alias:
         specifier: ^1.1.2
-        version: 1.1.2(eslint-plugin-import@2.29.1)
+        version: 1.1.2(eslint-plugin-import@2.32.0)
       eslint-plugin-import:
         specifier: ^2.29.1
-        version: 2.29.1(@typescript-eslint/parser@7.13.0)(eslint@9.4.0)
+        version: 2.32.0(@typescript-eslint/parser@7.18.0)(eslint@9.32.0)
       eslint-plugin-prettier:
         specifier: ^5.1.3
-        version: 5.1.3(eslint-config-prettier@9.1.0)(eslint@9.4.0)(prettier@3.3.2)
+        version: 5.5.3(eslint-config-prettier@9.1.2)(eslint@9.32.0)(prettier@3.6.2)
       eslint-plugin-vue:
         specifier: ^9.26.0
-        version: 9.26.0(eslint@9.4.0)
+        version: 9.33.0(eslint@9.32.0)
       lint-staged:
         specifier: ^15.2.7
-        version: 15.2.7
+        version: 15.5.2
       npm-run-all:
         specifier: ^4.1.5
         version: 4.1.5
       prettier:
         specifier: ^3.3.2
-        version: 3.3.2
+        version: 3.6.2
       sass:
         specifier: ^1.77.5
-        version: 1.77.5
+        version: 1.89.2
       typescript:
         specifier: ^5.4.5
-        version: 5.4.5
+        version: 5.8.3
       vite:
         specifier: ^5.3.0
-        version: 5.3.0(@types/node@20.14.2)(sass@1.77.5)
+        version: 5.4.19(@types/node@20.19.9)(sass@1.89.2)
       vite-plugin-html:
         specifier: ^2.0.7
-        version: 2.0.7(vite@5.3.0)
+        version: 2.1.2(vite@5.4.19)
       vue-eslint-parser:
         specifier: ^9.4.3
-        version: 9.4.3(eslint@9.4.0)
+        version: 9.4.3(eslint@9.32.0)
       vue-tsc:
         specifier: ^1.8.19
-        version: 1.8.19(typescript@5.4.5)
+        version: 1.8.27(typescript@5.8.3)
 
   1.deploy/i-ci-deploy: {}
 
@@ -382,7 +382,7 @@ packages:
     resolution: {integrity: sha512-fXSwMQqitTGeHLBC08Eq5yXz2m37E4pJX1qAU1+2cNedz/ifv/bVXft90VeSav5nFO61EcNgwr0aJxbyPaWBPg==}
     engines: {node: '>=6.9.0'}
     dependencies:
-      '@babel/types': 7.28.1
+      '@babel/types': 7.28.2
     dev: true
 
   /@babel/helper-compilation-targets@7.27.2:
@@ -457,7 +457,7 @@ packages:
     resolution: {integrity: sha512-URMGH08NzYFhubNSGJrpUEphGKQwMQYBySzat5cAByY1/YgIRkULnIy3tAMeszlL/so2HbeilYloUmSpd7GdVw==}
     engines: {node: '>=6.9.0'}
     dependencies:
-      '@babel/types': 7.28.1
+      '@babel/types': 7.28.2
     dev: true
 
   /@babel/helper-plugin-utils@7.27.1:
@@ -507,7 +507,7 @@ packages:
     engines: {node: '>=6.9.0'}
     dependencies:
       '@babel/template': 7.27.2
-      '@babel/types': 7.28.1
+      '@babel/types': 7.28.2
     dev: true
 
   /@babel/parser@7.28.0:
@@ -562,15 +562,15 @@ packages:
       - supports-color
     dev: true
 
-  /@babel/runtime-corejs3@7.28.0:
-    resolution: {integrity: sha512-nlIXnSqLcBij8K8TtkxbBJgfzfvi75V1pAKSM7dUXejGw12vJAqez74jZrHTsJ3Z+Aczc5Q/6JgNjKRMsVU44g==}
+  /@babel/runtime-corejs3@7.28.2:
+    resolution: {integrity: sha512-FVFaVs2/dZgD3Y9ZD+AKNKjyGKzwu0C54laAXWUXgLcVXcCX6YZ6GhK2cp7FogSN2OA0Fu+QT8dP3FUdo9ShSQ==}
     engines: {node: '>=6.9.0'}
     dependencies:
       core-js-pure: 3.44.0
     dev: false
 
-  /@babel/runtime@7.27.6:
-    resolution: {integrity: sha512-vbavdySgbTTrmFE+EsiqUTzlOr5bzlnJtUv9PynGCAKvfQqjIXbvFdumPM/GxMDfyuGMJaJAU6TO4zc1Jf1i8Q==}
+  /@babel/runtime@7.28.2:
+    resolution: {integrity: sha512-KHp2IflsnGywDjBWDkR9iEqiWSpc8GIi0lgTT3mOElT0PP1tG26P4tmFI2YvAdzgq9RGyoHZQEIEdZy6Ec5xCA==}
     engines: {node: '>=6.9.0'}
     dev: false
 
@@ -608,7 +608,7 @@ packages:
   /@codemirror/autocomplete@6.18.6:
     resolution: {integrity: sha512-PHHBXFomUs5DF+9tCOM/UoW6XQ4R44lLNNhRaW9PKPTU0D7lIjRg3ElxaJnTwsl/oHiR93WSXDBrekhoUGCPtg==}
     dependencies:
-      '@codemirror/language': 6.10.2
+      '@codemirror/language': 6.11.2
       '@codemirror/state': 6.5.2
       '@codemirror/view': 6.38.1
       '@lezer/common': 1.2.3
@@ -617,7 +617,7 @@ packages:
   /@codemirror/commands@6.8.1:
     resolution: {integrity: sha512-KlGVYufHMQzxbdQONiLyGQDUW0itrLZwq3CcY7xpv9ZLRHqzkBSoteocBHtMCoY7/Ci4xhzSrToIeLg7FxHuaw==}
     dependencies:
-      '@codemirror/language': 6.10.2
+      '@codemirror/language': 6.11.2
       '@codemirror/state': 6.5.2
       '@codemirror/view': 6.38.1
       '@lezer/common': 1.2.3
@@ -627,7 +627,7 @@ packages:
     resolution: {integrity: sha512-kr5fwBGiGtmz6l0LSJIbno9QrifNMUusivHbnA1H6Dmqy4HZFte3UAICix1VuKo0lMPKQr2rqB+0BkKi/S3Ejg==}
     dependencies:
       '@codemirror/autocomplete': 6.18.6
-      '@codemirror/language': 6.10.2
+      '@codemirror/language': 6.11.2
       '@codemirror/state': 6.5.2
       '@lezer/common': 1.2.3
       '@lezer/css': 1.3.0
@@ -638,8 +638,8 @@ packages:
     dependencies:
       '@codemirror/autocomplete': 6.18.6
       '@codemirror/lang-css': 6.3.1
-      '@codemirror/lang-javascript': 6.2.2
-      '@codemirror/language': 6.10.2
+      '@codemirror/lang-javascript': 6.2.4
+      '@codemirror/language': 6.11.2
       '@codemirror/state': 6.5.2
       '@codemirror/view': 6.38.1
       '@lezer/common': 1.2.3
@@ -650,7 +650,7 @@ packages:
   /@codemirror/lang-java@6.0.1:
     resolution: {integrity: sha512-OOnmhH67h97jHzCuFaIEspbmsT98fNdhVhmA3zCxW0cn7l8rChDhZtwiwJ/JOKXgfm4J+ELxQihxaI7bj7mJRg==}
     dependencies:
-      '@codemirror/language': 6.10.2
+      '@codemirror/language': 6.11.2
       '@lezer/java': 1.1.3
     dev: false
 
@@ -658,7 +658,7 @@ packages:
     resolution: {integrity: sha512-VGQfY+FCc285AhWuwjYxQyUQcYurWlxdKYT4bqwr3Twnd5wP5WSeu52t4tvvuWmljT4EmgEgZCqSieokhtY8hg==}
     dependencies:
       '@codemirror/autocomplete': 6.18.6
-      '@codemirror/language': 6.10.2
+      '@codemirror/language': 6.11.2
       '@codemirror/lint': 6.8.5
       '@codemirror/state': 6.5.2
       '@codemirror/view': 6.38.1
@@ -670,8 +670,8 @@ packages:
     resolution: {integrity: sha512-QSKdtYTDRhEHCfo5zOShzxCmqKJvgGrZwDQSdbvCRJ5pRLWBS7pD/8e/tH44aVQT6FKm0t6RVNoSUWHOI5vNug==}
     dependencies:
       '@codemirror/lang-html': 6.4.9
-      '@codemirror/lang-javascript': 6.2.2
-      '@codemirror/language': 6.10.2
+      '@codemirror/lang-javascript': 6.2.4
+      '@codemirror/language': 6.11.2
       '@lezer/common': 1.2.3
       '@lezer/highlight': 1.2.1
       '@lezer/lr': 1.4.2
@@ -681,7 +681,7 @@ packages:
     resolution: {integrity: sha512-3z0blhicHLfwi2UgkZYRPioSgVTo9PV5GP5ducFH6FaHy0IAJRg+ixj5gTR1gnT/glAIC8xv4w2VL1LoZfs+Jg==}
     dependencies:
       '@codemirror/autocomplete': 6.18.6
-      '@codemirror/language': 6.10.2
+      '@codemirror/language': 6.11.2
       '@codemirror/state': 6.5.2
       '@codemirror/view': 6.38.1
       '@lezer/common': 1.2.3
@@ -692,7 +692,7 @@ packages:
     resolution: {integrity: sha512-dxrfG8w5Ce/QbT7YID7mWZFKhdhsaTNOYjOkSIMt1qmC4VQnXSDSYVHHHn8k6kJUfIhtLo8t1JJgltlxWdsITw==}
     dependencies:
       '@codemirror/autocomplete': 6.18.6
-      '@codemirror/language': 6.10.2
+      '@codemirror/language': 6.11.2
       '@codemirror/state': 6.5.2
       '@lezer/common': 1.2.3
       '@lezer/highlight': 1.2.1
@@ -736,7 +736,7 @@ packages:
   /@codemirror/theme-one-dark@6.1.2:
     resolution: {integrity: sha512-F+sH0X16j/qFLMAfbciKTxVOwkdAS336b7AXTKOZhy8BR3eH/RelsnLgLFINrpST63mmN2OuwUt0W2ndUgYwUA==}
     dependencies:
-      '@codemirror/language': 6.10.2
+      '@codemirror/language': 6.11.2
       '@codemirror/state': 6.5.2
       '@codemirror/view': 6.38.1
       '@lezer/highlight': 1.2.1
@@ -767,6 +767,9 @@ packages:
   /@e-hit/shared--hooks@0.0.0-alpha.1:
     resolution: {integrity: sha512-vViktwhcz8yO3YrpxpRu0c97ZTdHd063qHcs5libCQGzSB2oUABUPnaJ+AbakQtnQrrNSOP/GHsPflRjDJtz/g==}
     dev: false
+  /@e-hit/shared--hooks@0.0.0-alpha.1:
+    resolution: {integrity: sha512-vViktwhcz8yO3YrpxpRu0c97ZTdHd063qHcs5libCQGzSB2oUABUPnaJ+AbakQtnQrrNSOP/GHsPflRjDJtz/g==}
+    dev: false
 
   /@e-hit/shared--i-designer@0.0.0-alpha.0(vue@3.5.17):
     resolution: {integrity: sha512-+tiuD7LhXBei4feS3lRlP5kq7N2/2N6o7Ke6LniXWEyB5yUav6xkNPpn468dwuGd7f5hePI8b6T2ngTyOWYb/g==}
@@ -782,6 +785,10 @@ packages:
     resolution: {integrity: sha512-jX+2YxolTU3IzMjYj+jJ1umQ1kCL6K4NMAdjQJiNKkOUKEsMM1bRZ0+ZAtlJWmGrGIrOKcX7wLFxQyBhCrem/A==}
     peerDependencies:
       pinia-plugin-persist: ^1.0.0
+  /@e-hit/shared--installs@0.0.0-alpha.1(pinia-plugin-persist@1.0.0):
+    resolution: {integrity: sha512-jX+2YxolTU3IzMjYj+jJ1umQ1kCL6K4NMAdjQJiNKkOUKEsMM1bRZ0+ZAtlJWmGrGIrOKcX7wLFxQyBhCrem/A==}
+    peerDependencies:
+      pinia-plugin-persist: ^1.0.0
     dependencies:
       pinia-plugin-persist: 1.0.0(pinia@2.1.7)(vue@3.5.17)
     dev: false
@@ -791,8 +798,8 @@ packages:
     peerDependencies:
       vue: ^3.4.38
     dependencies:
-      '@codemirror/lang-java': 6.0.1
-      '@codemirror/lang-javascript': 6.2.2
+      '@codemirror/lang-java': 6.0.2
+      '@codemirror/lang-javascript': 6.2.4
       '@codemirror/lang-vue': 0.1.3
       '@codemirror/lang-xml': 6.1.0
       '@codemirror/lang-yaml': 6.1.2
@@ -806,10 +813,16 @@ packages:
 
   /@e-hit/shared--plugins@0.0.0-alpha.3:
     resolution: {integrity: sha512-8A9B0glKxZNf8e8wJZWVfm1vbMu4Z4UEYuRLnqxa/4IAaOG8eCx0t02UEU2kV4GYPa/uXAEusUymDVOm7jwPFw==}
+  /@e-hit/shared--plugins@0.0.0-alpha.3:
+    resolution: {integrity: sha512-8A9B0glKxZNf8e8wJZWVfm1vbMu4Z4UEYuRLnqxa/4IAaOG8eCx0t02UEU2kV4GYPa/uXAEusUymDVOm7jwPFw==}
     dependencies:
       crypto-js: 4.2.0
     dev: false
 
+  /@e-hit/shared--stores@0.0.0-alpha.2(pinia@2.1.7):
+    resolution: {integrity: sha512-a5lEz1DsiYo7yomu4t7EfkazctqGVIM6VS3BzbNUnpmwfRtEjg6n2Uv1ipQYefBdV8EaC5srXCovPxTCjzi5/Q==}
+    peerDependencies:
+      pinia: ^2.1.7
   /@e-hit/shared--stores@0.0.0-alpha.2(pinia@2.1.7):
     resolution: {integrity: sha512-a5lEz1DsiYo7yomu4t7EfkazctqGVIM6VS3BzbNUnpmwfRtEjg6n2Uv1ipQYefBdV8EaC5srXCovPxTCjzi5/Q==}
     peerDependencies:
@@ -829,7 +842,7 @@ packages:
       lodash-es: 4.17.21
       lodash-unified: 1.0.3(@types/lodash-es@4.17.12)(lodash-es@4.17.21)(lodash@4.17.21)
       ts-md5: 2.0.1
-      vue: 3.5.17(typescript@5.4.5)
+      vue: 3.5.17(typescript@5.8.3)
     transitivePeerDependencies:
       - '@types/lodash-es'
       - debug
@@ -1187,7 +1200,7 @@ packages:
       '@interactjs/utils': 1.10.27
     optionalDependencies:
       '@interactjs/interact': 1.10.27
-      vue: 3.5.17(typescript@5.4.5)
+      vue: 3.5.17(typescript@5.8.3)
     transitivePeerDependencies:
       - typescript
     dev: false
@@ -1603,7 +1616,7 @@ packages:
   /@types/lodash-es@4.17.12:
     resolution: {integrity: sha512-0NgftHUcV4v34VhXm8QBSftKVXtbkBG3ViCjs6+eJ5a6y6Mi/jiFGPc1sC7QK+9BFhWrURE3EOggmWaSxL9OzQ==}
     dependencies:
-      '@types/lodash': 4.17.5
+      '@types/lodash': 4.17.20
 
   /@types/lodash@4.17.5:
     resolution: {integrity: sha512-MBIOHVZqVqgfro1euRDWX7OO0fBVUUMrN6Pwm8LQsz8cWhEpihlvR70ENj3f40j58TNxZaWv2ndSkInykNBBJw==}
@@ -1675,10 +1688,10 @@ packages:
       typescript:
         optional: true
     dependencies:
-      '@typescript-eslint/scope-manager': 7.13.0
-      '@typescript-eslint/types': 7.13.0
-      '@typescript-eslint/typescript-estree': 7.13.0(typescript@5.4.5)
-      '@typescript-eslint/visitor-keys': 7.13.0
+      '@typescript-eslint/scope-manager': 7.18.0
+      '@typescript-eslint/types': 7.18.0
+      '@typescript-eslint/typescript-estree': 7.18.0(typescript@5.8.3)
+      '@typescript-eslint/visitor-keys': 7.18.0
       debug: 4.4.1
       eslint: 9.4.0
       typescript: 5.4.5
@@ -1728,8 +1741,8 @@ packages:
       typescript:
         optional: true
     dependencies:
-      '@typescript-eslint/types': 7.13.0
-      '@typescript-eslint/visitor-keys': 7.13.0
+      '@typescript-eslint/types': 7.18.0
+      '@typescript-eslint/visitor-keys': 7.18.0
       debug: 4.4.1
       globby: 11.1.0
       is-glob: 4.0.3
@@ -1761,7 +1774,7 @@ packages:
     resolution: {integrity: sha512-nxn+dozQx+MK61nn/JP+M4eCkHDSxSLDpgE3WcQo0+fkjEolnaB5jswvIKC4K56By8MMgIho7f1PVxERHEo8rw==}
     engines: {node: ^18.18.0 || >=20.0.0}
     dependencies:
-      '@typescript-eslint/types': 7.13.0
+      '@typescript-eslint/types': 7.18.0
       eslint-visitor-keys: 3.4.3
     dev: true
 
@@ -1818,7 +1831,7 @@ packages:
   /@volar/typescript@1.10.10:
     resolution: {integrity: sha512-4a2r5bdUub2m+mYVnLu2wt59fuoYWe7nf0uXtGHU8QQ5LDNfzAR0wK7NgDiQ9rcl2WT3fxT2AA9AylAwFtj50A==}
     dependencies:
-      '@volar/language-core': 1.10.10
+      '@volar/language-core': 1.11.1
       path-browserify: 1.0.1
     dev: true
 
@@ -2093,7 +2106,7 @@ packages:
       vue: ^3.2.0
     dependencies:
       dom-zindex: 1.0.6
-      vue: 3.5.17(typescript@5.4.5)
+      vue: 3.5.17(typescript@5.8.3)
       xe-utils: 3.7.8
     dev: false
 
@@ -2615,7 +2628,7 @@ packages:
     dependencies:
       '@codemirror/autocomplete': 6.18.6
       '@codemirror/commands': 6.8.1
-      '@codemirror/language': 6.10.2
+      '@codemirror/language': 6.11.2
       '@codemirror/lint': 6.8.5
       '@codemirror/search': 6.5.11
       '@codemirror/state': 6.5.2
@@ -2935,7 +2948,7 @@ packages:
       lodash-unified: 1.0.3(@types/lodash-es@4.17.12)(lodash-es@4.17.21)(lodash@4.17.21)
       memoize-one: 6.0.0
       normalize-wheel-es: 1.2.0
-      vue: 3.5.17(typescript@5.4.5)
+      vue: 3.5.17(typescript@5.8.3)
     transitivePeerDependencies:
       - '@vue/composition-api'
     dev: false
@@ -3214,6 +3227,7 @@ packages:
       object.groupby: 1.0.3
       object.values: 1.2.1
       semver: 6.3.1
+      string.prototype.trimend: 1.0.9
       tsconfig-paths: 3.15.0
     transitivePeerDependencies:
       - eslint-import-resolver-typescript
@@ -3294,12 +3308,15 @@ packages:
     dependencies:
       '@eslint-community/eslint-utils': 4.7.0(eslint@9.4.0)
       '@eslint-community/regexpp': 4.12.1
-      '@eslint/config-array': 0.15.1
+      '@eslint/config-array': 0.21.0
+      '@eslint/config-helpers': 0.3.0
+      '@eslint/core': 0.15.1
       '@eslint/eslintrc': 3.3.1
       '@eslint/js': 9.4.0
       '@humanwhocodes/module-importer': 1.0.1
-      '@humanwhocodes/retry': 0.3.1
-      '@nodelib/fs.walk': 1.2.8
+      '@humanwhocodes/retry': 0.4.3
+      '@types/estree': 1.0.8
+      '@types/json-schema': 7.0.15
       ajv: 6.12.6
       chalk: 4.1.2
       cross-spawn: 7.0.6
@@ -3317,15 +3334,11 @@ packages:
       ignore: 5.3.2
       imurmurhash: 0.1.4
       is-glob: 4.0.3
-      is-path-inside: 3.0.3
       json-stable-stringify-without-jsonify: 1.0.1
-      levn: 0.4.1
       lodash.merge: 4.6.2
       minimatch: 3.1.2
       natural-compare: 1.4.0
       optionator: 0.9.4
-      strip-ansi: 6.0.1
-      text-table: 0.2.0
     transitivePeerDependencies:
       - supports-color
     dev: true
@@ -3499,7 +3512,6 @@ packages:
     resolution: {integrity: sha512-hcg3ZmepS30/7BSFqRvoo3DOMQu7IjqxO5nCDt+zM9XWjb33Wg7ziNT+Qvqbuc3+gWpzO02JubVyk2G4Zvo1OQ==}
     engines: {node: '>=10'}
     dependencies:
-      at-least-node: 1.0.0
       graceful-fs: 4.2.11
       jsonfile: 6.1.0
       universalify: 2.0.1
@@ -3719,8 +3731,8 @@ packages:
     hasBin: true
     dependencies:
       camel-case: 4.1.2
-      clean-css: 4.2.4
-      commander: 4.1.1
+      clean-css: 5.3.3
+      commander: 8.3.0
       he: 1.2.0
       param-case: 3.0.4
       relateurl: 0.2.7
@@ -4120,16 +4132,16 @@ packages:
     engines: {node: '>=18.12.0'}
     hasBin: true
     dependencies:
-      chalk: 5.3.0
-      commander: 12.1.0
-      debug: 4.3.7
+      chalk: 5.4.1
+      commander: 13.1.0
+      debug: 4.4.1
       execa: 8.0.1
       lilconfig: 3.1.3
-      listr2: 8.2.5
+      listr2: 8.3.3
       micromatch: 4.0.8
       pidtree: 0.6.0
       string-argv: 0.3.2
-      yaml: 2.4.5
+      yaml: 2.8.0
     transitivePeerDependencies:
       - supports-color
     dev: true
@@ -4890,8 +4902,8 @@ packages:
     engines: {node: '>=14.0.0'}
     hasBin: true
     dependencies:
-      chokidar: 3.6.0
-      immutable: 4.3.7
+      chokidar: 4.0.3
+      immutable: 5.1.3
       source-map-js: 1.2.1
     dev: true
 
@@ -5237,9 +5249,9 @@ packages:
     engines: {node: '>=6.0.0'}
     hasBin: true
     dependencies:
+      '@jridgewell/source-map': 0.3.10
       acorn: 8.15.0
       commander: 2.20.3
-      source-map: 0.6.1
       source-map-support: 0.5.21
     dev: true
 
@@ -5421,6 +5433,9 @@ packages:
     peerDependencies:
       vite: '>=2.0.0'
     dependencies:
+      '@rollup/pluginutils': 4.2.1
+      dotenv: 10.0.0
+      dotenv-expand: 5.1.0
       ejs: 3.1.10
       fs-extra: 9.1.0
       html-minifier-terser: 5.1.1
@@ -5475,7 +5490,7 @@ packages:
       vue: 3.x
     dependencies:
       '@codemirror/commands': 6.8.1
-      '@codemirror/language': 6.10.2
+      '@codemirror/language': 6.11.2
       '@codemirror/state': 6.5.2
       '@codemirror/view': 6.38.1
       codemirror: 6.0.1
@@ -5580,8 +5595,8 @@ packages:
     peerDependencies:
       typescript: '*'
     dependencies:
-      '@vue/language-core': 1.8.19(typescript@5.4.5)
-      '@vue/typescript': 1.8.19(typescript@5.4.5)
+      '@volar/typescript': 1.11.1
+      '@vue/language-core': 1.8.27(typescript@5.8.3)
       semver: 7.7.2
       typescript: 5.4.5
     dev: true

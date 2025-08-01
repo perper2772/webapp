@@ -159,7 +159,7 @@
 </template>
 
 <script setup>
-  import { reactive, onMounted, nextTick, computed } from 'vue'
+  import { reactive, onMounted, nextTick, computed, getCurrentInstance } from 'vue'
   import { useViewStore, useSessionStore } from '@e-hit/shared--stores'
   import { VIcon, VWindow } from '@e-hit/shared--modules'
   import { http, tool, func } from '@e-hit/shared--utils'
@@ -173,6 +173,9 @@
   import RoleCard from './role-card.vue'
   import ChangePassword from './ChangePassword.vue'
   import AutoServer from './autoServer.vue'
+
+  const instance = getCurrentInstance()
+  const _this = instance?.proxy
 
   const router = useRouter()
   const curRoute = useRoute()
@@ -207,23 +210,22 @@
   }
 
   const logout = function () {
-    tool
-      .confirm('确认登出?')
-      .then(() => {
+    tool.confirm('确认登出?').then(() => {
+      let loginOut = APP_GLOBAL.CONFIG.BASE_URL + '/origin/system/sysUser/loginOut'
+      _this.$http.requestJSON('post', loginOut, {}).then((response) => {
         func.REMOVE_TOKEN()
         ViewStore.CLEAR_VIEWS().then(() => {
           tool.message('登出成功!', 'success')
           //跳转到登录
-          router.replace({ name: 'login' })
-          if (APP_GLOBAL.CONFIG.SSO) {
-            // 跳转到 http://192.168.110.90/base/kzkj-official-web/#/
-            window.location.href = APP_GLOBAL.CONFIG.SSO_URL
+          let SSO_URL = sessionStorage.getItem('SSO_URL')
+          if (SSO_URL) {
+            window.location.href = SSO_URL
+          } else {
+            router.replace({ name: 'login' })
           }
         })
       })
-      .catch(() => {
-        tool.message('已取消!', 'info')
-      })
+    })
   }
 </script>
 <style lang="scss" scoped>

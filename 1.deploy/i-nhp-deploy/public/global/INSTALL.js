@@ -25,8 +25,8 @@ APP_GLOBAL.CONFIG = {
   ORG_CODE: 'X00000000000000',
   ORG_NAME: '四川大学华西医院',
   APP_LOGO: './image/logo/kzdz.png',
-  APP_NAME: '全民健康信息化平台',
-  APP_NAME_EN: 'National Health Platform',
+  APP_NAME: '药品综合监管平台',
+  APP_NAME_EN: 'Drug Comprehensive Platform',
   APP_NAME_ICON: './image/logo/from_title.png',
   AVATAR: './image/avatar/Avatar_02.gif',
   //   PAY_URL: 'http://192.168.110.75/dev/kzkj/hos/pay',
@@ -38,8 +38,6 @@ APP_GLOBAL.CONFIG = {
   //   // APP_LOGO: '../image/logo/logo_chengan_01.png',
   //   APP_LOGIN_LOGO: '../image/logo/logo_chengan_02.png',
   PRODUCTORG: 'MSC', // 产品编码
-  SSO: false, // 是否启是SSO登录
-  SSO_URL: 'http://192.168.110.90/base/kzkj-official-web/#/',
 }
 
 //登录页轮播图,后期做配置
@@ -222,7 +220,7 @@ APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
   'basis--i-context': 'http://10.8.0.58:3080/',
   'demo--i-test': 'http://10.8.0.58:3081/',
-  'i-nhp-web': 'http://192.168.1.7:3087/',
+  'i-nhp-web': 'http://localhost:3087/',
   'i-epc': 'http://10.8.0.58:3089/',
 }
 //应用地址--发布
