@@ -27,9 +27,7 @@
         </el-descriptions-item>
         <el-descriptions-item label="短信模板编号">{{ state.formData.templateCode || '-' }}</el-descriptions-item>
         <el-descriptions-item label="短信类型">
-          <el-tag v-if="state.formData.smsType == 1" type="success">验证码</el-tag>
-          <el-tag v-else-if="state.formData.smsType == 2" type="primary">通知</el-tag>
-          <span v-else>-</span>
+          <span>{{ getValueByCode(props.smsTypeOptions, state.formData.smsType, 'name') }}</span>
         </el-descriptions-item>
       </el-descriptions>
       <el-row v-else>
@@ -50,8 +48,7 @@
         </el-form-item>
         <el-form-item label="短信类型" prop="smsType">
           <el-select v-model="state.formData.smsType" placeholder="请选择短信类型">
-            <el-option label="验证码" :value="1" />
-            <el-option label="通知" :value="2" />
+            <el-option v-for="item in props.smsTypeOptions" :key="item.code" :label="item.name" :value="item.code" />
           </el-select>
         </el-form-item>
         <el-form-item label="短信API模板编号" prop="templateCode">
@@ -85,13 +82,14 @@
   import { ElMessage } from 'element-plus'
   import { saveOrUpdateMessageLog, getMessageLogById } from '../../../api/textMessage'
   import { deepAssignObj } from '@e-hit/shared--utils'
-
+  import { getValueByCode } from '../../../utils/enum/enumApi'
   const props: any = defineProps({
     modelValue: {
       type: Boolean,
       default: false,
     },
     rowData: null,
+    smsTypeOptions: null,
   })
 
   const emits = defineEmits(['update:modelValue', 'getPage'])

@@ -21,24 +21,17 @@
         </el-form-item>
         <el-form-item label="模板类型" prop="messageType">
           <el-select v-model="form.messageType" filterable clearable placeholder="请选择模板类型">
-            <el-option v-for="item in messageTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
+            <el-option v-for="item in props.messageTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
         <el-form-item label="应用类型" prop="applyType">
-          <el-select v-model="form.applyType" filterable clearable placeholder="请选择应用类型">
-            <el-option v-for="item in applyTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
+          <el-select v-model="form.applyType" filterable clearable placeholder="请选择应用类型" @change="changeApplyType">
+            <el-option v-for="item in props.applyTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
-        <!-- his业务 -->
-        <el-form-item label="业务类型" prop="businessType" v-if="form.applyType === 'HIS'">
+        <el-form-item label="业务类型" prop="businessType">
           <el-select v-model="form.businessType" filterable clearable placeholder="请选择业务类型">
-            <el-option v-for="item in businessHISTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
-          </el-select>
-        </el-form-item>
-        <!-- 电子病历 -->
-        <el-form-item label="业务类型" prop="businessType" v-if="form.applyType === 'EMR'">
-          <el-select v-model="form.businessType" filterable clearable placeholder="请选择业务类型">
-            <el-option v-for="item in businessEMRTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
+            <el-option v-for="item in businessTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
         <el-form-item label="模板标题" prop="messageTitle">
@@ -66,7 +59,7 @@
         </el-form-item>
         <el-form-item label="链接类型" prop="linkType">
           <el-select v-model="form.linkType" filterable clearable placeholder="请选择链接类型">
-            <el-option v-for="item in linkTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
+            <el-option v-for="item in props.linkTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
         <el-form-item label="提示显示" prop="tipShow">
@@ -109,14 +102,8 @@
   import { reactive, computed, Ref, ref, onMounted } from 'vue'
   import { ElMessage } from 'element-plus'
   import { deepAssignObj } from '@e-hit/shared--utils'
-  import { saveInnerMessageTemplate, updateInnerMessageTemplate } from '../../api/inManage'
-  import {
-    messageTypeOptions,
-    businessHISTypeOptions,
-    businessEMRTypeOptions,
-    applyTypeOptions,
-    linkTypeOptions,
-  } from '../../utils/enum/enumApi.ts'
+  import { saveInnerMessageTemplate, updateInnerMessageTemplate, dictQueryDictionaryList } from '../../api/inManage'
+  import { recursiveAddNewKey } from '../../utils/enum/enumApi.ts'
   const props: any = defineProps({
     modelValue: {
       type: Boolean,
@@ -125,11 +112,15 @@
     rowData: null,
     docTempType: null,
     handleType: null,
+    messageTypeOptions: null,
+    applyTypeOptions: null,
+    linkTypeOptions: null,
   })
 
   const emits = defineEmits(['update:modelValue', 'getPage'])
   const formDataRef = ref<Element>()
   const loading = ref<boolean>(false)
+  const businessTypeOptions: Ref<any[]> = ref([])
   //计算属性
   const dialogVisible = computed({
     get: (): void => props.modelValue,
@@ -171,6 +162,21 @@
     tipTime: { required: true, message: '请输入提示时间', trigger: 'blur' },
     status: { required: true, message: '请选择状态', trigger: 'change' },
   })
+  const changeApplyType = (val: any) => {
+    if (!val) {
+      businessTypeOptions.value = []
+      form.businessType = ''
+      return
+    }
+    dictQueryDictionaryList({ parentCode: val }).then((res: any) => {
+      let data = res.data
+      for (let item of data) {
+        recursiveAddNewKey(item, ['label', 'value'], ['name', 'code'])
+      }
+      businessTypeOptions.value = data
+    })
+  }
+
   const submitForm = async (formEl: any): Promise<unknown> => {
     if (!formEl) return
     await formEl.validate((valid: Boolean): void => {
@@ -200,6 +206,13 @@
     //编辑赋值
     if (props.rowData) {
       deepAssignObj(form, props.rowData)
+      dictQueryDictionaryList({ parentCode: props.rowData.applyType }).then((res: any) => {
+        let data = res.data
+        for (let item of data) {
+          recursiveAddNewKey(item, ['label', 'value'], ['name', 'code'])
+        }
+        businessTypeOptions.value = data
+      })
     }
   })
 </script>

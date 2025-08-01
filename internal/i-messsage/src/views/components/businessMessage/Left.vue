@@ -8,7 +8,7 @@
       <el-form :model="formData" ref="formDataRef" inline class="formData">
         <el-form-item label="消息类型" prop="messageType">
           <el-select v-model="formData.messageType" filterable clearable placeholder="请选择模板类型" @change="onQuery">
-            <el-option v-for="item in messageTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
+            <el-option v-for="item in messageTypeOptions" :key="item.code" :label="item.name" :value="item.code" />
           </el-select>
         </el-form-item>
         <el-form-item label="发送开始日期" prop="startTime">
@@ -66,7 +66,7 @@
         <el-table-column label="消息标题" prop="messageTitle" show-overflow-tooltip />
         <el-table-column label="消息类型" prop="messageType" width="65">
           <template v-slot="scope">
-            {{ getEnumName(messageTypeOptions, scope.row.messageType) }}
+            {{ getValueByCode(messageTypeOptions, scope.row.messageType, 'name') }}
           </template>
         </el-table-column>
         <el-table-column label="内容" prop="messageContent" show-overflow-tooltip />
@@ -96,8 +96,8 @@
   // 搜索框组件引入
   import { usePagin } from '@e-hit/shared--hooks'
   import { func } from '@e-hit/shared--utils'
-  import { findInnerMessageRecordPage, updateBatchReadStatus } from '../../../api/inManage'
-  import { messageTypeOptions, ReadState, getEnumName } from '../../../utils/enum/enumApi.ts'
+  import { findInnerMessageRecordPage, updateBatchReadStatus, dictQueryDictionaryList } from '../../../api/inManage'
+  import { ReadState, getEnumName, GlobalDictCode, getValueByCode } from '../../../utils/enum/enumApi.ts'
   import Bus from '../../../utils/eventBus.ts'
   const emits = defineEmits(['select'])
   const tableRef = ref<TableInstance>() //表格实例
@@ -117,6 +117,7 @@
     busModal: false,
     rowData: null,
   })
+  const messageTypeOptions: Ref<any[]> = ref([])
   //获取分页参数
   const { pageNum, pageSize, total, layout, pageSizes, handleSizeChange, handleCurrentChange }: any = usePagin(getData)
   function getData(): void {
@@ -187,9 +188,19 @@
     },
     { deep: true }
   )
+
+  // 消息类型
+  const getMessageTypeOptions = (): void => {
+    dictQueryDictionaryList({ parentCode: GlobalDictCode.MESSAGE_TEMPLATE_TYPE }).then((res: any) => {
+      let data = res.data
+      messageTypeOptions.value = data
+    })
+  }
+
   onMounted((): void => {
     //初始化请求
     onQuery()
+    getMessageTypeOptions()
     executeBusFun()
     //缓存激活
     onActivated(() => {

@@ -67,3 +67,41 @@ export function getEnumName(nameCodeEnum: any, valueEnum: string | number, getKe
     }
   }
 }
+
+/**
+ * 根据 code 从列表中获取指定字段的值
+ * @param {Array} list - 数据列表
+ * @param {string} code - 查询的 code
+ * @param {string} field - 要返回的字段名，默认 'name'
+ * @returns {any|null}
+ */
+export function getValueByCode(list: any, code: any, field = 'name') {
+  const item = list.find((item: any) => item.code === code)
+  return item ? item[field] : ''
+}
+
+export const recursiveAddNewKey = (item: any, keyArr: string[], valArr: string[]): void => {
+  // item: 每一条数据
+  // keyArr： 需要在每一条数据去新增的字段
+  // valArr： 在每条新增字段与keyArr相对应取item中字段的值
+  //添加树菜单的label和value字段
+  for (let i: number = 0; i < keyArr.length; i++) {
+    if (!!item[valArr[i]]) {
+      item[keyArr[i]] = item[valArr[i]]
+    }
+  }
+  // 如果有子菜单项，递归处理
+  if (item.children) {
+    item.children = JSON.parse(JSON.stringify(item.children))
+    item.children.forEach((child: any): void => recursiveAddNewKey(child, keyArr, valArr))
+  }
+}
+
+// =================【 字典code对象】======================
+export const GlobalDictCode: any = {
+  TEXT_MESSAGE_TYPE: 'TEXT_MESSAGE_TYPE', // 短信类型
+  MESSAGE_TEMPLATE_TYPE: 'MESSAGE_TEMPLATE_TYPE', // 站内消息类型
+  BUSINESS_TYPE: 'BUSINESS_TYPE', // 站内消息模板应用类型
+  IN_MESSAGE_LINK_TYPE: 'IN_MESSAGE_LINK_TYPE', // 站内消息链接类型
+  SYSTEM_NOTIIC_TYPE: 'SYSTEM_NOTIIC_TYPE', // 系统通知类型
+}

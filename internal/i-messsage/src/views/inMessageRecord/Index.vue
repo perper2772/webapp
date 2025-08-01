@@ -23,20 +23,19 @@
           </el-select>
         </el-form-item>
         <el-form-item label="应用类型" prop="applyType">
-          <el-select v-model="state.formData.applyType" filterable clearable placeholder="请选择应用类型" @change="onQuery">
+          <el-select
+            v-model="state.formData.applyType"
+            filterable
+            clearable
+            placeholder="请选择应用类型"
+            @change="changeApplyType"
+          >
             <el-option v-for="item in applyTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
-        <!-- his业务 -->
-        <el-form-item label="业务类型" prop="businessType" v-if="state.formData.applyType === 'HIS'">
+        <el-form-item label="业务类型" prop="businessType">
           <el-select v-model="state.formData.businessType" filterable clearable placeholder="请选择业务类型" @change="onQuery">
-            <el-option v-for="item in businessHISTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
-          </el-select>
-        </el-form-item>
-        <!-- 电子病历 -->
-        <el-form-item label="业务类型" prop="businessType" v-if="state.formData.applyType === 'EMR'">
-          <el-select v-model="state.formData.businessType" filterable clearable placeholder="请选择业务类型" @change="onQuery">
-            <el-option v-for="item in businessEMRTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
+            <el-option v-for="item in businessTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
         <el-form-item label="阅读状态">
@@ -53,35 +52,30 @@
     <template #default>
       <el-table :data="state.tableData" stripe border highlight-current-row v-loading="state.tableLoading">
         <el-table-column label="序号" type="index" align="center" width="55" />
-        <el-table-column label="用户类型" prop="sendUserType" />
-        <el-table-column label="用户编码" prop="sendUserId" />
-        <el-table-column label="发送人姓名" prop="sendUserName" />
-        <el-table-column label="发送人科室" prop="sendDeptName" />
-        <el-table-column label="模板编码" prop="innerMessageCode" />
-        <el-table-column label="模板参数" prop="messageTemplateParam" />
-        <el-table-column label="模板类型" prop="messageType">
+        <el-table-column label="用户类型" prop="sendUserType" show-overflow-tooltip />
+        <el-table-column label="用户编码" prop="sendUserId" show-overflow-tooltip />
+        <el-table-column label="发送人姓名" prop="sendUserName" show-overflow-tooltip />
+        <el-table-column label="发送人科室" prop="sendDeptName" show-overflow-tooltip />
+        <el-table-column label="模板编码" prop="innerMessageCode" show-overflow-tooltip />
+        <el-table-column label="模板参数" prop="messageTemplateParam" show-overflow-tooltip />
+        <el-table-column label="模板类型" prop="messageType" show-overflow-tooltip>
           <template v-slot="scope">
             {{ getEnumName(messageTypeOptions, scope.row.messageType) }}
           </template>
         </el-table-column>
-        <el-table-column label="应用类型" prop="applyType">
+        <el-table-column label="应用类型" prop="applyType" show-overflow-tooltip>
           <template v-slot="scope">
             {{ getEnumName(applyTypeOptions, scope.row.applyType) }}
           </template>
         </el-table-column>
-        <el-table-column label="业务类型" prop="businessType">
+        <el-table-column label="业务类型" prop="businessTypeName" show-overflow-tooltip> </el-table-column>
+        <el-table-column label="消息标题" prop="messageTitle" show-overflow-tooltip />
+        <el-table-column label="消息内容" prop="messageContent" show-overflow-tooltip />
+        <el-table-column label="跳转地址" prop="linkAddress" show-overflow-tooltip />
+        <el-table-column label="跳转参数" prop="linkAddressParam" show-overflow-tooltip />
+        <el-table-column label="阅读状态" prop="readStatus" show-overflow-tooltip>
           <template v-slot="scope">
-            <span v-if="scope.row.applyType === 'HIS'"> {{ getEnumName(businessHISTypeOptions, scope.row.businessType) }}</span>
-            <span v-if="scope.row.applyType === 'EMR'"> {{ getEnumName(businessEMRTypeOptions, scope.row.businessType) }}</span>
-          </template>
-        </el-table-column>
-        <el-table-column label="消息标题" prop="messageTitle" />
-        <el-table-column label="消息内容" prop="messageContent" />
-        <el-table-column label="跳转地址" prop="linkAddress" />
-        <el-table-column label="跳转参数" prop="linkAddressParam" />
-        <el-table-column label="阅读状态" prop="readStatus">
-          <template v-slot="scope">
-            {{ getEnumName(applyTypeOptions, scope.row.readStatus) }}
+            {{ getEnumName(ReadState, scope.row.readStatus) }}
           </template>
         </el-table-column>
         <el-table-column label="阅读完成时间" prop="readTime" />
@@ -107,27 +101,30 @@
     </template>
   </v-main>
   <!-- 新增、修改 -->
-  <FormModal v-model="state.formModal" @getPage="onQuery" v-if="state.formModal" :rowData="state.rowData" />
+  <FormModal
+    v-model="state.formModal"
+    @getPage="onQuery"
+    v-if="state.formModal"
+    :rowData="state.rowData"
+    :messageTypeOptions="messageTypeOptions"
+    :applyTypeOptions="applyTypeOptions"
+    :linkTypeOptions="linkTypeOptions"
+  />
 </template>
 
 <script setup lang="ts">
-  import { reactive, ref, onMounted } from 'vue'
+  import { reactive, ref, onMounted, Ref } from 'vue'
   import { ElMessageBox, ElMessage } from 'element-plus'
   import type { FormInstance } from 'element-plus'
   // 搜索框组件引入
   import { usePagin } from '@e-hit/shared--hooks'
   import FormModal from './FormModal.vue'
-  import { findInnerMessageRecordPage, removeInnerMessageTemplate } from '../../api/inManage'
-  import {
-    messageTypeOptions,
-    businessHISTypeOptions,
-    businessEMRTypeOptions,
-    applyTypeOptions,
-    EffectiveState,
-    linkTypeOptions,
-    getEnumName,
-  } from '../../utils/enum/enumApi.ts'
-
+  import { findInnerMessageRecordPage, removeInnerMessageTemplate, dictQueryDictionaryList } from '../../api/inManage'
+  import { EffectiveState, getEnumName, GlobalDictCode, recursiveAddNewKey, ReadState } from '../../utils/enum/enumApi.ts'
+  const messageTypeOptions: Ref<any[]> = ref([])
+  const applyTypeOptions: Ref<any[]> = ref([])
+  const businessTypeOptions: Ref<any[]> = ref([])
+  const linkTypeOptions: Ref<any[]> = ref([])
   const formDataRef = ref<FormInstance>() //查询表单实例
   let state: any = reactive({
     tableData: [],
@@ -195,9 +192,58 @@
     onQuery()
   }
 
+  const changeApplyType = (val: any) => {
+    onQuery()
+    if (!val) {
+      businessTypeOptions.value = []
+      state.formData.businessType = ''
+      return
+    }
+    dictQueryDictionaryList({ parentCode: val }).then((res: any) => {
+      let data = res.data
+      for (let item of data) {
+        recursiveAddNewKey(item, ['label', 'value'], ['name', 'code'])
+      }
+      businessTypeOptions.value = data
+    })
+  }
+
+  // 消息类型
+  const getMessageTypeOptions = (): void => {
+    dictQueryDictionaryList({ parentCode: GlobalDictCode.MESSAGE_TEMPLATE_TYPE }).then((res: any) => {
+      let data = res.data
+      for (let item of data) {
+        recursiveAddNewKey(item, ['label', 'value'], ['name', 'code'])
+      }
+      messageTypeOptions.value = data
+    })
+  }
+  // 应用类型
+  const getApplyTypeOptions = (): void => {
+    dictQueryDictionaryList({ parentCode: GlobalDictCode.BUSINESS_TYPE }).then((res: any) => {
+      let data = res.data
+      for (let item of data) {
+        recursiveAddNewKey(item, ['label', 'value'], ['name', 'code'])
+      }
+      applyTypeOptions.value = data
+    })
+  }
+  // 链接类型
+  const getLinkTypeOptions = (): void => {
+    dictQueryDictionaryList({ parentCode: GlobalDictCode.IN_MESSAGE_LINK_TYPE }).then((res: any) => {
+      let data = res.data
+      for (let item of data) {
+        recursiveAddNewKey(item, ['label', 'value'], ['name', 'code'])
+      }
+      linkTypeOptions.value = data
+    })
+  }
   onMounted((): void => {
     //初始化请求
     onQuery()
+    getMessageTypeOptions()
+    getApplyTypeOptions()
+    getLinkTypeOptions()
   })
 </script>
 

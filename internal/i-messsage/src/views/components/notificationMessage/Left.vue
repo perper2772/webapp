@@ -8,7 +8,7 @@
       <el-form :model="formData" ref="formDataRef" inline class="formData">
         <el-form-item label="通知类型" prop="type">
           <el-select v-model="formData.type" filterable clearable placeholder="请选择通知类型" @change="onQuery">
-            <el-option v-for="item in NotificationType" :key="item.value" :label="item.label" :value="item.value" />
+            <el-option v-for="item in notificationType" :key="item.code" :label="item.name" :value="item.code" />
           </el-select>
         </el-form-item>
         <el-form-item label="发送开始日期" prop="sendStartTime">
@@ -42,7 +42,7 @@
         <el-table-column label="序号" type="index" align="center" width="55" />
         <el-table-column label="通知类型" prop="type">
           <template v-slot="scope">
-            {{ getEnumName(NotificationType, scope.row.type) }}
+            {{ getValueByCode(notificationType, scope.row.type, 'name') }}
           </template>
         </el-table-column>
         <el-table-column label="内容" prop="content" show-overflow-tooltip />
@@ -66,13 +66,13 @@
 </template>
 
 <script setup lang="ts">
-  import { reactive, ref, onMounted } from 'vue'
+  import { reactive, ref, onMounted, Ref } from 'vue'
   import type { FormInstance } from 'element-plus'
   // 搜索框组件引入
   import { usePagin } from '@e-hit/shared--hooks'
   import { func } from '@e-hit/shared--utils'
-  import { findSystemNotificationPage } from '../../../api/inManage'
-  import { NotificationType, getEnumName } from '../../../utils/enum/enumApi.ts'
+  import { findSystemNotificationPage, dictQueryDictionaryList } from '../../../api/inManage'
+  import { getEnumName, GlobalDictCode, getValueByCode } from '../../../utils/enum/enumApi.ts'
   const emits = defineEmits(['select'])
   const formDataRef = ref<FormInstance>() //查询表单实例
   const formData: any = reactive({
@@ -90,6 +90,7 @@
     busModal: false,
     rowData: null,
   })
+  const notificationType: Ref<any[]> = ref([])
   //获取分页参数
   const { pageNum, pageSize, total, layout, pageSizes, handleSizeChange, handleCurrentChange }: any = usePagin(getData)
   function getData(): void {
@@ -126,9 +127,16 @@
 
   // 一键阅读
   const oneClick = () => {}
+  const getNotificationType = (): void => {
+    dictQueryDictionaryList({ parentCode: GlobalDictCode.SYSTEM_NOTIIC_TYPE }).then((res: any) => {
+      let data = res.data
+      notificationType.value = data
+    })
+  }
   onMounted((): void => {
     //初始化请求
     onQuery()
+    getNotificationType()
   })
 </script>
 

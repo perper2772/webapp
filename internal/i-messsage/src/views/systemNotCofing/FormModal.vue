@@ -18,7 +18,7 @@
         </el-form-item>
         <el-form-item label="通知类型" prop="type">
           <el-select v-model="form.type" filterable clearable placeholder="请选择通知类型">
-            <el-option v-for="item in NotificationType" :key="item.value" :label="item.label" :value="item.value" />
+            <el-option v-for="item in props.notificationType" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
         <el-form-item label="通知内容" prop="content">
@@ -66,7 +66,6 @@
   import { ElMessage } from 'element-plus'
   import { deepAssignObj } from '@e-hit/shared--utils'
   import { saveSystemNotification, updateSystemNotification } from '../../api/inManage'
-  import { NotificationType } from '../../utils/enum/enumApi.ts'
   const props: any = defineProps({
     modelValue: {
       type: Boolean,
@@ -75,6 +74,7 @@
     rowData: null,
     docTempType: null,
     handleType: null,
+    notificationType: null,
   })
 
   const emits = defineEmits(['update:modelValue', 'getPage'])

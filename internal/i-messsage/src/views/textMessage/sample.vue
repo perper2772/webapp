@@ -38,8 +38,7 @@
         </el-table-column>
         <el-table-column label="短信类型" prop="smsType" show-overflow-tooltip>
           <template #default="scope">
-            <el-tag v-if="scope.row.smsType == 1" type="success">验证码</el-tag>
-            <el-tag v-else type="primary">通知</el-tag>
+            <span>{{ getValueByCode(smsTypeOptions, scope.row.smsType, 'name') }}</span>
           </template>
         </el-table-column>
         <el-table-column label="状态" prop="status">
@@ -78,7 +77,13 @@
     </template>
   </v-main>
   <!-- 新增、修改 -->
-  <sampleForm v-model="state.formModal" @getPage="onQuery" v-if="state.formModal" :rowData="state.rowData" />
+  <sampleForm
+    v-model="state.formModal"
+    @getPage="onQuery"
+    v-if="state.formModal"
+    :rowData="state.rowData"
+    :smsTypeOptions="smsTypeOptions"
+  />
 </template>
 
 <script setup lang="ts">
@@ -89,6 +94,8 @@
   import { usePagin } from '@e-hit/shared--hooks'
   import sampleForm from './components/sampleForm.vue'
   import { findMessageTemplatePage, removeMessageTemplateById, findMessageChannelList } from '../../api/textMessage'
+  import { GlobalDictCode, getValueByCode } from '../../utils/enum/enumApi'
+  import { dictQueryDictionaryList } from '../../api/inManage'
   const { proxy }: any = getCurrentInstance()
   const _this: any = proxy
   const formDataRef = ref<FormInstance>() //查询表单实例
@@ -221,7 +228,7 @@
     //   },
     // },
   ])
-
+  const smsTypeOptions: any = ref([])
   function getData(): void {
     state.tableLoading = true
     findMessageTemplatePage({
@@ -303,8 +310,17 @@
     onQuery()
   }
 
+  // 获取短信类型
+  const getSmsType = (): void => {
+    dictQueryDictionaryList({ parentCode: GlobalDictCode.TEXT_MESSAGE_TYPE }).then((res: any) => {
+      let data = res.data
+      smsTypeOptions.value = data
+    })
+  }
+
   onMounted((): void => {
     //初始化请求
+    getSmsType()
     onQuery()
     nextTick((): void => {
       findMessageChannelList({})

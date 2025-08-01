@@ -109,3 +109,12 @@ export function getPatientInfo(params: any): Promise<unknown> {
     url: `/hit-message/visitRecord/getPatientInfo?visitRecordNo=${params.visitRecordNo}`,
   })
 }
+
+// 根据code查询字典项
+export function dictQueryDictionaryList(params: any): Promise<unknown> {
+  return fetch({
+    method: 'post',
+    url: '/hit-basis/origin/system/dict/queryDictionaryList',
+    params,
+  })
+}

@@ -11,7 +11,7 @@
         </el-form-item>
         <el-form-item label="通知类型" prop="type">
           <el-select v-model="state.formData.type" filterable clearable placeholder="请选择通知类型" @change="onQuery">
-            <el-option v-for="item in NotificationType" :key="item.value" :label="item.label" :value="item.value" />
+            <el-option v-for="item in notificationType" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
         <el-form-item label="状态" prop="status">
@@ -39,7 +39,7 @@
         <el-table-column label="通知标题" prop="title" />
         <el-table-column label="通知类型" prop="type">
           <template v-slot="scope">
-            {{ getEnumName(NotificationType, scope.row.type) }}
+            {{ getEnumName(notificationType, scope.row.type) }}
           </template>
         </el-table-column>
         <el-table-column label="通知内容" prop="content" />
@@ -83,14 +83,20 @@
     </template>
   </v-main>
   <!-- 新增、修改 -->
-  <FormModal v-model="state.formModal" @getPage="onQuery" v-if="state.formModal" :rowData="state.rowData" />
+  <FormModal
+    v-model="state.formModal"
+    @getPage="onQuery"
+    v-if="state.formModal"
+    :rowData="state.rowData"
+    :notificationType="notificationType"
+  />
 
   <BusinessMessage v-model="state.busModal" v-if="state.busModal" />
   <NotificationMessage v-model="state.noticeModal" v-if="state.noticeModal" />
 </template>
 
 <script setup lang="ts">
-  import { reactive, ref, onMounted } from 'vue'
+  import { reactive, ref, onMounted, Ref } from 'vue'
   import { ElMessageBox, ElMessage } from 'element-plus'
   import type { FormInstance } from 'element-plus'
   // 搜索框组件引入
@@ -99,8 +105,13 @@
   import FormModal from './FormModal.vue'
   import BusinessMessage from '../components/businessMessage/Index.vue'
   import NotificationMessage from '../components/notificationMessage/Index.vue'
-  import { findSystemNotificationPage, removeSystemNotificationById, pushSystemNotification } from '../../api/inManage'
-  import { NotificationType, EffectiveState, PushStatus, getEnumName } from '../../utils/enum/enumApi.ts'
+  import {
+    findSystemNotificationPage,
+    removeSystemNotificationById,
+    pushSystemNotification,
+    dictQueryDictionaryList,
+  } from '../../api/inManage'
+  import { EffectiveState, PushStatus, getEnumName, GlobalDictCode, recursiveAddNewKey } from '../../utils/enum/enumApi.ts'
   import { NotificationQueue, UseNotificationStore, WebSocketClient } from '@e-hit/internal--i-messsage'
   const formDataRef = ref<FormInstance>() //查询表单实例
   let state: any = reactive({
@@ -118,6 +129,7 @@
       status: null,
     },
   })
+  const notificationType: Ref<any[]> = ref([])
   //获取分页参数
   const { pageNum, pageSize, total, layout, pageSizes, handleSizeChange, handleCurrentChange }: any = usePagin(getData)
   function getData(): void {
@@ -194,10 +206,20 @@
   const notice = (): void => {
     state.noticeModal = true
   }
-
+  // 链接类型
+  const getNotificationType = (): void => {
+    dictQueryDictionaryList({ parentCode: GlobalDictCode.SYSTEM_NOTIIC_TYPE }).then((res: any) => {
+      let data = res.data
+      for (let item of data) {
+        recursiveAddNewKey(item, ['label', 'value'], ['name', 'code'])
+      }
+      notificationType.value = data
+    })
+  }
   onMounted((): void => {
     //初始化请求
     onQuery()
+    getNotificationType()
   })
 </script>
 

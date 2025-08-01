@@ -29,8 +29,7 @@
         </el-form-item>
         <el-form-item label="短信类型" prop="smsType">
           <el-select v-model="state.formData.smsType" placeholder="请选择短信类型">
-            <el-option label="验证码" :value="1" />
-            <el-option label="通知" :value="2" />
+            <el-option v-for="item in props.smsTypeOptions" :key="item.code" :label="item.name" :value="item.code" />
           </el-select>
         </el-form-item>
         <el-form-item label="短信API模板编号" prop="apiTemplateId">
@@ -73,6 +72,7 @@
       default: false,
     },
     rowData: null,
+    smsTypeOptions: null,
   })
 
   const emits = defineEmits(['update:modelValue', 'getPage'])
@@ -95,7 +95,6 @@
       createBy: func.GET_LOGON()['USER.ID'],
     },
   })
-
   //计算属性
   const dialogVisible = computed({
     get: (): void => props.modelValue,

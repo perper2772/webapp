@@ -24,14 +24,13 @@
           <span>{{ form.messageTemplateParam }}</span>
         </el-form-item>
         <el-form-item label="模板类型:">
-          <span>{{ getEnumName(messageTypeOptions, form.messageType) }}</span>
+          <span>{{ getEnumName(props.messageTypeOptions, form.messageType) }}</span>
         </el-form-item>
         <el-form-item label="业务类型:">
-          <span v-if="form.applyType === 'HIS'"> {{ getEnumName(businessHISTypeOptions, form.businessType) }}</span>
-          <span v-if="form.applyType === 'EMR'"> {{ getEnumName(businessEMRTypeOptions, form.businessType) }}</span>
+          <span>{{ form.businessTypeName }}</span>
         </el-form-item>
         <el-form-item label="应用类型:">
-          <span> {{ getEnumName(applyTypeOptions, form.applyType) }}</span>
+          <span> {{ getEnumName(props.applyTypeOptions, form.applyType) }}</span>
         </el-form-item>
         <el-form-item label="消息标题:">
           <span>{{ form.messageTitle }}</span>
@@ -67,15 +66,7 @@
 <script setup lang="ts">
   import { reactive, computed, Ref, ref, onMounted } from 'vue'
   import { deepAssignObj } from '@e-hit/shared--utils'
-  import {
-    messageTypeOptions,
-    businessHISTypeOptions,
-    businessEMRTypeOptions,
-    applyTypeOptions,
-    EffectiveState,
-    linkTypeOptions,
-    getEnumName,
-  } from '../../utils/enum/enumApi.ts'
+  import { getEnumName } from '../../utils/enum/enumApi.ts'
   const props: any = defineProps({
     modelValue: {
       type: Boolean,
@@ -84,6 +75,8 @@
     rowData: null,
     docTempType: null,
     handleType: null,
+    messageTypeOptions: null,
+    applyTypeOptions: null,
   })
 
   const emits = defineEmits(['update:modelValue', 'getPage'])
