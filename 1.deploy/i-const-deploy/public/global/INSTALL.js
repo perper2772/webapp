@@ -97,20 +97,17 @@ APP_GLOBAL.ENV.DEV = {
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {
-  'basis--i-context': 'http://localhost:4004',
-  'demo--i-test': 'http://localhost:4005',
-  'i-his': 'http://192.168.110.90/base/hos/',
   'i-emr': 'http://192.168.110.90/cadev/',
-  'i-hos-base': 'http://192.168.110.90/dev/webapp/i-hos-base',
-  'i-hos-dts': 'http://192.168.110.90/dev/webapp/i-hos-dts',
-  'i-hos-nurse': 'http://192.168.110.90/dev/webapp/i-hos-nurse',
-  'i-hos-pharmacy': 'http://192.168.110.90/dev/webapp/i-hos-pharmacy',
-  'i-hos-bill': 'http://192.168.110.90/dev/webapp/i-hos-bill',
-  'i-hos-pay': 'http://192.168.110.90/dev/webapp/i-hos-pay',
-  'i-hos-material': 'http://192.168.110.90/dev/webapp/i-hos-material',
-  'i-hos-report': 'http://192.168.110.90/dev/webapp/i-hos-report',
-  'i-hos-path': 'http://192.168.110.90/dev/webapp/i-hos-path',
-  'i-hos-peis': 'http://192.168.110.90/dev/webapp/i-hos-peis',
+  'i-hos-base': 'http://192.168.110.90/dev/webapp/i-hos-base/',
+  'i-hos-dts': 'http://192.168.110.90/dev/webapp/i-hos-dts/',
+  'i-hos-nurse': 'http://192.168.110.90/dev/webapp/i-hos-nurse/',
+  'i-hos-pharmacy': 'http://192.168.110.90/dev/webapp/i-hos-pharmacy/',
+  'i-hos-bill': 'http://192.168.110.90/dev/webapp/i-hos-bill/',
+  'i-hos-pay': 'http://192.168.110.90/dev/webapp/i-hos-pay/',
+  'i-hos-material': 'http://192.168.110.90/dev/webapp/i-hos-material/',
+  'i-hos-report': 'http://192.168.110.90/dev/webapp/i-hos-report/',
+  'i-hos-path': 'http://192.168.110.90/dev/webapp/i-hos-path/',
+  'i-hos-peis': 'http://192.168.110.90/dev/webapp/i-hos-peis/',
 }
 //注册全局方法
 APP_GLOBAL.FUNC = {}

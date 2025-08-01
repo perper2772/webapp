@@ -468,15 +468,15 @@ APP_GLOBAL.LOGIN = ''
 //应用地址--开发
 APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
-  'basis--i-context': 'http://localhost:3080',
-  'demo--i-test': 'http://localhost:3081',
-  'i-reg-web': 'http://localhost:3040',
+  'basis--i-context': 'http://localhost:3080/',
+  'demo--i-test': 'http://localhost:3081/',
+  'i-reg-web': 'http://localhost:3040/',
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {
-  'basis--i-context': 'http://localhost:4004',
-  'demo--i-test': 'http://localhost:4005',
-  'i-reg-web': 'http://192.168.110.90/dev/webapp/i-reg-web',
+  'basis--i-context': 'http://localhost:4004/',
+  'demo--i-test': 'http://localhost:4005/',
+  'i-reg-web': 'http://192.168.110.90/dev/webapp/i-reg-web/',
 }
 //注册全局方法
 APP_GLOBAL.FUNC = {}

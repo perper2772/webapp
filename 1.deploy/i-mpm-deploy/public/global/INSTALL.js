@@ -116,12 +116,12 @@ APP_GLOBAL.ENV.DEV = {
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {
-  'basis--i-context': 'http://localhost:4004',
-  'demo--i-test': 'http://localhost:4005',
+  'basis--i-context': 'http://localhost:4004/',
+  'demo--i-test': 'http://localhost:4005/',
   'i-his': 'http://192.168.110.75/base/hos/',
   'i-emr': 'http://192.168.110.75/cadev/',
-  'i-hos-base': 'http://192.168.110.75/dev/webapp/i-hos-base',
-  'i-hos-dts': 'http://192.168.110.75/dev/webapp/i-hos-dts',
+  'i-hos-base': 'http://192.168.110.75/dev/webapp/i-hos-base/',
+  'i-hos-dts': 'http://192.168.110.75/dev/webapp/i-hos-dts/',
 }
 //注册全局方法
 APP_GLOBAL.FUNC = {}
