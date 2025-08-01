@@ -3,12 +3,12 @@
   <v-main>
     <template #header>
       <el-form :model="formData" ref="formDataRef" inline class="formData">
-        <el-form-item label="应用类型" prop="dictType">
+        <el-form-item class="formData-item-se" label="应用类型" prop="dictType">
           <el-select v-model="formData.dictType" filterable clearable placeholder="请选择应用类型" @change="onQuery">
             <el-option v-for="item in ApplicationType" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
-        <el-form-item prop="key">
+        <el-form-item prop="key" class="formData-item">
           <el-input
             class="w-200 mr-4"
             placeholder="请输入关键字"
@@ -19,7 +19,7 @@
             @input="onQuery()"
           />
         </el-form-item>
-        <el-form-item>
+        <el-form-item class="formData-item-bu">
           <el-button type="primary" @click="onQuery()">查询</el-button>
           <el-button type="primary" @click="openModal(null)">新增</el-button>
         </el-form-item>
@@ -169,5 +169,20 @@
   }
   .v-title {
     margin-bottom: 6px;
+  }
+  .formData-item-se {
+    width: 180px;
+    min-width: 180px !important;
+  }
+  .formData-item {
+    width: 140px;
+    min-width: 140px !important;
+  }
+  .formData-item-bu {
+    width: 120px;
+    min-width: 120px !important;
+  }
+  .el-form--inline .el-form-item {
+    margin-right: 10px;
   }
 </style>
