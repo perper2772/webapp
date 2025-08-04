@@ -6,14 +6,6 @@
   <v-main>
     <template #header>
       <el-form :model="state.formData" ref="formDataRef" inline class="formData">
-        <el-form-item label="用户编码" prop="innerMessageCode">
-          <el-input v-model="state.formData.innerMessageCode" placeholder="请输入用户编码" />
-        </el-form-item>
-        <el-form-item label="用户类型" prop="messageType">
-          <el-select v-model="state.formData.messageType" filterable clearable placeholder="请选择用户类型" @change="onQuery">
-            <el-option v-for="item in messageTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
-          </el-select>
-        </el-form-item>
         <el-form-item label="模板编码" prop="innerMessageCode">
           <el-input v-model="state.formData.innerMessageCode" placeholder="请输入模板编码" />
         </el-form-item>
