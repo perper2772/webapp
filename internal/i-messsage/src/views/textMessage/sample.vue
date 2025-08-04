@@ -168,8 +168,8 @@
         clearable: true,
         style: 'width:180px',
         options: [
-          { label: '启用', value: true },
-          { label: '禁用', value: false },
+          { label: '启用', value: 1 },
+          { label: '禁用', value: 0 },
         ],
       },
     },
