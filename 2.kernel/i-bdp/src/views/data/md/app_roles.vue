@@ -511,7 +511,7 @@
     const url = APP_GLOBAL.API['BASIS']['role-sethome']
     const params = {
       roleId: state.CurRole['roleId'],
-      roleHome: row['viewCode'],
+      roleHome: row['menuCode'],
     }
     _this.$http.requestJSON('post', url, params).then((response) => {
       if (res.data) {
