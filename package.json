@@ -58,7 +58,6 @@
     "@e-hit/internal--i-workflow": "workspace:^",
     "@e-hit/kernel--i-bdp": "workspace:^",
     "@e-hit/kernel--i-context": "workspace:^",
-    "@e-hit/kernel--i-editor": "workspace:^",
     "@e-hit/kernel--i-system": "workspace:^",
     "@e-hit/shared--constants": "0.0.0-alpha.2",
     "@e-hit/shared--directives": "0.0.0-alpha.2",

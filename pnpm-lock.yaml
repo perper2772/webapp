@@ -43,9 +43,6 @@ importers:
       '@e-hit/kernel--i-context':
         specifier: workspace:^
         version: link:2.kernel/i-context
-      '@e-hit/kernel--i-editor':
-        specifier: workspace:^
-        version: link:2.kernel/i-editor
       '@e-hit/kernel--i-system':
         specifier: workspace:^
         version: link:2.kernel/i-system
@@ -303,12 +300,6 @@ importers:
   2.kernel/i-bdp: {}
 
   2.kernel/i-context: {}
-
-  2.kernel/i-editor:
-    dependencies:
-      ts-md5:
-        specifier: ^2.0.1
-        version: 2.0.1
 
   2.kernel/i-system: {}
 
