@@ -1,22 +1,19 @@
-import { createRouter, createWebHashHistory } from 'vue-router'
 import NProgress from 'nprogress'
 import 'nprogress/nprogress.css'
 
-import { Index, ViewWindow } from '@e-hit/kernel--i-context'
-
-import { Login } from '@e-hit/kernel--i-operation'
-
-import { useSessionStore } from '@e-hit/shared--stores'
-import { func } from '@e-hit/shared--utils'
+import { Index, Login, ViewWindow } from '@e-hit/kernel--i-context'
+//ViewManager
+import { createBaseRouter } from '@e-hit/kernel--i-context'
 
 // 简单配置  进度条
-NProgress.inc(0.2)
-NProgress.configure({ easing: 'ease', speed: 500, showSpinner: true })
+// NProgress.inc(0.2)
+// NProgress.configure({ easing: 'ease', speed: 500, showSpinner: true })
+const router = createBaseRouter()
 const constRouter = [
   {
     path: '',
     name: 'index',
-    redirect: '/index', //默认
+    redirect: '/index', // 默认
   },
   {
     path: '/login',
@@ -29,15 +26,15 @@ const constRouter = [
     name: 'index',
     children: [
       /*{
-        path: '/home',//走配置
-        component: Home,
-        name: 'home',
-        meta: {
-          title: "工作台",
-          icon: 'el-icon-s-home'
+          path: '/home',//走配置
+          component: Home,
+          name: 'home',
+          meta: {
+            title: "工作台",
+            icon: 'el-icon-s-home'
+          }
         }
-      }
-      */
+        */
     ],
   },
   {
@@ -47,32 +44,8 @@ const constRouter = [
   },
 ]
 
-const router = createRouter({
-  history: createWebHashHistory(),
-  routes: constRouter,
-})
-
-router.beforeEach((to, from, next) => {
-  NProgress.start()
-  const SessionStore = useSessionStore()
-  if (SessionStore.GET_LOCK() && to.name !== 'login') {
-    console.log('页面已锁定,无法跳转')
-    next(false)
-  } else {
-    const TOKEN = func.GET_TOKEN()
-    if (!TOKEN && to.name !== 'login') {
-      next({ name: 'login' })
-    } else {
-      if (to.matched.length === 0) {
-        next({ name: 'index' })
-      } else {
-        next()
-      }
-    }
-  }
-})
-router.afterEach(() => {
-  NProgress.done()
+constRouter.forEach((item) => {
+  router.addRoute(item)
 })
 
 export default router

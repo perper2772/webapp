@@ -1,7 +1,6 @@
 import { http } from '@e-hit/shared--utils'
-import { useViewStore, useGlobalStore } from '@e-hit/shared--stores'
-import { tool, GET_LOGON, GET_APP_CONFIG, func, message, getUrlParam } from '@e-hit/shared--utils'
-import { useDictStore } from '@e-hit/shared--stores'
+import { useViewStore, useDictStore } from '@e-hit/shared--stores'
+import { GET_LOGON, GET_APP_CONFIG, func, message } from '@e-hit/shared--utils'
 import { APP_GLOBAL } from '@e-hit/shared--constants'
 // 获取系统配置信息
 const GetAppConfig = function () {
@@ -62,8 +61,6 @@ export const initApp = () => {
   return http.requestJSON('post', url, params).then((response) => {
     const Menu_Ary = response.data
     generateMenu(Menu_Ary)
-
-    otherToken() // 当 tab 没有标签时，跳转设置的首页
     // 获取公共字典
     getDictsCommons()
 
@@ -184,19 +181,6 @@ export function addUnloadEvent() {
  */
 export function removeLoadEvent() {
   window.removeEventListener('beforeunload', unloadFunction)
-}
-
-export const otherToken = () => {
-  // 获取查询参数对象
-  if (getUrlParam('redirect')) {
-    // storage.SET_TOKEN(getUrlParam('token'))
-    // UA_VERIFY('admin', '123456', '54').then((data) => {
-    //   storage.SET_TOKEN(data.userToken)
-    //   storage.SET_LOGON(UA_FORMAT(data, true))
-    //   initApp()
-    //   // router.push({ name: 'index' })
-    // })
-  }
 }
 
 /**

@@ -191,9 +191,9 @@ APP_GLOBAL.LOGIN = ''
 //应用地址--开发
 APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
-  'basis--i-context': 'http://localhost:3080/',
-  'demo--i-test': 'http://localhost:3081/',
-  'i-epc': 'http://10.8.0.54:3089/',
+  'basis--i-context': 'http://10.8.0.58:3080/',
+  'demo--i-test': 'http://10.8.0.58:3081/',
+  'i-epc': 'http://10.8.0.58:3089/',
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {

@@ -37,21 +37,4 @@ export const LoginMSC = withInstall(LoginMsc)
 export const sso = withInstall(ssoMsc)
 export const ViewWindow = withInstall(ViewWindow1)
 
-export {
-  createBaseRouter,
-  routeJump,
-  formatTilte,
-  refreshDirection,
-  /*RoleCard,Logoncard,MsgCard,ShortCut,
-    Flow,Executor,Designer,
-    ViewModule,
-    ViewManager,
-    ViewWindow,
-    Home,
-    DepView,
-    EmplView,
-    OperationView,
-    OrganizView,
-    SystemView,   
-    */
-}
+export { createBaseRouter, routeJump, formatTilte, refreshDirection }

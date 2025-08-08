@@ -1,13 +1,69 @@
 import { generateRoute, formatTilte, refreshDirection } from './generate.ts'
-import { useViewStore } from '@e-hit/shared--stores'
+import { useViewStore, useSessionStore, useAppStore, useNoteStore } from '@e-hit/shared--stores'
+import { GET_TOKEN } from '@e-hit/shared--utils'
 import { createRouter, createWebHashHistory } from 'vue-router'
+
+const whitePage: string[] = ['tokenParse']
 
 let baseRouter: any = createRouter({
   history: createWebHashHistory(),
-  routes: [],
+  routes: [
+    {
+      path: '/tokenParse',
+      name: 'tokenParse',
+      component: () => import('./components/getInfoByToken.vue'),
+    },
+  ],
 })
-export function createBaseRouter(constRouter?: []) {
+
+const baseBeforeEachOptions = async (to, from, next) => {
+  // 设置浏览器标题
+  formatTilte(to)
+  if (whitePage.includes(to.name)) {
+    next()
+  } else {
+    if (to.name == 'login') {
+      //登录页面重置 Pinia 默认值  清除本地存储值
+      resetPinia()
+    }
+
+    const SessionStore = useSessionStore()
+    if (SessionStore.GET_LOCK() && to.name !== 'login') {
+      next(false)
+    } else {
+      const TOKEN = GET_TOKEN()
+      if (!TOKEN && to.name !== 'login') {
+        next({ name: 'login' })
+      } else {
+        if (to.matched.length === 0) {
+          // 刷新页面时，定位到刷新之前的页面，如果路由未匹配到，则跳转到首页
+          if (refreshDirection(baseRouter)) return next()
+          else return next({ name: 'index' })
+        } else {
+          next()
+        }
+      }
+    }
+  }
+}
+
+// 设置路由拦截
+export function createBaseRouter(options: any = baseBeforeEachOptions) {
+  baseRouter.beforeEach(options)
   return baseRouter
+}
+
+function resetPinia() {
+  useSessionStore().$reset()
+  useViewStore().DEL_ALL_VIEWS()
+  useAppStore().$reset()
+  useNoteStore().$reset()
+  localStorage.clear()
+
+  // 不清空 版本信息
+  const version = sessionStorage.getItem('version') || ''
+  sessionStorage.clear()
+  sessionStorage.setItem('version', version)
 }
 
 export const routeJump = (keyCode: string, params: any) => {

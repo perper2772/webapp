@@ -45,12 +45,7 @@
     </el-backtop>
   </div>
   <router-view v-slot="{ Component, route }" v-else>
-    <template v-if="route.meta.openType == 'VF'">
-      <keep-alive v-if="route.meta.keepAlive">
-        <view-resolver v-model="route.meta.view" :key="route.name"></view-resolver>
-      </keep-alive>
-      <view-resolver v-else v-model="route.meta.view" :key="route.name"></view-resolver>
-    </template>
+    <view-resolver v-model="route.meta.view" :key="route.name"></view-resolver>
   </router-view>
   <!-- 引入右下角消息提示框 -->
   <NotificationQueue />
@@ -66,16 +61,15 @@
   import SideBar from './components/side-bar.vue'
   import TabsBar from './components/tabs-bar.vue'
   import ViewResolver from '../display/view-resolver.vue'
-  import { initApp } from './index.ts'
+  import { initApp } from './index'
   import Header from './header/header.vue'
   import { NotificationQueue, useWebSocketStore } from '@e-hit/internal--i-messsage'
   //const route=useRoute();
   const AppStore = useAppStore()
   const ViewStore = useViewStore()
   const SessionStore = useSessionStore()
-  const router = useRouter()
 
-  const isSystem = getUrlParam('system')
+  const isSystem = window.sessionStorage.getItem('isSystem') === 'true'
 
   // tab 选项刷新
   // const refresh = computed(() => ViewStore?.REFRESH_STATUE())
