@@ -15,7 +15,7 @@ nameSpace('APP_GLOBAL')
 //基础配置
 APP_GLOBAL.CONFIG = {
   NEED_TOKEN: 'N',
-  BASE_URL: 'http://192.168.110.91:9000/api/hit-basis',
+  BASE_URL: 'http://192.168.110.91:9000/api',
   FILE_URL: 'http://127.0.0.1:8020/vframe',
   WEB_SOCKET_URL: 'http://192.168.110.91:9000/api/hit-message/ws',
   MESSAGE_URL: 'http://192.168.110.91:9000/api',

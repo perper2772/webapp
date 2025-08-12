@@ -16,7 +16,7 @@ nameSpace('APP_GLOBAL')
 //基础配置
 APP_GLOBAL.CONFIG = {
   NEED_TOKEN: 'N',
-  BASE_URL: 'http://192.168.110.123:30001/api/hit-basis',
+  BASE_URL: 'http://192.168.110.123:30001/api',
   REC_URL: 'http://192.168.110.123:30001/api/hit-reciprocal-recognition',
   HIT_URL: 'http://192.168.110.123:30001/api/hit-data-standard-station',
   FILE_URL: 'http://127.0.0.1:8020/vframe',
