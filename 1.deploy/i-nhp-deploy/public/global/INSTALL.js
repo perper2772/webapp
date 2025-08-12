@@ -222,6 +222,7 @@ APP_GLOBAL.ENV.DEV = {
   'basis--i-context': 'http://10.8.0.58:3080/',
   'demo--i-test': 'http://10.8.0.58:3081/',
   'i-nhp-web': 'http://192.168.1.6:3087/',
+  
   'i-epc': 'http://10.8.0.58:3089/',
 }
 //应用地址--发布
