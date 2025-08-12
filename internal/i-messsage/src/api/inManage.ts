@@ -114,7 +114,7 @@ export function getPatientInfo(params: any): Promise<unknown> {
 export function dictQueryDictionaryList(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-basis/origin/system/dict/queryDictionaryList',
+    url: '/origin/system/dict/queryDictionaryList',
     params,
   })
 }
