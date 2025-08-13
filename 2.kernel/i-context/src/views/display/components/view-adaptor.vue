@@ -16,13 +16,12 @@
 </template>
 
 <script setup>
-  import { ref, toRefs, reactive, nextTick, onMounted, watch } from 'vue'
+  import { ref } from 'vue'
 
   import ViewCanvas from './view-canvas.vue'
   import ViewRender from './view-render.vue'
   import ViewTabs from './view-tabs.vue'
   import ViewGrid from './view-grid.vue'
-  import { useGlobalStore } from '@e-hit/shared--stores'
   const adaptor = ref(null)
   const props = defineProps({
     data: {
@@ -44,11 +43,6 @@
       },
     },
   })
-  const state = reactive({
-    data: props.data,
-  })
-
-  const GlobalStore = useGlobalStore()
 </script>
 <style lang="scss" scoped>
   .v-adaptor {

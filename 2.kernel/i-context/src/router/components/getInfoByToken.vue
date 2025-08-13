@@ -20,7 +20,7 @@
     // 获取查询参数对象
 
     SET_TOKEN(token)
-    const url = window.APP_GLOBAL.CONFIG.BASE_URL + '/origin/system/sysUser/getLoginUserInfo'
+    const url = window.APP_GLOBAL.CONFIG.BASE_URL + '/system/sysUser/getLoginUserInfo'
     http
       .requestJSON('post', url, {})
       .then((response) => {

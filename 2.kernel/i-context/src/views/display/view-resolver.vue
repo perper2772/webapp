@@ -3,8 +3,7 @@
 </template>
 
 <script setup>
-  import { reactive, watch, onMounted } from 'vue'
-  //import {tool} from "@e-hit/shared--utils"
+  import { reactive } from 'vue'
   import { conv2Panel } from './scripts/view-gen.js'
   import ViewCanvas from './components/view-canvas.vue'
 

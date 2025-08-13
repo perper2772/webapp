@@ -211,7 +211,7 @@
 
   const logout = function () {
     tool.confirm('确认登出?').then(() => {
-      let loginOut = APP_GLOBAL.CONFIG.BASE_URL + '/origin/system/sysUser/loginOut'
+      let loginOut = APP_GLOBAL.CONFIG.BASE_URL + '/system/sysUser/loginOut'
       _this.$http.requestJSON('post', loginOut, {}).then((response) => {
         func.REMOVE_TOKEN()
         ViewStore.CLEAR_VIEWS().then(() => {
