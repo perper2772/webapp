@@ -62,7 +62,7 @@
   import { useRouter } from 'vue-router'
   import { generateRoute } from '../../../router/index.ts'
   import { tool, func, dom } from '@e-hit/shared--utils'
-  import { useViewStore } from '@e-hit/shared--stores'
+  import { useViewStore, useAppStore } from '@e-hit/shared--stores'
   import { VIcon } from '@e-hit/shared--modules'
   import VerticalMenu from './vertical-menu.vue'
   const props = defineProps({
