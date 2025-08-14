@@ -5,7 +5,7 @@
         <template #header>
           <el-form :inline="true" :model="state.formInline" @submit.native.prevent>
             <el-form-item label="角色名称">
-              <el-input placeholder="根据名称模糊匹配" v-model="state.formInline.keyword" @keyup.enter.prevent="onQuery()">
+              <el-input placeholder="根据名称模糊匹配" v-model="state.formInline.keyword" @keyup.enter.prevent="onQuery">
               </el-input>
             </el-form-item>
 
@@ -114,48 +114,46 @@
     <!-- 表单窗口 -->
     <VWindow v-if="state.FormVisible" v-model="state.FormVisible" title="角色信息">
       <div class="flex-column" style="width: 100%; height: 100%">
-        <el-scrollbar style="width: 100%; height: calc(100% - 40px); padding: 4px">
-          <el-form
-            :model="state.Data_Form"
-            ref="Data_Form"
-            :rules="state.rules"
-            label-role="right"
-            label-width="70px"
-            onsubmit="return false;"
-          >
-            <el-col :span="24">
-              <el-form-item label="角色编码" prop="roleCode">
-                <el-input v-model="state.Data_Form.roleCode"></el-input>
-              </el-form-item>
-            </el-col>
-            <el-col :span="24">
-              <el-form-item label="角色名称" prop="roleName">
-                <el-input v-model="state.Data_Form.roleName"></el-input>
-              </el-form-item>
-            </el-col>
-
-            <el-form-item label="工作流" clearable prop="workFlowId">
-              <el-select v-model="state.Data_Form.workFlowId" clearable filterable placeholder="请选择" style="width: 100%">
-                <el-option v-for="item in state.WFAry" :key="item.wfId" :label="item.wfName" :value="item.wfId"> </el-option>
-              </el-select>
+        <el-form
+          :model="state.Data_Form"
+          ref="Data_Form"
+          :rules="state.rules"
+          label-role="right"
+          label-width="70px"
+          onsubmit="return false;"
+        >
+          <el-col :span="24">
+            <el-form-item label="角色编码" prop="roleCode">
+              <el-input v-model="state.Data_Form.roleCode"></el-input>
             </el-form-item>
-
-            <el-form-item label="角色性质" clearable prop="roleNature">
-              <v-dictionary v-model="state.Data_Form.roleNature" code="FH00203" />
+          </el-col>
+          <el-col :span="24">
+            <el-form-item label="角色名称" prop="roleName">
+              <el-input v-model="state.Data_Form.roleName"></el-input>
             </el-form-item>
+          </el-col>
 
-            <el-form-item label="生效状态" prop="roleStatus">
-              <el-switch
-                active-color="#13ce66"
-                inactive-color="#ff4949"
-                active-value="1"
-                inactive-value="0"
-                v-model="state.Data_Form.roleStatus"
-              >
-              </el-switch>
-            </el-form-item>
-          </el-form>
-        </el-scrollbar>
+          <el-form-item label="工作流" clearable prop="workFlowId">
+            <el-select v-model="state.Data_Form.workFlowId" clearable filterable placeholder="请选择" style="width: 100%">
+              <el-option v-for="item in state.WFAry" :key="item.wfId" :label="item.wfName" :value="item.wfId"> </el-option>
+            </el-select>
+          </el-form-item>
+
+          <el-form-item label="角色性质" clearable prop="roleNature">
+            <v-dictionary v-model="state.Data_Form.roleNature" code="FH00203" />
+          </el-form-item>
+
+          <el-form-item label="生效状态" prop="roleStatus">
+            <el-switch
+              active-color="#13ce66"
+              inactive-color="#ff4949"
+              active-value="1"
+              inactive-value="0"
+              v-model="state.Data_Form.roleStatus"
+            >
+            </el-switch>
+          </el-form-item>
+        </el-form>
         <div class="flex-row" style="justify-content: center; align-items: center; height: 40px; padding: 5px">
           <el-button @click="state.FormVisible = false" style="width: 80px">取消</el-button>
           <el-button type="primary" @click="onSave" style="width: 80px">保存</el-button>
@@ -167,7 +165,7 @@
 
 <script setup>
   import { ref, reactive, getCurrentInstance } from 'vue'
-  import { func, tool, toNodeTree } from '@e-hit/shared--utils'
+  import { toNodeTree, GET_LOGON } from '@e-hit/shared--utils'
 
   const { proxy } = getCurrentInstance()
   const leftTable = ref()
@@ -256,7 +254,7 @@
     const keyword = ''
     const params = {
       keyword: keyword,
-      pageNum: 0,
+      pageNum: 1,
       pageSize: 1000,
     }
     return _this.$http.requestJSON('post', url, params).then((res) => {
@@ -521,7 +519,7 @@
   }
 
   const Initializer = function () {
-    state.LOGON = func.GET_LOGON()
+    state.LOGON = GET_LOGON()
     initWorkFlow().then(() => {
       onQuery(0, state.PageSize)
     })
