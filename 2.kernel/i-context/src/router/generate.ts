@@ -63,7 +63,7 @@ export const formationRoute = (item: any, query = {}) => {
       query: isResolveQuery,
       ...query,
     },
-    // component: () => import('../views/display/view-resolver.vue'),
+    component: () => import('../views/display/view-resolver.vue'),
   }
 
   return route
@@ -89,6 +89,10 @@ export function generateRoute(code: string, query = {}, keepAlive?: boolean, rou
         route.path = '/ViewWindow'
         router.addRoute(route)
       } else {
+        console.log(`generateRoute->route`, route)
+        const path = `${route.meta.view?.appView?.appCode}${route.path}`
+        console.log(`path->route`, path)
+        route.path = path
         router.addRoute('index', route)
       }
       resolve(route)
@@ -100,7 +104,7 @@ export function generateRoute(code: string, query = {}, keepAlive?: boolean, rou
         ViewStore.ADD_TAB_VIEWS(route)
 
         if (!window.__MICRO_APP_ENVIRONMENT__) {
-          router.push({ path: route.path, query: route.meta.query })
+          router.push({ name: route.name, query: route.meta.query })
           return
         }
       }

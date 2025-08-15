@@ -21,7 +21,7 @@ const constRouter = [
     component: Login, //Login ViewManager
   },
   {
-    path: '/index',
+    path: '/',
     component: Index, //应用布局页
     name: 'index',
     children: [

@@ -22,7 +22,19 @@
           <!-- component 页面 -->
           <div class="main-container-views">
             <router-view v-slot="{ Component, route }">
-              <view-resolver v-model="route.meta.view" :key="route.name"></view-resolver>
+              <!-- {{ console.log('Component', Component) }}
+              {{ console.log('route', route) }}
+              <aaa :is="Component" />
+              {{ renderNameComponents(Component) }}
+              <renderNameComponents /> -->
+              {{ console.log('route', route) }}
+              <keep-alive>
+                <component
+                  :is="Component"
+                  v-model="route.meta.view"
+                  :key="route.meta?.view?.appView?.appCode.includes('kernel') ? route.name : route.meta?.view?.appView?.appCode"
+                ></component>
+              </keep-alive>
             </router-view>
           </div>
           <!-- 内部弹窗 -->
@@ -53,9 +65,7 @@
 
 <script setup lang="ts">
   import { ref, watch, reactive, onMounted, computed } from 'vue'
-  import { useRouter } from 'vue-router'
-  import { tool, func, getUrlParam } from '@e-hit/shared--utils'
-  import { APP_GLOBAL } from '@e-hit/shared--constants'
+  import { func } from '@e-hit/shared--utils'
   import { useViewStore, useAppStore, useSessionStore } from '@e-hit/shared--stores'
   import LockWin from './components/lock-win.vue'
   import SideBar from './components/side-bar.vue'
@@ -64,6 +74,9 @@
   import { initApp } from './index'
   import Header from './header/header.vue'
   import { NotificationQueue, useWebSocketStore } from '@e-hit/internal--i-messsage'
+  import { aaa } from './aaa'
+
+  import renderNameComponents from './render'
   //const route=useRoute();
   const AppStore = useAppStore()
   const ViewStore = useViewStore()
