@@ -1,13 +1,13 @@
 <template>
   <div :class="['tabs-view-container', computedLayout]">
     <v-scroll-pane class="tabs-view-wrapper" ref="scrollPane">
-      <template v-for="tab in Array.from(visitedViews)" :key="tab.path">
+      <template v-for="tab in Array.from(visitedViews)" :key="tab.name">
         <router-link
           ref="tabs"
           class="flex-row tabs-view-item"
           :class="isActive(tab) ? 'active' : ''"
           :style="calStyle(tab)"
-          :to="{ path: tab.path, query: tab.meta.query }"
+          :to="{ name: tab.name, query: tab.meta.query }"
           @contextmenu.prevent="openMenu(tab, $event)"
           @mouseover="hovertab($event, tab)"
           @mouseleave="leavetab($event, tab)"

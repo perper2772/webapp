@@ -9,11 +9,11 @@
         <span>{{ state.data.label }}</span>
       </div>
       <div class="cover-all">
-        <!-- <displayForm
+        <displayForm
           v-if="state.data.modType === 'vform' || !/\.vue$/.test(state.path)"
           v-model="state.form"
           :formId="state.path"
-        /> -->
+        />
         <template
           v-if="
             state.data.appCode &&
@@ -38,22 +38,18 @@
   </div>
 </template>
 <script setup>
-  import { ref, computed, reactive, markRaw, watch } from 'vue'
+  import { reactive, markRaw, watch } from 'vue'
   import { useViewStore } from '@e-hit/shared--stores'
   import ViewMask from './view-mask.vue'
   import { VIcon } from '@e-hit/shared--modules'
   import microApp from './microApp.vue'
-  import { ElMessage } from 'element-plus'
-  // import { displayForm } from '@e-hit/shared--i-designer'
-  import { MA_SET_NAV, MA_WACTH_DATA, MA_SYNC_DATA, MA_INIT_ACTION, MA_WACTH_GLOBALSTORE } from '@e-hit/shared--hooks'
+  import { displayForm } from '@e-hit/shared--i-designer'
 
   const ViewStore = useViewStore()
-  import { useRoute, useRouter } from 'vue-router'
   import { computedLayout } from '../computedLayout.js'
   import boxDialogue from './boxDialogue.vue'
-
-  //根据路由获取 keep-alive
-  const route = useRoute()
+  import { useRoute } from 'vue-router'
+  import { cachedComponents } from '../../index/index'
 
   const props = defineProps({
     modelValue: {
@@ -70,46 +66,25 @@
     },
   })
   // 定义初始组件
-  let state = reactive({
+  const state = reactive({
     data: props.modelValue,
     form: {},
     path: null,
-    appUrl: null,
     component: null,
     zIndex: 9, //zIndex 为auto == 0
-    microAppId: '',
-    // 传给子应用的数据
-    microData: {
-      route: '',
-      router: '',
-      menuKV: [],
-      dict: [],
-      BASEURL: window.APP_GLOBAL.CONFIG.BASE_URL,
-    },
     boxVisbile: false,
     boxItem: null,
   })
 
-  watch(
-    () => props.modelValue.modPath,
-    (newVal, oldVal) => {
-      state.data = props.modelValue
-      renderComponent()
-    }
-  )
-  watch(
-    () => route.path,
-    (n, b) => {
-      // 设置 路由信息给子应用
-      state.microData.route = route
-      renderComponent()
-    }
-  )
-
+  const route = useRoute()
   function renderComponent() {
     state.path = state.data.modPath
+    console.log(`appCodeappCode`, state.data)
     console.log(`打开应用`, state.data.appCode, state.path)
     state.form = {}
+    const isKeepAlive = route.meta.keepAlive
+
+    console.log(`defineProps->route`, isKeepAlive, route)
     //基础应用
     if (
       !state.data.appCode ||
@@ -123,9 +98,6 @@
         if (modules[state.path]) {
           modules[state.path]().then((mod) => {
             const components = mod.default
-            // console.log(`omod.default`, components.name)
-            components.__name = 'microApp' + components.__name
-            console.log(`omod.default`, components.__name)
             state.component = markRaw(components)
             // defineAsyncComponent 方法会影响缓存
             // defineAsyncComponent(

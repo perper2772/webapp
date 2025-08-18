@@ -23,7 +23,7 @@
   import { MA_SET_NAV, MA_WACTH_DATA, MA_SYNC_DATA, MA_INIT_ACTION, MA_WACTH_GLOBALSTORE } from '@e-hit/shared--hooks'
   import { ElMessage } from 'element-plus'
   import { routeJump } from '../../../router'
-  import { useViewStore, useAppStore, useDictStore } from '@e-hit/shared--stores'
+  import { useViewStore, useDictStore } from '@e-hit/shared--stores'
 
   const props = defineProps({
     data: {
@@ -52,17 +52,8 @@
   // import NProgress from 'nprogress'
   // import 'nprogress/nprogress.css'
 
-  watch(
-    () => route.path,
-    (n, b) => {
-      // 设置 路由信息给子应用
-      state.microData.route = route
-      parseTemplate()
-    },
-    {
-      immediate: true,
-    }
-  )
+  state.microData.route = route
+  parseTemplate()
 
   const handleMount = function () {
     console.log(props.data.appCode + '已经渲染完成')
@@ -92,9 +83,8 @@
 
     const items = route.meta.view.appView.appViewUnits.find((it) => it.modPath === state.path)
 
-    console.log(`output->items`, items)
     // 向子应用发送数据
-    if (items && items.modPath) MA_SET_NAV(state.microAppId, items.modPath)
+    if (items && items.modPath) MA_SET_NAV(microAppId, items.modPath)
 
     // 处理打开页面为同一个产品模块时，重新加载新子应用
     state.microAppId = `${microAppId}${new Date().getTime()}`

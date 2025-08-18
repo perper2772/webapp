@@ -49,7 +49,7 @@ APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
   'ci-web': 'http://10.8.0.58:3066/',
   'demo--i-test': 'http://10.8.0.58:3081/',
-  'i-hos-base': 'http://10.8.0.58:3098/',
+  'i-hos-base': 'http://10.8.0.58:3098/'
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {

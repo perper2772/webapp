@@ -21,19 +21,13 @@
           <tabs-bar></tabs-bar>
           <!-- component 页面 -->
           <div class="main-container-views">
+         aaa   <aaa />
+            cachedComponents{{cachedComponents}}
             <router-view v-slot="{ Component, route }">
-              <!-- {{ console.log('Component', Component) }}
-              {{ console.log('route', route) }}
-              <aaa :is="Component" />
-              {{ renderNameComponents(Component) }}
-              <renderNameComponents /> -->
-              {{ console.log('route', route) }}
-              <keep-alive>
-                <component
-                  :is="Component"
-                  v-model="route.meta.view"
-                  :key="route.meta?.view?.appView?.appCode.includes('kernel') ? route.name : route.meta?.view?.appView?.appCode"
-                ></component>
+              {{ console.log('router view route', route) }}
+              {{ console.log('router Component', Component) }}
+              <keep-alive :include="cachedComponents">
+                <component :is="Component" v-model="route.meta.view" :key="route.name"></component>
               </keep-alive>
             </router-view>
           </div>
@@ -65,13 +59,13 @@
 
 <script setup lang="ts">
   import { ref, watch, reactive, onMounted, computed } from 'vue'
-  import { func } from '@e-hit/shared--utils'
+  import { GET_LOGON, SET_APP_CONFIG } from '@e-hit/shared--utils'
   import { useViewStore, useAppStore, useSessionStore } from '@e-hit/shared--stores'
   import LockWin from './components/lock-win.vue'
   import SideBar from './components/side-bar.vue'
   import TabsBar from './components/tabs-bar.vue'
   import ViewResolver from '../display/view-resolver.vue'
-  import { initApp } from './index'
+  import { cachedComponents, initApp } from './index'
   import Header from './header/header.vue'
   import { NotificationQueue, useWebSocketStore } from '@e-hit/internal--i-messsage'
   import { aaa } from './aaa'
@@ -92,7 +86,7 @@
   // reactive 创建响应式对象
   //使用 reactive 时要记得使用 toRefs 保证 reactive  对象属性保持响应性。
   const state = reactive({
-    LOGON: func.GET_LOGON(),
+    LOGON: GET_LOGON(),
     calcVW: 'calc(100% - 280px)',
     bodyHeight: 0,
     layoutwidth: '280px',
@@ -151,7 +145,7 @@
   const targetIcon = function (boole) {
     let _new = { ...AppStore.GET_CONFIG() }
     _new.layout.asideShow = boole
-    func.SET_APP_CONFIG(state.LOGON['USER.ID'], state.LOGON['ROLE.ID'], _new)
+    SET_APP_CONFIG(state.LOGON['USER.ID'], state.LOGON['ROLE.ID'], _new)
   }
   //窗口页面
   const VWindowViews = computed(() => ViewStore.GET_VW_VIEWS())
