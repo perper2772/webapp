@@ -1,7 +1,7 @@
 <template>
   <micro-app
-    :name="data.microAppId"
-    :url="data.appUrl"
+    :name="state.microAppId"
+    :url="state.appUrl"
     iframe
     clear-data
     :keep-alive="true"
@@ -17,7 +17,7 @@
 </template>
 
 <script setup lang="ts">
-  import { reactive } from 'vue'
+  import { reactive, watch } from 'vue'
   import microApp from '@micro-zoe/micro-app'
   import { useRoute, useRouter } from 'vue-router'
   import { MA_SET_NAV, MA_WACTH_DATA, MA_SYNC_DATA, MA_INIT_ACTION, MA_WACTH_GLOBALSTORE } from '@e-hit/shared--hooks'
@@ -39,8 +39,8 @@
     path: '',
     // 传给子应用的数据
     microData: {
-      route: '',
-      router: '',
+      route: {},
+      router: {},
       menuKV: [],
       dict: [],
       BASEURL: window.APP_GLOBAL.CONFIG.BASE_URL,
@@ -51,6 +51,18 @@
   const route = useRoute()
   // import NProgress from 'nprogress'
   // import 'nprogress/nprogress.css'
+
+  watch(
+    () => route.path,
+    (n, b) => {
+      // 设置 路由信息给子应用
+      state.microData.route = route
+      parseTemplate()
+    },
+    {
+      immediate: true,
+    }
+  )
 
   const handleMount = function () {
     console.log(props.data.appCode + '已经渲染完成')
@@ -85,7 +97,7 @@
     if (items && items.modPath) MA_SET_NAV(state.microAppId, items.modPath)
 
     // 处理打开页面为同一个产品模块时，重新加载新子应用
-    state.microAppId = microAppId
+    state.microAppId = `${microAppId}${new Date().getTime()}`
     if (!microAppId) ElMessage.warning(`请先配置子应用的 appCode`)
   }
 
@@ -115,6 +127,9 @@
 
   // 初始化传入子应用的数据
   function initMicroData() {
+    state.path = props.data.modPath
+    console.log(`打开应用`, props.data.appCode, state.path)
+
     const router = useRouter()
     state.microData.route = route
     state.microData.router = router

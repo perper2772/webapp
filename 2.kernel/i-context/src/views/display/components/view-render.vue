@@ -25,7 +25,7 @@
         </template>
         <template v-else>
           <!-- 集成 micro-app -->
-          <microApp />
+          <microApp :data="modelValue" />
         </template>
 
         <!-- 只读模式 -->
@@ -141,9 +141,6 @@
       }
     } else {
     }
-    // nextTick(function () {
-    // state.zIndex = dom.getMaxZIndex()
-    // })
   }
 
   renderComponent()
