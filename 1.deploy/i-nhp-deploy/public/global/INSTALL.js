@@ -218,11 +218,10 @@ APP_GLOBAL.LOGIN = ''
 //应用地址--开发
 APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
-  'basis--i-context': 'http://10.8.0.58:3080/',
-  'demo--i-test': 'http://10.8.0.58:3081/',
-  'i-nhp-web': 'http://192.168.1.6:3087/',
-
-  'i-epc': 'http://10.8.0.58:3089/',
+  'basis--i-context': 'http://10.8.0.10:3080/',
+  'demo--i-test': 'http://10.8.0.10:3081/',
+  'i-nhp-web': 'http://10.8.0.10:3087/',
+  'msc-data-core-web': 'http://10.8.0.10:3089/'
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {
@@ -231,7 +230,7 @@ APP_GLOBAL.ENV.PRO = {
   'i-nhp-web': 'http://192.168.110.90/dev/webapp/i-nhp-web/',
   'i-nhp': 'http://10.8.0.110:7000/nhp-esb/',
   'i-epc': 'http://192.168.110.90/dev/webapp/i-epc/',
-  'hit-msc-data-core-web': 'http://192.168.110.90/dev/webapp/hit-msc-data-core-web/',
+  'msc-data-core-web': 'http://192.168.110.90/dev/webapp/msc-data-core-web/',
   'i-rec-web': 'http://192.168.110.90/dev/webapp/i-rec-web/',
   'i-hos-base': 'http://192.168.110.90/dev/webapp/i-hos-base/',
   'i-portal-web': 'http://192.168.110.90/dev/webapp/i-portal-web/',
