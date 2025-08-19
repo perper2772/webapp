@@ -17,7 +17,7 @@ APP_GLOBAL.CONFIG = {
   NEED_TOKEN: 'N',
   BASE_URL: 'http://192.168.110.91:9000/api',
   FILE_URL: 'http://127.0.0.1:8020/vframe',
-  WEB_SOCKET_URL: 'http://192.168.110.91:9000/api/hit-message/ws',
+  WEB_SOCKET_URL: 'http://192.168.110.123:30001/api/hit-message/ws',
   MESSAGE_URL: 'http://192.168.110.91:9000/api',
   ORG_CODE: 'X00000000000000',
   ORG_NAME: '四川大学华西医院',
@@ -74,9 +74,9 @@ APP_GLOBAL.LOGIN = ''
 //应用地址--开发
 APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
-  'basis--i-context': 'http://10.8.0.42:3080/',
-  'i-hos-base': 'http://10.8.0.42:3098/',
-  'i-emr': 'http://10.8.0.42:3099/',
+  'basis--i-context': 'http://192.168.124.17:3080/',
+  'i-hos-base': 'http://192.168.124.17:3098/',
+  'i-emr': 'http://192.168.124.17:3099/'
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {

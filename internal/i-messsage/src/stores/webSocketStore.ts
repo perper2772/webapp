@@ -6,6 +6,7 @@ export default defineStore('websocket', {
   state: () => ({
     client: null as WebSocketClient | null,
     isConnected: false,
+    businessNum: 0,
   }),
   actions: {
     connect(url?: string) {
@@ -37,5 +38,9 @@ export default defineStore('websocket', {
         this.isConnected = false
       }
     },
-  },
+    // 更新业务消息数量
+    updateMessageNum(num: number) {
+      this.businessNum = num
+    },
+  }
 })
