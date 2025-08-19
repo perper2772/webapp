@@ -15,7 +15,7 @@ interface NotificationItem extends AddNotificationParams {
   timestamp: number
 }
 
-export default defineStore('notifications', {
+export const useNotificationStore = defineStore('notifications', {
   state: () => ({
     notifications: [] as NotificationItem[],
     nextId: 1,

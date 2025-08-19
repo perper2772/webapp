@@ -18,15 +18,18 @@
 </template>
 
 <script setup lang="ts">
-  import { ref, onMounted, onUnmounted } from 'vue'
+  import { ref,computed, onMounted, onUnmounted } from 'vue'
   import { BusinessMessage, NotificationMessage } from '@e-hit/internal--i-messsage'
+  import { useWebSocketStore } from '@e-hit/internal--i-messsage'
 
+  const webSocketStore = useWebSocketStore()
+  
   // 系统消息弹窗显示
   const isSystemVisible = ref<boolean>(false)
   // 业务消息弹窗显示
   const isBusinessVisible = ref<boolean>(false)
   // 业务消息数量
-  const businessMessageNum = ref<number>(0)
+  const businessMessageNum = computed<number>(() => webSocketStore.businessNum)
 
   onMounted(() => {})
 

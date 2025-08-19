@@ -17,7 +17,7 @@
 
 <script setup lang="ts">
   import { ref, onMounted, onUnmounted, computed } from 'vue'
-  import useNotificationStore from '../../stores/notificationStore'
+  import { useNotificationStore } from '../../stores/notificationStore'
   const store = useNotificationStore()
   const notifications = computed(() => store.notifications)
   const handleClick = (item: any) => {

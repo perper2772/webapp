@@ -1,6 +1,7 @@
 // src/utils/WebSocketClient.ts
 import { func } from '@e-hit/shared--utils'
 import { APP_GLOBAL } from '@e-hit/shared--constants'
+import { useWebSocketStore } from '../stores/webSocketStore'
 
 type NotificationCallback = (
   title: string,
@@ -48,6 +49,7 @@ class WebSocketClient {
         data.link || undefined,
         data.messageType
       )
+      useWebSocketStore().updateMessageNum()
     } else {
       console.log('Received unknown WebSocket message:', data)
     }
