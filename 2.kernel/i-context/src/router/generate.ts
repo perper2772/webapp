@@ -1,7 +1,6 @@
 import { useViewStore, useSessionStore } from '@e-hit/shared--stores'
 import { getUrlParam, GET_LOGON } from '@e-hit/shared--utils'
 import type { MenuItem } from './components/menu'
-import { RouterView } from 'vue-router'
 import { cachedComponents } from '../views/index'
 import { h, markRaw } from 'vue'
 
