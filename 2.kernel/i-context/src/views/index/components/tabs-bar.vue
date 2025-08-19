@@ -1,13 +1,13 @@
 <template>
   <div :class="['tabs-view-container', computedLayout]">
     <v-scroll-pane class="tabs-view-wrapper" ref="scrollPane">
-      <template v-for="tab in Array.from(visitedViews)" :key="tab.path">
+      <template v-for="tab in Array.from(visitedViews)" :key="tab.name">
         <router-link
           ref="tabs"
           class="flex-row tabs-view-item"
           :class="isActive(tab) ? 'active' : ''"
           :style="calStyle(tab)"
-          :to="{ path: tab.path, query: tab.meta.query }"
+          :to="{ name: tab.name, query: tab.meta.query }"
           @contextmenu.prevent="openMenu(tab, $event)"
           @mouseover="hovertab($event, tab)"
           @mouseleave="leavetab($event, tab)"
@@ -69,7 +69,7 @@
     if (isActive(tab)) {
       style = 'color:#fff;background:' + theme.value.color + ';'
     } else {
-      if (state.Curtab && tab.path == state.Curtab.path) {
+      if (state.Curtab && tab.name == state.Curtab.name) {
         style = 'color:' + theme.value.color + ';border-color:' + theme.value.color + ';'
       }
     }
@@ -80,7 +80,7 @@
     if (isActive(tab)) {
       color = '#fff'
     } else {
-      if (state.Curtab && tab.path == state.Curtab.path) {
+      if (state.Curtab && tab.name == state.Curtab.name) {
         color = theme.value.color
       }
     }
@@ -94,7 +94,7 @@
     return false
   }
   const isActive = function (route) {
-    return route.path === curRoute.path
+    return route.name === curRoute.name
   }
   const addViewtabs = function () {
     const route = generateRoute()
@@ -106,7 +106,7 @@
     nextTick(() => {
       const tabAry = tabs.value
       for (const tab of tabAry) {
-        if (tab.to.path === curRoute.path) {
+        if (tab.to.name === curRoute.name) {
           scrollPane.value.moveToTarget(tab.$el)
           break
         }
@@ -124,7 +124,7 @@
             query = latestView.meta.query
           }
           router.push({
-            path: latestView.path,
+            name: latestView.name,
             query: query,
           })
         } else {
@@ -135,7 +135,7 @@
   }
   const closeOtherstabs = function () {
     const ViewStore = useViewStore()
-    router.push(state.selectedtab.path)
+    router.push(state.selectedtab.name)
     ViewStore.DEL_OTHERS_VIEWS(state.selectedtab).then(() => {
       moveToCurrenttab()
     })

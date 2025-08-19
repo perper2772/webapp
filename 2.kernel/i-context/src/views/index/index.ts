@@ -2,6 +2,10 @@ import { http } from '@e-hit/shared--utils'
 import { useViewStore, useDictStore } from '@e-hit/shared--stores'
 import { GET_LOGON, GET_APP_CONFIG, func, message } from '@e-hit/shared--utils'
 import { APP_GLOBAL } from '@e-hit/shared--constants'
+import { ref } from 'vue'
+
+export const cachedComponents = ref([])
+
 // 获取系统配置信息
 const GetAppConfig = function () {
   const LOGON = GET_LOGON()

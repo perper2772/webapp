@@ -20,7 +20,6 @@
   import useNotificationStore from '../../stores/notificationStore'
   const store = useNotificationStore()
   const notifications = computed(() => store.notifications)
-  console.log(notifications.value)
   const handleClick = (item: any) => {
     // if (item.link) {
     //   router.push(item.link)

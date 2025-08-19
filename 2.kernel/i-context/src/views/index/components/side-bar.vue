@@ -160,6 +160,8 @@
 
   const menuNodeClick = function (data) {
     state.curId = data.menuCode
+
+    // conv2Panel()
     if (data.appView?.appViewUnits?.length > 0) {
       // 设置页签tab打开数量限制
       // if (ViewStore.GET_TAG_VIEWS().length > 15)

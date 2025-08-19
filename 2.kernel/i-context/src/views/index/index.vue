@@ -22,7 +22,9 @@
           <!-- component 页面 -->
           <div class="main-container-views">
             <router-view v-slot="{ Component, route }">
-              <view-resolver v-model="route.meta.view" :key="route.name"></view-resolver>
+              <keep-alive :include="cachedComponents">
+                <component :is="Component" :key="route.name"></component>
+              </keep-alive>
             </router-view>
           </div>
           <!-- 内部弹窗 -->
@@ -45,7 +47,7 @@
     </el-backtop>
   </div>
   <router-view v-slot="{ Component, route }" v-else>
-    <view-resolver v-model="route.meta.view" :key="route.name"></view-resolver>
+    <component :is="Component" :key="route.name"></component>
   </router-view>
   <!-- 引入右下角消息提示框 -->
   <NotificationQueue />
@@ -53,18 +55,16 @@
 
 <script setup lang="ts">
   import { ref, watch, reactive, onMounted, computed } from 'vue'
-  import { useRouter } from 'vue-router'
-  import { tool, func, getUrlParam } from '@e-hit/shared--utils'
-  import { APP_GLOBAL } from '@e-hit/shared--constants'
+  import { GET_LOGON, SET_APP_CONFIG } from '@e-hit/shared--utils'
   import { useViewStore, useAppStore, useSessionStore } from '@e-hit/shared--stores'
   import LockWin from './components/lock-win.vue'
   import SideBar from './components/side-bar.vue'
   import TabsBar from './components/tabs-bar.vue'
   import ViewResolver from '../display/view-resolver.vue'
-  import { initApp } from './index'
+  import { cachedComponents, initApp } from './index'
   import Header from './header/header.vue'
   import { NotificationQueue, useWebSocketStore } from '@e-hit/internal--i-messsage'
-  //const route=useRoute();
+
   const AppStore = useAppStore()
   const ViewStore = useViewStore()
   const SessionStore = useSessionStore()
@@ -79,47 +79,14 @@
   // reactive 创建响应式对象
   //使用 reactive 时要记得使用 toRefs 保证 reactive  对象属性保持响应性。
   const state = reactive({
-    LOGON: func.GET_LOGON(),
+    LOGON: GET_LOGON(),
     calcVW: 'calc(100% - 280px)',
-    bodyHeight: 0,
     layoutwidth: '280px',
-    cacheRouters: [],
   })
 
   const theme = computed(() => AppStore.GET_THEME())
   const AppConfig = computed(() => AppStore.GET_CONFIG())
   const zoom = computed(() => AppStore.zoom)
-
-  // 组件名字重复的重新赋值生成新的唯一组件名
-  const formatterName = (list) => {
-    const keys = new Set()
-    const generateName = (rout) => {
-      const route = rout.default
-      if (route.name) {
-        route.name = !keys.has(route.name) ? route.name : `${route.__hmrId}${route.name}`
-      } else {
-        route.name = !keys.has(route.__name) ? route.__name : `${route.__hmrId}${route.__name}`
-      }
-      keys.add(route.name)
-      return route.name
-    }
-    return list.map((i) => generateName(i))
-  }
-
-  watch(
-    () => useViewStore().TagViews,
-    (val) => {
-      // let list = val.filter((i) => i.meta.keepAlive).map((i) => i.component())
-      // Promise.all(list).then((res) => {
-      //   // 组件名字重复的重新赋值
-      //   state.cacheRouters = formatterName(res)
-      // })
-    },
-    {
-      deep: true,
-      immediate: true,
-    }
-  )
 
   watch(
     AppConfig,
@@ -138,7 +105,7 @@
   const targetIcon = function (boole) {
     let _new = { ...AppStore.GET_CONFIG() }
     _new.layout.asideShow = boole
-    func.SET_APP_CONFIG(state.LOGON['USER.ID'], state.LOGON['ROLE.ID'], _new)
+    SET_APP_CONFIG(state.LOGON['USER.ID'], state.LOGON['ROLE.ID'], _new)
   }
   //窗口页面
   const VWindowViews = computed(() => ViewStore.GET_VW_VIEWS())
@@ -164,10 +131,10 @@
   const wsStore = useWebSocketStore()
   onMounted(() => {
     //初始化全局配置
-    Initializer()
     // 初始化websocket
     wsStore.connect()
   })
+  Initializer()
 </script>
 
 <style lang="scss" scoped>
