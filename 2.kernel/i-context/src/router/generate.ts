@@ -3,6 +3,7 @@ import { getUrlParam, GET_LOGON } from '@e-hit/shared--utils'
 import type { MenuItem } from './components/menu'
 import { RouterView } from 'vue-router'
 import { cachedComponents } from '../views/index'
+import { h, markRaw } from 'vue'
 
 // 设置浏览器标题
 export const formatTilte = (route) => {
@@ -26,37 +27,37 @@ export const generateQuery = (urParams: string) => {
 // 系统页面解析
 const systemComponentRender = (item: MenuItem) => {
   return new Promise((resolve) => {
-    // const ViewStore = useViewStore()
-    // const modules = ViewStore.GET_MODULES()
     const isKeepAlive = item.menuKeepAlive
     import('../views/display/view-resolver.vue').then((mod: Record<string, any>) => {
-      const components: Record<string, any> = mod.default
-      components.__name = item.menuCode
-      if (isKeepAlive && !cachedComponents.value.includes(components.__name)) {
-        cachedComponents.value.push(components.__name)
+      const BaseComp: Record<string, any> = mod.default
+      let pathUrl = ''
+      try {
+        pathUrl = item.appView?.appViewUnits?.[0].modPath
+        pathUrl = pathUrl.replace(/^.*\/([^\/]+)\.vue$/, "$1")
+      } catch (err) {
+        console.warn('解析路径失败', err)
       }
-      resolve(components)
-      // state.component = markRaw(components)
-      // defineAsyncComponent 方法会影响缓存
-      // defineAsyncComponent(
-      //   () =>
-      //     new Promise((resolve, reject) => {
-      //       resolve(mod.default)
-      //     })
-      // )
+      // 动态生成唯一 name
+      const compName = `${BaseComp.__hmrId || 'Resolver'}-${pathUrl}`
+
+      const WrappedComp = {
+        name: compName,
+        setup(props: any, { attrs, slots }) {
+          return () => h(BaseComp, attrs, slots)
+        }
+      }
+
+      if (isKeepAlive && !cachedComponents.value.includes(compName)) {
+        cachedComponents.value.push(compName)
+      }
+
+      resolve(markRaw(WrappedComp))
     })
   })
 }
 
 const formatComponentType = (item: MenuItem) => {
-  const appCode = item.appView?.appCode
-  console.log(`output->item`, item)
-
-
-  // if (appCode.indexOf('kernel--') !== -1 || appCode.indexOf('internal--') != '-1') {
   return systemComponentRender(item)
-  // } 
-  return Promise.resolve(() => import('../views/display/view-resolver.vue'))
 }
 
 export const formationRoute = async (item: any, query = {}) => {
@@ -80,7 +81,7 @@ export const formationRoute = async (item: any, query = {}) => {
       console.warn('extensionFields 解析失败', err)
     }
   }
-
+  // const path = `${route.meta.view?.appView?.appCode}${route.path}`
   const componet = await formatComponentType(item)
   // 当有 pathId 时， 为路由url传参， 不需要 加入到 query,页面获取路由参数即可
   const isResolveQuery = pathId ? { ...queryParams } : { ...queryParams, ...query }
@@ -131,9 +132,7 @@ export function generateRoute(code: string, query = {}, keepAlive?: boolean, rou
           route.path = '/ViewWindow'
           router.addRoute(route)
         } else {
-          const path = `${route.meta.view?.appView?.appCode}${route.path}`
-          console.log(`path->route`, path)
-          // route.path = path
+
           router.addRoute('index', route)
         }
         resolve(route)
@@ -144,8 +143,6 @@ export function generateRoute(code: string, query = {}, keepAlive?: boolean, rou
       //页签
       if (route.meta.openType == 'VF') {
         ViewStore.ADD_TAB_VIEWS(route)
-
-        console.log('GET_TAB_VIEW', ViewStore.GET_TAB_VIEWS())
 
         if (!window.__MICRO_APP_ENVIRONMENT__) {
           router.push({ name: route.name, query: route.meta.query })

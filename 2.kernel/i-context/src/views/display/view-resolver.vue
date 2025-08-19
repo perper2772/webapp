@@ -6,6 +6,8 @@
   import { reactive } from 'vue'
   import { conv2Panel } from './scripts/view-gen.js'
   import ViewCanvas from './components/view-canvas.vue'
+  import { useRoute } from 'vue-router'
+  const route = useRoute()
 
   defineOptions({ name: 'view-resolver' })
 
@@ -31,5 +33,5 @@
     // state.view['VIEW_PANEL'] = [data]
   }
 
-  generateView(props.modelValue)
+  generateView(route.meta.view)
 </script>

@@ -21,13 +21,9 @@
           <tabs-bar></tabs-bar>
           <!-- component 页面 -->
           <div class="main-container-views">
-         aaa   <aaa />
-            cachedComponents{{cachedComponents}}
             <router-view v-slot="{ Component, route }">
-              {{ console.log('router view route', route) }}
-              {{ console.log('router Component', Component) }}
               <keep-alive :include="cachedComponents">
-                <component :is="Component" v-model="route.meta.view" :key="route.name"></component>
+                <component :is="Component" :key="route.name"></component>
               </keep-alive>
             </router-view>
           </div>
@@ -51,7 +47,7 @@
     </el-backtop>
   </div>
   <router-view v-slot="{ Component, route }" v-else>
-    <view-resolver v-model="route.meta.view" :key="route.name"></view-resolver>
+    <component :is="Component" :key="route.name"></component>
   </router-view>
   <!-- 引入右下角消息提示框 -->
   <NotificationQueue />
@@ -68,10 +64,7 @@
   import { cachedComponents, initApp } from './index'
   import Header from './header/header.vue'
   import { NotificationQueue, useWebSocketStore } from '@e-hit/internal--i-messsage'
-  import { aaa } from './aaa'
 
-  import renderNameComponents from './render'
-  //const route=useRoute();
   const AppStore = useAppStore()
   const ViewStore = useViewStore()
   const SessionStore = useSessionStore()
@@ -88,45 +81,12 @@
   const state = reactive({
     LOGON: GET_LOGON(),
     calcVW: 'calc(100% - 280px)',
-    bodyHeight: 0,
     layoutwidth: '280px',
-    cacheRouters: [],
   })
 
   const theme = computed(() => AppStore.GET_THEME())
   const AppConfig = computed(() => AppStore.GET_CONFIG())
   const zoom = computed(() => AppStore.zoom)
-
-  // 组件名字重复的重新赋值生成新的唯一组件名
-  const formatterName = (list) => {
-    const keys = new Set()
-    const generateName = (rout) => {
-      const route = rout.default
-      if (route.name) {
-        route.name = !keys.has(route.name) ? route.name : `${route.__hmrId}${route.name}`
-      } else {
-        route.name = !keys.has(route.__name) ? route.__name : `${route.__hmrId}${route.__name}`
-      }
-      keys.add(route.name)
-      return route.name
-    }
-    return list.map((i) => generateName(i))
-  }
-
-  watch(
-    () => useViewStore().TagViews,
-    (val) => {
-      // let list = val.filter((i) => i.meta.keepAlive).map((i) => i.component())
-      // Promise.all(list).then((res) => {
-      //   // 组件名字重复的重新赋值
-      //   state.cacheRouters = formatterName(res)
-      // })
-    },
-    {
-      deep: true,
-      immediate: true,
-    }
-  )
 
   watch(
     AppConfig,
@@ -171,10 +131,10 @@
   const wsStore = useWebSocketStore()
   onMounted(() => {
     //初始化全局配置
-    Initializer()
     // 初始化websocket
     wsStore.connect()
   })
+  Initializer()
 </script>
 
 <style lang="scss" scoped>

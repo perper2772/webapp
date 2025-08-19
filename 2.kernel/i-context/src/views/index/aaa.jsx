@@ -7,8 +7,8 @@ export const aaa = ({ is }) => {
   
   const input = ref('Hello World')
   return <>
-    <div class={computedLayout} style={ height: state.data.showLabel == 'Y' ? 'calc(100% - 24px)' : '100%' }>
+    {/* <div class={computedLayout} style={ height: state.data.showLabel == 'Y' ? 'calc(100% - 24px)' : '100%' }> */}
       {input.value}
-    </div>
+    {/* </div> */}
   </>
 }
