@@ -46,7 +46,7 @@ export const useWebSocketStore = defineStore('websocket', {
      */
     updateMessageNum() {
       queryNoReadCount({ receiveUserId: GET_LOGON()['EMP.ID'] }).then((res: any) => {
-        this.businessNum = res.data
+        this.businessNum = res.data || 0
       })
     },
   },

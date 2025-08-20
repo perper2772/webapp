@@ -98,6 +98,7 @@
   import { func } from '@e-hit/shared--utils'
   import { findInnerMessageRecordPage, updateBatchReadStatus, dictQueryDictionaryList } from '../../../api/inManage'
   import { ReadState, getEnumName, GlobalDictCode, getValueByCode } from '../../../utils/enum/enumApi.ts'
+  import { useWebSocketStore } from '../../../stores/webSocketStore'
   import Bus from '../../../utils/eventBus.ts'
   const emits = defineEmits(['select'])
   const tableRef = ref<TableInstance>() //表格实例
@@ -167,6 +168,8 @@
     }).then((res: any): void => {
       let data = res.data
       if (data) {
+        debugger
+        useWebSocketStore().updateMessageNum()
         ElMessage({ message: `操作成功`, type: 'success' })
         onQuery()
       }
