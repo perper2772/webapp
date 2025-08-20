@@ -2,24 +2,23 @@
 import { defineStore } from 'pinia'
 import WebSocketClient from '../utils/WebSocketClient'
 import { useNotificationStore } from '../stores/notificationStore'
-import { findInnerMessageRecordPage } from '../api/inManage'
+import { queryNoReadCount } from '../api/inManage'
+import { GET_LOGON } from '@e-hit/shared--utils'
 
 export const useWebSocketStore = defineStore('websocket', {
   state: () => ({
     client: null as WebSocketClient | null,
-    isConnected: false,
     businessNum: 0,
   }),
   actions: {
+    /**
+     * 建立 WebSocket 连接，并设置消息回调
+     * @param url WebSocket 服务地址
+     */
     connect(url?: string) {
-      // 防止重复连接
-      //   if (this.client) {
-      //     console.warn('WebSocket already connected.')
-      //     return
-      //   }
-      //   this.disconnect() // 先断开旧连接
+      this.$reset()
+      this.updateMessageNum()
       this.client = new WebSocketClient(url)
-      this.isConnected = true
       // 设置消息回调
       this.client.setNotificationHandler((title, content, tipTime, link, messageType) => {
         useNotificationStore().addNotification({
@@ -33,22 +32,21 @@ export const useWebSocketStore = defineStore('websocket', {
       })
       this.client.connect()
     },
+    /**
+     * 断开 WebSocket 连接并重置状态
+     */
     disconnect() {
       if (this.client) {
         this.client?.disconnect()
-        this.client = null
-        this.isConnected = false
+        this.$reset()
       }
     },
-    // 更新业务消息数量
+    /**
+     * 更新未读业务消息数量
+     */
     updateMessageNum() {
-      findInnerMessageRecordPage({
-        pageNum: 1,
-        pageSize: 10,
-        receiveUserId: 3128,
-        readStatus: 0,
-      }).then((res: any) => {
-        this.businessNum = res.data.total
+      queryNoReadCount({ receiveUserId: GET_LOGON()['EMP.ID'] }).then((res: any) => {
+        this.businessNum = res.data
       })
     },
   },

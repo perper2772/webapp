@@ -2,7 +2,7 @@
   <div class="message-record">
     <!-- 系统消息徽章，点击弹出系统消息弹窗 -->
     <el-tooltip content="系统消息" :hide-after="0">
-      <el-icon size="18" class="system"><Bell /> </el-icon>
+      <el-icon size="18" class="system" @click="isSystemVisible = true"><Bell /> </el-icon>
     </el-tooltip>
     <!-- 业务消息徽章，点击弹出业务消息弹窗 -->
     <el-tooltip content="业务消息" :hide-after="0">

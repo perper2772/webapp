@@ -95,7 +95,7 @@
     title: '', // 通知标题
     type: '', // 通知类型
     content: '', // 通知内容
-    isTip: false, // 提示显示
+    isTip: true, // 提示显示
     tipTime: 3, // 提示时间
     status: 1, // 状态
     remark: '', // 备注
