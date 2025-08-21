@@ -168,7 +168,6 @@
     }).then((res: any): void => {
       let data = res.data
       if (data) {
-        debugger
         useWebSocketStore().updateMessageNum()
         ElMessage({ message: `操作成功`, type: 'success' })
         onQuery()
