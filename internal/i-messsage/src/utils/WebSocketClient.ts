@@ -24,12 +24,8 @@ class WebSocketClient {
   private maxReconnectAttempts = 5 // 最大重连次数
   private reconnectInterval = 3000 // 重连间隔(ms)
   private heartbeatInterval: number | null = null // 心跳定时器ID
-  private heartbeatTimeout: number | null = null // 心跳超时定时器ID
   private heartbeatDelay = 30000 // 心跳间隔(ms)
   private notificationCallback: NotificationCallback | null = null // 通知回调
-
-  private heartbeatFailCount = 0 // 心跳失败次数
-  private maxHeartbeatFails = 3 // 最大心跳失败次数
 
   /**
    * 解析 WebSocket URL，拼接用户和组织参数
@@ -43,7 +39,7 @@ class WebSocketClient {
     const empId = func.GET_LOGON()?.['EMP.ID'] || 'unknown_user'
     const orgId = func.GET_LOGON()?.['ORG.ID'] || 'unknown_org'
     const protocol = parsed.protocol === 'https:' ? 'wss://' : 'ws://'
-    return `${protocol}${parsed.host}${parsed.pathname}?userId=${empId}&orgId=${orgId}`
+    return `${protocol}${parsed.host}${parsed.pathname}1?userId=${empId}&orgId=${orgId}`
   }
 
   /**
@@ -91,7 +87,6 @@ class WebSocketClient {
     }
     this.socket = new WebSocket(this.url)
     this.socket.onopen = (): void => {
-      this.clearHeartbeatTimeout()
       this.startHeartbeat()
       this.reconnectAttempts = 0 // 重置重连次数
     }
@@ -104,10 +99,11 @@ class WebSocketClient {
       }
     }
     this.socket.onclose = (event: CloseEvent): void => {
-      this.handleReconnect()
+      this.stopHeartbeat()
+      this.socket = null
     }
     this.socket.onerror = (error: Event): void => {
-      this.startHeartbeatTimeout()
+      this.handleReconnect()
     }
   }
 
@@ -128,7 +124,6 @@ class WebSocketClient {
    */
   public disconnect(): void {
     this.stopHeartbeat()
-    this.clearHeartbeatTimeout()
     if (this.socket) {
       this.socket.close()
       this.socket = null
@@ -168,34 +163,6 @@ class WebSocketClient {
     if (this.heartbeatInterval) {
       clearInterval(this.heartbeatInterval)
       this.heartbeatInterval = null
-    }
-    this.clearHeartbeatTimeout()
-  }
-
-  /**
-   * 启动心跳超时检测
-   */
-  private startHeartbeatTimeout(): void {
-    this.stopHeartbeat()
-    this.heartbeatTimeout = setTimeout(() => {
-      this.heartbeatFailCount++
-      if (this.heartbeatFailCount >= this.maxHeartbeatFails) {
-        console.warn('心跳失败次数过多，停止重连')
-        this.heartbeatFailCount = 0
-        this.clearHeartbeatTimeout()
-      } else {
-        console.warn(`心跳失败 #${this.heartbeatFailCount}，重试中...`)
-      }
-    }, this.heartbeatDelay * 2)
-  }
-
-  /**
-   * 清除心跳超时定时器
-   */
-  private clearHeartbeatTimeout(): void {
-    if (this.heartbeatTimeout !== null) {
-      clearTimeout(this.heartbeatTimeout)
-      this.heartbeatTimeout = null
     }
   }
 }
