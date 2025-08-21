@@ -39,7 +39,7 @@ class WebSocketClient {
     const empId = func.GET_LOGON()?.['EMP.ID'] || 'unknown_user'
     const orgId = func.GET_LOGON()?.['ORG.ID'] || 'unknown_org'
     const protocol = parsed.protocol === 'https:' ? 'wss://' : 'ws://'
-    return `${protocol}${parsed.host}${parsed.pathname}1?userId=${empId}&orgId=${orgId}`
+    return `${protocol}${parsed.host}${parsed.pathname}?userId=${empId}&orgId=${orgId}`
   }
 
   /**
