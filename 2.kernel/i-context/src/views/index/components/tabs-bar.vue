@@ -128,7 +128,7 @@
             query: query,
           })
         } else {
-          router.push('/index')
+          router.push('/')
         }
       }
     })
@@ -152,7 +152,7 @@
   const closeAlltabs = function () {
     const ViewStore = useViewStore()
     ViewStore.DEL_ALL_VIEWS()
-    router.push('/index')
+    router.push('/')
   }
   const openMenu = function (tab, e) {
     state.visible = true

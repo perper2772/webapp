@@ -8,12 +8,12 @@ import { h, markRaw } from 'vue'
 export const formatTilte = (route) => {
   try {
     const SessionStore = useSessionStore()
-    if (!SessionStore.GET_LOGON()['USER.NAME']) return (document.title = APP_GLOBAL?.CONFIG.APP_NAME)
+    if (!SessionStore.GET_LOGON()['USER.NAME']) return (document.title = window.APP_GLOBAL?.CONFIG.APP_NAME)
     document.title = `${SessionStore?.GET_LOGON()['EMP.NAME']} ${!!SessionStore.GET_LOGON().deptName ? SessionStore.GET_LOGON().deptName : SessionStore.GET_LOGON()['DEP.NAME']
       } ${SessionStore.GET_LOGON()['ROLE.NAME']}`
   } catch (err) {
     console.warn('获取信息失败', err)
-    document.title = APP_GLOBAL?.CONFIG.APP_NAME
+    document.title = window.APP_GLOBAL?.CONFIG.APP_NAME
   }
 }
 
@@ -85,11 +85,11 @@ export const formationRoute = async (item: any, query = {}) => {
   // 当有 pathId 时， 为路由url传参， 不需要 加入到 query,页面获取路由参数即可
   const isResolveQuery = pathId ? { ...queryParams } : { ...queryParams, ...query }
 
-  console.log(`output->componet`, componet)
-  let route = {
+  const route = {
     code: item.menuCode + (pathId || ''),
     name: item.menuCode + (pathId || ''),
     path: path,
+    home: false,
     meta: {
       title: (titleName || '') + item.menuName,
       icon: item.menuIcon,
@@ -106,13 +106,21 @@ export const formationRoute = async (item: any, query = {}) => {
     component: componet,
   }
 
+  // 是否是设置的主页
+  const homeCode = GET_LOGON()['ROLE.HOME']
+  if (homeCode && item.menuCode == homeCode) {
+    route.path = ''
+    route.name = homeCode
+    route.home = true
+  }
+
   return new Promise((resolve, reject) => {
     resolve(route)
   })
 }
 
 //动态生成路由
-export function generateRoute(code: string, query = {}, keepAlive?: boolean, router?: any) {
+export function generateRoute(code: string, query = {}, keepAlive?: boolean, router?: any, home?: boolean) {
   const ViewStore = useViewStore()
 
   const menuKV = ViewStore.GET_KV()
@@ -120,8 +128,12 @@ export function generateRoute(code: string, query = {}, keepAlive?: boolean, rou
     if (!menuKV[code])
       return console.warn('不存在路由配置:', code, `如需打开页面是跳转 tab页面， 则需在系统配置组件等相关操作！！！`)
 
-    formationRoute(menuKV[code], query).then((route: any) => {
+    // 当手动传入时，根据传入参数设置是否缓存
+    if (keepAlive) {
+      menuKV[code].menuKeepAlive = true
+    }
 
+    formationRoute(menuKV[code], query).then((route: any) => {
       if (router.hasRoute(code)) {
         resolve(route)
       } else {
@@ -131,7 +143,6 @@ export function generateRoute(code: string, query = {}, keepAlive?: boolean, rou
           route.path = '/ViewWindow'
           router.addRoute(route)
         } else {
-
           router.addRoute('index', route)
         }
         resolve(route)
@@ -141,7 +152,10 @@ export function generateRoute(code: string, query = {}, keepAlive?: boolean, rou
     .then((route: any) => {
       //页签
       if (route.meta.openType == 'VF') {
-        ViewStore.ADD_TAB_VIEWS(route)
+        // 当不是home时， 添加到页签
+        if (!route.home) {
+          ViewStore.ADD_TAB_VIEWS(route)
+        }
 
         if (!window.__MICRO_APP_ENVIRONMENT__) {
           router.push({ name: route.name, query: route.meta.query })
@@ -181,27 +195,46 @@ export function generateRoute(code: string, query = {}, keepAlive?: boolean, rou
         )
       }
     })
-    .catch((err) => {
-      console.log(err)
-    })
+
+}
+
+// 刷新后，设置的有主页时未注册需要手动重新注册一下
+const registerHome = (router: any) => {
+  const indexRoute = router.getRoutes().find((item: any) => item.name === 'index')
+  if (indexRoute.children.length === 0) {
+    const ViewStore = useViewStore()
+    const menuKV = ViewStore.GET_KV()
+    const homeCode = GET_LOGON()['ROLE.HOME']
+    if (homeCode && menuKV[homeCode]) {
+      formationRoute(menuKV[homeCode]).then((route: any) => {
+        route.path = ''
+        route.name = 'index'
+        route.home = true
+        router.addRoute('index', route)
+      })
+    }
+  }
 }
 
 // 刷新后重新定向到 url 地址上的 路由
-export const refreshDirection = (router) => {
+export const refreshDirection = (router: any) => {
   const ViewStore = useViewStore()
   const menuKV = ViewStore.GET_KV()
 
-  // 截取 ？之前的路径
+  // 刷新后，设置的有主页时未注册需要手动重新注册一下
+  // registerHome(router)
+
+  // 截取 ？之前
   const path = window.location.hash.substring(2)?.replace(/\?.*/, '')
 
   // 重新加载query参数
   const query = generateQuery(window.location.href) || {}
-
   const route = menuKV[path]
-  const flag = generateRoute(path, query, route?.menuKeepAlive || false, router)
+
+  generateRoute(path, query, route?.menuKeepAlive || false, router,)
 
   // 没有找到时，返回到首页
-  if (flag === false) return router.push({ name: 'index' })
+  if (!!route) return router.push({ name: 'index' })
 
   return !!route
 }

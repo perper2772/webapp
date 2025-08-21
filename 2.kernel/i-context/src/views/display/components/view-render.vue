@@ -79,12 +79,8 @@
   const route = useRoute()
   function renderComponent() {
     state.path = state.data.modPath
-    console.log(`appCodeappCode`, state.data)
     console.log(`打开应用`, state.data.appCode, state.path)
     state.form = {}
-    const isKeepAlive = route.meta.keepAlive
-
-    console.log(`defineProps->route`, isKeepAlive, route)
     //基础应用
     if (
       !state.data.appCode ||

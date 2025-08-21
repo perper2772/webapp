@@ -136,7 +136,6 @@ export function themeColorSet(color) {
  */
 export function themeFontSizeSet(fontSize) {
   if (!fontSize) return
-  console.log(`output->fontSize`, fontSize)
   const root = document.documentElement
   root.style.setProperty('--theme-font-size', fontSize)
   root.style.setProperty('--el-font-size-extra-small', fontSize)

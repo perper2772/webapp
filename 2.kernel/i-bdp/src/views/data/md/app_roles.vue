@@ -512,7 +512,7 @@
       roleHome: row['menuCode'],
     }
     _this.$http.requestJSON('post', url, params).then((response) => {
-      if (res.data) {
+      if (response.data) {
         message(response.message, 'success')
       }
     })
