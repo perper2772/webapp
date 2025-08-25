@@ -48,8 +48,6 @@
   const ViewStore = useViewStore()
   import { computedLayout } from '../computedLayout.js'
   import boxDialogue from './boxDialogue.vue'
-  import { useRoute } from 'vue-router'
-  import { cachedComponents } from '../../index/index'
 
   const props = defineProps({
     modelValue: {
@@ -76,7 +74,6 @@
     boxItem: null,
   })
 
-  const route = useRoute()
   function renderComponent() {
     state.path = state.data.modPath
     console.log(`打开应用`, state.data.appCode, state.path)

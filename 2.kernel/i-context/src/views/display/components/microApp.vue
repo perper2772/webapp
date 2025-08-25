@@ -4,7 +4,7 @@
     :url="state.appUrl"
     iframe
     clear-data
-    :keep-alive="true"
+    :keep-alive="state.keepAlive"
     router-mode="pure"
     @created="handleCreate"
     @beforemount="handleBeforeMount"
@@ -20,7 +20,14 @@
   import { reactive, watch } from 'vue'
   import microApp from '@micro-zoe/micro-app'
   import { useRoute, useRouter } from 'vue-router'
-  import { MA_SET_NAV, MA_WACTH_DATA, MA_SYNC_DATA, MA_INIT_ACTION, MA_WACTH_GLOBALSTORE } from '@e-hit/shared--hooks'
+  import {
+    MA_SET_NAV,
+    MA_WACTH_DATA,
+    MA_SYNC_DATA,
+    MA_INIT_ACTION,
+    MA_WACTH_GLOBALSTORE,
+    MA_SET_DATA,
+  } from '@e-hit/shared--hooks'
   import { ElMessage } from 'element-plus'
   import { routeJump } from '../../../router'
   import { useViewStore, useDictStore } from '@e-hit/shared--stores'
@@ -37,12 +44,14 @@
     microAppId: '',
     appUrl: '',
     path: '',
+    keepAlive: false,
     // 传给子应用的数据
     microData: {
       route: {},
       router: {},
       menuKV: [],
       dict: [],
+      routeJump: routeJump,
       BASEURL: window.APP_GLOBAL.CONFIG.BASE_URL,
     },
   })
@@ -52,8 +61,19 @@
   // import NProgress from 'nprogress'
   // import 'nprogress/nprogress.css'
 
+  watch(
+    () => props.data.modPath,
+    (newVal, oldVal) => {
+      MA_SET_DATA(state.microAppId, state.microData, (name) => {
+        console.log(`MA_SET_DATA->name`, name)
+      })
+      parseTemplate()
+    },
+    { immediate: true }
+  )
+
   state.microData.route = route
-  parseTemplate()
+  state.keepAlive = !!route.meta.keepAlive
 
   const handleMount = function () {
     console.log(props.data.appCode + '已经渲染完成')
