@@ -1,28 +1,40 @@
-// src/utils/WebSocketClient.ts
 import { func } from '@e-hit/shared--utils'
 import { APP_GLOBAL } from '@e-hit/shared--constants'
+import { useWebSocketStore } from '../stores/webSocketStore'
 
+/**
+ * 通知回调类型
+ */
 type NotificationCallback = (
   title: string,
   content: string,
   tipTime?: number,
   link?: string,
   messageType?: 'BUSINESS' | 'NOTICE' | 'SYSTEM', // 消息类型
-  businessType?: '' // 业务类型
+  businessType?: string // 业务类型
 ) => void
+
+/**
+ * WebSocket 客户端封装
+ */
 class WebSocketClient {
   private url: string
   private socket: WebSocket | null = null
-  private reconnectAttempts = 0 // 重连尝试次数
-  private maxReconnectAttempts = 5 // 最大重连尝试次数
-  private reconnectInterval = 3000 // ms,  重连间隔
-  private heartbeatInterval: number | null = null // 心跳间隔
-  private heartbeatTimeout: number | null = null // 心跳超时时间
-  private heartbeatDelay = 30000 // ms,默认30秒发一次心跳
+  private reconnectAttempts = 0 // 当前重连次数
+  private maxReconnectAttempts = 5 // 最大重连次数
+  private reconnectInterval = 3000 // 重连间隔(ms)
+  private heartbeatInterval: number | null = null // 心跳定时器ID
+  private heartbeatDelay = 30000 // 心跳间隔(ms)
+  private notificationCallback: NotificationCallback | null = null // 通知回调
 
+  /**
+   * 解析 WebSocket URL，拼接用户和组织参数
+   * @param url 可选自定义URL
+   * @returns 完整的 WebSocket 连接地址
+   */
   private parseUrl(url?: string): string {
     const rawBase = url || APP_GLOBAL.CONFIG.WEB_SOCKET_URL
-    if (!rawBase) return ``
+    if (!rawBase) return ''
     const parsed = new URL(rawBase)
     const empId = func.GET_LOGON()?.['EMP.ID'] || 'unknown_user'
     const orgId = func.GET_LOGON()?.['ORG.ID'] || 'unknown_org'
@@ -30,16 +42,27 @@ class WebSocketClient {
     return `${protocol}${parsed.host}${parsed.pathname}?userId=${empId}&orgId=${orgId}`
   }
 
+  /**
+   * 构造函数
+   * @param url 可选自定义URL
+   */
   constructor(url?: string) {
     this.url = this.parseUrl(url)
   }
-  private notificationCallback: NotificationCallback | null = null
 
-  public setNotificationHandler(callback: NotificationCallback) {
+  /**
+   * 设置通知处理回调
+   * @param callback 通知回调函数
+   */
+  public setNotificationHandler(callback: NotificationCallback): void {
     this.notificationCallback = callback
   }
 
-  private handleWebSocketMessage(data: any) {
+  /**
+   * 处理 WebSocket 消息
+   * @param data 消息体
+   */
+  private handleWebSocketMessage(data: any): void {
     if (data.messageType && ['BUSINESS', 'NOTICE', 'SYSTEM'].includes(data.messageType)) {
       this.notificationCallback?.(
         data.title || '新消息',
@@ -48,53 +71,57 @@ class WebSocketClient {
         data.link || undefined,
         data.messageType
       )
+      // 更新业务消息数量
+      useWebSocketStore().updateMessageNum()
     } else {
-      console.log('Received unknown WebSocket message:', data)
+      console.log('收到未知类型 WebSocket 消息:', data)
     }
   }
 
+  /**
+   * 建立 WebSocket 连接
+   */
   public connect(): void {
     if (this.socket && this.socket.readyState !== WebSocket.CLOSED) {
-      console.warn('WebSocket is already connected.')
       return
     }
     this.socket = new WebSocket(this.url)
-    this.socket.onopen = () => {
-      console.log('WebSocket connected')
-      this.reconnectAttempts = 0 // 重置重连次数
+    this.socket.onopen = (): void => {
       this.startHeartbeat()
+      this.reconnectAttempts = 0 // 重置重连次数
     }
-    this.socket.onmessage = (event: MessageEvent) => {
+    this.socket.onmessage = (event: MessageEvent): void => {
       try {
-        console.log(JSON.parse(event.data))
-        const data: NotificationCallback = JSON.parse(event.data)
-        // 右下角提示框
+        const data = JSON.parse(event.data)
         this.handleWebSocketMessage(data)
       } catch (err) {
-        console.error('WebSocket message parse error:', err)
+        console.error('WebSocket 消息解析错误:', err)
       }
     }
-
-    this.socket.onclose = (event) => {
-      console.log(`WebSocket closed: ${event.reason}`)
+    this.socket.onclose = (event: CloseEvent): void => {
       this.stopHeartbeat()
-      this.handleReconnect()
+      this.socket = null
     }
-
-    this.socket.onerror = (error) => {
-      console.error('WebSocket error:', error)
-      this.socket?.close() // 主动关闭连接以触发 onclose 和重连
+    this.socket.onerror = (error: Event): void => {
+      this.handleReconnect()
     }
   }
 
-  public sendMessage(message: any): void {
+  /**
+   * 发送消息
+   * @param message 消息体
+   */
+  public sendMessage(message: unknown): void {
     if (this.socket && this.socket.readyState === WebSocket.OPEN) {
       this.socket.send(JSON.stringify(message))
     } else {
-      console.warn('WebSocket not open. Message not sent:', message)
+      console.warn('WebSocket 未连接，消息未发送:', message)
     }
   }
 
+  /**
+   * 主动断开连接
+   */
   public disconnect(): void {
     this.stopHeartbeat()
     if (this.socket) {
@@ -103,61 +130,39 @@ class WebSocketClient {
     }
   }
 
+  /**
+   * 处理重连逻辑
+   */
   private handleReconnect(): void {
     if (this.reconnectAttempts < this.maxReconnectAttempts) {
       setTimeout(() => {
-        console.log(`Reconnecting... Attempt ${this.reconnectAttempts + 1}`)
+        console.log(`正在重连... 尝试次数 ${this.reconnectAttempts + 1}`)
         this.reconnectAttempts++
         this.connect()
       }, this.reconnectInterval)
     } else {
-      console.warn('Maximum reconnect attempts reached.')
+      console.warn('已达到最大重连次数。')
     }
   }
 
+  /**
+   * 启动心跳
+   */
   private startHeartbeat(): void {
-    this.stopHeartbeat()
-    // 不再主动发送 ping 消息
-    this.heartbeatInterval = window.setInterval(() => {
+    this.heartbeatInterval = setInterval(() => {
       if (this.socket && this.socket.readyState === WebSocket.OPEN) {
-        // 只打印日志，不发送 ping，依赖原生 WebSocket 的 ping/pong
-        console.log('Heartbeat tick...')
-        // 只有当前连接有效才启动 timeout
-        this.clearHeartbeatTimeout()
-        this.startHeartbeatTimeout()
+        this.socket.send('heartBeat')
       }
     }, this.heartbeatDelay)
   }
 
+  /**
+   * 停止心跳
+   */
   private stopHeartbeat(): void {
     if (this.heartbeatInterval) {
       clearInterval(this.heartbeatInterval)
       this.heartbeatInterval = null
-    }
-    this.clearHeartbeatTimeout()
-  }
-
-  private heartbeatFailCount = 0 // 心跳失败次数
-  private maxHeartbeatFails = 3 // 最大心跳失败次数
-
-  private startHeartbeatTimeout(): void {
-    this.clearHeartbeatTimeout()
-    this.heartbeatTimeout = window.setTimeout(() => {
-      this.heartbeatFailCount++
-      if (this.heartbeatFailCount >= this.maxHeartbeatFails) {
-        console.warn('Too many heartbeat failures, reconnecting...')
-        this.heartbeatFailCount = 0
-        this.socket?.close()
-      } else {
-        console.warn(`Heartbeat failed #${this.heartbeatFailCount}, retrying...`)
-      }
-    }, this.heartbeatDelay * 2)
-  }
-
-  private clearHeartbeatTimeout(): void {
-    if (this.heartbeatTimeout !== null) {
-      clearTimeout(this.heartbeatTimeout)
-      this.heartbeatTimeout = null
     }
   }
 }

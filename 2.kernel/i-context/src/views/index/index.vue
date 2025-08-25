@@ -54,7 +54,7 @@
 </template>
 
 <script setup lang="ts">
-  import { ref, watch, reactive, onMounted, computed } from 'vue'
+  import { ref, watch, reactive, onMounted, computed,onUnmounted } from 'vue'
   import { GET_LOGON, SET_APP_CONFIG } from '@e-hit/shared--utils'
   import { useViewStore, useAppStore, useSessionStore } from '@e-hit/shared--stores'
   import LockWin from './components/lock-win.vue'
@@ -134,6 +134,10 @@
     // 初始化websocket
     wsStore.connect()
   })
+  
+  onUnmounted(() => {
+  wsStore.disconnect()
+})
   Initializer()
 </script>
 

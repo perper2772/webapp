@@ -118,3 +118,12 @@ export function dictQueryDictionaryList(params: any): Promise<unknown> {
     params,
   })
 }
+
+// 查询未读消息数量
+export function queryNoReadCount(params: any): Promise<unknown> {
+  return fetch({
+    method: 'get',
+    url: '/hit-message/innerMessageRecord/queryNoReadCount',
+    params,
+  })
+}
