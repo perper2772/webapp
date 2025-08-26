@@ -38,18 +38,15 @@ const systemComponentRender = (item: MenuItem) => {
       }
       // 动态生成唯一 name
       const compName = `${BaseComp.__hmrId || 'Resolver'}-${pathUrl}`
-
       const WrappedComp = {
         name: compName,
         setup(props: any, { attrs, slots }) {
           return () => h(BaseComp, attrs, slots)
         }
       }
-
       if (isKeepAlive && !cachedComponents.value.includes(compName)) {
         cachedComponents.value.push(compName)
       }
-
       resolve(markRaw(WrappedComp))
     })
   })
@@ -119,15 +116,61 @@ export const formationRoute = async (item: any, query = {}) => {
   })
 }
 
+// 根据路由类型，跳转处理
+const jumpbyRouteType = (route: any, router: any) => {
+  const ViewStore = useViewStore()
+  //页签
+  if (route.meta.openType == 'VF') {
+    // 当不是home时， 添加到页签
+    if (!route.home) {
+      ViewStore.ADD_TAB_VIEWS(route)
+    }
+    if (!window.__MICRO_APP_ENVIRONMENT__) {
+      router.push({ name: route.name, query: route.meta.query })
+      return
+    }
+  }
+  //弹窗
+  if (route.meta.openType == 'WIN') {
+    ViewStore.ADD_WIN_VIEWS(route)
+  }
+  //新窗口
+  if (route.meta.openType == 'BRO') {
+    //地址需要处理
+    const url = router.resolve(route)
+    let _url = url.href
+    let _title = route.meta.title
+    let _width = window.screen.availWidth * 0.9
+    let _height = window.screen.availHeight * 0.8
+    let iTop = (window.screen.availHeight - 10 - _height) / 2
+    let iLeft = (window.screen.availWidth - 10 - _width) / 2
+    window.open(
+      _url,
+      _title,
+      'height=' +
+      _height +
+      ',,innerHeight=' +
+      _height +
+      ',width=' +
+      _width +
+      ',innerWidth=' +
+      _width +
+      ',top=' +
+      iTop +
+      ',left=' +
+      iLeft +
+      ',resizable=yes,scrollbars=yes'
+    )
+  }
+}
+
 //动态生成路由
 export function generateRoute(code: string, query = {}, keepAlive?: boolean, router?: any, home?: boolean) {
-  const ViewStore = useViewStore()
-
-  const menuKV = ViewStore.GET_KV()
-  new Promise((resolve, reject) => {
+  return new Promise((resolve, reject) => {
+    const ViewStore = useViewStore()
+    const menuKV = ViewStore.GET_KV()
     if (!menuKV[code])
       return console.warn('不存在路由配置:', code, `如需打开页面是跳转 tab页面， 则需在系统配置组件等相关操作！！！`)
-
     // 当手动传入时，根据传入参数设置是否缓存
     if (keepAlive) {
       menuKV[code].menuKeepAlive = true
@@ -135,7 +178,8 @@ export function generateRoute(code: string, query = {}, keepAlive?: boolean, rou
 
     formationRoute(menuKV[code], query).then((route: any) => {
       if (router.hasRoute(code)) {
-        resolve(route)
+        // 根据路由类型，跳转处理
+        jumpbyRouteType(route, router)
       } else {
         //新窗口添加根路由
         if (route.meta.openType == 'WIN') {
@@ -145,57 +189,12 @@ export function generateRoute(code: string, query = {}, keepAlive?: boolean, rou
         } else {
           router.addRoute('index', route)
         }
-        resolve(route)
+        // 根据路由类型，跳转处理
+        jumpbyRouteType(route, router)
       }
+      resolve(true)
     })
   })
-    .then((route: any) => {
-      //页签
-      if (route.meta.openType == 'VF') {
-        // 当不是home时， 添加到页签
-        if (!route.home) {
-          ViewStore.ADD_TAB_VIEWS(route)
-        }
-
-        if (!window.__MICRO_APP_ENVIRONMENT__) {
-          router.push({ name: route.name, query: route.meta.query })
-          return
-        }
-      }
-      //弹窗
-      if (route.meta.openType == 'WIN') {
-        ViewStore.ADD_WIN_VIEWS(route)
-      }
-      //新窗口
-      if (route.meta.openType == 'BRO') {
-        //地址需要处理
-        const url = router.resolve(route)
-        let _url = url.href
-        let _title = route.meta.title
-        let _width = window.screen.availWidth * 0.9
-        let _height = window.screen.availHeight * 0.8
-        let iTop = (window.screen.availHeight - 10 - _height) / 2
-        let iLeft = (window.screen.availWidth - 10 - _width) / 2
-        window.open(
-          _url,
-          _title,
-          'height=' +
-          _height +
-          ',,innerHeight=' +
-          _height +
-          ',width=' +
-          _width +
-          ',innerWidth=' +
-          _width +
-          ',top=' +
-          iTop +
-          ',left=' +
-          iLeft +
-          ',resizable=yes,scrollbars=yes'
-        )
-      }
-    })
-
 }
 
 // 刷新后，设置的有主页时未注册需要手动重新注册一下
@@ -223,7 +222,6 @@ export const refreshDirection = (router: any) => {
 
   // 刷新后，设置的有主页时未注册需要手动重新注册一下
   // registerHome(router)
-
   // 截取 ？之前
   const path = window.location.hash.substring(2)?.replace(/\?.*/, '')
 
@@ -231,10 +229,10 @@ export const refreshDirection = (router: any) => {
   const query = generateQuery(window.location.href) || {}
   const route = menuKV[path]
 
-  generateRoute(path, query, route?.menuKeepAlive || false, router,)
-
-  // 没有找到时，返回到首页
-  if (!!route) return router.push({ name: 'index' })
-
-  return !!route
+  if (route) {
+    return generateRoute(path, query, route?.menuKeepAlive || false, router)
+  } else {
+    // 没有找到时，返回到首页
+    return Promise.resolve(false)
+  }
 }

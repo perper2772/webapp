@@ -16,6 +16,8 @@ let baseRouter: any = createRouter({
   ],
 })
 
+// 是否第一次加载，首次加载标识，刷新时会处理
+let firstLoading = true
 const baseBeforeEachOptions = async (to, from, next) => {
   // 设置浏览器标题
   formatTilte(to)
@@ -35,10 +37,12 @@ const baseBeforeEachOptions = async (to, from, next) => {
       if (!TOKEN && to.name !== 'login') {
         next({ name: 'login' })
       } else {
-        if (to.matched.length === 0) {
+        if (!from.name && firstLoading) {
+          firstLoading =  false
           // 刷新页面时，定位到刷新之前的页面，如果路由未匹配到，则跳转到首页
-          if (refreshDirection(baseRouter)) return next()
-          else return next({ name: 'index' })
+          const hasReloadingPage = await refreshDirection(baseRouter)
+          if (!hasReloadingPage) next({ name: 'index' })
+          else next()
         } else {
           next()
         }
