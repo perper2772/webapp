@@ -34,6 +34,7 @@ const GetAppConfig = function () {
 }
 
 import { generateRoute, createBaseRouter } from '../../router'
+import { registerHome } from '../../router/generate'
 
 // 系统初始化操作
 export const initApp = () => {
@@ -68,9 +69,10 @@ export const initApp = () => {
     // 获取公共字典
     getDictsCommons()
 
+    const router = createBaseRouter()
+    registerHome(router)
     // 当 tab 没有标签时，跳转设置的首页
     if (!ViewStore.GET_TAG_VIEWS().length) {
-      const router = createBaseRouter()
       if (home) generateRoute(home, {}, true, router)
     }
   })

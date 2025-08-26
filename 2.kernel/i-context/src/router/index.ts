@@ -5,7 +5,7 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 
 const whitePage: string[] = ['tokenParse']
 
-let baseRouter: any = createRouter({
+const baseRouter: any = createRouter({
   history: createWebHashHistory(),
   routes: [
     {

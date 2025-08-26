@@ -198,7 +198,7 @@ export function generateRoute(code: string, query = {}, keepAlive?: boolean, rou
 }
 
 // 刷新后，设置的有主页时未注册需要手动重新注册一下
-const registerHome = (router: any) => {
+export const registerHome = (router: any) => {
   const indexRoute = router.getRoutes().find((item: any) => item.name === 'index')
   if (indexRoute.children.length === 0) {
     const ViewStore = useViewStore()
@@ -206,7 +206,7 @@ const registerHome = (router: any) => {
     const homeCode = GET_LOGON()['ROLE.HOME']
     if (homeCode && menuKV[homeCode]) {
       formationRoute(menuKV[homeCode]).then((route: any) => {
-        route.path = ''
+        route.path = '/'
         route.name = 'index'
         route.home = true
         router.addRoute('index', route)
