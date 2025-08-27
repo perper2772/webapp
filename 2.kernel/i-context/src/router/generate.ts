@@ -109,6 +109,8 @@ export const formationRoute = async (item: any, query = {}) => {
     route.path = ''
     route.name = homeCode
     route.home = true
+    route.meta.canclose = false
+    route.meta.title = '首页'
   }
 
   return new Promise((resolve, reject) => {
@@ -122,9 +124,9 @@ const jumpbyRouteType = (route: any, router: any) => {
   //页签
   if (route.meta.openType == 'VF') {
     // 当不是home时， 添加到页签
-    if (!route.home) {
+    // if (!route.home) {
       ViewStore.ADD_TAB_VIEWS(route)
-    }
+    // }
     if (!window.__MICRO_APP_ENVIRONMENT__) {
       router.push({ name: route.name, query: route.meta.query })
       return
