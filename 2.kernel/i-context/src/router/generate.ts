@@ -175,6 +175,7 @@ export function generateRoute(code: string, query = {}, keepAlive?: boolean, rou
     if (keepAlive) {
       menuKV[code].menuKeepAlive = true
     }
+    console.log('getRoutes', router.getRoutes())
 
     formationRoute(menuKV[code], query).then((route: any) => {
       if (router.hasRoute(code)) {
@@ -199,6 +200,7 @@ export function generateRoute(code: string, query = {}, keepAlive?: boolean, rou
 
 // 刷新后，设置的有主页时未注册需要手动重新注册一下
 export const registerHome = (router: any) => {
+  if (router.hasRoute('home')) return
   const indexRoute = router.getRoutes().find((item: any) => item.name === 'index')
   if (indexRoute.children.length === 0) {
     const ViewStore = useViewStore()
@@ -206,8 +208,8 @@ export const registerHome = (router: any) => {
     const homeCode = GET_LOGON()['ROLE.HOME']
     if (homeCode && menuKV[homeCode]) {
       formationRoute(menuKV[homeCode]).then((route: any) => {
-        route.path = '/'
-        route.name = 'index'
+        route.path = ''
+        route.name = 'home'
         route.home = true
         router.addRoute('index', route)
       })
@@ -220,8 +222,6 @@ export const refreshDirection = (router: any) => {
   const ViewStore = useViewStore()
   const menuKV = ViewStore.GET_KV()
 
-  // 刷新后，设置的有主页时未注册需要手动重新注册一下
-  // registerHome(router)
   // 截取 ？之前
   const path = window.location.hash.substring(2)?.replace(/\?.*/, '')
 

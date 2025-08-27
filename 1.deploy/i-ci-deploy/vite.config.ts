@@ -92,7 +92,7 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
       alias: [
         { find: '@', replacement: pathResolve('src') },
         // { find: '@e-hit/shared--modules', replacement: path.resolve('E:/work/basesys/wos-e-hit/packages/modules') },
-        // { find: '@e-hit/shared--utils', replacement: path.resolve('E:/work/basesys/basedocs/packages/utils') },
+        // { find: '@e-hit/shared--utils', replacement: path.resolve('E:/work/basesys/wos-e-hit/packages/utils') },
         // { find: '@e-hit/shared--installs', replacement: path.resolve('E:/work/basesys/basedocs/packages/installs') },
         // { find: '@e-hit/shared--plugins', replacement: path.resolve('E:/work/basesys/basedocs/packages/plugins') },
         // { find: '@e-hit/shared--stores', replacement: path.resolve('E:/work/basesys/wos-e-hit/packages/stores') },
