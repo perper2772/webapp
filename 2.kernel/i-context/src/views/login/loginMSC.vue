@@ -220,7 +220,7 @@
         .requestJSON('post', url, params)
         .then((response) => {
           state.foucs = 3
-          if (response.code === 'KZ0000') {
+          if (response.code === 200) {
             state.UA_Ary = response.data
             state.accId = state.UA_Ary[0].accId
             state.filterText = state.UA_Ary[0].roleName
