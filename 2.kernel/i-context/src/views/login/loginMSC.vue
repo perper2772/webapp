@@ -345,7 +345,7 @@
     _this.$http
       .requestJSON('post', url, params)
       .then((response) => {
-        if (response.code == 200) {
+        if (response.code === 200) {
           try {
             state.LOGON.business = {
               orgName: response.data.orgMaster.orgName,

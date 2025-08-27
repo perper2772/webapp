@@ -129,7 +129,7 @@
           _this.$http
             .requestJSON('post', url, ids)
             .then((res) => {
-              if (res.code == 200) {
+              if (res.code === 200) {
                 message(res.message, 'success')
                 handleFilter()
               } else {

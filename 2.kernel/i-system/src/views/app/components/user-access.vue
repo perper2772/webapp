@@ -507,7 +507,7 @@
     _this.$http
       .requestJSON('post', url, state.UAform)
       .then((res) => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           message(res.message, 'success')
           state.UAFormVisible = false
           onQuery(0, state.PageSize)
@@ -529,7 +529,7 @@
     _this.$http
       .requestJSON('post', url, list)
       .then((res) => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           message(res.message, 'success')
           state.UAFormVisible = false
           onQuery()
@@ -559,7 +559,7 @@
           _this.$http
             .requestJSON('post', url, params)
             .then((res) => {
-              if (res.code == 200) {
+              if (res.code === 200) {
                 message(res.message, 'success')
                 onQuery()
               } else {
