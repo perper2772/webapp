@@ -66,7 +66,7 @@
     proxy.$http
       .requestJSON('post', url, dynamicFormsMetaDataParam)
       .then((res) => {
-        if (res.code == 'KZ0000') {
+        if (res.code == 200) {
           state.data = res.data.records
           generateFormConfig(state.data)
         }
@@ -106,7 +106,7 @@
     proxy.$http
       .requestJSON('post', url, list)
       .then((res) => {
-        if (res.code == 'KZ0000') {
+        if (res.code == 200) {
           //
           message(res.message, 'success')
         }

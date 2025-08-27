@@ -120,7 +120,7 @@
     const url = APP_GLOBAL.API['BASE']['before-role-list-query']
     const params = {}
     http.requestJSON('get', url, params).then((res: any) => {
-      if (res.code === 'KZ0000') {
+      if (res.code === 200) {
       }
     })
   }
@@ -193,7 +193,7 @@
       ticket: ticket,
     }
     _this.$http.requestJSON('post', url, params).then((response) => {
-      if (response.code === 'KZ0000') {
+      if (response.code === 200) {
         state.loggingText == '登录成功，正在跳转...'
         SET_TOKEN(response.data.userToken)
         state.LOGON = UA_FORMAT({ ...response.data, accId: state.accId }, true)

@@ -180,7 +180,7 @@
         // orgCode: APP_GLOBAL.CONFIG.PRODUCTORG, // 产品CODE
       }
       _this.$http.requestJSON('post', url, params, { noPrompt: true }).then((response) => {
-        if (response.code === 'KZ0000') {
+        if (response.code === 200) {
           state.USER_Name = response.data
         }
       })
@@ -220,7 +220,7 @@
         .requestJSON('post', url, params)
         .then((response) => {
           state.foucs = 3
-          if (response.code === 'KZ0000') {
+          if (response.code === 200) {
             state.UA_Ary = response.data
             state.accId = state.UA_Ary[0].accId
             state.filterText = state.UA_Ary[0].roleName
@@ -345,7 +345,7 @@
     _this.$http
       .requestJSON('post', url, params)
       .then((response) => {
-        if (response.code == 'KZ0000') {
+        if (response.code == 200) {
           try {
             state.LOGON.business = {
               orgName: response.data.orgMaster.orgName,

@@ -328,7 +328,7 @@
     _this.$http
       .requestJSON('post', url, state.Data_Form)
       .then((res) => {
-        if (res.code == 'KZ0000') {
+        if (res.code == 200) {
           proxy.$message({ type: 'success', message: res.message })
           state.FormVisible = false
           onQuery(0, state.PageSize)
@@ -346,7 +346,7 @@
     _this.$http
       .requestJSON('post', url, state.Data_Form)
       .then((res) => {
-        if (res.code == 'KZ0000') {
+        if (res.code == 200) {
           proxy.$message({ type: 'success', message: res.message })
           state.FormVisible = false
           onQuery(0, state.PageSize)
@@ -377,7 +377,7 @@
           _this.$http
             .requestJSON('post', url, params)
             .then((res) => {
-              if (res.code == 'KZ0000') {
+              if (res.code == 200) {
                 proxy.$message({ type: 'success', message: res.message })
                 onQuery(0, state.PageSize)
               } else {
@@ -491,7 +491,7 @@
     _this.$http
       .requestJSON('post', url, DATA)
       .then((res) => {
-        if (res.code == 'KZ0000') {
+        if (res.code == 200) {
           state.FormVisible = false
           message(res.message, 'success')
         } else {

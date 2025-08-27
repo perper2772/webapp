@@ -129,7 +129,7 @@
           _this.$http
             .requestJSON('post', url, ids)
             .then((res) => {
-              if (res.code == 'KZ0000') {
+              if (res.code == 200) {
                 message(res.message, 'success')
                 handleFilter()
               } else {
@@ -181,7 +181,7 @@
       .requestJSON('post', url, params)
       .then((response) => {
         state.dataLoading = false
-        if ((response.code = 'KZ0000')) {
+        if ((response.code = 200)) {
           state.D_Ary = response.data.records
           total.value = response.data.total
         }

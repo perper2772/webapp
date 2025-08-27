@@ -64,16 +64,18 @@ export const initApp = () => {
   const url = APP_GLOBAL.API['BASIS']['role-menu-query']
   const params = { role_id: LOGON['ROLE.ID'], wf_id: LOGON['ROLE.WF'] }
   return http.requestJSON('post', url, params).then((response) => {
-    const Menu_Ary = response.data
-    generateMenu(Menu_Ary)
-    // 获取公共字典
-    getDictsCommons()
+    if (response.data) {
+      const Menu_Ary = response.data
+      generateMenu(Menu_Ary)
+      // 获取公共字典
+      getDictsCommons()
 
-    const router = createBaseRouter()
-    registerHome(router)
-    // 当 tab 没有标签时，跳转设置的首页
-    if (!ViewStore.GET_TAG_VIEWS().length) {
-      if (home) generateRoute(home, {}, true, router)
+      const router = createBaseRouter()
+      registerHome(router)
+      // 当 tab 没有标签时，跳转设置的首页
+      if (!ViewStore.GET_TAG_VIEWS().length) {
+        if (home) generateRoute(home, {}, true, router)
+      }
     }
   })
 }

@@ -641,7 +641,7 @@
     return _this.$http
       .requestJSON('post', url, params)
       .then((res) => {
-        if ((res.code = 'KZ0000')) {
+        if ((res.code = 200)) {
           var records = res.data
           if (records !== undefined && records.length > 0) {
             state.Sex_Ary = records.map((item) => {
@@ -687,7 +687,7 @@
     return _this.$http
       .requestJSON('post', url, params)
       .then((response) => {
-        if ((response.data.code = 'KZ0000')) {
+        if ((response.data.code = 200)) {
           var records = response.data
           if (records !== undefined && records.length > 0) {
             state.Type_Ary = records.map((item) => {
@@ -739,7 +739,7 @@
     return _this.$http
       .requestJSON('post', url, params)
       .then((response) => {
-        if (response.data.code == 'KZ0000') {
+        if (response.data.code == 200) {
           state.Org_Ary = response.data.records
           if (state.Org_Ary.length > 0) {
             initDep(state.Org_Ary[0].orgId)
@@ -842,7 +842,7 @@
     _this.$http
       .requestJSON('post', url, state.WForm)
       .then((res) => {
-        if (res.code == 'KZ0000') {
+        if (res.code == 200) {
           message(res.message, 'success')
           state.FormVisible = false
           onQuery(0, state.PageSize)
@@ -861,7 +861,7 @@
     _this.$http
       .requestJSON('post', url, state.WForm)
       .then((res) => {
-        if (res.code == 'KZ0000') {
+        if (res.code == 200) {
           message(res.message, 'success')
           state.FormVisible = false
           onQuery(0, state.PageSize)
@@ -892,7 +892,7 @@
           _this.$http
             .requestJSON('post', url, params)
             .then((res) => {
-              if (res.code == 'KZ0000') {
+              if (res.code == 200) {
                 message(res.message, 'success')
                 onQuery(0, state.PageSize)
               } else {

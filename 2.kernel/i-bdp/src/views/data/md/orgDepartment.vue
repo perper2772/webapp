@@ -547,7 +547,7 @@ const onSave = function () {
       _this.$http
         .requestJSON('post', url, params)
         .then((res) => {
-          if (res.code == 'KZ0000') {
+          if (res.code == 200) {
             message(res.message, 'success')
             state.FormVisible = false
             onQuery(0, state.PageSize)
@@ -708,7 +708,7 @@ const initDictInfo = function (row, event, column) {
     dictName: APP_GLOBAL.CONFIG.PRODUCTORG == 'MSC' ? null : '科室类型',
   }
   return _this.$http.requestJSON('post', url, params).then((response) => {
-    if ((response.code = 'KZ0000')) {
+    if ((response.code = 200)) {
       let records = response.data
       if (records !== undefined && records.length > 0) {
         state.Type_Ary = records.map((item) => {
