@@ -10,11 +10,7 @@ import { createBaseRouter } from '@e-hit/kernel--i-context'
 // NProgress.configure({ easing: 'ease', speed: 500, showSpinner: true })
 const router = createBaseRouter()
 const constRouter = [
-  {
-    path: '',
-    name: 'index',
-    redirect: '/index', // 默认
-  },
+,
   {
     path: '/login',
     name: 'login',

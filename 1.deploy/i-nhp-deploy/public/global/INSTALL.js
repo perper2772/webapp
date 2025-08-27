@@ -218,10 +218,11 @@ APP_GLOBAL.LOGIN = ''
 //应用地址--开发
 APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
-  'basis--i-context': 'http://10.8.0.10:3080/',
-  'demo--i-test': 'http://10.8.0.10:3081/',
-  'i-nhp-web': 'http://10.8.0.10:3087/',
-  'msc-data-core-web': 'http://10.8.0.10:3089/'
+  'basis--i-context': 'http://10.8.0.162:3080/',
+  'demo--i-test': 'http://10.8.0.162:3081/',
+  'i-nhp-web': 'http://10.8.0.162:3087/',
+  'ci-web': 'http://10.8.0.162:3066/',
+  'msc-data-core-web': 'http://10.8.0.162:3089/'
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {

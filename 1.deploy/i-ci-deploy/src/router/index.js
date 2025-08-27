@@ -11,17 +11,12 @@ import { createBaseRouter } from '@e-hit/kernel--i-context'
 const router = createBaseRouter()
 const constRouter = [
   {
-    path: '',
-    name: 'index',
-    redirect: '/index', // 默认
-  },
-  {
     path: '/login',
     name: 'login',
     component: Login, //Login ViewManager
   },
   {
-    path: '/',
+    path: '/index',
     component: Index, //应用布局页
     name: 'index',
     children: [
@@ -41,6 +36,11 @@ const constRouter = [
     path: '/ViewWindow', //新窗口需要一个能匹配的路由
     name: 'ViewWindow',
     component: ViewWindow,
+  },
+  {
+    path: '/vdesigner', //新窗口需要一个能匹配的路由
+    name: 'vdesigner',
+    component: () => import('./designer.vue'),
   },
 ]
 
