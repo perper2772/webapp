@@ -547,7 +547,7 @@ const onSave = function () {
       _this.$http
         .requestJSON('post', url, params)
         .then((res) => {
-          if (res.code == 200) {
+          if (res.code === 200) {
             message(res.message, 'success')
             state.FormVisible = false
             onQuery(0, state.PageSize)

@@ -93,13 +93,13 @@
     }
     const url = httpSSO.URLSSOAPI + 'portal/sso/getClientTick?tokenId=' + foreignToken
     axiosGet('get', url).then((res) => {
-      if (res.code == 200) {
+      if (res.code === 200) {
         const urlName = `${httpSSO.URLSSOAPI}portal/portal/esb/syncGetUser`
         axiosPost(urlName, {
           Authorization: res.data,
           Secret: 'JYJ5Qv2WF4lA6jPl5GKuAG21',
         }).then((result) => {
-          if (result.code == '200') {
+          if (result.code === 200) {
             storage.SET_TOKEN(res.data)
             verify(res.data, result.data || {})
             storage.SET_ForeignLOGON({

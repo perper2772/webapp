@@ -229,7 +229,7 @@
     return _this.$http
       .requestJSON('post', url, params)
       .then((response) => {
-        if (response.data.code == 200) {
+        if (response.data.code === 200) {
           state.Org_Ary = response.data.records
         }
         if (state.Org_Ary.length > 0) {
@@ -323,7 +323,7 @@
     _this.$http
       .requestJSON('post', url, state.Data_Form)
       .then((res) => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           message(res.message, 'success')
           state.FormVisible = false
           onQuery(0, state.PageSize)
@@ -343,7 +343,7 @@
     _this.$http
       .requestJSON('post', url, state.Data_Form)
       .then((res) => {
-        if (res.code == 200) {
+        if (res.code === 200) {
           message(res.message, 'success')
           state.FormVisible = false
           onQuery(0, state.PageSize)
@@ -371,7 +371,7 @@
           _this.$http
             .requestJSON('post', url, ids)
             .then((res) => {
-              if (res.code == 200) {
+              if (res.code === 200) {
                 message(res.message, 'success')
                 onQuery(0, state.PageSize)
               } else {
