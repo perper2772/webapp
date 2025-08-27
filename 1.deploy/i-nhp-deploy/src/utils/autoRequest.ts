@@ -48,7 +48,7 @@ export const autoResponse = async (response: AxiosResponse) => {
   }
   // 暂未登录或token已经过期 单独处理
   if (errCode.includes(response.data.code)) {
-    if (response.data.code === 'KZ7777') {
+    if (response.data.code === 'KZ7777' || response.data.code === 401) {
       router.push({ name: 'login' });
     }
     // 配置不默认错误提示
