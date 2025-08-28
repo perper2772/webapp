@@ -24,7 +24,7 @@ APP_GLOBAL.CONFIG = {
   APP_NAME: '医院信息管理系统',
   APP_NAME_EN: 'Hospital Information System',
   APP_NAME_ICON: './image/logo/from_title.png',
-  WEB_SOCKET_URL: 'http://192.168.110.91:9000/api/hit-message/ws',
+  WEB_SOCKET_URL: 'http://192.168.110.91:9000/api/message/ws',
   AVATAR: './image/avatar/Avatar_02.gif',
   //   Holographic_View_URL: 'http://192.168.10.82:60000',
   //   APP_LOGIN_LOGO: '../image/logo/logo_chengan_02.png',

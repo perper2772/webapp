@@ -25,7 +25,7 @@ APP_GLOBAL.CONFIG = {
   APP_NAME_EN: 'CI Platform',
   APP_NAME_ICON: './image/logo/from_title.png',
   AVATAR: './image/avatar/Avatar_02.gif',
-  // WEB_SOCKET_URL: 'http://192.168.110.91:9000/api/hit-message/ws',
+  // WEB_SOCKET_URL: 'http://192.168.110.91:9000/api/message/ws',
   //   APP_LOGIN_LOGO: '../image/logo/logo_chengan_02.png',
   PRODUCTORG: 'permanent', // 产品编码
 }

@@ -20,7 +20,7 @@ APP_GLOBAL.CONFIG = {
   BASE_URL: 'http://192.168.110.91:9000/api',
   MsC_URL: 'http://192.168.110.91:9000/api/hit-data-standard-station',
   FILE_URL: 'http://127.0.0.1:8020/vframe',
-  WEB_SOCKET_URL: 'http://192.168.110.91:9000/api/hit-message/ws',
+  WEB_SOCKET_URL: 'http://192.168.110.91:9000/api/message/ws',
   MESSAGE_URL: 'http://192.168.110.91:9000/api',
   ORG_CODE: 'X00000000000000',
   ORG_NAME: '四川大学华西医院',
