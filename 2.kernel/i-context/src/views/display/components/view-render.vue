@@ -15,7 +15,7 @@
           :formId="state.path"
         />
         <template
-          v-if="
+          v-else-if="
             state.data.appCode &&
             (state.data.appCode.indexOf('kernel--') !== -1 || state.data.appCode.indexOf('internal--') != '-1')
           "

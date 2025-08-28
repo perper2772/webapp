@@ -11,7 +11,7 @@
     popper-class="top-menu-popover"
   >
     <v-scroll-pane class="tabs-view-wrapper" ref="scrollPane">
-      <template v-for="item in menuTree" :key="item.menuCode">
+      <template v-for="item in menuTree.filter(it => it.menuState !== 'N')" :key="item.menuCode">
         <subMenu v-if="item.children" :index="item.menuCode" :item="item" />
         <el-menu-item v-else :index="item.menuCode">
           <v-icon :value="item.menuIcon" class="menu-icon" />
@@ -27,7 +27,6 @@
   import { ref, computed, h } from 'vue'
   import { useViewStore } from '@e-hit/shared--stores'
   import subMenu from './subMenu.vue'
-  import { message } from '@e-hit/shared--utils'
   import { useAppStore } from '@e-hit/shared--stores'
   import { useRouter } from 'vue-router'
   import { generateRoute } from '../../../../router'

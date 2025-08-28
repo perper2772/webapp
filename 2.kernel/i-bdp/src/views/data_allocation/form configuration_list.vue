@@ -67,6 +67,7 @@
   import { usePagin } from '@e-hit/shared--hooks'
   import { message } from '@e-hit/shared--utils'
   import designerwork from './designerwork.vue'
+  import { routeJump } from '@e-hit/kernel--i-context'
 
   const formRef = ref('')
   const Data_FormRef = ref('')
@@ -112,6 +113,8 @@
   const designOperate = (row) => {
     state.designerVisible = true
     state.WForm = { ...row }
+
+    // routeJump()
   }
 
   // 删除

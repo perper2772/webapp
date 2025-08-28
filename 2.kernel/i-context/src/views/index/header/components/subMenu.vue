@@ -4,8 +4,7 @@
       <v-icon :value="item.menuIcon" />
       <span>{{ item.menuName }}</span>
     </template>
-    <!-- <sub-menu v-for="item in item.children" :key="item.menuCode" :item="item" /> -->
-    <template v-for="it in item.children" :key="it.menuCode">
+    <template v-for="it in item.children.filter(it => it.menuState !== 'N')" :key="it.menuCode">
       <el-menu-item v-if="!it.children" :index="it.menuCode">
         <v-icon :value="it.menuIcon" />
         <span>{{ it.menuName }}</span>
