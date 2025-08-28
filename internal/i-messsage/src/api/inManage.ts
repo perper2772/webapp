@@ -10,7 +10,7 @@ import { fetch } from '../utils/network/vHttp'
 export function findInnerMessageTemplatePage(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/innerMessage/findInnerMessageTemplatePage',
+    url: '/message/innerMessage/findInnerMessageTemplatePage',
     params,
   })
 }
@@ -19,7 +19,7 @@ export function findInnerMessageTemplatePage(params: any): Promise<unknown> {
 export function saveInnerMessageTemplate(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/innerMessage/saveInnerMessageTemplate',
+    url: '/message/innerMessage/saveInnerMessageTemplate',
     params,
   })
 }
@@ -27,7 +27,7 @@ export function saveInnerMessageTemplate(params: any): Promise<unknown> {
 export function updateInnerMessageTemplate(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/innerMessage/updateInnerMessageTemplate',
+    url: '/message/innerMessage/updateInnerMessageTemplate',
     params,
   })
 }
@@ -36,7 +36,7 @@ export function updateInnerMessageTemplate(params: any): Promise<unknown> {
 export function removeInnerMessageTemplate(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/innerMessage/removeInnerMessageTemplate',
+    url: '/message/innerMessage/removeInnerMessageTemplate',
     params,
   })
 }
@@ -45,7 +45,7 @@ export function removeInnerMessageTemplate(params: any): Promise<unknown> {
 export function findInnerMessageRecordPage(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/innerMessageRecord/findInnerMessageRecordPage',
+    url: '/message/innerMessageRecord/findInnerMessageRecordPage',
     params,
   })
 }
@@ -54,7 +54,7 @@ export function findInnerMessageRecordPage(params: any): Promise<unknown> {
 export function updateBatchReadStatus(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/innerMessageRecord/updateBatchReadStatus',
+    url: '/message/innerMessageRecord/updateBatchReadStatus',
     params,
   })
 }
@@ -63,7 +63,7 @@ export function updateBatchReadStatus(params: any): Promise<unknown> {
 export function findSystemNotificationPage(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/systemNotification/findSystemNotificationPage',
+    url: '/message/systemNotification/findSystemNotificationPage',
     params,
   })
 }
@@ -72,7 +72,7 @@ export function findSystemNotificationPage(params: any): Promise<unknown> {
 export function saveSystemNotification(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/systemNotification/saveSystemNotification',
+    url: '/message/systemNotification/saveSystemNotification',
     params,
   })
 }
@@ -81,7 +81,7 @@ export function saveSystemNotification(params: any): Promise<unknown> {
 export function updateSystemNotification(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/systemNotification/updateSystemNotification',
+    url: '/message/systemNotification/updateSystemNotification',
     params,
   })
 }
@@ -89,7 +89,7 @@ export function updateSystemNotification(params: any): Promise<unknown> {
 export function removeSystemNotificationById(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/systemNotification/removeSystemNotificationById',
+    url: '/message/systemNotification/removeSystemNotificationById',
     params,
   })
 }
@@ -97,7 +97,7 @@ export function removeSystemNotificationById(params: any): Promise<unknown> {
 export function pushSystemNotification(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/systemNotification/pushSystemNotification',
+    url: '/message/systemNotification/pushSystemNotification',
     params,
   })
 }
@@ -106,7 +106,7 @@ export function pushSystemNotification(params: any): Promise<unknown> {
 export function getPatientInfo(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: `/hit-message/visitRecord/getPatientInfo?visitRecordNo=${params.visitRecordNo}`,
+    url: `/message/visitRecord/getPatientInfo?visitRecordNo=${params.visitRecordNo}`,
   })
 }
 
@@ -123,7 +123,7 @@ export function dictQueryDictionaryList(params: any): Promise<unknown> {
 export function queryNoReadCount(params: any): Promise<unknown> {
   return fetch({
     method: 'get',
-    url: '/hit-message/innerMessageRecord/queryNoReadCount',
+    url: '/message/innerMessageRecord/queryNoReadCount',
     params,
   })
 }

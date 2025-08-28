@@ -11,7 +11,7 @@ import { fetch } from '../utils/network/vHttp'
 export function findMessageChannelList(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/messageChannel/findMessageChannelList',
+    url: '/message/messageChannel/findMessageChannelList',
     params,
   })
 }
@@ -19,7 +19,7 @@ export function findMessageChannelList(params: any): Promise<unknown> {
 export function findMessageChannelPage(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/messageChannel/findMessageChannelPage',
+    url: '/message/messageChannel/findMessageChannelPage',
     params,
   })
 }
@@ -27,7 +27,7 @@ export function findMessageChannelPage(params: any): Promise<unknown> {
 export function getMessageChannelById(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/messageChannel/getMessageChannelById',
+    url: '/message/messageChannel/getMessageChannelById',
     params,
   })
 }
@@ -35,7 +35,7 @@ export function getMessageChannelById(params: any): Promise<unknown> {
 export function removeMessageChannelById(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/messageChannel/removeMessageChannelById',
+    url: '/message/messageChannel/removeMessageChannelById',
     params,
   })
 }
@@ -43,7 +43,7 @@ export function removeMessageChannelById(params: any): Promise<unknown> {
 export function saveMessageChannel(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/messageChannel/saveMessageChannel',
+    url: '/message/messageChannel/saveMessageChannel',
     params,
   })
 }
@@ -51,7 +51,7 @@ export function saveMessageChannel(params: any): Promise<unknown> {
 export function updateMessageChannel(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/messageChannel/updateMessageChannel',
+    url: '/message/messageChannel/updateMessageChannel',
     params,
   })
 }
@@ -60,7 +60,7 @@ export function updateMessageChannel(params: any): Promise<unknown> {
 export function saveOrUpdateMessageChannel(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/messageChannel/saveOrUpdateMessageChannel',
+    url: '/message/messageChannel/saveOrUpdateMessageChannel',
     params,
   })
 }
@@ -69,7 +69,7 @@ export function saveOrUpdateMessageChannel(params: any): Promise<unknown> {
 export function findMessageTemplateList(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/messageTemplate/findMessageTemplateList',
+    url: '/message/messageTemplate/findMessageTemplateList',
     params,
   })
 }
@@ -77,7 +77,7 @@ export function findMessageTemplateList(params: any): Promise<unknown> {
 export function findMessageTemplatePage(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/messageTemplate/findMessageTemplatePage',
+    url: '/message/messageTemplate/findMessageTemplatePage',
     params,
   })
 }
@@ -85,7 +85,7 @@ export function findMessageTemplatePage(params: any): Promise<unknown> {
 export function getMessageTemplateById(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/messageTemplate/getMessageTemplateById',
+    url: '/message/messageTemplate/getMessageTemplateById',
     params,
   })
 }
@@ -93,7 +93,7 @@ export function getMessageTemplateById(params: any): Promise<unknown> {
 export function removeMessageTemplateById(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/messageTemplate/removeMessageTemplateById',
+    url: '/message/messageTemplate/removeMessageTemplateById',
     params,
   })
 }
@@ -101,7 +101,7 @@ export function removeMessageTemplateById(params: any): Promise<unknown> {
 export function saveMessageTemplate(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/messageTemplate/saveMessageTemplate',
+    url: '/message/messageTemplate/saveMessageTemplate',
     params,
   })
 }
@@ -109,7 +109,7 @@ export function saveMessageTemplate(params: any): Promise<unknown> {
 export function updateMessageTemplate(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/messageTemplate/updateMessageTemplate',
+    url: '/message/messageTemplate/updateMessageTemplate',
     params,
   })
 }
@@ -118,7 +118,7 @@ export function updateMessageTemplate(params: any): Promise<unknown> {
 export function saveOrUpdateMessageTemplate(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/messageTemplate/saveOrUpdateMessageTemplate',
+    url: '/message/messageTemplate/saveOrUpdateMessageTemplate',
     params,
   })
 }
@@ -127,7 +127,7 @@ export function saveOrUpdateMessageTemplate(params: any): Promise<unknown> {
 export function findMessageLogList(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/messageLog/findMessageLogList',
+    url: '/message/messageLog/findMessageLogList',
     params,
   })
 }
@@ -135,7 +135,7 @@ export function findMessageLogList(params: any): Promise<unknown> {
 export function findMessageLogPage(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/messageLog/findMessageLogPage',
+    url: '/message/messageLog/findMessageLogPage',
     params,
   })
 }
@@ -143,7 +143,7 @@ export function findMessageLogPage(params: any): Promise<unknown> {
 export function getMessageLogById(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/messageLog/getMessageLogById',
+    url: '/message/messageLog/getMessageLogById',
     params,
   })
 }
@@ -151,7 +151,7 @@ export function getMessageLogById(params: any): Promise<unknown> {
 export function removeMessageLogById(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/messageLog/removeMessageLogById',
+    url: '/message/messageLog/removeMessageLogById',
     params,
   })
 }
@@ -159,7 +159,7 @@ export function removeMessageLogById(params: any): Promise<unknown> {
 export function saveMessageLog(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/messageLog/saveMessageLog',
+    url: '/message/messageLog/saveMessageLog',
     params,
   })
 }
@@ -167,7 +167,7 @@ export function saveMessageLog(params: any): Promise<unknown> {
 export function updateMessageLog(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/messageLog/updateMessageLog',
+    url: '/message/messageLog/updateMessageLog',
     params,
   })
 }
@@ -176,7 +176,7 @@ export function updateMessageLog(params: any): Promise<unknown> {
 export function saveOrUpdateMessageLog(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/messageLog/saveOrUpdateMessageLog',
+    url: '/message/messageLog/saveOrUpdateMessageLog',
     params,
   })
 }
@@ -185,7 +185,7 @@ export function saveOrUpdateMessageLog(params: any): Promise<unknown> {
 export function smsSend(params: any): Promise<unknown> {
   return fetch({
     method: 'post',
-    url: '/hit-message/sms/send',
+    url: '/message/sms/send',
     params,
   })
 }
