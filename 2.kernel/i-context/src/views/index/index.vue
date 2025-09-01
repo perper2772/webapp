@@ -54,7 +54,7 @@
 </template>
 
 <script setup lang="ts">
-  import { ref, watch, reactive, onMounted, computed,onUnmounted } from 'vue'
+  import { ref, watch, reactive, onMounted, computed, onUnmounted } from 'vue'
   import { GET_LOGON, SET_APP_CONFIG } from '@e-hit/shared--utils'
   import { useViewStore, useAppStore, useSessionStore } from '@e-hit/shared--stores'
   import LockWin from './components/lock-win.vue'
@@ -123,21 +123,26 @@
       initApp()
     }
   })
+  const wsStore = useWebSocketStore()
+
   //初始化全局配置
   const Initializer = function () {
     initApp()
+
+    // 初始化websocket 消息通知
+    if (APP_GLOBAL.CONFIG.WEB_SOCKET_URL) {
+      wsStore.connect()
+    }
   }
 
-  const wsStore = useWebSocketStore()
   onMounted(() => {
-    //初始化全局配置
-    // 初始化websocket
-    wsStore.connect()
   })
-  
+
   onUnmounted(() => {
-  wsStore.disconnect()
-})
+    if (APP_GLOBAL.CONFIG.WEB_SOCKET_URL) {
+      wsStore.disconnect()
+    }
+  })
   Initializer()
 </script>
 
