@@ -1,9 +1,5 @@
 lockfileVersion: '6.0'
 
-settings:
-  autoInstallPeers: true
-  excludeLinksFromLockfile: false
-
 importers:
 
   .:
@@ -60,8 +56,8 @@ importers:
         specifier: 0.0.0-alpha.1
         version: 0.0.0-alpha.1
       '@e-hit/shared--i-designer':
-        specifier: 0.0.0-alpha.1
-        version: 0.0.0-alpha.1(vue@3.5.17)
+        specifier: 0.0.0-alpha.7
+        version: 0.0.0-alpha.7
       '@e-hit/shared--installs':
         specifier: 0.0.0-alpha.1
         version: 0.0.0-alpha.1(pinia-plugin-persist@1.0.0)
@@ -763,16 +759,9 @@ packages:
     resolution: {integrity: sha512-vViktwhcz8yO3YrpxpRu0c97ZTdHd063qHcs5libCQGzSB2oUABUPnaJ+AbakQtnQrrNSOP/GHsPflRjDJtz/g==}
     dev: false
 
-  /@e-hit/shared--i-designer@0.0.0-alpha.1(vue@3.5.17):
-    resolution: {integrity: sha512-s+t2dwiGG1+QzTHR6JvRFgPb8hJ1SxpOoDdyuW2CN5rSdZcIUAF7jyksLUgU/q/Nuxzw30Fm7GI0RAGZQ96suQ==}
+  /@e-hit/shared--i-designer@0.0.0-alpha.7:
+    resolution: {integrity: sha512-Qe6bpBjnduqh4Qg02QtTSRGhTz/ip4IBrfgZqI7+VveqMnrDwTDxc/iTkKrdrxBYzXcH6Xtn8nSGCwkG1hbPuQ==}
     engines: {node: '>=18'}
-    dependencies:
-      element-plus: 2.11.1(vue@3.5.17)
-      vuedraggable: 4.1.0(vue@3.5.17)
-      wangeditor: 4.7.15
-    transitivePeerDependencies:
-      - '@vue/composition-api'
-      - vue
     dev: false
 
   /@e-hit/shared--installs@0.0.0-alpha.1(pinia-plugin-persist@1.0.0):
@@ -2959,31 +2948,6 @@ packages:
   /electron-to-chromium@1.5.211:
     resolution: {integrity: sha512-IGBvimJkotaLzFnwIVgW9/UD/AOJ2tByUmeOrtqBfACSbAw5b1G0XpvdaieKyc7ULmbwXVx+4e4Be8pOPBrYkw==}
     dev: true
-
-  /element-plus@2.11.1(vue@3.5.17):
-    resolution: {integrity: sha512-weYFIniyNXTAe9vJZnmZpYzurh4TDbdKhBsJwhbzuo0SDZ8PLwHVll0qycJUxc6SLtH+7A9F7dvdDh5CnqeIVA==}
-    peerDependencies:
-      vue: ^3.2.0
-    dependencies:
-      '@ctrl/tinycolor': 3.6.1
-      '@element-plus/icons-vue': 2.3.1(vue@3.5.17)
-      '@floating-ui/dom': 1.7.4
-      '@popperjs/core': /@sxzz/popperjs-es@2.11.7
-      '@types/lodash': 4.17.5
-      '@types/lodash-es': 4.17.12
-      '@vueuse/core': 9.13.0(vue@3.5.17)
-      async-validator: 4.2.5
-      dayjs: 1.11.15
-      escape-html: 1.0.3
-      lodash: 4.17.21
-      lodash-es: 4.17.21
-      lodash-unified: 1.0.3(@types/lodash-es@4.17.12)(lodash-es@4.17.21)(lodash@4.17.21)
-      memoize-one: 6.0.0
-      normalize-wheel-es: 1.2.0
-      vue: 3.5.17(typescript@5.4.5)
-    transitivePeerDependencies:
-      - '@vue/composition-api'
-    dev: false
 
   /element-plus@2.9.0(vue@3.5.17):
     resolution: {integrity: sha512-ccOFXKsauo2dtokAr4OX7gZsb7TuAoVxA2zGRZo5o2yyDDBLBaZxOoFQPoxITSLcHbBfQuNDGK5Iag5hnyKkZA==}
@@ -5812,3 +5776,7 @@ packages:
     resolution: {integrity: sha512-rVksvsnNCdJ/ohGc6xgPwyN8eheCxsiLM8mxuE/t/mOVqJewPuO1miLpTHQiRgTKCLexL4MeAFVagts7HmNZ2Q==}
     engines: {node: '>=10'}
     dev: true
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
