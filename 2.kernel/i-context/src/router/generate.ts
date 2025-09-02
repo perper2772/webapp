@@ -110,7 +110,6 @@ export const formationRoute = async (item: any, query = {}) => {
     route.name = homeCode
     route.home = true
     route.meta.canclose = false
-    route.meta.title = '首页'
   }
 
   return new Promise((resolve, reject) => {
