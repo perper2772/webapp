@@ -38,7 +38,7 @@
     form: {
       type: Object,
       default: () => ({
-        id: 31,
+        id: 128,
       }),
     },
   })
@@ -82,11 +82,15 @@
     const list = {
       config: {},
       list: [],
+      moduleList: [],
     }
+
     data.forEach((element) => {
       if (element.type == 'form_config') {
         list.config = JSON.parse(element.extension)
-      } else {
+      } else if (element.type == 'v_dialogue') {
+        list.moduleList.push({ ...JSON.parse(element.extension) })
+      } else{
         list.list.push({ ...JSON.parse(element.extension) })
       }
     })
@@ -130,10 +134,22 @@
       extension: JSON.stringify(data.config),
       orgId,
     })
+
     data.list.forEach((element) => {
       arr.push({
         name: element.label,
-        type: element.modulePath,
+        type: element.type,
+        status: 1,
+        formsId: props.form.id,
+        extension: JSON.stringify(element),
+        orgId,
+      })
+    })
+
+    data.moduleList.forEach((element) => {
+      arr.push({
+        name: element.label,
+        type: element.type,
         status: 1,
         formsId: props.form.id,
         extension: JSON.stringify(element),

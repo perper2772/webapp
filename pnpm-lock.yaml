@@ -71,8 +71,8 @@ importers:
         specifier: 0.0.0-alpha.2
         version: 0.0.0-alpha.2(pinia@2.1.7)
       '@e-hit/shared--utils':
-        specifier: 0.0.0-alpha.5
-        version: 0.0.0-alpha.5(@types/lodash-es@4.17.12)(lodash@4.17.21)(vue@3.5.17)
+        specifier: 0.0.0-alpha.6
+        version: 0.0.0-alpha.6(@types/lodash-es@4.17.12)(lodash@4.17.21)(vue@3.5.17)
       '@element-plus/icons-vue':
         specifier: ^2.3.1
         version: 2.3.1(vue@3.5.17)
@@ -804,8 +804,8 @@ packages:
       pinia: 2.1.7(typescript@5.4.5)(vue@3.5.17)
     dev: false
 
-  /@e-hit/shared--utils@0.0.0-alpha.5(@types/lodash-es@4.17.12)(lodash@4.17.21)(vue@3.5.17):
-    resolution: {integrity: sha512-BQ33nxO/NBXE+eLQ293dlMOlIVpW0SAlIS8R63bF2oEqMA2niRsD6NPEkAU/VUu2Oz48YG2nNfqcccWyZrxqcQ==}
+  /@e-hit/shared--utils@0.0.0-alpha.6(@types/lodash-es@4.17.12)(lodash@4.17.21)(vue@3.5.17):
+    resolution: {integrity: sha512-H6MSsdzOIe3HD1NXMwamLyFF4b1J13cWfiuxfqtkMx5dZ+0muSQACNLq+CHUn2Ek35TgtcMs37M6mTgfimmDIg==}
     peerDependencies:
       vue: ^3.4.38
     dependencies:

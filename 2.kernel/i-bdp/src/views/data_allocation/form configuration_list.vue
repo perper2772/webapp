@@ -67,7 +67,6 @@
   import { usePagin } from '@e-hit/shared--hooks'
   import { message } from '@e-hit/shared--utils'
   import designerwork from './designerwork.vue'
-  import { routeJump } from '@e-hit/kernel--i-context'
 
   const formRef = ref('')
   const Data_FormRef = ref('')
@@ -84,9 +83,10 @@
     WForm: {
       name: '',
       remark: '',
+      id: 128
     },
     D_Ary: [],
-    designerVisible: false,
+    designerVisible: true,
   })
 
   const { pageNum, pageSize, total, layout, pageSizes, handleSizeChange, handleCurrentChange } = usePagin(handleFilter)
@@ -196,5 +196,3 @@
 
   handleFilter()
 </script>
-
-<style lang="scss" scoped></style>
