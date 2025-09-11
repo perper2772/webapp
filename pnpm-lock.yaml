@@ -56,14 +56,14 @@ importers:
         specifier: 0.0.0-alpha.1
         version: 0.0.0-alpha.1
       '@e-hit/shared--i-designer':
-        specifier: 0.0.0-alpha.7
-        version: 0.0.0-alpha.7
+        specifier: 0.0.0-alpha.3
+        version: 0.0.0-alpha.3(@types/lodash-es@4.17.12)(lodash@4.17.21)(vue@3.5.17)
       '@e-hit/shared--installs':
         specifier: 0.0.0-alpha.1
         version: 0.0.0-alpha.1(pinia-plugin-persist@1.0.0)
       '@e-hit/shared--modules':
-        specifier: 0.0.0-alpha.4
-        version: 0.0.0-alpha.4(codemirror@6.0.1)(vue@3.5.17)
+        specifier: 0.0.0-alpha.6
+        version: 0.0.0-alpha.6(codemirror@6.0.1)(vue@3.5.17)
       '@e-hit/shared--plugins':
         specifier: 0.0.0-alpha.3
         version: 0.0.0-alpha.3
@@ -759,9 +759,16 @@ packages:
     resolution: {integrity: sha512-vViktwhcz8yO3YrpxpRu0c97ZTdHd063qHcs5libCQGzSB2oUABUPnaJ+AbakQtnQrrNSOP/GHsPflRjDJtz/g==}
     dev: false
 
-  /@e-hit/shared--i-designer@0.0.0-alpha.7:
-    resolution: {integrity: sha512-Qe6bpBjnduqh4Qg02QtTSRGhTz/ip4IBrfgZqI7+VveqMnrDwTDxc/iTkKrdrxBYzXcH6Xtn8nSGCwkG1hbPuQ==}
+  /@e-hit/shared--i-designer@0.0.0-alpha.3(@types/lodash-es@4.17.12)(lodash@4.17.21)(vue@3.5.17):
+    resolution: {integrity: sha512-gcxlL9XLsq9RXSRjo8VavbFn9tVPrWUk9D9Y7/Wr+Le1ps2dQKxaVpL8asQdaMnMobocJquQ/oYwoX+J2wxQGw==}
     engines: {node: '>=18'}
+    dependencies:
+      '@e-hit/shared--utils': 0.0.0-alpha.6(@types/lodash-es@4.17.12)(lodash@4.17.21)(vue@3.5.17)
+    transitivePeerDependencies:
+      - '@types/lodash-es'
+      - debug
+      - lodash
+      - vue
     dev: false
 
   /@e-hit/shared--installs@0.0.0-alpha.1(pinia-plugin-persist@1.0.0):
@@ -772,8 +779,8 @@ packages:
       pinia-plugin-persist: 1.0.0(pinia@2.1.7)(vue@3.5.17)
     dev: false
 
-  /@e-hit/shared--modules@0.0.0-alpha.4(codemirror@6.0.1)(vue@3.5.17):
-    resolution: {integrity: sha512-KHwh4+6KAPLjhyn9PrqFaNl+f960dGL+zN5QnPbUMwfKECMoUYPu7bp83vCtbqYPgJaU9PDHRkS0ksXqT3MfeQ==}
+  /@e-hit/shared--modules@0.0.0-alpha.6(codemirror@6.0.1)(vue@3.5.17):
+    resolution: {integrity: sha512-OSx0x4OCnnCgjdZyCse4Ke2TnmcWbIesyOmkyNFzIbDuPjYdypubNo2psGuKLV0X8v+vPl2nTjx2SIkwWuGE1w==}
     peerDependencies:
       vue: ^3.4.38
     dependencies:

@@ -13,6 +13,7 @@
           v-if="state.data.modType === 'vform' || !/\.vue$/.test(state.path)"
           v-model="state.form"
           :formId="state.path"
+          :routeJump="routeJump"
         />
         <template
           v-else-if="
@@ -48,6 +49,8 @@
   const ViewStore = useViewStore()
   import { computedLayout } from '../computedLayout.js'
   import boxDialogue from './boxDialogue.vue'
+  import { routeJump } from '../../../router/index'
+ 
 
   const props = defineProps({
     modelValue: {
