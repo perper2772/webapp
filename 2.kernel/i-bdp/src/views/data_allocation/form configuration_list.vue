@@ -83,10 +83,10 @@
     WForm: {
       name: '',
       remark: '',
-      id: 128
+      id: ''
     },
     D_Ary: [],
-    designerVisible: true,
+    designerVisible: false,
   })
 
   const { pageNum, pageSize, total, layout, pageSizes, handleSizeChange, handleCurrentChange } = usePagin(handleFilter)
