@@ -191,7 +191,7 @@
                       url="origin/base/basicDictDictionary/getItemList"
                       code="dictItemCode"
                       label="dictItemName"
-                      :params="{ dictCode: 'FH0065', pageSize: 99, orgId: state.orgId, pageNum: 0 }"
+                      :params="{ dictCode: 'CV05.10.024', pageSize: 99, orgId: state.orgId, pageNum: 0 }"
                     />
                   </el-form-item>
                 </el-col>
