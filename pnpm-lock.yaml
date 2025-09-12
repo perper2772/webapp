@@ -56,8 +56,8 @@ importers:
         specifier: 0.0.0-alpha.1
         version: 0.0.0-alpha.1
       '@e-hit/shared--i-designer':
-        specifier: 0.0.0-alpha.6
-        version: 0.0.0-alpha.6(@types/lodash-es@4.17.12)(lodash@4.17.21)(vue@3.5.17)
+        specifier: 0.0.0-alpha.8
+        version: 0.0.0-alpha.8(@types/lodash-es@4.17.12)(lodash@4.17.21)(vue@3.5.17)
       '@e-hit/shared--installs':
         specifier: 0.0.0-alpha.1
         version: 0.0.0-alpha.1(pinia-plugin-persist@1.0.0)
@@ -759,8 +759,8 @@ packages:
     resolution: {integrity: sha512-vViktwhcz8yO3YrpxpRu0c97ZTdHd063qHcs5libCQGzSB2oUABUPnaJ+AbakQtnQrrNSOP/GHsPflRjDJtz/g==}
     dev: false
 
-  /@e-hit/shared--i-designer@0.0.0-alpha.6(@types/lodash-es@4.17.12)(lodash@4.17.21)(vue@3.5.17):
-    resolution: {integrity: sha512-X2mgl2ykA/ZEfrLoecuPajEqUsHzOGyd6faU/V7NWNokk597z4U3g4XMX/RfYrMRNPcEz+Lpw3LT3+5DtkXdpQ==}
+  /@e-hit/shared--i-designer@0.0.0-alpha.8(@types/lodash-es@4.17.12)(lodash@4.17.21)(vue@3.5.17):
+    resolution: {integrity: sha512-LN1WaSo27yubhfZE4RzIO7ryYkPVEm/d7Tzv6oMqy/WO3z198qhuPrafZ1Av71eLwSsjA7LHZjCSiT8LRnsH6w==}
     engines: {node: '>=18'}
     dependencies:
       '@e-hit/shared--utils': 0.0.0-alpha.6(@types/lodash-es@4.17.12)(lodash@4.17.21)(vue@3.5.17)
