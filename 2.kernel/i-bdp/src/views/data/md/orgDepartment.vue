@@ -510,7 +510,7 @@ const onSave = function () {
   if (state.DepForm.deptNoActivateDate) {
     deptNoActivateDates = tool.dateformat(new Date(state.DepForm.deptNoActivateDate), 'yyyy-mm-dd hh:mm:ss')
   }
-  const { wardType } = state.DepForm
+  const { wardType,propertyCode } = state.DepForm
   const departmentWardList = (wardType || []).map((item) => {
     return { deptWardWardId: item }
   })
