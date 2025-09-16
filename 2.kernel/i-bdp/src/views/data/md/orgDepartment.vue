@@ -185,7 +185,7 @@
             </el-date-picker>
           </el-form-item>
            <el-form-item label="属性" prop="propertyCode">
-            <el-select v-model="state.DepForm.propertyCode" placeholder="请选择" style="width: 100%">
+            <el-select v-model="state.DepForm.propertyCode" multiple filterable placeholder="请选择" style="width: 100%">
               <el-option v-for="item in state.propertyCode_Ary" :key="item.CODE" :label="item.NAME"
                 :value="item.CODE"></el-option>
             </el-select>
@@ -305,7 +305,7 @@ const state = reactive({
     deptResperName: '', //负责人姓名
     deptResperTel: '', //负责人电话
     deptEstbdat: '', //成立日期
-    propertyCode: '', //科室属性
+    propertyCode: [], //科室属性
     //aprvBedCnt: '', //批准床位数量
     //poolareaNo: '', //统筹区编号
     //drPsncnt: '', //医师人数
@@ -514,6 +514,11 @@ const onSave = function () {
   const departmentWardList = (wardType || []).map((item) => {
     return { deptWardWardId: item }
   })
+   const departmentPropertyMappingParams = (propertyCode || []).map((item) => {
+    return { 
+      propertyCode: item, //科室属性
+     }
+  })
   const params = {
     orgId: state.DepForm.orgId,
     deptParentId: state.DepForm.deptParentId,
@@ -537,9 +542,7 @@ const onSave = function () {
     deptResperName: state.DepForm.deptResperName, //负责人姓名
     deptResperTel: state.DepForm.deptResperTel, //负责人电话
     deptEstbdat: state.DepForm.deptEstbdat, //成立日期
-    departmentPropertyMappingParams:{
-      propertyCode: state.DepForm.propertyCode, //科室属性
-    },
+    departmentPropertyMappingParams,
     aprvBedCnt: state.DepForm.aprvBedCnt, //批准床位数量
     // poolareaNo: state.DepForm.poolareaNo, //统筹区编号
     // drPsncnt: state.DepForm.drPsncnt, //医师人数
@@ -582,9 +585,15 @@ const onUpdate = function () {
   if (state.DepForm.deptNoActivateDate) {
     deptNoActivateDates = tool.dateformat(new Date(state.DepForm.deptNoActivateDate), 'yyyy-mm-dd hh:mm:ss')
   }
-  const { wardType } = state.DepForm
+  const { wardType,propertyCode } = state.DepForm
   const departmentWardList = (wardType || []).map((item) => {
     return { deptWardWardId: item }
+  })
+   const departmentPropertyMappingParams = (propertyCode || []).map((item) => {
+    return { 
+      baseDepartmentId:state.DepForm.deptId,
+      propertyCode: item, //科室属性
+     }
   })
   const params = {
     deptId: state.DepForm.deptId,
@@ -611,10 +620,7 @@ const onUpdate = function () {
     deptResperName: state.DepForm.deptResperName,
     deptResperTel: state.DepForm.deptResperTel,
     deptEstbdat: state.DepForm.deptEstbdat,
-    departmentPropertyMappingParams:{
-      baseDepartmentId:state.DepForm.deptId,
-      propertyCode: state.DepForm.propertyCode, //科室属性
-    },
+    departmentPropertyMappingParams,
     // aprvBedCnt: state.DepForm.aprvBedCnt,
     // poolareaNo: state.DepForm.poolareaNo,
     // drPsncnt: state.DepForm.drPsncnt,
@@ -690,7 +696,7 @@ const onEdit = function (row) {
     // if (k == 'isAllLimitsAuthority') state.DepForm[k] = 0
     // else state.DepForm[k] = ''
     // state.DepForm[k] = ''
-    if(k=='propertyCode')state.DepForm.propertyCode = ''
+    if(k=='propertyCode')state.DepForm.propertyCode = []
     if (row[k]) {
       state.DepForm[k] = row[k]
     }
