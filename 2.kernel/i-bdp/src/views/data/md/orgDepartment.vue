@@ -170,7 +170,7 @@
           <el-form-item :label="DO == '科室' ? '科别' : '机构等级'" :prop="DO == '科室' ? 'caty' : ''">
             <el-input v-model="state.DepForm.caty" maxlength="6"></el-input>
           </el-form-item>
-          <el-form-item v-if="DO == '科室'" label="'医保医院科室名称'" prop="hospDeptName">
+          <el-form-item v-if="DO == '科室'" label="医保医院科室名称" prop="hospDeptName">
             <el-input v-model="state.DepForm.hospDeptName" maxlength="100"></el-input>
           </el-form-item>
           <el-form-item :label="DO + '负责人姓名'" prop="deptResperName">
@@ -183,6 +183,12 @@
             <el-date-picker v-model="state.DepForm.deptEstbdat" value-format="YYYY-MM-DD HH:mm:ss" type="datetime"
               placeholder="选择日期" style="width: 100%">
             </el-date-picker>
+          </el-form-item>
+           <el-form-item label="属性" prop="propertyCode">
+            <el-select v-model="state.DepForm.propertyCode" placeholder="请选择" style="width: 100%">
+              <el-option v-for="item in state.propertyCode_Ary" :key="item.CODE" :label="item.NAME"
+                :value="item.CODE"></el-option>
+            </el-select>
           </el-form-item>
           <!-- <el-form-item label="批准床位数量" prop="aprvBedCnt">
             <el-input v-model="state.DepForm.aprvBedCnt" maxlength="4"></el-input>
@@ -262,6 +268,7 @@ const isNum = (rule, value, callback) => {
 }
 const DO = APP_GLOBAL.CONFIG.PRODUCTORG && APP_GLOBAL.CONFIG.PRODUCTORG == 'MSC' ? '机构' : '科室'
 const state = reactive({
+  propertyCode_Ary:[],
   LOGON: null,
   Org_Ary: [],
   Dept_Ary: [],
@@ -298,6 +305,7 @@ const state = reactive({
     deptResperName: '', //负责人姓名
     deptResperTel: '', //负责人电话
     deptEstbdat: '', //成立日期
+    propertyCode: '', //科室属性
     //aprvBedCnt: '', //批准床位数量
     //poolareaNo: '', //统筹区编号
     //drPsncnt: '', //医师人数
@@ -529,6 +537,9 @@ const onSave = function () {
     deptResperName: state.DepForm.deptResperName, //负责人姓名
     deptResperTel: state.DepForm.deptResperTel, //负责人电话
     deptEstbdat: state.DepForm.deptEstbdat, //成立日期
+    departmentPropertyMappingParams:{
+      propertyCode: state.DepForm.propertyCode, //科室属性
+    },
     aprvBedCnt: state.DepForm.aprvBedCnt, //批准床位数量
     // poolareaNo: state.DepForm.poolareaNo, //统筹区编号
     // drPsncnt: state.DepForm.drPsncnt, //医师人数
@@ -600,6 +611,10 @@ const onUpdate = function () {
     deptResperName: state.DepForm.deptResperName,
     deptResperTel: state.DepForm.deptResperTel,
     deptEstbdat: state.DepForm.deptEstbdat,
+    departmentPropertyMappingParams:{
+      baseDepartmentId:state.DepForm.deptId,
+      propertyCode: state.DepForm.propertyCode, //科室属性
+    },
     // aprvBedCnt: state.DepForm.aprvBedCnt,
     // poolareaNo: state.DepForm.poolareaNo,
     // drPsncnt: state.DepForm.drPsncnt,
@@ -675,6 +690,7 @@ const onEdit = function (row) {
     // if (k == 'isAllLimitsAuthority') state.DepForm[k] = 0
     // else state.DepForm[k] = ''
     // state.DepForm[k] = ''
+    if(k=='propertyCode')state.DepForm.propertyCode = ''
     if (row[k]) {
       state.DepForm[k] = row[k]
     }
@@ -745,10 +761,19 @@ const getBase64 = function (file) {
     }
   })
 }
-
+// 查科室属性列表
+const getDepartmentPropertyMappings = ()=>{
+   const url =window.APP_GLOBAL.CONFIG.BASE_URL + '/system/department/getDepartmentPropertyMappings'
+  _this.$http.requestJSON('post', url, {}).then((res) => {
+    state.propertyCode_Ary = (res.data || []).map(item=>{
+      return {CODE:item,NAME:item}
+    })
+  })
+}
 const Initializer = function () {
   state.LOGON = func.GET_LOGON()
   state.formInline.orgId = state.LOGON['ORG.ID']
+  getDepartmentPropertyMappings()
   getDeptList()
   onQuery(0, state.PageSize)
   getWardList()
