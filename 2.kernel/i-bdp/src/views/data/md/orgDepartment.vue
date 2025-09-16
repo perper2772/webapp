@@ -696,7 +696,7 @@ const onEdit = function (row) {
     // if (k == 'isAllLimitsAuthority') state.DepForm[k] = 0
     // else state.DepForm[k] = ''
     // state.DepForm[k] = ''
-    if(k=='propertyCode')state.DepForm.propertyCode = []
+    // if(k=='propertyCode')state.DepForm.propertyCode = []
     if (row[k]) {
       state.DepForm[k] = row[k]
     }
@@ -704,6 +704,7 @@ const onEdit = function (row) {
   //生效状态显示特殊，单独再赋值
   state.DepForm['deptIsActivate'] = row.deptIsActivate
   state.DepForm.wardType = (row.departmentWardList || []).map((item) => item.deptWardWardId)
+  state.DepForm.propertyCode = (row.departmentPropertyMappingList || []).map((item) => item.propertyCode)
   queryAll()
 }
 // 获取病区列表
