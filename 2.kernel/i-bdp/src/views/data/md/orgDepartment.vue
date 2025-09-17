@@ -496,6 +496,7 @@ const onAdd = function () {
     message('请选择一个组织机构!', 'error')
     return
   }
+  getDepartmentPropertyMappings()
   getWardList() //查询病区列表
   queryAll() //查询所有
   state.FormVisible = true
@@ -691,6 +692,7 @@ const onDelete = function (row) {
 }
 const onEdit = function (row) {
   state.DepForm.deptId = row.deptId
+  getDepartmentPropertyMappings()
   state.FormVisible = true
   for (var k in state.DepForm) {
     // if (k == 'isAllLimitsAuthority') state.DepForm[k] = 0
@@ -769,18 +771,17 @@ const getBase64 = function (file) {
   })
 }
 // 查科室属性列表
-const getDepartmentPropertyMappings = ()=>{
+const getDepartmentPropertyMappings = async()=>{
    const url =window.APP_GLOBAL.CONFIG.BASE_URL + '/system/department/getDepartmentPropertyMappings'
-  _this.$http.requestJSON('post', url, {}).then((res) => {
+  await _this.$http.requestJSON('post', url, {}).then((res) => {
     state.propertyCode_Ary = (res.data || []).map(item=>{
-      return {CODE:item,NAME:item}
+      return {CODE:item.key,NAME:item.value}
     })
   })
 }
 const Initializer = function () {
   state.LOGON = func.GET_LOGON()
   state.formInline.orgId = state.LOGON['ORG.ID']
-  getDepartmentPropertyMappings()
   getDeptList()
   onQuery(0, state.PageSize)
   getWardList()
