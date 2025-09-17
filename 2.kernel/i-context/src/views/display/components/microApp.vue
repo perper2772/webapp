@@ -50,12 +50,14 @@
       route: {},
       router: {},
       menuKV: [],
+      TabViews: [],
+      ViewStore: {},
       dict: [],
       routeJump: routeJump,
       BASEURL: window.APP_GLOBAL.CONFIG.BASE_URL,
     },
   })
-  const subscribeAry: Record<string, any>[] = []
+const subscribeAry: Record<string, any>[] = []
 
   const route = useRoute()
   // import NProgress from 'nprogress'
@@ -144,6 +146,8 @@
     state.microData.route = route
     state.microData.router = router
     state.microData.menuKV = useViewStore().GET_KV()
+    state.microData.TabViews = useViewStore().GET_TAB_VIEWS()
+    state.microData.ViewStore = useViewStore()
     state.microData.routeJump = routeJump
     state.microData.dict = useDictStore().GET_DICTS() // 字典
     state.microData.BASEURL = window.APP_GLOBAL.CONFIG.BASE_URL
