@@ -32,7 +32,7 @@ APP_GLOBAL.ENV.DEV = {
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {
   DEFAULT: {
-    STATIC_PATH: '/web/hit-internal-operation/static',
+    STATIC_PATH: '/web/wos.internal-operation/static',
     SERVER_PATH: '/api',
     STATIC_IP: window.location.protocol + '//' + window.location.host,
     SERVER_IP: window.location.protocol + '//' + window.location.host,
@@ -50,10 +50,14 @@ APP_GLOBAL.CONFIG = {
   ORG_CODE: 'X00000000000000',
   ORG_NAME: '四川大学华西医院',
   APP_LOGO:
-    APP_GLOBAL.ENV[__ENV__]['DEFAULT'].STATIC_IP + APP_GLOBAL.ENV[__ENV__]['DEFAULT'].STATIC_PATH + '/image/logo/kzdz.png',
+    APP_GLOBAL.ENV[__ENV__]['DEFAULT'].STATIC_IP + APP_GLOBAL.ENV[__ENV__]['DEFAULT'].STATIC_PATH + '/image/logo/yiyuan.png',
   APP_NAME: '开发管理平台',
   APP_NAME_EN: 'Development management platform',
 }
 
 //登录页轮播图,后期做配置
 APP_GLOBAL.CAROUSEL = [{ fit: 'fill', url: APP_GLOBAL.CONFIG['STATIC_URL'] + '/image/carousel/2.jpg' }]
+
+APP_GLOBAL.VIEW = {
+  INTERNAL: ['kernel--i-context', 'internal--i-bdp', 'internal--i-operation', 'internal--i-system'],
+}

@@ -26,5 +26,5 @@ APP_GLOBAL.ICONS = [
   { type: 'el', label: 'BellFilled', value: 'BellFilled' },
   { type: 'el', label: 'Printer', value: 'Printer' },
   { type: 'el', label: 'Phone', value: 'Phone' },
-  { type: 'image', value: 'avatar', value: APP_GLOBAL.CONFIG['STATIC_URL'] + '/image/avatar/Avatar.jpg' }, //图片
+  { type: 'image', label: 'Avatar', value: '/image/avatar/Avatar.jpg' }, //图片
 ]
