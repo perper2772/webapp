@@ -74,7 +74,7 @@ APP_GLOBAL.API = {
     'organization-update': APP_GLOBAL.CONFIG.BASE_URL + '/system/organization/updateById',
     //科室/部门
     'department-findListByCondition': APP_GLOBAL.CONFIG.BASE_URL + '/system/department/findListByCondition', //部门查询
-    'department-listByCondition': APP_GLOBAL.CONFIG.BASE_URL + '/system/sysDepartment/listByCondition', //病区查询（可根据就诊类型、科室属性（临床）查科室）
+    'department-listByCondition': APP_GLOBAL.CONFIG.BASE_URL + '/system/department/listByCondition', //病区查询（可根据就诊类型、科室属性（临床）查科室）
     'department-pageByDeptId': APP_GLOBAL.CONFIG.BASE_URL + '/system/department/pageByDeptId', //根据科室id查关联病区
     'department-query': APP_GLOBAL.CONFIG.BASE_URL + '/system/department/pageList',
     'department-getById': APP_GLOBAL.CONFIG.BASE_URL + '/system/department/getById', //根据id查询
@@ -131,8 +131,8 @@ APP_GLOBAL.API = {
     'organiz-delete': APP_GLOBAL.CONFIG.BASE_URL + '/system/organization/organizationDeleteByIds',
     'organiz-update': APP_GLOBAL.CONFIG.BASE_URL + '/system/organization/organizationUpdateById',
     'department-findListByCondition': APP_GLOBAL.CONFIG.BASE_URL + '/system/department/findListByConditionForSend', //部门查询
-    'department-listByCondition': APP_GLOBAL.CONFIG.BASE_URL + '/system/sysDepartment/listByCondition', //病区查询（可根据就诊类型、科室属性（临床）查科室）
-    'department-pageByDeptId': APP_GLOBAL.CONFIG.BASE_URL + '/system/sysDepartment/sysDepartmentPageByDeptId', //根据科室id查关联病区
+    'department-listByCondition': APP_GLOBAL.CONFIG.BASE_URL + '/system/department/listByCondition', //病区查询（可根据就诊类型、科室属性（临床）查科室）
+    'department-pageByDeptId': APP_GLOBAL.CONFIG.BASE_URL + '/system/department/departmentPageByDeptId', //根据科室id查关联病区
     'department-query': APP_GLOBAL.CONFIG.BASE_URL + '/system/department/pageList',
     'department-getById': APP_GLOBAL.CONFIG.BASE_URL + '/system/department/departmentGetById', //根据id查询
     'department-list': APP_GLOBAL.CONFIG.BASE_URL + '/system/department/findListByConditionForSend',
