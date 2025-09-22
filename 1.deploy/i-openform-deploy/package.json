@@ -1,0 +1,12 @@
+{
+  "name": "@e-hit/i-openform-deploy",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "vite",
+    "dev-main": "vite",
+    "dev-child:emr": "pnpm --dir ../../3.project/i-openform run dev",
+    "build": "vite build",
+    "preview": "vite preview"
+  }
+}
