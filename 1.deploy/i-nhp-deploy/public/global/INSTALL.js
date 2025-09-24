@@ -236,7 +236,7 @@ APP_GLOBAL.ENV.PRO = {
   'i-hos-base': 'http://192.168.110.90/dev/webapp/i-hos-base/',
   'i-portal-web': 'http://192.168.110.90/dev/webapp/i-portal-web/',
   'i-emr': 'http://192.168.110.90/dev/webapp/i-emr/',
-  'i-openform-web': 'http://192.168.110.90/dev/webapp/i-openform-web/',
+  'i-openform': 'http://192.168.110.90/dev/webapp/i-openform/',
 
 }
 //注册全局方法
