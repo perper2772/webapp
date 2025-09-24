@@ -61,7 +61,7 @@
         </template>
       </vMain>
     </div>
-    <div style="width: 70%; height: 100%; padding: 2px">
+    <div style="width: 70%; height: 100%; padding: 2px;background: var(--bg-color);">
       <v-tabs :data="[{ name: '访问设置' }]" :active-name="'访问设置'" width="100%" height="100%" @tabClick="tabclick" ref="tabs">
         <user_access :User="state.curuser"></user_access>
       </v-tabs>

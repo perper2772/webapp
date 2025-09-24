@@ -169,7 +169,7 @@
 
   .main {
     width: 100%;
-    height: calc(100% - 40px);
+    height: calc(100% - var(--header-height));
     overflow: hidden;
     display: flex;
     display: inline-flex;
@@ -188,7 +188,7 @@
     transition: all 0.2s;
     border-right: 0.5px solid var(--theme-color);
     position: absolute;
-    top: 40px;
+    top: var(--header-height);
     left: 0;
     z-index: 100;
   }

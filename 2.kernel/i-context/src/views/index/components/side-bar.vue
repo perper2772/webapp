@@ -32,7 +32,7 @@
           <vertical-menu
             :data="state.menudata"
             :active-id="state.curId"
-            :text-color="'#606266'"
+            :text-color="theme.color"
             :active-color="theme.color"
             :expand="state.openeds"
             @node-click="menuNodeClick"
@@ -49,6 +49,7 @@
         <vertical-menu
           :data="state.menudata"
           :active-id="state.curId"
+          :text-color="theme.color"
           :active-color="theme.color"
           :expand="state.openeds"
           @node-click="menuNodeClick"
@@ -164,7 +165,7 @@
     // conv2Panel()
     if (data.appView?.appViewUnits?.length > 0) {
       // 设置页签tab打开数量限制
-      // if (ViewStore.GET_TAG_VIEWS().length > 15)
+      // if (ViewStore.GET_TAB_VIEWS().length > 15)
       //   return proxy.$message({ type: 'warning', message: '已超过默认打开页签输量，请关闭一些' })
       // GlobalStore.SET_GLOBAL_VAL('route', route)
 
@@ -271,7 +272,7 @@
 
   .menu-contrl {
     width: 100%;
-    height: 34px;
+    height: var(--tab-height);
     display: flex;
     flex-direction: row;
     justify-content: center;
@@ -366,7 +367,7 @@
     padding-left: 0px;
     padding-right: 10px;
     font-size: var(--theme-font-size);
-    height: 34px;
+    height: var(--tab-height);
     border: 1px solid #d8dce5;
     border-left: 0;
     border-right: 0;

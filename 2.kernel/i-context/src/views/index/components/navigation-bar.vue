@@ -73,9 +73,7 @@
     { immediate: true, deep: true }
   )
 
-  onMounted(() => {
-    getBreadcrumb(router)
-  })
+  getBreadcrumb(router)
 </script>
 <style rel="stylesheet/scss" lang="scss" scoped>
   .app-navigation {

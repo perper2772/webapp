@@ -1,5 +1,5 @@
 <template>
-  <div :class="computedLayout" :style="{ height: state.data.showLabel == 'Y' ? 'calc(100% - 24px)' : '100%' }">
+  <vMain :class="['v-main-view-render', computedLayout]" :style="{ height: state.data.showLabel == 'Y' ? 'calc(100% - 24px)' : '100%' }">
     <template v-if="!state.path">
       <div class="empty-info"> 渲染面板 </div>
     </template>
@@ -8,7 +8,6 @@
         <v-icon :value="state.data.labelIcon" :size="'14px'" :style="{ 'margin-right': '4px' }" />
         <span>{{ state.data.label }}</span>
       </div>
-      <div class="cover-all">
         <displayForm
           v-if="state.data.modType === 'vform' || !/\.vue$/.test(state.path)"
           v-model="state.form"
@@ -33,10 +32,9 @@
         <template v-if="props.renderType == 'D'">
           <view-mask :z-index="state.zIndex"></view-mask>
         </template>
-      </div>
     </template>
     <boxDialogue v-if="state.boxVisbile" v-model="state.boxVisbile" :item="state.boxItem" />
-  </div>
+  </vMain>
 </template>
 <script setup>
   import { reactive, markRaw, watch } from 'vue'
@@ -50,7 +48,6 @@
   import { computedLayout } from '../computedLayout.js'
   import boxDialogue from './boxDialogue.vue'
   import { routeJump } from '../../../router/index'
- 
 
   const props = defineProps({
     modelValue: {
@@ -133,5 +130,9 @@
     justify-content: flex-start;
     align-items: center;
     padding: 4px;
+  }
+
+  .v-main-view-render {
+    background: #F2F2F2;
   }
 </style>

@@ -196,7 +196,7 @@
     box-shadow:
       0 1px 3px 0 rgba(0, 0, 0, 0.12),
       0 0 3px 0 rgba(0, 0, 0, 0.04);
-    height: 34px;
+    height: var(--tab-height);
 
     .tabs-view-wrapper {
       display: flex;
@@ -207,20 +207,15 @@
       .tabs-view-item {
         position: relative;
         display: flex;
-        display: inline-flex;
-        display: -webkit-flex; /* Safari */
         flex-wrap: nowrap;
         flex-direction: row;
         justify-content: flex-start;
         align-items: center;
-        height: 26px;
-        border: 1px solid #d8dce5;
+        height: 100%;
+        border: 1px solid var(--border-color);
         color: #495060;
         background: rgba(255, 255, 255, 0.8);
-        padding-left: 4px;
-        padding-right: 4px;
-        margin-left: 4px;
-        border-radius: 3px;
+        padding: 0 4px;
 
         .tabs-view-item-icon {
           display: inline-block;

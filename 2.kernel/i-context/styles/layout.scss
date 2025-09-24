@@ -1,16 +1,26 @@
+
 :root {
-  --lay-default: 18vw; // 左侧菜单栏默认宽度
-  --side-collapse-width: 68px; // 左侧菜单栏收起宽度
-  --header-height: 40px; // header高度
+  --lay-default: 16vw; // 左侧菜单栏默认宽度
+  --side-collapse-width: 78px; // 左侧菜单栏收起宽度
+  --header-height: 58px; // header高度
+  --tab-height: 36px; // tab高度
+}
+
+
+// 根据屏幕分辨率展示左边菜单栏和右侧内容展示区域的大小
+@media screen and (max-width: 1440px) {
+  :root {
+    --lay-default:  230px;
+  }
 }
 
 .lay-sider-default {
-  width: 18vw;
+  width: var(--lay-default);
 }
 
 .lay-sider-expansion {
   transition: 0.3s;
-  width: 18vw;
+  width: var(--lay-default);
 }
 
 .lay-sider-colapse {
@@ -18,7 +28,7 @@
 }
 
 .lay-expansion-container {
-  width: 82vw;
+  width: calc(100% - var(--lay-default));
 }
 
 .lay-colapse-container {
@@ -40,32 +50,10 @@
 
 .main-container > .p-main-expansion,
 .v-canvas > .v-adaptor > .p-main-expansion {
-  margin-left: 18vw;
-  width: calc(100% - 18vw);
+  margin-left: var(--lay-default);
+  width: calc(100% - var(--lay-default));
 }
 
-// 根据屏幕分辨率展示左边菜单栏和右侧内容展示区域的大小
-@media screen and (min-width: 1440px) {
-  .lay-sider-default,
-  .lay-sider-expansion {
-    width: 210px;
-  }
-
-  .main-container > .p-main-expansion,
-  .v-canvas > .v-adaptor > .p-main-expansion {
-    transition: 0.3s;
-    margin-left: 210px;
-    width: calc(100% - 210px) !important;
-  }
-
-  .float-menu {
-    width: calc(210px - var(--side-collapse-width));
-  }
-
-  .lay-expansion-container {
-    width: calc(100% - 210px);
-  }
-}
 
 // 低分率下间距变小
 @media screen and (max-width: 1440px) {
@@ -85,8 +73,8 @@
 
 // 框架
 .top-menu {
-  height: 100%!important;
-  border: none!important;
+  height: 100% !important;
+  border: none !important;
 
   .v-icon {
     color: white;
