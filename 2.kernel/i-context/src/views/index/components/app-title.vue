@@ -1,11 +1,16 @@
 <template>
   <div class="app-title flex-row">
-    <div class="app-logo flex-column">
-      <el-image style="width: 36px; height: 36px" :src="state.logo.url" :fit="state.logo.fit" />
+    <div class="left-row">
+      <div class="app-logo flex-column">
+        <el-image style="width: 32px" :src="state.logo.url" :fit="state.logo.fit" />
+      </div>
+      <div class="app-name flex-column">
+        <div>{{ state.vname }}</div>
+        <div> {{ state.vname_sub }}</div>
+      </div>
     </div>
-    <div class="app-name flex-column">
-      <div>{{ state.vname }}</div>
-      <div> {{ state.vname_sub }}</div>
+    <div class="toggle-btn">
+      <el-icon><Menu /></el-icon>
     </div>
   </div>
 </template>
@@ -22,21 +27,25 @@
 </script>
 
 <style lang="scss" scoped>
-  .app-logo {
-    height: 100%;
-    padding-left: 4px;
-    padding-right: 4px;
-    justify-content: center;
-    align-items: center;
+  .left-row {
+    display: flex;
+    .app-logo {
+      height: 100%;
+      justify-content: center;
+      align-items: center;
+      margin-right: 10px;
+    }
   }
+
   .app-title {
     height: 100%;
-    justify-content: flex-start;
+    justify-content: space-between;
     align-items: center;
     flex-wrap: nowrap;
     overflow: hidden;
     box-sizing: border-box;
-    background-color: var(--theme-color);
+    background: var(--main-background);
+    padding: 0 10px;
   }
 
   .app-name {
@@ -49,11 +58,13 @@
     align-items: flex-start;
     overflow: hidden;
     text-align: left;
+    font-family: cursive;
     // margin-left: 12px;
 
     & > div:nth-child(1) {
       display: inline-block;
       overflow: hidden;
+      font-weight: bold;
       width: 100%;
     }
     & > div:nth-child(2) {
@@ -65,5 +76,17 @@
       white-space: nowrap;
       height: 12px;
     }
+  }
+  .toggle-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: #fff;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
   }
 </style>

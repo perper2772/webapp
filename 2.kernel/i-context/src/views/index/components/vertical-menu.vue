@@ -1,29 +1,17 @@
 <template>
   <div class="v-menu">
     <div class="v-menu-item" v-for="item in state.data.filter((it) => it.menuState !== 'N')" :key="item.menuCode">
-      <div
-        class="v-menu-title"
-        :style="{
-          color: state.hoverKey == item.menuCode ? state.hoverStyle.color : state.leaveStyle.color,
-          background: state.hoverKey == item.menuCode ? state.hoverStyle.background : state.leaveStyle.background,
-        }"
-        @mouseover="hoverMenu($event, item)"
-        @mouseleave="leaveMenu($event, item)"
-        @click="nodeClick($event, item)"
-      >
+      <div :class="['v-menu-title', {'active':item.menuCode == state.activeId}]" @click="nodeClick($event, item)">
         <div class="flex-row v-menu-title-text">
-          <v-icon
-            :value="item.menuIcon"
-            :size="state.fontSize"
-            :color="state.hoverKey == item.menuCode ? state.hoverStyle.color : iconColor"
-          />
+          <v-icon :value="item.menuIcon" :size="state.fontSize" color="#fff" v-if="item.children && item.children.length" />
+          <span v-else class="mark"></span>
           <span class="menu-text">{{ item.menuName }}</span>
         </div>
         <span v-if="item.children && item.children.length" :style="{ width: state.fontSize }">
           <v-icon
-            value="el#ArrowDown"
+            value="el#ArrowRight"
             :size="state.fontSize"
-            :color="iconColor"
+            color="#fff"
             :class="{ 'negative-rotate': isOpen(item.menuCode), 'fc-theme': item.menuCode == state.activeId }"
             :style="{ transition: 'transform 0.4s' }"
           />
@@ -136,25 +124,10 @@
     }
     $event.stopPropagation()
   }
-  const hoverMenu = function ($event, item) {
-    state.hoverKey = item.menuCode
-    state.hoverStyle.background = state.activeColor
-    state.hoverStyle.color = '#FFF'
-    //$event.currentTarget.style['background'] = state.activeColor;
-    //$event.currentTarget.style['color'] = "#FFF";
-  }
-  const leaveMenu = function ($event, item) {
-    state.hoverKey = null
-    state.hoverStyle.background = 'transparent'
-    state.hoverStyle.color = state.textColor
-
-    //$event.currentTarget.style['background'] ='transparent';
-    // $event.currentTarget.style['color'] = state.textColor;
-  }
 </script>
 <style lang="scss" scoped>
   .v-menu {
-    font-size: var(--theme-font-size);
+    font-size: 14px;
     display: flex;
     display: inline-flex;
     display: -webkit-flex; /* Safari */
@@ -168,6 +141,7 @@
     display: inline-flex;
     display: -webkit-flex; /* Safari */
     flex-direction: column;
+    margin: 3px 15px;
   }
 
   .v-menu-title {
@@ -176,13 +150,30 @@
     display: -webkit-flex; /* Safari */
     flex-direction: row;
     flex-wrap: wrap;
-    padding: 4px;
+    padding: 12px 12px;
     justify-content: space-between;
     align-items: center;
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: bold;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    &:hover {
+      background: rgba(255, 255, 255, 0.05);
+      transform: translateX(5px);
+      .menu-text {
+        color: #fff !important;
+      }
+    }
+  }
+  .active {
+    color: white;
+    background: linear-gradient(90deg, rgba(108, 92, 231, 0.2), transparent)!important;
+    box-shadow: inset 3px 0 0 #6c5ce7;
   }
 
   :deep(.v-menu-title-text .iconfont) {
-    font-size: 1.2rem;
+    font-size: 14px;
   }
 
   .v-menu-title-text {
@@ -190,14 +181,27 @@
     justify-content: flex-start;
     align-items: center;
     margin-left: var(--small-padding);
+    position: relative;
     .menu-text {
-      font-size: 1.2rem;
+      font-size: 14px;
       display: inline-block;
       cursor: default;
       margin-left: 6px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      color: rgba(255, 255, 255, 0.8);
+    }
+    .mark {
+      position: absolute;
+      left: -10px;
+      top: 50%;
+      width: 5px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      transform: translateY(-50%);
     }
 
     :deep(img) {
@@ -206,6 +210,6 @@
   }
 
   .negative-rotate {
-    transform: rotate(180deg);
+    transform: rotate(90deg);
   }
 </style>

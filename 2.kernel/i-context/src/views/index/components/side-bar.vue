@@ -5,13 +5,9 @@
   >
     <div class="v-menu-box">
       <div class="menu-contrl">
-        <span class="arrow-left-box" :class="props.isCollapse === false ? 'arrow-left-active' : ''" @click="targetIcon">
-          <el-icon>
-            <Fold />
-          </el-icon>
-        </span>
         <div class="menu-query" v-if="props.isCollapse">
-          <input placeholder="请输入" v-model="filterText" @keyup.enter.prevent="filterTree" @input="filterTree" />
+          <el-icon class="search-icon" @click="targetIcon"><Search /></el-icon>
+          <input placeholder="搜索菜单" v-model="filterText" @keyup.enter.prevent="filterTree" @input="filterTree" />
         </div>
       </div>
       <el-scrollbar class="menu-scrollbars">
@@ -258,12 +254,12 @@
 <style lang="scss" scoped>
   .v-menu-sidebar {
     height: 100%;
+    background: var(--main-background);
   }
 
   .v-menu-box {
     width: 100%;
     height: 100%;
-    border-right: 1px solid #d8dce5;
   }
 
   :deep(.v-menu-box .el-scrollbar) {
@@ -272,12 +268,13 @@
 
   .menu-contrl {
     width: 100%;
-    height: var(--tab-height);
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    border-bottom: 1px solid #d8dce5;
+    padding: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
   }
 
   .menu-scrollbars {
@@ -358,28 +355,31 @@
     align-items: center;
     /*border-bottom: 0.5px solid rgb(0, 228, 255);*/
     width: 100%;
+    .search-icon{
+        position: absolute;
+        left: 25px;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 16px;
+    }
   }
 
   .menu-query input {
-    border-radius: 0;
-    width: calc(100% - 2px);
-    height: calc(100% - 2px);
-    padding-left: 0px;
-    padding-right: 10px;
-    font-size: var(--theme-font-size);
-    height: var(--tab-height);
-    border: 1px solid #d8dce5;
-    border-left: 0;
-    border-right: 0;
+    width: 100%;
+    padding: 8px 15px 8px 40px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: #f5f6fa;
+    font-size: 14px;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     //border: 0.5px solid;
   }
 
   .menu-query input:focus {
-    border: 1px solid #d8dce5;
-    border-left: 0;
-    border-right: 0;
-    outline: 0;
-    border-radius: 0;
+    outline: none;
+    border-color: #6c5ce7;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 0 2px rgba(108, 92, 231, 0.2);
   }
 
   .arrow-left-box {

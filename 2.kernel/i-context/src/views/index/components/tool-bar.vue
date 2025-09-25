@@ -6,7 +6,7 @@
     <div class="tool-bar-box">
       <el-popover placement="bottom-end" :width="600" trigger="hover">
         <template #reference>
-          <div class="headers-avatar" :style="{ backgroundImage: 'url(' + state.avatar + ')' }"></div>
+          <img src="../../../assets/image/Avatar.jpg" class="avatar" />
         </template>
         <div>
           <LogonCard />
@@ -242,6 +242,12 @@
     margin-right: 5px;
     margin-left: 5px;
   }
+  .avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
 
   .el-drawer__body {
     height: 100vh !important;
@@ -269,7 +275,6 @@
       margin: 0;
       padding: 0 10px;
       line-height: 1.4em;
-      font-family: '思源黑体 CN Regular';
 
       span {
         &:nth-of-type(2) {

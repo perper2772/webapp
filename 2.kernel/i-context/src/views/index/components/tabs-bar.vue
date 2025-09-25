@@ -6,15 +6,14 @@
           ref="tabs"
           class="flex-row tabs-view-item"
           :class="isActive(tab) ? 'active' : ''"
-          :style="calStyle(tab)"
           :to="{ name: tab.name, query: tab.meta.query }"
           @contextmenu.prevent="openMenu(tab, $event)"
           @mouseover="hovertab($event, tab)"
           @mouseleave="leavetab($event, tab)"
         >
-          <span class="flex-row tabs-view-item-icon">
+          <!-- <span class="flex-row tabs-view-item-icon">
             <v-icon :value="tab.meta.icon" :color="calIconColor(tab)" />
-          </span>
+          </span> -->
           <span class="flex-row tabs-view-item-label"> {{ tab.meta.title }} </span>
           <span class="tabs-view-item-action">
             <!-- v-if="tab.meta.canclose && state.Curtab && state.Curtab.path === tab.path" -->
@@ -185,18 +184,14 @@
 </script>
 <style lang="scss" scoped>
   .tabs-view-container {
-    z-index: 99;
     display: flex;
     flex-wrap: nowrap;
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
     background: rgba(255, 255, 255, 0.8);
-    border-bottom: 1px solid #d8dce5;
-    box-shadow:
-      0 1px 3px 0 rgba(0, 0, 0, 0.12),
-      0 0 3px 0 rgba(0, 0, 0, 0.04);
     height: var(--tab-height);
+    border-bottom: 1px solid #eaeaea;
 
     .tabs-view-wrapper {
       display: flex;
@@ -212,11 +207,11 @@
         justify-content: flex-start;
         align-items: center;
         height: 100%;
-        border: 1px solid var(--border-color);
         color: #495060;
-        background: rgba(255, 255, 255, 0.8);
-        padding: 0 4px;
-
+        background: #fff;
+        padding: 0 15px;
+        border-right: 1px solid #f0ebeb;
+        font-size: 14px;
         .tabs-view-item-icon {
           display: inline-block;
           margin-right: 0.2rem;
@@ -237,16 +232,18 @@
 
           .v-icon {
             font-size: 1.2rem;
-            color: white;
-          }
-          .v-icon:hover {
-            color: red;
+            color: #6c757d;
           }
         }
 
         // &:hover .v-icon {
         // font-size: 1.4rem;
         // }
+      }
+      .active {
+        border-bottom: 3px solid #4361ee;
+        color: #4361ee;
+        background: #f8f9fa;
       }
     }
     .contextmenu {

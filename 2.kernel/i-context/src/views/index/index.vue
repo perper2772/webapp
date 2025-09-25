@@ -18,7 +18,7 @@
             menuVertical ? (AppConfig.layout?.asideShow ? 'lay-expansion-container' : 'lay-colapse-container') : '',
           ]"
         >
-          <tabs-bar></tabs-bar>
+ 
           <!-- component 页面 -->
           <div class="main-container-views">
             <router-view v-slot="{ Component, route }">
@@ -201,7 +201,7 @@
 
   .main-container-views {
     width: 100%;
-    height: calc(100% - 34px);
+    height: 100%;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
