@@ -26,7 +26,7 @@ APP_GLOBAL.CONFIG = {
   ORG_NAME: '四川大学华西医院',
   APP_LOGO: './image/logo/kzdz.png',
   APP_NAME: '全民健康宣教平台',
-  APP_NAME_EN: 'Drug Comprehensive Platform',
+  APP_NAME_EN: 'National Health Education Platform',
   APP_NAME_ICON: './image/logo/from_title.png',
   AVATAR: './image/avatar/Avatar_02.gif',
   //   PAY_URL: 'http://192.168.110.75/dev/kzkj/hos/pay',
