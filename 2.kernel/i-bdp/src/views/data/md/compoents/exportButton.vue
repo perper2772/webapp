@@ -37,9 +37,8 @@
     state.loading = true
     const url = props.url.startsWith('http') ? props.url : APP_GLOBAL.CONFIG.BASE_URL + props.url
     proxy.$http
-      .requestJSON(props.method, url, props.params, { responseType: 'blob' })
-      .then((res) => {
-        if (res) {
+      .requestJSON(props.method, url, props.params, { responseType: 'blob', autoResponse: (res) => {
+         if (res) {
           const blobUrl = window.URL.createObjectURL(res.data)
           const domA = document.createElement('a')
           domA.style.display = 'none'
@@ -53,7 +52,7 @@
           document.body.removeChild(domA)
           window.URL.revokeObjectURL(blobUrl)
         }
-      })
+      } })
       .finally(() => {
         state.loading = false
       })

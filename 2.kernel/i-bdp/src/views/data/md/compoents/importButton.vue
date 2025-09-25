@@ -85,8 +85,9 @@
     for (let k in props.params) {
       formData.append(k, props.params[k])
     }
+    const url = props.url.startsWith('http') ? props.url : APP_GLOBAL.CONFIG.BASE_URL + props.url
     proxy.$http
-      .requestJSON('post', props.url, formData, {
+      .requestJSON('post', url, formData, {
       headers: {
         'Content-Type': 'multipart/form-data',
       },
