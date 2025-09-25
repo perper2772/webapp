@@ -25,7 +25,7 @@ APP_GLOBAL.CONFIG = {
   ORG_CODE: 'X00000000000000',
   ORG_NAME: '四川大学华西医院',
   APP_LOGO: './image/logo/kzdz.png',
-  APP_NAME: '药品综合监管平台',
+  APP_NAME: '健康宣教平台',
   APP_NAME_EN: 'Drug Comprehensive Platform',
   APP_NAME_ICON: './image/logo/from_title.png',
   AVATAR: './image/avatar/Avatar_02.gif',
