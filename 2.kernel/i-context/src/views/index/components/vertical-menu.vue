@@ -135,6 +135,7 @@
     width: 100%;
     height: 100%;
     cursor: default;
+    margin-top: 2px;
   }
   .v-menu-item {
     display: flex;
