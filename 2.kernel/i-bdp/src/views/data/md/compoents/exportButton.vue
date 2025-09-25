@@ -35,8 +35,9 @@
   })
   function exportFun() {
     state.loading = true
+    const url = props.url.startsWith('http') ? props.url : APP_GLOBAL.CONFIG.BASE_URL + props.url
     proxy.$http
-      .requestJSON(props.method, props.url, props.params, { responseType: 'blob' })
+      .requestJSON(props.method, url, props.params, { responseType: 'blob' })
       .then((res) => {
         if (res) {
           const blobUrl = window.URL.createObjectURL(res.data)

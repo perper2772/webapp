@@ -17,8 +17,8 @@
             <ExportButton
               class="mgl10"
               method="post"
-              :params="{ pageSize:state.D_Ary||0,pageNum:state.CurPage}"
-              :total="state.D_Ary"
+              :params="{ pageSize: state.D_Ary?.length,pageNum:state.CurPage}"
+              :total="state.D_Ary?.length"
               url="/system/sysRole/export"
             />
             </el-form-item>
