@@ -10,6 +10,14 @@
           <el-button type="primary" @click="onQuery" :loading="state.viewQueryLoading">查询</el-button>
           <el-button @click="reset">重置</el-button>
           <el-button type="primary" @click="onAdd">新增</el-button>
+          <ImportButton name="导入" class="mgl10" url="/system/sysUser/importUser"/>
+            <ExportButton
+              class="mgl10"
+              method="post"
+              :params="{ pageSize: state.D_Ary?.length,pageNum:state.CurPage}"
+              :total="state.D_Ary?.length"
+              url="/system/sysUser/export"
+            />
         </el-form-item>
       </el-form>
     </template>
@@ -120,6 +128,8 @@
 <script setup>
   import { reactive, getCurrentInstance, nextTick, onMounted } from 'vue'
   import { func, tool } from '@e-hit/shared--utils'
+   import ImportButton from './compoents/importButton.vue'
+  import ExportButton from './compoents/exportButton.vue'
 
   const { proxy } = getCurrentInstance()
   const _this = proxy
