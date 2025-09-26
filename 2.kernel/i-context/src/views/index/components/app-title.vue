@@ -1,7 +1,7 @@
 <template>
-  <div class="app-title flex-row">
+  <div :class="['app-title', 'flex-row', { 'is-collapse': !isCollapse }]">
     <div class="left-row">
-      <div class="app-logo flex-column">
+      <div class="app-logo flex-column" @click="targetIcon">
         <el-image style="width: 32px" :src="state.logo.url" :fit="state.logo.fit" />
       </div>
       <div class="app-name flex-column">
@@ -9,19 +9,32 @@
         <div> {{ state.vname_sub }}</div>
       </div>
     </div>
-    <div class="toggle-btn">
+    <div class="toggle-btn" @click="targetIcon">
       <el-icon><Menu /></el-icon>
     </div>
   </div>
 </template>
 
 <script setup>
-  import { reactive, onMounted } from 'vue'
+  import { reactive, onMounted, computed } from 'vue'
+  import { GET_LOGON, SET_APP_CONFIG } from '@e-hit/shared--utils'
+  import { useAppStore } from '@e-hit/shared--stores'
+  const LOGON = GET_LOGON()
+
+  const AppStore = useAppStore()
+  const AppConfig = computed(() => AppStore.GET_CONFIG())
+  const isCollapse = computed(() => AppConfig.value.layout?.asideShow)
   const state = reactive({
     logo: { url: APP_GLOBAL.CONFIG.APP_LOGO, fit: 'fill' },
     vname: APP_GLOBAL.CONFIG.APP_NAME,
     vname_sub: APP_GLOBAL.CONFIG.APP_NAME_EN,
   })
+
+  const targetIcon = function () {
+    let _new = { ...AppStore.GET_CONFIG() }
+    _new.layout.asideShow = !AppConfig.value.layout?.asideShow
+    SET_APP_CONFIG(LOGON['USER.ID'], LOGON['ROLE.ID'], _new)
+  }
 
   onMounted(() => {})
 </script>
@@ -29,11 +42,12 @@
 <style lang="scss" scoped>
   .left-row {
     display: flex;
+    transition: 0.3s;
     .app-logo {
       height: 100%;
       justify-content: center;
       align-items: center;
-      margin-right: 10px;
+      cursor: pointer;
     }
   }
 
@@ -46,6 +60,8 @@
     box-sizing: border-box;
     background: var(--main-background);
     padding: 0 10px;
+    transition: 0.3s;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   }
 
   .app-name {
@@ -59,6 +75,7 @@
     overflow: hidden;
     text-align: left;
     font-family: cursive;
+    margin-left: 10px;
     // margin-left: 12px;
 
     & > div:nth-child(1) {
@@ -88,5 +105,20 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
+  }
+  .is-collapse {
+    width: var(--side-collapse-width);
+    justify-content: center;
+    align-items: center;
+    .app-name {
+      display: none;
+    }
+    .toggle-btn {
+      display: none;
+    }
+
+    .headers-left {
+      justify-content: center;
+    }
   }
 </style>

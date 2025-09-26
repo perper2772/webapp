@@ -190,8 +190,8 @@
     justify-content: space-between;
     align-items: center;
     background: rgba(255, 255, 255, 0.8);
-    height: var(--tab-height);
-    border-bottom: 1px solid #eaeaea;
+    height: 100%;
+    margin-left: 0!important;
 
     .tabs-view-wrapper {
       display: flex;
@@ -212,6 +212,7 @@
         padding: 0 15px;
         border-right: 1px solid #f0ebeb;
         font-size: 14px;
+        border-bottom: 2px solid transparent;
         .tabs-view-item-icon {
           display: inline-block;
           margin-right: 0.2rem;
@@ -241,7 +242,7 @@
         // }
       }
       .active {
-        border-bottom: 3px solid #4361ee;
+        border-bottom: 2px solid #4361ee;
         color: #4361ee;
         background: #f8f9fa;
       }

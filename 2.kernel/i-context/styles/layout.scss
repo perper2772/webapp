@@ -4,7 +4,7 @@
   --side-collapse-width: 78px; // 左侧菜单栏收起宽度
   --header-height: 50px; // header高度
   --tab-height: 45px; // tab高度
-  --main-background: #0F2027; // 主区域背景色
+  --main-background: #1e2224; // 主区域背景色
 }
 
 
@@ -45,14 +45,12 @@
 .main-container > .p-main-collapse,
 .v-canvas > .v-adaptor > .p-main-collapse {
   transition: 0.3s;
-  margin-left: var(--side-collapse-width);
-  width: calc(100% - var(--side-collapse-width));
+  width: 100%;
 }
 
 .main-container > .p-main-expansion,
 .v-canvas > .v-adaptor > .p-main-expansion {
-  margin-left: var(--lay-default);
-  width: calc(100% - var(--lay-default));
+ width: 100%;
 }
 
 
