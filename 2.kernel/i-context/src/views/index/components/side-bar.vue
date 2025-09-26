@@ -412,5 +412,6 @@
     height: 100%;
     z-index: 99;
     width: calc(var(--lay-default) - 30px);
+    border-left: 1px solid rgba(255, 255, 255, 0.05);
   }
 </style>
