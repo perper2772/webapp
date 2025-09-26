@@ -192,6 +192,7 @@
     background: rgba(255, 255, 255, 0.8);
     height: 100%;
     margin-left: 0!important;
+    padding-top: 5px;
 
     .tabs-view-wrapper {
       display: flex;
