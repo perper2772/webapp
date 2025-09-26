@@ -13,6 +13,7 @@
     @error="handleError"
     :data="state.microData"
     @datachange="handleDataChange"
+    disableScopecss
   ></micro-app>
 </template>
 
@@ -57,7 +58,7 @@
       BASEURL: window.APP_GLOBAL.CONFIG.BASE_URL,
     },
   })
-const subscribeAry: Record<string, any>[] = []
+  const subscribeAry: Record<string, any>[] = []
 
   const route = useRoute()
   // import NProgress from 'nprogress'
