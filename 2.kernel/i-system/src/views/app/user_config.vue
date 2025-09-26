@@ -29,6 +29,14 @@
             <el-form-item>
               <el-button type="primary" @click="queryUser">查询</el-button>
               <el-button @click="reset">重置</el-button>
+              <ImportButton name="导入" class="mgl10" url="/system/sysUserAccess/importUserAccess" />
+              <ExportButton
+                class="mgl10"
+                method="post"
+                :params="{...state.formInline.roleId, pageSize: state.U_Total, pageNum: state.UCurPage, }"
+                :total="state.U_Ary?.length"
+                url="/system/sysUserAccess/export"
+              />
             </el-form-item>
           </el-form>
         </template>
@@ -73,6 +81,8 @@
   import { reactive, getCurrentInstance, onMounted } from 'vue'
   import user_access from './components/user-access.vue'
   import { func } from '@e-hit/shared--utils'
+  import ImportButton from './compoents/importButton.vue'
+  import ExportButton from './compoents/exportButton.vue'
 
   const { proxy } = getCurrentInstance()
   const _this = proxy
