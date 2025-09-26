@@ -18,11 +18,10 @@
 <script setup>
   import { reactive, onMounted, computed } from 'vue'
   import { GET_LOGON, SET_APP_CONFIG } from '@e-hit/shared--utils'
-  import { useAppStore, useViewStore } from '@e-hit/shared--stores'
+  import { useAppStore } from '@e-hit/shared--stores'
   const LOGON = GET_LOGON()
 
   const AppStore = useAppStore()
-  const ViewStore = useViewStore()
   const AppConfig = computed(() => AppStore.GET_CONFIG())
   const isCollapse = computed(() => AppConfig.value.layout?.asideShow)
   const state = reactive({
@@ -32,7 +31,6 @@
   })
 
   const targetIcon = function () {
-    ViewStore.SET_ACT(null)
     let _new = { ...AppStore.GET_CONFIG() }
     _new.layout.asideShow = !AppConfig.value.layout?.asideShow
     SET_APP_CONFIG(LOGON['USER.ID'], LOGON['ROLE.ID'], _new)

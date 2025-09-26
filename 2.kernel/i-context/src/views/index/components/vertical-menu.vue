@@ -1,7 +1,7 @@
 <template>
   <div class="v-menu">
     <div class="v-menu-item" v-for="item in state.data.filter((it) => it.menuState !== 'N')" :key="item.menuCode">
-      <div :class="['v-menu-title', {'active':item.menuCode == state.activeId}]" @click="nodeClick($event, item)">
+      <div :class="['v-menu-title', { active: item.menuCode == state.activeId }]" @click="nodeClick($event, item)">
         <div class="flex-row v-menu-title-text">
           <v-icon :value="item.menuIcon" :size="state.fontSize" color="#fff" v-if="item.children && item.children.length" />
           <span v-else class="mark"></span>
@@ -17,7 +17,7 @@
           />
         </span>
       </div>
-      <div v-if="item.children && item.children.length" v-show="isOpen(item.menuCode)" :style="{ 'padding-left': '14px' }">
+      <div v-if="item.children && item.children.length" v-show="isOpen(item.menuCode)" :style="{ 'padding-left': '12px' }">
         <vertical-menu
           :data="item.children"
           :active-id="state.activeId"
@@ -151,7 +151,7 @@
     display: -webkit-flex; /* Safari */
     flex-direction: row;
     flex-wrap: wrap;
-    padding: 12px 12px;
+    padding: 12px 10px;
     justify-content: space-between;
     align-items: center;
     border-radius: 8px;
@@ -169,7 +169,7 @@
   }
   .active {
     color: white;
-    background: linear-gradient(90deg, rgba(108, 92, 231, 0.2), transparent)!important;
+    background: linear-gradient(90deg, rgba(108, 92, 231, 0.2), transparent) !important;
     box-shadow: inset 3px 0 0 #6c5ce7;
   }
 
@@ -197,14 +197,10 @@
       color: rgba(255, 255, 255, 0.8);
     }
     .mark {
-      position: absolute;
-      left: -10px;
-      top: 50%;
       width: 5px;
       height: 5px;
       background: rgba(255, 255, 255, 0.3);
       border-radius: 50%;
-      transform: translateY(-50%);
     }
 
     :deep(img) {

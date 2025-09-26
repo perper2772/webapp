@@ -100,6 +100,16 @@
     { deep: true }
   )
 
+  watch(
+    () => isCollapse.value,
+    (newVal) => {
+      if (newVal) {
+        ViewStore.SET_ACT(null)
+        initMenudata(menuTree.value)
+      }
+    }
+  )
+
   const setDefault = () => {
     ViewStore.SET_ACT(null)
     initMenudata(menuTree.value)
@@ -288,6 +298,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      font-weight: bold;
     }
     &:hover {
       background: rgba(255, 255, 255, 0.05);
@@ -400,5 +411,6 @@
     left: var(--side-collapse-width);
     height: 100%;
     z-index: 99;
+    width: calc(var(--lay-default) - 30px);
   }
 </style>
