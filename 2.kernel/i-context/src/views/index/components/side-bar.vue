@@ -126,14 +126,8 @@
   const AppClickHandler = (item) => {
     state.hoverApp = item.menuCode
 
-    //再次点击 取消选中 显示全部菜单
-    if (ActiveMap.value && ActiveMap.value.menuCode == item.menuCode) {
-      ViewStore.SET_ACT(null)
-      initMenudata(menuTree.value)
-    } else {
-      ViewStore.SET_ACT(item)
-      initMenudata([item])
-    }
+    ViewStore.SET_ACT(item)
+    initMenudata([item])
 
     //菜单折叠-->打开悬浮菜单
     if (!props.isCollapse && !state.FloatMenu) {
