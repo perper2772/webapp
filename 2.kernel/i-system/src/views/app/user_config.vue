@@ -81,8 +81,8 @@
   import { reactive, getCurrentInstance, onMounted } from 'vue'
   import user_access from './components/user-access.vue'
   import { func } from '@e-hit/shared--utils'
-  import ImportButton from './compoents/importButton.vue'
-  import ExportButton from './compoents/exportButton.vue'
+  import ImportButton from './components/importButton.vue'
+  import ExportButton from './components/exportButton.vue'
 
   const { proxy } = getCurrentInstance()
   const _this = proxy
