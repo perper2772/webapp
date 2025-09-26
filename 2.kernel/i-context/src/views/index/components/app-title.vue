@@ -1,13 +1,11 @@
 <template>
   <div :class="['app-title', 'flex-row', { 'is-collapse': !isCollapse }]">
-    <div class="left-row">
-      <div class="app-logo flex-column" @click="targetIcon">
-        <el-image style="width: 32px" :src="state.logo.url" :fit="state.logo.fit" />
-      </div>
-      <div class="app-name flex-column">
-        <div>{{ state.vname }}</div>
-        <div> {{ state.vname_sub }}</div>
-      </div>
+    <div class="app-logo flex-column" @click="targetIcon">
+      <el-image style="width: 32px" :src="state.logo.url" :fit="state.logo.fit" />
+    </div>
+    <div class="app-name flex-column">
+      <div>{{ state.vname }}</div>
+      <div> {{ state.vname_sub }}</div>
     </div>
     <div class="toggle-btn" @click="targetIcon">
       <el-icon><Menu /></el-icon>
@@ -40,17 +38,12 @@
 </script>
 
 <style lang="scss" scoped>
-  .left-row {
-    display: flex;
-    transition: 0.3s;
-    .app-logo {
-      height: 100%;
-      justify-content: center;
-      align-items: center;
-      cursor: pointer;
-    }
+  .app-logo {
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
   }
-
   .app-title {
     height: 100%;
     justify-content: space-between;
@@ -65,6 +58,8 @@
   }
 
   .app-name {
+    flex: 1;
+    width: 0;
     height: 100%;
     /*border-bottom: 1px solid #dcdfe6;*/
     color: #ffffff;
@@ -76,13 +71,15 @@
     text-align: left;
     font-family: cursive;
     margin-left: 10px;
-    // margin-left: 12px;
 
     & > div:nth-child(1) {
       display: inline-block;
       overflow: hidden;
       font-weight: bold;
       width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     & > div:nth-child(2) {
       display: inline-block;
@@ -92,6 +89,9 @@
       width: 100%;
       white-space: nowrap;
       height: 12px;
+         white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     }
   }
   .toggle-btn {
