@@ -183,6 +183,8 @@
     align-items: center;
     margin-left: var(--small-padding);
     position: relative;
+    flex: 1;
+    overflow: hidden;
     .menu-text {
       font-size: 14px;
       display: inline-block;

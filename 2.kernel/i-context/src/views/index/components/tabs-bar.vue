@@ -191,7 +191,7 @@
     align-items: center;
     background: rgba(255, 255, 255, 0.8);
     height: var(--tab-height);
-    border-bottom: 1px solid #eaeaea;
+    margin-left: 0!important;
 
     .tabs-view-wrapper {
       display: flex;

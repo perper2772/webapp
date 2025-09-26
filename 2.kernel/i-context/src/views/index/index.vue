@@ -6,11 +6,8 @@
       <Header :asideShow="AppConfig.layout?.asideShow" v-if="!hiddenHeader"></Header>
       <!-- <NoteBar /> -->
       <div class="main">
-        <div
-          v-if="menuVertical"
-          :class="['main-aside', AppConfig.layout?.asideShow ? 'lay-sider-expansion' : 'lay-sider-colapse']"
-        >
-          <side-bar :isCollapse="AppConfig.layout?.asideShow" @targetIcon="targetIcon"></side-bar>
+        <div v-if="menuVertical">
+          <side-bar />
         </div>
         <div
           :class="[
@@ -18,7 +15,6 @@
             menuVertical ? (AppConfig.layout?.asideShow ? 'lay-expansion-container' : 'lay-colapse-container') : '',
           ]"
         >
- 
           <!-- component 页面 -->
           <div class="main-container-views">
             <router-view v-slot="{ Component, route }">
@@ -102,11 +98,6 @@
     { deep: true, immediate: true }
   )
 
-  const targetIcon = function (boole) {
-    let _new = { ...AppStore.GET_CONFIG() }
-    _new.layout.asideShow = boole
-    SET_APP_CONFIG(state.LOGON['USER.ID'], state.LOGON['ROLE.ID'], _new)
-  }
   //窗口页面
   const VWindowViews = computed(() => ViewStore.GET_VW_VIEWS())
 
@@ -135,8 +126,7 @@
     }
   }
 
-  onMounted(() => {
-  })
+  onMounted(() => {})
 
   onUnmounted(() => {
     if (APP_GLOBAL.CONFIG.WEB_SOCKET_URL) {
@@ -168,8 +158,8 @@
   }
 
   .main {
-    width: 100%;
-    height: calc(100% - var(--header-height));
+    flex: 1;
+    height: 0;
     overflow: hidden;
     display: flex;
     display: inline-flex;
@@ -194,7 +184,8 @@
   }
 
   .main-container {
-    width: 100%;
+    flex: 1;
+    width: 0;
     padding: 0 !important;
     height: 100%;
   }

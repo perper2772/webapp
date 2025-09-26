@@ -1,27 +1,26 @@
 <template>
   <div
-    :class="['v-menu-sidebar', 'flex-row', props.isCollapse ? 'lay-sider-expansion' : 'lay-sider-colapse']"
+    :class="['v-menu-sidebar', 'flex-row', isCollapse ? 'lay-sider-expansion' : 'lay-sider-colapse']"
     v-click-outside="onClickOutside"
   >
     <div class="v-menu-box">
-      <div class="menu-contrl">
-        <div class="menu-query" v-if="props.isCollapse">
-          <el-icon class="search-icon" @click="targetIcon"><Search /></el-icon>
+      <div class="menu-contrl" v-if="isCollapse">
+        <div class="menu-query">
+          <el-icon class="search-icon"><Search /></el-icon>
           <input placeholder="搜索菜单" v-model="filterText" @keyup.enter.prevent="filterTree" @input="filterTree" />
         </div>
       </div>
       <el-scrollbar class="menu-scrollbars">
-        <div
-          v-if="!props.isCollapse"
-          v-for="(item, index) in menuTree"
-          @click="AppClickHandler(item)"
-          :class="['app-icon', item.menuCode === state.hoverApp ? 'app-icon-active' : '']"
-          :key="index"
-        >
-          <el-tooltip :content="item.menuName" placement="right">
-            <v-icon :value="item.menuIcon" :color="item.menuCode === state.hoverApp ? 'white' : ''" />
-          </el-tooltip>
-          <span>{{ item.menuName }}</span>
+        <div v-if="!isCollapse">
+          <div
+            v-for="(item, index) in menuTree"
+            @click="AppClickHandler(item)"
+            :class="['app-icon', item.menuCode === state.hoverApp ? 'app-icon-active' : '']"
+            :key="index"
+          >
+            <v-icon :value="item.menuIcon" />
+            <span>{{ item.menuName }}</span>
+          </div>
         </div>
 
         <el-scrollbar v-else>
@@ -35,22 +34,21 @@
           />
         </el-scrollbar>
       </el-scrollbar>
-    </div>
-
-    <div v-show="state.FloatMenu" class="float-menu lay-sider-default">
-      <div class="menu-query">
+      <div v-show="state.FloatMenu" class="float-menu lay-sider-default">
+        <!-- <div class="menu-query">
         <input placeholder="请输入" v-model="filterText" @keyup.enter.prevent="filterTree()" @input="filterTree()" />
+      </div> -->
+        <el-scrollbar style="width: 100%">
+          <vertical-menu
+            :data="state.menudata"
+            :active-id="state.curId"
+            :text-color="theme.color"
+            :active-color="theme.color"
+            :expand="state.openeds"
+            @node-click="menuNodeClick"
+          />
+        </el-scrollbar>
       </div>
-      <el-scrollbar style="width: 100%; height: calc(100% - 34px)">
-        <vertical-menu
-          :data="state.menudata"
-          :active-id="state.curId"
-          :text-color="theme.color"
-          :active-color="theme.color"
-          :expand="state.openeds"
-          @node-click="menuNodeClick"
-        />
-      </el-scrollbar>
     </div>
   </div>
 </template>
@@ -63,7 +61,6 @@
   import { VIcon } from '@e-hit/shared--modules'
   import VerticalMenu from './vertical-menu.vue'
   const props = defineProps({
-    isCollapse: [String, Boolean],
     minSize: String,
     maxSize: String,
   })
@@ -74,6 +71,9 @@
   const AppStore = useAppStore()
   const router = useRouter()
   const theme = computed(() => AppStore.GET_THEME())
+  const AppConfig = computed(() => AppStore.GET_CONFIG())
+
+  const isCollapse = computed(() => AppConfig.value.layout?.asideShow)
 
   const state = reactive({
     activeIndex: 'Home',
@@ -89,16 +89,7 @@
     FloatMenu: false,
     hoverApp: null,
   })
-  const emit = defineEmits(['targetIcon'])
-  const targetIcon = function () {
-    // 点击折叠按钮展示所有菜单
-    ViewStore.SET_ACT(null)
-    initMenudata(menuTree.value)
 
-    emit('targetIcon', !props.isCollapse)
-    //关闭悬浮菜单
-    state.FloatMenu = false
-  }
   const menuTree = computed(() => ViewStore.GET_TREE())
 
   watch(
@@ -255,15 +246,13 @@
   .v-menu-sidebar {
     height: 100%;
     background: var(--main-background);
+    transition: 0.3s;
+    position: relative;
   }
 
   .v-menu-box {
     width: 100%;
     height: 100%;
-  }
-
-  :deep(.v-menu-box .el-scrollbar) {
-    height: calc(100% - 34px - var(--header-height));
   }
 
   .menu-contrl {
@@ -274,11 +263,6 @@
     align-items: center;
     padding: 10px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
-  }
-
-  .menu-scrollbars {
-    text-align: center;
   }
 
   .menu-scrollbars {
@@ -290,21 +274,30 @@
     width: 100%;
     justify-content: center;
     align-items: center;
-    border-bottom: 1px solid #d8dce5;
-    padding: 8px 0;
-    border-bottom: 1px solid #d8dce5;
-    padding: 8px 0;
     flex-direction: column;
-    padding: 8px 6px;
+    padding: 6px;
     text-align: center;
-
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    .v-icon {
+      color: rgba(255, 255, 255, 0.8);
+    }
     & > span {
       display: block;
       padding: 4px 0;
-      color: var(--text-color);
+      color: rgba(255, 255, 255, 0.8);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+    }
+    &:hover {
+      background: rgba(255, 255, 255, 0.05);
+      cursor: pointer;
+      & > span {
+        color: #fff;
+      }
+      .v-icon {
+        color: #fff;
+      }
     }
   }
 
@@ -338,13 +331,12 @@
   }
 
   .app-icon-active {
-    color: var(--theme-color);
-    background: var(--theme-color);
+    background: rgba(108, 92, 231, 0.4) !important;
     & > span {
-      color: #fff;
+      color: #fff !important;
     }
-    & > span {
-      color: #fff;
+    .v-icon {
+      color: #fff !important;
     }
   }
 
@@ -355,11 +347,11 @@
     align-items: center;
     /*border-bottom: 0.5px solid rgb(0, 228, 255);*/
     width: 100%;
-    .search-icon{
-        position: absolute;
-        left: 25px;
-        color: rgba(255, 255, 255, 0.5);
-        font-size: 16px;
+    .search-icon {
+      position: absolute;
+      left: 25px;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 16px;
     }
   }
 
@@ -402,13 +394,11 @@
   }
 
   .float-menu {
-    height: calc(100% - 45px);
-    z-index: 999;
     position: absolute;
-    left: calc(var(--side-collapse-width) - 3px);
+    background: var(--main-background);
     top: 0;
-    background: transparent;
-    background-color: var(--white);
-    box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+    left: var(--side-collapse-width);
+    height: 100%;
+    z-index: 99;
   }
 </style>

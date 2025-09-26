@@ -2,13 +2,13 @@
   <div class="headers">
     <div class="headers-left">
       <app-title class="lay-sider-default"></app-title>
-      <tabs-bar style="flex: 1; width: 0;margin-left: 10px;" />
       <!-- <div :class="[menuVertical ? 'flex-vertical' : 'flex-line']">
         <navigation-bar v-if="menuVertical"></navigation-bar>
         <topMenu v-else />
       </div> -->
     </div>
     <div class="headers-right" :class="[menuVertical ? ' ' : 'header-tops']">
+      <tabs-bar style="flex: 1; width: 0; margin-left: 10px" />
       <!-- 消息记录 -->
       <div class="headers-right-box"> <tool-bar></tool-bar> </div>
     </div>
@@ -39,7 +39,6 @@
   .headers-left {
     display: flex;
     flex-direction: row;
-    flex: 1;
     align-items: end;
     .flex-vertical {
       flex: 1 1 0%;
@@ -71,11 +70,14 @@
   }
 
   .headers-right {
+    flex: 1;
+    width: 0;
     height: 100%;
     display: flex;
     flex-direction: row;
     justify-content: flex-start;
     align-items: center;
+    border-bottom: 1px solid #eaeaea;
   }
 
   .headers-right-box {
