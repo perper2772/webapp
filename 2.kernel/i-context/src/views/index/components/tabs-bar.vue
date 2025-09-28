@@ -234,6 +234,7 @@
           .v-icon {
             font-size: 1.2rem;
             color: #C0C4CC;
+            margin-left: 5px;
           }
         }
 
