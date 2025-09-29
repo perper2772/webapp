@@ -207,7 +207,7 @@
         justify-content: flex-start;
         align-items: center;
         height: 100%;
-        color: #495060;
+        color: #606266;
         background: #fff;
         padding: 0 15px;
         border-right: 1px solid #f0ebeb;
@@ -243,9 +243,9 @@
         // }
       }
       .active {
-        border-top: 2px solid #4361ee;
-        color: #4361ee;
-        background: #f8f9fa;
+        border-top: 2px solid var(--main-theme-color);
+        color: var(--main-theme-color);
+        background: #F7F8FA;
       }
     }
     .contextmenu {

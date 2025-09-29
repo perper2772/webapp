@@ -169,8 +169,7 @@
   }
   .active {
     color: white;
-    background: linear-gradient(90deg, rgba(108, 92, 231, 0.2), transparent) !important;
-    box-shadow: inset 3px 0 0 #6c5ce7;
+    background: linear-gradient( 270deg, rgba(0,100,255,0) 0%, var(--main-theme-color) 100%)!important;
   }
 
   :deep(.v-menu-title-text .iconfont) {

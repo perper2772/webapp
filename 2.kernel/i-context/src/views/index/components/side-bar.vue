@@ -14,7 +14,7 @@
         <div v-if="!isCollapse">
           <div
             v-for="(item, index) in menuTree"
-            @click="AppClickHandler(item)"
+            @click="AppClickHandler(item, index)"
             :class="['app-icon', item.menuCode === state.hoverApp ? 'app-icon-active' : '']"
             :key="index"
           >
@@ -34,7 +34,8 @@
           />
         </el-scrollbar>
       </el-scrollbar>
-      <div v-show="state.FloatMenu" class="float-menu lay-sider-default">
+
+      <div v-show="state.FloatMenu" class="float-menu lay-sider-default" :style="{ top: currentIndex * 66 + 'px' }">
         <!-- <div class="menu-query">
         <input placeholder="请输入" v-model="filterText" @keyup.enter.prevent="filterTree()" @input="filterTree()" />
       </div> -->
@@ -72,7 +73,7 @@
   const router = useRouter()
   const theme = computed(() => AppStore.GET_THEME())
   const AppConfig = computed(() => AppStore.GET_CONFIG())
-
+  const currentIndex = ref(0)
   const isCollapse = computed(() => AppConfig.value.layout?.asideShow)
 
   const state = reactive({
@@ -123,9 +124,9 @@
     const activeMap = ViewStore.GET_ACT()
     return activeMap
   })
-  const AppClickHandler = (item) => {
+  const AppClickHandler = (item, index) => {
     state.hoverApp = item.menuCode
-
+    currentIndex.value = index
     ViewStore.SET_ACT(item)
     initMenudata([item])
 
@@ -336,7 +337,7 @@
   }
 
   .app-icon-active {
-    background: rgba(108, 92, 231, 0.4) !important;
+    background: var(--main-theme-color) !important;
     & > span {
       color: #fff !important;
     }
@@ -401,9 +402,7 @@
   .float-menu {
     position: absolute;
     background: var(--main-background);
-    top: 0;
     left: var(--side-collapse-width);
-    height: 100%;
     z-index: 99;
     width: calc(var(--lay-default) - 30px);
     border-left: 1px solid rgba(255, 255, 255, 0.05);
