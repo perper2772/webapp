@@ -187,7 +187,6 @@
     .menu-text {
       font-size: 14px;
       display: inline-block;
-      cursor: default;
       margin-left: 6px;
       white-space: nowrap;
       overflow: hidden;
