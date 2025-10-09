@@ -168,8 +168,10 @@
     }
   }
   .active {
-    color: white;
-    background: linear-gradient( 270deg, rgba(0,100,255,0) 0%, var(--main-theme-color) 100%)!important;
+    background: linear-gradient(270deg, rgba(0, 100, 255, 0) 0%, var(--main-theme-color) 100%) !important;
+    .menu-text {
+      color: #fff !important;
+    }
   }
 
   :deep(.v-menu-title-text .iconfont) {
