@@ -97,22 +97,25 @@
 
             console.log('mainfest', manifest)
             const itme = Object.keys(manifest).find(k => k.includes(state.path))
-      
+            const url = `./${manifest[itme].file}`
+            console.log('[urlurlurl] url:', url)
+            const mod = await import(/* @vite-ignore */ url)
+            state.component = markRaw(mod.default)
             console.log('[DynamicModules] 生产环境加载组件:', itme)
           } catch (err) {
             console.error('[DynamicModules] 加载 manifest.json 失败:', err)
           }
-          modules[state.path]().then((mod) => {
-            const components = mod.default
-            state.component = markRaw(components)
-            // defineAsyncComponent 方法会影响缓存
-            // defineAsyncComponent(
-            //   () =>
-            //     new Promise((resolve, reject) => {
-            //       resolve(mod.default)
-            //     })
-            // )
-          })
+          // modules[state.path]().then((mod) => {
+          //   const components = mod.default
+          //   state.component = markRaw(components)
+          //   // defineAsyncComponent 方法会影响缓存
+          //   // defineAsyncComponent(
+          //   //   () =>
+          //   //     new Promise((resolve, reject) => {
+          //   //       resolve(mod.default)
+          //   //     })
+          //   // )
+          // })
         } else {
           // ElMessage.warning(`请先配置子应用的 appCode`)
         }
