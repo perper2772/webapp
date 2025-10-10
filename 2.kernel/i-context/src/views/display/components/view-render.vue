@@ -92,7 +92,7 @@
         if (modules[state.path]) {
 
           try {
-            const res = await fetch(`./manifest.json`)
+            const res = await fetch(`./.vite/manifest.json`)
             const manifest = await res.json()
 
             console.log('mainfest', manifest)
