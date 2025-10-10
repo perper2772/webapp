@@ -97,9 +97,10 @@
 
             console.log('mainfest', manifest)
             const itme = Object.keys(manifest).find(k => k.includes(state.path))
-            const url = `/${manifest[itme].file}`
+            const url = `./${manifest[itme].file}`
             console.log('[urlurlurl] url:', url)
-            const mod = await import(/* @vite-ignore */ url)
+            await import(/* @vite-ignore */ url)
+            const mod =  await import(/* @vite-ignore */ window.location.origin + window.location.pathname + manifest[itme].file)
             state.component = markRaw(mod.default)
             console.log('[DynamicModules] 生产环境加载组件:', itme)
           } catch (err) {
