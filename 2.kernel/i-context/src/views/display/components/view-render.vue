@@ -74,7 +74,7 @@
     boxItem: null,
   })
 
-  function renderComponent() {
+ async  function renderComponent () {
     state.path = state.data.modPath
     console.log(`打开应用`, state.data.appCode, state.path)
     state.form = {}
@@ -87,8 +87,21 @@
       //判断是否已导入的vue组件
       const modules = ViewStore.GET_MODULES()
       if (state.path) {
+       
         //是否注册过的组件
         if (modules[state.path]) {
+
+          try {
+            const res = await fetch(`${base}manifest.json`)
+            const manifest = await res.json()
+
+            console.log('mainfest', manifest)
+            const itme = Object.keys(manifest).find(k => k.includes(state.path))
+      
+            console.log('[DynamicModules] 生产环境加载组件:', itme)
+          } catch (err) {
+            console.error('[DynamicModules] 加载 manifest.json 失败:', err)
+          }
           modules[state.path]().then((mod) => {
             const components = mod.default
             state.component = markRaw(components)

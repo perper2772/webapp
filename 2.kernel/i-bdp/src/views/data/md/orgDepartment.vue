@@ -20,8 +20,7 @@
       </el-form>
     </template>
     <template v-slot="{ tableHeight }">
-      <div class="operate"></div>
-      <el-table :data="state.Dep_Ary" border :height="tableHeight" @selection-change="C_SelectionChange"
+      <el-table :data="state.Dep_Ary" border :height="tableHeight" @selection-change="C_SelectionChange" 
         highlight-current-row @row-click="rowClick">
         <el-table-column type="index" width="45"></el-table-column>
         <el-table-column prop="deptCode" :label="DO + '编码'" width="100" :show-overflow-tooltip="true"></el-table-column>
@@ -247,25 +246,11 @@
 <script setup>
 import { reactive, getCurrentInstance } from 'vue'
 
-import { useRouter, useRoute } from 'vue-router'
 import { tool, func } from '@e-hit/shared--utils'
-
-const router = useRouter()
-const route = useRoute()
-
-console.log(`output->router`, router)
-console.log(`output->route`, route)
 
 const { proxy } = getCurrentInstance()
 const _this = proxy
-const isNum = (rule, value, callback) => {
-  const price = /^[0-9]*$/
-  if (!price.test(value)) {
-    callback(new Error('金额只能为数字'))
-  } else {
-    callback()
-  }
-}
+
 const DO = APP_GLOBAL.CONFIG.PRODUCTORG && APP_GLOBAL.CONFIG.PRODUCTORG == 'MSC' ? '机构' : '科室'
 const state = reactive({
   propertyCode_Ary:[],

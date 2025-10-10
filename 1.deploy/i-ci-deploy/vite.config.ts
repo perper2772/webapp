@@ -91,14 +91,14 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
     resolve: {
       alias: [
         { find: '@', replacement: pathResolve('src') },
-        // { find: '@e-hit/shared--modules', replacement: path.resolve('E:/work/basesys/wos-e-hit/packages/modules') },
+        // { find: '@e-hit/shared--modules', replacement: path.resolve('E:/work/basesys/wos-e-hit/packages/modules/index.ts') },
         // { find: '@e-hit/shared--utils', replacement: path.resolve('E:/work/basesys/wos-e-hit/packages/utils') },
         // { find: '@e-hit/shared--installs', replacement: path.resolve('E:/work/basesys/basedocs/packages/installs') },
         // { find: '@e-hit/shared--plugins', replacement: path.resolve('E:/work/basesys/basedocs/packages/plugins') },
         // { find: '@e-hit/shared--stores', replacement: path.resolve('E:/work/basesys/wos-e-hit/packages/stores') },
         // { find: '@e-hit/shared--hooks', replacement: path.resolve('E:/work/basesys/wos-e-hit/packages/hooks') },
         // { find: '@e-hit/shared--i-designer', replacement: path.resolve('E:/work/basesys/designer') },
-      
+
         // { find: '@e-hit/shared--modules', replacement: path.resolve('E:/work/Kezhuo/front/wos-e-hit/packages/modules') },
         // { find: '@e-hit/shared--utils', replacement: path.resolve('E:/work/Kezhuo/front/wos-e-hit/packages/utils') },
         // { find: '@e-hit/shared--stores', replacement: path.resolve('E:/work/Kezhuo/front/wos-e-hit/packages/stores') },
@@ -121,7 +121,7 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
       assetsDir: 'static',
       // assetsInlineLimit: 5096,
       cssCodeSplit: true,
-      // manifest: true,
+      manifest: true,
       // Terser 相对较慢，但大多数情况下构建后的文件体积更小。ESbuild 最小化混淆更快但构建后的文件相对更大。
       minify: !isEnvProduction ? 'esbuild' : 'terser',
       terserOptions: {
