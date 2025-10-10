@@ -97,7 +97,7 @@
 
             console.log('mainfest', manifest)
             const itme = Object.keys(manifest).find(k => k.includes(state.path))
-            const url = `${manifest[itme].file}`
+            const url = `/${manifest[itme].file}`
             console.log('[urlurlurl] url:', url)
             const mod = await import(/* @vite-ignore */ url)
             state.component = markRaw(mod.default)
