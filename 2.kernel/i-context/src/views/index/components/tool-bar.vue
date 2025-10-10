@@ -4,7 +4,7 @@
       <MessageRecord />
     </div>
     <div class="tool-bar-box">
-      <el-popover placement="bottom-end" :width="380" trigger="click" :popper-style="{padding:0}">
+      <el-popover placement="bottom-end" :width="380" trigger="hover" :popper-style="{ padding: 0 }">
         <template #reference>
           <img src="../../../assets/image/Avatar.jpg" class="avatar" />
         </template>
