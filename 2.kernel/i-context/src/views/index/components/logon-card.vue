@@ -10,7 +10,7 @@
     <div class="bottom">
       <div class="organization">
         <div class="icon">
-          <div class="iconfont icon-zuzhi"></div>
+          <div class="iconfont icon-zuzhi"/>
         </div>
         <div class="name">{{ LOGON['ORG.NAME'] }}</div>
         <div class="coding">
@@ -22,7 +22,7 @@
       <div class="right">
         <div class="box">
           <div class="icon">
-            <div class="iconfont icon-keshi"></div>
+            <div class="iconfont icon-keshi"/>
           </div>
           <div class="content">
             <div class="name">{{ LOGON['DEP.NAME'] }}</div>
@@ -34,7 +34,7 @@
         </div>
         <div class="box">
           <div class="icon">
-            <div class="iconfont icon-jiaose"></div>
+            <div class="iconfont icon-jiaose"/>
           </div>
           <div class="content">
             <div class="name">{{ LOGON['ROLE.NAME'] }}</div>

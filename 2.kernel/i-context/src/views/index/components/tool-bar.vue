@@ -59,7 +59,7 @@
       <div class="headers-right-box">
         <el-tooltip content="切换角色" placement="left-start">
           <el-button text @click="initUA" :style="{ padding: '0' }">
-            <v-icon value="el#UserFilled" :size="'18px'" />
+            <span class="iconfont icon-qiehuanjiaose"/>
             <span class="headers-right-box-msg">切换角色</span>
           </el-button>
         </el-tooltip>
@@ -68,7 +68,7 @@
       <div class="headers-right-box">
         <el-tooltip content="应用设置" placement="left-start">
           <el-button text @click="state.drawer_change_theme = true" :style="{ padding: '0' }">
-            <v-icon value="el#Setting" :size="'18px'" />
+            <span class="iconfont icon-yingyongshezhi"/>
             <span class="headers-right-box-msg">应用设置</span>
           </el-button>
         </el-tooltip>
@@ -77,7 +77,7 @@
       <div class="headers-right-box">
         <el-tooltip content="自定义服务设置" placement="left-start">
           <el-button text @click="state.drawer_server = true" :style="{ padding: '0' }">
-            <v-icon value="el#Setting" :size="'18px'" />
+            <span class="iconfont icon-zidingyifuwu"/>
             <span class="headers-right-box-msg">自定义服务</span>
           </el-button>
         </el-tooltip>
@@ -86,11 +86,11 @@
       <div class="headers-right-box">
         <el-tooltip content="用户锁屏" placement="left-start">
           <el-button text v-if="state.isLock == false" @click="lockwindow" :style="{ padding: '0' }">
-            <v-icon value="el#Unlock" :size="'18px'" />
+            <span class="iconfont icon-yonghusuoping"/>
             <span class="headers-right-box-msg">用户锁屏</span>
           </el-button>
           <el-button text v-if="state.isLock == true" @click="lockwindow" :style="{ padding: '0' }">
-            <v-icon value="el#Lock" :size="'18px'" />
+            <span class="iconfont icon-yonghusuoping"/>
             <span class="headers-right-box-msg">用户解屏</span>
           </el-button>
         </el-tooltip>
@@ -100,7 +100,7 @@
       <div class="headers-right-box">
         <el-tooltip content="修改密码" placement="left-start">
           <el-button text @click="state.isChangePassword = true" :style="{ padding: '0' }">
-            <v-icon value="el#Lock" :size="'18px'" />
+            <span class="iconfont icon-xiugaimima"/>
             <span class="headers-right-box-msg">修改密码</span>
           </el-button>
         </el-tooltip>
@@ -109,7 +109,7 @@
       <div class="headers-right-box">
         <el-tooltip content="计算器" placement="left-start">
           <el-button text @click="state.calcVisible = true" :style="{ padding: '0' }">
-            <v-icon value="el#Tickets" :size="'18px'" />
+            <span class="iconfont icon-jisuanqi"/>
             <span class="headers-right-box-msg" style="padding-right: 13px">计算器</span>
           </el-button>
         </el-tooltip>
@@ -118,8 +118,8 @@
       <!-- 退出系统 -->
       <div class="headers-right-box">
         <el-tooltip content="退出系统" placement="left-start">
-          <el-button text @click="logout" :style="{ color: theme.color, padding: '0' }">
-            <v-icon value="el#SwitchButton" :size="'18px'" />
+          <el-button text @click="logout" :style="{ padding: '0' }">
+            <span class="iconfont icon-tuichuxitong"/>
             <span class="headers-right-box-msg">退出系统</span>
           </el-button>
         </el-tooltip>
@@ -394,5 +394,9 @@
   .headers-right-box-msg {
     color: #333 !important;
     padding-left: 5px;
+  }
+  .iconfont {
+    color: #0064ff;
+    font-size: 14px;
   }
 </style>

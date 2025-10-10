@@ -6,6 +6,20 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "45739189",
+      "name": "计算器",
+      "font_class": "jisuanqi",
+      "unicode": "e824",
+      "unicode_decimal": 59428
+    },
+    {
+      "icon_id": "45739188",
+      "name": "退出系统",
+      "font_class": "tuichuxitong",
+      "unicode": "e829",
+      "unicode_decimal": 59433
+    },
+    {
       "icon_id": "45736847",
       "name": "科室",
       "font_class": "keshi1",
@@ -25,13 +39,6 @@
       "font_class": "zuzhi1",
       "unicode": "e82d",
       "unicode_decimal": 59437
-    },
-    {
-      "icon_id": "45736551",
-      "name": "计算器",
-      "font_class": "jisuanqi",
-      "unicode": "e824",
-      "unicode_decimal": 59428
     },
     {
       "icon_id": "45736547",
@@ -60,13 +67,6 @@
       "font_class": "zidingyifuwu",
       "unicode": "e828",
       "unicode_decimal": 59432
-    },
-    {
-      "icon_id": "45736543",
-      "name": "退出系统",
-      "font_class": "tuichuxitong",
-      "unicode": "e829",
-      "unicode_decimal": 59433
     },
     {
       "icon_id": "45736542",
