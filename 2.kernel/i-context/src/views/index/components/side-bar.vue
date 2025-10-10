@@ -375,7 +375,6 @@
 
   .menu-query input:focus {
     outline: none;
-    border-color: #6c5ce7;
     background: rgba(255, 255, 255, 0.08);
     box-shadow: 0 0 0 2px rgba(108, 92, 231, 0.2);
   }
