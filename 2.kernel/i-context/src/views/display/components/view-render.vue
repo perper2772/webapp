@@ -99,9 +99,11 @@
             const itme = Object.keys(manifest).find(k => k.includes(state.path))
             const url = `./${manifest[itme].file}`
             console.log('[urlurlurl] url:', url)
-            await import(/* @vite-ignore */ url)
-            const mod =  await import(/* @vite-ignore */ window.location.origin + window.location.pathname + manifest[itme].file)
+            const uuurl = window.location.origin + window.location.pathname + manifest[itme].file
+            console.log(`output->uuurl`,uuurl)
+            const mod =  await import(/* @vite-ignore */ uuurl)
             state.component = markRaw(mod.default)
+            console.log('state.component:', state.component)
             console.log('[DynamicModules] 生产环境加载组件:', itme)
           } catch (err) {
             console.error('[DynamicModules] 加载 manifest.json 失败:', err)
