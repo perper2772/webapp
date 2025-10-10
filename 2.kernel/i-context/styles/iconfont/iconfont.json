@@ -6,6 +6,97 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "45736847",
+      "name": "科室",
+      "font_class": "keshi1",
+      "unicode": "e82b",
+      "unicode_decimal": 59435
+    },
+    {
+      "icon_id": "45736846",
+      "name": "角色",
+      "font_class": "jiaose1",
+      "unicode": "e82c",
+      "unicode_decimal": 59436
+    },
+    {
+      "icon_id": "45736845",
+      "name": "组织",
+      "font_class": "zuzhi1",
+      "unicode": "e82d",
+      "unicode_decimal": 59437
+    },
+    {
+      "icon_id": "45736551",
+      "name": "计算器",
+      "font_class": "jisuanqi",
+      "unicode": "e824",
+      "unicode_decimal": 59428
+    },
+    {
+      "icon_id": "45736547",
+      "name": "组织",
+      "font_class": "zuzhi",
+      "unicode": "e825",
+      "unicode_decimal": 59429
+    },
+    {
+      "icon_id": "45736546",
+      "name": "科室",
+      "font_class": "keshi",
+      "unicode": "e826",
+      "unicode_decimal": 59430
+    },
+    {
+      "icon_id": "45736545",
+      "name": "应用设置",
+      "font_class": "yingyongshezhi",
+      "unicode": "e827",
+      "unicode_decimal": 59431
+    },
+    {
+      "icon_id": "45736544",
+      "name": "自定义服务",
+      "font_class": "zidingyifuwu",
+      "unicode": "e828",
+      "unicode_decimal": 59432
+    },
+    {
+      "icon_id": "45736543",
+      "name": "退出系统",
+      "font_class": "tuichuxitong",
+      "unicode": "e829",
+      "unicode_decimal": 59433
+    },
+    {
+      "icon_id": "45736542",
+      "name": "用户锁屏",
+      "font_class": "yonghusuoping",
+      "unicode": "e82a",
+      "unicode_decimal": 59434
+    },
+    {
+      "icon_id": "45736550",
+      "name": "修改密码",
+      "font_class": "xiugaimima",
+      "unicode": "e821",
+      "unicode_decimal": 59425
+    },
+    {
+      "icon_id": "45736549",
+      "name": "角色",
+      "font_class": "jiaose",
+      "unicode": "e822",
+      "unicode_decimal": 59426
+    },
+    {
+      "icon_id": "45736548",
+      "name": "切换角色",
+      "font_class": "qiehuanjiaose",
+      "unicode": "e823",
+      "unicode_decimal": 59427
+    },
+    {
       "icon_id": "43548822",
       "name": "A- 待办事项管理",
       "font_class": "a-A-daibanshixiangguanli",
