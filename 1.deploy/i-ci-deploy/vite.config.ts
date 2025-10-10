@@ -130,9 +130,6 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
           drop_console: false,
         },
       },
-      rollupOptions: {
-        input: './src/main.ts'
-      }
     },
     css: {
       preprocessorOptions: {
