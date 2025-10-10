@@ -37,7 +37,7 @@
   </vMain>
 </template>
 <script setup>
-  import { reactive, markRaw, watch } from 'vue'
+  import { reactive, markRaw, defineAsyncComponent } from 'vue'
   import { useViewStore } from '@e-hit/shared--stores'
   import ViewMask from './view-mask.vue'
   import { VIcon } from '@e-hit/shared--modules'
@@ -85,42 +85,50 @@
       state.data.appCode.indexOf('internal--') != '-1'
     ) {
       //判断是否已导入的vue组件
-      const modules = ViewStore.GET_MODULES()
       if (state.path) {
-       
-        //是否注册过的组件
-        if (modules[state.path]) {
 
-          try {
-            const res = await fetch(`./.vite/manifest.json`)
-            const manifest = await res.json()
+        console.log(`output->import.meta`, import.meta.env)
+        if (import.meta.env.DEV) {
+          const path = `${state.path.includes('kernel--')}` ? `../../../../../../2.${state.path}` : `${state.path}`
+          console.log(`statestatestatestate->path`,path)
 
-            console.log('mainfest', manifest)
-            const itme = Object.keys(manifest).find(k => k.includes(state.path))
-            const url = `./${manifest[itme].file}`
-            console.log('[urlurlurl] url:', url)
-            const uuurl = window.location.origin + window.location.pathname + manifest[itme].file
-            console.log(`output->uuurl`,uuurl)
-            const mod =  await import(/* @vite-ignore */ uuurl)
-            state.component = markRaw(mod.default)
-            console.log('state.component:', state.component)
-            console.log('[DynamicModules] 生产环境加载组件:', itme)
-          } catch (err) {
-            console.error('[DynamicModules] 加载 manifest.json 失败:', err)
-          }
-          // modules[state.path]().then((mod) => {
-          //   const components = mod.default
-          //   state.component = markRaw(components)
-          //   // defineAsyncComponent 方法会影响缓存
-          //   // defineAsyncComponent(
-          //   //   () =>
-          //   //     new Promise((resolve, reject) => {
-          //   //       resolve(mod.default)
-          //   //     })
-          //   // )
-          // })
+          state.component = markRaw(
+            defineAsyncComponent({
+              loader: () => import(/* @vite-ignore */ path),
+              errorComponent: () => `<h1>error</h1>`,
+            })
+          )
+          console.log(state.component, 'state.component.value')
         } else {
-          // ElMessage.warning(`请先配置子应用的 appCode`)
+          //是否注册过的组件
+
+            try {
+              const res = await fetch(`./.vite/manifest.json`)
+              const manifest = await res.json()
+
+              console.log('mainfest', manifest)
+              const itme = Object.keys(manifest).find(k => k.includes(state.path))
+              console.log('[urlurlurl] url:', url)
+              const uuurl = window.location.origin + window.location.pathname + manifest[itme].file
+              console.log(`output->uuurl`, uuurl)
+              const mod = await import(/* @vite-ignore */ uuurl)
+              state.component = markRaw(mod.default)
+              console.log('state.component:', state.component)
+              console.log('[DynamicModules] 生产环境加载组件:', itme)
+            } catch (err) {
+              console.error('[DynamicModules] 加载 manifest.json 失败:', err)
+            }
+            // modules[state.path]().then((mod) => {
+            //   const components = mod.default
+            //   state.component = markRaw(components)
+            //   // defineAsyncComponent 方法会影响缓存
+            //   // defineAsyncComponent(
+            //   //   () =>
+            //   //     new Promise((resolve, reject) => {
+            //   //       resolve(mod.default)
+            //   //     })
+            //   // )
+            // })
         }
       }
     } else {
