@@ -495,7 +495,7 @@ APP_GLOBAL.ENV.PRO = {
   'i-hos-path': 'http://192.168.110.90/dev/webapp/i-hos-path/',
   'i-hos-peis': 'http://192.168.110.90/dev/webapp/i-hos-peis/',
   'i-workflow': 'http://192.168.110.90/dev/webapp/i-his-workflow/',
-  'i-openform': 'http://192.168.110.90/dev/webapp/i-openform/'
+  'i-openform': 'http://192.168.110.91/dev/webapp/i-openform/'
 }
 //注册全局方法
 APP_GLOBAL.FUNC = {}
