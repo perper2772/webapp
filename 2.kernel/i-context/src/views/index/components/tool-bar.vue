@@ -128,7 +128,7 @@
     </v-window>
 
     <!--  修改密码窗口  -->
-    <VWindow v-if="state.isChangePassword" v-model="state.isChangePassword" title="修改密码">
+    <VWindow v-if="state.isChangePassword" v-model="state.isChangePassword" title="修改密码" :width="400">
       <ChangePassword @hideChangePassword="state.isChangePassword = false"></ChangePassword>
     </VWindow>
 
