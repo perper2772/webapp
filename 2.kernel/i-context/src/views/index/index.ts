@@ -73,7 +73,7 @@ export const initApp = () => {
       const router = createBaseRouter()
       registerHome(router)
       // 当 tab 没有标签时，跳转设置的首页
-      if (!ViewStore.GET_TAG_VIEWS().length) {
+      if (!ViewStore.GET_TAB_VIEWS().length) {
         if (home) generateRoute(home, {}, true, router)
       }
     }
