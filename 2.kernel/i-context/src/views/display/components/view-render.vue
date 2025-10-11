@@ -1,5 +1,8 @@
 <template>
-  <vMain :class="['v-main-view-render', computedLayout]" :style="{ height: state.data.showLabel == 'Y' ? 'calc(100% - 24px)' : '100%' }">
+  <vMain
+    :class="['v-main-view-render', computedLayout]"
+    :style="{ height: state.data.showLabel == 'Y' ? 'calc(100% - 24px)' : '100%' }"
+  >
     <template v-if="!state.path">
       <div class="empty-info"> 渲染面板 </div>
     </template>
@@ -8,43 +11,41 @@
         <v-icon :value="state.data.labelIcon" :size="'14px'" :style="{ 'margin-right': '4px' }" />
         <span>{{ state.data.label }}</span>
       </div>
-        <displayForm
-          v-if="state.data.modType === 'vform' || !/\.vue$/.test(state.path)"
-          v-model="state.form"
-          :formId="state.path"
-          :routeJump="routeJump"
-        />
-        <template
-          v-else-if="
-            state.data.appCode &&
-            (state.data.appCode.indexOf('kernel--') !== -1 || state.data.appCode.indexOf('internal--') != '-1')
-          "
-        >
-          <component v-if="state.component" :is="state.component"></component>
-          <iframe v-else style="border: none" width="100%" height="100%" v-bind:src="state.path"></iframe>
-        </template>
-        <template v-else>
-          <!-- 集成 micro-app -->
-          <microApp :data="modelValue" />
-        </template>
+      <displayForm
+        v-if="state.data.modType === 'vform' || !/\.vue$/.test(state.path)"
+        v-model="state.form"
+        :formId="state.path"
+        :routeJump="routeJump"
+      />
+      <template
+        v-else-if="
+          state.data.appCode &&
+          (state.data.appCode.indexOf('kernel--') !== -1 || state.data.appCode.indexOf('internal--') != '-1')
+        "
+      >
+        <component v-if="state.component" :is="state.component"></component>
+        <iframe v-else style="border: none" width="100%" height="100%" v-bind:src="state.path"></iframe>
+      </template>
+      <template v-else>
+        <!-- 集成 micro-app -->
+        <microApp :data="modelValue" />
+      </template>
 
-        <!-- 只读模式 -->
-        <template v-if="props.renderType == 'D'">
-          <view-mask :z-index="state.zIndex"></view-mask>
-        </template>
+      <!-- 只读模式 -->
+      <template v-if="props.renderType == 'D'">
+        <view-mask :z-index="state.zIndex"></view-mask>
+      </template>
     </template>
     <boxDialogue v-if="state.boxVisbile" v-model="state.boxVisbile" :item="state.boxItem" />
   </vMain>
 </template>
 <script setup>
   import { reactive, markRaw, defineAsyncComponent } from 'vue'
-  import { useViewStore } from '@e-hit/shared--stores'
   import ViewMask from './view-mask.vue'
   import { VIcon } from '@e-hit/shared--modules'
   import microApp from './microApp.vue'
   import { displayForm } from '@e-hit/shared--i-designer'
 
-  const ViewStore = useViewStore()
   import { computedLayout } from '../computedLayout.js'
   import boxDialogue from './boxDialogue.vue'
   import { routeJump } from '../../../router/index'
@@ -74,7 +75,7 @@
     boxItem: null,
   })
 
- async  function renderComponent () {
+  async function renderComponent() {
     state.path = state.data.modPath
     console.log(`打开应用`, state.data.appCode, state.path)
     state.form = {}
@@ -86,11 +87,14 @@
     ) {
       //判断是否已导入的vue组件
       if (state.path) {
-
-        console.log(`output->import.meta`, import.meta.env)
         if (import.meta.env.DEV) {
-          const path = `${state.path.includes('kernel--')}` ? `../../../../../../2.${state.path}` : `${state.path}`
-          console.log(`statestatestatestate->path`,path)
+          let path = state.path
+          // 根据类型加载文件
+          if (state.path.includes('kernel')) {
+            path = `../../../../../../2.${state.path}`
+          } else if (state.path.includes('internal')) {
+            path = `../../../../../../${state.path}`
+          }
 
           state.component = markRaw(
             defineAsyncComponent({
@@ -98,37 +102,17 @@
               errorComponent: () => `<h1>error</h1>`,
             })
           )
-          console.log(state.component, 'state.component.value')
         } else {
-          //是否注册过的组件
-
-            try {
-              const res = await fetch(`./.vite/manifest.json`)
-              const manifest = await res.json()
-
-              console.log('mainfest', manifest)
-              const itme = Object.keys(manifest).find(k => k.includes(state.path))
-              console.log('[urlurlurl] url:', url)
-              const uuurl = window.location.origin + window.location.pathname + manifest[itme].file
-              console.log(`output->uuurl`, uuurl)
-              const mod = await import(/* @vite-ignore */ uuurl)
-              state.component = markRaw(mod.default)
-              console.log('state.component:', state.component)
-              console.log('[DynamicModules] 生产环境加载组件:', itme)
-            } catch (err) {
-              console.error('[DynamicModules] 加载 manifest.json 失败:', err)
-            }
-            // modules[state.path]().then((mod) => {
-            //   const components = mod.default
-            //   state.component = markRaw(components)
-            //   // defineAsyncComponent 方法会影响缓存
-            //   // defineAsyncComponent(
-            //   //   () =>
-            //   //     new Promise((resolve, reject) => {
-            //   //       resolve(mod.default)
-            //   //     })
-            //   // )
-            // })
+          try {
+            const res = await fetch(`./.vite/manifest.json`)
+            const manifest = await res.json()
+            const itme = Object.keys(manifest).find((k) => k.includes(state.path))
+            const fileUrl = window.location.origin + window.location.pathname + manifest[itme].file
+            const mod = await import(/* @vite-ignore */ fileUrl)
+            state.component = markRaw(mod.default)
+          } catch (err) {
+            console.error('[DynamicModules] 加载 manifest.json 失败:', err)
+          }
         }
       }
     } else {
@@ -142,6 +126,7 @@
     width: 100%;
     height: 100%;
   }
+
   micro-app-body {
     width: 100%;
     height: 100%;
@@ -150,6 +135,7 @@
   .icon-move {
     border-color: var(--theme-color);
   }
+
   .label {
     height: 24px;
     font-size: 12px;
@@ -160,6 +146,6 @@
   }
 
   .v-main-view-render {
-    background: #F2F2F2;
+    background: #f2f2f2;
   }
 </style>
