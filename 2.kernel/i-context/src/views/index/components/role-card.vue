@@ -1,14 +1,14 @@
 <template>
   <v-main>
     <template #header>
-      <vunivForm>
-        <vunivFormItem label="关键字" width="50%" label-width="60px">
-          <el-input v-model="state.keyword" placeholder="关键字" @keyup.enter.prevent="onQuery" clearable />
-        </vunivFormItem>
-        <vunivFormItem label="" width="50%" label-width="0px">
+      <el-form inline>
+        <el-form-item label="关键字">
+          <el-input v-model="state.keyword" placeholder="关键字" @keyup.enter.prevent="onQuery" clearable style="width: 180px;" />
+        </el-form-item>
+        <el-form-item>
           <el-button type="primary" @click="onQuery">查询</el-button>
-        </vunivFormItem>
-      </vunivForm>
+        </el-form-item>
+      </el-form>
     </template>
     <template #default>
       <el-table :data="state.UA_Ary" border :height="268" highlight-current-row @current-change="CurrentChange">
@@ -185,4 +185,9 @@
   Initializer()
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+
+:deep(.el-form-item){
+    width: initial;
+}
+</style>
