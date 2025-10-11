@@ -96,6 +96,8 @@
             path = `../../../../../../${state.path}`
           }
 
+          console.log(`output->path`,path)
+
           state.component = markRaw(
             defineAsyncComponent({
               loader: () => import(/* @vite-ignore */ path),
@@ -106,6 +108,9 @@
           try {
             const res = await fetch(`./.vite/manifest.json`)
             const manifest = await res.json()
+
+            console.log(`manifest.manifest->`,manifest)
+            console.log(`state.path->`,state.path)
             const itme = Object.keys(manifest).find((k) => k.includes(state.path))
             const fileUrl = window.location.origin + window.location.pathname + manifest[itme].file
             const mod = await import(/* @vite-ignore */ fileUrl)
