@@ -73,15 +73,17 @@ APP_GLOBAL.LOGIN = ''
 //应用地址--开发
 APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
-  'basis--i-context': 'http://192.168.124.17:3080/',
-  'i-hos-base': 'http://192.168.124.17:3098/',
-  'i-emr': 'http://192.168.124.17:3099/'
+  'basis--i-context': 'http://10.8.0.50:3080/',
+  'i-hos-base': 'http://10.8.0.50:3098/',
+  'i-emr': 'http://10.8.0.50:3099/',
+  'i-openform': 'http://10.8.0.50:3097/#/'
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {
   'basis--i-context': 'http://localhost:4004',
   'i-hos-base': 'http://192.168.110.90/dev/webapp/i-hos-base/',
   'i-emr': 'http://192.168.110.90/dev/webapp/i-emr/',
+  'i-openform': 'http://192.168.110.90/dev/webapp/i-openform/'
 }
 //注册全局方法
 APP_GLOBAL.FUNC = {}
