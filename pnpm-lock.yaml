@@ -271,6 +271,8 @@ importers:
         specifier: ^1.8.19
         version: 1.8.27(typescript@5.9.2)
 
+  1.deploy/i-ai-deploy: {}
+
   1.deploy/i-ci-deploy: {}
 
   1.deploy/i-const-deploy: {}
