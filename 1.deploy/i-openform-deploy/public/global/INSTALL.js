@@ -83,7 +83,7 @@ APP_GLOBAL.ENV.PRO = {
   'basis--i-context': 'http://localhost:4004',
   'i-hos-base': 'http://192.168.110.90/dev/webapp/i-hos-base/',
   'i-emr': 'http://192.168.110.90/dev/webapp/i-emr/',
-  'i-openform': 'http://192.168.110.91/dev/webapp/i-openform/'
+  'i-openform': 'http://192.168.110.90/dev/webapp/i-openform/'
 }
 //注册全局方法
 APP_GLOBAL.FUNC = {}
