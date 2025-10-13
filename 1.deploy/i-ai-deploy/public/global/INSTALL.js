@@ -47,13 +47,13 @@ APP_GLOBAL.LOGIN = ''
 //应用地址--开发
 APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
-  'ai-web': 'http://192.168.110.84:3091/',
+  'i-ai-web': 'http://192.168.110.84:3091/',
   'demo--i-test': 'http://192.168.110.84:3081/',
   'i-hos-base': 'http://192.168.110.84:3098/'
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {
-  'ai-web': 'http://192.168.110.90/dev/webapp/ai-web/',
+  'i-ai-web': 'http://192.168.110.90/dev/webapp/i-ai-web/',
 }
 //注册全局方法
 APP_GLOBAL.FUNC = {}
