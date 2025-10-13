@@ -198,8 +198,9 @@ APP_GLOBAL.ENV.DEV = {
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {
   'i-epc': 'http://192.168.110.90/dev/webapp/i-epc/',
-  'i-emr': 'http://192.168.110.90/dev/webapp/i-emr/',
+  // 'i-emr': 'http://192.168.110.90/dev/webapp/i-emr/',
   'i-rec-web': 'http://192.168.110.90/dev/webapp/i-rec-web/',
+  'i-ai': 'http://192.168.110.90/dev/webapp/i-ai/',
 }
 //注册全局方法
 APP_GLOBAL.FUNC = {}
