@@ -27,7 +27,7 @@
     "build:i-const-deploy": "pnpm --dir ./1.deploy/i-const-deploy run build",
     "build:i-his-deploy": "pnpm --dir ./1.deploy/i-his-deploy run build",
     "build:i-mpm-deploy": "pnpm --dir ./1.deploy/i-mpm-deploy run build",
-    "build:i-ci-deploy": "pnpm --dir ./1.deploy/i-ci-deploy run build",
+    "build:i-ci-deploy": "pnpm --dir ./1.deploy/i-ci-deploy run build --mode pro",
     "build:i-epc-deploy": "pnpm --dir ./1.deploy/i-epc-deploy run build",
     "build:i-nhp-deploy": "pnpm --dir ./1.deploy/i-nhp-deploy run build",
     "build:i-portal-deploy": "pnpm --dir ./1.deploy/i-portal-deploy run build",
