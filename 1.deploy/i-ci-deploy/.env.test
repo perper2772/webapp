@@ -1,4 +1,0 @@
-
-
-
-VITE_APP_ENV = "TEST,PRE"
