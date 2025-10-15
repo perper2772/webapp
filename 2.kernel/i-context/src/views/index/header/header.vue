@@ -34,6 +34,8 @@
     height: var(--header-height);
     display: flex;
     align-content: center;
+    background: #0b1628;
+    color: #ffffff;
   }
 
   .headers-left {
@@ -77,7 +79,6 @@
     flex-direction: row;
     justify-content: flex-start;
     align-items: center;
-    border-bottom: 1px solid #eaeaea;
   }
 
   .headers-right-box {
@@ -109,7 +110,6 @@
       margin: 0;
       padding: 0 10px;
       line-height: 1.4em;
-      font-family: '思源黑体 CN Regular';
       color: #606266;
       span {
         &:nth-of-type(2) {

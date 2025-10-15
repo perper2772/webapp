@@ -1,9 +1,21 @@
 <template>
   <div class="v-menu">
     <div class="v-menu-item" v-for="item in state.data.filter((it) => it.menuState !== 'N')" :key="item.menuCode">
-      <div :class="['v-menu-title', { active: item.menuCode == state.activeId }]" @click="nodeClick($event, item)">
+      <div
+        :class="[
+          'v-menu-title',
+          { active: item.menuCode == state.activeId && !item.children },
+          { 'parent-menu-tile': item.children && item.children.length },
+        ]"
+        @click="nodeClick($event, item)"
+      >
         <div class="flex-row v-menu-title-text">
-          <v-icon :value="item.menuIcon" :size="state.fontSize" color="#fff" v-if="item.children && item.children.length" />
+          <v-icon
+            :value="item.menuIcon"
+            :size="state.fontSize"
+            color="var(--main-theme-color)"
+            v-if="item.children && item.children.length"
+          />
           <span v-else class="mark"></span>
           <span class="menu-text">{{ item.menuName }}</span>
         </div>
@@ -11,13 +23,12 @@
           <v-icon
             value="el#ArrowRight"
             :size="state.fontSize"
-            color="#fff"
+            color="var(--main-theme-color)"
             :class="{ 'negative-rotate': isOpen(item.menuCode), 'fc-theme': item.menuCode == state.activeId }"
-            :style="{ transition: 'transform 0.4s' }"
           />
         </span>
       </div>
-      <div v-if="item.children && item.children.length" v-show="isOpen(item.menuCode)" :style="{ 'padding-left': '12px' }">
+      <div v-if="item.children && item.children.length" v-show="isOpen(item.menuCode)" class="child-menu">
         <vertical-menu
           :data="item.children"
           :active-id="state.activeId"
@@ -135,14 +146,24 @@
     width: 100%;
     height: 100%;
     cursor: default;
-    margin-top: 2px;
   }
   .v-menu-item {
     display: flex;
     display: inline-flex;
     display: -webkit-flex; /* Safari */
     flex-direction: column;
-    margin: 3px 15px;
+    // margin: 3px 15px;
+  }
+
+  .child-menu {
+    padding: 5px 12px;
+    .v-menu-title {
+      border-top: 0;
+      padding: 8px 12px;
+      .menu-text {
+        color: #516381;
+      }
+    }
   }
 
   .v-menu-title {
@@ -151,26 +172,28 @@
     display: -webkit-flex; /* Safari */
     flex-direction: row;
     flex-wrap: wrap;
-    padding: 12px 10px;
+    padding: 16px 10px;
     justify-content: space-between;
     align-items: center;
-    border-radius: 8px;
-    color: rgba(255, 255, 255, 0.8);
+    border-radius: 4px;
+    color: var(--main-theme-color);
     font-weight: bold;
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     cursor: pointer;
+    border-top: solid 1px #e3e8f2;
     &:hover {
-      background: rgba(255, 255, 255, 0.05);
-      transform: translateX(5px);
+      background: var(--main-theme-color);
       .menu-text {
-        color: #fff !important;
+        color: #fff;
+      }
+      .mark {
+        background: #fff;
       }
     }
   }
-  .active {
-    background: linear-gradient(270deg, rgba(0, 100, 255, 0) 0%, var(--main-theme-color) 100%) !important;
+  .parent-menu-tile {
+    background: #f6f9fc !important;
     .menu-text {
-      color: #fff !important;
+      color: var(--main-theme-color) !important;
     }
   }
 
@@ -193,13 +216,12 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      color: rgba(255, 255, 255, 0.8);
+      color: var(--main-theme-color);
     }
     .mark {
       width: 5px;
       height: 5px;
-      background: rgba(255, 255, 255, 0.3);
+      background: #516381;
       border-radius: 50%;
     }
 
@@ -210,5 +232,15 @@
 
   .negative-rotate {
     transform: rotate(90deg);
+  }
+
+  .active {
+    background: var(--main-theme-color);
+    .menu-text {
+      color: #fff !important;
+    }
+    .mark {
+      background: #fff !important;
+    }
   }
 </style>

@@ -1,7 +1,7 @@
 <template>
   <div :class="['app-title', 'flex-row', { 'is-collapse': !isCollapse }]">
     <div class="app-logo flex-column" @click="targetIcon">
-      <el-image style="width: 32px" :src="state.logo.url" :fit="state.logo.fit" />
+      <el-image style="width: 30px" :src="state.logo.url" :fit="state.logo.fit" />
     </div>
     <div class="app-name flex-column">
       <div>{{ state.vname }}</div>
@@ -51,10 +51,9 @@
     flex-wrap: nowrap;
     overflow: hidden;
     box-sizing: border-box;
-    background: var(--main-background);
     padding: 0 10px;
     transition: 0.3s;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    // border-right: solid 1px #e3e8f2;
   }
 
   .app-name {
@@ -69,7 +68,6 @@
     align-items: flex-start;
     overflow: hidden;
     text-align: left;
-    font-family: cursive;
     margin-left: 10px;
 
     & > div:nth-child(1) {
@@ -84,22 +82,21 @@
     & > div:nth-child(2) {
       display: inline-block;
       font-size: 0.8rem;
-      margin-top: 5px;
+      margin-top: 2px;
       overflow: hidden;
       width: 100%;
       white-space: nowrap;
-      height: 12px;
-         white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
   }
   .toggle-btn {
     background: rgba(255, 255, 255, 0.1);
     border: none;
-    color: #fff;
-    width: 32px;
-    height: 32px;
+    color: #ffffff;
+    width: 28px;
+    height: 28px;
     border-radius: 6px;
     display: flex;
     align-items: center;

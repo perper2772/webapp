@@ -229,8 +229,8 @@
     margin-left: 5px;
   }
   .avatar {
-    width: 35px;
-    height: 35px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
     object-fit: cover;
   }
@@ -260,8 +260,6 @@
     p {
       margin: 0;
       padding: 0 10px;
-      line-height: 1.4em;
-
       span {
         &:nth-of-type(2) {
           display: block;

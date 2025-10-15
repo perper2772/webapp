@@ -250,9 +250,14 @@
 <style lang="scss" scoped>
   .v-menu-sidebar {
     height: 100%;
-    background: var(--main-background);
     transition: 0.3s;
     position: relative;
+    border-right: solid 1px #e3e8f2;
+    box-shadow:
+      rgba(0, 0, 0, 0.13) 0px 2.7px 9px,
+      rgba(0, 0, 0, 0.09) 0px 9.4px 24px,
+      rgba(0, 0, 0, 0.08) 0px 21.8px 3px;
+    background: #f6f9fc;
   }
 
   .v-menu-box {
@@ -267,7 +272,6 @@
     justify-content: center;
     align-items: center;
     padding: 10px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   }
 
   .menu-scrollbars {
@@ -284,19 +288,19 @@
     text-align: center;
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     .v-icon {
-      color: rgba(255, 255, 255, 0.8);
+      color: var(--main-theme-color);
     }
     & > span {
       display: block;
       padding: 4px 0;
-      color: rgba(255, 255, 255, 0.8);
+      color: var(--main-theme-color);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
       font-weight: bold;
     }
     &:hover {
-      background: rgba(255, 255, 255, 0.05);
+      background: var(--main-theme-color);
       cursor: pointer;
       & > span {
         color: #fff;
@@ -363,11 +367,11 @@
 
   .menu-query input {
     width: 100%;
-    padding: 8px 15px 8px 40px;
+    padding: 8px 15px 8px 20px;
     background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(29, 42, 62, 0.2);
     border-radius: 8px;
-    color: #f5f6fa;
+    color: var(--main-theme-color);
     font-size: 14px;
     transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     //border: 0.5px solid;
@@ -375,8 +379,8 @@
 
   .menu-query input:focus {
     outline: none;
-    background: rgba(255, 255, 255, 0.08);
-    box-shadow: 0 0 0 2px rgba(108, 92, 231, 0.2);
+    // background: rgba(255, 255, 255, 0.08);
+    // box-shadow: 0 0 0 2px rgba(29, 42, 62,0.2);
   }
 
   .arrow-left-box {
