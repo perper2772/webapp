@@ -244,8 +244,7 @@
         // }
       }
       .active {
-        border-top: 2px solid #1750ba;
-        color: #1750ba;
+        color: var(--main-theme-color);
         background: #ffffff;
       }
     }
