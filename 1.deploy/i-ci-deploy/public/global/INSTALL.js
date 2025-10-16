@@ -39,16 +39,7 @@ APP_GLOBAL.APP_LOGIN_ICON = {
     roleIcon: './image/icon/role.png',
 }
 
-APP_GLOBAL.ICONS = [
-    { type: 'el', label: 'Menu', value: 'Menu' },
-    { type: 'element', label: 'Link', value: 'Link' },
-    { type: 'el', label: 'Star', value: 'Star' },
-    { type: 'el', label: 'Setting', value: 'Setting' },
-    { type: 'el', label: 'Position', value: 'Position' },
-    { type: 'el', label: 'User', value: 'User' },
-    { type: 'el', label: 'Warning', value: 'Warning' },
-    { type: 'el', label: 'More', value: 'More' },
-]
+APP_GLOBAL.ICONS = []
 
 // 登录页面配置
 APP_GLOBAL.LOGIN = ''
@@ -56,9 +47,9 @@ APP_GLOBAL.LOGIN = ''
 //应用地址--开发
 APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
-    'ci-web': 'http://10.8.0.50:3066/',
-    'demo--i-test': 'http://10.8.0.50:3081/',
-    'i-hos-base': 'http://10.8.0.50:3098/'
+  'ci-web': 'http://192.168.124.4:3066/',
+  'demo--i-test': 'http://192.168.124.4:3081/',
+  'i-hos-base': 'http://192.168.124.4:3098/'
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {
