@@ -246,6 +246,7 @@
       .active {
         color: var(--main-theme-color);
         background: #ffffff;
+        font-weight: 500;
       }
     }
     .contextmenu {
