@@ -6,60 +6,46 @@
   "description": "",
   "glyphs": [
     {
-      "icon_id": "6194421",
-      "name": "通知公告",
-      "font_class": "tongzhigonggao",
-      "unicode": "e634",
-      "unicode_decimal": 58932
+      "icon_id": "45823436",
+      "name": "公共",
+      "font_class": "gonggao",
+      "unicode": "e838",
+      "unicode_decimal": 59448
     },
     {
-      "icon_id": "21936702",
+      "icon_id": "45823435",
       "name": "消息",
       "font_class": "xiaoxi",
-      "unicode": "e61b",
-      "unicode_decimal": 58907
+      "unicode": "e839",
+      "unicode_decimal": 59449
     },
     {
-      "icon_id": "31320728",
-      "name": "通知",
-      "font_class": "tongzhi",
-      "unicode": "e62e",
-      "unicode_decimal": 58926
+      "icon_id": "45823030",
+      "name": "组织",
+      "font_class": "zuzhiguanli",
+      "unicode": "e832",
+      "unicode_decimal": 59442
     },
     {
-      "icon_id": "3893492",
-      "name": "组织架构",
-      "font_class": "zuzhijiagou2",
-      "unicode": "e62b",
-      "unicode_decimal": 58923
+      "icon_id": "45823031",
+      "name": "应用",
+      "font_class": "yingyong",
+      "unicode": "e833",
+      "unicode_decimal": 59443
     },
     {
-      "icon_id": "15107957",
-      "name": "系统配置-物品管理",
-      "font_class": "xitongpeizhi-wupinguanli",
-      "unicode": "e82f",
-      "unicode_decimal": 59439
+      "icon_id": "45823029",
+      "name": "版本",
+      "font_class": "banben",
+      "unicode": "e834",
+      "unicode_decimal": 59444
     },
     {
-      "icon_id": "27328423",
-      "name": "系统配置",
-      "font_class": "xitongpeizhi1",
-      "unicode": "e830",
-      "unicode_decimal": 59440
-    },
-    {
-      "icon_id": "35514071",
-      "name": "应用管理",
-      "font_class": "yingyongguanli1",
-      "unicode": "e831",
-      "unicode_decimal": 59441
-    },
-    {
-      "icon_id": "45553305",
-      "name": "系统配置",
-      "font_class": "xitongpeizhi2",
-      "unicode": "e667",
-      "unicode_decimal": 58983
+      "icon_id": "45823028",
+      "name": "设置",
+      "font_class": "shezhi",
+      "unicode": "e835",
+      "unicode_decimal": 59445
     },
     {
       "icon_id": "45748477",

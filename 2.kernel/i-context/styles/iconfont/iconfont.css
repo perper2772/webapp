@@ -1,8 +1,8 @@
 @font-face {
   font-family: "iconfont"; /* Project id 4408741 */
-  src: url('iconfont.woff2?t=1760605697667') format('woff2'),
-       url('iconfont.woff?t=1760605697667') format('woff'),
-       url('iconfont.ttf?t=1760605697667') format('truetype');
+  src: url('iconfont.woff2?t=1760686959299') format('woff2'),
+       url('iconfont.woff?t=1760686959299') format('woff'),
+       url('iconfont.ttf?t=1760686959299') format('truetype');
 }
 
 .iconfont {
@@ -13,36 +13,28 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-.icon-tongzhigonggao:before {
-  content: "\e634";
+.icon-gonggao:before {
+  content: "\e838";
 }
 
 .icon-xiaoxi:before {
-  content: "\e61b";
+  content: "\e839";
 }
 
-.icon-tongzhi:before {
-  content: "\e62e";
+.icon-zuzhiguanli:before {
+  content: "\e832";
 }
 
-.icon-zuzhijiagou2:before {
-  content: "\e62b";
+.icon-yingyong:before {
+  content: "\e833";
 }
 
-.icon-xitongpeizhi-wupinguanli:before {
-  content: "\e82f";
+.icon-banben:before {
+  content: "\e834";
 }
 
-.icon-xitongpeizhi1:before {
-  content: "\e830";
-}
-
-.icon-yingyongguanli1:before {
-  content: "\e831";
-}
-
-.icon-xitongpeizhi2:before {
-  content: "\e667";
+.icon-shezhi:before {
+  content: "\e835";
 }
 
 .icon-quanpingbeifen:before {

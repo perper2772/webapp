@@ -2,7 +2,7 @@
   <div class="message-record">
     <!-- 系统消息徽章，点击弹出系统消息弹窗 -->
     <el-tooltip content="系统消息" :hide-after="0">
-      <v-icon value="svg#icon-tongzhi" size="18" @click="isSystemVisible = true" class="system"></v-icon>
+      <v-icon value="svg#icon-gonggao" size="18" @click="isSystemVisible = true" class="system"></v-icon>
     </el-tooltip>
     <!-- 业务消息徽章，点击弹出业务消息弹窗 -->
     <el-tooltip content="业务消息" :hide-after="0">
