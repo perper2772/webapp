@@ -6,6 +6,27 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "6194421",
+      "name": "通知公告",
+      "font_class": "tongzhigonggao",
+      "unicode": "e634",
+      "unicode_decimal": 58932
+    },
+    {
+      "icon_id": "21936702",
+      "name": "消息",
+      "font_class": "xiaoxi",
+      "unicode": "e61b",
+      "unicode_decimal": 58907
+    },
+    {
+      "icon_id": "31320728",
+      "name": "通知",
+      "font_class": "tongzhi",
+      "unicode": "e62e",
+      "unicode_decimal": 58926
+    },
+    {
       "icon_id": "3893492",
       "name": "组织架构",
       "font_class": "zuzhijiagou2",
