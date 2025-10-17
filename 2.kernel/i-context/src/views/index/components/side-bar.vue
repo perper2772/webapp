@@ -290,7 +290,7 @@
     flex-direction: column;
     padding: 6px;
     text-align: center;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid #e3e8f2;
     .v-icon {
       color: var(--main-theme-color);
     }
