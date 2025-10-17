@@ -18,7 +18,7 @@
             :class="['app-icon', item.menuCode === state.hoverApp ? 'app-icon-active' : '']"
             :key="index"
           >
-            <v-icon :value="item.menuIcon" :size="18" />
+            <v-icon :value="item.menuIcon" size="18px" />
             <span>{{ item.menuName }}</span>
           </div>
         </div>

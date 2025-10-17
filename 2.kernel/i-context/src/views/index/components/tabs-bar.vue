@@ -17,7 +17,12 @@
           <span class="flex-row tabs-view-item-label"> {{ tab.meta.title }} </span>
           <span class="tabs-view-item-action">
             <!-- v-if="tab.meta.canclose && state.Curtab && state.Curtab.path === tab.path" -->
-            <v-icon :value="'el#close'" v-if="tab.meta.canclose" @click.prevent.stop="closeSelectedtab(tab)" />
+            <v-icon
+              value="iconfont#icon-quanpingbeifen"
+              size="12px"
+              v-if="tab.meta.canclose"
+              @click.prevent.stop="closeSelectedtab(tab)"
+            />
           </span>
         </router-link>
       </template>
@@ -230,12 +235,14 @@
 
         .tabs-view-item-action {
           margin-left: 0.25rem;
-          width: 1.2rem;
-
+          min-width: 1.2rem;
           .v-icon {
-            font-size: 1.2rem;
             color: #c0c4cc;
             margin-left: 5px;
+            vertical-align: middle;
+            &:hover {
+              color: red;
+            }
           }
         }
 
