@@ -18,7 +18,7 @@
             :class="['app-icon', item.menuCode === state.hoverApp ? 'app-icon-active' : '']"
             :key="index"
           >
-            <v-icon :value="item.menuIcon" />
+            <v-icon :value="item.menuIcon" :size="18" />
             <span>{{ item.menuName }}</span>
           </div>
         </div>
@@ -263,6 +263,8 @@
   .v-menu-box {
     width: 100%;
     height: 100%;
+    display: flex;
+    flex-direction: column;
   }
 
   .menu-contrl {
@@ -276,6 +278,8 @@
 
   .menu-scrollbars {
     text-align: center;
+    flex: 1;
+    height: 0;
   }
 
   .app-icon {

@@ -1,22 +1,17 @@
 <template>
   <div class="v-menu">
-    <div class="v-menu-item" v-for="item in state.data.filter((it) => it.menuState !== 'N')" :key="item.menuCode">
+    <div
+      :class="['v-menu-item', { 'child-menu': !item.children && item.menuPid }, { 'parent-menu': item.children }]"
+      v-for="item in state.data.filter((it) => it.menuState !== 'N')"
+      :key="item.menuCode"
+    >
       <div
-        :class="[
-          'v-menu-title',
-          { active: item.menuCode == state.activeId && !item.children },
-          { 'parent-menu-tile': item.children && item.children.length },
-        ]"
+        :class="['v-menu-title', { active: item.menuCode == state.activeId && !item.children }]"
         @click="nodeClick($event, item)"
       >
         <div class="flex-row v-menu-title-text">
-          <v-icon
-            :value="item.menuIcon"
-            :size="state.fontSize"
-            color="var(--main-theme-color)"
-            v-if="item.children && item.children.length"
-          />
-          <span v-else class="mark"></span>
+          <span class="mark" v-if="!!item.menuPid && !item.children"></span>
+          <v-icon :value="item.menuIcon" :size="state.fontSize" color="var(--main-theme-color)" v-else />
           <span class="menu-text">{{ item.menuName }}</span>
         </div>
         <span v-if="item.children && item.children.length" :style="{ width: state.fontSize }">
@@ -28,19 +23,20 @@
           />
         </span>
       </div>
-      <div v-if="item.children && item.children.length" v-show="isOpen(item.menuCode)" class="child-menu">
-        <vertical-menu
-          :data="item.children"
-          :active-id="state.activeId"
-          :text-color="state.textColor"
-          :active-color="state.activeColor"
-          :iconColor="iconColor"
-          :font-size="state.fontSize"
-          :expand="state.expand"
-          @node-click="emit('node-click', $event)"
-        >
-        </vertical-menu>
-      </div>
+      <vertical-menu
+        style="padding-left: 16px"
+        :data="item.children"
+        :active-id="state.activeId"
+        :text-color="state.textColor"
+        :active-color="state.activeColor"
+        :iconColor="iconColor"
+        :font-size="state.fontSize"
+        :expand="state.expand"
+        @node-click="emit('node-click', $event)"
+        v-if="item.children && item.children.length"
+        v-show="isOpen(item.menuCode)"
+      >
+      </vertical-menu>
     </div>
   </div>
 </template>
@@ -152,14 +148,21 @@
     display: inline-flex;
     display: -webkit-flex; /* Safari */
     flex-direction: column;
+    border-top: solid 1px #e3e8f2;
+    padding: 5px 0 5px 10px;
     // margin: 3px 15px;
   }
 
   .child-menu {
-    padding: 5px 12px;
+    border: none;
+    padding: 1px 10px;
+    ~ .parent-menu {
+      border: none;
+      padding: 2px 0 2px 5px;
+    }
+
     .v-menu-title {
-      border-top: 0;
-      padding: 8px 12px;
+      padding: 8px 10px;
       .menu-text {
         color: #516381;
       }
@@ -172,14 +175,14 @@
     display: -webkit-flex; /* Safari */
     flex-direction: row;
     flex-wrap: wrap;
-    padding: 16px 10px;
     justify-content: space-between;
     align-items: center;
     border-radius: 4px;
+    padding: 10px;
     color: var(--main-theme-color);
     font-weight: bold;
     cursor: pointer;
-    border-top: solid 1px #e3e8f2;
+
     &:hover {
       background: var(--main-theme-color);
       .menu-text {
@@ -188,12 +191,6 @@
       .mark {
         background: #fff;
       }
-    }
-  }
-  .parent-menu-tile {
-    background: #f6f9fc !important;
-    .menu-text {
-      color: var(--main-theme-color) !important;
     }
   }
 
@@ -205,7 +202,6 @@
     flex-wrap: nowrap;
     justify-content: flex-start;
     align-items: center;
-    margin-left: var(--small-padding);
     position: relative;
     flex: 1;
     overflow: hidden;
@@ -241,6 +237,14 @@
     }
     .mark {
       background: #fff !important;
+    }
+  }
+  .parent-menu {
+    > .v-menu-title {
+      background: #f6f9fc !important;
+      .menu-text {
+        color: var(--main-theme-color) !important;
+      }
     }
   }
 </style>
