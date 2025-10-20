@@ -194,7 +194,7 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    background: #0b1628;
+    background: var(--main-theme-color);
     height: 100%;
     margin-left: 0 !important;
 
@@ -213,7 +213,7 @@
         align-items: center;
         height: 100%;
         color: var(--main-theme-color);
-        background: #0b1628;
+        background: var(--main-theme-color);
         color: rgba(255, 255, 255, 0.7);
         padding: 0 15px;
         border-right: 1px solid rgba(255, 255, 255, 0.2);

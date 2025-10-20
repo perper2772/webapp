@@ -11,14 +11,14 @@
       >
         <div class="flex-row v-menu-title-text">
           <span class="mark" v-if="!!item.menuPid && !item.children"></span>
-          <v-icon :value="item.menuIcon" :size="state.fontSize" color="var(--main-theme-color)" v-else />
+          <v-icon :value="item.menuIcon" :size="state.fontSize" v-else />
           <span class="menu-text">{{ item.menuName }}</span>
         </div>
         <span v-if="item.children && item.children.length" :style="{ width: state.fontSize }">
           <v-icon
             value="el#ArrowRight"
             :size="state.fontSize"
-            color="var(--main-theme-color)"
+            color="#111c2c"
             :class="{ 'negative-rotate': isOpen(item.menuCode), 'fc-theme': item.menuCode == state.activeId }"
           />
         </span>
@@ -212,7 +212,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      color: var(--main-theme-color);
+      color: #111c2c;
     }
     .mark {
       width: 5px;
@@ -243,7 +243,7 @@
     > .v-menu-title {
       background: #ffffff !important;
       .menu-text {
-        color: var(--main-theme-color) !important;
+        color: #111c2c !important;
       }
     }
   }

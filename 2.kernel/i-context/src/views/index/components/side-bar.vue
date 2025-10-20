@@ -252,7 +252,7 @@
     height: 100%;
     transition: 0.3s;
     position: relative;
-    box-shadow:  0px 0px 12px rgba(0, 0, 0, 0.12);
+    box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.12);
     background: #fff;
   }
 
@@ -293,7 +293,7 @@
     & > span {
       display: block;
       padding: 4px 0;
-      color: var(--main-theme-color);
+      color: #111c2c;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;

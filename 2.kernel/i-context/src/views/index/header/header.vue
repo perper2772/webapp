@@ -34,7 +34,7 @@
     height: var(--header-height);
     display: flex;
     align-content: center;
-    background: #0b1628;
+    background: var(--main-theme-color);
     color: #ffffff;
   }
 
