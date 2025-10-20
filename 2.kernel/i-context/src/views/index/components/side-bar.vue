@@ -309,6 +309,9 @@
         color: #fff;
       }
     }
+    &:first-child{
+        border-top: solid 1px #e3e8f2;
+    }
   }
 
   :deep(.app-icon .v-icon) {
