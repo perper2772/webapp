@@ -167,6 +167,7 @@
     flex-direction: row;
     justify-content: flex-start;
     align-content: flex-start;
+    background: #f2f2f2;
   }
 
   .main-aside {
@@ -187,7 +188,10 @@
     flex: 1;
     width: 0;
     padding: 0 !important;
-    height: 100%;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 8px;
+    box-shadow:0px 0px 12px rgba(0, 0, 0, .12)
   }
 
   .main-container-views {

@@ -1,5 +1,5 @@
 <template>
-  <vMain
+  <div
     :class="['v-main-view-render', computedLayout]"
     :style="{ height: state.data.showLabel == 'Y' ? 'calc(100% - 24px)' : '100%' }"
   >
@@ -37,7 +37,7 @@
       </template>
     </template>
     <boxDialogue v-if="state.boxVisbile" v-model="state.boxVisbile" :item="state.boxItem" />
-  </vMain>
+  </div>
 </template>
 <script setup>
   import { reactive, markRaw, defineAsyncComponent } from 'vue'
@@ -145,6 +145,6 @@
   }
 
   .v-main-view-render {
-    background: #f2f2f2;
+    background: #ffffff;
   }
 </style>

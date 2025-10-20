@@ -252,12 +252,8 @@
     height: 100%;
     transition: 0.3s;
     position: relative;
-    border-right: solid 1px #e3e8f2;
-    box-shadow:
-      rgba(0, 0, 0, 0.13) 0px 2.7px 9px,
-      rgba(0, 0, 0, 0.09) 0px 9.4px 24px,
-      rgba(0, 0, 0, 0.08) 0px 21.8px 3px;
-    background: #f6f9fc;
+    box-shadow:  0px 0px 12px rgba(0, 0, 0, 0.12);
+    background: #fff;
   }
 
   .v-menu-box {

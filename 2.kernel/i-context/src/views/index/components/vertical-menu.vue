@@ -186,10 +186,10 @@
     &:hover {
       background: var(--main-theme-color);
       .menu-text {
-        color: #fff;
+        color: #ffffff;
       }
       .mark {
-        background: #fff;
+        background: #ffffff;
       }
     }
   }
@@ -233,15 +233,15 @@
   .active {
     background: var(--main-theme-color);
     .menu-text {
-      color: #fff !important;
+      color: #ffffff !important;
     }
     .mark {
-      background: #fff !important;
+      background: #ffffff !important;
     }
   }
   .parent-menu {
     > .v-menu-title {
-      background: #f6f9fc !important;
+      background: #ffffff !important;
       .menu-text {
         color: var(--main-theme-color) !important;
       }
