@@ -404,10 +404,15 @@
 
   .float-menu {
     position: absolute;
-    background: var(--main-background);
+    background: #ffffff;
     left: var(--side-collapse-width);
     z-index: 99;
     width: calc(var(--lay-default) - 30px);
-    border-left: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 3px 0px 12px rgba(0, 0, 0, 0.12);
+    border-left: 1px solid #e3e8f2;
+    border-radius: 4px;
+    :deep(.v-menu-item) {
+      border: none;
+    }
   }
 </style>
