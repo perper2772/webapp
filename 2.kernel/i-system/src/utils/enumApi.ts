@@ -8,5 +8,6 @@ export const ApplicationType = {
   QMJK: { label: '全民健康', value: 'QMJK' },
   CFLZ: { label: '处方流转', value: 'CFLZ' },
   JCJYHRPT: { label: '检查检验互认平台', value: 'JCJYHRPT' },
+  OPENPLATFORM: { label: '开放平台', value: 'OPENPLATFORM' },
   GGZD: { label: '公共字典', value: 'GGZD' },
 }

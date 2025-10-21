@@ -660,7 +660,7 @@
   function filterDeptListMethod(val) {
     if (val) {
       //过滤检索  拼音、汉字
-      state.Dept_Ary = state.defaultDeptList.filter((item) => item.deptPinyin.includes(val) || item.deptName.includes(val))
+      state.Dept_Ary = state.defaultDeptList.filter((item) => item?.deptPinyin?.includes(val) || item?.deptName?.includes(val))
     } else {
       //val为空时，还原数组
       state.Dept_Ary = state.defaultDeptList
@@ -669,7 +669,7 @@
   function filterMethod(val) {
     if (val) {
       //过滤检索  拼音、汉字
-      state.DepFilterAry = state.DepAry.filter((item) => item.deptPinyin.includes(val) || item.deptName.includes(val))
+      state.DepFilterAry = state.DepAry.filter((item) => item?.deptPinyin?.includes(val) || item?.deptName?.includes(val))
     } else {
       //val为空时，还原数组
       state.DepFilterAry = state.DepAry

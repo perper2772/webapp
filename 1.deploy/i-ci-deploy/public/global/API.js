@@ -320,7 +320,8 @@ APP_GLOBAL.API = {
     dynamicMetadataRemoveForms: APP_GLOBAL.CONFIG.BASE_URL + '/swiftdp/dynamicMetadata/removeForms', // 删除表单
     dynamicMetadataSaveOrUpdateForms: APP_GLOBAL.CONFIG.BASE_URL + '/swiftdp/dynamicMetadata/saveOrUpdateForms', // 保存或修改表单
     dynamicMetadataSaveComponentsBatch: APP_GLOBAL.CONFIG.BASE_URL + '/swiftdp/dynamicMetadata/saveComponentsBatch', // 批量保存组件
-    dynamicMetadataGetDynamicComponentsMetadataPage:
-      APP_GLOBAL.CONFIG.BASE_URL + '/swiftdp/dynamicMetadata/getDynamicComponentsMetadataPage', // 批量保存组件
+    dynamicMetadataGetDynamicComponentsMetadataPage: APP_GLOBAL.CONFIG.BASE_URL + '/swiftdp/dynamicMetadata/getDynamicComponentsMetadataPage', // 批量保存组件
+    exportDynamicFormsMetadata: APP_GLOBAL.CONFIG.BASE_URL + '/swiftdp/dynamicMetadata/exportDynamicFormsMetadata', // 动态标签配置导出
+    importDynamicFormsMetadata: APP_GLOBAL.CONFIG.BASE_URL + '/swiftdp/dynamicMetadata/importDynamicFormsMetadata', // 动态标签配置导出
   },
 }

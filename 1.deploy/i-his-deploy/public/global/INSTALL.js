@@ -477,6 +477,7 @@ APP_GLOBAL.ENV.DEV = {
   'i-hos-report': 'http://localhost:3075/', // 报表
   'i-hos-path': 'http://localhost:3076/', // 临床路径
   'i-hos-peis': 'http://localhost:3077/', // 体检
+  'i-openform': 'http://localhost:3100/', // 开放平台
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {
@@ -494,6 +495,7 @@ APP_GLOBAL.ENV.PRO = {
   'i-hos-path': 'http://192.168.110.90/dev/webapp/i-hos-path/',
   'i-hos-peis': 'http://192.168.110.90/dev/webapp/i-hos-peis/',
   'i-workflow': 'http://192.168.110.90/dev/webapp/i-his-workflow/',
+  'i-openform': 'http://192.168.110.90/dev/webapp/i-openform/'
 }
 //注册全局方法
 APP_GLOBAL.FUNC = {}
