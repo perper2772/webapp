@@ -1,53 +1,50 @@
 <template>
   <div class="app-setting">
     <el-drawer v-model="drawer_change_theme" direction="rtl" :size="350" title="应用设置">
-       <div class="settings-group">
-          <div class="group-title"> 布局方案 </div>
-          <div class="group-content">
-            <div class="segment-control">
-              <button
-                :class="['segment-btn ', { active: state.layout.menuVertical }]"
-                @click="state.layout.menuVertical = !state.layout.menuVertical"
-                >左侧</button
-              >
-              <button
-                :class="['segment-btn ', { active: !state.layout.menuVertical }]"
-                @click="state.layout.menuVertical = !state.layout.menuVertical"
-                >顶部</button
-              >
-            </div>
-            <div class="switch-container">
-              <div class="label">菜单展开</div>
-              <el-switch
-                v-model="state.layout.asideShow"
-                size="default"
-                active-text="是"
-                inactive-text="否"
-                inline-prompt
-                style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949"
-              />
-            </div>
+      <div class="settings-group">
+        <div class="group-title"> 布局方案 </div>
+        <div class="group-content">
+          <div class="segment-control">
+            <button
+              :class="['segment-btn ', { active: state.layout.menuVertical }]"
+              @click="state.layout.menuVertical = !state.layout.menuVertical"
+              >左侧</button
+            >
+            <button
+              :class="['segment-btn ', { active: !state.layout.menuVertical }]"
+              @click="state.layout.menuVertical = !state.layout.menuVertical"
+              >顶部</button
+            >
+          </div>
+          <div class="switch-container">
+            <div class="label">菜单展开</div>
+            <el-switch
+              v-model="state.layout.asideShow"
+              size="default"
+              active-text="是"
+              inactive-text="否"
+              inline-prompt
+              style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949"
+            />
           </div>
         </div>
-        <div class="settings-group">
-          <div class="group-title"> 字体大小 </div>
-          <div class="group-content">
-            <div class="segment-control">
-              <button
-                :class="['segment-btn ', { active: state.theme.fontSize == '12px' }]"
-                @click="state.theme.fontSize = '12px'"
-              >
-                小
-              </button>
-              <button :class="['segment-btn ', { active: state.theme.fontSize == '14px' }]" @click="state.theme.fontSize = '14px'"
-                >中</button
-              >
-              <button :class="['segment-btn ', { active: state.theme.fontSize == '16px' }]" @click="state.theme.fontSize = '16px'"
-                >大</button
-              >
-            </div>
+      </div>
+      <div class="settings-group">
+        <div class="group-title"> 字体大小 </div>
+        <div class="group-content">
+          <div class="segment-control">
+            <button :class="['segment-btn ', { active: state.theme.fontSize == '12px' }]" @click="state.theme.fontSize = '12px'">
+              小
+            </button>
+            <button :class="['segment-btn ', { active: state.theme.fontSize == '14px' }]" @click="state.theme.fontSize = '14px'"
+              >中</button
+            >
+            <button :class="['segment-btn ', { active: state.theme.fontSize == '16px' }]" @click="state.theme.fontSize = '16px'"
+              >大</button
+            >
           </div>
         </div>
+      </div>
       <!-- <div class="item-title">
           <span>主题方案</span>
         </div>
@@ -223,6 +220,4 @@
     margin-top: 50px;
     text-align: center;
   }
-
-
 </style>
