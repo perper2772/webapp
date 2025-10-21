@@ -36,12 +36,12 @@
             <button :class="['segment-btn ', { active: state.theme.fontSize == '12px' }]" @click="state.theme.fontSize = '12px'">
               小
             </button>
-            <button :class="['segment-btn ', { active: state.theme.fontSize == '14px' }]" @click="state.theme.fontSize = '14px'"
-              >中</button
-            >
-            <button :class="['segment-btn ', { active: state.theme.fontSize == '16px' }]" @click="state.theme.fontSize = '16px'"
-              >大</button
-            >
+            <button :class="['segment-btn ', { active: state.theme.fontSize == '14px' }]" @click="state.theme.fontSize = '14px'">
+              中
+            </button>
+            <button :class="['segment-btn ', { active: state.theme.fontSize == '16px' }]" @click="state.theme.fontSize = '16px'">
+              大
+            </button>
           </div>
         </div>
       </div>
