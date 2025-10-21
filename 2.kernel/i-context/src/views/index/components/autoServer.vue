@@ -1,11 +1,11 @@
 <template>
   <div class="auto-server">
     <el-drawer title="子应用连接自定义服务配置" v-model="dialogVisible" direction="rtl" :size="350">
-     <el-form :model="autoServerList" @submit.prevent>
-          <el-form-item v-for="(value, key) in proServerList" :label="key" :key="key">
-            <el-input v-model.trim="autoServerList[key]" placeholder="指定服务地址"></el-input>
-          </el-form-item>
-        </el-form>
+      <el-form :model="autoServerList" @submit.prevent>
+        <el-form-item v-for="(value, key) in proServerList" :label="key" :key="key">
+          <el-input v-model.trim="autoServerList[key]" placeholder="指定服务地址"></el-input>
+        </el-form-item>
+      </el-form>
       <template #footer>
         <el-button type="primary" :loading="state.loading" @click="setCUstomServer">保存</el-button>
         <el-button :loading="state.loading" @click="dialogVisible = false">取消</el-button>
