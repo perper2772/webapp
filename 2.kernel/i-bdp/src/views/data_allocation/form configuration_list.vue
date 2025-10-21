@@ -10,11 +10,12 @@
           <el-button type="primary" :loading="state.viewQueryLoading" @click="handleFilter">查询</el-button>
           <el-button @click="reset">重置</el-button>
           <el-button type="primary" @click="onAdd">新增</el-button>
+          <!-- 导入 -->
+          <el-button type="primary" @click="importExcel" :loading="state.importExcelLoading">导入</el-button>
           <!-- 导出 -->
           <el-button type="primary" @click="exportExcel" v-if="state.D_Ary_Select.length > 0"
             :loading="state.exportExcelLoading">导出</el-button>
-          <!-- 导入 -->
-          <el-button type="primary" @click="importExcel" :loading="state.importExcelLoading">导入</el-button>
+
           <input ref="fileInput" type="file" accept=".json" @change="handleFileSelect" style="display: none;">
 
         </el-form-item>
