@@ -1,17 +1,18 @@
 <template>
-  <el-drawer title="子应用连接自定义服务配置" v-model="dialogVisible" direction="rtl" size="400px" :show-close="false">
-    <el-form :model="autoServerList" label-width="100px" onsubmit="return false;">
-      <el-form-item v-for="(value, key) in proServerList" :label="key">
-        <el-input v-model.trim="autoServerList[key]" placeholder="指定服务地址"></el-input>
-      </el-form-item>
-    </el-form>
-
-    <div style="text-align: center; margin-top: 60px">
-      <el-button type="primary" :loading="state.loading" @click="setCUstomServer">保存</el-button>
-      <el-button :loading="state.loading" @click="dialogVisible = false">取消</el-button>
-      <el-button :loading="state.loading" @click="reset">恢复所有服务</el-button>
-    </div>
-  </el-drawer>
+  <div class="auto-server">
+    <el-drawer title="子应用连接自定义服务配置" v-model="dialogVisible" direction="rtl" :size="350">
+     <el-form :model="autoServerList" @submit.prevent>
+          <el-form-item v-for="(value, key) in proServerList" :label="key" :key="key">
+            <el-input v-model.trim="autoServerList[key]" placeholder="指定服务地址"></el-input>
+          </el-form-item>
+        </el-form>
+      <template #footer>
+        <el-button type="primary" :loading="state.loading" @click="setCUstomServer">保存</el-button>
+        <el-button :loading="state.loading" @click="dialogVisible = false">取消</el-button>
+        <el-button :loading="state.loading" @click="reset">恢复所有服务</el-button>
+      </template>
+    </el-drawer>
+  </div>
 </template>
 
 <script setup>

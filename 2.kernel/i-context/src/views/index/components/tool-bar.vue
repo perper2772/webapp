@@ -113,9 +113,7 @@
     </div>
 
     <!-- 应用设置窗口 -->
-    <el-drawer :with-header="false" v-model="state.drawer_change_theme" direction="rtl" size="400px">
-      <AppSetting :height="state.vh" v-if="state.drawer_change_theme"></AppSetting>
-    </el-drawer>
+    <AppSetting v-model="state.drawer_change_theme" />
 
     <!-- 自定义服务设置 -->
     <AutoServer v-model="state.drawer_server" />
@@ -382,5 +380,18 @@
   .iconfont {
     color: #0064ff;
     font-size: 14px;
+  }
+  :deep {
+    .el-drawer__header {
+      margin-bottom: 0;
+      border-bottom: 1px solid #e4e7ed;
+      padding: 15px 20px;
+    }
+    .el-drawer__footer {
+      border-top: 1px solid #e4e7ed;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: center;
+    }
   }
 </style>
