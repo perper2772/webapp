@@ -35,7 +35,6 @@
     display: flex;
     align-content: center;
     background: var(--main-theme-color);
-    color: #ffffff;
   }
 
   .headers-left {

@@ -254,7 +254,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-
+    color: #ffffff;
     p {
       margin: 0;
       padding: 0 10px;
