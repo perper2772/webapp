@@ -3,59 +3,51 @@
  * @Description: 右侧消息详情
 -->
 <template>
-  <div class="left-container" v-if="props.selectedItem">
+  <div class="detail-container">
     <div class="msg-title">
-      <div class="title"
-        >消息标题：<span>{{ props.selectedItem.title }}</span></div
-      >
+      <div class="title">
+        消息标题：<span>{{ detailData.title }}</span>
+      </div>
       <div class="content">
-        <span
-          >发件人: <span>{{ props.selectedItem.sendByDeptName }}</span> <span>{{ props.selectedItem.sendByName }}</span></span
-        >
-        <span class="time">时间: {{ props.selectedItem.sendTime }}</span>
+        <span>
+          发件人: <span>{{ detailData.sendByDeptName }}</span>
+          <span>{{ detailData.sendByName }}</span>
+        </span>
+        <span class="time">时间: {{ detailData.sendTime }}</span>
       </div>
     </div>
-    <div class="msg-content"> {{ props.selectedItem.content }} </div>
+    <div class="msg-content"> {{ detailData.content }} </div>
   </div>
 </template>
 <script setup lang="ts">
   import { reactive, computed, Ref, ref, watch } from 'vue'
   const props: any = defineProps({
-    selectedItem: null,
+    detailData: {},
   })
-  const patientInfo: any = ref(null)
-  watch(
-    () => props.selectedItem,
-    (newVal) => {
-      if (newVal) {
-        console.log('接收到新数据:', newVal)
-        // 执行初始化逻辑
-      }
-    },
-    { deep: true, immediate: true }
-  )
 </script>
 <style scoped lang="scss">
-  .left-container {
+  .detail-container {
     display: flex;
     flex-direction: column;
     flex: 1;
     height: 100%;
+    border: solid 1px #ebeef5;
     .msg-title {
-      border-bottom: 1px solid #ddd;
+      border-bottom: 1px solid #ebeef5;
       height: 59px;
       padding: 0 10px;
+      font-size: 14px;
       .title {
         line-height: 30px;
         padding-top: 5px;
         span {
-          font-size: 16px;
           font-weight: bold;
         }
       }
       .content {
         color: gray;
         line-height: 24px;
+        font-size: 13px;
         .time {
           margin-left: 20px;
         }
@@ -68,6 +60,7 @@
       word-wrap: break-word;
       word-break: break-all;
       padding: 10px;
+      font-size: 14px;
     }
   }
 </style>
