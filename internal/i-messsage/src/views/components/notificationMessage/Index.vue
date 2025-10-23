@@ -9,7 +9,7 @@
             clearable
             placeholder="请选择通知类型"
             @change="onQuery"
-            style="width: 130px"
+            style="width: 120px"
           >
             <el-option v-for="item in notificationType" :key="item.code" :label="item.name" :value="item.code" />
           </el-select>
@@ -43,21 +43,20 @@
         <div class="table-box">
           <el-table
             :data="tableData"
-            class="tabel"
+            class="table"
             stripe
             border
             highlight-current-row
             v-loading="tableLoading"
             @row-click="rowClick"
           >
-            <el-table-column label="序号" type="index" align="center" width="55" />
             <el-table-column label="通知类型" prop="type">
               <template v-slot="scope">
                 {{ getValueByCode(notificationType, scope.row.type, 'name') }}
               </template>
             </el-table-column>
             <el-table-column label="内容" prop="content" show-overflow-tooltip />
-            <el-table-column label="发送时间" prop="sendTime" width="150" />
+            <el-table-column label="发送时间" prop="sendTime" />
           </el-table>
           <el-pagination
             class="pageFooter"
@@ -187,7 +186,7 @@
         display: flex;
         flex-direction: column;
         width: 500px;
-        .tabel {
+        .table {
           flex: 1;
         }
         .pageFooter {
