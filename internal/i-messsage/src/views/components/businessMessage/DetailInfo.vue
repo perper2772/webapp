@@ -33,9 +33,25 @@
   import { updateBatchReadStatus } from '../../../api/inManage'
   import { routeJump } from '@e-hit/kernel--i-context'
   import { ElMessage } from 'element-plus'
-  const props: any = defineProps({
-    detailData: {},
-  })
+
+  interface DetailData {
+    id: string | number
+    messageTitle?: string
+    sendDeptName?: string
+    sendUserName?: string
+    createTime?: string
+    messageContent?: string
+    readStatus?: boolean
+    linkAddress?: string
+    patientName?: string
+  }
+
+  /**
+   * 组件 props 类型标注
+   */
+  const props = defineProps<{
+    detailData: DetailData
+  }>()
 
   // 提取地址和跳转参数
   function parseString(input: any) {

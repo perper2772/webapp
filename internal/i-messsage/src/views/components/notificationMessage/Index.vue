@@ -87,23 +87,30 @@
   import { usePagin } from '@e-hit/shared--hooks'
   import DetailInfo from './DetailInfo.vue'
 
-  const props: any = defineProps({
-    modelValue: {
-      type: Boolean,
-      default: false,
-    },
-  })
+  /**
+   * 组件 props 类型标注
+   */
+  const props = defineProps<{
+    modelValue: boolean
+  }>()
+
   const emits = defineEmits(['update:modelValue'])
 
-  const formDataRef = ref<FormInstance>() //查询表单实例
+  //查询表单实例
+  const formDataRef = ref<FormInstance>()
 
+  //表格加载状态
   const tableLoading = ref<boolean>(false)
 
+  //表格数据
   const tableData = ref<any[]>([])
 
+  //通知类型选项
   const notificationType = ref<any[]>([])
 
+  //当前选中行
   const currentRow = ref<any>({})
+
   const formData: any = reactive({
     type: '',
     status: 1,
@@ -115,14 +122,17 @@
   //获取分页参数
   const { pageNum, pageSize, total, layout, pageSizes, handleSizeChange, handleCurrentChange }: any = usePagin(getData)
 
-  //计算属性
+  //弹窗显示控制
   const dialogVisible = computed({
-    get: (): void => props.modelValue,
-    set: (val): void => {
+    get: () => props.modelValue,
+    set: (val) => {
       emits('update:modelValue', val)
     },
   })
 
+  /**
+   * 获取通知消息列表数据
+   */
   function getData() {
     tableLoading.value = true
     findSystemNotificationPage({
@@ -143,20 +153,33 @@
       })
   }
 
-  const onQuery = () => {
+  /**
+   * 查询
+   */
+  const onQuery = (): void => {
     pageNum.value = 1
     getData()
   }
 
+  /**
+   * 重置查询表单
+   */
+  const onRest = (): void => {
+    formDataRef.value?.resetFields()
+    onQuery()
+  }
+
+  /**
+   * 表格行点击事件，设置当前选中行
+   * @param row 当前行数据
+   */
   const rowClick = (row: any) => {
     currentRow.value = row
   }
 
-  const onRest = () => {
-    formDataRef.value!.resetFields()
-    onQuery()
-  }
-
+  /**
+   * 获取通知类型选项
+   */
   const getNotificationType = () => {
     dictQueryDictionaryList({ parentCode: GlobalDictCode.SYSTEM_NOTIIC_TYPE }).then((res: any) => {
       let data = res.data
@@ -164,6 +187,7 @@
     })
   }
 
+  /** 页面初始化 */
   onMounted((): void => {
     //初始化请求
     onQuery()

@@ -20,10 +20,20 @@
   </div>
 </template>
 <script setup lang="ts">
-  import { reactive, computed, Ref, ref, watch } from 'vue'
-  const props: any = defineProps({
-    detailData: {},
-  })
+  interface DetailData {
+    title: string
+    sendByDeptName: string
+    sendByName: string
+    sendTime: string
+    content: string
+  }
+
+  /**
+   * 组件 props 类型标注
+   */
+  const props = defineProps<{
+    detailData: DetailData
+  }>()
 </script>
 <style scoped lang="scss">
   .detail-container {

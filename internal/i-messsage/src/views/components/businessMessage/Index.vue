@@ -30,7 +30,7 @@
             type="datetime"
             placeholder="发送结束日期"
             value-format="YYYY-MM-DD HH:mm:ss"
-            clearable="false"
+            clearable
             @change="onQuery"
             style="width: 170px"
           />
@@ -112,24 +112,32 @@
   import { GET_LOGON } from '@e-hit/shared--utils'
   import { usePagin } from '@e-hit/shared--hooks'
   import DetailInfo from './DetailInfo.vue'
-  const props: any = defineProps({
-    modelValue: {
-      type: Boolean,
-      default: false,
-    },
-  })
+
+  /**
+   * 组件 props 类型标注
+   */
+  const props = defineProps<{
+    modelValue: boolean
+  }>()
+
   const emits = defineEmits(['update:modelValue'])
 
-  const formDataRef = ref<FormInstance>() //查询表单实例
+  //查询表单实例
+  const formDataRef = ref<FormInstance>()
 
+  // 多选行数据
   const multipleSelection = ref<any[]>([])
 
+  //表格加载状态
   const tableLoading = ref<boolean>(false)
 
+  //表格数据
   const tableData = ref<any[]>([])
 
+  //消息类型选项
   const messageTypeOptions = ref<any[]>([])
 
+  // 当前选中行
   const currentRow = ref<any>({})
 
   const formData: any = reactive({
@@ -143,14 +151,17 @@
   //获取分页参数
   const { pageNum, pageSize, total, layout, pageSizes, handleSizeChange, handleCurrentChange }: any = usePagin(getData)
 
-  //计算属性
+  //弹窗显示控制
   const dialogVisible = computed({
-    get: (): void => props.modelValue,
-    set: (val): void => {
+    get: () => props.modelValue,
+    set: (val) => {
       emits('update:modelValue', val)
     },
   })
 
+  /**
+   * 获取业务消息列表数据
+   */
   function getData() {
     tableLoading.value = true
     findInnerMessageRecordPage({
@@ -171,11 +182,18 @@
       })
   }
 
+  /**
+   * 表格行点击事件，设置当前选中行
+   * @param row 当前行数据
+   */
   const rowClick = (row: any) => {
     currentRow.value = row
   }
 
-  //勾选
+  /**
+   * 多选变化事件
+   * @param selection 选中的行数组
+   */
   const handleSelectionChange = (selection: any): void => {
     // 使用 toRaw 获取原始对象数据
     const rawSelection = selection.map((item: any) => {
@@ -184,7 +202,9 @@
     multipleSelection.value = rawSelection
   }
 
-  // 一键阅读
+  /**
+   * 一键阅读功能
+   */
   const oneClick = () => {
     const ids = multipleSelection.value.map((item) => item.id)
     updateBatchReadStatus({
@@ -199,23 +219,33 @@
     })
   }
 
-  // 消息类型
+  /**
+   * 获取消息类型选项
+   */
   const getMessageTypeOptions = (): void => {
     dictQueryDictionaryList({ parentCode: GlobalDictCode.MESSAGE_TEMPLATE_TYPE }).then((res: any) => {
       let data = res.data
       messageTypeOptions.value = data
     })
   }
+
+  /**
+   * 查询
+   */
   const onQuery = () => {
     pageNum.value = 1
     getData()
   }
 
+  /**
+   * 重置查询表单
+   */
   const onRest = () => {
     formDataRef.value!.resetFields()
     onQuery()
   }
 
+  /** 页面初始化 */
   onMounted((): void => {
     //初始化请求
     onQuery()
