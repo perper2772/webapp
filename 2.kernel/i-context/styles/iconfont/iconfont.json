@@ -6,6 +6,27 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "45906622",
+      "name": "自定义服务",
+      "font_class": "zidingyifuwu",
+      "unicode": "e821",
+      "unicode_decimal": 59425
+    },
+    {
+      "icon_id": "45906087",
+      "name": "修改密码",
+      "font_class": "xiugaimima",
+      "unicode": "e830",
+      "unicode_decimal": 59440
+    },
+    {
+      "icon_id": "45906086",
+      "name": "用户锁屏",
+      "font_class": "yonghusuoping",
+      "unicode": "e831",
+      "unicode_decimal": 59441
+    },
+    {
       "icon_id": "45823436",
       "name": "公共",
       "font_class": "gonggao",
@@ -109,27 +130,6 @@
       "font_class": "yingyongshezhi",
       "unicode": "e827",
       "unicode_decimal": 59431
-    },
-    {
-      "icon_id": "45736544",
-      "name": "自定义服务",
-      "font_class": "zidingyifuwu",
-      "unicode": "e828",
-      "unicode_decimal": 59432
-    },
-    {
-      "icon_id": "45736542",
-      "name": "用户锁屏",
-      "font_class": "yonghusuoping",
-      "unicode": "e82a",
-      "unicode_decimal": 59434
-    },
-    {
-      "icon_id": "45736550",
-      "name": "修改密码",
-      "font_class": "xiugaimima",
-      "unicode": "e821",
-      "unicode_decimal": 59425
     },
     {
       "icon_id": "45736549",
