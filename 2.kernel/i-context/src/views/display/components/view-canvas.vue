@@ -167,7 +167,6 @@
     height: 100%;
     border-radius: 4px;
     box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.12);
-    overflow-x: hidden;
-    overflow-y: auto;
+    overflow: hidden;
   }
 </style>
