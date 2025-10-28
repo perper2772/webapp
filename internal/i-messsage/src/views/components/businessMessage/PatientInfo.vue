@@ -1,10 +1,6 @@
 <template>
   <div class="patient-card">
-    <el-avatar
-      :size="50"
-      class="avatar"
-      src="https://img.zcool.cn/community/01cfd95d145660a8012051cdb52093.png?x-oss-process=image/format,webp"
-    />
+    <img src="../../../assets/image/patient.png" alt="" class="avatar" />
     <div class="basic-info">
       <div class="ip-info">
         <template v-for="item in medicalRecordConfig.info" :key="item.key">
@@ -75,6 +71,11 @@
     display: flex;
     height: 100%;
     align-items: center;
+    .avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+    }
     .basic-info {
       flex: 1;
       width: 0;
