@@ -6,7 +6,7 @@
       :key="item.menuCode"
     >
       <div
-        :class="['v-menu-title', { active: item.menuCode == state.activeId && !item.children }]"
+        :class="['v-menu-title', { active: item.menuCode == curRoute.name && !item.children }]"
         @click="nodeClick($event, item)"
       >
         <div class="flex-row v-menu-title-text">
@@ -19,7 +19,7 @@
             value="el#ArrowRight"
             :size="state.fontSize"
             color="#111c2c"
-            :class="{ 'negative-rotate': isOpen(item.menuCode), 'fc-theme': item.menuCode == state.activeId }"
+            :class="{ 'negative-rotate': isOpen(item.menuCode) }"
           />
         </span>
       </div>
@@ -44,8 +44,11 @@
 <script setup>
   import { reactive, getCurrentInstance, watch, computed } from 'vue'
   import { VIcon } from '@e-hit/shared--modules'
+  import { useRoute } from 'vue-router'
+
   const { proxy } = getCurrentInstance()
   const _this = proxy
+  const curRoute = useRoute()
   const props = defineProps({
     data: {
       type: Array,
