@@ -17,11 +17,13 @@
         >
           <!-- component 页面 -->
           <div class="main-container-views">
-            <router-view v-slot="{ Component, route }">
-              <keep-alive :include="cachedComponents">
-                <component :is="Component" :key="route.name"></component>
-              </keep-alive>
-            </router-view>
+            <transition name="slide" mode="out-in">
+              <router-view v-slot="{ Component, route }">
+                <keep-alive :include="cachedComponents">
+                  <component :is="Component" :key="route.name" />
+                </keep-alive>
+              </router-view>
+            </transition>
           </div>
           <!-- 内部弹窗 -->
           <template v-for="item in VWindowViews" :key="item.name">
@@ -188,10 +190,7 @@
     flex: 1;
     width: 0;
     padding: 0 !important;
-    border-radius: 4px;
-    overflow: hidden;
     margin: 8px;
-    box-shadow:0px 0px 12px rgba(0, 0, 0, .12)
   }
 
   .main-container-views {
@@ -201,8 +200,6 @@
     flex-direction: column;
     justify-content: flex-start;
     align-content: flex-start;
-    overflow-x: hidden;
-    overflow-y: auto;
     -ms-overflow-style: none;
     overflow: '-moz-scrollbars-none';
     scrollbar-width: none;
@@ -230,20 +227,19 @@
     font-weight: bolder;
   }
 
-  /* 可以设置不同的进入和离开动画 */
-  /* 设置持续时间和动画函数 */
-  .slide-fade-enter-active {
-    transition: all 0.3s ease;
+  /* 进入时的过渡 */
+  .slide-enter-active {
+    transition: all 0.3s ease-out;
   }
 
-  .slide-fade-leave-active {
-    transition: all 0.3s cubic-bezier(1, 0.5, 0.8, 1);
+  /* 离开时的过渡 */
+  .slide-leave-active {
+    transition: all 0.3s ease-in;
   }
 
-  .slide-fade-enter,
-  .slide-fade-leave-to
-  
-  /* .slide-fade-leave-active for below version 2.1.8 */ {
+  /* 进入前和离开后的状态 */
+  .slide-enter-from,
+  .slide-leave-to {
     transform: translateX(20px);
     opacity: 0;
   }
