@@ -1,6 +1,6 @@
 <template>
   <div :class="['app-title', 'flex-row']">
-    <div class="app-logo flex-column" >
+    <div class="app-logo flex-column">
       <el-image style="width: 30px" :src="state.logo.url" :fit="state.logo.fit" />
     </div>
     <div class="app-name flex-column">
@@ -8,10 +8,10 @@
       <div> {{ state.vname_sub }}</div>
     </div>
     <div class="icon-btn">
-      <el-icon @click="targetIcon"><Fold /></el-icon>
-      <el-icon><RefreshLeft /></el-icon>
-      <el-icon><FullScreen /></el-icon>
-      <el-icon><House /></el-icon>
+      <v-icon value="iconfont#icon-quanping" @click="targetIcon" color="#fff"/>
+      <v-icon value="iconfont#icon-shuaxin"  color="#fff"/>
+      <v-icon value="iconfont#icon-quanping"  color="#fff"/>
+      <v-icon value="iconfont#icon-shouye2"  color="#fff"/>
     </div>
   </div>
 </template>
@@ -54,9 +54,9 @@
     flex-wrap: nowrap;
     overflow: hidden;
     box-sizing: border-box;
-    padding: 0 10px;
+    padding-left: 10px;
     transition: 0.3s;
-      border-right: 1px solid rgba(255, 255, 255, 0.2);
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
     // border-right: solid 1px #e3e8f2;
   }
 
@@ -71,7 +71,6 @@
     overflow: hidden;
     text-align: left;
     margin: 0 30px 0 15px;
-    min-width: 140px;
     & > div:nth-child(1) {
       display: inline-block;
       overflow: hidden;
@@ -98,7 +97,7 @@
     font-size: 18px;
     display: flex;
     align-items: center;
-    .el-icon {
+    .v-icon {
       margin-right: 20px;
       cursor: pointer;
     }

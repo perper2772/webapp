@@ -4,17 +4,13 @@
       <div class="settings-group">
         <div class="group-title"> 布局方案 </div>
         <div class="group-content">
-          <div class="segment-control">
-            <button
-              :class="['segment-btn ', { active: state.layout.menuVertical }]"
-              @click="state.layout.menuVertical = !state.layout.menuVertical"
-              >左侧</button
-            >
-            <button
-              :class="['segment-btn ', { active: !state.layout.menuVertical }]"
-              @click="state.layout.menuVertical = !state.layout.menuVertical"
-              >顶部</button
-            >
+          <div class="settings-layout">
+            <div class="setting-side-dark setting-layout-top" @click="state.layout.menuVertical = !state.layout.menuVertical">
+              <el-icon v-if="!state.layout.menuVertical"><Check /></el-icon>
+            </div>
+            <div class="setting-side-dark setting-layout-left" @click="state.layout.menuVertical = !state.layout.menuVertical">
+              <el-icon v-if="state.layout.menuVertical"><Check /></el-icon>
+            </div>
           </div>
           <div class="switch-container">
             <div class="label">菜单展开</div>
@@ -47,12 +43,14 @@
       </div>
       <div class="settings-group">
         <div class="group-title"> 主题方案 </div>
-        <div class="setting-colors">
-          <el-tooltip v-for="(item, index) in colors" :key="index" :content="item.title">
-            <div class="setting-color-item" :style="{ 'background-color': item.color }" @click="state.theme.color = item.color">
-              <el-icon v-if="state.theme.color == item.color" color="#fff"><Check /></el-icon>
-            </div>
-          </el-tooltip>
+        <div class="group-content">
+          <div class="setting-colors">
+            <el-tooltip v-for="(item, index) in colors" :key="index" :content="item.title">
+              <div class="setting-color-item" :style="{ 'background-color': item.color }" @click="state.theme.color = item.color">
+                <el-icon v-if="state.theme.color == item.color" color="#fff"><Check /></el-icon>
+              </div>
+            </el-tooltip>
+          </div>
         </div>
       </div>
       <!-- <div class="item-title">
@@ -125,6 +123,7 @@
     { color: '#32a2d4', title: '极客蓝' },
     { color: '#33cc99', title: '极光绿' },
     { color: '#faad14', title: '日暮' },
+    { color: '#455fa1', title: '珍珠蓝' },
   ]
 
   const GetAppConfig = function () {
@@ -201,7 +200,70 @@
       }
     }
   }
-  .segment-control {
+  .settings-layout {
+    .setting-side-dark {
+      width: 52px;
+      height: 36px;
+      line-height: 1;
+      font-size: 16px;
+      margin: 0 18px 18px 0;
+      padding: 14px 0 0 24px;
+      background: #fff;
+      box-shadow: 0 1px 4px #0003;
+      border-radius: 5px;
+      transition: background-color 0.2s;
+      box-sizing: border-box;
+      display: inline-block;
+      vertical-align: top;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .setting-layout-top {
+      &::after {
+        content: '';
+        width: 100%;
+        height: 10px;
+        background: #000;
+        transition: background-color 0.2s;
+        position: absolute;
+        left: 0;
+        top: 0;
+      }
+    }
+    .setting-layout-left {
+      &::after {
+        content: '';
+        width: 10px;
+        height: 100%;
+        background: #000;
+        transition: background-color 0.2s;
+        position: absolute;
+        left: 0;
+        top: 0;
+      }
+    }
+  }
+
+  .setting-colors {
+    display: flex;
+    .setting-color-item {
+      width: 20px;
+      height: 20px;
+      line-height: 20px;
+      border-radius: var(--el-border-radius-small);
+      margin: 8px 8px 0 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: top;
+      position: relative;
+      text-align: center;
+      cursor: pointer;
+    }
+  }
+
+    .segment-control {
     display: flex;
     background: #ecf0f1;
     border-radius: 8px;
@@ -221,23 +283,6 @@
     .active {
       background: white;
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    }
-  }
-  .setting-colors {
-    display: flex;
-    .setting-color-item {
-      width: 20px;
-      height: 20px;
-      line-height: 20px;
-      border-radius: var(--el-border-radius-small);
-      margin: 8px 8px 0 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      vertical-align: top;
-      position: relative;
-      text-align: center;
-      cursor: pointer;
     }
   }
 
