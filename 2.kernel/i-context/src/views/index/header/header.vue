@@ -1,7 +1,7 @@
 <template>
   <div class="headers">
     <div class="headers-left">
-      <app-title class="lay-sider-default"></app-title>
+      <app-title></app-title>
       <!-- <div :class="[menuVertical ? 'flex-vertical' : 'flex-line']">
         <navigation-bar v-if="menuVertical"></navigation-bar>
         <topMenu v-else />

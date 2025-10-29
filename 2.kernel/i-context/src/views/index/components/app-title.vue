@@ -1,14 +1,16 @@
 <template>
-  <div :class="['app-title', 'flex-row', { 'is-collapse': !isCollapse }]">
-    <div class="app-logo flex-column" @click="targetIcon">
+  <div :class="['app-title', 'flex-row']">
+    <div class="app-logo flex-column" >
       <el-image style="width: 30px" :src="state.logo.url" :fit="state.logo.fit" />
     </div>
     <div class="app-name flex-column">
       <div>{{ state.vname }}</div>
       <div> {{ state.vname_sub }}</div>
     </div>
-    <div class="toggle-btn" @click="targetIcon">
-      <el-icon><Menu /></el-icon>
+    <div class="icon-btn">
+      <el-icon @click="targetIcon"><Fold /></el-icon>
+      <el-icon><RefreshLeft /></el-icon>
+      <el-icon><House /></el-icon>
     </div>
   </div>
 </template>
@@ -53,12 +55,11 @@
     box-sizing: border-box;
     padding: 0 10px;
     transition: 0.3s;
+      border-right: 1px solid rgba(255, 255, 255, 0.2);
     // border-right: solid 1px #e3e8f2;
   }
 
   .app-name {
-    flex: 1;
-    width: 0;
     height: 100%;
     /*border-bottom: 1px solid #dcdfe6;*/
     color: #ffffff;
@@ -68,8 +69,8 @@
     align-items: flex-start;
     overflow: hidden;
     text-align: left;
-    margin-left: 10px;
-
+    margin: 0 30px 0 15px;
+    
     & > div:nth-child(1) {
       display: inline-block;
       overflow: hidden;
@@ -91,17 +92,15 @@
       text-overflow: ellipsis;
     }
   }
-  .toggle-btn {
-    background: rgba(255, 255, 255, 0.1);
-    border: none;
+  .icon-btn {
     color: #ffffff;
-    width: 28px;
-    height: 28px;
-    border-radius: 6px;
+    font-size: 18px;
     display: flex;
     align-items: center;
-    justify-content: center;
-    cursor: pointer;
+    .el-icon {
+      margin-right: 20px;
+      cursor: pointer;
+    }
   }
   .is-collapse {
     width: var(--side-collapse-width);

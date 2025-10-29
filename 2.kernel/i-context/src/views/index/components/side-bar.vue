@@ -408,11 +408,10 @@
   .float-menu {
     position: absolute;
     background: #ffffff;
-    left: var(--side-collapse-width);
+    left:calc(var(--side-collapse-width) + 8px);
     z-index: 99;
     width: calc(var(--lay-default) - 30px);
     box-shadow: 3px 0px 12px rgba(0, 0, 0, 0.12);
-    border-left: 1px solid #e3e8f2;
     border-radius: 4px;
     :deep(.v-menu-item) {
       border: none;
