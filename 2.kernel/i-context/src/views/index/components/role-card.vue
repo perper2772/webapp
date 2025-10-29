@@ -188,6 +188,6 @@
 <style lang="scss" scoped>
 
 :deep(.el-form-item){
-    width: initial;
+    width: initial !important;;
 }
 </style>
