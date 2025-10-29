@@ -194,7 +194,7 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    background: var(--main-theme-color);
+    background: var(--theme-color);
     height: 100%;
     margin-left: 0 !important;
 
@@ -212,8 +212,8 @@
         justify-content: flex-start;
         align-items: center;
         height: 100%;
-        color: var(--main-theme-color);
-        background: var(--main-theme-color);
+        color: var(--theme-color);
+        background: var(--theme-color);
         color: rgba(255, 255, 255, 0.7);
         padding: 0 15px;
         border-right: 1px solid rgba(255, 255, 255, 0.2);
@@ -251,7 +251,7 @@
         // }
       }
       .active {
-        color: var(--main-theme-color);
+        color: var(--theme-color);
         background: #ffffff;
         font-weight: 500;
       }

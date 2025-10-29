@@ -269,7 +269,7 @@
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    padding: 10px;
+    border-bottom: solid 1px #e3e8f2;
   }
 
   .menu-scrollbars {
@@ -288,7 +288,7 @@
     text-align: center;
     border-bottom: 1px solid #e3e8f2;
     .v-icon {
-      color: var(--main-theme-color);
+      color: var(--theme-color);
     }
     & > span {
       display: block;
@@ -300,7 +300,7 @@
       font-weight: bold;
     }
     &:hover {
-      background: var(--main-theme-color);
+      background: var(--theme-color);
       cursor: pointer;
       & > span {
         color: #fff;
@@ -309,8 +309,8 @@
         color: #fff;
       }
     }
-    &:first-child{
-        border-top: solid 1px #e3e8f2;
+    &:first-child {
+      border-top: solid 1px #e3e8f2;
     }
   }
 
@@ -344,7 +344,7 @@
   }
 
   .app-icon-active {
-    background: var(--main-theme-color) !important;
+    background: var(--theme-color) !important;
     & > span {
       color: #fff !important;
     }
@@ -370,12 +370,13 @@
 
   .menu-query input {
     width: 100%;
-    padding: 8px 15px 8px 20px;
+    padding: 12px 15px 12px 20px;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(29, 42, 62, 0.2);
     border-radius: 8px;
-    color: var(--main-theme-color);
+    color: var(--theme-color);
     font-size: 14px;
+    border: none;
     transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     //border: 0.5px solid;
   }
@@ -408,7 +409,7 @@
   .float-menu {
     position: absolute;
     background: #ffffff;
-    left:calc(var(--side-collapse-width) + 8px);
+    left: calc(var(--side-collapse-width) + 8px);
     z-index: 99;
     width: calc(var(--lay-default) - 30px);
     box-shadow: 3px 0px 12px rgba(0, 0, 0, 0.12);

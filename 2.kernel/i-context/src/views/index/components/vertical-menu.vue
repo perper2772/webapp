@@ -1,7 +1,7 @@
 <template>
   <div class="v-menu">
     <div
-      :class="['v-menu-item', { 'link-menu': !item.children && item.menuPid }, { 'parent-menu': item.children }]"
+      :class="[item.children ? 'v-menu-item' : 'v-sub-menu']"
       v-for="item in state.data.filter((it) => it.menuState !== 'N')"
       :key="item.menuCode"
     >
@@ -151,8 +151,6 @@
     display: inline-flex;
     display: -webkit-flex; /* Safari */
     flex-direction: column;
-    border-top: solid 1px #e3e8f2;
-    padding: 5px 10px;
     // margin: 3px 15px;
   }
 
@@ -165,10 +163,15 @@
     justify-content: space-between;
     align-items: center;
     border-radius: 4px;
-    padding: 10px;
-    color: var(--main-theme-color);
+    padding: 8px 10px;
+    color: var(--theme-color);
     font-weight: bold;
     cursor: pointer;
+    height: 40px;
+    margin: 3px 6px;
+    &:hover {
+      background: color-mix(in srgb, var(--theme-color) calc(0.1 * 100%), transparent);
+    }
   }
 
   :deep(.v-menu-title-text .iconfont) {
@@ -208,41 +211,12 @@
   }
 
   .active {
-    background: var(--main-theme-color);
+    background: var(--theme-color) !important;
     .menu-text {
       color: #ffffff !important;
     }
     .mark {
       background: #ffffff !important;
-    }
-  }
-
-  .parent-menu {
-    padding-right: 0px;
-  }
-
-  .link-menu {
-    border: none;
-    padding: 1px 10px;
-    ~ .parent-menu {
-      border: none;
-      padding: 2px 0 2px 5px;
-    }
-
-    .v-menu-title {
-      padding: 8px 10px;
-      .menu-text {
-        color: #516381;
-      }
-      &:hover {
-        background: var(--main-theme-color);
-        .menu-text {
-          color: #ffffff;
-        }
-        .mark {
-          background: #ffffff;
-        }
-      }
     }
   }
 </style>

@@ -1,6 +1,6 @@
 <template>
   <div class="app-setting">
-    <el-drawer v-model="drawer_change_theme" direction="rtl" :size="350" title="应用设置">
+    <el-drawer v-model="drawer_change_theme" direction="rtl" :size="320" title="应用设置">
       <div class="settings-group">
         <div class="group-title"> 布局方案 </div>
         <div class="group-content">
@@ -45,6 +45,16 @@
           </div>
         </div>
       </div>
+      <div class="settings-group">
+        <div class="group-title"> 主题方案 </div>
+        <div class="setting-colors">
+          <el-tooltip v-for="(item, index) in colors" :key="index" :content="item.title">
+            <div class="setting-color-item" :style="{ 'background-color': item.color }" @click="state.theme.color = item.color">
+              <el-icon v-if="state.theme.color == item.color" color="#fff"><Check /></el-icon>
+            </div>
+          </el-tooltip>
+        </div>
+      </div>
       <!-- <div class="item-title">
           <span>主题方案</span>
         </div>
@@ -78,7 +88,6 @@
   import { themeConfigSet } from '../index'
   import { func, GET_LOGON, message } from '@e-hit/shared--utils'
   const AppStore = useAppStore()
-  const predefineColors = ref(['#7460ee', '#6F36B4', '#4a90e2', '#4ac959', '#23d3d6', '#1e90ff'])
 
   const emits = defineEmits(['update:modelValue'])
   const { proxy } = getCurrentInstance()
@@ -108,11 +117,15 @@
     loading: false,
   })
 
-  const marks = reactive({
-    1: '标准',
-    1.3: '50%',
-    1.6: '100%',
-  })
+  const colors = [
+    { color: '#2f54eb', title: '拂晓蓝' },
+    { color: '#5f80c7', title: '薄暮' },
+    { color: '#f5686f', title: '火山' },
+    { color: '#9266f9', title: '酱紫' },
+    { color: '#32a2d4', title: '极客蓝' },
+    { color: '#33cc99', title: '极光绿' },
+    { color: '#faad14', title: '日暮' },
+  ]
 
   const GetAppConfig = function () {
     const url = APP_GLOBAL.API['BASIS']['app-config-query']
@@ -208,6 +221,23 @@
     .active {
       background: white;
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+  }
+  .setting-colors {
+    display: flex;
+    .setting-color-item {
+      width: 20px;
+      height: 20px;
+      line-height: 20px;
+      border-radius: var(--el-border-radius-small);
+      margin: 8px 8px 0 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: top;
+      position: relative;
+      text-align: center;
+      cursor: pointer;
     }
   }
 

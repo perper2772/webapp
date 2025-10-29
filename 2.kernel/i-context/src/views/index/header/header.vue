@@ -34,7 +34,7 @@
     height: var(--header-height);
     display: flex;
     align-content: center;
-    background: var(--main-theme-color);
+    background: var(--theme-color);
   }
 
   .headers-left {

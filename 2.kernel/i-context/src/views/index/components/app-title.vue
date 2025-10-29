@@ -10,6 +10,7 @@
     <div class="icon-btn">
       <el-icon @click="targetIcon"><Fold /></el-icon>
       <el-icon><RefreshLeft /></el-icon>
+      <el-icon><FullScreen /></el-icon>
       <el-icon><House /></el-icon>
     </div>
   </div>
@@ -70,7 +71,7 @@
     overflow: hidden;
     text-align: left;
     margin: 0 30px 0 15px;
-    
+    min-width: 140px;
     & > div:nth-child(1) {
       display: inline-block;
       overflow: hidden;
