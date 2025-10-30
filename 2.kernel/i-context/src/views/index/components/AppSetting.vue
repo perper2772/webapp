@@ -16,17 +16,6 @@
               </div>
             </el-tooltip>
           </div>
-          <div class="switch-container">
-            <div class="label">菜单展开</div>
-            <el-switch
-              v-model="state.layout.asideShow"
-              size="default"
-              active-text="是"
-              inactive-text="否"
-              inline-prompt
-              style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949"
-            />
-          </div>
         </div>
       </div>
       <div class="settings-group">
@@ -54,6 +43,24 @@
                 <el-icon v-if="state.theme.color == item.color" color="#fff"><Check /></el-icon>
               </div>
             </el-tooltip>
+          </div>
+        </div>
+      </div>
+      <div class="settings-group">
+        <div class="group-title"> 更多配置 </div>
+        <div class="group-content">
+          <div class="switch-content">
+            <div class="switch-container">
+              <div class="label">菜单展开</div>
+              <el-switch
+                v-model="state.layout.asideShow"
+                size="default"
+                active-text="是"
+                inactive-text="否"
+                inline-prompt
+                style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949"
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -120,14 +127,9 @@
   })
 
   const colors = [
-    { color: '#2f54eb', title: '拂晓蓝' },
-    { color: '#5f80c7', title: '薄暮' },
-    { color: '#f5686f', title: '火山' },
-    { color: '#9266f9', title: '酱紫' },
-    { color: '#32a2d4', title: '极客蓝' },
-    { color: '#33cc99', title: '极光绿' },
-    { color: '#faad14', title: '日暮' },
-    { color: '#455fa1', title: '珍珠蓝' },
+    { color: '#00A096', title: '极客绿' },
+    { color: '#0360FA', title: '拂晓蓝' },
+    { color: '#1989FA', title: '火山' },
   ]
 
   const GetAppConfig = function () {
@@ -290,9 +292,14 @@
     }
   }
 
-  .switch-container {
+  .switch-content {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
+    .switch-container {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
   }
 
   .segment-btn .footer-btn {

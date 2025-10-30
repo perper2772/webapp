@@ -2,12 +2,12 @@
   <div class="message-record">
     <!-- 系统消息徽章，点击弹出系统消息弹窗 -->
     <el-tooltip content="系统消息" :hide-after="0">
-      <v-icon value="svg#icon-gonggao" size="18px" @click="isSystemVisible = true" class="system"></v-icon>
+      <v-icon value="iconfont#icon-gonggao" size="18px" @click="isSystemVisible = true" class="system" color="#fff" />
     </el-tooltip>
     <!-- 业务消息徽章，点击弹出业务消息弹窗 -->
     <el-tooltip content="业务消息" :hide-after="0">
       <el-badge :value="businessMessageNum" class="business" @click="isBusinessVisible = true">
-        <v-icon value="svg#icon-xiaoxi" size="18px"></v-icon>
+        <v-icon value="iconfont#icon-xiaoxi" size="18px" color="#fff" />
       </el-badge>
     </el-tooltip>
     <!-- 业务消息弹窗组件 -->

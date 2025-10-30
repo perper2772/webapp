@@ -363,21 +363,24 @@
     .search-icon {
       position: absolute;
       left: 25px;
-      color: rgba(255, 255, 255, 0.5);
+      color: var(--theme-color);
       font-size: 16px;
     }
   }
 
   .menu-query input {
     width: 100%;
-    padding: 12px 15px 12px 20px;
+    padding: 12px 15px 12px 50px;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(29, 42, 62, 0.2);
     border-radius: 8px;
-    color: var(--theme-color);
+    color: #333333;
     font-size: 14px;
     border: none;
     transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    &::placeholder {
+      color: #999;
+    }
     //border: 0.5px solid;
   }
 
