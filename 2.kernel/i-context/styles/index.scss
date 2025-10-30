@@ -368,3 +368,23 @@ div:focus {
     padding: 0 var(--small-padding) !important;
   }
 }
+
+.el-button:hover {
+  color: var(--el-button-hover-text-color);
+  background-color: var(--el-button-hover-bg-color);
+  border-color: var(--el-button-hover-border-color);
+  outline: none;
+}
+
+.el-button {
+  --el-button-hover-bg-color: var(--el-color-white);
+  --el-button-hover-text-color: var(--theme-color);
+  --el-button-hover-border-color: var(--theme-color);
+}
+
+.el-button--primary {
+  --el-button-hover-text-color: var(--el-color-white);
+  --el-button-hover-bg-color: var(--theme-color);
+  --el-button-hover-border-color: var(--theme-color);
+  --el-button-disabled-bg-color: color-mix(in srgb, var(--theme-color) 40%, transparent);
+}

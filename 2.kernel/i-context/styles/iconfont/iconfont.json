@@ -6,6 +6,27 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "45928155",
+      "name": "编组",
+      "font_class": "bianzu",
+      "unicode": "e828",
+      "unicode_decimal": 59432
+    },
+    {
+      "icon_id": "45928150",
+      "name": "公共备份",
+      "font_class": "gonggao",
+      "unicode": "e82a",
+      "unicode_decimal": 59434
+    },
+    {
+      "icon_id": "45928149",
+      "name": "消息备份",
+      "font_class": "xiaoxi",
+      "unicode": "e82f",
+      "unicode_decimal": 59439
+    },
+    {
       "icon_id": "45919439",
       "name": "全屏",
       "font_class": "quanping",
@@ -53,20 +74,6 @@
       "font_class": "yonghusuoping",
       "unicode": "e831",
       "unicode_decimal": 59441
-    },
-    {
-      "icon_id": "45823436",
-      "name": "公共",
-      "font_class": "gonggao",
-      "unicode": "e838",
-      "unicode_decimal": 59448
-    },
-    {
-      "icon_id": "45823435",
-      "name": "消息",
-      "font_class": "xiaoxi",
-      "unicode": "e839",
-      "unicode_decimal": 59449
     },
     {
       "icon_id": "45823030",

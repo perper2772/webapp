@@ -43,6 +43,8 @@
   import { useViewStore } from '@e-hit/shared--stores'
   import { useTheme } from '@e-hit/shared--hooks'
   import { computedLayout } from '../../display/computedLayout.js'
+  import microApp from '@micro-zoe/micro-app'
+  import EventBus from '../../../utils/eventBus';
   const { theme } = useTheme()
   const router = useRouter()
 
@@ -61,6 +63,7 @@
 
   const scrollPane = ref(null)
   const tabs = ref([])
+  let curHandleTabdData = ref({})
 
   const hovertab = function ($event, tab) {
     state.Curtab = tab
@@ -117,25 +120,33 @@
       }
     })
   }
-  const closeSelectedtab = function (view) {
-    const ViewStore = useViewStore()
-    ViewStore.DEL_TAB_VIEWS(view).then((views) => {
-      if (isActive(view)) {
-        const latestView = views.slice(-1)[0]
-        if (latestView) {
-          let query = {}
-          if (latestView.meta.query) {
-            query = latestView.meta.query
+  const closeSelectedtab = function (view, isCloseTab = true) {
+    // 判断关闭tab 是否由 子应用决定 (isCloseTabBarFromSubApp 通过配置组件路由的时候进行配置)
+    if(!!view?.meta?.isCloseTabBarFromSubApp && !!isCloseTab){
+      curHandleTabdData.value.microAppId = `${view.meta.view.appView.appCode}-${view.meta.url}`
+      curHandleTabdData.value.routeData = view
+      microApp.setData(curHandleTabdData.value.microAppId, {time: new Date().getTime()})
+    }else{
+      // 关闭tab
+      const ViewStore = useViewStore()
+      ViewStore.DEL_TAB_VIEWS(view).then((views) => {
+        if (isActive(view)) {
+          const latestView = views.slice(-1)[0]
+          if (latestView) {
+            let query = {}
+            if (latestView.meta.query) {
+              query = latestView.meta.query
+            }
+            router.push({
+              name: latestView.name,
+              query: query,
+            })
+          } else {
+            router.push('/index')
           }
-          router.push({
-            name: latestView.name,
-            query: query,
-          })
-        } else {
-          router.push('/index')
         }
-      }
-    })
+      })
+    }
   }
   const closeOtherstabs = function () {
     const ViewStore = useViewStore()
@@ -168,6 +179,14 @@
     state.visible = false
   }
 
+  // 监听子应用my-app的数据变化
+  EventBus.on('changeTabsBarRoute', (val) => {
+    if(!!val){
+      closeSelectedtab(curHandleTabdData.value.routeData, !val)
+      curHandleTabdData.value= {}
+    }
+  })
+  
   watch(
     () => router.currentRoute.value.path,
     (toPath) => {

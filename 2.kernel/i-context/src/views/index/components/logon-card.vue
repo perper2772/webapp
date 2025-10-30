@@ -116,7 +116,7 @@
           align-items: center;
           margin-bottom: 14px;
           .iconfont {
-            color: #0064ff;
+            color: var(--theme-color);
             font-size: 16px;
           }
         }
@@ -153,7 +153,7 @@
             align-items: center;
             margin-right: 10px;
             .iconfont {
-              color: #0064ff;
+              color: var(--theme-color);
               font-size: 12px;
             }
           }
