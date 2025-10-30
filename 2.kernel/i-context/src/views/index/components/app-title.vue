@@ -8,7 +8,7 @@
       <div> {{ state.vname_sub }}</div>
     </div>
     <div class="icon-btn">
-      <v-icon value="iconfont#icon-quanping" @click="targetIcon" color="#fff"/>
+      <v-icon value="iconfont#icon-shouqi" @click="targetIcon" color="#fff"/>
       <v-icon value="iconfont#icon-shuaxin"  color="#fff"/>
       <v-icon value="iconfont#icon-quanping"  color="#fff"/>
       <v-icon value="iconfont#icon-shouye2"  color="#fff"/>
