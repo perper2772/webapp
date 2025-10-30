@@ -378,7 +378,7 @@
     padding-left: 5px;
   }
   .iconfont {
-    color: #0064ff;
+    color: var(--theme-color);
     font-size: 14px;
   }
   :deep {

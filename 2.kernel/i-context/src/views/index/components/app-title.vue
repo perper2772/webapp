@@ -8,10 +8,10 @@
       <div> {{ state.vname_sub }}</div>
     </div>
     <div class="icon-btn">
-      <v-icon value="iconfont#icon-shouqi" @click="targetIcon" color="#fff"/>
-      <v-icon value="iconfont#icon-shuaxin"  color="#fff"/>
-      <v-icon value="iconfont#icon-quanping"  color="#fff"/>
-      <v-icon value="iconfont#icon-shouye2"  color="#fff"/>
+      <v-icon value="iconfont#icon-shouqi" @click="targetIcon" />
+      <v-icon value="iconfont#icon-shuaxin" @click="onRefresh" />
+      <v-icon value="iconfont#icon-quanping" @click="onFullscreen" />
+      <v-icon value="iconfont#icon-shouye2" />
     </div>
   </div>
 </template>
@@ -35,6 +35,45 @@
     let _new = { ...AppStore.GET_CONFIG() }
     _new.layout.asideShow = !AppConfig.value.layout?.asideShow
     SET_APP_CONFIG(LOGON['USER.ID'], LOGON['ROLE.ID'], _new)
+  }
+
+  // 全屏切换
+  const onFullscreen = () => {
+    // 如果当前不是全屏，则请求全屏
+    let el = document.documentElement
+    if (!document.fullscreenElement) {
+      if (el.requestFullscreen) {
+        el.requestFullscreen()
+      } else if (el.mozRequestFullScreen) {
+        // Firefox
+        el.mozRequestFullScreen()
+      } else if (el.webkitRequestFullscreen) {
+        // Chrome, Safari and Opera
+        el.webkitRequestFullscreen()
+      } else if (el.msRequestFullscreen) {
+        // IE/Edge
+        el.msRequestFullscreen()
+      }
+    } else {
+      // 如果已经是全屏，则退出全屏
+      if (document.exitFullscreen) {
+        document.exitFullscreen()
+      } else if (document.mozCancelFullScreen) {
+        // Firefox
+        document.mozCancelFullScreen()
+      } else if (document.webkitExitFullscreen) {
+        // Chrome, Safari and Opera
+        document.webkitExitFullscreen()
+      } else if (document.msExitFullscreen) {
+        // IE/Edge
+        document.msExitFullscreen()
+      }
+    }
+  }
+
+  // 刷新
+  const onRefresh = () => {
+    window.location.reload()
   }
 
   onMounted(() => {})
@@ -100,6 +139,7 @@
     .v-icon {
       margin-right: 20px;
       cursor: pointer;
+      color: #fff;
     }
   }
   .is-collapse {
