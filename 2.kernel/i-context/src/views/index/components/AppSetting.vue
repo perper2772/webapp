@@ -5,12 +5,16 @@
         <div class="group-title"> 布局方案 </div>
         <div class="group-content">
           <div class="settings-layout">
-            <div class="setting-side-dark setting-layout-top" @click="state.layout.menuVertical = !state.layout.menuVertical">
-              <el-icon v-if="!state.layout.menuVertical"><Check /></el-icon>
-            </div>
-            <div class="setting-side-dark setting-layout-left" @click="state.layout.menuVertical = !state.layout.menuVertical">
-              <el-icon v-if="state.layout.menuVertical"><Check /></el-icon>
-            </div>
+            <el-tooltip content="顶部菜单布局">
+              <div class="setting-side-dark setting-layout-top" @click="state.layout.menuVertical = !state.layout.menuVertical">
+                <el-icon v-if="!state.layout.menuVertical"><Check /></el-icon>
+              </div>
+            </el-tooltip>
+            <el-tooltip content="左侧菜单布局">
+              <div class="setting-side-dark setting-layout-left" @click="state.layout.menuVertical = !state.layout.menuVertical">
+                <el-icon v-if="state.layout.menuVertical"><Check /></el-icon>
+              </div>
+            </el-tooltip>
           </div>
           <div class="switch-container">
             <div class="label">菜单展开</div>
@@ -263,7 +267,7 @@
     }
   }
 
-    .segment-control {
+  .segment-control {
     display: flex;
     background: #ecf0f1;
     border-radius: 8px;
