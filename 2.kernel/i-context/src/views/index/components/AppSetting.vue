@@ -127,6 +127,7 @@
   })
 
   const colors = [
+    { color: '#455fa1', title: '经典蓝' },
     { color: '#00A096', title: '极客绿' },
     { color: '#0360FA', title: '拂晓蓝' },
     { color: '#1989FA', title: '火山' },
