@@ -32,7 +32,8 @@
   import { ElMessage } from 'element-plus'
   import { routeJump } from '../../../router'
   import { useViewStore, useDictStore } from '@e-hit/shared--stores'
-import { microState } from '../../index/components/useMicroAppGuard'
+  import { microState } from '../../index/components/useMicroAppGuard'
+  import EventBus from '../../../utils/eventBus';
 
   const props = defineProps({
     data: {
@@ -112,7 +113,8 @@ import { microState } from '../../index/components/useMicroAppGuard'
     if (items && items.modPath) MA_SET_NAV(microAppId, items.modPath)
 
     // 处理打开页面为同一个产品模块时，重新加载新子应用
-    microState.microAppId = `${microAppId}${new Date().getTime()}`
+    // microState.microAppId = `${microAppId}${new Date().getTime()}`
+    microState.microAppId = `${microAppId}-${state.path}`
     if (!microAppId) ElMessage.warning(`请先配置子应用的 appCode`)
   }
 
@@ -126,8 +128,11 @@ import { microState } from '../../index/components/useMicroAppGuard'
     return state.appUrl
   }
   //监听子应用发送的数据
-  function dataListener(data) {
-    console.log('来自' + props.data.appCode + '的数据', data)
+  function dataListener(data: any) {
+    // 监听子应用通知是否关闭tab栏
+    if(data?.isCloseTabBar){
+      EventBus.emit('changeTabsBarRoute', data?.isCloseTabBar)
+    }
 
     if (data.type === 'ROUTEJUMP') {
       routeJump(data.value, data.query)
