@@ -122,7 +122,9 @@
   }
   const closeSelectedtab = function (view, isCloseTab = true) {
     // 判断关闭tab 是否由 子应用决定 (isCloseTabBarFromSubApp 通过配置组件路由的时候进行配置)
-    if(!!view?.meta?.isCloseTabBarFromSubApp && !!isCloseTab){
+    let isCloseTabBarRouteFromSubApp = JSON.parse(view?.meta?.view?.extensionFields)?.isCloseTabBarRouteFromSubApp || false
+    if(isCloseTabBarRouteFromSubApp && !!isCloseTab){
+      console.log("-----关闭tab由子应用决定-----", JSON.parse(view?.meta?.view?.extensionFields))
       curHandleTabdData.value.microAppId = `${view.meta.view.appView.appCode}-${view.meta.url}`
       curHandleTabdData.value.routeData = view
       microApp.setData(curHandleTabdData.value.microAppId, {time: new Date().getTime()})
