@@ -231,7 +231,7 @@
         content: '';
         width: 100%;
         height: 10px;
-        background: #000;
+        background: var(--theme-color);
         transition: background-color 0.2s;
         position: absolute;
         left: 0;
@@ -243,7 +243,7 @@
         content: '';
         width: 10px;
         height: 100%;
-        background: #000;
+        background: var(--theme-color);
         transition: background-color 0.2s;
         position: absolute;
         left: 0;
