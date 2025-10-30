@@ -127,9 +127,13 @@
   })
 
   const colors = [
-    { color: '#00A096', title: '极客绿' },
-    { color: '#0360FA', title: '拂晓蓝' },
-    { color: '#1989FA', title: '火山' },
+  { color: '#455fa1', title: '深蓝' },
+  { color: '#243B55', title: '夜空蓝' },
+  { color: '#00A096', title: '青绿' },
+  { color: '#0360FA', title: '亮蓝' },
+  { color: '#1989FA', title: '活力蓝' },
+  { color: '#E48A00', title: '橙黄' },
+
   ]
 
   const GetAppConfig = function () {
@@ -230,7 +234,7 @@
         content: '';
         width: 100%;
         height: 10px;
-        background: #000;
+        background: var(--theme-color);
         transition: background-color 0.2s;
         position: absolute;
         left: 0;
@@ -242,7 +246,7 @@
         content: '';
         width: 10px;
         height: 100%;
-        background: #000;
+        background: var(--theme-color);
         transition: background-color 0.2s;
         position: absolute;
         left: 0;
