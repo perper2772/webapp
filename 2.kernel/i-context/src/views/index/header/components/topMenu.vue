@@ -1,20 +1,22 @@
 <template>
-  <el-menu
-    :default-active="activeIndex"
-    class="header-menu"
-    mode="horizontal"
-    text-color="#fff"
-    @select="handleSelect"
-    popper-class="header-menu-popover"
-  >
-    <template v-for="item in menuTree.filter((it) => it.menuState !== 'N')" :key="item.menuCode">
-      <subMenu v-if="item.children" :index="item.menuCode" :item="item" />
-      <el-menu-item v-else :index="item.menuCode">
-        <v-icon :value="item.menuIcon" style="margin-right: 8px" />
-        <div>{{ item.menuName }}</div>
-      </el-menu-item>
-    </template>
-  </el-menu>
+  <div style="overflow: hidden">
+    <el-menu
+      :default-active="activeIndex"
+      class="header-menu"
+      mode="horizontal"
+      text-color="#fff"
+      @select="handleSelect"
+      popper-class="header-menu-popover"
+    >
+      <template v-for="item in menuTree.filter((it) => it.menuState !== 'N')" :key="item.menuCode">
+        <subMenu v-if="item.children" :index="item.menuCode" :item="item" />
+        <el-menu-item v-else :index="item.menuCode">
+          <v-icon :value="item.menuIcon" style="margin-right: 8px" />
+          <div>{{ item.menuName }}</div>
+        </el-menu-item>
+      </template>
+    </el-menu>
+  </div>
 </template>
 
 <script setup>

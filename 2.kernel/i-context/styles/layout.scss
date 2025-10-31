@@ -74,10 +74,12 @@
   border: none !important;
   .el-menu-item,
   .el-sub-menu__title {
-    height: var(--header-height);
-    line-height: var(--header-height);
+    height: 35px;
+    line-height: 35px;
     font-size: 14px;
     border: none !important;
+    border-radius: 4px;
+    margin-right: 3px;
     &:hover {
       background: #fff;
       color: var(--theme-color) !important;
