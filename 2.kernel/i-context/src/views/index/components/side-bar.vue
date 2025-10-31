@@ -35,7 +35,7 @@
         </el-scrollbar>
       </el-scrollbar>
 
-      <div v-show="state.FloatMenu" class="float-menu lay-sider-default" :style="{ top: currentIndex * 66 + 'px' }">
+      <div v-show="state.FloatMenu" class="float-menu lay-sider-default" :style="{ top: floatMenuTop + 'px' }">
         <!-- <div class="menu-query">
         <input placeholder="请输入" v-model="filterText" @keyup.enter.prevent="filterTree()" @input="filterTree()" />
       </div> -->
@@ -73,7 +73,7 @@
   const router = useRouter()
   const theme = computed(() => AppStore.GET_THEME())
   const AppConfig = computed(() => AppStore.GET_CONFIG())
-  const currentIndex = ref(0)
+  const floatMenuTop = ref(0)
   const isCollapse = computed(() => AppConfig.value.layout?.asideShow)
 
   const state = reactive({
@@ -126,9 +126,20 @@
   })
   const AppClickHandler = (item, index) => {
     state.hoverApp = item.menuCode
-    currentIndex.value = index
+
     ViewStore.SET_ACT(item)
     initMenudata([item])
+
+    // 计算浮动菜单位置
+    const icons = document.querySelectorAll('.app-icon')
+    const container = document.querySelector('.menu-scrollbars')
+    const el = icons[index]
+    if (el && container) {
+      // 计算相对可视距离
+      const elRect = el.getBoundingClientRect()
+      const containerRect = container.getBoundingClientRect()
+      floatMenuTop.value = elRect.top - containerRect.top < 0 ? 0 : elRect.top - containerRect.top
+    }
 
     //菜单折叠-->打开悬浮菜单
     if (!props.isCollapse && !state.FloatMenu) {
