@@ -19,16 +19,11 @@
           <div class="main-container-views">
               <router-view v-slot="{ Component, route }">
                 <keep-alive :include="cachedComponents">
-                    <component :is="Component" :key="route.name" />
-                </keep-alive>
-              </router-view>
-              <!-- <router-view v-slot="{ Component, route }">
-                <keep-alive :include="cachedComponents">
                     <transition name="slide" mode="out-in">
                       <component :is="Component" :key="route.name" />
                    </transition>
                 </keep-alive>
-              </router-view> -->
+              </router-view>
           </div>
           <!-- 内部弹窗 -->
           <template v-for="item in VWindowViews" :key="item.name">
