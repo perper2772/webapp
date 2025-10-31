@@ -17,13 +17,13 @@
         >
           <!-- component 页面 -->
           <div class="main-container-views">
-            <transition name="slide" mode="out-in">
               <router-view v-slot="{ Component, route }">
                 <keep-alive :include="cachedComponents">
-                  <component :is="Component" :key="route.name" />
+                    <transition name="slide" mode="out-in">
+                      <component :is="Component" :key="route.name" />
+                   </transition>
                 </keep-alive>
               </router-view>
-            </transition>
           </div>
           <!-- 内部弹窗 -->
           <template v-for="item in VWindowViews" :key="item.name">
