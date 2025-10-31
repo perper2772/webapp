@@ -44,7 +44,7 @@
   import { useTheme } from '@e-hit/shared--hooks'
   import { computedLayout } from '../../display/computedLayout.js'
   import microApp from '@micro-zoe/micro-app'
-  import EventBus from '../../../utils/eventBus';
+  import EventBus from '../../../utils/eventBus'
   const { theme } = useTheme()
   const router = useRouter()
 
@@ -123,12 +123,12 @@
   const closeSelectedtab = function (view, isCloseTab = true) {
     // 判断关闭tab 是否由 子应用决定 (isCloseTabBarFromSubApp 通过配置组件路由的时候进行配置)
     let isCloseTabBarRouteFromSubApp = JSON.parse(view?.meta?.view?.extensionFields)?.isCloseTabBarRouteFromSubApp || false
-    if(isCloseTabBarRouteFromSubApp && !!isCloseTab){
-      console.log("-----关闭tab由子应用决定-----", JSON.parse(view?.meta?.view?.extensionFields))
+    if (isCloseTabBarRouteFromSubApp && !!isCloseTab) {
+      console.log('-----关闭tab由子应用决定-----', JSON.parse(view?.meta?.view?.extensionFields))
       curHandleTabdData.value.microAppId = `${view.meta.view.appView.appCode}-${view.meta.url}`
       curHandleTabdData.value.routeData = view
-      microApp.setData(curHandleTabdData.value.microAppId, {time: new Date().getTime()})
-    }else{
+      microApp.setData(curHandleTabdData.value.microAppId, { time: new Date().getTime() })
+    } else {
       // 关闭tab
       const ViewStore = useViewStore()
       ViewStore.DEL_TAB_VIEWS(view).then((views) => {
@@ -183,12 +183,12 @@
 
   // 监听子应用my-app的数据变化
   EventBus.on('changeTabsBarRoute', (val) => {
-    if(!!val){
+    if (!!val) {
       closeSelectedtab(curHandleTabdData.value.routeData, !val)
-      curHandleTabdData.value= {}
+      curHandleTabdData.value = {}
     }
   })
-  
+
   watch(
     () => router.currentRoute.value.path,
     (toPath) => {
@@ -235,7 +235,7 @@
         height: 100%;
         color: var(--theme-color);
         background: var(--theme-color);
-        color: rgba(255, 255, 255, 0.7);
+        color: #fff;
         padding: 0 15px;
         border-right: 1px solid rgba(255, 255, 255, 0.2);
         font-size: 14px;
@@ -273,8 +273,7 @@
       }
       .active {
         color: var(--theme-color);
-        background: #ffffff;
-        font-weight: 500;
+        background: #fff;
       }
     }
     .contextmenu {

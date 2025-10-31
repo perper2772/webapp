@@ -1,17 +1,15 @@
 <template>
   <el-menu
     :default-active="activeIndex"
-    class="top-menu"
+    class="header-menu"
     mode="horizontal"
-    :background-color="theme.color"
     text-color="#fff"
-    active-text-color="#ffd04b"
     @select="handleSelect"
     :ellipsis="false"
-    popper-class="top-menu-popover"
+    popper-class="header-menu-popover"
   >
     <v-scroll-pane class="tabs-view-wrapper" ref="scrollPane">
-      <template v-for="item in menuTree.filter(it => it.menuState !== 'N')" :key="item.menuCode">
+      <template v-for="item in menuTree.filter((it) => it.menuState !== 'N')" :key="item.menuCode">
         <subMenu v-if="item.children" :index="item.menuCode" :item="item" />
         <el-menu-item v-else :index="item.menuCode">
           <v-icon :value="item.menuIcon" class="menu-icon" />
@@ -42,3 +40,5 @@
     generateRoute(menucode, {}, null, router)
   }
 </script>
+
+<style lang="scss" scoped></style>

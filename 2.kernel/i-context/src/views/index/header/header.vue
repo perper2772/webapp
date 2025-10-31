@@ -2,13 +2,12 @@
   <div class="headers">
     <div class="headers-left">
       <app-title></app-title>
-      <!-- <div :class="[menuVertical ? 'flex-vertical' : 'flex-line']">
-        <navigation-bar v-if="menuVertical"></navigation-bar>
-        <topMenu v-else />
-      </div> -->
     </div>
     <div class="headers-right" :class="[menuVertical ? ' ' : 'header-tops']">
-      <tabs-bar style="flex: 1; width: 0; margin-left: 10px" />
+      <div style="flex: 1; width: 0; height: 100%">
+        <tabs-bar v-if="menuVertical" />
+        <topMenu v-else />
+      </div>
       <!-- 消息记录 -->
       <div class="headers-right-box"> <tool-bar></tool-bar> </div>
     </div>
