@@ -95,7 +95,6 @@
     box-sizing: border-box;
     padding-left: 10px;
     transition: 0.3s;
-    border-right: 1px solid rgba(255, 255, 255, 0.2);
     // border-right: solid 1px #e3e8f2;
   }
 

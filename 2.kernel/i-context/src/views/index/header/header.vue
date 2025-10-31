@@ -4,7 +4,7 @@
       <app-title></app-title>
     </div>
     <div class="headers-right" :class="[menuVertical ? ' ' : 'header-tops']">
-      <div style="flex: 1; width: 0; height: 100%">
+      <div class="headers-content">
         <tabs-bar v-if="menuVertical" />
         <topMenu v-else />
       </div>
@@ -40,6 +40,7 @@
     display: flex;
     flex-direction: row;
     align-items: end;
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
     .flex-vertical {
       flex: 1 1 0%;
       height: 100%;
@@ -55,6 +56,11 @@
       display: flex;
       align-items: center;
     }
+  }
+  .headers-content {
+    flex: 1;
+    overflow: hidden;
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
   }
 
   .icon-box {

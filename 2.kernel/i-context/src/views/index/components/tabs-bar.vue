@@ -216,7 +216,7 @@
     justify-content: space-between;
     align-items: center;
     background: var(--theme-color);
-    height: 100%;
+    height: var(--header-height);
     margin-left: 0 !important;
 
     .tabs-view-wrapper {

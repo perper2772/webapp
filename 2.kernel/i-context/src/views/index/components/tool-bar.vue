@@ -265,7 +265,6 @@
       }
 
       &:nth-of-type(2) {
-        border-left: 1px solid #d8d8d8;
         font-weight: bold;
         line-height: 30px;
         font-size: 1.4rem;
