@@ -69,13 +69,13 @@
 
 .header-menu {
   width: 100%;
-  height: 100%;
-  background: var(--theme-color);
+  height: 100% !important;
+  background: var(--theme-color) !important;
   border: none !important;
   .el-menu-item,
   .el-sub-menu__title {
-    height: 35px;
-    line-height: 35px;
+    height: 35px !important;
+    line-height: 35px !important;
     font-size: 14px;
     border: none !important;
     border-radius: 4px;
@@ -84,9 +84,7 @@
       background: #fff;
       color: var(--theme-color) !important;
       .v-icon {
-        .iconfont {
-          color: var(--theme-color) !important;
-        }
+        color: var(--theme-color) !important;
       }
     }
   }
@@ -95,9 +93,7 @@
     color: var(--theme-color) !important;
     background: #fff;
     .v-icon {
-      .iconfont {
-        color: var(--theme-color) !important;
-      }
+      color: var(--theme-color) !important;
     }
   }
 
@@ -105,9 +101,7 @@
     color: var(--theme-color) !important;
     background: #fff;
     .v-icon {
-      .iconfont {
-        color: var(--theme-color) !important;
-      }
+      color: var(--theme-color) !important;
     }
   }
 
@@ -115,10 +109,8 @@
     font-size: 14px;
   }
   .v-icon {
-    .iconfont {
-      font-size: 15px;
-      color: #fff;
-    }
+    color: #fff;
+    font-size: 15px;
   }
 }
 
@@ -141,9 +133,7 @@
         padding-right: 30px !important;
         padding-left: 20px !important;
         .v-icon {
-          .iconfont {
-            color: var(--theme-color) !important;
-          }
+          color: var(--theme-color) !important;
         }
       }
     }
@@ -157,9 +147,7 @@
     .el-sub-menu.is-active > .el-sub-menu__title {
       color: var(--theme-color) !important;
       .v-icon {
-        .iconfont {
-          color: var(--theme-color) !important;
-        }
+        color: var(--theme-color) !important;
       }
     }
   }
