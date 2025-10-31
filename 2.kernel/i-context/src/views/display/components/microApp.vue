@@ -108,7 +108,6 @@
     setMicroAppUrl()
 
     const items = route.meta.view.appView.appViewUnits.find((it) => it.modPath === state.path)
-
     // 向子应用发送数据
     if (items && items.modPath) MA_SET_NAV(microAppId, items.modPath)
 
@@ -153,6 +152,7 @@
     console.log(`打开应用`, props.data.appCode, state.path)
 
     const router = useRouter()
+    state.keepAlive = !!route.meta.keepAlive
     state.microData.route = route
     state.microData.router = router
     state.microData.menuKV = useViewStore().GET_KV()
