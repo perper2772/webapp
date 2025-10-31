@@ -318,7 +318,6 @@
       rgba(0, 0, 0, 0.04) 0px 0.8px 0.8px,
       rgba(0, 0, 0, 0.03) 0px 2.3px 2px;
     position: relative;
-    height: var(--header-height);
     .tabs-view-item {
       color: #000 !important;
       border-radius: 4px;
