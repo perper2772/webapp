@@ -19,7 +19,9 @@
           <div class="main-container-views">
               <router-view v-slot="{ Component, route }">
                 <keep-alive :include="cachedComponents">
-                    <component :is="Component" :key="route.name" />
+                    <transition name="slide" mode="out-in">
+                      <component :is="Component" :key="route.name" />
+                   </transition>
                 </keep-alive>
               </router-view>
           </div>
