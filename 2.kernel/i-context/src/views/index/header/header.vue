@@ -34,6 +34,10 @@
     display: flex;
     align-content: center;
     background: var(--theme-color);
+    box-shadow:
+      rgba(0, 0, 0, 0.04) 0px 0.8px 0.8px,
+      rgba(0, 0, 0, 0.03) 0px 2.3px 2px;
+    position: relative;
   }
 
   .headers-left {
@@ -83,10 +87,6 @@
     flex-direction: row;
     justify-content: flex-start;
     align-items: center;
-    box-shadow:
-      rgba(0, 0, 0, 0.04) 0px 0.8px 0.8px,
-      rgba(0, 0, 0, 0.03) 0px 2.3px 2px;
-    position: relative;
     z-index: 9;
   }
 

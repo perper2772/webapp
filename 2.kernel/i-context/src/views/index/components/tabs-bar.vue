@@ -1,5 +1,5 @@
 <template>
-  <div :class="['tabs-view-container', computedLayout]">
+  <div :class="['tabs-view-container', computedLayout, { 'menu-vertical': !menuVertical }]">
     <v-scroll-pane class="tabs-view-wrapper" ref="scrollPane">
       <template v-for="tab in Array.from(visitedViews)" :key="tab.name">
         <router-link
@@ -40,12 +40,14 @@
   import { ref, reactive, computed, watch, nextTick } from 'vue'
   import { useRouter, useRoute } from 'vue-router'
   import { VScrollPane, VIcon } from '@e-hit/shared--modules'
-  import { useViewStore } from '@e-hit/shared--stores'
+  import { useViewStore, useAppStore } from '@e-hit/shared--stores'
   import { useTheme } from '@e-hit/shared--hooks'
   import { computedLayout } from '../../display/computedLayout.js'
   import microApp from '@micro-zoe/micro-app'
+
   import EventBus from '../../../utils/eventBus'
   const { theme } = useTheme()
+  const AppStore = useAppStore()
   const router = useRouter()
 
   const curRoute = useRoute()
@@ -60,6 +62,8 @@
     const ViewStore = useViewStore()
     return ViewStore.GET_TAB_VIEWS()
   })
+
+  const menuVertical = computed(() => AppStore.GET_CONFIG()?.layout.menuVertical)
 
   const scrollPane = ref(null)
   const tabs = ref([])
@@ -121,7 +125,7 @@
     })
   }
   const closeSelectedtab = function (view, isCloseTab = true) {
-    // 判断关闭tab 是否由 子应用决定 (isCloseTabBarFromSubApp 通过配置组件路由的时候进行配置) 
+    // 判断关闭tab 是否由 子应用决定 (isCloseTabBarFromSubApp 通过配置组件路由的时候进行配置)
     let isCloseTabBarRouteFromSubApp = JSON.parse(view?.meta?.view?.extensionFields)?.isCloseTabBarRouteFromSubApp || false
     if (isCloseTabBarRouteFromSubApp && !!isCloseTab) {
       console.log('-----关闭tab由子应用决定-----', JSON.parse(view?.meta?.view?.extensionFields))
@@ -217,8 +221,8 @@
     align-items: center;
     background: var(--theme-color);
     height: var(--header-height);
-    margin-left: 0 !important;
-
+    padding: 5px 10px;
+    
     .tabs-view-wrapper {
       display: flex;
       flex-direction: row;
@@ -234,12 +238,11 @@
         align-items: center;
         height: 100%;
         color: var(--theme-color);
-        background: var(--theme-color);
+        // background: var(--theme-color);
         color: #fff;
         padding: 0 15px;
-        border-right: 1px solid rgba(255, 255, 255, 0.2);
         font-size: 14px;
-        border-top: 2px solid transparent;
+        border-radius: 4px;
         .tabs-view-item-icon {
           display: inline-block;
           margin-right: 0.2rem;
@@ -308,5 +311,22 @@
     cursor: pointer;
     color: inherit;
     text-decoration: none;
+  }
+
+  .menu-vertical {
+    background: #fff;
+    padding: 5px 10px;
+     box-shadow:
+      rgba(0, 0, 0, 0.04) 0px 0.8px 0.8px,
+      rgba(0, 0, 0, 0.03) 0px 2.3px 2px;
+    position: relative;
+    .tabs-view-item {
+      color: #000 !important;
+      border-radius: 4px;
+    }
+    .active {
+      color: #fff !important;
+      background: var(--theme-color) !important;
+    }
   }
 </style>
