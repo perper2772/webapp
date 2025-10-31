@@ -5,18 +5,15 @@
     mode="horizontal"
     text-color="#fff"
     @select="handleSelect"
-    :ellipsis="false"
     popper-class="header-menu-popover"
   >
-    <v-scroll-pane class="tabs-view-wrapper" ref="scrollPane">
-      <template v-for="item in menuTree.filter((it) => it.menuState !== 'N')" :key="item.menuCode">
-        <subMenu v-if="item.children" :index="item.menuCode" :item="item" />
-        <el-menu-item v-else :index="item.menuCode">
-          <v-icon :value="item.menuIcon" class="menu-icon" />
-          <div>{{ item.menuName }}</div>
-        </el-menu-item>
-      </template>
-    </v-scroll-pane>
+    <template v-for="item in menuTree.filter((it) => it.menuState !== 'N')" :key="item.menuCode">
+      <subMenu v-if="item.children" :index="item.menuCode" :item="item" />
+      <el-menu-item v-else :index="item.menuCode">
+        <v-icon :value="item.menuIcon" style="margin-right: 8px" />
+        <div>{{ item.menuName }}</div>
+      </el-menu-item>
+    </template>
   </el-menu>
 </template>
 
@@ -26,15 +23,17 @@
   import { useViewStore } from '@e-hit/shared--stores'
   import subMenu from './subMenu.vue'
   import { useAppStore } from '@e-hit/shared--stores'
-  import { useRouter } from 'vue-router'
+  import { useRouter, useRoute } from 'vue-router'
   import { generateRoute } from '../../../../router'
   const AppStore = useAppStore()
   const router = useRouter()
+  const route = useRoute()
 
   const theme = computed(() => AppStore.GET_THEME())
+
   const menuTree = computed(() => useViewStore().GET_TREE())
 
-  const activeIndex = ref('1')
+  const activeIndex = computed(() => route.name)
 
   const handleSelect = (menucode) => {
     generateRoute(menucode, {}, null, router)

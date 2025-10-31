@@ -4,7 +4,7 @@
     <!--<NoteBar />-->
     <div class="app-box">
       <Header :asideShow="AppConfig.layout?.asideShow" v-if="!hiddenHeader"></Header>
-      <!-- <NoteBar /> -->
+      <tabs-bar v-if="!menuVertical"/>
       <div class="main">
         <div v-if="menuVertical">
           <side-bar />
@@ -17,13 +17,13 @@
         >
           <!-- component 页面 -->
           <div class="main-container-views">
-              <router-view v-slot="{ Component, route }">
-                <keep-alive :include="cachedComponents">
-                    <transition name="slide" mode="out-in">
-                      <component :is="Component" :key="route.name" />
-                   </transition>
-                </keep-alive>
-              </router-view>
+            <router-view v-slot="{ Component, route }">
+              <keep-alive :include="cachedComponents">
+                <transition name="slide" mode="out-in">
+                  <component :is="Component" :key="route.name" />
+                </transition>
+              </keep-alive>
+            </router-view>
           </div>
           <!-- 内部弹窗 -->
           <template v-for="item in VWindowViews" :key="item.name">
