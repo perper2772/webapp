@@ -170,7 +170,7 @@
     height: 40px;
     margin: 3px 6px;
     &:hover {
-      background: color-mix(in srgb, var(--theme-color) calc(0.1 * 100%), transparent);
+      background: color-mix(in srgb, var(--theme-color) 20%, transparent) !important;
     }
   }
 

@@ -1,12 +1,12 @@
 <template>
   <el-sub-menu :index="item.menuCode">
     <template #title>
-      <v-icon :value="item.menuIcon" />
+      <v-icon :value="item.menuIcon" style="margin-right: 8px" color="#fff" />
       <span>{{ item.menuName }}</span>
     </template>
-    <template v-for="it in item.children.filter(it => it.menuState !== 'N')" :key="it.menuCode">
+    <template v-for="it in item.children.filter((it) => it.menuState !== 'N')" :key="it.menuCode">
       <el-menu-item v-if="!it.children" :index="it.menuCode">
-        <v-icon :value="it.menuIcon" />
+        <span class="mark"></span>
         <span>{{ it.menuName }}</span>
       </el-menu-item>
       <sub-menu v-else :item="it" />
@@ -23,19 +23,11 @@
   })
 </script>
 <style lang="scss" scoped>
-  .el-sub-menu__title .v-icon,
-  .el-menu-item .v-icon {
-    margin-right: var(--small-padding);
-    width: 20px;
-    color: white;
-    font-size: var(--font-size);
-
-    :deep(img) {
-      width: 1.4rem;
-      vertical-align: middle;
-    }
-  }
-  .el-sub-menu__title .v-icon {
-    margin-right: 0;
+  .mark {
+    width: 6px;
+    height: 6px;
+    background: var(--theme-color);
+    border-radius: 50%;
+    margin-right: 10px;
   }
 </style>

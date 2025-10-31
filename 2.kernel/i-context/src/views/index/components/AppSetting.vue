@@ -6,12 +6,12 @@
         <div class="group-content">
           <div class="settings-layout">
             <el-tooltip content="顶部菜单布局">
-              <div class="setting-side-dark setting-layout-top" @click="state.layout.menuVertical = !state.layout.menuVertical">
+              <div class="setting-side-dark setting-layout-top" @click="state.layout.menuVertical = false">
                 <el-icon v-if="!state.layout.menuVertical"><Check /></el-icon>
               </div>
             </el-tooltip>
             <el-tooltip content="左侧菜单布局">
-              <div class="setting-side-dark setting-layout-left" @click="state.layout.menuVertical = !state.layout.menuVertical">
+              <div class="setting-side-dark setting-layout-left" @click="state.layout.menuVertical = true">
                 <el-icon v-if="state.layout.menuVertical"><Check /></el-icon>
               </div>
             </el-tooltip>
