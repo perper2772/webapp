@@ -114,7 +114,9 @@
 
     // 处理打开页面为同一个产品模块时，重新加载新子应用
     // microState.microAppId = `${microAppId}${new Date().getTime()}`
-    microState.microAppId = `${microAppId}-${state.path}`
+    let microAppCode =`${microAppId}${new Date().getTime()}`;
+    (state.microData.route as any).meta.view.appView.microAppCode = microAppCode
+    microState.microAppId = microAppCode
     if (!microAppId) ElMessage.warning(`请先配置子应用的 appCode`)
   }
 
