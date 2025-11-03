@@ -270,7 +270,7 @@ div:focus {
 // element-plus 表格选中样式修改颜色加深
 .el-table__body tr.current-row > td.el-table__cell,
 .el-table--striped .el-table__body tr.el-table__row--striped.current-row td.el-table__cell {
-  background: color-mix(in srgb, var(--theme-color) 20%, transparent)!important;
+  background: color-mix(in srgb, var(--theme-color) 20%, transparent) !important;
 }
 .el-table__body tr.curDayTime > td.el-table__cell,
 .el-table--striped .el-table__body tr.el-table__row--striped.curDayTime td.el-table__cell {
@@ -279,7 +279,7 @@ div:focus {
 
 // element-plus 表格悬停选中时 颜色跟选中颜色一致
 .el-table__body tr.hover-row:hover > td.el-table__cell {
-  background: color-mix(in srgb, var(--theme-color) 20%, transparent)!important;
+  background: color-mix(in srgb, var(--theme-color) 20%, transparent) !important;
 }
 
 .el-radio {
@@ -369,24 +369,27 @@ div:focus {
   }
 }
 
-.el-button:hover {
-  color: var(--el-button-hover-text-color)!important;
-  background-color: var(--el-button-hover-bg-color)!important;
-  border-color: var(--el-button-hover-border-color)!important;
-  outline: none!important;
-}
-
-.el-button {
-  --el-button-hover-bg-color: var(--el-color-white)!important;
-  --el-button-hover-text-color: var(--theme-color)!important;
-  --el-button-hover-border-color: var(--theme-color)!important;
+.el-button:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger) {
+  --el-button-hover-bg-color: color-mix(in srgb, var(--theme-color) 15%, transparent);
+  --el-button-hover-border-color: color-mix(in srgb, var(--theme-color) 15%, transparent);
 }
 
 .el-button--primary {
   --el-button-hover-text-color: var(--el-color-white)!important;
-  --el-button-hover-bg-color: var(--theme-color)!important;
-  --el-button-hover-border-color: var(--theme-color)!important;
+  --el-button-hover-bg-color: color-mix(in srgb, var(--theme-color) 80%, transparent)!important;
+  --el-button-hover-border-color: color-mix(in srgb, var(--theme-color) 0%, transparent)!important;
   --el-button-disabled-bg-color: color-mix(in srgb, var(--theme-color) 40%, transparent)!important;
   --el-button-hover-link-text-color: color-mix(in srgb, var(--theme-color) 70%, transparent)!important;
 }
 
+.el-button--primary.is-link,
+.el-button--primary.is-plain,
+.el-button--primary.is-text {
+  --el-button-text-color: var(--theme-color);
+  --el-button-bg-color: color-mix(in srgb, var(--theme-color) 15%, transparent);
+  --el-button-border-color: vvar(--theme-color);
+  --el-button-hover-text-color: var(--el-color-white);
+  --el-button-hover-bg-color: var(--theme-color);
+  --el-button-hover-border-color: var(--theme-color);
+  --el-button-active-text-color: var(--el-color-white);
+}
