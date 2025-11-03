@@ -28,12 +28,13 @@
     MA_INIT_ACTION,
     MA_WACTH_GLOBALSTORE,
     MA_SET_DATA,
+    useEventBus,
   } from '@e-hit/shared--hooks'
   import { ElMessage } from 'element-plus'
   import { routeJump } from '../../../router'
   import { useViewStore, useDictStore } from '@e-hit/shared--stores'
   import { microState } from '../../index/components/useMicroAppGuard'
-  import EventBus from '../../../utils/eventBus';
+  const { $EventBus } = useEventBus()
 
   const props = defineProps({
     data: {
@@ -132,7 +133,7 @@
   function dataListener(data: any) {
     // 监听子应用通知是否关闭tab栏
     if(data?.isCloseTabBar){
-      EventBus.emit('changeTabsBarRoute', data?.isCloseTabBar)
+      $EventBus.emit('changeTabsBarRoute', data?.isCloseTabBar)
     }
 
     if (data.type === 'ROUTEJUMP') {
