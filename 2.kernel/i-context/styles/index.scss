@@ -6,7 +6,7 @@
 
 :root {
   --theme-font-size: 12px;
-  --theme-color: #243B55;
+  --theme-color: #243b55;
   --small-padding: 4px;
   --large-space: 8px;
   --text-color: #2c3e50;
@@ -387,4 +387,6 @@ div:focus {
   --el-button-hover-bg-color: var(--theme-color);
   --el-button-hover-border-color: var(--theme-color);
   --el-button-disabled-bg-color: color-mix(in srgb, var(--theme-color) 40%, transparent);
+  --el-button-hover-link-text-color: color-mix(in srgb, var(--theme-color) 70%, transparent);
 }
+
