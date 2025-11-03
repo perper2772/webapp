@@ -65,6 +65,8 @@
     flex: 1;
     overflow: hidden;
     border-right: 1px solid rgba(255, 255, 255, 0.2);
+    height: 100%;
+    padding: 5px;
   }
 
   .icon-box {

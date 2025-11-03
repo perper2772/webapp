@@ -223,9 +223,7 @@
     justify-content: space-between;
     align-items: center;
     background: var(--theme-color);
-    height: var(--header-height);
-    padding: 5px 10px;
-    
+    height: 100%;
     .tabs-view-wrapper {
       display: flex;
       flex-direction: row;
@@ -319,7 +317,7 @@
   .menu-vertical {
     background: #fff;
     padding: 5px 10px;
-     box-shadow:
+    box-shadow:
       rgba(0, 0, 0, 0.04) 0px 0.8px 0.8px,
       rgba(0, 0, 0, 0.03) 0px 2.3px 2px;
     position: relative;

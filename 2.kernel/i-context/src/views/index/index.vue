@@ -4,7 +4,9 @@
     <!--<NoteBar />-->
     <div class="app-box">
       <Header :asideShow="AppConfig.layout?.asideShow" v-if="!hiddenHeader"></Header>
-      <tabs-bar v-if="!menuVertical"/>
+      <div v-if="!menuVertical" class="tabs-bar-container">
+        <tabs-bar v-if="!menuVertical"/>
+      </div>
       <div class="main">
         <div v-if="menuVertical">
           <side-bar />
@@ -157,6 +159,9 @@
     flex-direction: column;
     justify-content: flex-start;
     align-content: flex-start;
+  }
+  .tabs-bar-container{
+    height: var(--header-height);
   }
 
   .main {
