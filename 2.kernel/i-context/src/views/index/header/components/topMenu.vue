@@ -1,25 +1,22 @@
 <template>
-  <el-menu
-    :default-active="activeIndex"
-    class="top-menu"
-    mode="horizontal"
-    :background-color="theme.color"
-    text-color="#fff"
-    active-text-color="#ffd04b"
-    @select="handleSelect"
-    :ellipsis="false"
-    popper-class="top-menu-popover"
-  >
-    <v-scroll-pane class="tabs-view-wrapper" ref="scrollPane">
-      <template v-for="item in menuTree.filter(it => it.menuState !== 'N')" :key="item.menuCode">
+  <div class="header-menu-container">
+    <el-menu
+      :default-active="activeIndex"
+      class="header-menu"
+      mode="horizontal"
+      text-color="#fff"
+      @select="handleSelect"
+      popper-class="header-menu-popover"
+    >
+      <template v-for="item in menuTree.filter((it) => it.menuState !== 'N')" :key="item.menuCode">
         <subMenu v-if="item.children" :index="item.menuCode" :item="item" />
         <el-menu-item v-else :index="item.menuCode">
-          <v-icon :value="item.menuIcon" class="menu-icon" />
+          <v-icon :value="item.menuIcon" style="margin-right: 8px" />
           <div>{{ item.menuName }}</div>
         </el-menu-item>
       </template>
-    </v-scroll-pane>
-  </el-menu>
+    </el-menu>
+  </div>
 </template>
 
 <script setup>
@@ -28,17 +25,71 @@
   import { useViewStore } from '@e-hit/shared--stores'
   import subMenu from './subMenu.vue'
   import { useAppStore } from '@e-hit/shared--stores'
-  import { useRouter } from 'vue-router'
+  import { useRouter, useRoute } from 'vue-router'
   import { generateRoute } from '../../../../router'
   const AppStore = useAppStore()
   const router = useRouter()
+  const route = useRoute()
 
   const theme = computed(() => AppStore.GET_THEME())
+
   const menuTree = computed(() => useViewStore().GET_TREE())
 
-  const activeIndex = ref('1')
+  const activeIndex = computed(() => route.name)
 
   const handleSelect = (menucode) => {
     generateRoute(menucode, {}, null, router)
   }
 </script>
+
+<style lang="scss" scoped>
+  .header-menu-container {
+    overflow: hidden;
+    :deep(.header-menu) {
+      width: 100%;
+      height: 100%;
+      background: var(--theme-color);
+      border: none;
+      gap: 3px;
+      .el-menu-item,
+      .el-sub-menu__title {
+        height: 35px !important;
+        line-height: 35px !important;
+        font-size: 14px;
+        border: none !important;
+        border-radius: 4px;
+        &:hover {
+          background: #fff;
+          color: var(--theme-color) !important;
+          .v-icon {
+            color: var(--theme-color) !important;
+          }
+        }
+      }
+
+      .is-active .el-sub-menu__title {
+        color: var(--theme-color) !important;
+        background: #fff;
+        .v-icon {
+          color: var(--theme-color) !important;
+        }
+      }
+
+      .el-menu-item.is-active {
+        color: var(--theme-color) !important;
+        background: #fff;
+        .v-icon {
+          color: var(--theme-color) !important;
+        }
+      }
+
+      .el-sub-menu__icon-arrow {
+        font-size: 14px;
+      }
+      .v-icon {
+        color: #fff;
+        font-size: 15px;
+      }
+    }
+  }
+</style>

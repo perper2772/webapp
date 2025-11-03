@@ -230,7 +230,7 @@
 
   .main-container-views {
     width: 100%;
-    height: calc(100% - 34px);
+    height: 100%;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;

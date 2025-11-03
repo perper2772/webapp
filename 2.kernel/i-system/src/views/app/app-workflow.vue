@@ -1,4 +1,6 @@
 <template>
+  <vMain>
+
   <div class="content flex-row" style="height: 100%; width: 100%">
     <div style="width: 45%; height: 100%">
       <div style="padding: 2px">
@@ -130,6 +132,7 @@
       @done="onQueryM"
     />
   </div>
+  </vMain>
 </template>
 
 <script setup>

@@ -4,9 +4,9 @@
       <MessageRecord />
     </div>
     <div class="tool-bar-box">
-      <el-popover placement="bottom-end" :width="600" trigger="hover">
+      <el-popover placement="bottom-end" :width="380" trigger="hover" :popper-style="{ padding: 0 }">
         <template #reference>
-          <div class="headers-avatar" :style="{ backgroundImage: 'url(' + state.avatar + ')' }"></div>
+          <img src="../../../assets/image/Avatar.jpg" class="avatar" />
         </template>
         <div>
           <LogonCard />
@@ -57,92 +57,76 @@
       "
     >
       <div class="headers-right-box">
-        <el-tooltip content="切换角色" placement="left-start">
-          <el-button text @click="initUA" :style="{ padding: '0' }">
-            <v-icon value="el#UserFilled" :size="'18px'" />
-            <span class="headers-right-box-msg">切换角色</span>
-          </el-button>
-        </el-tooltip>
+        <el-button text @click="initUA" :style="{ padding: '0' }">
+          <span class="iconfont icon-qiehuanjiaose" />
+          <span class="headers-right-box-msg">切换角色</span>
+        </el-button>
       </div>
       <!-- 应用设置 -->
       <div class="headers-right-box">
-        <el-tooltip content="应用设置" placement="left-start">
-          <el-button text @click="state.drawer_change_theme = true" :style="{ padding: '0' }">
-            <v-icon value="el#Setting" :size="'18px'" />
-            <span class="headers-right-box-msg">应用设置</span>
-          </el-button>
-        </el-tooltip>
+        <el-button text @click="state.drawer_change_theme = true" :style="{ padding: '0' }">
+          <span class="iconfont icon-yingyongshezhi" />
+          <span class="headers-right-box-msg">应用设置</span>
+        </el-button>
       </div>
       <!-- 自定义远程服务设置 -->
       <div class="headers-right-box">
-        <el-tooltip content="自定义服务设置" placement="left-start">
-          <el-button text @click="state.drawer_server = true" :style="{ padding: '0' }">
-            <v-icon value="el#Setting" :size="'18px'" />
-            <span class="headers-right-box-msg">自定义服务</span>
-          </el-button>
-        </el-tooltip>
+        <el-button text @click="state.drawer_server = true" :style="{ padding: '0' }">
+          <span class="iconfont icon-zidingyifuwu" />
+          <span class="headers-right-box-msg">自定义服务</span>
+        </el-button>
       </div>
       <!-- 用户锁屏 -->
       <div class="headers-right-box">
-        <el-tooltip content="用户锁屏" placement="left-start">
-          <el-button text v-if="state.isLock == false" @click="lockwindow" :style="{ padding: '0' }">
-            <v-icon value="el#Unlock" :size="'18px'" />
-            <span class="headers-right-box-msg">用户锁屏</span>
-          </el-button>
-          <el-button text v-if="state.isLock == true" @click="lockwindow" :style="{ padding: '0' }">
-            <v-icon value="el#Lock" :size="'18px'" />
-            <span class="headers-right-box-msg">用户解屏</span>
-          </el-button>
-        </el-tooltip>
+        <el-button text v-if="state.isLock == false" @click="lockwindow" :style="{ padding: '0' }">
+          <span class="iconfont icon-yonghusuoping" />
+          <span class="headers-right-box-msg">用户锁屏</span>
+        </el-button>
+        <el-button text v-if="state.isLock == true" @click="lockwindow" :style="{ padding: '0' }">
+          <span class="iconfont icon-yonghusuoping" />
+          <span class="headers-right-box-msg">用户解屏</span>
+        </el-button>
       </div>
 
       <!-- 修改密码 -->
       <div class="headers-right-box">
-        <el-tooltip content="修改密码" placement="left-start">
-          <el-button text @click="state.isChangePassword = true" :style="{ padding: '0' }">
-            <v-icon value="el#Lock" :size="'18px'" />
-            <span class="headers-right-box-msg">修改密码</span>
-          </el-button>
-        </el-tooltip>
+        <el-button text @click="state.isChangePassword = true" :style="{ padding: '0' }">
+          <span class="iconfont icon-xiugaimima" />
+          <span class="headers-right-box-msg">修改密码</span>
+        </el-button>
       </div>
       <!-- 计算器 -->
       <div class="headers-right-box">
-        <el-tooltip content="计算器" placement="left-start">
-          <el-button text @click="state.calcVisible = true" :style="{ padding: '0' }">
-            <v-icon value="el#Tickets" :size="'18px'" />
-            <span class="headers-right-box-msg" style="padding-right: 13px">计算器</span>
-          </el-button>
-        </el-tooltip>
+        <el-button text @click="state.calcVisible = true" :style="{ padding: '0' }">
+          <span class="iconfont icon-jisuanqi" />
+          <span class="headers-right-box-msg" style="padding-right: 13px">计算器</span>
+        </el-button>
       </div>
 
       <!-- 退出系统 -->
       <div class="headers-right-box">
-        <el-tooltip content="退出系统" placement="left-start">
-          <el-button text @click="logout" :style="{ color: theme.color, padding: '0' }">
-            <v-icon value="el#SwitchButton" :size="'18px'" />
-            <span class="headers-right-box-msg">退出系统</span>
-          </el-button>
-        </el-tooltip>
+        <el-button text @click="logout" :style="{ padding: '0' }">
+          <span class="iconfont icon-tuichuxitong" />
+          <span class="headers-right-box-msg">退出系统</span>
+        </el-button>
       </div>
     </div>
 
     <!-- 应用设置窗口 -->
-    <el-drawer :with-header="false" v-model="state.drawer_change_theme" direction="rtl" size="400px">
-      <AppSetting :height="state.vh" v-if="state.drawer_change_theme"></AppSetting>
-    </el-drawer>
+    <AppSetting v-model="state.drawer_change_theme" />
 
     <!-- 自定义服务设置 -->
     <AutoServer v-model="state.drawer_server" />
 
     <!-- 切换角色窗口 -->
-    <v-window v-if="state.UaVisible" v-model="state.UaVisible" width="900px" title="角色切换">
+    <v-window v-if="state.UaVisible" v-model="state.UaVisible" :width="650" title="角色切换">
       <div class="flex-column" style="width: 100%; height: 100%">
         <RoleCard />
       </div>
     </v-window>
 
     <!--  修改密码窗口  -->
-    <VWindow v-if="state.isChangePassword" v-model="state.isChangePassword" title="修改密码">
+    <VWindow v-if="state.isChangePassword" v-model="state.isChangePassword" title="修改密码" :width="400">
       <ChangePassword @hideChangePassword="state.isChangePassword = false"></ChangePassword>
     </VWindow>
 
@@ -242,6 +226,12 @@
     margin-right: 5px;
     margin-left: 5px;
   }
+  .avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
 
   .el-drawer__body {
     height: 100vh !important;
@@ -264,13 +254,10 @@
     display: flex;
     justify-content: center;
     align-items: center;
-
+    color: #ffffff;
     p {
       margin: 0;
       padding: 0 10px;
-      line-height: 1.4em;
-      font-family: '思源黑体 CN Regular';
-
       span {
         &:nth-of-type(2) {
           display: block;
@@ -278,7 +265,6 @@
       }
 
       &:nth-of-type(2) {
-        border-left: 1px solid #d8d8d8;
         font-weight: bold;
         line-height: 30px;
         font-size: 1.4rem;
@@ -389,5 +375,22 @@
   .headers-right-box-msg {
     color: #333 !important;
     padding-left: 5px;
+  }
+  .iconfont {
+    color: var(--theme-color);
+    font-size: 14px;
+  }
+  :deep {
+    .el-drawer__header {
+      margin-bottom: 0;
+      border-bottom: 1px solid #e4e7ed;
+      padding: 15px 20px;
+    }
+    .el-drawer__footer {
+      border-top: 1px solid #e4e7ed;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: center;
+    }
   }
 </style>

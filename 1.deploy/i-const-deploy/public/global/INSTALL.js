@@ -25,14 +25,6 @@ APP_GLOBAL.CONFIG = {
   APP_NAME_EN: 'Hospital Information System',
   APP_NAME_ICON: './image/logo/from_title.png',
   AVATAR: './image/avatar/Avatar_02.gif',
-  //   PAY_URL: 'http://192.168.110.75/dev/kzkj/hos/pay',
-  //   FILE_URL: 'http://localhost:8080/dev/kzkj/hos',
-  //   WEB_SOCKET_URL: 'http://192.168.10.103:8083/pro/kzkj/hos',
-  //   Blood_Sugar_URL: 'http://192.168.10.92:8080',
-  //   Nosocomial_Infections_URL: 'http://192.168.10.88:8080',
-  //   Holographic_View_URL: 'http://192.168.10.82:60000',
-  //   // APP_LOGO: '../image/logo/logo_chengan_01.png',
-  //   APP_LOGIN_LOGO: '../image/logo/logo_chengan_02.png',
 }
 
 //登录页轮播图,后期做配置
@@ -45,33 +37,6 @@ APP_GLOBAL.APP_LOGIN_ICON = {
 }
 
 APP_GLOBAL.ICONS = [
-  { type: 'el', label: 'Menu', value: 'Menu' },
-  { type: 'element', label: 'Link', value: 'Link' },
-  { type: 'el', label: 'Star', value: 'Star' },
-  { type: 'el', label: 'Setting', value: 'Setting' },
-  { type: 'el', label: 'Position', value: 'Position' },
-  { type: 'el', label: 'User', value: 'User' },
-  { type: 'el', label: 'Warning', value: 'Warning' },
-  { type: 'el', label: 'More', value: 'More' },
-  { type: 'el', label: 'Edit', value: 'Edit' },
-  { type: 'el', label: 'Delete', value: 'Delete' },
-  { type: 'el', label: 'Operation', value: 'Operation' },
-  { type: 'el', label: 'InfoFilled', value: 'InfoFilled' },
-  { type: 'el', label: 'WarningFilled', value: 'WarningFilled' },
-  { type: 'el', label: 'HomeFilled', value: 'HomeFilled' },
-  { type: 'el', label: 'Tools', value: 'Tools' },
-  { type: 'el', label: 'UploadFilled', value: 'UploadFilled' },
-  { type: 'el', label: 'Histogram', value: 'Histogram' },
-  { type: 'el', label: 'Share', value: 'Share' },
-  { type: 'el', label: 'Grid', value: 'Grid' },
-  { type: 'el', label: 'Promotion', value: 'Promotion' },
-  { type: 'el', label: 'FolderOpened', value: 'FolderOpened' },
-  { type: 'el', label: 'Tickets', value: 'Tickets' },
-  { type: 'el', label: 'FirstAidKit', value: 'FirstAidKit' },
-  { type: 'el', label: 'Platform', value: 'Platform' },
-  { type: 'el', label: 'BellFilled', value: 'BellFilled' },
-  { type: 'el', label: 'Printer', value: 'Printer' },
-  { type: 'el', label: 'Phone', value: 'Phone' },
   { type: 'image', value: 'avatar', value: './image/avatar/Avatar.jpg' }, //图片
 ]
 
@@ -111,14 +76,3 @@ APP_GLOBAL.ENV.PRO = {
 }
 //注册全局方法
 APP_GLOBAL.FUNC = {}
-
-// 打印机名称
-APP_GLOBAL.PRINT_NAME = {
-  P_HS: 'HS-C180', // 小票打印机
-  P_DL: 'DL-730K', // 三联纸打印机
-  P_DZ: 'DZ-730K', // 贴纸打印机（如：滴住单，瓶签） [小型的：纸张尺寸一般为：50mm*25mm]
-  P_DZ_N: 'DZ-730K-N', // 贴纸打印机（如：滴住单，瓶签）[大型的：纸张尺寸一般为：65mm*40mm]
-  P_DM: 'DM-730K', // 腕带类型打印机（如：住院成人腕带）
-  P_DA4: 'DA4-730K', // A4打印机
-  P_DA5: 'DA5-730K', // A5打印机
-}

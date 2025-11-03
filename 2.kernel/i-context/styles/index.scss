@@ -1,8 +1,8 @@
-@import "./iconfont/iconfont.css";
-@import "./layout.scss";
-@import "./common.scss";
-@import "../src/views/display/styles/view-layout.scss";
-@import "../src/views/display/styles/view-utils.scss";
+@import './iconfont/iconfont.css';
+@import './layout.scss';
+@import './common.scss';
+@import '../src/views/display/styles/view-layout.scss';
+@import '../src/views/display/styles/view-utils.scss';
 
 :root {
   --theme-font-size: 12px;
@@ -10,7 +10,7 @@
   --small-padding: 4px;
   --large-space: 8px;
   --text-color: #2c3e50;
-  --bg-color: #fff;
+  --bg-color: rgba(255, 255, 255, 1);
   --border-color: #eaecef;
   --box-shadow: #f0f1f2;
   --card-shadow: rgba(0, 0, 0, 0.15);
@@ -20,11 +20,13 @@
   --theme-padding: var(--theme-default-padding);
   --theme-margin: var(--theme-default-margin);
   --white: #fff;
-  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans",
-    "Droid Sans", "Helvetica Neue", STHeiti, "Microsoft YaHei", SimSun, sans-serif;
-  --font-family-fancy: Georgia Pro, Crimson, Georgia, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
-    Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", STHeiti, "Microsoft YaHei", SimSun, sans-serif;
-  --font-family-code: Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
+  --font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    STHeiti, 'Microsoft YaHei', SimSun, sans-serif;
+  --font-family-fancy:
+    Georgia Pro, Crimson, Georgia, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans',
+    'Droid Sans', 'Helvetica Neue', STHeiti, 'Microsoft YaHei', SimSun, sans-serif;
+  --font-family-code: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
   --success-color: var(--el-color-success);
   --warning-color: var(--el-color-warning);
   --danger-color: var(--el-color-danger);
@@ -43,11 +45,13 @@
   --theme-small-padding: 6px 4px;
   --theme-list-margin: 4px 0;
   --theme-list-padding: var(--small-padding) 0;
+  --theme-box-shadow: inset 0 -1px 0 0 rgba(100, 121, 143, 0.12);
 }
 
 .cover-all {
   width: 100%;
   height: 100%;
+  background: white;
 }
 
 // 修改 element 大 主题时样式
@@ -59,26 +63,6 @@
 .el-form-item--large {
   --font-size: var(--theme-font-size);
   font-size: var(--theme-font-size);
-}
-.el-table--large .cell {
-  padding: 0 2px;
-}
-
-.el-table--large .el-table__cell,
-.el-table--default .el-table__cell {
-  padding: calc(var(--theme-font-size) / 3) 2px;
-}
-
-.el-table--default .cell {
-  padding: 0 calc(var(--theme-font-size) / 8);
-}
-
-.el-table--small .cell {
-  padding: 0 calc(var(--theme-font-size) / 8);
-}
-
-.el-radio-button--large .el-radio-button__inner {
-  padding: 6px;
 }
 
 .el-button,
@@ -123,7 +107,7 @@ micro-app-body {
   height: 100%;
   overflow: hidden;
 
-  & > div[id*="i-hos-"] {
+  & > div[id*='i-hos-'] {
     height: 100%;
     overflow: hidden;
   }
@@ -158,7 +142,7 @@ div:focus {
     visibility: hidden;
     display: block;
     font-size: 0;
-    content: " ";
+    content: ' ';
     clear: both;
     height: 0;
   }
@@ -320,8 +304,8 @@ div:focus {
 }
 
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -383,4 +367,24 @@ div:focus {
   .el-input-number .el-input__wrapper {
     padding: 0 var(--small-padding) !important;
   }
+}
+
+.el-button:hover {
+  color: var(--el-button-hover-text-color);
+  background-color: var(--el-button-hover-bg-color);
+  border-color: var(--el-button-hover-border-color);
+  outline: none;
+}
+
+.el-button {
+  --el-button-hover-bg-color: var(--el-color-white);
+  --el-button-hover-text-color: var(--theme-color);
+  --el-button-hover-border-color: var(--theme-color);
+}
+
+.el-button--primary {
+  --el-button-hover-text-color: var(--el-color-white);
+  --el-button-hover-bg-color: var(--theme-color);
+  --el-button-hover-border-color: var(--theme-color);
+  --el-button-disabled-bg-color: color-mix(in srgb, var(--theme-color) 40%, transparent);
 }

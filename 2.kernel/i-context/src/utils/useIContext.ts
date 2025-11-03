@@ -2,7 +2,6 @@ import { App } from 'vue'
 import { useViewStore } from '@e-hit/shared--stores'
 export default function installContext() {
   //缓存组件信息
-  const ViewStore = useViewStore()
   const modules = import.meta.glob('../views/**/**.vue')
   const internal = import.meta.glob('../../../../internal/i-messsage/src/views/**/**.vue')
   const system = import.meta.glob('../../../i-system/src/views/**/**.vue')
@@ -28,7 +27,4 @@ export default function installContext() {
     const file_key = 'internal/' + key.split('internal/')[1]
     CACHE_MODULES[file_key] = _internal[key]
   }
-
-  //缓存引入的组件路径
-  ViewStore.CACHE_MODULES(CACHE_MODULES)
 }

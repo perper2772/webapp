@@ -1,16 +1,25 @@
 :root {
-  --lay-default: 18vw; // 左侧菜单栏默认宽度
-  --side-collapse-width: 68px; // 左侧菜单栏收起宽度
-  --header-height: 40px; // header高度
+  --lay-default: 220px; // 左侧菜单栏默认宽度
+  --side-collapse-width: 78px; // 左侧菜单栏收起宽度
+  --header-height: 45px; // header高度
+  --tab-height: 45px; // tab高度
+  --main-background: #f6f9fc; // 主区域背景色
+}
+
+// 根据屏幕分辨率展示左边菜单栏和右侧内容展示区域的大小
+@media screen and (max-width: 1440px) {
+  :root {
+    --lay-default: 230px;
+  }
 }
 
 .lay-sider-default {
-  width: 18vw;
+  width: var(--lay-default);
 }
 
 .lay-sider-expansion {
   transition: 0.3s;
-  width: 18vw;
+  width: var(--lay-default);
 }
 
 .lay-sider-colapse {
@@ -18,7 +27,7 @@
 }
 
 .lay-expansion-container {
-  width: 82vw;
+  width: calc(100% - var(--lay-default));
 }
 
 .lay-colapse-container {
@@ -34,37 +43,12 @@
 .main-container > .p-main-collapse,
 .v-canvas > .v-adaptor > .p-main-collapse {
   transition: 0.3s;
-  margin-left: var(--side-collapse-width);
-  width: calc(100% - var(--side-collapse-width));
+  width: 100%;
 }
 
 .main-container > .p-main-expansion,
 .v-canvas > .v-adaptor > .p-main-expansion {
-  margin-left: 18vw;
-  width: calc(100% - 18vw);
-}
-
-// 根据屏幕分辨率展示左边菜单栏和右侧内容展示区域的大小
-@media screen and (min-width: 1440px) {
-  .lay-sider-default,
-  .lay-sider-expansion {
-    width: 210px;
-  }
-
-  .main-container > .p-main-expansion,
-  .v-canvas > .v-adaptor > .p-main-expansion {
-    transition: 0.3s;
-    margin-left: 210px;
-    width: calc(100% - 210px) !important;
-  }
-
-  .float-menu {
-    width: calc(210px - var(--side-collapse-width));
-  }
-
-  .lay-expansion-container {
-    width: calc(100% - 210px);
-  }
+  width: 100%;
 }
 
 // 低分率下间距变小
@@ -83,39 +67,41 @@
   }
 }
 
-// 框架
-.top-menu {
-  height: 100%!important;
-  border: none!important;
-
-  .v-icon {
-    color: white;
-    margin-right: var(--small-padding);
+.header-menu-popover {
+  .el-menu {
+    .el-menu-item {
+      margin: 0 10px;
+      font-size: 14px;
+      color: #000 !important;
+      border-radius: 4px;
+      margin-bottom: 2px;
+      &:hover {
+        background: color-mix(in srgb, var(--theme-color) 20%, transparent)!important;
+      }
+    }
+    .el-sub-menu {
+      .el-sub-menu__title {
+        font-size: 14px;
+        color: #000 !important;
+        padding-right: 30px !important;
+        padding-left: 20px !important;
+        .v-icon {
+          color: var(--theme-color) !important;
+        }
+      }
+    }
+    .el-menu-item.is-active {
+      color: #fff !important;
+      background: var(--theme-color) !important;
+      .mark {
+        background: #fff !important;
+      }
+    }
+    .el-sub-menu.is-active > .el-sub-menu__title {
+      color: var(--theme-color) !important;
+      .v-icon {
+        color: var(--theme-color) !important;
+      }
+    }
   }
-
-  .el-sub-menu__title {
-    padding-right: 0;
-  }
-}
-
-// & > div[id*="i-hos-"] {
-// 菜单顶部栏
-// div[id*="el-popper-container-"]>.top-menu-popover{
-//   width: 202px;
-//   max-height: 85vh;
-//   overflow-y: auto;
-// }
-.top-menu-popover::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
-}
-
-.top-menu-popover::-webkit-scrollbar-thumb {
-  border-radius: 4px;
-  background: var(--border-color);
-}
-
-.top-menu-popover::-webkit-scrollbar-track-piece {
-  border-radius: 4px;
-  background: var(--theme-color);
 }

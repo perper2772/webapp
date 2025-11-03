@@ -1,6 +1,6 @@
 <template>
   <micro-app
-    :name="state.microAppId"
+    :name="microState.microAppId"
     :url="state.appUrl"
     iframe
     clear-data
@@ -13,6 +13,7 @@
     @error="handleError"
     :data="state.microData"
     @datachange="handleDataChange"
+    disableScopecss
   ></micro-app>
 </template>
 
@@ -31,6 +32,8 @@
   import { ElMessage } from 'element-plus'
   import { routeJump } from '../../../router'
   import { useViewStore, useDictStore } from '@e-hit/shared--stores'
+  import { microState } from '../../index/components/useMicroAppGuard'
+  import EventBus from '../../../utils/eventBus';
 
   const props = defineProps({
     data: {
@@ -57,7 +60,7 @@
       BASEURL: window.APP_GLOBAL.CONFIG.BASE_URL,
     },
   })
-const subscribeAry: Record<string, any>[] = []
+  const subscribeAry: Record<string, any>[] = []
 
   const route = useRoute()
   // import NProgress from 'nprogress'
@@ -66,7 +69,7 @@ const subscribeAry: Record<string, any>[] = []
   watch(
     () => props.data.modPath,
     (newVal, oldVal) => {
-      MA_SET_DATA(state.microAppId, state.microData, (name) => {
+      MA_SET_DATA(microState.microAppId, state.microData, (name) => {
         console.log(`MA_SET_DATA->name`, name)
       })
       parseTemplate()
@@ -83,17 +86,18 @@ const subscribeAry: Record<string, any>[] = []
     Promise.resolve()
       .then((res) => {
         //初始化子应用数据
-        return MA_SYNC_DATA(state.microAppId)
+        return MA_SYNC_DATA( microState.microAppId) 
+    
       })
       .then(() => {
         //发送子应用渲染组件
-        return MA_SET_NAV(state.microAppId, state.path)
+        return MA_SET_NAV(microState.microAppId, state.path)
       })
       .then(() => {
         //添加监听
-        subscribeAry.push(MA_WACTH_GLOBALSTORE(state.microAppId))
+        subscribeAry.push(MA_WACTH_GLOBALSTORE(microState.microAppId))
         //监听来自子应用的数据
-        MA_WACTH_DATA(state.microAppId, dataListener)
+        MA_WACTH_DATA(microState.microAppId, dataListener)
       })
   }
 
@@ -104,12 +108,14 @@ const subscribeAry: Record<string, any>[] = []
     setMicroAppUrl()
 
     const items = route.meta.view.appView.appViewUnits.find((it) => it.modPath === state.path)
-
     // 向子应用发送数据
     if (items && items.modPath) MA_SET_NAV(microAppId, items.modPath)
 
     // 处理打开页面为同一个产品模块时，重新加载新子应用
-    state.microAppId = `${microAppId}${new Date().getTime()}`
+    // microState.microAppId = `${microAppId}${new Date().getTime()}`
+    let microAppCode =`${microAppId}${new Date().getTime()}`;
+    (state.microData.route as any).meta.view.appView.microAppCode = microAppCode
+    microState.microAppId = microAppCode
     if (!microAppId) ElMessage.warning(`请先配置子应用的 appCode`)
   }
 
@@ -123,8 +129,11 @@ const subscribeAry: Record<string, any>[] = []
     return state.appUrl
   }
   //监听子应用发送的数据
-  function dataListener(data) {
-    console.log('来自' + props.data.appCode + '的数据', data)
+  function dataListener(data: any) {
+    // 监听子应用通知是否关闭tab栏
+    if(data?.isCloseTabBar){
+      EventBus.emit('changeTabsBarRoute', data?.isCloseTabBar)
+    }
 
     if (data.type === 'ROUTEJUMP') {
       routeJump(data.value, data.query)
@@ -143,6 +152,7 @@ const subscribeAry: Record<string, any>[] = []
     console.log(`打开应用`, props.data.appCode, state.path)
 
     const router = useRouter()
+    state.keepAlive = !!route.meta.keepAlive
     state.microData.route = route
     state.microData.router = router
     state.microData.menuKV = useViewStore().GET_KV()
@@ -160,8 +170,8 @@ const subscribeAry: Record<string, any>[] = []
   const handleUnmount = function () {
     console.log(props.data.appCode + '卸载了')
     // 解绑监听子应用的函数
-    microApp.removeDataListener(state.microAppId, dataListener)
-    microApp.clearDataListener(state.microAppId)
+    microApp.removeDataListener(microState.microAppId, dataListener)
+    microApp.clearDataListener(microState.microAppId)
     for (var i = 0, len = subscribeAry.length; i < len; i++) {
       if (typeof subscribeAry[i] == 'function') {
         subscribeAry[i]()
@@ -172,7 +182,7 @@ const subscribeAry: Record<string, any>[] = []
   const handleBeforeMount = function () {
     //console.log(props.data.appCode+'即将被渲染')
     //初始化
-    MA_INIT_ACTION(state.microAppId)
+    MA_INIT_ACTION(microState.microAppId)
   }
 
   const handleError = function (err) {

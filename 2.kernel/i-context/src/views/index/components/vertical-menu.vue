@@ -1,47 +1,42 @@
 <template>
   <div class="v-menu">
-    <div class="v-menu-item" v-for="item in state.data.filter((it) => it.menuState !== 'N')" :key="item.menuCode">
+    <div
+      :class="[item.children ? 'v-menu-item' : 'v-sub-menu']"
+      v-for="item in state.data.filter((it) => it.menuState !== 'N')"
+      :key="item.menuCode"
+    >
       <div
-        class="v-menu-title"
-        :style="{
-          color: state.hoverKey == item.menuCode ? state.hoverStyle.color : state.leaveStyle.color,
-          background: state.hoverKey == item.menuCode ? state.hoverStyle.background : state.leaveStyle.background,
-        }"
-        @mouseover="hoverMenu($event, item)"
-        @mouseleave="leaveMenu($event, item)"
+        :class="['v-menu-title', { active: item.menuCode == curRoute.name && !item.children }]"
         @click="nodeClick($event, item)"
       >
         <div class="flex-row v-menu-title-text">
-          <v-icon
-            :value="item.menuIcon"
-            :size="state.fontSize"
-            :color="state.hoverKey == item.menuCode ? state.hoverStyle.color : iconColor"
-          />
+          <span class="mark" v-if="!!item.menuPid && !item.children"></span>
+          <v-icon :value="item.menuIcon" :size="state.fontSize" v-else />
           <span class="menu-text">{{ item.menuName }}</span>
         </div>
         <span v-if="item.children && item.children.length" :style="{ width: state.fontSize }">
           <v-icon
-            value="el#ArrowDown"
+            value="el#ArrowRight"
             :size="state.fontSize"
-            :color="iconColor"
-            :class="{ 'negative-rotate': isOpen(item.menuCode), 'fc-theme': item.menuCode == state.activeId }"
-            :style="{ transition: 'transform 0.4s' }"
+            color="#111c2c"
+            :class="{ 'negative-rotate': isOpen(item.menuCode) }"
           />
         </span>
       </div>
-      <div v-if="item.children && item.children.length" v-show="isOpen(item.menuCode)" :style="{ 'padding-left': '14px' }">
-        <vertical-menu
-          :data="item.children"
-          :active-id="state.activeId"
-          :text-color="state.textColor"
-          :active-color="state.activeColor"
-          :iconColor="iconColor"
-          :font-size="state.fontSize"
-          :expand="state.expand"
-          @node-click="emit('node-click', $event)"
-        >
-        </vertical-menu>
-      </div>
+      <vertical-menu
+        style="padding-left: 16px"
+        :data="item.children"
+        :active-id="state.activeId"
+        :text-color="state.textColor"
+        :active-color="state.activeColor"
+        :iconColor="iconColor"
+        :font-size="state.fontSize"
+        :expand="state.expand"
+        @node-click="emit('node-click', $event)"
+        v-if="item.children && item.children.length"
+        v-show="isOpen(item.menuCode)"
+      >
+      </vertical-menu>
     </div>
   </div>
 </template>
@@ -49,8 +44,11 @@
 <script setup>
   import { reactive, getCurrentInstance, watch, computed } from 'vue'
   import { VIcon } from '@e-hit/shared--modules'
+  import { useRoute } from 'vue-router'
+
   const { proxy } = getCurrentInstance()
   const _this = proxy
+  const curRoute = useRoute()
   const props = defineProps({
     data: {
       type: Array,
@@ -136,25 +134,10 @@
     }
     $event.stopPropagation()
   }
-  const hoverMenu = function ($event, item) {
-    state.hoverKey = item.menuCode
-    state.hoverStyle.background = state.activeColor
-    state.hoverStyle.color = '#FFF'
-    //$event.currentTarget.style['background'] = state.activeColor;
-    //$event.currentTarget.style['color'] = "#FFF";
-  }
-  const leaveMenu = function ($event, item) {
-    state.hoverKey = null
-    state.hoverStyle.background = 'transparent'
-    state.hoverStyle.color = state.textColor
-
-    //$event.currentTarget.style['background'] ='transparent';
-    // $event.currentTarget.style['color'] = state.textColor;
-  }
 </script>
 <style lang="scss" scoped>
   .v-menu {
-    font-size: var(--theme-font-size);
+    font-size: 14px;
     display: flex;
     display: inline-flex;
     display: -webkit-flex; /* Safari */
@@ -168,6 +151,7 @@
     display: inline-flex;
     display: -webkit-flex; /* Safari */
     flex-direction: column;
+    // margin: 3px 15px;
   }
 
   .v-menu-title {
@@ -176,28 +160,45 @@
     display: -webkit-flex; /* Safari */
     flex-direction: row;
     flex-wrap: wrap;
-    padding: 4px;
     justify-content: space-between;
     align-items: center;
+    border-radius: 4px;
+    padding: 8px 10px;
+    color: var(--theme-color);
+    font-weight: bold;
+    cursor: pointer;
+    height: 40px;
+    margin: 3px 6px;
+    &:hover {
+      background: color-mix(in srgb, var(--theme-color) 20%, transparent) ;
+    }
   }
 
   :deep(.v-menu-title-text .iconfont) {
-    font-size: 1.2rem;
+    font-size: 14px;
   }
 
   .v-menu-title-text {
     flex-wrap: nowrap;
     justify-content: flex-start;
     align-items: center;
-    margin-left: var(--small-padding);
+    position: relative;
+    flex: 1;
+    overflow: hidden;
     .menu-text {
-      font-size: 1.2rem;
+      font-size: 14px;
       display: inline-block;
-      cursor: default;
       margin-left: 6px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      color: #111c2c;
+    }
+    .mark {
+      width: 5px;
+      height: 5px;
+      background: #516381;
+      border-radius: 50%;
     }
 
     :deep(img) {
@@ -206,6 +207,16 @@
   }
 
   .negative-rotate {
-    transform: rotate(180deg);
+    transform: rotate(90deg);
+  }
+
+  .active {
+    background: var(--theme-color) !important;
+    .menu-text {
+      color: #ffffff !important;
+    }
+    .mark {
+      background: #ffffff !important;
+    }
   }
 </style>

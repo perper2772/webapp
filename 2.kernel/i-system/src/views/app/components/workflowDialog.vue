@@ -1,6 +1,6 @@
 <template>
   <VWindow title="菜单配置" v-model="dialogVisible" width="460px">
-    <el-form :model="state.menuForm" label-width="70" onsubmit="return false;">
+    <el-form :model="state.menuForm" label-width="120" onsubmit="return false;">
       <el-form-item label="菜单编码" prop="menuCode">
         <el-input disabled v-model="state.menuForm.menuCode">
           <template #suffix>
@@ -91,6 +91,12 @@
           <el-radio :value="false">否</el-radio>
         </el-radio-group>
       </el-form-item>
+      <el-form-item label="关闭是否通知子应用" prop="menuKeepAlive">
+        <el-radio-group v-model="state.isCloseTabBarRouteFromSubApp">
+          <el-radio :value="true">是</el-radio>
+          <el-radio :value="false">否</el-radio>
+        </el-radio-group>
+      </el-form-item>
       <el-form-item label="url参数" prop="extensionFields">
         <el-input v-model="state.menuForm.extensionFields.urlParams" maxlength="300"> </el-input>
       </el-form-item>
@@ -139,6 +145,7 @@
   const state = reactive({
     menuForm: { ...props.form },
     appviewUrl: APP_GLOBAL.API['BASIS']['appview-list'],
+    isCloseTabBarRouteFromSubApp: props.form.extensionFields?.isCloseTabBarRouteFromSubApp || false,
   })
 
   // 业务操作
@@ -147,6 +154,10 @@
     const url = APP_GLOBAL.API['BASIS']['work-flow-menu-save']
 
     state.moduleLoading = true
+    state.menuForm.extensionFields = {
+      ...state.menuForm.extensionFields,
+      isCloseTabBarRouteFromSubApp: state.isCloseTabBarRouteFromSubApp,
+    }
     let params = {
       ...state.menuForm,
       extensionFields: JSON.stringify(state.menuForm.extensionFields || {}),

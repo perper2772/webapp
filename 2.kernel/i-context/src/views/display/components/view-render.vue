@@ -1,5 +1,8 @@
 <template>
-  <div :class="computedLayout" :style="{ height: state.data.showLabel == 'Y' ? 'calc(100% - 24px)' : '100%' }">
+  <div
+    :class="['v-main-view-render', computedLayout]"
+    :style="{ height: state.data.showLabel == 'Y' ? 'calc(100% - 24px)' : '100%' }"
+  >
     <template v-if="!state.path">
       <div class="empty-info"> 渲染面板 </div>
     </template>
@@ -8,49 +11,44 @@
         <v-icon :value="state.data.labelIcon" :size="'14px'" :style="{ 'margin-right': '4px' }" />
         <span>{{ state.data.label }}</span>
       </div>
-      <div class="cover-all">
-        <displayForm
-          v-if="state.data.modType === 'vform' || !/\.vue$/.test(state.path)"
-          v-model="state.form"
-          :formId="state.path"
-          :routeJump="routeJump"
-        />
-        <template
-          v-else-if="
-            state.data.appCode &&
-            (state.data.appCode.indexOf('kernel--') !== -1 || state.data.appCode.indexOf('internal--') != '-1')
-          "
-        >
-          <component v-if="state.component" :is="state.component"></component>
-          <iframe v-else style="border: none" width="100%" height="100%" v-bind:src="state.path"></iframe>
-        </template>
-        <template v-else>
-          <!-- 集成 micro-app -->
-          <microApp :data="modelValue" />
-        </template>
+      <displayForm
+        v-if="state.data.modType === 'vform' || !/\.vue$/.test(state.path)"
+        v-model="state.form"
+        :formId="state.path"
+        :routeJump="routeJump"
+      />
+      <template
+        v-else-if="
+          state.data.appCode &&
+          (state.data.appCode.indexOf('kernel--') !== -1 || state.data.appCode.indexOf('internal--') != '-1')
+        "
+      >
+        <component v-if="state.component" :is="state.component"></component>
+        <iframe v-else style="border: none" width="100%" height="100%" v-bind:src="state.path"></iframe>
+      </template>
+      <template v-else>
+        <!-- 集成 micro-app -->
+        <microApp :data="modelValue" />
+      </template>
 
-        <!-- 只读模式 -->
-        <template v-if="props.renderType == 'D'">
-          <view-mask :z-index="state.zIndex"></view-mask>
-        </template>
-      </div>
+      <!-- 只读模式 -->
+      <template v-if="props.renderType == 'D'">
+        <view-mask :z-index="state.zIndex"></view-mask>
+      </template>
     </template>
     <boxDialogue v-if="state.boxVisbile" v-model="state.boxVisbile" :item="state.boxItem" />
   </div>
 </template>
 <script setup>
-  import { reactive, markRaw, watch } from 'vue'
-  import { useViewStore } from '@e-hit/shared--stores'
+  import { reactive, markRaw, defineAsyncComponent } from 'vue'
   import ViewMask from './view-mask.vue'
   import { VIcon } from '@e-hit/shared--modules'
   import microApp from './microApp.vue'
   import { displayForm } from '@e-hit/shared--i-designer'
 
-  const ViewStore = useViewStore()
   import { computedLayout } from '../computedLayout.js'
   import boxDialogue from './boxDialogue.vue'
   import { routeJump } from '../../../router/index'
- 
 
   const props = defineProps({
     modelValue: {
@@ -77,7 +75,7 @@
     boxItem: null,
   })
 
-  function renderComponent() {
+  async function renderComponent() {
     state.path = state.data.modPath
     console.log(`打开应用`, state.data.appCode, state.path)
     state.form = {}
@@ -88,23 +86,32 @@
       state.data.appCode.indexOf('internal--') != '-1'
     ) {
       //判断是否已导入的vue组件
-      const modules = ViewStore.GET_MODULES()
       if (state.path) {
-        //是否注册过的组件
-        if (modules[state.path]) {
-          modules[state.path]().then((mod) => {
-            const components = mod.default
-            state.component = markRaw(components)
-            // defineAsyncComponent 方法会影响缓存
-            // defineAsyncComponent(
-            //   () =>
-            //     new Promise((resolve, reject) => {
-            //       resolve(mod.default)
-            //     })
-            // )
-          })
+        if (import.meta.env.DEV) {
+          let path = state.path
+          // 根据类型加载文件
+          if (state.path.includes('kernel')) {
+            path = `../../../../../../2.${state.path}`
+          } else if (state.path.includes('internal')) {
+            path = `../../../../../../${state.path}`
+          }
+          state.component = markRaw(
+            defineAsyncComponent({
+              loader: () => import(/* @vite-ignore */ path),
+              errorComponent: () => `<h1>error</h1>`,
+            })
+          )
         } else {
-          // ElMessage.warning(`请先配置子应用的 appCode`)
+          try {
+            const res = await fetch(`./.vite/manifest.json`)
+            const manifest = await res.json()
+            const itme = Object.keys(manifest).find((k) => k.includes(state.path))
+            const fileUrl = window.location.origin + window.location.pathname + manifest[itme].file
+            const mod = await import(/* @vite-ignore */ fileUrl)
+            state.component = markRaw(mod.default)
+          } catch (err) {
+            console.error('[DynamicModules] 加载 manifest.json 失败:', err)
+          }
         }
       }
     } else {
@@ -118,6 +125,7 @@
     width: 100%;
     height: 100%;
   }
+
   micro-app-body {
     width: 100%;
     height: 100%;
@@ -126,6 +134,7 @@
   .icon-move {
     border-color: var(--theme-color);
   }
+
   .label {
     height: 24px;
     font-size: 12px;
@@ -133,5 +142,9 @@
     justify-content: flex-start;
     align-items: center;
     padding: 4px;
+  }
+
+  .v-main-view-render {
+    background: #ffffff;
   }
 </style>

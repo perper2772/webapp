@@ -2,12 +2,12 @@
   <div class="message-record">
     <!-- 系统消息徽章，点击弹出系统消息弹窗 -->
     <el-tooltip content="系统消息" :hide-after="0">
-      <el-icon size="18" class="system" @click="isSystemVisible = true"><Bell /> </el-icon>
+      <v-icon value="iconfont#icon-gonggao" size="18px" @click="isSystemVisible = true" class="system" color="#fff" />
     </el-tooltip>
     <!-- 业务消息徽章，点击弹出业务消息弹窗 -->
     <el-tooltip content="业务消息" :hide-after="0">
       <el-badge :value="businessMessageNum" class="business" @click="isBusinessVisible = true">
-        <el-icon size="18"> <ChatDotRound /></el-icon>
+        <v-icon value="iconfont#icon-xiaoxi" size="18px" color="#fff" />
       </el-badge>
     </el-tooltip>
     <!-- 业务消息弹窗组件 -->
@@ -18,12 +18,12 @@
 </template>
 
 <script setup lang="ts">
-  import { ref,computed, onMounted, onUnmounted } from 'vue'
+  import { ref, computed, onMounted, onUnmounted } from 'vue'
   import { BusinessMessage, NotificationMessage } from '@e-hit/internal--i-messsage'
   import { useWebSocketStore } from '@e-hit/internal--i-messsage'
 
   const webSocketStore = useWebSocketStore()
-  
+
   // 系统消息弹窗显示
   const isSystemVisible = ref<boolean>(false)
   // 业务消息弹窗显示
@@ -41,7 +41,7 @@
   .message-record {
     display: flex;
     align-items: center;
-    .el-icon {
+    .v-icon {
       cursor: pointer;
       vertical-align: bottom;
     }

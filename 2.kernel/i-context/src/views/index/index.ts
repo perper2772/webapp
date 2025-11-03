@@ -4,6 +4,13 @@ import { GET_LOGON, GET_APP_CONFIG, func, message } from '@e-hit/shared--utils'
 import { APP_GLOBAL } from '@e-hit/shared--constants'
 import { ref } from 'vue'
 
+/** 主题色初始化（刷新时优先恢复） */
+const themeColor = localStorage.getItem('theme-color')
+if (themeColor) {
+  document.documentElement.style.setProperty('--theme-color', themeColor)
+  document.documentElement.style.setProperty('--el-color-primary', themeColor)
+}
+
 export const cachedComponents = ref([])
 
 // 获取系统配置信息
@@ -73,7 +80,7 @@ export const initApp = () => {
       const router = createBaseRouter()
       registerHome(router)
       // 当 tab 没有标签时，跳转设置的首页
-      if (!ViewStore.GET_TAG_VIEWS().length) {
+      if (!ViewStore.GET_TAB_VIEWS().length) {
         if (home) generateRoute(home, {}, true, router)
       }
     }
@@ -133,6 +140,7 @@ export function themeColorSet(color) {
   root.style.setProperty('--v-primary-backgroud-color', color)
   // element-plus 主题颜色
   root.style.setProperty('--el-color-primary', color)
+  localStorage.setItem('theme-color', color)
 }
 
 /**

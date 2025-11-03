@@ -1,140 +1,178 @@
 <template>
-  <div class="flex-row" style="height: 100%; width: 100%; justify-content: flex-start">
-    <div class="flex-column" style="width: 120px; height: 100%; padding: 4px">
-      <div class="flex-column user-avatar">
-        <el-avatar :size="80" :src="state.Avatar"></el-avatar>
-      </div>
-      <div class="flex-row user-action">
-        <el-tooltip content="用户信息" placement="bottom">
-          <el-button @click="initUser" :style="{ color: '#fff', width: '50px', 'margin-left': '0px' }">
-            <v-icon value="el#Edit" />
-          </el-button>
-        </el-tooltip>
-        <el-tooltip content="切换科室" placement="bottom">
-          <el-button @click="initAccess" :style="{ color: '#fff', width: '50px', 'margin-left': '0px' }">
-            <v-icon value="el#Expand" />
-          </el-button>
-        </el-tooltip>
+  <div class="detail-info">
+    <div class="user">
+      <div class="name">{{ LOGON['USER.NAME'] }}</div>
+      <div class="account">
+        <span class="label">账号</span>
+        <span>{{ LOGON['USER.CODE'] }}</span>
       </div>
     </div>
-    <div class="flex-column" style="width: calc(100% - 120px); padding: 4px">
-      <vunivForm>
-        <vunivFormItem :label="item.label" width="50%" label-width="80px" v-for="(item, index) in state.data">
-          <el-tooltip :content="item.value" placement="bottom">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ item.value }}</span>
-          </el-tooltip>
-        </vunivFormItem>
-      </vunivForm>
-    </div>
-    <!-- 切换角色窗口 -->
-    <VWindow v-if="state.AccessVisible" v-model="state.AccessVisible" height="400px" width="888px" title="切换科室">
-      <div class="flex-column" style="width: 100%; height: 100%">
-        <RolesCard @reset="Initializer()" />
+    <div class="bottom">
+      <div class="organization">
+        <div class="icon">
+          <div class="iconfont icon-zuzhi"/>
+        </div>
+        <div class="name">{{ LOGON['ORG.NAME'] }}</div>
+        <div class="coding">
+          <span class="label">编码</span>
+          <span>{{ LOGON['ORG.CODE'] }}</span>
+        </div>
       </div>
-    </VWindow>
+      <div class="divider"></div>
+      <div class="right">
+        <div class="box">
+          <div class="icon">
+            <div class="iconfont icon-keshi"/>
+          </div>
+          <div class="content">
+            <div class="name">{{ LOGON['DEP.NAME'] }}</div>
+            <div class="coding">
+              <span class="label">编码</span>
+              <span>{{ LOGON['DEP.CODE'] }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="icon">
+            <div class="iconfont icon-jiaose"/>
+          </div>
+          <div class="content">
+            <div class="name">{{ LOGON['ROLE.NAME'] }}</div>
+            <div class="coding">
+              <span class="label">编码</span>
+              <span>{{ LOGON['ROLE.CODE'] }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
 <script setup>
-  import { reactive, getCurrentInstance, computed, watch } from 'vue'
-  import { http, tool, func } from '@e-hit/shared--utils'
-  import RolesCard from './role-card.vue'
-  import { useViewStore, useSessionStore } from '@e-hit/shared--stores'
+  import { getCurrentInstance, computed } from 'vue'
+
+  import { useSessionStore } from '@e-hit/shared--stores'
   const { proxy } = getCurrentInstance()
-  const _this = proxy
+
   const props = defineProps({})
   const emits = defineEmits(['resetHeader'])
-  //const {global,item,index} = toRefs(props)
+
   const SessionStore = useSessionStore()
 
-  const state = reactive({
-    Avatar: './image/avatar/Avatar.jpg',
-    UserVisible: false,
-    AccessVisible: false,
-    data: [],
-    LOGON: null,
-  })
-  const initUser = function () {
-    state.UserVisible = true
-  }
-  const initAccess = function () {
-    state.AccessVisible = true
-  }
-
   const LOGON = computed(() => SessionStore.GET_LOGON())
-
-  const Initializer = function () {
-    state.LOGON = func.GET_LOGON()
-    if (state.LOGON) {
-      if (APP_GLOBAL.CONFIG.PRODUCTORG == 'MSC') {
-        state.data = [
-          { label: '平台编码', value: state.LOGON['business']['platformCode'] },
-          { label: '平台名称', value: state.LOGON['business']['platformName'] },
-          { label: '组织编码', value: state.LOGON['business']['orgCode'] },
-          { label: '组织名称', value: state.LOGON['business']['orgName'] },
-          { label: '角色编码', value: state.LOGON['ROLE.CODE'] },
-          { label: '角色名称', value: state.LOGON['ROLE.NAME'] },
-          { label: '用户编码', value: state.LOGON['business']['emplCode'] },
-          { label: '用户名称', value: state.LOGON['business']['emplName'] },
-        ]
-      } else {
-        state.data = [
-          { label: '用户账号', value: state.LOGON['USER.CODE'] },
-          { label: '用户名称', value: state.LOGON['USER.NAME'] },
-          { label: '组织编码', value: state.LOGON['ORG.CODE'] },
-          { label: '组织名称', value: state.LOGON['ORG.NAME'] },
-          { label: '科室编码', value: state.LOGON['DEP.CODE'] },
-          { label: '科室名称', value: state.LOGON['DEP.NAME'] },
-          { label: '角色编码', value: state.LOGON['ROLE.CODE'] },
-          { label: '角色名称', value: state.LOGON['ROLE.NAME'] },
-        ]
-      }
-    }
-  }
-  watch(
-    () => SessionStore.GET_LOGON(),
-    () => {
-      Initializer()
-    }
-  )
-  Initializer()
 </script>
 
 <style rel="stylesheet/scss" lang="scss" scoped>
-  .user-avatar {
-    width: 120px;
-    justify-content: flex-start;
-    align-items: center;
-  }
+  .detail-info {
+    .user {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: #f3f8ff;
+      padding: 10px 0;
+      background: url('../../../assets/image/info_bg.png') no-repeat;
+      background-size: cover;
+      background-position: center center;
+      .name {
+        font-size: 16px;
+        color: #303133;
+        font-weight: bold;
+      }
+      .account {
+        margin-top: 5px;
+        font-size: 12px;
+        color: #606266;
+        .label {
+          margin-right: 8px;
+        }
+      }
+    }
+    .divider {
+      width: 1px;
+      height: 60px;
+      vertical-align: middle;
+      position: relative;
+      border-left: 1px solid #e4eaf3;
+    }
+    .bottom {
+      display: flex;
+      align-items: center;
+      padding: 15px;
+      .organization {
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        width: 130px;
+        .icon {
+          width: 32px;
+          height: 32px;
+          border-radius: 4px;
+          background: #f3f8ff;
+          display: flex;
+          justify-content: center;
+          flex-direction: column;
+          align-items: center;
+          margin-bottom: 14px;
+          .iconfont {
+            color: var(--theme-color);
+            font-size: 16px;
+          }
+        }
+        .name {
+          font-size: 14px;
+          color: #303133;
+        }
 
-  .user-action {
-    width: 100%;
-    padding-top: 16px;
-    justify-content: space-around;
-    align-items: flex-start;
-    flex-wrap: wrap;
-  }
-
-  .el-border {
-    border: 1px solid var(--thene-color);
-  }
-
-  .el-border:hover {
-    border: 1px solid var(--primary-color);
-  }
-
-  .el-border:active {
-    border: 1px solid var(--primary-color);
-  }
-
-  .el-border:disabled {
-    border: 1px solid var(--thene-color);
-  }
-
-  .el-border:disabled:hover {
-    border: 1px solid var(--thene-color);
-  }
-
-  .el-border:disabled:active {
+        .coding {
+          color: #606266;
+          font-size: 12px;
+          .label {
+            margin-right: 5px;
+          }
+        }
+      }
+      .right {
+        padding-left: 30px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        .box {
+          display: flex;
+          align-items: center;
+          .icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #f3f8ff;
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+            margin-right: 10px;
+            .iconfont {
+              color: var(--theme-color);
+              font-size: 12px;
+            }
+          }
+          .content {
+            flex: 1;
+          }
+          .name {
+            font-size: 12px;
+            color: #303133;
+          }
+          .coding {
+            color: #606266;
+            font-size: 12px;
+            .label {
+              margin-right: 5px;
+            }
+          }
+        }
+      }
+    }
   }
 </style>

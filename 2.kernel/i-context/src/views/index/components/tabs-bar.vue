@@ -1,24 +1,28 @@
 <template>
-  <div :class="['tabs-view-container', computedLayout]">
+  <div :class="['tabs-view-container', computedLayout, { 'menu-vertical': !menuVertical }]">
     <v-scroll-pane class="tabs-view-wrapper" ref="scrollPane">
       <template v-for="tab in Array.from(visitedViews)" :key="tab.name">
         <router-link
           ref="tabs"
           class="flex-row tabs-view-item"
           :class="isActive(tab) ? 'active' : ''"
-          :style="calStyle(tab)"
           :to="{ name: tab.name, query: tab.meta.query }"
           @contextmenu.prevent="openMenu(tab, $event)"
           @mouseover="hovertab($event, tab)"
           @mouseleave="leavetab($event, tab)"
         >
-          <span class="flex-row tabs-view-item-icon">
+          <!-- <span class="flex-row tabs-view-item-icon">
             <v-icon :value="tab.meta.icon" :color="calIconColor(tab)" />
-          </span>
+          </span> -->
           <span class="flex-row tabs-view-item-label"> {{ tab.meta.title }} </span>
           <span class="tabs-view-item-action">
             <!-- v-if="tab.meta.canclose && state.Curtab && state.Curtab.path === tab.path" -->
-            <v-icon :value="'el#close'" v-if="tab.meta.canclose" @click.prevent.stop="closeSelectedtab(tab)" />
+            <v-icon
+              value="iconfont#icon-quanpingbeifen"
+              size="12px"
+              v-if="tab.meta.canclose"
+              @click.prevent.stop="closeSelectedtab(tab)"
+            />
           </span>
         </router-link>
       </template>
@@ -36,10 +40,14 @@
   import { ref, reactive, computed, watch, nextTick } from 'vue'
   import { useRouter, useRoute } from 'vue-router'
   import { VScrollPane, VIcon } from '@e-hit/shared--modules'
-  import { useViewStore } from '@e-hit/shared--stores'
+  import { useViewStore, useAppStore } from '@e-hit/shared--stores'
   import { useTheme } from '@e-hit/shared--hooks'
   import { computedLayout } from '../../display/computedLayout.js'
+  import microApp from '@micro-zoe/micro-app'
+
+  import EventBus from '../../../utils/eventBus'
   const { theme } = useTheme()
+  const AppStore = useAppStore()
   const router = useRouter()
 
   const curRoute = useRoute()
@@ -55,8 +63,11 @@
     return ViewStore.GET_TAB_VIEWS()
   })
 
+  const menuVertical = computed(() => AppStore.GET_CONFIG()?.layout.menuVertical)
+
   const scrollPane = ref(null)
   const tabs = ref([])
+  let curHandleTabdData = ref({})
 
   const hovertab = function ($event, tab) {
     state.Curtab = tab
@@ -113,25 +124,35 @@
       }
     })
   }
-  const closeSelectedtab = function (view) {
-    const ViewStore = useViewStore()
-    ViewStore.DEL_TAB_VIEWS(view).then((views) => {
-      if (isActive(view)) {
-        const latestView = views.slice(-1)[0]
-        if (latestView) {
-          let query = {}
-          if (latestView.meta.query) {
-            query = latestView.meta.query
+  const closeSelectedtab = function (view, isCloseTab = true) {
+    // 判断关闭tab 是否由 子应用决定 (isCloseTabBarFromSubApp 通过配置组件路由的时候进行配置)
+    let isCloseTabBarRouteFromSubApp = JSON.parse(view?.meta?.view?.extensionFields)?.isCloseTabBarRouteFromSubApp || false
+    if (isCloseTabBarRouteFromSubApp && !!isCloseTab) {
+      console.log('-----关闭tab由子应用决定-----', JSON.parse(view?.meta?.view?.extensionFields))
+      curHandleTabdData.value.microAppId = view.meta.view.appView.microAppCode
+      curHandleTabdData.value.routeData = view
+      microApp.setData(curHandleTabdData.value.microAppId, { time: new Date().getTime() })
+    } else {
+      // 关闭tab
+      const ViewStore = useViewStore()
+      ViewStore.DEL_TAB_VIEWS(view).then((views) => {
+        if (isActive(view)) {
+          const latestView = views.slice(-1)[0]
+          if (latestView) {
+            let query = {}
+            if (latestView.meta.query) {
+              query = latestView.meta.query
+            }
+            router.push({
+              name: latestView.name,
+              query: query,
+            })
+          } else {
+            router.push('/index')
           }
-          router.push({
-            name: latestView.name,
-            query: query,
-          })
-        } else {
-          router.push('/index')
         }
-      }
-    })
+      })
+    }
   }
   const closeOtherstabs = function () {
     const ViewStore = useViewStore()
@@ -164,6 +185,14 @@
     state.visible = false
   }
 
+  // 监听子应用my-app的数据变化
+  EventBus.on('changeTabsBarRoute', (val) => {
+    if (!!val) {
+      closeSelectedtab(curHandleTabdData.value.routeData, !val)
+      curHandleTabdData.value = {}
+    }
+  })
+
   watch(
     () => router.currentRoute.value.path,
     (toPath) => {
@@ -185,19 +214,13 @@
 </script>
 <style lang="scss" scoped>
   .tabs-view-container {
-    z-index: 99;
     display: flex;
     flex-wrap: nowrap;
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    background: rgba(255, 255, 255, 0.8);
-    border-bottom: 1px solid #d8dce5;
-    box-shadow:
-      0 1px 3px 0 rgba(0, 0, 0, 0.12),
-      0 0 3px 0 rgba(0, 0, 0, 0.04);
-    height: 34px;
-
+    background: var(--theme-color);
+    height: 100%;
     .tabs-view-wrapper {
       display: flex;
       flex-direction: row;
@@ -207,21 +230,17 @@
       .tabs-view-item {
         position: relative;
         display: flex;
-        display: inline-flex;
-        display: -webkit-flex; /* Safari */
         flex-wrap: nowrap;
         flex-direction: row;
         justify-content: flex-start;
         align-items: center;
-        height: 26px;
-        border: 1px solid #d8dce5;
-        color: #495060;
-        background: rgba(255, 255, 255, 0.8);
-        padding-left: 4px;
-        padding-right: 4px;
-        margin-left: 4px;
-        border-radius: 3px;
-
+        height: 100%;
+        color: var(--theme-color);
+        // background: var(--theme-color);
+        color: #fff;
+        padding: 0 15px;
+        font-size: 14px;
+        border-radius: 4px;
         .tabs-view-item-icon {
           display: inline-block;
           margin-right: 0.2rem;
@@ -238,20 +257,24 @@
 
         .tabs-view-item-action {
           margin-left: 0.25rem;
-          width: 1.2rem;
-
+          min-width: 1.2rem;
           .v-icon {
-            font-size: 1.2rem;
-            color: white;
-          }
-          .v-icon:hover {
-            color: red;
+            color: #c0c4cc;
+            margin-left: 5px;
+            vertical-align: middle;
+            &:hover {
+              color: red;
+            }
           }
         }
 
         // &:hover .v-icon {
         // font-size: 1.4rem;
         // }
+      }
+      .active {
+        color: var(--theme-color);
+        background: #fff;
       }
     }
     .contextmenu {
@@ -286,5 +309,22 @@
     cursor: pointer;
     color: inherit;
     text-decoration: none;
+  }
+
+  .menu-vertical {
+    background: #fff;
+    padding: 5px 10px;
+    box-shadow:
+      rgba(0, 0, 0, 0.04) 0px 0.8px 0.8px,
+      rgba(0, 0, 0, 0.03) 0px 2.3px 2px;
+    position: relative;
+    .tabs-view-item {
+      color: #000 !important;
+      border-radius: 4px;
+    }
+    .active {
+      color: #fff !important;
+      background: var(--theme-color) !important;
+    }
   }
 </style>

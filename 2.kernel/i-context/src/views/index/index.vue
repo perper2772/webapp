@@ -4,13 +4,12 @@
     <!--<NoteBar />-->
     <div class="app-box">
       <Header :asideShow="AppConfig.layout?.asideShow" v-if="!hiddenHeader"></Header>
-      <!-- <NoteBar /> -->
+      <div v-if="!menuVertical" class="tabs-bar-container">
+        <tabs-bar v-if="!menuVertical"/>
+      </div>
       <div class="main">
-        <div
-          v-if="menuVertical"
-          :class="['main-aside', AppConfig.layout?.asideShow ? 'lay-sider-expansion' : 'lay-sider-colapse']"
-        >
-          <side-bar :isCollapse="AppConfig.layout?.asideShow" @targetIcon="targetIcon"></side-bar>
+        <div v-if="menuVertical">
+          <side-bar />
         </div>
         <div
           :class="[
@@ -18,12 +17,13 @@
             menuVertical ? (AppConfig.layout?.asideShow ? 'lay-expansion-container' : 'lay-colapse-container') : '',
           ]"
         >
-          <tabs-bar></tabs-bar>
           <!-- component 页面 -->
           <div class="main-container-views">
             <router-view v-slot="{ Component, route }">
               <keep-alive :include="cachedComponents">
-                <component :is="Component" :key="route.name"></component>
+                <transition name="slide" mode="out-in">
+                  <component :is="Component" :key="route.name" />
+                </transition>
               </keep-alive>
             </router-view>
           </div>
@@ -102,11 +102,6 @@
     { deep: true, immediate: true }
   )
 
-  const targetIcon = function (boole) {
-    let _new = { ...AppStore.GET_CONFIG() }
-    _new.layout.asideShow = boole
-    SET_APP_CONFIG(state.LOGON['USER.ID'], state.LOGON['ROLE.ID'], _new)
-  }
   //窗口页面
   const VWindowViews = computed(() => ViewStore.GET_VW_VIEWS())
 
@@ -135,8 +130,7 @@
     }
   }
 
-  onMounted(() => {
-  })
+  onMounted(() => {})
 
   onUnmounted(() => {
     if (APP_GLOBAL.CONFIG.WEB_SOCKET_URL) {
@@ -166,10 +160,13 @@
     justify-content: flex-start;
     align-content: flex-start;
   }
+  .tabs-bar-container{
+    height: var(--header-height);
+  }
 
   .main {
-    width: 100%;
-    height: calc(100% - 40px);
+    flex: 1;
+    height: 0;
     overflow: hidden;
     display: flex;
     display: inline-flex;
@@ -177,6 +174,7 @@
     flex-direction: row;
     justify-content: flex-start;
     align-content: flex-start;
+    background: #f2f2f2;
   }
 
   .main-aside {
@@ -188,26 +186,25 @@
     transition: all 0.2s;
     border-right: 0.5px solid var(--theme-color);
     position: absolute;
-    top: 40px;
+    top: var(--header-height);
     left: 0;
     z-index: 100;
   }
 
   .main-container {
-    width: 100%;
+    flex: 1;
+    width: 0;
     padding: 0 !important;
-    height: 100%;
+    margin: 8px;
   }
 
   .main-container-views {
     width: 100%;
-    height: calc(100% - 34px);
+    height: 100%;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
     align-content: flex-start;
-    overflow-x: hidden;
-    overflow-y: auto;
     -ms-overflow-style: none;
     overflow: '-moz-scrollbars-none';
     scrollbar-width: none;
@@ -235,20 +232,19 @@
     font-weight: bolder;
   }
 
-  /* 可以设置不同的进入和离开动画 */
-  /* 设置持续时间和动画函数 */
-  .slide-fade-enter-active {
-    transition: all 0.3s ease;
+  /* 进入时的过渡 */
+  .slide-enter-active {
+    transition: all 0.3s ease-out;
   }
 
-  .slide-fade-leave-active {
-    transition: all 0.3s cubic-bezier(1, 0.5, 0.8, 1);
+  /* 离开时的过渡 */
+  .slide-leave-active {
+    transition: all 0.3s ease-in;
   }
 
-  .slide-fade-enter,
-  .slide-fade-leave-to
-  
-  /* .slide-fade-leave-active for below version 2.1.8 */ {
+  /* 进入前和离开后的状态 */
+  .slide-enter-from,
+  .slide-leave-to {
     transform: translateX(20px);
     opacity: 0;
   }
