@@ -37,15 +37,15 @@
 </template>
 
 <script setup>
-  import { ref, reactive, computed, watch, nextTick } from 'vue'
+  import { ref, reactive, computed, watch, nextTick, onUnmounted } from 'vue'
   import { useRouter, useRoute } from 'vue-router'
   import { VScrollPane, VIcon } from '@e-hit/shared--modules'
   import { useViewStore, useAppStore } from '@e-hit/shared--stores'
-  import { useTheme } from '@e-hit/shared--hooks'
+  import { useTheme, useEventBus } from '@e-hit/shared--hooks'
   import { computedLayout } from '../../display/computedLayout.js'
   import microApp from '@micro-zoe/micro-app'
+  const { $EventBus } = useEventBus()
 
-  import EventBus from '../../../utils/eventBus'
   const { theme } = useTheme()
   const AppStore = useAppStore()
   const router = useRouter()
@@ -186,7 +186,7 @@
   }
 
   // 监听子应用my-app的数据变化
-  EventBus.on('changeTabsBarRoute', (val) => {
+  $EventBus.on('changeTabsBarRoute', (val) => {
     if (!!val) {
       closeSelectedtab(curHandleTabdData.value.routeData, !val)
       curHandleTabdData.value = {}
@@ -211,6 +211,9 @@
       }
     }
   )
+  onUnmounted(() => {
+    $EventBus.off('changeTabsBarRoute')
+  })
 </script>
 <style lang="scss" scoped>
   .tabs-view-container {
