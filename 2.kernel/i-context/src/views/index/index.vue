@@ -5,12 +5,10 @@
     <div class="app-box">
       <Header :asideShow="AppConfig.layout?.asideShow" v-if="!hiddenHeader"></Header>
       <div v-if="!menuVertical" class="tabs-bar-container">
-        <tabs-bar v-if="!menuVertical"/>
+        <tabs-bar v-if="!menuVertical" />
       </div>
       <div class="main">
-        <div v-if="menuVertical">
-          <side-bar />
-        </div>
+        <side-bar v-if="menuVertical" />
         <div
           :class="[
             'main-container',
@@ -160,7 +158,7 @@
     justify-content: flex-start;
     align-content: flex-start;
   }
-  .tabs-bar-container{
+  .tabs-bar-container {
     height: var(--header-height);
   }
 
@@ -175,6 +173,7 @@
     justify-content: flex-start;
     align-content: flex-start;
     background: #f2f2f2;
+    position: relative;
   }
 
   .main-aside {
@@ -194,8 +193,6 @@
   .main-container {
     flex: 1;
     width: 0;
-    padding: 0 !important;
-    margin: 8px;
   }
 
   .main-container-views {
@@ -208,6 +205,7 @@
     -ms-overflow-style: none;
     overflow: '-moz-scrollbars-none';
     scrollbar-width: none;
+    padding: 8px;
   }
 
   .main-container-views::-webkit-scrollbar {
@@ -234,18 +232,18 @@
 
   /* 进入时的过渡 */
   .slide-enter-active {
-    transition: all 0.3s ease-out;
+    transition: all 0.3s ease-in ;
   }
 
   /* 离开时的过渡 */
   .slide-leave-active {
-    transition: all 0.3s ease-in;
+    transition: all 0.3s ease-out;
   }
 
   /* 进入前和离开后的状态 */
   .slide-enter-from,
   .slide-leave-to {
-    transform: translateX(20px);
+    transform: translateX(10px);
     opacity: 0;
   }
 </style>
