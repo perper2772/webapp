@@ -265,6 +265,10 @@
     position: relative;
     box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.12);
     background: #fff;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 8;
   }
 
   .v-menu-box {

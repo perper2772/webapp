@@ -1,6 +1,6 @@
 <template>
   <div
-    :class="['v-main-view-render', computedLayout]"
+    :class="['v-main-view-render', { 'collapse-lay': !isCollapse }]"
     :style="{ height: state.data.showLabel == 'Y' ? 'calc(100% - 24px)' : '100%' }"
   >
     <template v-if="!state.path">
@@ -40,15 +40,18 @@
   </div>
 </template>
 <script setup>
-  import { reactive, markRaw, defineAsyncComponent } from 'vue'
+  import { reactive, markRaw, defineAsyncComponent, computed } from 'vue'
   import ViewMask from './view-mask.vue'
   import { VIcon } from '@e-hit/shared--modules'
   import microApp from './microApp.vue'
   import { displayForm } from '@e-hit/shared--i-designer'
-
   import { computedLayout } from '../computedLayout.js'
+  import { useAppStore } from '@e-hit/shared--stores'
   import boxDialogue from './boxDialogue.vue'
   import { routeJump } from '../../../router/index'
+
+  const AppStore = useAppStore()
+  const AppConfig = computed(() => AppStore.GET_CONFIG())
 
   const props = defineProps({
     modelValue: {
@@ -64,6 +67,9 @@
       },
     },
   })
+
+  const isCollapse = computed(() => AppConfig.value.layout?.asideShow)
+
   // 定义初始组件
   const state = reactive({
     data: props.modelValue,
@@ -146,5 +152,14 @@
 
   .v-main-view-render {
     background: #ffffff;
+    box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.12);
+    margin-left: var(--lay-default);
+    border-radius: 4px;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  .collapse-lay{
+    margin-left: var(--side-collapse-width);
+    transition: 0.3s;
   }
 </style>

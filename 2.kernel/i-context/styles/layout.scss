@@ -39,18 +39,6 @@
   width: calc(var(--lay-default) - var(--side-collapse-width));
 }
 
-// 右边内容展开和缩小，      tab条和 内容区域
-.main-container > .p-main-collapse,
-.v-canvas > .v-adaptor > .p-main-collapse {
-  transition: 0.3s;
-  width: 100%;
-}
-
-.main-container > .p-main-expansion,
-.v-canvas > .v-adaptor > .p-main-expansion {
-  width: 100%;
-}
-
 // 低分率下间距变小
 @media screen and (max-width: 1440px) {
   .el-form-item {
@@ -76,7 +64,7 @@
       border-radius: 4px;
       margin-bottom: 2px;
       &:hover {
-        background: color-mix(in srgb, var(--theme-color) 20%, transparent)!important;
+        background: color-mix(in srgb, var(--theme-color) 20%, transparent) !important;
       }
     }
     .el-sub-menu {
