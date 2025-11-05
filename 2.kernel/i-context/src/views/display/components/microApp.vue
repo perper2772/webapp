@@ -1,6 +1,6 @@
 <template>
   <micro-app
-    :name="microState.microAppId"
+    :name="state.microAppId"
     :url="state.appUrl"
     iframe
     clear-data
@@ -33,7 +33,6 @@
   import { ElMessage } from 'element-plus'
   import { routeJump } from '../../../router'
   import { useViewStore, useDictStore } from '@e-hit/shared--stores'
-  import { microState } from '../../index/components/useMicroAppGuard'
   const { $EventBus } = useEventBus()
 
   const props = defineProps({
@@ -70,7 +69,7 @@
   watch(
     () => props.data.modPath,
     (newVal, oldVal) => {
-      MA_SET_DATA(microState.microAppId, state.microData, (name) => {
+      MA_SET_DATA(state.microAppId, state.microData, (name) => {
         console.log(`MA_SET_DATA->name`, name)
       })
       parseTemplate()
@@ -87,18 +86,17 @@
     Promise.resolve()
       .then((res) => {
         //初始化子应用数据
-        return MA_SYNC_DATA( microState.microAppId) 
-    
+        return MA_SYNC_DATA(state.microAppId)
       })
       .then(() => {
         //发送子应用渲染组件
-        return MA_SET_NAV(microState.microAppId, state.path)
+        return MA_SET_NAV(state.microAppId, state.path)
       })
       .then(() => {
         //添加监听
-        subscribeAry.push(MA_WACTH_GLOBALSTORE(microState.microAppId))
+        subscribeAry.push(MA_WACTH_GLOBALSTORE(state.microAppId))
         //监听来自子应用的数据
-        MA_WACTH_DATA(microState.microAppId, dataListener)
+        MA_WACTH_DATA(state.microAppId, dataListener)
       })
   }
 
@@ -109,14 +107,15 @@
     setMicroAppUrl()
 
     const items = route.meta.view.appView.appViewUnits.find((it) => it.modPath === state.path)
+
     // 向子应用发送数据
     if (items && items.modPath) MA_SET_NAV(microAppId, items.modPath)
 
     // 处理打开页面为同一个产品模块时，重新加载新子应用
-    // microState.microAppId = `${microAppId}${new Date().getTime()}`
+    // state.microAppId = `${microAppId}${new Date().getTime()}`
     let microAppCode =`${microAppId}${new Date().getTime()}`;
     (state.microData.route as any).meta.view.appView.microAppCode = microAppCode
-    microState.microAppId = microAppCode
+    state.microAppId = microAppCode
     if (!microAppId) ElMessage.warning(`请先配置子应用的 appCode`)
   }
 
@@ -130,7 +129,9 @@
     return state.appUrl
   }
   //监听子应用发送的数据
-  function dataListener(data: any) {
+  function dataListener(data) {
+    console.log('来自' + props.data.appCode + '的数据', data)
+
     // 监听子应用通知是否关闭tab栏
     if(data?.isCloseTabBar){
       $EventBus.emit('changeTabsBarRoute', data?.isCloseTabBar)
@@ -139,6 +140,7 @@
     if (data.type === 'ROUTEJUMP') {
       routeJump(data.value, data.query)
     }
+    
     // 打开系统弹框
     // if (data.type === 'BOX') {
     //   state.boxVisbile = true
@@ -153,7 +155,6 @@
     console.log(`打开应用`, props.data.appCode, state.path)
 
     const router = useRouter()
-    state.keepAlive = !!route.meta.keepAlive
     state.microData.route = route
     state.microData.router = router
     state.microData.menuKV = useViewStore().GET_KV()
@@ -171,8 +172,8 @@
   const handleUnmount = function () {
     console.log(props.data.appCode + '卸载了')
     // 解绑监听子应用的函数
-    microApp.removeDataListener(microState.microAppId, dataListener)
-    microApp.clearDataListener(microState.microAppId)
+    microApp.removeDataListener(state.microAppId, dataListener)
+    microApp.clearDataListener(state.microAppId)
     for (var i = 0, len = subscribeAry.length; i < len; i++) {
       if (typeof subscribeAry[i] == 'function') {
         subscribeAry[i]()
@@ -183,7 +184,7 @@
   const handleBeforeMount = function () {
     //console.log(props.data.appCode+'即将被渲染')
     //初始化
-    MA_INIT_ACTION(microState.microAppId)
+    MA_INIT_ACTION(state.microAppId)
   }
 
   const handleError = function (err) {

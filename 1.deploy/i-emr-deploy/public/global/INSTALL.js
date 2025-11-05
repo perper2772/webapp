@@ -73,9 +73,9 @@ APP_GLOBAL.LOGIN = ''
 //应用地址--开发
 APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
-  'basis--i-context': 'http://192.168.124.17:3080/',
-  'i-hos-base': 'http://192.168.124.17:3098/',
-  'i-emr': 'http://192.168.124.17:3099/'
+  'basis--i-context': 'http://10.8.0.114:3080/',
+  'i-hos-base': 'http://10.8.0.114:3098/',
+  'i-emr': 'http://10.8.0.114:3099/'
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {

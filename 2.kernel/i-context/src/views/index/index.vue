@@ -20,11 +20,12 @@
           <!-- component 页面 -->
           <div class="main-container-views">
             <router-view v-slot="{ Component, route }">
-              <keep-alive :include="cachedComponents">
-                <transition name="slide" mode="out-in">
+              <!-- 使用cachedComponents来匹配需要缓存的组件 -->
+              <transition name="slide" mode="out-in">
+                <keep-alive :include="cachedComponents">
                   <component :is="Component" :key="route.name" />
-                </transition>
-              </keep-alive>
+                </keep-alive>
+              </transition>
             </router-view>
           </div>
           <!-- 内部弹窗 -->
