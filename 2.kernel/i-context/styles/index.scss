@@ -1,4 +1,5 @@
 @import './iconfont/iconfont.css';
+@import './iconfont/main/iconfont.css';
 @import './layout.scss';
 @import './common.scss';
 @import '../src/views/display/styles/view-layout.scss';
@@ -375,14 +376,13 @@ div:focus {
 }
 
 .el-button--primary {
-  --el-button-hover-text-color: var(--el-color-white)!important;
-  --el-button-hover-bg-color: color-mix(in srgb, var(--theme-color) 80%, transparent)!important;
-  --el-button-hover-border-color: color-mix(in srgb, var(--theme-color) 0%, transparent)!important;
-  --el-button-disabled-bg-color: color-mix(in srgb, var(--theme-color) 40%, transparent)!important;
-  --el-button-hover-link-text-color: color-mix(in srgb, var(--theme-color) 70%, transparent)!important;
-  --el-button-active-bg-color: var(--theme-color)!important;
-  --el-button-active-border-color: var(--theme-color)!important;
-  
+  --el-button-hover-text-color: var(--el-color-white) !important;
+  --el-button-hover-bg-color: color-mix(in srgb, var(--theme-color) 80%, transparent) !important;
+  --el-button-hover-border-color: color-mix(in srgb, var(--theme-color) 0%, transparent) !important;
+  --el-button-disabled-bg-color: color-mix(in srgb, var(--theme-color) 40%, transparent) !important;
+  --el-button-hover-link-text-color: color-mix(in srgb, var(--theme-color) 70%, transparent) !important;
+  --el-button-active-bg-color: var(--theme-color) !important;
+  --el-button-active-border-color: var(--theme-color) !important;
 }
 
 .el-button--primary.is-link,

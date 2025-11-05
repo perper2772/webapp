@@ -39,7 +39,15 @@ APP_GLOBAL.APP_LOGIN_ICON = {
     roleIcon: './image/icon/role.png',
 }
 
-APP_GLOBAL.ICONS = []
+//菜单图标配置
+fetch('../../src/styles/iconfont/menu/iconfont.json')
+  .then(response => response.json())
+  .then(iconJson => {
+    APP_GLOBAL.ICONS = iconJson.glyphs.map((item) => ({
+      type: 'iconfont',
+      value: iconJson.css_prefix_text + item.font_class
+    }))
+  })
 
 // 登录页面配置
 APP_GLOBAL.LOGIN = ''
@@ -47,9 +55,9 @@ APP_GLOBAL.LOGIN = ''
 //应用地址--开发
 APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
-  'ci-web': 'http://192.168.124.4:3066/',
-  'demo--i-test': 'http://192.168.124.4:3081/',
-  'i-hos-base': 'http://192.168.124.4:3098/'
+  'ci-web': 'http://10.8.0.134:3066/',
+  'demo--i-test': 'http://10.8.0.134:3081/',
+  'i-hos-base': 'http://10.8.0.134:3098/'
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {

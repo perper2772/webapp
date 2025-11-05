@@ -5,7 +5,7 @@ import install from './install'
 
 // 公共css样式
 import '@e-hit/kernel--i-context/styles/index.scss'
-import './styles/iconfont/menu/iconfont.css'
+import './styles/index.scss'
 
 import { installContext } from '@e-hit/kernel--i-context'
 
