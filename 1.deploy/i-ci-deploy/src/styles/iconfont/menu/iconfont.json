@@ -2,7 +2,7 @@
   "id": "5057570",
   "name": "CI 菜单",
   "font_family": "menu-iconfont",
-  "css_prefix_text": "icon-",
+  "css_prefix_text": "menu-",
   "description": "",
   "glyphs": [
     {

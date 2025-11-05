@@ -10,7 +10,7 @@
     <div class="bottom">
       <div class="organization">
         <div class="icon">
-          <v-icon value="main-iconfont#icon-zuzhi" @click="targetIcon" />
+          <v-icon value="main-iconfont#main-zuzhi" @click="targetIcon" />
         </div>
         <div class="name">{{ LOGON['ORG.NAME'] }}</div>
         <div class="coding">
@@ -22,7 +22,7 @@
       <div class="right">
         <div class="box">
           <div class="icon">
-            <v-icon value="main-iconfont#icon-keshi" @click="targetIcon" />
+            <v-icon value="main-iconfont#main-keshi" @click="targetIcon" />
           </div>
           <div class="content">
             <div class="name">{{ LOGON['DEP.NAME'] }}</div>
@@ -34,7 +34,7 @@
         </div>
         <div class="box">
           <div class="icon">
-            <v-icon value="main-iconfont#icon-jiaose" @click="targetIcon" />
+            <v-icon value="main-iconfont#main-jiaose" @click="targetIcon" />
           </div>
           <div class="content">
             <div class="name">{{ LOGON['ROLE.NAME'] }}</div>
