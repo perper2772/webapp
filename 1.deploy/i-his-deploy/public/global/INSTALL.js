@@ -41,7 +41,7 @@ APP_GLOBAL.APP_LOGIN_ICON = {
 
 
 //菜单图标配置
-fetch('../../src/styles/iconfont/menu/iconfont.json')
+fetch('../styles/iconfont/menu/iconfont.json')
   .then(response => response.json())
   .then(iconJson => {
     APP_GLOBAL.ICONS = iconJson.glyphs.map((item) => ({
