@@ -13,14 +13,14 @@
               <el-button type="primary" :loading="state.viewQueryLoading" @click="onQuery">查询</el-button>
               <el-button @click="reset">重置</el-button>
               <el-button type="primary" @click="onAdd">新增</el-button>
-              <ImportButton name="导入" class="mgl10" url="/system/sysRole/importRole"/>
-            <ExportButton
-              class="mgl10"
-              method="post"
-              :params="{ pageSize: state.D_Ary?.length,pageNum:state.CurPage}"
-              :total="state.D_Ary?.length"
-              url="/system/sysRole/export"
-            />
+              <ImportButton name="导入" class="mgl10" url="/system/sysRole/importRole" />
+              <ExportButton
+                class="mgl10"
+                method="post"
+                :params="{ pageSize: state.D_Ary?.length, pageNum: state.CurPage }"
+                :total="state.D_Ary?.length"
+                url="/system/sysRole/export"
+              />
             </el-form-item>
           </el-form>
         </template>
@@ -93,7 +93,7 @@
             <template v-slot="node">
               <div class="tree-node">
                 <div class="tree-node-left">
-                  <v-icon :value="node.data.menuIcon" />
+                  <v-icon :value="node.data.menuIcon" size="12px" />
                   <span style="display: inline-block; width: 2px"></span>
                   <span style="display: inline-block">{{ node.data.menuName }}</span>
                 </div>
@@ -546,38 +546,39 @@
   .right-tree {
     overflow-y: auto;
     height: 100%;
-
-    .tree-node {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex: 1;
-
-      .tree-node-left {
+    :deep {
+      .tree-node {
         display: flex;
-        display: inline-flex;
-        display: -webkit-flex;
-        flex-direction: row;
-        justify-content: flex-start;
         align-items: center;
+        justify-content: space-between;
+        flex: 1;
 
-        .v-icon {
-          width: var(--theme-font-size);
+        .tree-node-left {
+          display: flex;
+          display: inline-flex;
+          display: -webkit-flex;
+          flex-direction: row;
+          justify-content: flex-start;
+          align-items: center;
+
+          .v-icon {
+            width: var(--theme-font-size);
+          }
+
+          .tree-node-label {
+            font-size: var(--theme-font-size);
+          }
         }
 
-        .tree-node-label {
-          font-size: var(--theme-font-size);
+        .tree-node-right {
+          display: flex;
+          display: inline-flex;
+          display: -webkit-flex;
+          flex-direction: row;
+          justify-content: flex-start;
+          align-items: center;
+          padding-right: 10px;
         }
-      }
-
-      .tree-node-right {
-        display: flex;
-        display: inline-flex;
-        display: -webkit-flex;
-        flex-direction: row;
-        justify-content: flex-start;
-        align-items: center;
-        padding-right: 10px;
       }
     }
   }
