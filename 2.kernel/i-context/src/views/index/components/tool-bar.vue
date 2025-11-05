@@ -43,7 +43,7 @@
           marginRight: '10px',
         }"
       >
-        <v-icon value="el#arrow-down" color="#606266" />
+        <v-icon value="main-iconfont#icon-zhankai" size="12px" color="#606266" />
       </el-button>
     </div>
 
@@ -58,32 +58,32 @@
     >
       <div class="headers-right-box">
         <el-button text @click="initUA" :style="{ padding: '0' }">
-          <span class="iconfont icon-qiehuanjiaose" />
+          <v-icon value="main-iconfont#icon-qiehuanjiaose"/>
           <span class="headers-right-box-msg">切换角色</span>
         </el-button>
       </div>
       <!-- 应用设置 -->
       <div class="headers-right-box">
         <el-button text @click="state.drawer_change_theme = true" :style="{ padding: '0' }">
-          <span class="iconfont icon-yingyongshezhi" />
+           <v-icon value="main-iconfont#icon-yingyongshezhi"/>
           <span class="headers-right-box-msg">应用设置</span>
         </el-button>
       </div>
       <!-- 自定义远程服务设置 -->
       <div class="headers-right-box">
         <el-button text @click="state.drawer_server = true" :style="{ padding: '0' }">
-          <span class="iconfont icon-zidingyifuwu" />
+           <v-icon value="main-iconfont#icon-zidingyifuwu"/>
           <span class="headers-right-box-msg">自定义服务</span>
         </el-button>
       </div>
       <!-- 用户锁屏 -->
       <div class="headers-right-box">
         <el-button text v-if="state.isLock == false" @click="lockwindow" :style="{ padding: '0' }">
-          <span class="iconfont icon-yonghusuoping" />
+          <v-icon value="main-iconfont#icon-yonghusuoping"/>
           <span class="headers-right-box-msg">用户锁屏</span>
         </el-button>
         <el-button text v-if="state.isLock == true" @click="lockwindow" :style="{ padding: '0' }">
-          <span class="iconfont icon-yonghusuoping" />
+          <v-icon value="main-iconfont#icon-yonghusuoping"/>
           <span class="headers-right-box-msg">用户解屏</span>
         </el-button>
       </div>
@@ -91,14 +91,14 @@
       <!-- 修改密码 -->
       <div class="headers-right-box">
         <el-button text @click="state.isChangePassword = true" :style="{ padding: '0' }">
-          <span class="iconfont icon-xiugaimima" />
+           <v-icon value="main-iconfont#icon-xiugaimima"/>
           <span class="headers-right-box-msg">修改密码</span>
         </el-button>
       </div>
       <!-- 计算器 -->
       <div class="headers-right-box">
         <el-button text @click="state.calcVisible = true" :style="{ padding: '0' }">
-          <span class="iconfont icon-jisuanqi" />
+           <v-icon value="main-iconfont#icon-jisuanqi"/>
           <span class="headers-right-box-msg" style="padding-right: 13px">计算器</span>
         </el-button>
       </div>
@@ -106,7 +106,7 @@
       <!-- 退出系统 -->
       <div class="headers-right-box">
         <el-button text @click="logout" :style="{ padding: '0' }">
-          <span class="iconfont icon-tuichuxitong" />
+           <v-icon value="main-iconfont#icon-tuichuxitong"/>
           <span class="headers-right-box-msg">退出系统</span>
         </el-button>
       </div>
@@ -376,7 +376,7 @@
     color: #333 !important;
     padding-left: 5px;
   }
-  .iconfont {
+  .main-iconfont {
     color: var(--theme-color);
     font-size: 14px;
   }

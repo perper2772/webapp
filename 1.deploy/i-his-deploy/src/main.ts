@@ -5,7 +5,8 @@ import install from './install'
 
 // 公共css样式
 import '@e-hit/kernel--i-context/styles/index.scss'
-import '@e-hit/kernel--i-context/styles/iconfont/iconfont.js'
+import './styles/index.scss'
+
 import { installContext } from '@e-hit/kernel--i-context'
 
 const app = createApp(App)

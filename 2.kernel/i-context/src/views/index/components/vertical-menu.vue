@@ -218,5 +218,8 @@
     .mark {
       background: #ffffff !important;
     }
+    .v-icon {
+      color: #ffffff !important;
+    }
   }
 </style>

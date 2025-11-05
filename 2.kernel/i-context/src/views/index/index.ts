@@ -81,7 +81,10 @@ export const initApp = () => {
       registerHome(router)
       // 当 tab 没有标签时，跳转设置的首页
       if (!ViewStore.GET_TAB_VIEWS().length) {
-        if (home) generateRoute(home, {}, true, router)
+        // 设置的首页是否需要缓存，取决于配置的 menuKeepAlive 状态来决定： 如果为 true，则缓存该组件；如果为 false，则不缓存。
+        const ViewStore = useViewStore()
+        const menuKV = ViewStore.GET_KV()
+        if (home) generateRoute(home, {}, !!menuKV[home]?.menuKeepAlive, router)
       }
     }
   })

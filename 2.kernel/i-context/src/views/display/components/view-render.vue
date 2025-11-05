@@ -1,6 +1,6 @@
 <template>
   <div
-    :class="['v-main-view-render', { 'collapse-lay': !isCollapse }]"
+    :class="['v-main-view-render', { 'collapse-lay': !isCollapse }, { 'menuVertical-lay': !menuVertical },]"
     :style="{ height: state.data.showLabel == 'Y' ? 'calc(100% - 24px)' : '100%' }"
   >
     <template v-if="!state.path">
@@ -69,6 +69,7 @@
   })
 
   const isCollapse = computed(() => AppConfig.value.layout?.asideShow)
+  const menuVertical = computed(() => AppConfig.value.layout?.menuVertical)
 
   // 定义初始组件
   const state = reactive({
@@ -160,6 +161,10 @@
   }
   .collapse-lay{
     margin-left: var(--side-collapse-width);
+    transition: 0.3s;
+  }
+  .menuVertical-lay{
+    margin-left: 0;
     transition: 0.3s;
   }
 </style>

@@ -8,10 +8,10 @@
       <div> {{ state.vname_sub }}</div>
     </div>
     <div class="icon-btn">
-      <v-icon value="iconfont#icon-shouqi" @click="targetIcon" />
-      <v-icon value="iconfont#icon-shuaxin" @click="onRefresh" />
-      <v-icon value="iconfont#icon-quanping" @click="onFullscreen" />
-      <v-icon value="iconfont#icon-shouye2" />
+      <v-icon value="main-iconfont#icon-shouqi" @click="targetIcon" v-if="menuVertical" />
+      <v-icon value="main-iconfont#icon-shuaxin" @click="onRefresh" />
+      <v-icon value="main-iconfont#icon-quanping" @click="onFullscreen" />
+      <v-icon value="main-iconfont#icon-shouye2" />
     </div>
   </div>
 </template>
@@ -24,7 +24,8 @@
 
   const AppStore = useAppStore()
   const AppConfig = computed(() => AppStore.GET_CONFIG())
-  const isCollapse = computed(() => AppConfig.value.layout?.asideShow)
+
+  const menuVertical = computed(() => AppConfig.value.layout?.menuVertical)
   const state = reactive({
     logo: { url: APP_GLOBAL.CONFIG.APP_LOGO, fit: 'fill' },
     vname: APP_GLOBAL.CONFIG.APP_NAME,

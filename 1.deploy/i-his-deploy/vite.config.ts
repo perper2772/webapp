@@ -2,6 +2,7 @@ import { resolve } from 'path'
 import { defineConfig, loadEnv, UserConfigExport, ConfigEnv } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
+import path from 'path'
 // import { createVersion } from './builds/version'
 //import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 
@@ -81,6 +82,7 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
       alias: [
         { find: '@', replacement: pathResolve('src') },
         { find: '@public', replacement: pathResolve('public') },
+        // { find: '@e-hit/shared--modules', replacement: path.resolve('D:/项目/UTILS/wos-e-hit/packages/modules') },
         // 解决警告You are running the esm-bundler build of vue-i18n. It is recommended to configure your bundler to explicitly replace feature flag globals with boolean literals to get proper tree-shaking in the final bundle.
         /*{
           find: 'vue-i18n',
