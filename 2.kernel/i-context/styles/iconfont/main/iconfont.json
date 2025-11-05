@@ -1,0 +1,135 @@
+{
+  "id": "5057573",
+  "name": "基础架构",
+  "font_family": "main-iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "45986319",
+      "name": "关闭",
+      "font_class": "guanbi",
+      "unicode": "e7a7",
+      "unicode_decimal": 59303
+    },
+    {
+      "icon_id": "45986318",
+      "name": "展 开备份",
+      "font_class": "zhankai",
+      "unicode": "e7a4",
+      "unicode_decimal": 59300
+    },
+    {
+      "icon_id": "45733517",
+      "name": "组织",
+      "font_class": "zuzhi",
+      "unicode": "e78f",
+      "unicode_decimal": 59279
+    },
+    {
+      "icon_id": "45733518",
+      "name": "角色",
+      "font_class": "jiaose",
+      "unicode": "e78e",
+      "unicode_decimal": 59278
+    },
+    {
+      "icon_id": "45733519",
+      "name": "科室",
+      "font_class": "keshi",
+      "unicode": "e78d",
+      "unicode_decimal": 59277
+    },
+    {
+      "icon_id": "45736545",
+      "name": "应用设置",
+      "font_class": "yingyongshezhi",
+      "unicode": "e827",
+      "unicode_decimal": 59431
+    },
+    {
+      "icon_id": "45736548",
+      "name": "切换角色",
+      "font_class": "qiehuanjiaose",
+      "unicode": "e823",
+      "unicode_decimal": 59427
+    },
+    {
+      "icon_id": "45739188",
+      "name": "退出系统",
+      "font_class": "tuichuxitong",
+      "unicode": "e829",
+      "unicode_decimal": 59433
+    },
+    {
+      "icon_id": "45739189",
+      "name": "计算器",
+      "font_class": "jisuanqi",
+      "unicode": "e824",
+      "unicode_decimal": 59428
+    },
+    {
+      "icon_id": "45906086",
+      "name": "用户锁屏",
+      "font_class": "yonghusuoping",
+      "unicode": "e831",
+      "unicode_decimal": 59441
+    },
+    {
+      "icon_id": "45906087",
+      "name": "修改密码",
+      "font_class": "xiugaimima",
+      "unicode": "e830",
+      "unicode_decimal": 59440
+    },
+    {
+      "icon_id": "45906622",
+      "name": "自定义服务",
+      "font_class": "zidingyifuwu",
+      "unicode": "e821",
+      "unicode_decimal": 59425
+    },
+    {
+      "icon_id": "45919436",
+      "name": "刷新",
+      "font_class": "shuaxin",
+      "unicode": "e83c",
+      "unicode_decimal": 59452
+    },
+    {
+      "icon_id": "45919437",
+      "name": "首页",
+      "font_class": "shouye2",
+      "unicode": "e83b",
+      "unicode_decimal": 59451
+    },
+    {
+      "icon_id": "45919438",
+      "name": "收起",
+      "font_class": "shouqi",
+      "unicode": "e83a",
+      "unicode_decimal": 59450
+    },
+    {
+      "icon_id": "45919439",
+      "name": "全屏",
+      "font_class": "quanping",
+      "unicode": "e837",
+      "unicode_decimal": 59447
+    },
+    {
+      "icon_id": "45928149",
+      "name": "消息备份",
+      "font_class": "xiaoxi",
+      "unicode": "e82f",
+      "unicode_decimal": 59439
+    },
+    {
+      "icon_id": "45928150",
+      "name": "公共备份",
+      "font_class": "gonggao",
+      "unicode": "e82a",
+      "unicode_decimal": 59434
+    }
+  ]
+}
