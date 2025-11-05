@@ -55,97 +55,109 @@
           <ul class="icon_lists dib-box">
           
             <li class="dib">
-              <span class="icon iconfont">&#xe78f;</span>
+              <span class="icon main-iconfont">&#xe7a7;</span>
+                <div class="name">关闭</div>
+                <div class="code-name">&amp;#xe7a7;</div>
+              </li>
+          
+            <li class="dib">
+              <span class="icon main-iconfont">&#xe7a4;</span>
+                <div class="name">展 开备份</div>
+                <div class="code-name">&amp;#xe7a4;</div>
+              </li>
+          
+            <li class="dib">
+              <span class="icon main-iconfont">&#xe78f;</span>
                 <div class="name">组织</div>
                 <div class="code-name">&amp;#xe78f;</div>
               </li>
           
             <li class="dib">
-              <span class="icon iconfont">&#xe78e;</span>
+              <span class="icon main-iconfont">&#xe78e;</span>
                 <div class="name">角色</div>
                 <div class="code-name">&amp;#xe78e;</div>
               </li>
           
             <li class="dib">
-              <span class="icon iconfont">&#xe78d;</span>
+              <span class="icon main-iconfont">&#xe78d;</span>
                 <div class="name">科室</div>
                 <div class="code-name">&amp;#xe78d;</div>
               </li>
           
             <li class="dib">
-              <span class="icon iconfont">&#xe827;</span>
+              <span class="icon main-iconfont">&#xe827;</span>
                 <div class="name">应用设置</div>
                 <div class="code-name">&amp;#xe827;</div>
               </li>
           
             <li class="dib">
-              <span class="icon iconfont">&#xe823;</span>
+              <span class="icon main-iconfont">&#xe823;</span>
                 <div class="name">切换角色</div>
                 <div class="code-name">&amp;#xe823;</div>
               </li>
           
             <li class="dib">
-              <span class="icon iconfont">&#xe829;</span>
+              <span class="icon main-iconfont">&#xe829;</span>
                 <div class="name">退出系统</div>
                 <div class="code-name">&amp;#xe829;</div>
               </li>
           
             <li class="dib">
-              <span class="icon iconfont">&#xe824;</span>
+              <span class="icon main-iconfont">&#xe824;</span>
                 <div class="name">计算器</div>
                 <div class="code-name">&amp;#xe824;</div>
               </li>
           
             <li class="dib">
-              <span class="icon iconfont">&#xe831;</span>
+              <span class="icon main-iconfont">&#xe831;</span>
                 <div class="name">用户锁屏</div>
                 <div class="code-name">&amp;#xe831;</div>
               </li>
           
             <li class="dib">
-              <span class="icon iconfont">&#xe830;</span>
+              <span class="icon main-iconfont">&#xe830;</span>
                 <div class="name">修改密码</div>
                 <div class="code-name">&amp;#xe830;</div>
               </li>
           
             <li class="dib">
-              <span class="icon iconfont">&#xe821;</span>
+              <span class="icon main-iconfont">&#xe821;</span>
                 <div class="name">自定义服务</div>
                 <div class="code-name">&amp;#xe821;</div>
               </li>
           
             <li class="dib">
-              <span class="icon iconfont">&#xe83c;</span>
+              <span class="icon main-iconfont">&#xe83c;</span>
                 <div class="name">刷新</div>
                 <div class="code-name">&amp;#xe83c;</div>
               </li>
           
             <li class="dib">
-              <span class="icon iconfont">&#xe83b;</span>
+              <span class="icon main-iconfont">&#xe83b;</span>
                 <div class="name">首页</div>
                 <div class="code-name">&amp;#xe83b;</div>
               </li>
           
             <li class="dib">
-              <span class="icon iconfont">&#xe83a;</span>
+              <span class="icon main-iconfont">&#xe83a;</span>
                 <div class="name">收起</div>
                 <div class="code-name">&amp;#xe83a;</div>
               </li>
           
             <li class="dib">
-              <span class="icon iconfont">&#xe837;</span>
+              <span class="icon main-iconfont">&#xe837;</span>
                 <div class="name">全屏</div>
                 <div class="code-name">&amp;#xe837;</div>
               </li>
           
             <li class="dib">
-              <span class="icon iconfont">&#xe82f;</span>
+              <span class="icon main-iconfont">&#xe82f;</span>
                 <div class="name">消息备份</div>
                 <div class="code-name">&amp;#xe82f;</div>
               </li>
           
             <li class="dib">
-              <span class="icon iconfont">&#xe82a;</span>
+              <span class="icon main-iconfont">&#xe82a;</span>
                 <div class="name">公共备份</div>
                 <div class="code-name">&amp;#xe82a;</div>
               </li>
@@ -167,16 +179,16 @@
           <h3 id="-font-face">第一步：拷贝项目下面生成的 <code>@font-face</code></h3>
 <pre><code class="language-css"
 >@font-face {
-  font-family: 'iconfont';
-  src: url('iconfont.woff2?t=1762312147046') format('woff2'),
-       url('iconfont.woff?t=1762312147046') format('woff'),
-       url('iconfont.ttf?t=1762312147046') format('truetype');
+  font-family: 'main-iconfont';
+  src: url('iconfont.woff2?t=1762326670778') format('woff2'),
+       url('iconfont.woff?t=1762326670778') format('woff'),
+       url('iconfont.ttf?t=1762326670778') format('truetype');
 }
 </code></pre>
           <h3 id="-iconfont-">第二步：定义使用 iconfont 的样式</h3>
 <pre><code class="language-css"
->.iconfont {
-  font-family: "iconfont" !important;
+>.main-iconfont {
+  font-family: "main-iconfont" !important;
   font-size: 16px;
   font-style: normal;
   -webkit-font-smoothing: antialiased;
@@ -186,10 +198,10 @@
           <h3 id="-">第三步：挑选相应图标并获取字体编码，应用于页面</h3>
 <pre>
 <code class="language-html"
->&lt;span class="iconfont"&gt;&amp;#x33;&lt;/span&gt;
+>&lt;span class="main-iconfont"&gt;&amp;#x33;&lt;/span&gt;
 </code></pre>
           <blockquote>
-            <p>"iconfont" 是你项目下的 font-family。可以通过编辑项目查看，默认是 "iconfont"。</p>
+            <p>"main-iconfont" 是你项目下的 font-family。可以通过编辑项目查看，默认是 "iconfont"。</p>
           </blockquote>
           </div>
       </div>
@@ -197,146 +209,164 @@
         <ul class="icon_lists dib-box">
           
           <li class="dib">
-            <span class="icon iconfont main-icon-zuzhi"></span>
+            <span class="icon main-iconfont icon-guanbi"></span>
+            <div class="name">
+              关闭
+            </div>
+            <div class="code-name">.icon-guanbi
+            </div>
+          </li>
+          
+          <li class="dib">
+            <span class="icon main-iconfont icon-zhankai"></span>
+            <div class="name">
+              展 开备份
+            </div>
+            <div class="code-name">.icon-zhankai
+            </div>
+          </li>
+          
+          <li class="dib">
+            <span class="icon main-iconfont icon-zuzhi"></span>
             <div class="name">
               组织
             </div>
-            <div class="code-name">.main-icon-zuzhi
+            <div class="code-name">.icon-zuzhi
             </div>
           </li>
           
           <li class="dib">
-            <span class="icon iconfont main-icon-jiaose"></span>
+            <span class="icon main-iconfont icon-jiaose"></span>
             <div class="name">
               角色
             </div>
-            <div class="code-name">.main-icon-jiaose
+            <div class="code-name">.icon-jiaose
             </div>
           </li>
           
           <li class="dib">
-            <span class="icon iconfont main-icon-keshi"></span>
+            <span class="icon main-iconfont icon-keshi"></span>
             <div class="name">
               科室
             </div>
-            <div class="code-name">.main-icon-keshi
+            <div class="code-name">.icon-keshi
             </div>
           </li>
           
           <li class="dib">
-            <span class="icon iconfont main-icon-yingyongshezhi"></span>
+            <span class="icon main-iconfont icon-yingyongshezhi"></span>
             <div class="name">
               应用设置
             </div>
-            <div class="code-name">.main-icon-yingyongshezhi
+            <div class="code-name">.icon-yingyongshezhi
             </div>
           </li>
           
           <li class="dib">
-            <span class="icon iconfont main-icon-qiehuanjiaose"></span>
+            <span class="icon main-iconfont icon-qiehuanjiaose"></span>
             <div class="name">
               切换角色
             </div>
-            <div class="code-name">.main-icon-qiehuanjiaose
+            <div class="code-name">.icon-qiehuanjiaose
             </div>
           </li>
           
           <li class="dib">
-            <span class="icon iconfont main-icon-tuichuxitong"></span>
+            <span class="icon main-iconfont icon-tuichuxitong"></span>
             <div class="name">
               退出系统
             </div>
-            <div class="code-name">.main-icon-tuichuxitong
+            <div class="code-name">.icon-tuichuxitong
             </div>
           </li>
           
           <li class="dib">
-            <span class="icon iconfont main-icon-jisuanqi"></span>
+            <span class="icon main-iconfont icon-jisuanqi"></span>
             <div class="name">
               计算器
             </div>
-            <div class="code-name">.main-icon-jisuanqi
+            <div class="code-name">.icon-jisuanqi
             </div>
           </li>
           
           <li class="dib">
-            <span class="icon iconfont main-icon-yonghusuoping"></span>
+            <span class="icon main-iconfont icon-yonghusuoping"></span>
             <div class="name">
               用户锁屏
             </div>
-            <div class="code-name">.main-icon-yonghusuoping
+            <div class="code-name">.icon-yonghusuoping
             </div>
           </li>
           
           <li class="dib">
-            <span class="icon iconfont main-icon-xiugaimima"></span>
+            <span class="icon main-iconfont icon-xiugaimima"></span>
             <div class="name">
               修改密码
             </div>
-            <div class="code-name">.main-icon-xiugaimima
+            <div class="code-name">.icon-xiugaimima
             </div>
           </li>
           
           <li class="dib">
-            <span class="icon iconfont main-icon-zidingyifuwu"></span>
+            <span class="icon main-iconfont icon-zidingyifuwu"></span>
             <div class="name">
               自定义服务
             </div>
-            <div class="code-name">.main-icon-zidingyifuwu
+            <div class="code-name">.icon-zidingyifuwu
             </div>
           </li>
           
           <li class="dib">
-            <span class="icon iconfont main-icon-shuaxin"></span>
+            <span class="icon main-iconfont icon-shuaxin"></span>
             <div class="name">
               刷新
             </div>
-            <div class="code-name">.main-icon-shuaxin
+            <div class="code-name">.icon-shuaxin
             </div>
           </li>
           
           <li class="dib">
-            <span class="icon iconfont main-icon-shouye2"></span>
+            <span class="icon main-iconfont icon-shouye2"></span>
             <div class="name">
               首页
             </div>
-            <div class="code-name">.main-icon-shouye2
+            <div class="code-name">.icon-shouye2
             </div>
           </li>
           
           <li class="dib">
-            <span class="icon iconfont main-icon-shouqi"></span>
+            <span class="icon main-iconfont icon-shouqi"></span>
             <div class="name">
               收起
             </div>
-            <div class="code-name">.main-icon-shouqi
+            <div class="code-name">.icon-shouqi
             </div>
           </li>
           
           <li class="dib">
-            <span class="icon iconfont main-icon-quanping"></span>
+            <span class="icon main-iconfont icon-quanping"></span>
             <div class="name">
               全屏
             </div>
-            <div class="code-name">.main-icon-quanping
+            <div class="code-name">.icon-quanping
             </div>
           </li>
           
           <li class="dib">
-            <span class="icon iconfont main-icon-xiaoxi"></span>
+            <span class="icon main-iconfont icon-xiaoxi"></span>
             <div class="name">
               消息备份
             </div>
-            <div class="code-name">.main-icon-xiaoxi
+            <div class="code-name">.icon-xiaoxi
             </div>
           </li>
           
           <li class="dib">
-            <span class="icon iconfont main-icon-gonggao"></span>
+            <span class="icon main-iconfont icon-gonggao"></span>
             <div class="name">
               公共备份
             </div>
-            <div class="code-name">.main-icon-gonggao
+            <div class="code-name">.icon-gonggao
             </div>
           </li>
           
@@ -356,11 +386,11 @@
 <pre><code class="language-html">&lt;link rel="stylesheet" href="./iconfont.css"&gt;
 </code></pre>
         <h3 id="-">第二步：挑选相应图标并获取类名，应用于页面：</h3>
-<pre><code class="language-html">&lt;span class="iconfont main-icon-xxx"&gt;&lt;/span&gt;
+<pre><code class="language-html">&lt;span class="main-iconfont icon-xxx"&gt;&lt;/span&gt;
 </code></pre>
         <blockquote>
           <p>"
-            iconfont" 是你项目下的 font-family。可以通过编辑项目查看，默认是 "iconfont"。</p>
+            main-iconfont" 是你项目下的 font-family。可以通过编辑项目查看，默认是 "iconfont"。</p>
         </blockquote>
       </div>
       </div>
@@ -369,130 +399,146 @@
           
             <li class="dib">
                 <svg class="icon svg-icon" aria-hidden="true">
-                  <use xlink:href="#main-icon-zuzhi"></use>
+                  <use xlink:href="#icon-guanbi"></use>
+                </svg>
+                <div class="name">关闭</div>
+                <div class="code-name">#icon-guanbi</div>
+            </li>
+          
+            <li class="dib">
+                <svg class="icon svg-icon" aria-hidden="true">
+                  <use xlink:href="#icon-zhankai"></use>
+                </svg>
+                <div class="name">展 开备份</div>
+                <div class="code-name">#icon-zhankai</div>
+            </li>
+          
+            <li class="dib">
+                <svg class="icon svg-icon" aria-hidden="true">
+                  <use xlink:href="#icon-zuzhi"></use>
                 </svg>
                 <div class="name">组织</div>
-                <div class="code-name">#main-icon-zuzhi</div>
+                <div class="code-name">#icon-zuzhi</div>
             </li>
           
             <li class="dib">
                 <svg class="icon svg-icon" aria-hidden="true">
-                  <use xlink:href="#main-icon-jiaose"></use>
+                  <use xlink:href="#icon-jiaose"></use>
                 </svg>
                 <div class="name">角色</div>
-                <div class="code-name">#main-icon-jiaose</div>
+                <div class="code-name">#icon-jiaose</div>
             </li>
           
             <li class="dib">
                 <svg class="icon svg-icon" aria-hidden="true">
-                  <use xlink:href="#main-icon-keshi"></use>
+                  <use xlink:href="#icon-keshi"></use>
                 </svg>
                 <div class="name">科室</div>
-                <div class="code-name">#main-icon-keshi</div>
+                <div class="code-name">#icon-keshi</div>
             </li>
           
             <li class="dib">
                 <svg class="icon svg-icon" aria-hidden="true">
-                  <use xlink:href="#main-icon-yingyongshezhi"></use>
+                  <use xlink:href="#icon-yingyongshezhi"></use>
                 </svg>
                 <div class="name">应用设置</div>
-                <div class="code-name">#main-icon-yingyongshezhi</div>
+                <div class="code-name">#icon-yingyongshezhi</div>
             </li>
           
             <li class="dib">
                 <svg class="icon svg-icon" aria-hidden="true">
-                  <use xlink:href="#main-icon-qiehuanjiaose"></use>
+                  <use xlink:href="#icon-qiehuanjiaose"></use>
                 </svg>
                 <div class="name">切换角色</div>
-                <div class="code-name">#main-icon-qiehuanjiaose</div>
+                <div class="code-name">#icon-qiehuanjiaose</div>
             </li>
           
             <li class="dib">
                 <svg class="icon svg-icon" aria-hidden="true">
-                  <use xlink:href="#main-icon-tuichuxitong"></use>
+                  <use xlink:href="#icon-tuichuxitong"></use>
                 </svg>
                 <div class="name">退出系统</div>
-                <div class="code-name">#main-icon-tuichuxitong</div>
+                <div class="code-name">#icon-tuichuxitong</div>
             </li>
           
             <li class="dib">
                 <svg class="icon svg-icon" aria-hidden="true">
-                  <use xlink:href="#main-icon-jisuanqi"></use>
+                  <use xlink:href="#icon-jisuanqi"></use>
                 </svg>
                 <div class="name">计算器</div>
-                <div class="code-name">#main-icon-jisuanqi</div>
+                <div class="code-name">#icon-jisuanqi</div>
             </li>
           
             <li class="dib">
                 <svg class="icon svg-icon" aria-hidden="true">
-                  <use xlink:href="#main-icon-yonghusuoping"></use>
+                  <use xlink:href="#icon-yonghusuoping"></use>
                 </svg>
                 <div class="name">用户锁屏</div>
-                <div class="code-name">#main-icon-yonghusuoping</div>
+                <div class="code-name">#icon-yonghusuoping</div>
             </li>
           
             <li class="dib">
                 <svg class="icon svg-icon" aria-hidden="true">
-                  <use xlink:href="#main-icon-xiugaimima"></use>
+                  <use xlink:href="#icon-xiugaimima"></use>
                 </svg>
                 <div class="name">修改密码</div>
-                <div class="code-name">#main-icon-xiugaimima</div>
+                <div class="code-name">#icon-xiugaimima</div>
             </li>
           
             <li class="dib">
                 <svg class="icon svg-icon" aria-hidden="true">
-                  <use xlink:href="#main-icon-zidingyifuwu"></use>
+                  <use xlink:href="#icon-zidingyifuwu"></use>
                 </svg>
                 <div class="name">自定义服务</div>
-                <div class="code-name">#main-icon-zidingyifuwu</div>
+                <div class="code-name">#icon-zidingyifuwu</div>
             </li>
           
             <li class="dib">
                 <svg class="icon svg-icon" aria-hidden="true">
-                  <use xlink:href="#main-icon-shuaxin"></use>
+                  <use xlink:href="#icon-shuaxin"></use>
                 </svg>
                 <div class="name">刷新</div>
-                <div class="code-name">#main-icon-shuaxin</div>
+                <div class="code-name">#icon-shuaxin</div>
             </li>
           
             <li class="dib">
                 <svg class="icon svg-icon" aria-hidden="true">
-                  <use xlink:href="#main-icon-shouye2"></use>
+                  <use xlink:href="#icon-shouye2"></use>
                 </svg>
                 <div class="name">首页</div>
-                <div class="code-name">#main-icon-shouye2</div>
+                <div class="code-name">#icon-shouye2</div>
             </li>
           
             <li class="dib">
                 <svg class="icon svg-icon" aria-hidden="true">
-                  <use xlink:href="#main-icon-shouqi"></use>
+                  <use xlink:href="#icon-shouqi"></use>
                 </svg>
                 <div class="name">收起</div>
-                <div class="code-name">#main-icon-shouqi</div>
+                <div class="code-name">#icon-shouqi</div>
             </li>
           
             <li class="dib">
                 <svg class="icon svg-icon" aria-hidden="true">
-                  <use xlink:href="#main-icon-quanping"></use>
+                  <use xlink:href="#icon-quanping"></use>
                 </svg>
                 <div class="name">全屏</div>
-                <div class="code-name">#main-icon-quanping</div>
+                <div class="code-name">#icon-quanping</div>
             </li>
           
             <li class="dib">
                 <svg class="icon svg-icon" aria-hidden="true">
-                  <use xlink:href="#main-icon-xiaoxi"></use>
+                  <use xlink:href="#icon-xiaoxi"></use>
                 </svg>
                 <div class="name">消息备份</div>
-                <div class="code-name">#main-icon-xiaoxi</div>
+                <div class="code-name">#icon-xiaoxi</div>
             </li>
           
             <li class="dib">
                 <svg class="icon svg-icon" aria-hidden="true">
-                  <use xlink:href="#main-icon-gonggao"></use>
+                  <use xlink:href="#icon-gonggao"></use>
                 </svg>
                 <div class="name">公共备份</div>
-                <div class="code-name">#main-icon-gonggao</div>
+                <div class="code-name">#icon-gonggao</div>
             </li>
           
           </ul>

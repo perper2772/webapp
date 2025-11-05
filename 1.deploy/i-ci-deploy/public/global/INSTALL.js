@@ -44,7 +44,7 @@ fetch('../../src/styles/iconfont/menu/iconfont.json')
   .then(response => response.json())
   .then(iconJson => {
     APP_GLOBAL.ICONS = iconJson.glyphs.map((item) => ({
-      type: 'iconfont',
+      type: iconJson.font_family,
       value: iconJson.css_prefix_text + item.font_class
     }))
   })

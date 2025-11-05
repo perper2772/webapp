@@ -18,7 +18,7 @@
           <span class="tabs-view-item-action">
             <!-- v-if="tab.meta.canclose && state.Curtab && state.Curtab.path === tab.path" -->
             <v-icon
-              value="iconfont#icon-quanpingbeifen"
+              value="main-iconfont#icon-guanbi"
               size="12px"
               v-if="tab.meta.canclose"
               @click.prevent.stop="closeSelectedtab(tab)"

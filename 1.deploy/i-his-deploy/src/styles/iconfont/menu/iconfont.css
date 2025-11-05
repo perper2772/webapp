@@ -1,79 +1,79 @@
 @font-face {
-  font-family: "iconfont"; /* Project id 5053908 */
-  src: url('iconfont.woff2?t=1762312359053') format('woff2'),
-       url('iconfont.woff?t=1762312359053') format('woff'),
-       url('iconfont.ttf?t=1762312359053') format('truetype');
+  font-family: "menu-iconfont"; /* Project id 5053908 */
+  src: url('iconfont.woff2?t=1762326779225') format('woff2'),
+       url('iconfont.woff?t=1762326779225') format('woff'),
+       url('iconfont.ttf?t=1762326779225') format('truetype');
 }
 
-.iconfont {
-  font-family: "iconfont" !important;
+.menu-iconfont {
+  font-family: "menu-iconfont" !important;
   font-size: 16px;
   font-style: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-.menu-icon-baobiaotongji1:before {
+.icon-baobiaotongji1:before {
   content: "\e7a0";
 }
 
-.menu-icon-shoushuhushigongzuozhan:before {
+.icon-shoushuhushigongzuozhan:before {
   content: "\e7a1";
 }
 
-.menu-icon-shoushuyishenggongzuozhan:before {
+.icon-shoushuyishenggongzuozhan:before {
   content: "\e7a2";
 }
 
-.menu-icon-qianfeiguanli:before {
+.icon-qianfeiguanli:before {
   content: "\e7a3";
 }
 
-.menu-icon-mobanweihu:before {
+.icon-mobanweihu:before {
   content: "\e7a4";
 }
 
-.menu-icon-jianchagongzuozhan:before {
+.icon-jianchagongzuozhan:before {
   content: "\e7a5";
 }
 
-.menu-icon-tongyonggongzuozhan:before {
+.icon-tongyonggongzuozhan:before {
   content: "\e7a6";
 }
 
-.menu-icon-yijiyuyue:before {
+.icon-yijiyuyue:before {
   content: "\e699";
 }
 
-.menu-icon-linchuanglujing:before {
+.icon-linchuanglujing:before {
   content: "\e761";
 }
 
-.menu-icon-kelijiyaofang:before {
+.icon-kelijiyaofang:before {
   content: "\e77c";
 }
 
-.menu-icon-baobiaotongji:before {
+.icon-baobiaotongji:before {
   content: "\e78c";
 }
 
-.menu-icon-tijianzhongxin:before {
+.icon-tijianzhongxin:before {
   content: "\e79a";
 }
 
-.menu-icon-jianyangongzuozhan:before {
+.icon-jianyangongzuozhan:before {
   content: "\e7fb";
 }
 
-.menu-icon-weijizhiguanli1:before {
+.icon-weijizhiguanli1:before {
   content: "\e7fc";
 }
 
-.menu-icon-linchuangjianchashenqinggongzuozhan:before {
+.icon-linchuangjianchashenqinggongzuozhan:before {
   content: "\e7d7";
 }
 
-.menu-icon-zhongyaofang:before {
+.icon-zhongyaofang:before {
   content: "\e77f";
 }
 
