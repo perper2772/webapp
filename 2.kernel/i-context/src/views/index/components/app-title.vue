@@ -8,10 +8,10 @@
       <div> {{ state.vname_sub }}</div>
     </div>
     <div class="icon-btn">
-      <v-icon value="main-iconfont#icon-shouqi" @click="targetIcon" v-if="menuVertical" />
-      <v-icon value="main-iconfont#icon-shuaxin" @click="onRefresh" />
-      <v-icon value="main-iconfont#icon-quanping" @click="onFullscreen" />
-      <v-icon value="main-iconfont#icon-shouye2" />
+      <v-icon value="main-iconfont#main-shouqi" @click="targetIcon" v-if="menuVertical" />
+      <v-icon value="main-iconfont#main-shuaxin" @click="onRefresh" />
+      <v-icon value="main-iconfont#main-quanping" @click="onFullscreen" />
+      <v-icon value="main-iconfont#main-shouye2" />
     </div>
   </div>
 </template>
