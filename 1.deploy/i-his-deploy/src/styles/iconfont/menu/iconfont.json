@@ -1,0 +1,121 @@
+{
+  "id": "5053908",
+  "name": "HIS_EMR菜单",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "45943953",
+      "name": "报表统计",
+      "font_class": "baobiaotongji1",
+      "unicode": "e7a0",
+      "unicode_decimal": 59296
+    },
+    {
+      "icon_id": "45943952",
+      "name": "手术护士工作站",
+      "font_class": "shoushuhushigongzuozhan",
+      "unicode": "e7a1",
+      "unicode_decimal": 59297
+    },
+    {
+      "icon_id": "45943951",
+      "name": "手术医生工作站",
+      "font_class": "shoushuyishenggongzuozhan",
+      "unicode": "e7a2",
+      "unicode_decimal": 59298
+    },
+    {
+      "icon_id": "45943950",
+      "name": "欠费管理",
+      "font_class": "qianfeiguanli",
+      "unicode": "e7a3",
+      "unicode_decimal": 59299
+    },
+    {
+      "icon_id": "45943949",
+      "name": "模板维护",
+      "font_class": "mobanweihu",
+      "unicode": "e7a4",
+      "unicode_decimal": 59300
+    },
+    {
+      "icon_id": "45943948",
+      "name": "检查工作站",
+      "font_class": "jianchagongzuozhan",
+      "unicode": "e7a5",
+      "unicode_decimal": 59301
+    },
+    {
+      "icon_id": "45943947",
+      "name": "通用工作站",
+      "font_class": "tongyonggongzuozhan",
+      "unicode": "e7a6",
+      "unicode_decimal": 59302
+    },
+    {
+      "icon_id": "38930252",
+      "name": "医技预约",
+      "font_class": "yijiyuyue",
+      "unicode": "e699",
+      "unicode_decimal": 59033
+    },
+    {
+      "icon_id": "38933920",
+      "name": "临床路径",
+      "font_class": "linchuanglujing",
+      "unicode": "e761",
+      "unicode_decimal": 59233
+    },
+    {
+      "icon_id": "38934309",
+      "name": "颗粒剂药房",
+      "font_class": "kelijiyaofang",
+      "unicode": "e77c",
+      "unicode_decimal": 59260
+    },
+    {
+      "icon_id": "38934344",
+      "name": "报表统计",
+      "font_class": "baobiaotongji",
+      "unicode": "e78c",
+      "unicode_decimal": 59276
+    },
+    {
+      "icon_id": "38934450",
+      "name": "体检中心",
+      "font_class": "tijianzhongxin",
+      "unicode": "e79a",
+      "unicode_decimal": 59290
+    },
+    {
+      "icon_id": "42863943",
+      "name": "检验工作站",
+      "font_class": "jianyangongzuozhan",
+      "unicode": "e7fb",
+      "unicode_decimal": 59387
+    },
+    {
+      "icon_id": "42863951",
+      "name": "危急值管理",
+      "font_class": "weijizhiguanli1",
+      "unicode": "e7fc",
+      "unicode_decimal": 59388
+    },
+    {
+      "icon_id": "42863994",
+      "name": "临床检查申请工作站",
+      "font_class": "linchuangjianchashenqinggongzuozhan",
+      "unicode": "e7d7",
+      "unicode_decimal": 59351
+    },
+    {
+      "icon_id": "38934300",
+      "name": "中药房",
+      "font_class": "zhongyaofang",
+      "unicode": "e77f",
+      "unicode_decimal": 59263
+    }
+  ]
+}
