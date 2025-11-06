@@ -1,6 +1,6 @@
 <template>
   <div
-    :class="['v-main-view-render', { 'collapse-lay': !isCollapse }, { 'menuVertical-lay': !menuVertical },]"
+    :class="['v-main-view-render', { 'collapse-lay': !isCollapse }, { 'menuVertical-lay': !menuVertical }]"
     :style="{ height: state.data.showLabel == 'Y' ? 'calc(100% - 24px)' : '100%' }"
   >
     <template v-if="!state.path">
@@ -49,6 +49,7 @@
   import { useAppStore } from '@e-hit/shared--stores'
   import boxDialogue from './boxDialogue.vue'
   import { routeJump } from '../../../router/index'
+  import installContext from '../../../utils/useIContext.ts'
 
   const AppStore = useAppStore()
   const AppConfig = computed(() => AppStore.GET_CONFIG())
@@ -94,31 +95,11 @@
     ) {
       //判断是否已导入的vue组件
       if (state.path) {
-        if (import.meta.env.DEV) {
-          let path = state.path
-          // 根据类型加载文件
-          if (state.path.includes('kernel')) {
-            path = `../../../../../../2.${state.path}`
-          } else if (state.path.includes('internal')) {
-            path = `../../../../../../${state.path}`
-          }
-          state.component = markRaw(
-            defineAsyncComponent({
-              loader: () => import(/* @vite-ignore */ path),
-              errorComponent: () => `<h1>error</h1>`,
-            })
-          )
+        const mod = await installContext(state.path)
+        if (mod) {
+          state.component = markRaw(mod.default || mod)
         } else {
-          try {
-            const res = await fetch(`./.vite/manifest.json`)
-            const manifest = await res.json()
-            const itme = Object.keys(manifest).find((k) => k.includes(state.path))
-            const fileUrl = window.location.origin + window.location.pathname + manifest[itme].file
-            const mod = await import(/* @vite-ignore */ fileUrl)
-            state.component = markRaw(mod.default)
-          } catch (err) {
-            console.error('[DynamicModules] 加载 manifest.json 失败:', err)
-          }
+          console.error('组件未找到', state.path)
         }
       }
     } else {
@@ -159,11 +140,11 @@
     overflow-y: auto;
     overflow-x: hidden;
   }
-  .collapse-lay{
+  .collapse-lay {
     margin-left: var(--side-collapse-width);
     transition: 0.3s;
   }
-  .menuVertical-lay{
+  .menuVertical-lay {
     margin-left: 0;
     transition: 0.3s;
   }
