@@ -2,10 +2,10 @@ import { App } from 'vue'
 import { useViewStore } from '@e-hit/shared--stores'
 export default function installContext() {
   //缓存组件信息
-  const modules = import.meta.glob('../views/**/**.vue')
-  const internal = import.meta.glob('../../../../internal/i-messsage/src/views/**/**.vue')
-  const system = import.meta.glob('../../../i-system/src/views/**/**.vue')
-  const bdpModules = import.meta.glob('../../../i-bdp/src/views/**/**.vue')
+  const modules = import.meta.glob('../views/**/**.vue', { eager: true })
+  const internal = import.meta.glob('../../../../internal/i-messsage/src/views/**/**.vue', { eager: true })
+  const system = import.meta.glob('../../../i-system/src/views/**/**.vue', { eager: true })
+  const bdpModules = import.meta.glob('../../../i-bdp/src/views/**/**.vue', { eager: true })
   let CACHE_MODULES: any = {}
   const _modules: any = modules
   const _internal: any = internal

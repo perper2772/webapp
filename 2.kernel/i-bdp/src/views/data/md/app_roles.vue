@@ -546,8 +546,7 @@
   .right-tree {
     overflow-y: auto;
     height: 100%;
-    :deep {
-      .tree-node {
+   .tree-node {
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -580,6 +579,5 @@
           padding-right: 10px;
         }
       }
-    }
   }
 </style>
