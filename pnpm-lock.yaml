@@ -64,7 +64,7 @@ importers:
         version: 0.0.0-alpha.1
       '@e-hit/shared--i-designer':
         specifier: 0.0.0-alpha.12
-        version: 0.0.0-alpha.12(@types/lodash-es@4.17.12)(lodash@4.17.21)(vue@3.5.17)
+        version: 0.0.0-alpha.12(@types/lodash-es@4.17.12)(lodash@4.17.21)(vue@3.5.17(typescript@5.9.3))
       '@e-hit/shared--installs':
         specifier: 0.0.0-alpha.1
         version: 0.0.0-alpha.1(pinia-plugin-persist@1.0.0(pinia@2.1.7(typescript@5.9.3)(vue@3.5.17(typescript@5.9.3)))(vue@3.5.17(typescript@5.9.3)))
@@ -515,8 +515,8 @@ packages:
   '@e-hit/shared--hooks@0.0.0-alpha.1':
     resolution: {integrity: sha512-vViktwhcz8yO3YrpxpRu0c97ZTdHd063qHcs5libCQGzSB2oUABUPnaJ+AbakQtnQrrNSOP/GHsPflRjDJtz/g==}
 
-  '@e-hit/shared--i-designer@0.0.0-alpha.11':
-    resolution: {integrity: sha512-FuyPR6gvR1U9JwAmi6MPONV2toCHMwAI8pSjOXlv5pUDnnSNK+4cZschXrVJfDlOBruntarCOzjlOYqhC1AM8Q==}
+  '@e-hit/shared--i-designer@0.0.0-alpha.12':
+    resolution: {integrity: sha512-lCwx2sQ1sTQXCdnUKyQO6nVA80XgsTun4rf8HKHY8bcKx9kr++JRHMeBiRHeXk/vgbgI8ccZMCUHEEZ8eu8L6A==}
     engines: {node: '>=18'}
 
   '@e-hit/shared--installs@0.0.0-alpha.1':
@@ -3615,9 +3615,7 @@ snapshots:
 
   '@e-hit/shared--hooks@0.0.0-alpha.1': {}
 
-  /@e-hit/shared--i-designer@0.0.0-alpha.12(@types/lodash-es@4.17.12)(lodash@4.17.21)(vue@3.5.17):
-    resolution: {integrity: sha512-lCwx2sQ1sTQXCdnUKyQO6nVA80XgsTun4rf8HKHY8bcKx9kr++JRHMeBiRHeXk/vgbgI8ccZMCUHEEZ8eu8L6A==}
-    engines: {node: '>=18'}
+  '@e-hit/shared--i-designer@0.0.0-alpha.12(@types/lodash-es@4.17.12)(lodash@4.17.21)(vue@3.5.17(typescript@5.9.3))':
     dependencies:
       '@e-hit/shared--utils': 0.0.0-alpha.6(@types/lodash-es@4.17.12)(lodash@4.17.21)(vue@3.5.17(typescript@5.9.3))
       ace-builds: 1.43.4
