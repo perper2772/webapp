@@ -112,18 +112,11 @@
           try {
             const res = await fetch(`./.vite/manifest.json`)
             const manifest = await res.json()
-            const item = Object.keys(manifest).find((k) => k.includes(state.path))
-            const fileUrl = window.location.origin + window.location.pathname + manifest[item].file
-            const cssFiles = manifest[item].css || []
-            cssFiles.forEach((f) => {
-              if (!document.head.querySelector(`link[data-dynamic-css="${f}"]`)) {
-                const link = document.createElement('link')
-                link.rel = 'stylesheet'
-                link.href = `./${f}`
-                link.dataset.dynamicCss = f
-                document.head.appendChild(link)
-              }
-            })
+            console.log('res', res)
+            console.log('manifest', manifest)
+            const itme = Object.keys(manifest).find((k) => k.includes(state.path))
+            console.log('itme', itme)
+            const fileUrl = window.location.origin + window.location.pathname + manifest[itme].file
             const mod = await import(/* @vite-ignore */ fileUrl)
             state.component = markRaw(mod.default)
           } catch (err) {
