@@ -75,8 +75,8 @@ const config = ({ command, mode }: ConfigEnv): UserConfigExport => {
       target: 'esnext',
       outDir: 'build/static', //
       assetsDir: 'static',
-      assetsInlineLimit: 2048,
-      cssCodeSplit: true,
+      cssCodeSplit: false,
+      manifest: true,
       // Terser 相对较慢，但大多数情况下构建后的文件体积更小。ESbuild 最小化混淆更快但构建后的文件相对更大。
       minify: !isEnvProduction ? 'esbuild' : 'terser',
       terserOptions: {
