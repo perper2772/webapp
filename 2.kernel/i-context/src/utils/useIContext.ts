@@ -11,20 +11,20 @@ export default function installContext() {
   const _internal: any = internal
   for (const key in _modules) {
     const file_key = 'kernel/i-context/src/' + key.split('../')[1]
-    CACHE_MODULES[file_key] = _modules[key]
+    CACHE_MODULES[file_key] = _modules[key].default
   }
 
   for (const key in system) {
     const file_key = 'kernel/' + key.split('../../../')[1]
-    CACHE_MODULES[file_key] = system[key]
+    CACHE_MODULES[file_key] = system[key].default
   }
   for (const key in bdpModules) {
     const file_key = 'kernel/' + key.split('../../../')[1]
-    CACHE_MODULES[file_key] = bdpModules[key]
+    CACHE_MODULES[file_key] = bdpModules[key].default
   }
 
   for (const key in internal) {
     const file_key = 'internal/' + key.split('internal/')[1]
-    CACHE_MODULES[file_key] = _internal[key]
+    CACHE_MODULES[file_key] = _internal[key].default
   }
 }
