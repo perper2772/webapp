@@ -1,6 +1,6 @@
 <template>
   <div
-    :class="['v-main-view-render', { 'collapse-lay': !isCollapse }, { 'menuVertical-lay': !menuVertical },]"
+    :class="['v-main-view-render', { 'collapse-lay': !isCollapse }, { 'menuVertical-lay': !menuVertical }]"
     :style="{ height: state.data.showLabel == 'Y' ? 'calc(100% - 24px)' : '100%' }"
   >
     <template v-if="!state.path">
@@ -112,8 +112,8 @@
           try {
             const res = await fetch(`./.vite/manifest.json`)
             const manifest = await res.json()
-            const itme = Object.keys(manifest).find((k) => k.includes(state.path))
-            const fileUrl = window.location.origin + window.location.pathname + manifest[itme].file
+            const item = Object.keys(manifest).find((k) => k.includes(state.path))
+            const fileUrl = window.location.origin + window.location.pathname + manifest[item].file
             const mod = await import(/* @vite-ignore */ fileUrl)
             state.component = markRaw(mod.default)
           } catch (err) {
@@ -159,11 +159,11 @@
     overflow-y: auto;
     overflow-x: hidden;
   }
-  .collapse-lay{
+  .collapse-lay {
     margin-left: var(--side-collapse-width);
     transition: 0.3s;
   }
-  .menuVertical-lay{
+  .menuVertical-lay {
     margin-left: 0;
     transition: 0.3s;
   }
