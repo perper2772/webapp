@@ -49,7 +49,6 @@
   import { useAppStore } from '@e-hit/shared--stores'
   import boxDialogue from './boxDialogue.vue'
   import { routeJump } from '../../../router/index'
-  import installContext from '../../../utils/useIContext.ts'
 
   const AppStore = useAppStore()
   const AppConfig = computed(() => AppStore.GET_CONFIG())
@@ -95,11 +94,34 @@
     ) {
       //判断是否已导入的vue组件
       if (state.path) {
-        const mod = await installContext(state.path)
-        if (mod) {
-          state.component = markRaw(mod.default || mod)
+        if (import.meta.env.DEV) {
+          let path = state.path
+          // 根据类型加载文件
+          if (state.path.includes('kernel')) {
+            path = `../../../../../../2.${state.path}`
+          } else if (state.path.includes('internal')) {
+            path = `../../../../../../${state.path}`
+          }
+          state.component = markRaw(
+            defineAsyncComponent({
+              loader: () => import(/* @vite-ignore */ path),
+              errorComponent: () => `<h1>error</h1>`,
+            })
+          )
         } else {
-          console.error('组件未找到', state.path)
+          try {
+            const res = await fetch(`./.vite/manifest.json`)
+            const manifest = await res.json()
+            console.log('res', res)
+            console.log('manifest', manifest)
+            const itme = Object.keys(manifest).find((k) => k.includes(state.path))
+            console.log('itme', itme)
+            const fileUrl = window.location.origin + window.location.pathname + manifest[itme].file
+            const mod = await import(/* @vite-ignore */ fileUrl)
+            state.component = markRaw(mod.default)
+          } catch (err) {
+            console.error('[DynamicModules] 加载 manifest.json 失败:', err)
+          }
         }
       }
     } else {
