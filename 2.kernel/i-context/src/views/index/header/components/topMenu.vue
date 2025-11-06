@@ -50,7 +50,6 @@
       height: 100%;
       background: var(--theme-color);
       border: none;
-      gap: 3px;
       .el-menu-item,
       .el-sub-menu__title {
         height: 35px !important;
@@ -58,6 +57,7 @@
         font-size: 14px;
         border: none !important;
         border-radius: 4px;
+        margin: 0 3px;
         &:hover {
           background: #fff;
           color: var(--theme-color) !important;

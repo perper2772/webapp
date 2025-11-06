@@ -56,7 +56,11 @@
 }
 
 .header-menu-popover {
+  height: auto;
   .el-menu {
+    max-height: 90vh;
+    overflow-x: hidden;
+    overflow-y: auto;
     .el-menu-item {
       margin: 0 10px;
       font-size: 14px;
@@ -76,6 +80,9 @@
         .v-icon {
           color: var(--theme-color) !important;
         }
+      }
+      .el-popper {
+        position: fixed !important;
       }
     }
     .el-menu-item.is-active {
