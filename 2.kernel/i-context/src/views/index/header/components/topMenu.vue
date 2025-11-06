@@ -11,7 +11,7 @@
       <template v-for="item in menuTree.filter((it) => it.menuState !== 'N')" :key="item.menuCode">
         <subMenu v-if="item.children" :index="item.menuCode" :item="item" />
         <el-menu-item v-else :index="item.menuCode">
-          <v-icon :value="item.menuIcon" style="margin-right: 8px" />
+          <v-icon :value="item.menuIcon" style="margin-right: 8px" size="14px" />
           <div>{{ item.menuName }}</div>
         </el-menu-item>
       </template>
@@ -88,7 +88,6 @@
       }
       .v-icon {
         color: #fff;
-        font-size: 15px;
       }
     }
   }
