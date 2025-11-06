@@ -54,7 +54,7 @@
           <el-input v-model="form2.password" placeholder="请输入密码" />
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="handleCheckConnection(form2Ref)">连通性检测</el-button>
+          <el-button type="primary" :loading="loadingTestbtn" @click="handleCheckConnection(form2Ref)">连通性检测</el-button>
         </el-form-item>
       </el-form>
     </div>
@@ -68,164 +68,175 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, computed, ref, onMounted } from 'vue'
-import { ElMessage } from 'element-plus'
-import { deepAssignObj } from '@e-hit/shared--utils'
-import { pinyin } from 'pinyin-pro'
-import { http, tool, func } from '@e-hit/shared--utils'
-import { WarehouseTypes, DataSourceTypes, DataSourceStatus } from './enumApi'
-const props: any = defineProps({
-  modelValue: {
-    type: Boolean,
-    default: false,
-  },
-  rowData: null,
-  title: null,
-})
-
-const emits = defineEmits(['update:modelValue', 'getPage'])
-const form2Ref = ref<Element>()
-const loading = ref<boolean>(false)
-//计算属性
-const dialogVisible = computed({
-  get: (): void => props.modelValue,
-  set: (val): void => {
-    emits('update:modelValue', val)
-  },
-})
-const text = computed((): string => {
-  return props.rowData ? '修改' : '新增'
-})
-// 数据源信息表单参数
-const form: any = reactive({
-  id: undefined,
-  sourceCategory: undefined,
-  dbType: undefined,
-  themeId: undefined,
-  sourceName: undefined,
-  sourceCode: undefined,
-  dbSchema: {},
-  status: '1',
-  remark: undefined,
-})
-
-//表单校验
-const rules: any = reactive({
-  sourceCategory: [{ required: true, message: '仓库分类不能为空', trigger: 'change' }],
-  dbType: [{ required: true, message: '数据源类型不能为空', trigger: 'change' }],
-  sourceName: [{ required: true, message: '数据源名称不能为空', trigger: 'blur' }],
-  sourceCode: [{ required: true, message: '数据源编码不能为空', trigger: 'blur' }],
-})
-// 连接信息表单
-const form2: any = reactive({
-  host: undefined,
-  port: undefined,
-  dbName: undefined,
-  username: undefined,
-  password: undefined,
-  sid: undefined,
-})
-
-//表单校验
-const rules2: any = reactive({
-  host: [{ required: true, message: '主机不能为空', trigger: 'blur' }],
-  port: [{ required: true, message: '端口不能为空', trigger: 'blur' }],
-  sid: [{ required: true, message: '服务名不能为空', trigger: 'blur' }],
-  dbName: [{ required: true, message: '数据库不能为空', trigger: 'blur' }],
-  username: [{ required: true, message: '用户名不能为空', trigger: 'blur' }],
-  password: [{ required: true, message: '密码不能为空', trigger: 'blur' }],
-})
-const active: any = ref(1)
-const id: any = ref(null)
-
-const handleCancel = () => {
-  active.value = 1
-  emits('update:modelValue', false)
-}
-
-/** 获取详情 */
-const getDataSource = (id: any) => {
-  const url: any = APP_GLOBAL.CONFIG.BASE_URL + `/swiftdp/metadata/metadata_source/selectMetadataSourceById?id=${id}`
-  http.requestJSON('post', url, {}).then((res: any) => {
-    if (res.data) {
-      if (res.data) deepAssignObj(form, res.data)
-      if (res.data.dbSchema) deepAssignObj(form2, JSON.parse(res.data.dbSchema))
-    }
+  import { reactive, computed, ref, onMounted } from 'vue'
+  import { ElMessage } from 'element-plus'
+  import { deepAssignObj } from '@e-hit/shared--utils'
+  import { pinyin } from 'pinyin-pro'
+  import { http, tool, func } from '@e-hit/shared--utils'
+  import { WarehouseTypes, DataSourceTypes, DataSourceStatus } from './enumApi'
+  const props: any = defineProps({
+    modelValue: {
+      type: Boolean,
+      default: false,
+    },
+    rowData: null,
+    title: null,
   })
-}
 
-/** 步骤条下一步 */
-const formRef = ref<Element>()
-const handleNextStep = (formRef: any) => {
-  if (!formRef) return
-  formRef.validate((vaild: any) => {
-    if (vaild) {
-      active.value++
-    }
+  const emits = defineEmits(['update:modelValue', 'getPage'])
+  const form2Ref = ref<Element>()
+  const loading = ref<boolean>(false)
+  const loadingTestbtn = ref<boolean>(false)
+  //计算属性
+  const dialogVisible = computed({
+    get: (): void => props.modelValue,
+    set: (val): void => {
+      emits('update:modelValue', val)
+    },
   })
-}
-/** 步骤条上一步 */
-const handleLastStep = () => {
-  active.value--
-}
-/** 检测数据库连通性 */
-const handleCheckConnection = (form2Ref: any) => {
-  if (!form2Ref) return
-  form2Ref.validate((vaild: any) => {
-    if (vaild) {
-      form.dbSchema = form2
-      const url: any = APP_GLOBAL.CONFIG.BASE_URL + `/swiftdp/metadata/metadata_source/checkConnection`
-      http.requestJSON('post', url, form).then((res: any) => {
-        if (res.data) {
-          tool.message('连接成功', 'success')
-        }
-      })
-    }
+  const text = computed((): string => {
+    return props.rowData ? '修改' : '新增'
   })
-}
+  // 数据源信息表单参数
+  const form: any = reactive({
+    id: undefined,
+    sourceCategory: undefined,
+    dbType: undefined,
+    themeId: undefined,
+    sourceName: undefined,
+    sourceCode: undefined,
+    dbSchema: {},
+    status: '1',
+    remark: undefined,
+  })
 
-const submitForm = async (formEl: any): Promise<unknown> => {
-  if (!formEl) return
-  await formEl.validate((valid: Boolean): void => {
-    if (valid) {
-      form.dbSchema = JSON.stringify(form2)
-      loading.value = true
-      let requestUrl = props.rowData
-        ? APP_GLOBAL.CONFIG.BASE_URL + `/swiftdp/metadata/metadata_source/updateMetadataSource`
-        : APP_GLOBAL.CONFIG.BASE_URL + `/swiftdp/metadata/metadata_source/saveMetadataSource`
-      http
-        .requestJSON('post', requestUrl, {
-          ...form,
-        })
-        .then((res: any): void => {
-          let data = res.data
-          if (data) {
-            emits('getPage')
-            emits('update:modelValue', false)
-            ElMessage({ message: `${text.value}成功`, type: 'success' })
-          }
-        })
-        .finally((): void => {
-          loading.value = false
-        })
-    }
+  //表单校验
+  const rules: any = reactive({
+    sourceCategory: [{ required: true, message: '仓库分类不能为空', trigger: 'change' }],
+    dbType: [{ required: true, message: '数据源类型不能为空', trigger: 'change' }],
+    sourceName: [{ required: true, message: '数据源名称不能为空', trigger: 'blur' }],
+    sourceCode: [{ required: true, message: '数据源编码不能为空', trigger: 'blur' }],
   })
-}
+  // 连接信息表单
+  const form2: any = reactive({
+    host: undefined,
+    port: undefined,
+    dbName: undefined,
+    username: undefined,
+    password: undefined,
+    sid: undefined,
+  })
 
-onMounted((): void => {
-  //编辑赋值
-  if (props.rowData) {
-    //编辑
-    id.value = props.rowData.id
-    getDataSource(id.value)
+  //表单校验
+  const rules2: any = reactive({
+    host: [{ required: true, message: '主机不能为空', trigger: 'blur' }],
+    port: [{ required: true, message: '端口不能为空', trigger: 'blur' }],
+    sid: [{ required: true, message: '服务名不能为空', trigger: 'blur' }],
+    dbName: [{ required: true, message: '数据库不能为空', trigger: 'blur' }],
+    username: [{ required: true, message: '用户名不能为空', trigger: 'blur' }],
+    password: [{ required: true, message: '密码不能为空', trigger: 'blur' }],
+  })
+  const active: any = ref(1)
+  const id: any = ref(null)
+
+  const handleCancel = () => {
+    active.value = 1
+    emits('update:modelValue', false)
   }
-})
+
+  /** 获取详情 */
+  const getDataSource = (id: any) => {
+    const url: any = APP_GLOBAL.CONFIG.BASE_URL + `/swiftdp/metadata/metadata_source/selectMetadataSourceById?id=${id}`
+    http.requestJSON('post', url, {}).then((res: any) => {
+      if (res.data) {
+        if (res.data) deepAssignObj(form, res.data)
+        if (res.data.dbSchema) deepAssignObj(form2, JSON.parse(res.data.dbSchema))
+      }
+    })
+  }
+
+  /** 步骤条下一步 */
+  const formRef = ref<Element>()
+  const handleNextStep = (formRef: any) => {
+    if (!formRef) return
+    formRef.validate((vaild: any) => {
+      if (vaild) {
+        active.value++
+      }
+    })
+  }
+  /** 步骤条上一步 */
+  const handleLastStep = () => {
+    active.value--
+  }
+  /** 检测数据库连通性 */
+  const handleCheckConnection = (form2Ref: any) => {
+    if (!form2Ref) return
+    loadingTestbtn.value = true
+    form2Ref.validate((vaild: any) => {
+      if (vaild) {
+        form.dbSchema = form2
+        const url: any = APP_GLOBAL.CONFIG.BASE_URL + `/swiftdp/metadata/metadata_source/checkConnection`
+        http
+          .requestJSON('post', url, form)
+          .then((res: any) => {
+            if (res.data) {
+              tool.message('连接成功', 'success')
+            } else {
+              tool.message('连接失败', 'error')
+            }
+          })
+          .finally(() => {
+            loadingTestbtn.value = false
+          })
+      }
+    })
+  }
+
+  const submitForm = async (formEl: any): Promise<unknown> => {
+    if (!formEl) return
+    await formEl.validate((valid: Boolean): void => {
+      if (valid) {
+        form.dbSchema = JSON.stringify(form2)
+        loading.value = true
+        let requestUrl = props.rowData
+          ? APP_GLOBAL.CONFIG.BASE_URL + `/swiftdp/metadata/metadata_source/updateMetadataSource`
+          : APP_GLOBAL.CONFIG.BASE_URL + `/swiftdp/metadata/metadata_source/saveMetadataSource`
+        http
+          .requestJSON('post', requestUrl, {
+            ...form,
+          })
+          .then((res: any): void => {
+            let data = res.data
+            if (data) {
+              emits('getPage')
+              emits('update:modelValue', false)
+              ElMessage({ message: `${text.value}成功`, type: 'success' })
+            } else {
+              ElMessage({ message: `${text.value}失败`, type: 'error' })
+            }
+          })
+          .finally((): void => {
+            loading.value = false
+          })
+      }
+    })
+  }
+
+  onMounted((): void => {
+    //编辑赋值
+    if (props.rowData) {
+      //编辑
+      id.value = props.rowData.id
+      getDataSource(id.value)
+    }
+  })
 </script>
 
 <style lang="scss" scoped>
-.formData {
-  .el-form-item {
-    margin-bottom: 18px;
+  .formData {
+    .el-form-item {
+      margin-bottom: 18px;
+    }
   }
-}
 </style>
