@@ -1,40 +1,33 @@
 <template>
   <vMain>
-    <!-- <Main :pageNum="state.pageNum" :pageSize="state.pageSize" :total="state.total"> -->
-    <template #default>
-      <div style="padding: 2px">
-        <v-title text="视图维护" icon="el#Tickets" />
-        <div class="v-table-toolbar border-bottom">
-          <el-input v-model="state.formInline.keyword" style="width: 200px" placeholder="关键字" @keyup.enter.prevent="onQuery">
-          </el-input>
-          <el-button type="primary" style="margin-left: 4px" @click="onQuery">查询</el-button>
-          <el-button type="primary" style="margin-left: 4px" @click="onAdd">新增</el-button>
-        </div>
-      </div>
-      <el-table :data="state.VIEW_Ary" row-key="VIEW_ID" border default-expand-all highlight-current-row>
-        <el-table-column type="index" width="45"></el-table-column>
-        <el-table-column prop="appCode" label="应用编码" width="188"></el-table-column>
-        <el-table-column prop="viewCode" label="编码" width="260" show-overflow-tooltip></el-table-column>
-        <el-table-column prop="viewName" label="名称" width="250" show-overflow-tooltip>
-          <template #default="scope">
-            <span :style="{ color: scope.row['viewState'] === 'Y' ? '#000' : '#F56C6C' }">{{ scope.row['viewName'] }}</span>
-          </template>
-        </el-table-column>
-        <el-table-column prop="viewDesc" label="说明" show-overflow-tooltip></el-table-column>
-        <el-table-column label="操作" fixed="right" width="120">
-          <template #default="scope">
-            <el-button @click="onEdit(scope.row)" link type="primary">编辑</el-button>
-            <el-button @click="onDel(scope.row)" link type="danger">删除</el-button>
-          </template>
-        </el-table-column>
-      </el-table>
-      <!-- 表单窗口 -->
-      <VWindow v-if="state.VIEW_FormVisible" v-model="state.VIEW_FormVisible" title="视图配置" width="90vw" height="90vh">
-        <div class="flex-column" style="width: 100%; height: 100%">
-          <view-designer v-model="state.VIEW_Form" @save="onSave"></view-designer>
-        </div>
-      </VWindow>
+    <template #header>
+      <el-form :model="state.formInline" inline>
+        <el-form-item label="关键字">
+          <el-input v-model="state.formInline.keyword" style="width: 200px" placeholder="关键字" @keyup.enter.prevent="onQuery" />
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" @click="onQuery">查询</el-button>
+          <el-button type="primary" @click="onAdd">新增</el-button>
+        </el-form-item>
+      </el-form>
     </template>
+    <el-table :data="state.VIEW_Ary" row-key="VIEW_ID" border default-expand-all highlight-current-row>
+      <el-table-column type="index" width="45"></el-table-column>
+      <el-table-column prop="appCode" label="应用编码" width="188"></el-table-column>
+      <el-table-column prop="viewCode" label="编码" width="260" show-overflow-tooltip></el-table-column>
+      <el-table-column prop="viewName" label="名称" width="250" show-overflow-tooltip>
+        <template #default="scope">
+          <span :style="{ color: scope.row['viewState'] === 'Y' ? '#000' : '#F56C6C' }">{{ scope.row['viewName'] }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column prop="viewDesc" label="说明" show-overflow-tooltip></el-table-column>
+      <el-table-column label="操作" fixed="right" width="120">
+        <template #default="scope">
+          <el-button @click="onEdit(scope.row)" link type="primary">编辑</el-button>
+          <el-button @click="onDel(scope.row)" link type="danger">删除</el-button>
+        </template>
+      </el-table-column>
+    </el-table>
     <template #pageFooter>
       <el-pagination
         background
@@ -48,6 +41,12 @@
       >
       </el-pagination>
     </template>
+    <!-- 表单窗口 -->
+    <VWindow v-if="state.VIEW_FormVisible" v-model="state.VIEW_FormVisible" title="视图配置" width="90vw" height="90vh">
+      <div class="flex-column" style="width: 100%; height: 100%">
+        <view-designer v-model="state.VIEW_Form" @save="onSave"></view-designer>
+      </div>
+    </VWindow>
   </vMain>
 </template>
 
