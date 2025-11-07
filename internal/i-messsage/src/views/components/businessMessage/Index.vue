@@ -259,6 +259,11 @@
     height: 100%;
     display: flex;
     flex-direction: column;
+    .formData {
+      .el-form-item {
+        width: initial !important;
+      }
+    }
     .content-box {
       flex: 1;
       height: 0;
