@@ -1,18 +1,17 @@
 <template>
   <vMain>
-
-  <div class="content flex-row" style="height: 100%; width: 100%">
-    <div style="width: 45%; height: 100%">
-      <div style="padding: 2px">
+    <div class="table-panel">
+      <div class="left-panel">
         <v-title text="工作流维护" icon="el#Tickets" />
-        <div class="v-table-toolbar border-bottom">
-          <el-input v-model="state.formInline1.keyword" style="width: 200px" placeholder="关键字" @keyup.enter.prevent="onQuery">
-          </el-input>
-          <el-button type="primary" style="margin-left: 4px" @click="onQuery">查询</el-button>
-          <el-button type="primary" style="margin-left: 4px" @click="onAdd">新增</el-button>
-        </div>
-      </div>
-      <div class="flex-column" style="padding: 2px; height: calc(100% - 64px)">
+        <el-form :model="state.formInline1" inline>
+          <el-form-item label="关键字">
+            <el-input v-model="state.formInline1.keyword" placeholder="关键字" @keyup.enter.prevent="onQuery" />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="onQuery">查询</el-button>
+            <el-button type="primary" @click="onAdd">新增</el-button>
+          </el-form-item>
+        </el-form>
         <el-table ref="leftTable" :data="state.WF_Ary" border :height="'100%'" highlight-current-row @row-click="rowClick">
           <el-table-column type="index" width="45"></el-table-column>
           <el-table-column prop="wfCode" label="编码" width="100" show-overflow-tooltip></el-table-column>
@@ -23,7 +22,7 @@
           </el-table-column>
           <!--<el-table-column prop="wfState" label="状态" width="100"></el-table-column>-->
           <el-table-column prop="wfDesc" label="描述" show-overflow-tooltip></el-table-column>
-          <el-table-column label="操作" fixed="right" width="120">
+          <el-table-column label="操作" fixed="right" width="90">
             <template #default="scope">
               <el-button @click="onEdit(scope.row)" link type="primary"> 编辑</el-button>
               <el-button @click="onDelete(scope.row)" link type="danger">删除 </el-button>
@@ -31,6 +30,7 @@
           </el-table-column>
         </el-table>
         <el-pagination
+          class="pagination"
           background
           @size-change="SizeChange"
           @current-change="CurChange"
@@ -39,26 +39,19 @@
           :page-size="state.PageSize"
           layout="total, sizes, prev, pager, next"
           :total="state.Total"
-        >
-        </el-pagination>
+        />
       </div>
-    </div>
-    <div style="width: 55%; height: 100%">
-      <div style="padding: 2px">
+      <div class="right-panel">
         <v-title text="菜单维护" icon="el#Tickets" />
-        <div class="v-table-toolbar border-bottom">
-          <el-input
-            v-model="state.formInline2.keyword"
-            style="width: 200px"
-            placeholder="关键字"
-            @keyup.enter.prevent="filterMenu1"
-            @blur="filterMenu1"
-          >
-          </el-input>
-          <el-button type="primary" style="margin-left: 4px" @click="onAddM">新增</el-button>
-        </div>
-      </div>
-      <div class="flex-column" style="padding: 2px; height: calc(100% - 64px)">
+        <el-form :model="state.formInline2" inline>
+          <el-form-item label="关键字">
+            <el-input v-model="state.formInline2.keyword" placeholder="关键字" @keyup.enter.prevent="filterMenu1" />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="filterMenu1">查询</el-button>
+            <el-button type="primary" @click="onAddM">新增</el-button>
+          </el-form-item>
+        </el-form>
         <el-table
           :data="state.MENU_Ary"
           row-key="menuId"
@@ -79,7 +72,7 @@
               <v-icon :value="scope.row['menuIcon']" size="16px" />
             </template>
           </el-table-column>
-          <el-table-column label="操作" fixed="right" width="120">
+          <el-table-column label="操作" fixed="right" width="90">
             <template #default="scope">
               <el-button @click="onEditM(scope.row)" link type="primary">编辑</el-button>
               <el-button @click="onDelM(scope.row)" link type="danger">删除</el-button>
@@ -123,7 +116,6 @@
       </div>
     </VWindow>
     <!-- 表单窗口 -->
-
     <menuDialog
       v-if="state.menuFormVisible"
       v-model="state.menuFormVisible"
@@ -131,7 +123,6 @@
       :MENU_Ary="state.MENU_Ary"
       @done="onQueryM"
     />
-  </div>
   </vMain>
 </template>
 
@@ -366,8 +357,31 @@
 </script>
 
 <style lang="scss" scoped>
-  .content {
+  .table-panel {
+    display: flex;
     height: 100%;
-    width: 100%;
+    gap: 10px;
+    .left-panel {
+      width: 40%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .right-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .el-form-item {
+      margin-bottom: 12px;
+    }
+    .table {
+      flex: 1;
+      height: 0;
+    }
+    .pagination {
+      margin-top: 12px;
+      align-self: flex-end;
+    }
   }
 </style>

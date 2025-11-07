@@ -1,97 +1,88 @@
 <template>
   <v-main>
-    <div class="table-panel" style="gap: 12px">
+    <div class="table-panel">
       <div class="left-panel">
         <v-title text="视图维护" />
-        <div class="table-content">
-          <el-form :model="state.formInline1" inline>
-            <el-form-item label="关键字">
-              <el-input v-model="state.formInline1.keyword" style="width: 150px" placeholder="关键字" @keyup.enter="onQueryApp" />
-            </el-form-item>
-            <el-form-item>
-              <el-button type="primary" @click="onQueryApp">查 询</el-button>
-              <el-button type="primary" @click="onAddApp">新 增</el-button>
-            </el-form-item>
-          </el-form>
-          <el-table
-            :data="state.App_Data"
-            border
-            @selection-change="App_SelectionChange"
-            @row-click="AppClickEvent"
-            highlight-current-row
-            class="table"
-          >
-            <el-table-column type="index" width="45" label="序号"></el-table-column>
-            <el-table-column prop="appCode" label="应用编码" width="180" show-overflow-tooltip></el-table-column>
-            <el-table-column label="应用名称" prop="appName" show-overflow-tooltip>
-              <template #default="scope">
-                <span :style="{ color: scope.row['appState'] === 'Y' ? '#000' : '#F56C6C' }">{{ scope.row['appName'] }}</span>
-              </template>
-            </el-table-column>
-            <el-table-column label="操作" fixed="right" width="80">
-              <template #default="scope">
-                <el-button @click="onDelApp(scope.row)" link type="danger" icon="delete"></el-button>
-                <el-button @click="onEditApp(scope.row)" link type="primary" icon="edit"></el-button>
-              </template>
-            </el-table-column>
-          </el-table>
-        </div>
+        <el-form :model="state.formInline1" inline>
+          <el-form-item label="关键字">
+            <el-input v-model="state.formInline1.keyword" style="width: 150px" placeholder="关键字" @keyup.enter="onQueryApp" />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="onQueryApp">查 询</el-button>
+            <el-button type="primary" @click="onAddApp">新 增</el-button>
+          </el-form-item>
+        </el-form>
+        <el-table
+          :data="state.App_Data"
+          border
+          @selection-change="App_SelectionChange"
+          @row-click="AppClickEvent"
+          highlight-current-row
+          class="table"
+        >
+          <el-table-column type="index" width="45" label="序号"></el-table-column>
+          <el-table-column prop="appCode" label="应用编码" width="180" show-overflow-tooltip></el-table-column>
+          <el-table-column label="应用名称" prop="appName" show-overflow-tooltip>
+            <template #default="scope">
+              <span :style="{ color: scope.row['appState'] === 'Y' ? '#000' : '#F56C6C' }">{{ scope.row['appName'] }}</span>
+            </template>
+          </el-table-column>
+          <el-table-column label="操作" fixed="right" width="90">
+            <template #default="scope">
+              <el-button @click="onDelApp(scope.row)" link type="danger" >删除</el-button>
+              <el-button @click="onEditApp(scope.row)" link type="primary" >编辑</el-button>
+            </template>
+          </el-table-column>
+        </el-table>
       </div>
       <div class="right-panel">
         <v-title text="应用维护" />
-        <div class="table-content">
-          <el-form :model="state.moduleFormData" inline>
-            <el-form-item label="关键字">
-              <el-input
-                v-model="state.moduleFormData.keyword"
-                style="width: 150px"
-                placeholder="关键字"
-                @keyup.enter="onQueryM"
-              />
-            </el-form-item>
-            <el-form-item>
-              <el-button type="primary" @click="onQueryM">查询</el-button>
-              <el-button type="primary" @click="onAddModule">新增</el-button>
-            </el-form-item>
-          </el-form>
-          <el-table
-            :data="state.Module_Ary"
-            row-key="menuId"
-            class="table"
-            border
-            default-expand-all
-            @selection-change="M_SelectionChange"
-            highlight-current-row
-            style="margin-top: 2px"
-          >
-            <el-table-column type="index" width="45" label="序号"></el-table-column>
-            <el-table-column prop="modName" label="名称" width="200" show-overflow-tooltip>
-              <template #default="scope">
-                <span :style="{ color: scope.row['modState'] === 'Y' ? '#000' : '#F56C6C' }">{{ scope.row['modName'] }}</span>
-              </template>
-            </el-table-column>
-            <el-table-column prop="modCode" label="组件编码" width="200" show-overflow-tooltip></el-table-column>
-            <el-table-column prop="modType" label="组件类型" width="80"></el-table-column>
-            <el-table-column prop="modPath" label="组件路径" show-overflow-tooltip> </el-table-column>
-            <el-table-column label="操作" fixed="right" width="80">
-              <template #default="scope">
-                <el-button @click="onDelModule(scope.row)" link type="danger" icon="delete" size="small"></el-button>
-                <el-button @click="onEditModule(scope.row)" link type="primary" icon="edit" size="small"></el-button>
-              </template>
-            </el-table-column>
-          </el-table>
-          <el-pagination
-            class="pagination"
-            v-model:current-page="pageNum"
-            v-model:page-size="pageSize"
-            :page-sizes="pageSizes"
-            background
-            :layout="layout"
-            :total="total"
-            @size-change="handleSizeChange"
-            @current-change="handleCurrentChange"
-          />
-        </div>
+        <el-form :model="state.moduleFormData" inline>
+          <el-form-item label="关键字">
+            <el-input v-model="state.moduleFormData.keyword" style="width: 150px" placeholder="关键字" @keyup.enter="onQueryM" />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="onQueryM">查询</el-button>
+            <el-button type="primary" @click="onAddModule">新增</el-button>
+          </el-form-item>
+        </el-form>
+        <el-table
+          :data="state.Module_Ary"
+          row-key="menuId"
+          class="table"
+          border
+          default-expand-all
+          @selection-change="M_SelectionChange"
+          highlight-current-row
+          style="margin-top: 2px"
+        >
+          <el-table-column type="index" width="45" label="序号"></el-table-column>
+          <el-table-column prop="modName" label="名称" width="200" show-overflow-tooltip>
+            <template #default="scope">
+              <span :style="{ color: scope.row['modState'] === 'Y' ? '#000' : '#F56C6C' }">{{ scope.row['modName'] }}</span>
+            </template>
+          </el-table-column>
+          <el-table-column prop="modCode" label="组件编码" width="200" show-overflow-tooltip></el-table-column>
+          <el-table-column prop="modType" label="组件类型" width="80"></el-table-column>
+          <el-table-column prop="modPath" label="组件路径" show-overflow-tooltip> </el-table-column>
+          <el-table-column label="操作" fixed="right" width="90">
+            <template #default="scope">
+              <el-button @click="onDelModule(scope.row)" link type="danger">删除</el-button>
+              <el-button @click="onEditModule(scope.row)" link type="primary" >编辑</el-button>
+            </template>
+          </el-table-column>
+        </el-table>
+        <el-pagination
+          class="pagination"
+          v-model:current-page="pageNum"
+          v-model:page-size="pageSize"
+          :page-sizes="pageSizes"
+          background
+          :layout="layout"
+          :total="total"
+          @size-change="handleSizeChange"
+          @current-change="handleCurrentChange"
+        />
       </div>
     </div>
     <v-window v-if="state.APP_FormVisible" v-model="state.APP_FormVisible" title="应用配置">
@@ -453,7 +444,7 @@
   .table-panel {
     display: flex;
     height: 100%;
-     gap: 10px;
+    gap: 10px;
     .left-panel {
       width: 40%;
       flex: 1;
@@ -465,22 +456,16 @@
       display: flex;
       flex-direction: column;
     }
-    .table-content {
+    .el-form-item {
+      margin-bottom: 12px;
+    }
+    .table {
       flex: 1;
       height: 0;
-      display: flex;
-      flex-direction: column;
-      .el-form-item{
-        margin-bottom: 12px;
-      }
-      .table {
-        flex: 1;
-        height: 0;
-      }
-      .pagination {
-        margin-top: 12px;
-        align-self: flex-end;
-      }
+    }
+    .pagination {
+      margin-top: 12px;
+      align-self: flex-end;
     }
   }
 </style>
