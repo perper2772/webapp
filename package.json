@@ -69,7 +69,7 @@
     "@e-hit/shared--hooks": "0.0.0-alpha.1",
     "@e-hit/shared--i-designer": "0.0.0-alpha.12",
     "@e-hit/shared--installs": "0.0.0-alpha.1",
-    "@e-hit/shared--modules": "0.0.0-alpha.26",
+    "@e-hit/shared--modules": "0.0.0-alpha.27",
     "@e-hit/shared--plugins": "0.0.0-alpha.3",
     "@e-hit/shared--stores": "0.0.0-alpha.5",
     "@e-hit/shared--utils": "0.0.0-alpha.7",
