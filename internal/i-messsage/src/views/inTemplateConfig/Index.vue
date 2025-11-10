@@ -84,10 +84,10 @@
           </template>
         </el-table-column>
         <el-table-column label="提示时间" prop="tipTime" show-overflow-tooltip />
-        <el-table-column label="操作" width="125">
+        <el-table-column label="操作" width="100">
           <template #default="{ row }">
-            <el-button type="primary" text @click="openModal(row)">编辑</el-button>
-            <el-button type="danger" text @click="onDelete(row)">删除</el-button>
+            <el-button type="primary" link @click="openModal(row)">编辑</el-button>
+            <el-button type="danger" link @click="onDelete(row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
