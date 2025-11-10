@@ -7,7 +7,7 @@
           </el-input>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="onQuery" :loading="state.viewQueryLoading">查询</el-button>
+          <el-button type="primary" @click="onQuery">查询</el-button>
           <el-button @click="reset">重置</el-button>
           <el-button type="primary" @click="onAdd">新增</el-button>
           <ImportButton name="导入" class="mgl10" url="/system/sysUser/importUser"/>
@@ -22,7 +22,7 @@
       </el-form>
     </template>
     <template v-slot="{ tableHeight }">
-      <el-table :data="state.D_Ary" border @selection-change="C_SelectionChange" highlight-current-row @row-click="rowClick">
+      <el-table :data="state.D_Ary" border v-loading="state.viewQueryLoading" @selection-change="C_SelectionChange" highlight-current-row @row-click="rowClick">
         <el-table-column type="index" width="45"></el-table-column>
         <el-table-column prop="userLoginName" label="帐号"></el-table-column>
         <el-table-column prop="userDisplayName" label="用户名称"></el-table-column>

@@ -7,14 +7,14 @@
             <el-input placeholder="根据模糊匹配" v-model="state.formInline.keyword" @keyup.enter.prevent="onQuery()"> </el-input>
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" :loading="state.viewQueryLoading" @click="onQuery">查询</el-button>
+            <el-button type="primary" @click="onQuery">查询</el-button>
             <el-button @click="reset">重置</el-button>
             <el-button type="primary" @click="onAddUA">新增</el-button>
           </el-form-item>
         </el-form>
       </template>
       <template v-slot="{ tableHeight }">
-        <el-table :data="state.UA_Ary" border highlight-current-row>
+        <el-table :data="state.UA_Ary" border highlight-current-row v-loading="state.viewQueryLoading" >
           <el-table-column type="index" width="45"></el-table-column>
           <el-table-column prop="orgName" :label="GP"></el-table-column>
           <el-table-column prop="deptName" :label="DO == '科室' ? '科室/部门' : DO"></el-table-column>

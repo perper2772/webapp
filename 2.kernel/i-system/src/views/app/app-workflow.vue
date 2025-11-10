@@ -363,12 +363,12 @@
     gap: 10px;
     .left-panel {
       width: 40%;
-      flex: 1;
       display: flex;
       flex-direction: column;
     }
     .right-panel {
       flex: 1;
+      width: 0;
       display: flex;
       flex-direction: column;
     }

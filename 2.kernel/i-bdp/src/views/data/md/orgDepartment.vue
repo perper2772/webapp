@@ -2,7 +2,7 @@
   <v-main>
     <template #header>
       <el-form :inline="true" :model="state.formInline" @submit.prevent>
-        <el-form-item :label="+'名称'">
+        <el-form-item :label="DO+'名称'">
           <el-input
             placeholder="根据名称模糊匹配"
             v-model="state.formInline.deptName"
@@ -15,7 +15,7 @@
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" :loading="state.deptQueryLoading" @click="onQuery">查询</el-button>
+          <el-button type="primary" @click="onQuery">查询</el-button>
           <el-button @click="reset">重置</el-button>
           <el-button type="primary" @click="onAdd">新增</el-button>
         </el-form-item>
@@ -24,6 +24,7 @@
     <template v-slot="{ tableHeight }">
       <div class="operate"></div>
       <el-table
+        v-loading="state.deptQueryLoading"
         :data="state.Dep_Ary"
         border
         :height="tableHeight"

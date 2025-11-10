@@ -11,14 +11,21 @@
           </el-input>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" :loading="state.orgQueryLoading" @click="onQuery">查询 </el-button>
+          <el-button type="primary" @click="onQuery">查询 </el-button>
           <el-button @click="reset">重置</el-button>
           <el-button type="primary" @click="onAdd">新增</el-button>
         </el-form-item>
       </el-form>
     </template>
     <template v-slot="{ tableHeight }">
-      <el-table :data="state.Org_Ary" border @selection-change="C_SelectionChange" highlight-current-row @row-click="rowClick">
+      <el-table
+        :data="state.Org_Ary"
+        border
+        v-loading="state.orgQueryLoading"
+        @selection-change="C_SelectionChange"
+        highlight-current-row
+        @row-click="rowClick"
+      >
         <el-table-column style="text-align: center" type="index" width="45"></el-table-column>
         <el-table-column type="expand">
           <template #default="props">
@@ -71,7 +78,7 @@
     </template>
   </vMain>
   <!-- 表单窗口 -->
-  <VWindow v-if="state.FormVisible" v-model="state.FormVisible">
+  <VWindow v-if="state.FormVisible" v-model="state.FormVisible" :width="650">
     <template #head>
       <div>{{ GP }}信息</div>
     </template>
