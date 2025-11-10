@@ -11,7 +11,7 @@
       <template v-for="item in menuTree.filter((it) => it.menuState !== 'N')" :key="item.menuCode">
         <subMenu v-if="item.children" :index="item.menuCode" :item="item" />
         <el-menu-item v-else :index="item.menuCode">
-          <v-icon :value="item.menuIcon" style="margin-right: 8px" />
+          <v-icon :value="item.menuIcon" style="margin-right: 8px" size="14px" />
           <div>{{ item.menuName }}</div>
         </el-menu-item>
       </template>
@@ -50,7 +50,6 @@
       height: 100%;
       background: var(--theme-color);
       border: none;
-      gap: 3px;
       .el-menu-item,
       .el-sub-menu__title {
         height: 35px !important;
@@ -58,6 +57,7 @@
         font-size: 14px;
         border: none !important;
         border-radius: 4px;
+        margin: 0 3px;
         &:hover {
           background: #fff;
           color: var(--theme-color) !important;
@@ -88,7 +88,6 @@
       }
       .v-icon {
         color: #fff;
-        font-size: 15px;
       }
     }
   }

@@ -1,123 +1,114 @@
 <template>
-  <div class="content flex-row">
-    <div class="flex-column" style="width: 50%; height: 100%">
-      <vMain>
-        <template #header>
-          <el-form :inline="true" :model="state.formInline" @submit.native.prevent>
-            <el-form-item label="角色名称">
-              <el-input placeholder="根据名称模糊匹配" v-model="state.formInline.keyword" @keyup.enter.prevent="onQuery">
-              </el-input>
-            </el-form-item>
-
-            <el-form-item>
-              <el-button type="primary" :loading="state.viewQueryLoading" @click="onQuery">查询</el-button>
-              <el-button @click="reset">重置</el-button>
-              <el-button type="primary" @click="onAdd">新增</el-button>
-              <ImportButton name="导入" class="mgl10" url="/system/sysRole/importRole"/>
+  <v-main>
+    <div class="table-panel">
+      <div class="left-panel">
+        <v-title text="角色维护" />
+        <el-form :inline="true" :model="state.formInline" @submit.native.prevent>
+          <el-form-item label="角色名称">
+            <el-input placeholder="根据名称模糊匹配" v-model="state.formInline.keyword" @keyup.enter.prevent="onQuery">
+            </el-input>
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="onQuery">查询</el-button>
+            <el-button @click="reset">重置</el-button>
+            <el-button type="primary" @click="onAdd">新增</el-button>
+            <ImportButton name="导入" class="mgl10" url="/system/sysRole/importRole" />
             <ExportButton
               class="mgl10"
               method="post"
-              :params="{ pageSize: state.D_Ary?.length,pageNum:state.CurPage}"
+              :params="{ pageSize: state.D_Ary?.length, pageNum: state.CurPage }"
               :total="state.D_Ary?.length"
               url="/system/sysRole/export"
             />
-            </el-form-item>
-          </el-form>
-        </template>
-        <template #default>
-          <el-table
-            ref="leftTable"
-            :data="state.D_Ary"
-            border
-            @selection-change="C_SelectionChange"
-            highlight-current-row
-            @row-click="rowClick"
-          >
-            <el-table-column type="index" width="45"></el-table-column>
-            <el-table-column prop="roleCode" label="角色编码"></el-table-column>
-            <el-table-column label="角色名称" show-overflow-tooltip>
-              <template #default="scope">
-                <span :style="{ color: scope.row['roleStatus'] ? '#000' : '#F56C6C' }">{{ scope.row['roleName'] }}</span>
-              </template>
-            </el-table-column>
-            <el-table-column prop="workFlowName" label="工作流"></el-table-column>
-            <el-table-column prop="roleStatus" label="生效状态" :formatter="formatter_status"></el-table-column>
-
-            <el-table-column align="center" label="操作" fixed="right" width="100">
-              <template #default="scope">
-                <el-button @click="onEdit(scope.row)" link type="primary"> 编辑 </el-button>
-                <el-button :loading="state.viewRemoveLoading" @click="onDelete(scope.row)" link type="danger">删除</el-button>
-              </template>
-            </el-table-column>
-          </el-table>
-        </template>
-        <template #pageFooter>
-          <el-pagination
-            background
-            @size-change="SizeChange"
-            @current-change="CurChange"
-            :current-page="state.CurPage"
-            :page-sizes="[10, 20, 50, 100]"
-            :page-size="state.PageSize"
-            layout="total, sizes, prev, pager, next, jumper"
-            :total="state.D_Total"
-          >
-          </el-pagination>
-        </template>
-      </vMain>
-    </div>
-    <vMain style="width: 50%; height: 100%">
-      <template #header>
-        <div style="padding: 2px">
-          <div class="v-table-toolbar">
-            <el-button type="primary" :loading="state.saveLoading" style="margin-left: 4px" @click="onSaveWUA">保存</el-button>
-          </div>
-        </div>
-      </template>
-      <template #default>
-        <div class="flex-column border right-tree">
-          <el-tree
-            ref="menutree"
-            :data="state.MU_Tree"
-            :props="state.defaultProps"
-            show-checkbox
-            :expand-on-click-node="false"
-            v-loading="state.loading"
-            element-loading-text="loading"
-            element-loading-spinner="el-icon-loading"
-            @node-click="nodeclick"
-            node-key="menuId"
-            :default-expanded-keys="state.exkeys"
-            :default-checked-keys="state.ckkeys"
-          >
-            <template v-slot="node">
-              <div class="tree-node">
-                <div class="tree-node-left">
-                  <v-icon :value="node.data.menuIcon" />
-                  <span style="display: inline-block; width: 2px"></span>
-                  <span style="display: inline-block">{{ node.data.menuName }}</span>
-                </div>
-                <div class="tree-node-right">
-                  <span
-                    v-if="state.CurRole && node.data.menuCode == state.CurRole['home']"
-                    style="display: inline-block; color: red; margin-left: 2px"
-                    >首页</span
-                  >
-                  <span
-                    v-show="
-                      state.curNode && node.data.menuCode == state.curNode.menuCode && node.data.menuCode != state.CurRole['home']
-                    "
-                    @click="SetHome(node.data)"
-                    style="display: inline-block; color: #409eff; margin-left: 2px"
-                    >设为首页</span
-                  >
-                </div>
-              </div>
+          </el-form-item>
+        </el-form>
+        <el-table
+          ref="leftTable"
+          class="table"
+          :data="state.D_Ary"
+          border
+          v-loading="state.viewQueryLoading"
+          @selection-change="C_SelectionChange"
+          highlight-current-row
+          @row-click="rowClick"
+        >
+          <el-table-column type="index" width="45"></el-table-column>
+          <el-table-column prop="roleCode" label="角色编码"></el-table-column>
+          <el-table-column label="角色名称" show-overflow-tooltip>
+            <template #default="scope">
+              <span :style="{ color: scope.row['roleStatus'] ? '#000' : '#F56C6C' }">{{ scope.row['roleName'] }}</span>
             </template>
-          </el-tree>
-        </div>
-      </template>
-    </vMain>
+          </el-table-column>
+          <el-table-column prop="workFlowName" label="工作流"></el-table-column>
+          <el-table-column prop="roleStatus" label="生效状态" :formatter="formatter_status"></el-table-column>
+
+          <el-table-column align="center" label="操作" fixed="right" width="100">
+            <template #default="scope">
+              <el-button @click="onEdit(scope.row)" link type="primary"> 编辑 </el-button>
+              <el-button :loading="state.viewRemoveLoading" @click="onDelete(scope.row)" link type="danger">删除</el-button>
+            </template>
+          </el-table-column>
+        </el-table>
+        <el-pagination
+          background
+          class="pagination"
+          @size-change="SizeChange"
+          @current-change="CurChange"
+          :current-page="state.CurPage"
+          :page-sizes="[10, 20, 50, 100]"
+          :page-size="state.PageSize"
+          layout="total, sizes, prev, pager, next, jumper"
+          :total="state.D_Total"
+        >
+        </el-pagination>
+      </div>
+      <div class="right-panel">
+        <v-title text="角色权限">
+          <template #right>
+            <el-button type="primary" :loading="state.saveLoading" style="margin-left: 4px" @click="onSaveWUA">保存</el-button>
+          </template>
+        </v-title>
+        <el-tree
+          ref="menutree"
+          :data="state.MU_Tree"
+          :props="state.defaultProps"
+          show-checkbox
+          :expand-on-click-node="false"
+          v-loading="state.loading"
+          element-loading-text="loading"
+          element-loading-spinner="el-icon-loading"
+          @node-click="nodeclick"
+          node-key="menuId"
+          :default-expanded-keys="state.exkeys"
+          :default-checked-keys="state.ckkeys"
+        >
+          <template v-slot="node">
+            <div class="tree-node">
+              <div class="tree-node-left">
+                <v-icon :value="node.data.menuIcon" size="12px" />
+                <span style="display: inline-block; width: 2px"></span>
+                <span style="display: inline-block">{{ node.data.menuName }}</span>
+              </div>
+              <div class="tree-node-right">
+                <span
+                  v-if="state.CurRole && node.data.menuCode == state.CurRole['home']"
+                  style="display: inline-block; color: red; margin-left: 2px"
+                  >首页</span
+                >
+                <span
+                  v-show="
+                    state.curNode && node.data.menuCode == state.curNode.menuCode && node.data.menuCode != state.CurRole['home']
+                  "
+                  @click="SetHome(node.data)"
+                  style="display: inline-block; color: #409eff; margin-left: 2px"
+                  >设为首页</span
+                >
+              </div>
+            </div>
+          </template>
+        </el-tree>
+      </div>
+    </div>
 
     <!-- 表单窗口 -->
     <VWindow v-if="state.FormVisible" v-model="state.FormVisible" title="角色信息">
@@ -168,7 +159,7 @@
         </div>
       </div>
     </VWindow>
-  </div>
+  </v-main>
 </template>
 
 <script setup>
@@ -538,47 +529,69 @@
 </script>
 
 <style lang="scss" scoped>
-  .content {
+  .table-panel {
+    display: flex;
     height: 100%;
-    width: 100%;
-  }
-
-  .right-tree {
-    overflow-y: auto;
-    height: 100%;
-
-    .tree-node {
+    gap: 10px;
+    .left-panel {
+      width: 40%;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
+    }
+    .right-panel {
       flex: 1;
+      width: 0;
+      display: flex;
+      flex-direction: column;
+      .el-tree {
+        flex: 1;
+        height: 0;
+        overflow-y: auto;
+        .tree-node {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex: 1;
 
-      .tree-node-left {
-        display: flex;
-        display: inline-flex;
-        display: -webkit-flex;
-        flex-direction: row;
-        justify-content: flex-start;
-        align-items: center;
+          .tree-node-left {
+            display: flex;
+            display: inline-flex;
+            display: -webkit-flex;
+            flex-direction: row;
+            justify-content: flex-start;
+            align-items: center;
 
-        .v-icon {
-          width: var(--theme-font-size);
-        }
+            .v-icon {
+              width: var(--theme-font-size);
+            }
 
-        .tree-node-label {
-          font-size: var(--theme-font-size);
+            .tree-node-label {
+              font-size: var(--theme-font-size);
+            }
+          }
+
+          .tree-node-right {
+            display: flex;
+            display: inline-flex;
+            display: -webkit-flex;
+            flex-direction: row;
+            justify-content: flex-start;
+            align-items: center;
+            padding-right: 10px;
+          }
         }
       }
-
-      .tree-node-right {
-        display: flex;
-        display: inline-flex;
-        display: -webkit-flex;
-        flex-direction: row;
-        justify-content: flex-start;
-        align-items: center;
-        padding-right: 10px;
-      }
+    }
+    .el-form-item {
+      margin-bottom: 12px;
+    }
+    .table {
+      flex: 1;
+      height: 0;
+    }
+    .pagination {
+      margin-top: 12px;
+      align-self: flex-end;
     }
   }
 </style>

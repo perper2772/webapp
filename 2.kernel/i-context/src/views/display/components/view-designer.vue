@@ -3,7 +3,7 @@
     <v-pane @update="SideResized" :size="state.sideWidth" :min-size="state.sideMin" :max-size="state.sideMax">
       <v-split-pane horizontal splitter-size="0px">
         <v-pane size="30px" min-size="30px" max-size="30px">
-          <v-title text="基础设置" size="12" style="height: 30px">
+          <v-title text="基础设置" >
             <template #left>
               <!-- <el-button @click="onStretch()" link icon="Fold" size="small"></el-button> -->
             </template>
@@ -47,7 +47,7 @@
           </el-scrollbar>
         </v-pane>
         <v-pane size="30px" min-size="30px" max-size="30px">
-          <v-title text="面板列表" size="12" style="height: 30px" icon="el#Tickets">
+          <v-title text="面板列表"  icon="el#Tickets">
             <template #right>
               <el-button @click="onAddPanel(null)" link type="primary" icon="CirclePlus" size="small">添加</el-button>
             </template>
@@ -105,7 +105,7 @@
     <v-pane>
       <v-split-pane horizontal splitter-size="0px">
         <v-pane size="30px" min-size="30px" max-size="30px">
-          <v-title text="视图设计" style="height: 30px">
+          <v-title text="视图设计" >
             <template #left>
               <el-button
                 @click="onStretch"
@@ -392,7 +392,7 @@
     margin-right: 4px;
   }
 
-  :deep(.e-mar div[class*='p-main-']) {
+  :deep(.v-main-view-render) {
     margin: 0;
     width: 100% !important;
   }

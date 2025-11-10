@@ -68,7 +68,7 @@
     },
     fontSize: {
       type: String,
-      default: () => '',
+      default: () => '14px',
     },
     expand: {
       type: Array,
@@ -174,10 +174,6 @@
     }
   }
 
-  :deep(.v-menu-title-text .iconfont) {
-    font-size: 14px;
-  }
-
   .v-menu-title-text {
     flex-wrap: nowrap;
     justify-content: flex-start;
@@ -200,10 +196,6 @@
       background: #516381;
       border-radius: 50%;
     }
-
-    :deep(img) {
-      width: 1.4rem;
-    }
   }
 
   .negative-rotate {
@@ -217,6 +209,9 @@
     }
     .mark {
       background: #ffffff !important;
+    }
+    .v-icon {
+      color: #ffffff !important;
     }
   }
 </style>

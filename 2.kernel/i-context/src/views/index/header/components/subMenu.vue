@@ -1,7 +1,7 @@
 <template>
   <el-sub-menu :index="item.menuCode">
     <template #title>
-      <v-icon :value="item.menuIcon" style="margin-right: 8px" />
+      <v-icon :value="item.menuIcon" style="margin-right: 8px" size="14px" />
       <span>{{ item.menuName }}</span>
     </template>
     <template v-for="it in item.children.filter((it) => it.menuState !== 'N')" :key="it.menuCode">

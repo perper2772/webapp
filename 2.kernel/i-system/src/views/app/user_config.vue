@@ -1,80 +1,90 @@
 <template>
-  <div class="content flex-row" style="height: 100%; width: 100%">
-    <div class="flex-column" style="width: 30%; height: 100%">
-      <vMain>
-        <template #header>
-          <el-form :inline="true" :model="state.formInline" @submit.prevent>
-            <el-form-item :label="DO + '名称'">
-              <el-select v-model="state.formInline.deptId" clearable filterable @change="queryUser" placeholder="请选择科室">
-                <el-option v-for="item in state.Dept_Ary" :key="item.deptId" :label="item.deptName" :value="item.deptId">
-                </el-option>
-              </el-select>
-            </el-form-item>
-            <el-form-item label="用户名称">
-              <el-input
-                placeholder="根据名称模糊匹配"
-                v-model="state.formInline.keyword"
-                @keyup.enter.prevent="queryUser"
-                style="width: 120px"
-              >
-              </el-input>
-            </el-form-item>
-            <el-form-item label="角色">
-              <el-select v-model="state.formInline.roleId" clearable filterable placeholder="请选择角色" @change="queryUser">
-                <el-option v-for="item in state.Role_Ary" :key="item.roleId" :label="item.roleName" :value="item.roleId">
-                </el-option>
-              </el-select>
-            </el-form-item>
+  <v-main>
+    <div class="table-panel">
+      <div class="left-panel">
+        <v-title text="用户维护" />
+        <el-form :inline="true" :model="state.formInline" @submit.prevent label-width="65">
+          <el-form-item :label="DO + '名称'">
+            <el-select
+              v-model="state.formInline.deptId"
+              clearable
+              filterable
+              @change="queryUser"
+              placeholder="请选择科室"
+              style="width: 140px"
+            >
+              <el-option v-for="item in state.Dept_Ary" :key="item.deptId" :label="item.deptName" :value="item.deptId">
+              </el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="用户名称">
+            <el-input
+              placeholder="根据名称模糊匹配"
+              v-model="state.formInline.keyword"
+              @keyup.enter.prevent="queryUser"
+              style="width: 160px"
+            >
+            </el-input>
+          </el-form-item>
+          <el-form-item label="角色">
+            <el-select
+              v-model="state.formInline.roleId"
+              clearable
+              filterable
+              placeholder="请选择角色"
+              @change="queryUser"
+              style="width: 140px"
+            >
+              <el-option v-for="item in state.Role_Ary" :key="item.roleId" :label="item.roleName" :value="item.roleId">
+              </el-option>
+            </el-select>
+          </el-form-item>
 
-            <el-form-item>
-              <el-button type="primary" @click="queryUser">查询</el-button>
-              <el-button @click="reset">重置</el-button>
-              <ImportButton name="导入" class="mgl10" url="/system/sysUserAccess/importUserAccess" />
-              <ExportButton
-                class="mgl10"
-                method="post"
-                :params="{...state.formInline.roleId, pageSize: state.U_Total, pageNum: state.UCurPage, }"
-                :total="state.U_Ary?.length"
-                url="/system/sysUserAccess/export"
-              />
-            </el-form-item>
-          </el-form>
-        </template>
-        <template v-slot="{ tableHeight }">
-          <el-table
-            :data="state.U_Ary"
-            border
-            :height="tableHeight - 4"
-            @selection-change="C_SelectionChange"
-            highlight-current-row
-            @row-click="rowClick"
-          >
-            <el-table-column type="index" width="45"></el-table-column>
-            <el-table-column prop="userLoginName" label="用户帐号"></el-table-column>
-            <el-table-column prop="userDisplayName" label="用户名称"></el-table-column>
-          </el-table>
-        </template>
-        <template #pageFooter>
-          <el-pagination
-            background
-            @size-change="UserSizeChange"
-            @current-change="UserCurChange"
-            :current-page="state.UCurPage"
-            :page-sizes="[10, 20, 50, 100]"
-            :page-size="state.UPageSize"
-            layout="total, sizes, prev, pager, next, jumper"
-            :total="state.U_Total"
-          >
-          </el-pagination>
-        </template>
-      </vMain>
-    </div>
-    <div style="width: 70%; height: 100%; padding: 2px;background: var(--bg-color);">
-      <v-tabs :data="[{ name: '访问设置' }]" :active-name="'访问设置'" width="100%" height="100%" @tabClick="tabclick" ref="tabs">
+          <el-form-item>
+            <el-button type="primary" @click="queryUser">查询</el-button>
+            <el-button @click="reset">重置</el-button>
+            <ImportButton name="导入" class="mgl10" url="/system/sysUserAccess/importUserAccess" />
+            <ExportButton
+              class="mgl10"
+              method="post"
+              :params="{ ...state.formInline.roleId, pageSize: state.U_Total, pageNum: state.UCurPage }"
+              :total="state.U_Ary?.length"
+              url="/system/sysUserAccess/export"
+            />
+          </el-form-item>
+        </el-form>
+        <el-table
+          :data="state.U_Ary"
+          border
+          class="table"
+          @selection-change="C_SelectionChange"
+          highlight-current-row
+          @row-click="rowClick"
+          v-loading="state.viewQueryLoading"
+        >
+          <el-table-column type="index" width="45"></el-table-column>
+          <el-table-column prop="userLoginName" label="用户帐号"></el-table-column>
+          <el-table-column prop="userDisplayName" label="用户名称"></el-table-column>
+        </el-table>
+        <el-pagination
+          class="pagination"
+          background
+          @size-change="UserSizeChange"
+          @current-change="UserCurChange"
+          :current-page="state.UCurPage"
+          :page-sizes="[10, 20, 50, 100]"
+          :page-size="state.UPageSize"
+          layout="total, sizes, prev, pager, next, jumper"
+          :total="state.U_Total"
+        />
+      </div>
+
+      <div class="right-panel">
+        <v-title text="访问设置" />
         <user_access :User="state.curuser"></user_access>
-      </v-tabs>
+      </div>
     </div>
-  </div>
+  </v-main>
 </template>
 
 <script setup>
@@ -225,11 +235,31 @@
 </script>
 
 <style rel="stylesheet/scss" lang="scss" scoped>
-  :deep(.el-tabs--border-card > .el-tabs__content) {
-    padding: 4px;
-  }
-
-  :deep(.el-tabs__header) {
-    margin: 0px !important;
+  .table-panel {
+    display: flex;
+    height: 100%;
+    gap: 10px;
+    .left-panel {
+      width: 500px;
+      display: flex;
+      flex-direction: column;
+    }
+    .right-panel {
+      flex: 1;
+      width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .el-form-item {
+      margin-bottom: 12px;
+    }
+    .table {
+      flex: 1;
+      height: 0;
+    }
+    .pagination {
+      margin-top: 12px;
+      align-self: flex-end;
+    }
   }
 </style>

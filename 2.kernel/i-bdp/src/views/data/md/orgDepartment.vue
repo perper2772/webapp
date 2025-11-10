@@ -2,7 +2,7 @@
   <v-main>
     <template #header>
       <el-form :inline="true" :model="state.formInline" @submit.prevent>
-        <el-form-item :label="+'名称'">
+        <el-form-item :label="DO + '名称'">
           <el-input
             placeholder="根据名称模糊匹配"
             v-model="state.formInline.deptName"
@@ -15,69 +15,66 @@
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" :loading="state.deptQueryLoading" @click="onQuery">查询</el-button>
+          <el-button type="primary" @click="onQuery">查询</el-button>
           <el-button @click="reset">重置</el-button>
           <el-button type="primary" @click="onAdd">新增</el-button>
         </el-form-item>
       </el-form>
     </template>
-    <template v-slot="{ tableHeight }">
-      <div class="operate"></div>
-      <el-table
-        :data="state.Dep_Ary"
-        border
-        :height="tableHeight"
-        @selection-change="C_SelectionChange"
-        highlight-current-row
-        @row-click="rowClick"
-      >
-        <el-table-column type="index" width="45"></el-table-column>
-        <el-table-column prop="deptCode" :label="DO + '编码'" width="100" :show-overflow-tooltip="true"></el-table-column>
-        <el-table-column prop="deptName" :label="DO + '名称'" width="130" :show-overflow-tooltip="true"></el-table-column>
-        <el-table-column prop="deptAddress" :label="DO + '地址'" :show-overflow-tooltip="true"></el-table-column>
-        <el-table-column prop="deptParentName" :label="'上级' + DO" width="130" :show-overflow-tooltip="true"></el-table-column>
-        <el-table-column
-          prop="deptType"
-          :label="DO + '类型'"
-          width="100"
-          :formatter="formatter_DepType"
-          :show-overflow-tooltip="true"
-        ></el-table-column>
-        <el-table-column
-          prop="deptType"
-          label="关联病区"
-          width="120"
-          :formatter="formatter_wardType"
-          show-overflow-tooltip
-        ></el-table-column>
-        <el-table-column
-          prop="deptIsActivate"
-          label="生效状态"
-          width="80"
-          :formatter="formatter_active"
-          :show-overflow-tooltip="true"
-        ></el-table-column>
-        <el-table-column
-          prop="deptActivateDate"
-          label="生效日期"
-          width="130"
-          :show-overflow-tooltip="true"
-          :formatter="formatter_activateDate"
-        ></el-table-column>
-        <el-table-column
-          prop="deptNoActivateDate"
-          label="失效日期"
-          :formatter="formatter_noActivateDate"
-          :show-overflow-tooltip="true"
-        ></el-table-column>
-        <el-table-column align="center" label="操作" fixed="right" width="90" :show-overflow-tooltip="true">
-          <template #default="scope">
-            <el-button @click="onEdit(scope.row)" link type="primary">编辑</el-button>
-            <el-button :loading="state.deptRemoveLoading" @click="onDelete(scope.row)" link type="danger">删除 </el-button>
-          </template>
-        </el-table-column>
-      </el-table>
-    </template>
+    <el-table
+      v-loading="state.deptQueryLoading"
+      :data="state.Dep_Ary"
+      border
+      @selection-change="C_SelectionChange"
+      highlight-current-row
+      @row-click="rowClick"
+    >
+      <el-table-column type="index" width="45"></el-table-column>
+      <el-table-column prop="deptCode" :label="DO + '编码'" width="100" :show-overflow-tooltip="true"></el-table-column>
+      <el-table-column prop="deptName" :label="DO + '名称'" width="130" :show-overflow-tooltip="true"></el-table-column>
+      <el-table-column prop="deptAddress" :label="DO + '地址'" :show-overflow-tooltip="true"></el-table-column>
+      <el-table-column prop="deptParentName" :label="'上级' + DO" width="130" :show-overflow-tooltip="true"></el-table-column>
+      <el-table-column
+        prop="deptType"
+        :label="DO + '类型'"
+        width="100"
+        :formatter="formatter_DepType"
+        :show-overflow-tooltip="true"
+      ></el-table-column>
+      <el-table-column
+        prop="deptType"
+        label="关联病区"
+        width="120"
+        :formatter="formatter_wardType"
+        show-overflow-tooltip
+      ></el-table-column>
+      <el-table-column
+        prop="deptIsActivate"
+        label="生效状态"
+        width="80"
+        :formatter="formatter_active"
+        :show-overflow-tooltip="true"
+      ></el-table-column>
+      <el-table-column
+        prop="deptActivateDate"
+        label="生效日期"
+        width="130"
+        :show-overflow-tooltip="true"
+        :formatter="formatter_activateDate"
+      ></el-table-column>
+      <el-table-column
+        prop="deptNoActivateDate"
+        label="失效日期"
+        :formatter="formatter_noActivateDate"
+        :show-overflow-tooltip="true"
+      ></el-table-column>
+      <el-table-column align="center" label="操作" fixed="right" width="90" :show-overflow-tooltip="true">
+        <template #default="scope">
+          <el-button @click="onEdit(scope.row)" link type="primary">编辑</el-button>
+          <el-button :loading="state.deptRemoveLoading" @click="onDelete(scope.row)" link type="danger">删除 </el-button>
+        </template>
+      </el-table-column>
+    </el-table>
     <template #pageFooter>
       <el-pagination
         background
@@ -778,7 +775,7 @@
       state.DepForm[k] = ''
       // if(k=='propertyCode')state.DepForm.propertyCode = []
       if (['wardType', 'propertyCode'].includes(k)) state.DepForm[k] = row[k] || []
-      if (!['wardType', 'propertyCode'].includes(k)) state.DepForm[k] = row[k] ||''
+      if (!['wardType', 'propertyCode'].includes(k)) state.DepForm[k] = row[k] || ''
     }
     state.DepForm.deptId = row.deptId
     //生效状态显示特殊，单独再赋值

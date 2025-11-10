@@ -2,7 +2,7 @@
   "id": "5053908",
   "name": "HIS_EMR菜单",
   "font_family": "menu-iconfont",
-  "css_prefix_text": "icon-",
+  "css_prefix_text": "menu-",
   "description": "",
   "glyphs": [
     {

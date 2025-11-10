@@ -1,0 +1,79 @@
+@font-face {
+  font-family: "menu-iconfont"; /* Project id 5053908 */
+  src: url('iconfont.woff2?t=1762330199996') format('woff2'),
+       url('iconfont.woff?t=1762330199996') format('woff'),
+       url('iconfont.ttf?t=1762330199996') format('truetype');
+}
+
+.menu-iconfont {
+  font-family: "menu-iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.menu-baobiaotongji1:before {
+  content: "\e7a0";
+}
+
+.menu-shoushuhushigongzuozhan:before {
+  content: "\e7a1";
+}
+
+.menu-shoushuyishenggongzuozhan:before {
+  content: "\e7a2";
+}
+
+.menu-qianfeiguanli:before {
+  content: "\e7a3";
+}
+
+.menu-mobanweihu:before {
+  content: "\e7a4";
+}
+
+.menu-jianchagongzuozhan:before {
+  content: "\e7a5";
+}
+
+.menu-tongyonggongzuozhan:before {
+  content: "\e7a6";
+}
+
+.menu-yijiyuyue:before {
+  content: "\e699";
+}
+
+.menu-linchuanglujing:before {
+  content: "\e761";
+}
+
+.menu-kelijiyaofang:before {
+  content: "\e77c";
+}
+
+.menu-baobiaotongji:before {
+  content: "\e78c";
+}
+
+.menu-tijianzhongxin:before {
+  content: "\e79a";
+}
+
+.menu-jianyangongzuozhan:before {
+  content: "\e7fb";
+}
+
+.menu-weijizhiguanli1:before {
+  content: "\e7fc";
+}
+
+.menu-linchuangjianchashenqinggongzuozhan:before {
+  content: "\e7d7";
+}
+
+.menu-zhongyaofang:before {
+  content: "\e77f";
+}
+
