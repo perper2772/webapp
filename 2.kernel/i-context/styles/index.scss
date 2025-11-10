@@ -271,7 +271,7 @@ div:focus {
 // element-plus 表格选中样式修改颜色加深
 .el-table__body tr.current-row > td.el-table__cell,
 .el-table--striped .el-table__body tr.el-table__row--striped.current-row td.el-table__cell {
-  background: color-mix(in srgb, var(--theme-color) 20%, transparent) !important;
+  background: color-mix(in srgb, var(--theme-color) 20%, #ffffff) !important;
 }
 .el-table__body tr.curDayTime > td.el-table__cell,
 .el-table--striped .el-table__body tr.el-table__row--striped.curDayTime td.el-table__cell {
@@ -280,7 +280,7 @@ div:focus {
 
 // element-plus 表格悬停选中时 颜色跟选中颜色一致
 .el-table__body tr.hover-row:hover > td.el-table__cell {
-  background: color-mix(in srgb, var(--theme-color) 20%, transparent) !important;
+  background: color-mix(in srgb, var(--theme-color) 20%, #ffffff) !important;
 }
 
 .el-radio {
