@@ -43,7 +43,7 @@
     <VWindow v-if="state.UAFormVisible" v-model="state.UAFormVisible" title="访问设置" :width="760">
       <div class="flex-column" style="width: 100%; height: 100%">
         <el-scrollbar style="width: 100%; height: calc(100% - 40px); padding: 4px">
-          <el-form :model="state.UAform" ref="Data_Form" inline :rules="state.rules" label-width="100px" onsubmit="return false;">
+          <el-form :model="state.UAform" ref="Data_Form"  :rules="state.rules" label-width="90" onsubmit="return false;">
             <el-row style="width: 100%">
               <el-col :span="12">
                 <el-form-item :label="GP" prop="orgId">
