@@ -26,23 +26,28 @@
           </el-form-item>
         </el-form>
       </template>
-      <template v-slot="{ tableHeight }">
-        <el-table :data="state.D_Ary" border v-loading="state.viewQueryLoading" @selection-change="C_SelectionChange" highlight-current-row @row-click="rowClick">
-          <el-table-column type="index" width="45"></el-table-column>
-          <el-table-column prop="empType" label="人员类型" :formatter="formatter_wtype"></el-table-column>
-          <el-table-column prop="empCode" label="人员编码"></el-table-column>
-          <el-table-column prop="empName" label="人员名称"></el-table-column>
-          <el-table-column prop="empProfessionalTitle" label="人员职称"></el-table-column>
-          <el-table-column prop="empSex" label="人员性别" :formatter="formatter_sex"></el-table-column>
-          <el-table-column prop="empStatus" label="生效状态" :formatter="formatter_status"></el-table-column>
-          <el-table-column align="center" label="操作" fixed="right" width="100">
-            <template #default="scope">
-              <el-button @click="onEdit(scope.row)" link type="primary">编辑</el-button>
-              <el-button :loading="state.viewRemoveLoading" @click="onDelete(scope.row)" link type="danger">删除 </el-button>
-            </template>
-          </el-table-column>
-        </el-table>
-      </template>
+      <el-table
+        :data="state.D_Ary"
+        border
+        v-loading="state.viewQueryLoading"
+        @selection-change="C_SelectionChange"
+        highlight-current-row
+        @row-click="rowClick"
+      >
+        <el-table-column type="index" width="45"></el-table-column>
+        <el-table-column prop="empType" label="人员类型" :formatter="formatter_wtype"></el-table-column>
+        <el-table-column prop="empCode" label="人员编码"></el-table-column>
+        <el-table-column prop="empName" label="人员名称"></el-table-column>
+        <el-table-column prop="empProfessionalTitle" label="人员职称"></el-table-column>
+        <el-table-column prop="empSex" label="人员性别" :formatter="formatter_sex"></el-table-column>
+        <el-table-column prop="empStatus" label="生效状态" :formatter="formatter_status"></el-table-column>
+        <el-table-column align="center" label="操作" fixed="right" width="100">
+          <template #default="scope">
+            <el-button @click="onEdit(scope.row)" link type="primary">编辑</el-button>
+            <el-button :loading="state.viewRemoveLoading" @click="onDelete(scope.row)" link type="danger">删除 </el-button>
+          </template>
+        </el-table-column>
+      </el-table>
       <template #pageFooter>
         <el-pagination
           background

@@ -10,34 +10,39 @@
           <el-button type="primary" @click="onQuery">查询</el-button>
           <el-button @click="reset">重置</el-button>
           <el-button type="primary" @click="onAdd">新增</el-button>
-          <ImportButton name="导入" class="mgl10" url="/system/sysUser/importUser"/>
-            <ExportButton
-              class="mgl10"
-              method="post"
-              :params="{ pageSize: state.D_Ary?.length,pageNum:state.CurPage}"
-              :total="state.D_Ary?.length"
-              url="/system/sysUser/export"
-            />
+          <ImportButton name="导入" class="mgl10" url="/system/sysUser/importUser" />
+          <ExportButton
+            class="mgl10"
+            method="post"
+            :params="{ pageSize: state.D_Ary?.length, pageNum: state.CurPage }"
+            :total="state.D_Ary?.length"
+            url="/system/sysUser/export"
+          />
         </el-form-item>
       </el-form>
     </template>
-    <template v-slot="{ tableHeight }">
-      <el-table :data="state.D_Ary" border v-loading="state.viewQueryLoading" @selection-change="C_SelectionChange" highlight-current-row @row-click="rowClick">
-        <el-table-column type="index" width="45"></el-table-column>
-        <el-table-column prop="userLoginName" label="帐号"></el-table-column>
-        <el-table-column prop="userDisplayName" label="用户名称"></el-table-column>
-        <el-table-column prop="userSex" label="用户性别" :formatter="formatter_sex"></el-table-column>
-        <el-table-column prop="userPhoneNumber" label="手机号"></el-table-column>
-        <el-table-column prop="userStatus" label="用户状态" :formatter="formatter_status"></el-table-column>
-        <el-table-column prop="userIdentityCard" label="身份证号"></el-table-column>
-        <el-table-column align="center" label="操作" fixed="right" width="100">
-          <template #default="scope">
-            <el-button @click="onEdit(scope.row)" link type="primary"> 编辑 </el-button>
-            <el-button :loading="state.viewRemoveLoading" @click="onDelete(scope.row)" link type="danger"> 删除 </el-button>
-          </template>
-        </el-table-column>
-      </el-table>
-    </template>
+    <el-table
+      :data="state.D_Ary"
+      border
+      v-loading="state.viewQueryLoading"
+      @selection-change="C_SelectionChange"
+      highlight-current-row
+      @row-click="rowClick"
+    >
+      <el-table-column type="index" width="45"></el-table-column>
+      <el-table-column prop="userLoginName" label="帐号"></el-table-column>
+      <el-table-column prop="userDisplayName" label="用户名称"></el-table-column>
+      <el-table-column prop="userSex" label="用户性别" :formatter="formatter_sex"></el-table-column>
+      <el-table-column prop="userPhoneNumber" label="手机号"></el-table-column>
+      <el-table-column prop="userStatus" label="用户状态" :formatter="formatter_status"></el-table-column>
+      <el-table-column prop="userIdentityCard" label="身份证号"></el-table-column>
+      <el-table-column align="center" label="操作" fixed="right" width="100">
+        <template #default="scope">
+          <el-button @click="onEdit(scope.row)" link type="primary"> 编辑 </el-button>
+          <el-button :loading="state.viewRemoveLoading" @click="onDelete(scope.row)" link type="danger"> 删除 </el-button>
+        </template>
+      </el-table-column>
+    </el-table>
     <template #pageFooter>
       <el-pagination
         background
@@ -128,7 +133,7 @@
 <script setup>
   import { reactive, getCurrentInstance, nextTick, onMounted } from 'vue'
   import { func, tool } from '@e-hit/shared--utils'
-   import ImportButton from './compoents/importButton.vue'
+  import ImportButton from './compoents/importButton.vue'
   import ExportButton from './compoents/exportButton.vue'
 
   const { proxy } = getCurrentInstance()

@@ -60,6 +60,7 @@
           @selection-change="C_SelectionChange"
           highlight-current-row
           @row-click="rowClick"
+          v-loading="state.viewQueryLoading"
         >
           <el-table-column type="index" width="45"></el-table-column>
           <el-table-column prop="userLoginName" label="用户帐号"></el-table-column>

@@ -17,52 +17,50 @@
         </el-form-item>
       </el-form>
     </template>
-    <template v-slot="{ tableHeight }">
-      <el-table
-        :data="state.Org_Ary"
-        border
-        v-loading="state.orgQueryLoading"
-        @selection-change="C_SelectionChange"
-        highlight-current-row
-        @row-click="rowClick"
-      >
-        <el-table-column style="text-align: center" type="index" width="45"></el-table-column>
-        <el-table-column type="expand">
-          <template #default="props">
-            <el-form label-position="right" label-width="150px">
-              <el-form-item label-width="-50px">
-                <el-row style="width: 100%">
-                  <el-col :span="12">
-                    <el-form-item :label="GP + '地址'">
-                      <span>{{ props.row.orgAddress }}</span>
-                    </el-form-item>
-                  </el-col>
-                  <el-col :span="12">
-                    <el-form-item :label="GP + '简介'">
-                      <span>{{ props.row.orgDescription }}</span>
-                    </el-form-item>
-                  </el-col>
-                </el-row>
-              </el-form-item>
-            </el-form>
-          </template>
-        </el-table-column>
-        <el-table-column prop="orgName" :label="GP + '名称'" min-width="150"></el-table-column>
-        <el-table-column prop="orgCode" :label="GP + '编码'" min-width="150"></el-table-column>
-        <el-table-column prop="orgForShor" :label="GP + '简称'" min-width="150"></el-table-column>
-        <el-table-column prop="orgPhone" v-if="GP == '机构'" label="机构电话" min-width="100"></el-table-column>
-        <el-table-column prop="orgType" :label="GP + '类型'" min-width="100" :formatter="formatter_OrgType"></el-table-column>
-        <el-table-column prop="orgLongitude" v-if="GP == '机构'" min-label="经度坐标" width="80"></el-table-column>
-        <el-table-column prop="orgLatitude" v-if="GP == '机构'" min-label="纬度坐标" width="80"></el-table-column>
-        <el-table-column prop="orgIsActivate" label="生效状态" min-width="60" :formatter="formatter_active"></el-table-column>
-        <el-table-column align="center" label="操作" fixed="right" width="100">
-          <template #default="scope">
-            <el-button @click="onEdit(scope.row)" link type="primary">编辑</el-button>
-            <el-button :loading="state.orgRemoveLoading" @click="onDelete(scope.row)" link type="danger">删除 </el-button>
-          </template>
-        </el-table-column>
-      </el-table>
-    </template>
+    <el-table
+      :data="state.Org_Ary"
+      border
+      v-loading="state.orgQueryLoading"
+      @selection-change="C_SelectionChange"
+      highlight-current-row
+      @row-click="rowClick"
+    >
+      <el-table-column style="text-align: center" type="index" width="45"></el-table-column>
+      <el-table-column type="expand">
+        <template #default="props">
+          <el-form label-position="right" label-width="150px">
+            <el-form-item label-width="-50px">
+              <el-row style="width: 100%">
+                <el-col :span="12">
+                  <el-form-item :label="GP + '地址'">
+                    <span>{{ props.row.orgAddress }}</span>
+                  </el-form-item>
+                </el-col>
+                <el-col :span="12">
+                  <el-form-item :label="GP + '简介'">
+                    <span>{{ props.row.orgDescription }}</span>
+                  </el-form-item>
+                </el-col>
+              </el-row>
+            </el-form-item>
+          </el-form>
+        </template>
+      </el-table-column>
+      <el-table-column prop="orgName" :label="GP + '名称'" min-width="150"></el-table-column>
+      <el-table-column prop="orgCode" :label="GP + '编码'" min-width="150"></el-table-column>
+      <el-table-column prop="orgForShor" :label="GP + '简称'" min-width="150"></el-table-column>
+      <el-table-column prop="orgPhone" v-if="GP == '机构'" label="机构电话" min-width="100"></el-table-column>
+      <el-table-column prop="orgType" :label="GP + '类型'" min-width="100" :formatter="formatter_OrgType"></el-table-column>
+      <el-table-column prop="orgLongitude" v-if="GP == '机构'" min-label="经度坐标" width="80"></el-table-column>
+      <el-table-column prop="orgLatitude" v-if="GP == '机构'" min-label="纬度坐标" width="80"></el-table-column>
+      <el-table-column prop="orgIsActivate" label="生效状态" min-width="60" :formatter="formatter_active"></el-table-column>
+      <el-table-column align="center" label="操作" fixed="right" width="100">
+        <template #default="scope">
+          <el-button @click="onEdit(scope.row)" link type="primary">编辑</el-button>
+          <el-button :loading="state.orgRemoveLoading" @click="onDelete(scope.row)" link type="danger">删除 </el-button>
+        </template>
+      </el-table-column>
+    </el-table>
     <template #pageFooter>
       <el-pagination
         background

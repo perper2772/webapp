@@ -13,8 +13,7 @@
           </el-form-item>
         </el-form>
       </template>
-      <template v-slot="{ tableHeight }">
-        <el-table :data="state.UA_Ary" border highlight-current-row v-loading="state.viewQueryLoading" >
+       <el-table :data="state.UA_Ary" border highlight-current-row v-loading="state.viewQueryLoading" >
           <el-table-column type="index" width="45"></el-table-column>
           <el-table-column prop="orgName" :label="GP"></el-table-column>
           <el-table-column prop="deptName" :label="DO == '科室' ? '科室/部门' : DO"></el-table-column>
@@ -33,7 +32,6 @@
             </template>
           </el-table-column>
         </el-table>
-      </template>
       <!-- <template #pageFooter>
 				<el-pagination  background @size-change="SizeChange" @current-change="CurChange"
 					:current-page="state.CurPage" :page-sizes="[10, 20, 50, 100]" :page-size="state.PageSize"

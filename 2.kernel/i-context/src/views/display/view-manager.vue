@@ -11,7 +11,7 @@
         </el-form-item>
       </el-form>
     </template>
-    <el-table :data="state.VIEW_Ary" row-key="VIEW_ID" border default-expand-all highlight-current-row>
+    <el-table :data="state.VIEW_Ary" row-key="VIEW_ID" border default-expand-all highlight-current-row v-loading="state.tableLoading" @row-click="rowClick">
       <el-table-column type="index" width="45"></el-table-column>
       <el-table-column prop="appCode" label="应用编码" width="188"></el-table-column>
       <el-table-column prop="viewCode" label="编码" width="260" show-overflow-tooltip></el-table-column>
@@ -62,6 +62,7 @@
     total: 0,
     pageNum: 1,
     pageSize: 15,
+    tableLoading: false,
     formInline: {
       keyword: '',
     },
@@ -81,11 +82,14 @@
   const onQuery = function () {
     const url = APP_GLOBAL.API['BASIS']['app-view-page']
     const params = { keyword: state.formInline.keyword, pageNum: state.pageNum, pageSize: state.pageSize }
+    state.tableLoading = true
     _this.$http.requestJSON('post', url, params).then((response) => {
       if (response.data) {
         state.VIEW_Ary = response.data.records
         state.total = response.data.total
       }
+    }).finally(() => {
+      state.tableLoading = false
     })
   }
 

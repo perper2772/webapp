@@ -12,7 +12,7 @@
             <el-button type="primary" @click="onAdd">新增</el-button>
           </el-form-item>
         </el-form>
-        <el-table ref="leftTable" :data="state.WF_Ary" border :height="'100%'" highlight-current-row @row-click="rowClick">
+        <el-table ref="leftTable" :data="state.WF_Ary" border class="table" highlight-current-row @row-click="rowClick" v-loading="state.workFlowLoading">
           <el-table-column type="index" width="45"></el-table-column>
           <el-table-column prop="wfCode" label="编码" width="100" show-overflow-tooltip></el-table-column>
           <el-table-column label="名称" width="150" show-overflow-tooltip>
@@ -139,6 +139,7 @@
   const state = reactive({
     LOGON: null,
     menuloading: false,
+    workFlowLoading: false,
     filterText: '',
     Tree_Ary: [],
     Org_Ary: [],
@@ -177,6 +178,7 @@
   const onQuery = function (flag) {
     const url = APP_GLOBAL.API['BASIS']['work-flow-query']
     const params = { keyword: state.formInline1.keyword, pageNum: state.start, pageSize: state.PageSize }
+    state.workFlowLoading = true
     return _this.$http.requestJSON('post', url, params).then((res) => {
       state.WF_Ary = res.data.records
       state.Total = res.data.total
@@ -189,6 +191,8 @@
         state.MENU_Ary = []
         state.MENU_Tree = []
       }
+    }).finally(() => {
+      state.workFlowLoading = false
     })
   }
   const SizeChange = function (val) {

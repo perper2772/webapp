@@ -18,6 +18,7 @@
           @selection-change="App_SelectionChange"
           @row-click="AppClickEvent"
           highlight-current-row
+          v-loading="state.appQueryLoading"
           class="table"
         >
           <el-table-column type="index" width="45" label="序号"></el-table-column>
@@ -29,8 +30,8 @@
           </el-table-column>
           <el-table-column label="操作" fixed="right" width="90">
             <template #default="scope">
-              <el-button @click="onDelApp(scope.row)" link type="danger" >删除</el-button>
-              <el-button @click="onEditApp(scope.row)" link type="primary" >编辑</el-button>
+              <el-button @click="onDelApp(scope.row)" link type="danger">删除</el-button>
+              <el-button @click="onEditApp(scope.row)" link type="primary">编辑</el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -54,7 +55,7 @@
           default-expand-all
           @selection-change="M_SelectionChange"
           highlight-current-row
-          style="margin-top: 2px"
+          v-loading="state.appQueryMLoading"
         >
           <el-table-column type="index" width="45" label="序号"></el-table-column>
           <el-table-column prop="modName" label="名称" width="200" show-overflow-tooltip>
@@ -68,7 +69,7 @@
           <el-table-column label="操作" fixed="right" width="90">
             <template #default="scope">
               <el-button @click="onDelModule(scope.row)" link type="danger">删除</el-button>
-              <el-button @click="onEditModule(scope.row)" link type="primary" >编辑</el-button>
+              <el-button @click="onEditModule(scope.row)" link type="primary">编辑</el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -224,6 +225,8 @@
     },
     APP_FormVisible: false,
     menuSaveLoading: false,
+    appQueryLoading: false,
+    appQueryMLoading: false,
     App_FormRules: {
       appCode: [{ required: true, message: '请输入编码', trigger: 'blur' }],
       appName: [{ required: true, message: '请输入名称', trigger: 'blur' }],
@@ -296,9 +299,12 @@
       pageNum: pageNum.value,
       pageSize: pageSize.value,
     }
+    state.appQueryMLoading = true
     _this.$http.requestJSON('post', url, params).then((response) => {
       state.Module_Ary = response.data.records
       total.value = response.data.total
+    }).finally(() => {
+      state.appQueryMLoading = false
     })
   }
   const AppClickEvent = function (row) {
