@@ -37,7 +37,7 @@
 </template>
 
 <script setup>
-  import { ref, reactive, computed, watch, nextTick, onUnmounted } from 'vue'
+  import { ref, reactive, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
   import { useRouter, useRoute } from 'vue-router'
   import { VScrollPane, VIcon } from '@e-hit/shared--modules'
   import { useViewStore, useAppStore } from '@e-hit/shared--stores'
@@ -127,11 +127,23 @@
   const closeSelectedtab = function (view, isCloseTab = true) {
     // 判断关闭tab 是否由 子应用决定 (isCloseTabBarFromSubApp 通过配置组件路由的时候进行配置)
     let isCloseTabBarRouteFromSubApp = JSON.parse(view?.meta?.view?.extensionFields)?.isCloseTabBarRouteFromSubApp || false
+
     if (isCloseTabBarRouteFromSubApp && !!isCloseTab) {
       console.log('-----关闭tab由子应用决定-----', JSON.parse(view?.meta?.view?.extensionFields))
-      curHandleTabdData.value.microAppId = view.meta.view.appView.microAppCode
-      curHandleTabdData.value.routeData = view
-      microApp.setData(curHandleTabdData.value.microAppId, { time: new Date().getTime() })
+
+      // 暂存一下当前tab的信息，等子应用通知是否关闭tab栏之后，再进行处理
+      curHandleTabdData.value = {
+        microAppId: view.meta.view.appView.microAppCode,
+        routeData: view
+      }
+      // 判断当前关闭的tab 是否为 当前路由tab， 是直接通知子应用是否关闭， 不是则先加载当前tab路由页面，然后再通知子应用是否关闭tab栏
+      if(curRoute.path === view.path){
+        microApp.setData(curHandleTabdData.value.microAppId, { time: new Date().getTime() })
+      }else {
+        sessionStorage.closeTabBarRouteFromSubApp = 'true'
+        router.push({name: view.name, query: view.meta.query })
+      }
+
     } else {
       // 关闭tab
       const ViewStore = useViewStore()
@@ -192,6 +204,17 @@
       curHandleTabdData.value = {}
     }
   })
+  // 组件挂载时添加监听
+  onMounted(() => {
+    // 表示关闭tab时，当前路由页面为非打开页面，但是需要关闭tab栏得由子应用决定， 等待子应用加载完成之后，在通知子应用是否需要关闭当前tab栏
+    $EventBus.on('closeCurTabsBarRoute', (data) => {
+      // 子应用已加载完成，可以执行后续操作
+      setTimeout(() => {
+        microApp.setData(data.microAppId, { time: new Date().getTime() })
+        sessionStorage.removeItem('closeTabBarRouteFromSubApp')
+      }, 100)
+    })
+  })
 
   watch(
     () => router.currentRoute.value.path,
@@ -213,6 +236,7 @@
   )
   onUnmounted(() => {
     $EventBus.off('changeTabsBarRoute')
+    $EventBus.off('closeCurTabsBarRoute')
   })
 </script>
 <style lang="scss" scoped>
