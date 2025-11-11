@@ -283,6 +283,10 @@ div:focus {
   background: color-mix(in srgb, var(--theme-color) 20%, #ffffff) !important;
 }
 
+.el-table--enable-row-hover .el-table__body tr:hover>td.el-table__cell {
+   background: color-mix(in srgb, var(--theme-color) 20%, #ffffff) !important;
+}
+
 .el-radio {
   margin-right: 12px;
 }
