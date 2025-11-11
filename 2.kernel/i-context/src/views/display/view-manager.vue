@@ -43,7 +43,7 @@
     </template>
     <!-- 表单窗口 -->
     <VWindow v-if="state.VIEW_FormVisible" v-model="state.VIEW_FormVisible" title="视图配置" width="90vw" height="90vh">
-      <div class="flex-column" style="width: 100%; height: 100%">
+      <div class="flex-column view-body" style="width: 100%; height: 100%" >
         <view-designer v-model="state.VIEW_Form" @save="onSave"></view-designer>
       </div>
     </VWindow>
@@ -162,5 +162,10 @@
   .content {
     height: 100%;
     width: 100%;
+  }
+  .view-body{
+    :deep(.main-content){
+        padding: var(--theme-default-margin) !important;
+    }
   }
 </style>

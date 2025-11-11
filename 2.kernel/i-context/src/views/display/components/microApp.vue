@@ -82,6 +82,14 @@
 
   const handleMount = function () {
     console.log(props.data.appCode + '已经渲染完成')
+    
+    // 表示关闭tab时，当前路由页面为非打开页面，但是需要关闭tab栏得由子应用决定， 等待子应用加载完成之后，在通知子应用是否需要关闭当前tab栏
+    if(!!sessionStorage.closeTabBarRouteFromSubApp){
+      $EventBus.emit('closeCurTabsBarRoute', {
+        microAppId: state.microAppId,
+      })
+    }
+
     // NProgress.done()
     Promise.resolve()
       .then((res) => {
