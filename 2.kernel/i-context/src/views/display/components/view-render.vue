@@ -40,7 +40,7 @@
   </div>
 </template>
 <script setup>
-  import { reactive, markRaw, defineAsyncComponent, computed } from 'vue'
+  import { reactive, markRaw, defineAsyncComponent,watch, computed } from 'vue'
   import ViewMask from './view-mask.vue'
   import { VIcon } from '@e-hit/shared--modules'
   import microApp from './microApp.vue'
@@ -81,6 +81,15 @@
     boxVisbile: false,
     boxItem: null,
   })
+  
+  watch(
+    () => props.modelValue,
+    (newVal) => {
+      state.data = newVal
+      renderComponent()
+    },
+    { immediate: true }
+  )
 
   async function renderComponent() {
     state.path = state.data.modPath
