@@ -119,7 +119,7 @@
             </template>
           </v-title>
         </v-pane>
-        <v-pane>
+        <v-pane style="position: relative">
           <view-canvas v-model="state.view.VIEW_PANEL" class="e-mar" :z-index="state.zIndex" :render-type="state.renderType">
           </view-canvas>
         </v-pane>

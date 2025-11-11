@@ -1,5 +1,5 @@
 <template>
-  <div class="v-main-view-render" :style="{ height: state.data.showLabel == 'Y' ? 'calc(100% - 24px)' : '100%' }">
+  <div class="v-main-view-render" >
     <template v-if="!state.path">
       <div class="empty-info"> 渲染面板 </div>
     </template>
@@ -152,5 +152,7 @@
 
   .v-main-view-render {
     background: #ffffff;
+    width: 100%;
+    height: 100%;
   }
 </style>
