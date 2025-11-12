@@ -49,7 +49,7 @@
 
   const AppStore = useAppStore()
   const AppConfig = computed(() => AppStore.GET_CONFIG())
-  
+
   const { $EventBus } = useEventBus()
   const canvas = ref(null)
   let erd = null
@@ -174,5 +174,6 @@
   .v-canvas {
     width: 100%;
     height: 100%;
+    background: #ffffff;
   }
 </style>

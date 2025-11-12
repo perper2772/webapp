@@ -151,7 +151,6 @@
   }
 
   .v-main-view-render {
-    background: #ffffff;
     width: 100%;
     height: 100%;
   }

@@ -198,15 +198,14 @@
     flex-direction: column;
     justify-content: flex-start;
     align-content: flex-start;
-    overflow-y: auto;
-    overflow-x: hidden;
     padding: 8px;
   }
 
   .main-container-views > .v-canvas:first-child {
     width: calc(100% - var(--lay-default));
     margin-left: var(--lay-default);
-    overflow: hidden;
+    overflow-y: auto;
+    overflow-x: hidden;
     box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.12);
     border-radius: 5px;
   }
