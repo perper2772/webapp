@@ -450,6 +450,7 @@
     background-position: 10px center;
     background-color: #f5f7fa;
     border-radius: 4px;
+    padding: 2px;
   }
 
   :deep(.el-input__wrapper) {
