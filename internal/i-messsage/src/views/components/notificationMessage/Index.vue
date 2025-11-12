@@ -220,6 +220,9 @@
         }
         .pageFooter {
           margin-top: 10px;
+          :deep(.el-select) {
+            width: 100px;
+          }
         }
       }
     }
