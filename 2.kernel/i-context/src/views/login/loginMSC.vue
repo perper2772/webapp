@@ -111,7 +111,7 @@
   const state = reactive({
     // vname: VITE_APP_NAME,
     // vname_sub: VITE_APP_NAME_EN,
-      vname:  APP_GLOBAL.CONFIG.APP_NAME,
+    vname: APP_GLOBAL.CONFIG.APP_NAME,
     vname_sub: APP_GLOBAL.CONFIG.APP_NAME_EN,
     wh: '400px',
     initialIndex: 0,
@@ -525,8 +525,13 @@
     background-image: url('../../assets/icon/pwd.png');
   }
 
-  :deep(.logon-roles .v-com-input-icon) {
+  :deep(.logon-roles) {
     background-image: url('../../assets/icon/pwd.png');
+    background-repeat: no-repeat;
+    background-size: 12px;
+    background-position: 10px center;
+    background-color: #f5f7fa;
+    border-radius: 4px;
   }
 
   :deep(.el-input__wrapper) {
