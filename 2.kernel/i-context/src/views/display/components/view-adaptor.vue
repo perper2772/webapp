@@ -48,7 +48,6 @@
   .v-adaptor {
     width: 100%;
     height: 100%;
-    box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.12);
-    border-radius: 5px;
+   
   }
 </style>

@@ -204,16 +204,22 @@
   }
 
   .main-container-views > .v-canvas:first-child {
-    padding-left: var(--lay-default);
+    width: calc(100% - var(--lay-default));
+    margin-left: var(--lay-default);
+    overflow: hidden;
+    box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.12);
+    border-radius: 5px;
   }
 
   .main-container-views > .collapse-lay:first-child {
-    padding-left: var(--side-collapse-width);
+    margin-left: var(--side-collapse-width);
+    width: calc(100% - var(--side-collapse-width));
     transition: 0.3s;
   }
   .main-container-views > .menuVertical-lay:first-child {
-    padding-left: 0;
+    margin-left: 0;
     transition: 0.3s;
+    width: calc(100%);
   }
 
   .scrollTop {
