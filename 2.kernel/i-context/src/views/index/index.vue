@@ -219,7 +219,7 @@
   .main-container-views > .menuVertical-lay:first-child {
     margin-left: 0;
     transition: 0.3s;
-    width: calc(100%);
+    width: 100%;
   }
 
   .scrollTop {
