@@ -1,0 +1,83 @@
+.node-main {
+  position: relative;
+  min-width: 140px;
+  min-height: 64px;
+  width: 100%;
+  height: 100%;
+  font-size: 12px;
+  border: 1px solid #409EFF;
+  border-radius: 2px;
+}
+
+.node-title {
+  height: 24px;
+  width: 100%;
+  justify-content: flex-start;
+  align-items: center;
+  border-bottom: 1px solid #409EFF;
+  background-color: #409EFF;
+}
+
+.node-icon {
+  width: 24px;
+  height: 24px;
+  background-color: #fff;
+}
+
+.node-type {
+  width: calc(100% - 24px);
+  height: 24px;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+  padding-left: 2px;
+}
+
+.node-btn {
+  height: 24px;
+  width: auto;
+  position: absolute;
+  /* 脱离文档流，相对于父元素定位 */
+  top: 0px;
+  /* 定位到父容器顶部 */
+  right: 0px;
+  /* 定位到父容器左侧 */
+  z-index: 999;
+  /* 确保显示在父容器内容之上 */
+  box-sizing: border-box;
+  justify-content: flex-end;
+  align-items: center;
+  //background-color: #fff;
+}
+
+.el-button+.el-button {
+  margin-left: 2px;
+}
+
+.node-desc {
+  width: 100%;
+  height: 100%;
+  justify-content: flex-start;
+  align-items: flex-start;
+  background: #fff;
+  overflow: auto;
+}
+
+.node-children {
+  width: 100%;
+  height: 100%;
+  justify-content: flex-start;
+  align-items: center;
+  background: #fff;
+  border-top: 1px solid #409EFF;
+}
+
+:global(.custom-dialog-header){
+  padding-bottom: 0px;
+}
+:global(.custom-dialog-body){
+  padding-top: 4px;
+}
+
+
+

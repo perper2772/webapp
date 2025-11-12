@@ -1,5 +1,6 @@
 <template>
   <div class="node-main flex-column" :id="state.id" @mouseover="handleMouseOver" @mouseleave="handleMouseLeave">
+    <!-- 组件标题 -->
     <div class="node-title flex-row" @click.stop="handleHeaderClick">
       <div class="node-icon flex-row flex-center">
         <el-image :style="{ width: state.size, height: state.size }" :src="state.data.icon" fit="fill" />
@@ -10,8 +11,8 @@
     </div>
     <!-- 浮动到DIV之外的按钮区 -->
     <div class="node-btn flex-row" v-if="!state.readonly">
-      <el-button type="success" icon="Edit" link @click="onEdit()" style="font-size: 14px" />
-      <el-button type="danger" icon="Delete" link @click="onRomve()" style="font-size: 14px" />
+      <el-button icon="Edit" link @click="onEdit()" style="font-size: 14px; color: #fff" />
+      <el-button icon="Delete" link @click="onRomve()" style="font-size: 14px; color: #fff" />
     </div>
     <!-- 显示区 -->
     <div class="node-desc flex-row">
@@ -25,14 +26,40 @@
       </v-form>
     </div>
     <!-- 表单区 -->
+    <el-dialog
+      ref="myDialog"
+      title="组件编辑"
+      header-class="custom-dialog-header"
+      body-class="custom-dialog-body"
+      v-model="state.FormVisible"
+      draggable
+      append-to-body
+      width="40%"
+    >
+      <el-form :model="state.data.node.data" label-width="80px" @submit.prevent>
+        <el-form-item label="请求地址">
+          <el-input v-model="state.data.node.data.path" />
+        </el-form-item>
+        <el-form-item label="超时设置">
+          <el-input v-model="state.data.node.data.timeout" />
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <span class="dialog-footer">
+          <el-button @click="state.FormVisible = false">取消</el-button>
+          <el-button type="primary" @click="onSave">保存</el-button>
+        </span>
+      </template>
+    </el-dialog>
   </div>
 </template>
 <script setup>
-  import { reactive, watch, nextTick, onMounted, inject, readonly } from 'vue'
+  import { ref, reactive, watch, nextTick, onMounted, inject, readonly } from 'vue'
   import { VWindow, VIcon, VTitle, VCard, VForm, VFormItem } from '@e-hit/shared--modules'
   import { default as gateway } from './config'
-  import { init } from 'echarts'
   const { type, label, icon, option, node } = gateway
+
+  const myDialog = ref(null)
 
   const props = defineProps({
     data: Object,
@@ -46,6 +73,7 @@
       node: node,
       option: option,
     },
+    FormVisible: false,
     size: '18px',
     readonly: false,
   })
@@ -73,10 +101,22 @@
     //state.readonly = true
   }
   const handleHeaderClick = () => {}
-  const onEdit = () => {}
+  const onEdit = () => {
+    state.FormVisible = true
+
+    nextTick(function () {})
+  }
   const onRomve = () => {
     _graph.removeCell(_node.id)
   }
+  const onSave = () => {
+    state.FormVisible = false
+    //更新@antv/x6 node数据
+    if (_node) {
+      _node.setData(state.data.node.data)
+    }
+  }
+
   watch(
     () => props,
     (newVal) => {
@@ -98,76 +138,5 @@
   })
 </script>
 <style lang="scss" scoped>
-  .node-main {
-    position: relative;
-    min-width: 140px;
-    min-height: 64px;
-    width: 100%;
-    height: 100%;
-    font-size: 12px;
-    border: 1px solid #409eff;
-    border-radius: 2px;
-  }
-
-  .node-title {
-    height: 25px;
-    width: 100%;
-    justify-content: flex-start;
-    align-items: center;
-    border-bottom: 1px solid #409eff;
-    background-color: #409eff;
-  }
-
-  .node-icon {
-    width: 24px;
-    height: 24px;
-    background-color: #fff;
-  }
-
-  .node-type {
-    width: calc(100% - 24px);
-    height: 24px;
-    justify-content: space-between;
-    align-items: center;
-    color: #fff;
-  }
-
-  .node-btn {
-    height: 24px;
-    width: auto;
-    position: absolute;
-    /* 脱离文档流，相对于父元素定位 */
-    top: 0px;
-    /* 定位到父容器顶部 */
-    right: 0px;
-    /* 定位到父容器左侧 */
-    z-index: 999;
-    /* 确保显示在父容器内容之上 */
-    box-sizing: border-box;
-    justify-content: flex-end;
-    align-items: center;
-    background-color: #fff;
-  }
-
-  .el-button + .el-button {
-    margin-left: 2px;
-  }
-
-  .node-desc {
-    width: 100%;
-    height: 100%;
-    justify-content: flex-start;
-    align-items: flex-start;
-    background: #fff;
-    overflow: auto;
-  }
-
-  .node-children {
-    width: 100%;
-    height: 100%;
-    justify-content: flex-start;
-    align-items: center;
-    background: #fff;
-    border-top: 1px solid #409eff;
-  }
+  @import '../../styles/node.scss';
 </style>

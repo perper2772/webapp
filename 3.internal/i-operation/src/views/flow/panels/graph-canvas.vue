@@ -46,6 +46,7 @@
 <script setup>
   import { defineComponent, ref, reactive, onMounted, onUnmounted, nextTick, provide } from 'vue'
   import { VTitle, VForm, VFormItem, VIcon } from '@e-hit/shared--modules'
+  import { http, tool } from '@e-hit/shared--utils'
   import { Graph, Shape } from '@antv/x6'
   import { Dnd } from '@antv/x6-plugin-dnd'
   import { Snapline } from '@antv/x6-plugin-snapline'
@@ -91,7 +92,38 @@
   }
 
   const onSave = function () {
+    if (props.readOnly) {
+      return
+    }
+
+    //校验数据
+    //从flowGraph.value.toJSON().cells获取gateway节点数据data
+    const gatewayNodes = flowGraph.value.getNodes().filter((node) => node.shape === 'gateway')
+    //gatewayNodes必须且只允许存在一个
+    if (gatewayNodes.length !== 1) {
+      tool.message('流程图必须且只能存在一个网关节点', 'error')
+      return
+    }
+    //获取开始节点数据data
+    const gatewayNode = gatewayNodes[0]
+    if (!gatewayNode.data.path) {
+      tool.message('请填写网关地址', 'error')
+      return
+    }
     updateValue()
+    //保存数据
+    const url = APP_GLOBAL.API['BASIS']['flow-repo-file-create-json']
+    const params = {
+      flowName: gatewayNode.data.path,
+      jsonText: tool.EncryptDES(JSON.stringify(flowGraph.value.toJSON().cells), '01234567'), //tool.EncryptB64(flowGraph.value.toJSON().cells)
+    }
+    http.request('post', url, params).then((response) => {
+      if (response.success == true) {
+        tool.message(response.message, 'success')
+      } else {
+        tool.message(response.message, 'error')
+      }
+    })
   }
   //
   const createFlowGraph = () => {

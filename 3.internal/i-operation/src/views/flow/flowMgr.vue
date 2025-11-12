@@ -110,9 +110,6 @@
 
   import flowEditor from './flowEditor.vue'
 
-  const graphContainer = ref(null)
-  const graph = ref(null)
-
   const state = reactive({
     viewType: 'grid', //grid card
     wheight1: '180px',
