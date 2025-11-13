@@ -69,8 +69,8 @@ importers:
         specifier: 0.0.0-alpha.1
         version: 0.0.0-alpha.1(pinia-plugin-persist@1.0.0(pinia@2.1.7(typescript@5.9.3)(vue@3.5.17(typescript@5.9.3)))(vue@3.5.17(typescript@5.9.3)))
       '@e-hit/shared--modules':
-        specifier: 0.0.0-alpha.29
-        version: 0.0.0-alpha.29(codemirror@6.0.2)(vue@3.5.17(typescript@5.9.3))
+        specifier: 0.0.0-alpha.30
+        version: 0.0.0-alpha.30(codemirror@6.0.2)(vue@3.5.17(typescript@5.9.3))
       '@e-hit/shared--plugins':
         specifier: 0.0.0-alpha.3
         version: 0.0.0-alpha.3
@@ -524,8 +524,8 @@ packages:
     peerDependencies:
       pinia-plugin-persist: ^1.0.0
 
-  '@e-hit/shared--modules@0.0.0-alpha.29':
-    resolution: {integrity: sha512-7BiGYnzC+9cINW5wIyozmHPRK+8Oda5YJApmJdIzcDo7fIp69AZLrJj++WlxQFaNuMKT6+g3DRh1OSDpLSX9qg==}
+  '@e-hit/shared--modules@0.0.0-alpha.30':
+    resolution: {integrity: sha512-lciuDXVdhAmTRHHMoNY5Pv7gUZ7f/+DwYnQv7aGqbNvNmjs86aqI3MOecvrtb/bVBn+H8oXf4TChlBvk4E+lNg==}
     peerDependencies:
       vue: ^3.4.38
 
@@ -3631,7 +3631,7 @@ snapshots:
     dependencies:
       pinia-plugin-persist: 1.0.0(pinia@2.1.7(typescript@5.9.3)(vue@3.5.17(typescript@5.9.3)))(vue@3.5.17(typescript@5.9.3))
 
-  '@e-hit/shared--modules@0.0.0-alpha.29(codemirror@6.0.2)(vue@3.5.17(typescript@5.9.3))':
+  '@e-hit/shared--modules@0.0.0-alpha.30(codemirror@6.0.2)(vue@3.5.17(typescript@5.9.3))':
     dependencies:
       '@codemirror/lang-java': 6.0.2
       '@codemirror/lang-javascript': 6.2.4
