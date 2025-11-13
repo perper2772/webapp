@@ -19,6 +19,7 @@
           <el-button @click="onAdd(null)" type="primary" icon="CirclePlus">新建</el-button>
           <el-button @click="onLoad(null)" type="primary" icon="Position">发布</el-button>
           <el-button @click="onUnload(null)" type="primary" icon="SwitchButton">卸载</el-button>
+          <el-button @click="onRemove(null)" type="primary" icon="Delete">删除</el-button>
         </v-form-item>
       </v-form>
     </div>
@@ -62,6 +63,9 @@
                   icon="SwitchButton"
                   style="font-size: 14px"
                 ></el-button>
+              </el-tooltip>
+              <el-tooltip class="box-item" effect="dark" content="删除" placement="top">
+                <el-button @click="onRemove(scope.row)" link type="danger" icon="Delete" style="font-size: 14px"></el-button>
               </el-tooltip>
             </template>
           </el-table-column>
@@ -147,7 +151,7 @@
   const dblclickEvent = function (row) {}
 
   const onQuery = function () {
-    const url = APP_GLOBAL.API['BASIS']['flow-repo-file-list']
+    const url = APP_GLOBAL.API['BASIS']['flow-repo-list']
     const params = {
       enable: state.formInline.enable,
       keyword: state.formInline.keyword,
@@ -212,7 +216,7 @@
     tool
       .confirm('确定卸载所选服务?')
       .then(() => {
-        const url = APP_GLOBAL.API['BASIS']['flow-repo-file-unload']
+        const url = APP_GLOBAL.API['BASIS']['flow-repo-unload']
         const params = {
           list: list,
         }
@@ -229,6 +233,42 @@
         tool.message('取消操作', 'info')
       })
   }
+
+  const onRemove = function (row) {
+    let list = []
+    if (row) {
+      list.push(row['flowName'])
+    } else {
+      list = state.File_Selection.map((item) => {
+        return item['flowName']
+      })
+    }
+    if (list.length == 0) {
+      tool.message('请选择卸载的服务', 'error')
+      return
+    }
+
+    tool
+      .confirm('确定卸载所选服务?')
+      .then(() => {
+        const url = APP_GLOBAL.API['BASIS']['flow-repo-remove']
+        const params = {
+          list: list,
+        }
+        http.request('post', url, params).then((response) => {
+          if (response.success) {
+            tool.message(response.message, 'success')
+            onQuery()
+          } else {
+            tool.message(response.message, 'error')
+          }
+        })
+      })
+      .catch((err) => {
+        tool.message('取消操作', 'info')
+      })
+  }
+
   const onLoad = function (row) {
     let list = []
     if (row) {
@@ -244,7 +284,7 @@
       tool.message('请选择发布的服务', 'error')
       return
     }
-    const url = APP_GLOBAL.API['BASIS']['flow-repo-file-load']
+    const url = APP_GLOBAL.API['BASIS']['flow-repo-load']
     const params = {
       list: list,
       cover: true,

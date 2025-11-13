@@ -10,7 +10,7 @@
       <graph-canvas
         ref="canvasRef"
         v-model="state.flowData"
-        :flow-name="props.flowNane"
+        :flow-name="props.flowName"
         :store-active="state.storeActive"
         :read-only="props.readOnly"
         @targetIcon="targetIcon"
@@ -28,7 +28,7 @@
   const storeRef = ref(null)
   const canvasRef = ref(null)
   const props = defineProps({
-    flowNane: null,
+    flowName: null,
     readOnly: [String, Boolean],
   })
 

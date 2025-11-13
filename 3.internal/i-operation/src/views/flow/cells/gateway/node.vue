@@ -61,9 +61,6 @@
 
   const myDialog = ref(null)
 
-  const props = defineProps({
-    data: Object,
-  })
   const state = reactive({
     id: '',
     data: {
@@ -117,24 +114,16 @@
     }
   }
 
-  watch(
-    () => props,
-    (newVal) => {
-      if (newVal.data) {
-        state.data = newVal.data
-      }
-    },
-    { deep: true }
-  )
   onMounted(() => {
     //删除节点
     _node = getNode()
     _graph = getGraph()
-    if (props.data) {
-      state.data = props.data
-    }
     state.id = _node.id
     initEvent()
+    //获取节点数据更新
+    //state.data = _node.getData()
+    state.data.node.data = _node.getData()
+    //console.log(_node.getData())
   })
 </script>
 <style lang="scss" scoped>

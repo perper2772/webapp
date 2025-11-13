@@ -30,8 +30,8 @@ const config: FlowNode = {
       ],
     },
     data: {
-      path: '111',
-      timeout: '222',
+      path: '',
+      timeout: '',
     },
   },
   register: (graph: Graph, cell: FlowNode) => {

@@ -91,6 +91,29 @@
     emit('update:modelValue', flowGraph.value.toJSON().cells)
   }
 
+  const getFlowData = function (flowName) {
+    const url = APP_GLOBAL.API['BASIS']['flow-repo-read-json']
+    const params = {
+      flowName: flowName,
+    }
+    http.request('post', url, params).then((response) => {
+      if (response.success == true) {
+        //json数据放入flowGraph
+        const flowData = JSON.parse(tool.DecryptDES(response.data, '01234567'))
+        console.log(flowData)
+        flowGraph.value.fromJSON(flowData)
+        /*
+        const nodes = flowGraph.value.getNodes()
+        nodes.forEach(node => {
+          console.log('Node Data After Load:', node.getData())
+        })
+        */
+        tool.message(response.message, 'success')
+      } else {
+        tool.message(response.message, 'error')
+      }
+    })
+  }
   const onSave = function () {
     if (props.readOnly) {
       return
@@ -112,18 +135,34 @@
     }
     updateValue()
     //保存数据
-    const url = APP_GLOBAL.API['BASIS']['flow-repo-file-create-json']
-    const params = {
-      flowName: gatewayNode.data.path,
-      jsonText: tool.EncryptDES(JSON.stringify(flowGraph.value.toJSON().cells), '01234567'), //tool.EncryptB64(flowGraph.value.toJSON().cells)
-    }
-    http.request('post', url, params).then((response) => {
-      if (response.success == true) {
-        tool.message(response.message, 'success')
-      } else {
-        tool.message(response.message, 'error')
+    if (!props.flowName) {
+      const url = APP_GLOBAL.API['BASIS']['flow-repo-create-json']
+      const params = {
+        flowName: gatewayNode.data.path,
+        jsonText: tool.EncryptDES(JSON.stringify(flowGraph.value.toJSON().cells), '01234567'),
       }
-    })
+      http.request('post', url, params).then((response) => {
+        if (response.success == true) {
+          tool.message(response.message, 'success')
+        } else {
+          tool.message(response.message, 'error')
+        }
+      })
+    } else {
+      const url = APP_GLOBAL.API['BASIS']['flow-repo-update-json']
+      const params = {
+        flowId: props.flowName,
+        flowName: gatewayNode.data.path,
+        jsonText: tool.EncryptDES(JSON.stringify(flowGraph.value.toJSON().cells), '01234567'),
+      }
+      http.request('post', url, params).then((response) => {
+        if (response.success == true) {
+          tool.message(response.message, 'success')
+        } else {
+          tool.message(response.message, 'error')
+        }
+      })
+    }
   }
   //
   const createFlowGraph = () => {
@@ -576,8 +615,10 @@
   onMounted(() => {
     nextTick(function () {
       createFlowGraph()
-      // 注入实例
-      //provide('x6Graph', flowGraph.value);
+      if (props.flowName) {
+        //获取流程数据
+        getFlowData(props.flowName)
+      }
     })
     initializer()
   })
