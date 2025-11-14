@@ -59,11 +59,11 @@
             }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="175">
+        <el-table-column label="操作" width="120">
           <template #default="{ row }">
-            <el-button type="primary" text @click="openModal(row)">编辑</el-button>
-            <el-button type="danger" text @click="onDelete(row)">删除</el-button>
-            <el-button v-if="row.pushStatus == 0" type="primary" text @click="onPush(row)">推送</el-button>
+            <el-button type="primary" link @click="openModal(row)">编辑</el-button>
+            <el-button type="danger" link @click="onDelete(row)">删除</el-button>
+            <el-button v-if="row.pushStatus == 0" type="primary" link @click="onPush(row)">推送</el-button>
           </template>
         </el-table-column>
       </el-table>

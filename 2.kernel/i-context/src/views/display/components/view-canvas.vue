@@ -1,5 +1,5 @@
 <template>
-  <div ref="canvas" class="v-canvas">
+  <div ref="canvas" :class="['v-canvas', { 'collapse-lay': !isCollapse }, { 'menuVertical-lay': !menuVertical }]">
     <template v-if="!state.data.length">
       <div class="empty-info"> 布局面板 </div>
     </template>
@@ -45,6 +45,11 @@
   import ViewPanel from './view-panel.vue'
   import ViewAdaptor from './view-adaptor.vue'
   import { useEventBus } from '@e-hit/shared--hooks'
+  import { useAppStore } from '@e-hit/shared--stores'
+
+  const AppStore = useAppStore()
+  const AppConfig = computed(() => AppStore.GET_CONFIG())
+
   const { $EventBus } = useEventBus()
   const canvas = ref(null)
   let erd = null
@@ -75,6 +80,10 @@
       },
     },
   })
+
+  const isCollapse = computed(() => AppConfig.value.layout?.asideShow)
+  const menuVertical = computed(() => AppConfig.value.layout?.menuVertical)
+
   const state = reactive({
     data: props.modelValue,
     rect: {
@@ -165,5 +174,6 @@
   .v-canvas {
     width: 100%;
     height: 100%;
+    background: #ffffff;
   }
 </style>

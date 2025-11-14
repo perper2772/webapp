@@ -7,14 +7,13 @@
             <el-input placeholder="根据模糊匹配" v-model="state.formInline.keyword" @keyup.enter.prevent="onQuery()"> </el-input>
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" :loading="state.viewQueryLoading" @click="onQuery">查询</el-button>
+            <el-button type="primary" @click="onQuery">查询</el-button>
             <el-button @click="reset">重置</el-button>
             <el-button type="primary" @click="onAddUA">新增</el-button>
           </el-form-item>
         </el-form>
       </template>
-      <template v-slot="{ tableHeight }">
-        <el-table :data="state.UA_Ary" border highlight-current-row>
+       <el-table :data="state.UA_Ary" border highlight-current-row v-loading="state.viewQueryLoading" >
           <el-table-column type="index" width="45"></el-table-column>
           <el-table-column prop="orgName" :label="GP"></el-table-column>
           <el-table-column prop="deptName" :label="DO == '科室' ? '科室/部门' : DO"></el-table-column>
@@ -33,7 +32,6 @@
             </template>
           </el-table-column>
         </el-table>
-      </template>
       <!-- <template #pageFooter>
 				<el-pagination  background @size-change="SizeChange" @current-change="CurChange"
 					:current-page="state.CurPage" :page-sizes="[10, 20, 50, 100]" :page-size="state.PageSize"
@@ -45,7 +43,7 @@
     <VWindow v-if="state.UAFormVisible" v-model="state.UAFormVisible" title="访问设置" :width="760">
       <div class="flex-column" style="width: 100%; height: 100%">
         <el-scrollbar style="width: 100%; height: calc(100% - 40px); padding: 4px">
-          <el-form :model="state.UAform" ref="Data_Form" inline :rules="state.rules" label-width="100px" onsubmit="return false;">
+          <el-form :model="state.UAform" ref="Data_Form"  :rules="state.rules" label-width="90" onsubmit="return false;">
             <el-row style="width: 100%">
               <el-col :span="12">
                 <el-form-item :label="GP" prop="orgId">

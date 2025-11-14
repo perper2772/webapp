@@ -65,8 +65,8 @@ importers:
         specifier: 0.0.0-alpha.1
         version: 0.0.0-alpha.1(pinia-plugin-persist@1.0.0)
       '@e-hit/shared--modules':
-        specifier: 0.0.0-alpha.26
-        version: 0.0.0-alpha.26(codemirror@6.0.2)(vue@3.5.17)
+        specifier: 0.0.0-alpha.30
+        version: 0.0.0-alpha.30(codemirror@6.0.2)(vue@3.5.17)
       '@e-hit/shared--plugins':
         specifier: 0.0.0-alpha.3
         version: 0.0.0-alpha.3
@@ -813,8 +813,8 @@ packages:
       pinia-plugin-persist: 1.0.0(pinia@2.1.7)(vue@3.5.17)
     dev: false
 
-  /@e-hit/shared--modules@0.0.0-alpha.26(codemirror@6.0.2)(vue@3.5.17):
-    resolution: {integrity: sha512-M8u1cRvfx82qBN2c6bzMxDqFcRGv82IxUS+fEDUTlxKw4eVTNBooBDQL1ccCcE9n8GzD0+IGIHMZlDqSsMMRIQ==}
+  /@e-hit/shared--modules@0.0.0-alpha.30(codemirror@6.0.2)(vue@3.5.17):
+    resolution: {integrity: sha512-lciuDXVdhAmTRHHMoNY5Pv7gUZ7f/+DwYnQv7aGqbNvNmjs86aqI3MOecvrtb/bVBn+H8oXf4TChlBvk4E+lNg==}
     peerDependencies:
       vue: ^3.4.38
     dependencies:

@@ -5,11 +5,10 @@
   <v-main>
     <template #header>
       <el-form :model="formData" ref="formDataRef" inline class="formData">
-        <el-form-item prop="sourceName">
+        <el-form-item prop="sourceName" label="数据源名称">
           <el-input
             class="w-200 mr-4"
             placeholder="请输入数据源名称"
-            suffix-icon="Search"
             clearable
             v-model="formData.sourceName"
             @keyup.enter="onQuery()"

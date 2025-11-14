@@ -199,10 +199,21 @@ export function generateRoute(code: string, query = {}, keepAlive?: boolean, rou
   })
 }
 
+//  重定向到刷新前的路由页面
+export const redirectPathFn = (router: any) => {
+  if (sessionStorage.redirectPath) {
+    const redirectPath:any = JSON.parse(sessionStorage.redirectPath)
+    refreshDirection(router, redirectPath)
+    sessionStorage.removeItem('redirectPath')
+  }
+}
+
 // 刷新后，设置的有主页时未注册需要手动重新注册一下
 export const registerHome = (router: any) => {
   if (router.hasRoute('home')) return
   const indexRoute = router.getRoutes().find((item: any) => item.name === 'index')
+
+  // 手动注册有主页时未注册主页路由
   if (indexRoute.children.length === 0) {
     const ViewStore = useViewStore()
     const menuKV = ViewStore.GET_KV()
@@ -213,23 +224,36 @@ export const registerHome = (router: any) => {
         route.name = 'home'
         route.home = true
         router.addRoute('index', route)
+
+        // 手动注册主页路由到index路由下后，是否有缓存的路由，动态生成改路由，则刷新到该路由（主要是野蛮刷新之后，重新定向到刷新前的路由页面）
+        redirectPathFn(router)
       })
+    }else{
+      // 没有 homeCode 需要手动注册主页，看是否有缓存的路由，动态生成改路由，则刷新到该路由
+      redirectPathFn(router)
     }
+  }else {
+    // 如果有缓存的路由，动态生成改路由，则刷新到该路由（主要是野蛮刷新之后，重新定向到刷新前的路由页面）
+    redirectPathFn(router)
   }
 }
 
 // 刷新后重新定向到 url 地址上的 路由
-export const refreshDirection = (router: any) => {
+export const refreshDirection = (router: any, redirectPath?:any) => {
   const ViewStore = useViewStore()
   const menuKV = ViewStore.GET_KV()
 
   // 截取 ？之前
-  const path = window.location.hash.substring(2)?.replace(/\?.*/, '')
+  const path = redirectPath?.path || window.location.hash.substring(2)?.replace(/\?.*/, '')
 
   // 重新加载query参数
-  const query = generateQuery(window.location.href) || {}
+  const query = redirectPath?.query || generateQuery(window.location.href) || {}
   const route = menuKV[path]
 
+  // 刷新从菜单menuKV中没有匹配到当前路由时， 缓存到 sessionStorage 中， 等待异步获取了菜单然后再解析
+  if(!route && !!path && path != 'index') sessionStorage.redirectPath = JSON.stringify({ path, query,})
+
+  // 匹配到路由时，根据路由类型，动态生成路由
   if (route) {
     return generateRoute(path, query, route?.menuKeepAlive || false, router)
   } else {

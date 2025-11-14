@@ -8,9 +8,8 @@
           @click="tabClickHandler($event, item)"
           :style="{
             color: state.active == item[state.activeKey] ? '#FFF' : defaultColor,
-            'background-color': state.active == item[state.activeKey] ? activeColor : '#FFF',
-            'border-color': state.active == item[state.activeKey] ? activeColor : '#dcdfe6',
-            'border-left': index == 0 ? '1px solid #dcdfe6' : 'none',
+            'background-color': state.active == item[state.activeKey] ? theme.color : '#FFF',
+            'border-color': state.active == item[state.activeKey] ? theme.color : '#dcdfe6',
           }"
         >
           <span>{{ item.label }}</span>
@@ -45,10 +44,11 @@
 <script setup>
   import { ref, reactive, computed, inject, onBeforeUnmount, watch } from 'vue'
   import { findParent } from '../scripts/view-utils.js'
-  import { useEventBus } from '@e-hit/shared--hooks'
+  import { useEventBus, useTheme } from '@e-hit/shared--hooks'
   import { computedLayout } from '../computedLayout.js'
   import ViewAdaptor from './view-adaptor.vue'
 
+  const { theme } = useTheme()
   const { $EventBus } = useEventBus()
   const props = defineProps({
     modelValue: {
@@ -177,6 +177,7 @@
     width: 100%;
     height: 32px;
     border-bottom: 1px solid #dcdfe6;
+    padding: 0 8px;
   }
 
   .v-tabs-item {

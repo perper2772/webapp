@@ -9,12 +9,7 @@
       </div>
       <div class="main">
         <side-bar v-if="menuVertical" />
-        <div
-          :class="[
-            'main-container',
-            menuVertical ? (AppConfig.layout?.asideShow ? 'lay-expansion-container' : 'lay-colapse-container') : '',
-          ]"
-        >
+        <div class="main-container">
           <!-- component 页面 -->
           <div class="main-container-views">
             <router-view v-slot="{ Component, route }">
@@ -203,17 +198,27 @@
     flex-direction: column;
     justify-content: flex-start;
     align-content: flex-start;
-    -ms-overflow-style: none;
-    overflow: '-moz-scrollbars-none';
-    scrollbar-width: none;
     padding: 8px;
   }
 
-  .main-container-views::-webkit-scrollbar {
-    display: none;
-    /*  Chrome  */
-    width: 0 !important;
-    /*  Chrome  */
+  .main-container-views > .v-canvas:first-child {
+    width: calc(100% - var(--lay-default));
+    margin-left: var(--lay-default);
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.12);
+    border-radius: 5px;
+  }
+
+  .main-container-views > .collapse-lay:first-child {
+    margin-left: var(--side-collapse-width);
+    width: calc(100% - var(--side-collapse-width));
+    transition: 0.3s;
+  }
+  .main-container-views > .menuVertical-lay:first-child {
+    margin-left: 0;
+    transition: 0.3s;
+    width: 100%;
   }
 
   .scrollTop {
@@ -233,7 +238,7 @@
 
   /* 进入时的过渡 */
   .slide-enter-active {
-    transition: all 0.3s ease-in ;
+    transition: all 0.3s ease-in;
   }
 
   /* 离开时的过渡 */

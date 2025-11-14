@@ -46,8 +46,8 @@
 </script>
 <style lang="scss" scoped>
   .v-adaptor {
-    position: relative;
     width: 100%;
     height: 100%;
+   
   }
 </style>

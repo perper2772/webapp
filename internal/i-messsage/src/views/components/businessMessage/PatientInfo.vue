@@ -1,19 +1,21 @@
 <template>
   <div class="patient-card">
     <img src="../../../assets/image/patient.png" alt="" class="avatar" />
-    <div class="basic-info">
-      <div class="ip-info">
-        <template v-for="item in medicalRecordConfig.info" :key="item.key">
-          <div class="item" v-if="item.hasOwnProperty('show') ? item.show : true">
-            <span>{{ item.name }}: </span>
-            <span :class="[item.class]">{{ pointer(patientInfo)[item.key]('--') }} </span>
-          </div>
-        </template>
+    <el-scrollbar always style="flex: 1; width: 0" height="100%">
+      <div class="basic-info">
+        <div class="ip-info">
+          <template v-for="item in medicalRecordConfig.info" :key="item.key">
+            <div class="item" v-if="item.hasOwnProperty('show') ? item.show : true">
+              <span>{{ item.name }}: </span>
+              <span :class="[item.class]">{{ pointer(patientInfo)[item.key]('--') }} </span>
+            </div>
+          </template>
+        </div>
+        <div class="zd-info">
+          主要诊断: <span>{{ patientInfo?.diag }}</span>
+        </div>
       </div>
-      <div class="zd-info"
-        >主要诊断: <span>{{ patientInfo?.diag }}</span></div
-      >
-    </div>
+    </el-scrollbar>
   </div>
 </template>
 
@@ -77,11 +79,8 @@
       border-radius: 50%;
     }
     .basic-info {
-      flex: 1;
-      width: 0;
       margin-left: 10px;
       white-space: nowrap;
-      overflow-x: auto;
       .ip-info {
         font-size: 14px;
         display: flex;

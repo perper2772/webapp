@@ -443,8 +443,14 @@
     background-image: url('../../assets/icon/pwd.png');
   }
 
-  :deep(.logon-roles .v-com-input-icon) {
+  :deep(.logon-roles) {
     background-image: url('../../assets/icon/pwd.png');
+    background-repeat: no-repeat;
+    background-size: 12px;
+    background-position: 10px center;
+    background-color: #f5f7fa;
+    border-radius: 4px;
+    padding: 2px;
   }
 
   :deep(.el-input__wrapper) {
