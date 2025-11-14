@@ -27,7 +27,9 @@ const config: FlowNode = {
         },
       ],
     },
-    data: {},
+    data: {
+      script: '',
+    },
   },
   register: (graph: Graph, cell: FlowNode) => {
     //每个组件独立注册,方便自定义组件
