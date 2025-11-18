@@ -4,8 +4,8 @@
       <el-image style="width: 30px" :src="state.logo.url" :fit="state.logo.fit" />
     </div>
     <div class="app-name flex-column">
-      <div>{{ state.vname }}</div>
-      <div> {{ state.vname_sub }}</div>
+      <h4>{{ state.vname }}</h4>
+      <div class="subname"> {{ state.vname_sub }}</div>
     </div>
     <div class="icon-btn">
       <v-icon value="main-iconfont#main-shouqi" @click="targetIcon" v-if="menuVertical" />
@@ -110,25 +110,11 @@
     overflow: hidden;
     text-align: left;
     margin: 0 30px 0 15px;
-    & > div:nth-child(1) {
-      display: inline-block;
-      overflow: hidden;
-      font-weight: bold;
-      width: 100%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    h4 {
+      margin: 0;
     }
-    & > div:nth-child(2) {
-      display: inline-block;
-      font-size: 0.8rem;
-      margin-top: 2px;
-      overflow: hidden;
-      width: 100%;
-      white-space: nowrap;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .subname {
+      font-size: 12px;
     }
   }
   .icon-btn {
