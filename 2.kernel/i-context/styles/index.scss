@@ -10,7 +10,7 @@
   --theme-color: #243b55;
   --small-padding: 4px;
   --large-space: 8px;
-  --text-color: #2c3e50;
+  --text-color: #333333;
   --bg-color: rgba(255, 255, 255, 1);
   --border-color: #eaecef;
   --box-shadow: #f0f1f2;
@@ -81,15 +81,18 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   font-family:
+    Inter,
     Helvetica Neue,
     Helvetica,
     PingFang SC,
     Hiragino Sans GB,
     Microsoft YaHei,
+    微软雅黑,
     Arial,
     sans-serif;
   margin: 0;
   padding: 0;
+  color: var(--text-color);
 }
 
 html {
@@ -204,8 +207,13 @@ div:focus {
 }
 
 .el-table {
-  --el-table-header-text-color: #303133!important;
-  --el-table-text-color: #303133!important;
+  --el-table-header-text-color: var(--text-color) !important;
+  --el-table-text-color: var(--text-color) !important;
+}
+
+.el-form-item__label,
+.el-radio {
+  color: var(--text-color) !important;
 }
 
 .border {
@@ -283,8 +291,8 @@ div:focus {
   background: color-mix(in srgb, var(--theme-color) 20%, #ffffff) !important;
 }
 
-.el-table--enable-row-hover .el-table__body tr:hover>td.el-table__cell {
-   background: color-mix(in srgb, var(--theme-color) 20%, #ffffff) !important;
+.el-table--enable-row-hover .el-table__body tr:hover > td.el-table__cell {
+  background: color-mix(in srgb, var(--theme-color) 20%, #ffffff) !important;
 }
 
 .el-radio {

@@ -17,7 +17,7 @@ nameSpace('APP_GLOBAL')
 APP_GLOBAL.CONFIG = {
   NEED_TOKEN: 'N',
   // BASE_URL: 'http://192.168.110.91:9000/api',
-  BASE_URL: 'http://192.168.110.123:30001/api',
+  BASE_URL: 'http://192.168.110.123:30000/api',
   FILE_URL: 'http://127.0.0.1:8020/vframe',
   ORG_CODE: 'X00000000000000',
   ORG_NAME: '四川大学华西医院',
@@ -56,9 +56,9 @@ APP_GLOBAL.LOGIN = ''
 //应用地址--开发
 APP_GLOBAL.ENV = {}
 APP_GLOBAL.ENV.DEV = {
-  'ci-web': 'http://10.8.0.134:3066/',
-  'demo--i-test': 'http://10.8.0.134:3081/',
-  'i-hos-base': 'http://10.8.0.134:3098/'
+  'ci-web': 'http://10.8.0.94:3066/',
+  'demo--i-test': 'http://10.8.0.94:3081/',
+  'i-hos-base': 'http://10.8.0.94:3098/'
 }
 //应用地址--发布
 APP_GLOBAL.ENV.PRO = {
