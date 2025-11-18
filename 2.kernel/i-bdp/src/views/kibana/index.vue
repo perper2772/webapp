@@ -1,7 +1,7 @@
 <template>
     <div class="kibana">
         <div class="kibana-dw">
-            <iframe v-if="state.condition" src="http://192.168.110.91:5601" frameborder="0" width="100%"
+            <iframe v-if="state.condition" src="http://192.168.110.91:5601/app/discover#/" frameborder="0" width="100%"
                 height="100%"></iframe>
         </div>
     </div>
