@@ -1,7 +1,9 @@
 <template>
     <div class="kibana">
-        <iframe v-if="state.condition" src="http://192.168.110.247:5601/app/home#/" frameborder="0" width="100%"
-            height="100%"></iframe>
+        <div class="kibana-dw">
+            <iframe v-if="state.condition" src="http://10.8.0.10:8080/app/discover" frameborder="0" width="100%"
+                height="100%"></iframe>
+        </div>
     </div>
 </template>
 
@@ -23,12 +25,13 @@ const state = reactive({
 const login = () => {
     // 将 state.sid 存在 http://192.168.110.247:5601 的 cookie 中
     // document.cookie = `sid=${state.sid}`;
-    document.cookie = `sid=${state.sid}; domain=192.168.110.247; path=/;`;
+    // document.cookie = `sid=${state.sid}; domain=192.168.110.247; path=/;`;
     // window.location.href = "http://192.168.110.247:5601/login?next=%2Fapp%2Fhome#/";
     //倒计时
-    setTimeout(() => {
-        state.condition = true;
-    }, 200);
+    state.condition = true;
+
+    // setTimeout(() => {
+    // }, 200);
 
     // 登录 接口
     // fetch("/internal/security/login", {
@@ -53,5 +56,14 @@ onMounted(() => {
 <style lang="scss" scoped>
 .kibana {
     height: 100%;
+    position: relative;
+
+    .kibana-dw {
+        position: absolute;
+        top: -55px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+    }
 }
 </style>
