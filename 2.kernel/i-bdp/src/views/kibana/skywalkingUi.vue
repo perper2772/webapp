@@ -14,7 +14,7 @@
     position: relative;
     .skywalking-ui-iframe {
         position: absolute;
-        top: -42px;
+        top: 0;
         left: -66px;
         right: 0;
         bottom: 0;
