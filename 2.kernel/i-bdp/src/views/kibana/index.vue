@@ -1,7 +1,7 @@
 <template>
     <div class="kibana">
         <div class="kibana-dw">
-            <iframe v-if="state.condition" src="http://10.8.0.10:8080/app/discover" frameborder="0" width="100%"
+            <iframe v-if="state.condition" src="http://192.168.110.91:5601" frameborder="0" width="100%"
                 height="100%"></iframe>
         </div>
     </div>
@@ -60,8 +60,8 @@ onMounted(() => {
 
     .kibana-dw {
         position: absolute;
-        top: -55px;
-        left: 0;
+        top: -50px;
+        left:0;
         right: 0;
         bottom: 0;
     }
