@@ -163,7 +163,7 @@
 </template>
 
 <script setup>
-  import { ref, reactive, getCurrentInstance } from 'vue'
+  import { ref, reactive, getCurrentInstance, nextTick } from 'vue'
   import { toNodeTree, GET_LOGON } from '@e-hit/shared--utils'
   import ImportButton from './compoents/importButton.vue'
   import ExportButton from './compoents/exportButton.vue'
@@ -423,13 +423,14 @@
         if (res.data) {
           // 树结构生成返回
           const data = res.data
-
           const trees = toNodeTree(data, 'menuId', 'menuPid')
-
           state.MU_Tree = trees.tree
-
           getChecked()
+
           state.exkeys = trees.exkeys
+          nextTick(() => {
+            menutree.value.setCheckedKeys(state.ckkeys)
+          })
           // state.ckkeys = trees.ckkeys
         }
       })
@@ -500,7 +501,6 @@
         }
       })
       .finally(() => {
-        onQuery(0, state.PageSize)
         state.saveLoading = false
       })
   }
