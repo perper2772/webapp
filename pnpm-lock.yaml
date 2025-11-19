@@ -118,6 +118,9 @@ importers:
       interactjs:
         specifier: ^1.10.27
         version: 1.10.27
+      jsencrypt:
+        specifier: ^3.5.4
+        version: 3.5.4
       lodash:
         specifier: ^4.17.21
         version: 4.17.21
@@ -4252,6 +4255,10 @@ packages:
     dependencies:
       argparse: 2.0.1
     dev: true
+
+  /jsencrypt@3.5.4:
+    resolution: {integrity: sha512-kNjfYEMNASxrDGsmcSQh/rUTmcoRfSUkxnAz+MMywM8jtGu+fFEZ3nJjHM58zscVnwR0fYmG9sGkTDjqUdpiwA==}
+    dev: false
 
   /jsesc@1.3.0:
     resolution: {integrity: sha512-Mke0DA0QjUWuJlhsE0ZPPhYiJkRap642SmI/4ztCFaUs6V2AiH1sfecc+57NgaryfAA2VR3v6O+CSjC1jZJKOA==}

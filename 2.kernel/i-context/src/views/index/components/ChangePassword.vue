@@ -10,7 +10,7 @@
       <el-input v-model.trim="ruleForm.checkNewPwd" type="password" show-password autocomplete="off" />
     </el-form-item>
     <el-form-item style="padding-top: 15px">
-      <el-button type="primary" @click="submitForm(ruleFormRef)">确认修改</el-button>
+      <el-button type="primary" @click="submitForm(ruleFormRef)" :loading="ruleForm.loading">确认修改</el-button>
     </el-form-item>
   </el-form>
 </template>
@@ -19,6 +19,8 @@
   import { reactive, ref, getCurrentInstance, ComponentInternalInstance } from 'vue'
   import type { FormInstance, FormRules } from 'element-plus'
   import { tool } from '@e-hit/shared--utils'
+  import { encryptor } from '../../login/login'
+  import router from '@/router'
   const { proxy } = getCurrentInstance() as ComponentInternalInstance
   const _this = proxy
 
@@ -30,10 +32,6 @@
     if (value === '') {
       callback(new Error('请输入密码'))
     } else {
-      // const isNumberic = /^\d+$/.test(value)
-      // if (isNumberic) {
-      //   return callback(new Error('密码不能为纯数字'))
-      // }
       if (ruleForm.checkNewPwd !== '') {
         if (!ruleFormRef.value) return
         ruleFormRef.value.validateField('checkNewPwd', () => null)
@@ -64,6 +62,7 @@
     newPwd: '',
     checkNewPwd: '',
     oldPwd: '',
+    loading: false,
   })
 
   const rules = reactive<FormRules<typeof ruleForm>>({
@@ -75,29 +74,38 @@
   const submitForm = (formEl: FormInstance | undefined) => {
     if (!formEl) return
     formEl.validate((valid) => {
-      console.log(valid)
       if (valid) {
-        console.log('submit!')
-
         const url = APP_GLOBAL.API['BASIS']['update-password']
         let params = {
-          newPassword: tool.EncryptB64(ruleForm.newPwd),
-          oldPassword: tool.EncryptB64(ruleForm.oldPwd),
+          newPassword: encryptor.encrypt(ruleForm.newPwd),
+          oldPassword: encryptor.encrypt(ruleForm.oldPwd),
         }
-        _this?.$http.requestJSON('post', url, params).then((res: any) => {
-          console.log(111, res)
-          if (res.data) {
-            tool.message('修改成功', 'success')
+        ruleForm.loading = true
+        _this?.$http
+          .requestJSON('post', url, params)
+          .then((res: any) => {
+            console.log(111, res)
+            if (res.data) {
+              tool.message('修改成功', 'success')
 
-            // 强制修改密码后删除标识
-            if (window.sessionStorage.getItem('isNumberic')) {
-              window.sessionStorage.removeItem('isNumberic')
+              // 强制修改密码后删除标识
+              if (window.sessionStorage.getItem('isNumberic')) {
+                window.sessionStorage.removeItem('isNumberic')
+              }
+
+              const del = setTimeout(() => {
+                clearTimeout(del)
+                emit('hideChangePassword')
+                router.push('/login')
+              }, 500)
+            } else {
+              tool.message(res.message, 'error')
             }
-            setTimeout(() => emit('hideChangePassword'), 500)
-          } else {
-            tool.message(res.message, 'error')
-          }
-        })
+            ruleForm.loading = false
+          })
+          .finally(() => {
+            ruleForm.loading = false
+          })
       } else {
         console.log('error submit!')
         return false

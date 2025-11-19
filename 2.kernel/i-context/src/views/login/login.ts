@@ -1,12 +1,22 @@
 import { tool, func } from '@e-hit/shared--utils'
 import { http } from '@e-hit/shared--utils'
 import { APP_GLOBAL } from '@e-hit/shared--constants'
+
+import { JSEncrypt } from 'jsencrypt'
+
+const psCode =
+  'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAhhZpHvvVnhxvJHaB+dUZkR5U/B7qt1rjJTpx8+bJV+2nWt0dvr8B1TST+qTPnn8SXmxJId+LKuUgCs+QekybIHm+1oKCbLHltNzh6+QhF1WftqJH62D7YMWmtPXUZ06bg7Lb6wgG4GofBz/yXuP7ozKnqNDyi8KlVGi9Dq6QohM7/GUytjnI+D6JBDpw0COTYkWh/h6XfGcKb7lLgilyPj1gOKhwwM7nM/efdFf6XeeIJPM4F9ESJ5Q7Ttwmdjwf9UHSCFh7IhKlWBSwI5CuAWia7hBLeNHgl3tZmK6Wzxcpd/HaWwDgTyiD9J1EHWj06AUrFry+kPbUrKnEIL8HVwIDAQAB'
+// 创建加密实例
+export const encryptor = new JSEncrypt()
+
+encryptor.setPublicKey(psCode)
+
 //用户登录验证
 export const UA_VERIFY = (USER_CODE: string, USER_PWD: string, UA_ID: string, paramObj: any) => {
   return new Promise((resolve, reject) => {
     //用户密码验证
     const url = APP_GLOBAL.API['BASE']['login']
-    const params = { loginName: USER_CODE, loginPassword: USER_PWD ? tool.EncryptB64(USER_PWD) : null, accId: UA_ID, ...paramObj }
+    const params = { loginName: USER_CODE, loginPassword: USER_PWD ? encryptor.encrypt(USER_PWD) : null, accId: UA_ID, ...paramObj }
     http
       .requestJSON('post', url, params)
       .then((response) => {

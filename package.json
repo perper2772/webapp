@@ -87,6 +87,7 @@
     "html2canvas": "^1.4.1",
     "husky": "^8.0.3",
     "interactjs": "^1.10.27",
+    "jsencrypt": "^3.5.4",
     "lodash": "^4.17.21",
     "lodash-es": "^4.17.21",
     "lodash-unified": "^1.0.3",
