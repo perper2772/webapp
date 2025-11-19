@@ -80,7 +80,6 @@
 
   const theme = computed(() => AppStore.GET_THEME())
   const AppConfig = computed(() => AppStore.GET_CONFIG())
-  const zoom = computed(() => AppStore.zoom)
 
   watch(
     AppConfig,
@@ -140,7 +139,6 @@
     height: 100%;
     overflow: hidden;
     transform-origin: top left;
-    transform: scale(v-bind('zoom'));
     position: relative;
   }
 

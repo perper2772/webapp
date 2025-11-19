@@ -74,14 +74,7 @@
             </el-form-item>
           </el-form>
         </div> -->
-      <!-- <div class="item-title">
-          <span>页面大小</span>
-        </div>
-        <div class="theme-title-box">
-          <div class="slider-demo-block">
-            <el-slider v-model="state.zoom" :show-tooltip="false" :step="0.1" :min="1" :max="1.6" :marks="marks" />
-          </div>
-        </div> -->
+  
 
       <template #footer>
         <el-button type="primary" :loading="state.loading" @click="SetAppConfig">保存</el-button>
@@ -122,7 +115,6 @@
     layout: {
       menuVertical: false,
     },
-    zoom: AppStore.zoom,
     loading: false,
   })
 
@@ -153,7 +145,6 @@
     const config = {
       theme: state.theme,
       layout: state.layout,
-      zoom: state.zoom,
     }
     const url = APP_GLOBAL.API['BASE']['app-config-save']
     const params = {

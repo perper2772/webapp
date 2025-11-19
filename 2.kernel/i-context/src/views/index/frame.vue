@@ -93,7 +93,6 @@
 
   const theme = computed(() => AppStore.GET_THEME())
   const AppConfig = computed(() => AppStore.GET_CONFIG())
-  const zoom = computed(() => AppStore.zoom)
 
   // 组件名字重复的重新赋值生成新的唯一组件名
   const formatterName = (list) => {
@@ -181,7 +180,6 @@
     height: 100%;
     overflow: hidden;
     transform-origin: top left;
-    transform: scale(v-bind('zoom'));
     position: relative;
   }
 

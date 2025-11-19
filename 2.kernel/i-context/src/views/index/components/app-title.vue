@@ -110,11 +110,12 @@
     overflow: hidden;
     text-align: left;
     margin: 0 30px 0 15px;
+    gap: 2px;
     h4 {
       margin: 0;
     }
     .subname {
-      font-size: 12px;
+      font-size: 10px;
     }
   }
   .icon-btn {
