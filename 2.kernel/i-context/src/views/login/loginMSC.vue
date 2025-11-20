@@ -99,7 +99,7 @@
   import { reactive, onMounted, getCurrentInstance, nextTick } from 'vue'
   import { SET_TOKEN, SET_LOGON } from '@e-hit/shared--utils'
   import { setCookie, getCookie, EncryptB64 } from '@e-hit/shared--utils'
-  import { UA_VERIFY, UA_FORMAT } from './login'
+  import { UA_VERIFY, UA_FORMAT, encryptor } from './login'
   import { useRouter } from 'vue-router'
   import { vFocus } from '@e-hit/shared--directives'
   import { debounce } from 'lodash-es' //防抖
@@ -143,11 +143,6 @@
   })
   const { proxy } = getCurrentInstance()
   const _this = proxy
-
-  const SESSION = {
-    TOKEN: 'admin',
-    LOGON: {},
-  }
 
   function nextAndPrvData(row) {
     state.accId = row.accId
@@ -211,8 +206,7 @@
     if (state.form.USER_PWD && state.form.USER_CODE) {
       const params = {
         loginName: state.form.USER_CODE,
-        loginPassword: EncryptB64(state.form.USER_PWD),
-        // loginPassword: state.form.USER_PWD,
+        loginPassword: encryptor.encrypt(state.form.USER_PWD), 
         // orgCode: APP_GLOBAL.CONFIG.PRODUCTORG, // 产品CODE
       }
       state.listloading = true
