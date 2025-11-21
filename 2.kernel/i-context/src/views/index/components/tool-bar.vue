@@ -57,56 +57,61 @@
       "
     >
       <div class="headers-right-box">
-        <el-button text @click="initUA" :style="{ padding: '0' }">
-          <v-icon value="main-iconfont#main-qiehuanjiaose"/>
+        <el-button text @click="initUA">
+          <v-icon value="main-iconfont#main-qiehuanjiaose" />
           <span class="headers-right-box-msg">切换角色</span>
         </el-button>
       </div>
       <!-- 应用设置 -->
       <div class="headers-right-box">
-        <el-button text @click="state.drawer_change_theme = true" :style="{ padding: '0' }">
-           <v-icon value="main-iconfont#main-yingyongshezhi"/>
+        <el-button text @click="state.drawer_change_theme = true">
+          <v-icon value="main-iconfont#main-yingyongshezhi" />
           <span class="headers-right-box-msg">应用设置</span>
         </el-button>
       </div>
       <!-- 自定义远程服务设置 -->
       <div class="headers-right-box">
-        <el-button text @click="state.drawer_server = true" :style="{ padding: '0' }">
-           <v-icon value="main-iconfont#main-zidingyifuwu"/>
+        <el-button text @click="state.drawer_server = true">
+          <v-icon value="main-iconfont#main-zidingyifuwu" />
           <span class="headers-right-box-msg">自定义服务</span>
+        </el-button>
+      </div>
+      <!-- 请求头配置 -->
+      <div class="headers-right-box">
+        <el-button text @click="state.requestHeaderVisible = true">
+          <v-icon value="main-iconfont#main-jisuanqi" />
+          <span class="headers-right-box-msg" style="padding-right: 13px">请求头配置</span>
         </el-button>
       </div>
       <!-- 用户锁屏 -->
       <div class="headers-right-box">
-        <el-button text v-if="state.isLock == false" @click="lockwindow" :style="{ padding: '0' }">
-          <v-icon value="main-iconfont#main-yonghusuoping"/>
+        <el-button text v-if="state.isLock == false" @click="lockwindow">
+          <v-icon value="main-iconfont#main-yonghusuoping" />
           <span class="headers-right-box-msg">用户锁屏</span>
         </el-button>
-        <el-button text v-if="state.isLock == true" @click="lockwindow" :style="{ padding: '0' }">
-          <v-icon value="main-iconfont#main-yonghusuoping"/>
+        <el-button text v-if="state.isLock == true" @click="lockwindow">
+          <v-icon value="main-iconfont#main-yonghusuoping" />
           <span class="headers-right-box-msg">用户解屏</span>
         </el-button>
       </div>
-
       <!-- 修改密码 -->
       <div class="headers-right-box">
-        <el-button text @click="state.isChangePassword = true" :style="{ padding: '0' }">
-           <v-icon value="main-iconfont#main-xiugaimima"/>
+        <el-button text @click="state.isChangePassword = true">
+          <v-icon value="main-iconfont#main-xiugaimima" />
           <span class="headers-right-box-msg">修改密码</span>
         </el-button>
       </div>
       <!-- 计算器 -->
-      <div class="headers-right-box">
-        <el-button text @click="state.calcVisible = true" :style="{ padding: '0' }">
-           <v-icon value="main-iconfont#main-jisuanqi"/>
+      <!-- <div class="headers-right-box">
+        <el-button text @click="state.calcVisible = true">
+          <v-icon value="main-iconfont#main-jisuanqi" />
           <span class="headers-right-box-msg" style="padding-right: 13px">计算器</span>
         </el-button>
-      </div>
-
+      </div> -->
       <!-- 退出系统 -->
       <div class="headers-right-box">
-        <el-button text @click="logout" :style="{ padding: '0' }">
-           <v-icon value="main-iconfont#main-tuichuxitong"/>
+        <el-button text @click="logout">
+          <v-icon value="main-iconfont#main-tuichuxitong" />
           <span class="headers-right-box-msg">退出系统</span>
         </el-button>
       </div>
@@ -117,6 +122,9 @@
 
     <!-- 自定义服务设置 -->
     <AutoServer v-model="state.drawer_server" />
+
+    <!-- 请求头设置 -->
+    <RequestHeaders v-model="state.requestHeaderVisible" />
 
     <!-- 切换角色窗口 -->
     <v-window v-if="state.UaVisible" v-model="state.UaVisible" :width="650" title="角色切换">
@@ -157,6 +165,7 @@
   import RoleCard from './role-card.vue'
   import ChangePassword from './ChangePassword.vue'
   import AutoServer from './autoServer.vue'
+  import RequestHeaders from './RequestHeaders.vue'
 
   const instance = getCurrentInstance()
   const _this = instance?.proxy
@@ -179,6 +188,7 @@
     avatar: APP_GLOBAL.CONFIG.AVATAR,
     isHeadDropDown: false,
     calcVisible: false,
+    requestHeaderVisible: false,
   })
 
   const LOGON = computed(() => func.GET_LOGON())
@@ -370,6 +380,9 @@
     transition: all 0.5s;
     transform-origin: center center;
     margin: 5px;
+    .el-button {
+      padding: 0;
+    }
   }
 
   .headers-right-box-msg {
