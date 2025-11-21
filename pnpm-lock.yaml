@@ -78,8 +78,8 @@ importers:
         specifier: 0.0.0-alpha.5
         version: 0.0.0-alpha.5(pinia@2.1.7(typescript@5.9.3)(vue@3.5.17(typescript@5.9.3)))
       '@e-hit/shared--utils':
-        specifier: 0.0.0-alpha.7
-        version: 0.0.0-alpha.7(@types/lodash-es@4.17.12)(lodash@4.17.21)(vue@3.5.17(typescript@5.9.3))
+        specifier: 0.0.0-alpha.8
+        version: 0.0.0-alpha.8(@types/lodash-es@4.17.12)(lodash@4.17.21)(vue@3.5.17(typescript@5.9.3))
       '@element-plus/icons-vue':
         specifier: ^2.3.2
         version: 2.3.2(vue@3.5.17(typescript@5.9.3))
@@ -545,8 +545,8 @@ packages:
     peerDependencies:
       vue: ^3.4.38
 
-  '@e-hit/shared--utils@0.0.0-alpha.7':
-    resolution: {integrity: sha512-y7UOMHYvw6veCBn2B5ZvZ/CTr9nmTGlhyce5o9nOEc1D30M4wfuWdaE4AGJG4lit1Bs82DG5lWNA1zCAaJ4uBg==}
+  '@e-hit/shared--utils@0.0.0-alpha.8':
+    resolution: {integrity: sha512-lVNqXXT0yXQePwbK6m/za10Bww1r7POSL5WmmGPx/rmIrKiZs81gJrSS1Yz20Hhrmg8WrSk7Ssp66DkVInNNfA==}
     peerDependencies:
       vue: ^3.4.38
 
@@ -3673,7 +3673,7 @@ snapshots:
       - debug
       - lodash
 
-  '@e-hit/shared--utils@0.0.0-alpha.7(@types/lodash-es@4.17.12)(lodash@4.17.21)(vue@3.5.17(typescript@5.9.3))':
+  '@e-hit/shared--utils@0.0.0-alpha.8(@types/lodash-es@4.17.12)(lodash@4.17.21)(vue@3.5.17(typescript@5.9.3))':
     dependencies:
       '@vueuse/core': 13.9.0(vue@3.5.17(typescript@5.9.3))
       axios: 1.13.2

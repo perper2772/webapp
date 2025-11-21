@@ -72,7 +72,7 @@
     "@e-hit/shared--modules": "0.0.0-alpha.30",
     "@e-hit/shared--plugins": "0.0.0-alpha.3",
     "@e-hit/shared--stores": "0.0.0-alpha.5",
-    "@e-hit/shared--utils": "0.0.0-alpha.7",
+    "@e-hit/shared--utils": "0.0.0-alpha.8",
     "@element-plus/icons-vue": "^2.3.2",
     "@micro-zoe/micro-app": "1.0.0-rc.5",
     "@vicons/ionicons5": "^0.12.0",
