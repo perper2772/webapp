@@ -79,7 +79,7 @@
       <!-- 请求头配置 -->
       <div class="headers-right-box">
         <el-button text @click="state.requestHeaderVisible = true">
-          <v-icon value="main-iconfont#main-jisuanqi" />
+          <v-icon value="main-iconfont#main-qingqiutoupeizhi" />
           <span class="headers-right-box-msg" style="padding-right: 13px">请求头配置</span>
         </el-button>
       </div>

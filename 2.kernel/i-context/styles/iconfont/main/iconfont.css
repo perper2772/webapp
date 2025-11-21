@@ -1,8 +1,8 @@
 @font-face {
   font-family: "main-iconfont"; /* Project id 5057573 */
-  src: url('iconfont.woff2?t=1762330097570') format('woff2'),
-       url('iconfont.woff?t=1762330097570') format('woff'),
-       url('iconfont.ttf?t=1762330097570') format('truetype');
+  src: url('iconfont.woff2?t=1763713048023') format('woff2'),
+       url('iconfont.woff?t=1763713048023') format('woff'),
+       url('iconfont.ttf?t=1763713048023') format('truetype');
 }
 
 .main-iconfont {
@@ -11,6 +11,10 @@
   font-style: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.main-qingqiutoupeizhi:before {
+  content: "\e7a8";
 }
 
 .main-guanbi:before {
