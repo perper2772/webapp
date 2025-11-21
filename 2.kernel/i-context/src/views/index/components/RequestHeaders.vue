@@ -104,7 +104,7 @@
   // 打开抽屉时加载本地存储的配置
   const open = () => {
     const data = localStorage.getItem('requestHeaders')
-    if (data) formData.list = JSON.parse(data) || []
+    if (data) formData.list = JSON.parse(data)
   }
 </script>
 
