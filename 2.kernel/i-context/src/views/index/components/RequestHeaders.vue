@@ -70,7 +70,11 @@
   // 保存配置到本地存储，只保存 key 和 value 都不为空的项
   const onSubmit = (): void => {
     const data = formData.list.filter((item) => item.key && item.value)
-    localStorage.setItem('requestHeaders', JSON.stringify(data))
+    if (data.length) {
+      localStorage.setItem('requestHeaders', JSON.stringify(data))
+    } else {
+      localStorage.removeItem('requestHeaders')
+    }
     ElMessage.success('保存成功')
   }
 
