@@ -95,7 +95,7 @@
   .headers-right-box {
     transition: all 0.5s;
     transform-origin: center center;
-    margin: 5px;
+    height: 100%;
   }
 
   .el-drawer__body {

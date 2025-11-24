@@ -268,16 +268,14 @@
     p {
       margin: 0;
       padding: 0 10px;
-      span {
-        &:nth-of-type(2) {
-          display: block;
-        }
-      }
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
 
       &:nth-of-type(2) {
         font-weight: bold;
         line-height: 30px;
-        font-size: 1.4rem;
+        font-size: 18px;
       }
     }
   }
