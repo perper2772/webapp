@@ -382,7 +382,7 @@ div:focus {
   }
 }
 
-.el-button:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger) {
+.el-button:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(.el-button--info) {
   --el-button-hover-bg-color: color-mix(in srgb, var(--theme-color) 15%, transparent);
   --el-button-hover-border-color: color-mix(in srgb, var(--theme-color) 15%, transparent);
 }
