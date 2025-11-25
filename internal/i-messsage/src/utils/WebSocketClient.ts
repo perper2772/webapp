@@ -23,7 +23,7 @@ class WebSocketClient {
   private reconnectAttempts = 0 // 当前重连次数
   private maxReconnectAttempts = 5 // 最大重连次数
   private reconnectInterval = 3000 // 重连间隔(ms)
-  private heartbeatInterval: number | null = null // 心跳定时器ID
+  private heartbeatInterval: ReturnType<typeof setInterval> | null = null // 心跳定时器ID
   private heartbeatDelay = 30000 // 心跳间隔(ms)
   private notificationCallback: NotificationCallback | null = null // 通知回调
 
