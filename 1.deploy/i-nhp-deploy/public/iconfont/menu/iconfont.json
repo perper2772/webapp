@@ -1,0 +1,37 @@
+{
+  "id": "5057570",
+  "name": "CI 菜单",
+  "font_family": "menu-iconfont",
+  "css_prefix_text": "menu-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "45985476",
+      "name": "应用管理",
+      "font_class": "yingyongguanli",
+      "unicode": "e7a1",
+      "unicode_decimal": 59297
+    },
+    {
+      "icon_id": "45985478",
+      "name": "版本管理",
+      "font_class": "banbenguanli",
+      "unicode": "e7a2",
+      "unicode_decimal": 59298
+    },
+    {
+      "icon_id": "45985475",
+      "name": "组织架构",
+      "font_class": "zuzhijiagou",
+      "unicode": "e7a3",
+      "unicode_decimal": 59299
+    },
+    {
+      "icon_id": "45985477",
+      "name": "系统配置",
+      "font_class": "xitongpeizhi",
+      "unicode": "e7a4",
+      "unicode_decimal": 59300
+    }
+  ]
+}

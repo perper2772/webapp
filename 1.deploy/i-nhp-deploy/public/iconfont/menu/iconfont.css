@@ -1,0 +1,31 @@
+@font-face {
+  font-family: "menu-iconfont"; /* Project id 5057570 */
+  src: url('iconfont.woff2?t=1762330130383') format('woff2'),
+       url('iconfont.woff?t=1762330130383') format('woff'),
+       url('iconfont.ttf?t=1762330130383') format('truetype');
+}
+
+.menu-iconfont {
+  font-family: "menu-iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.menu-yingyongguanli:before {
+  content: "\e7a1";
+}
+
+.menu-banbenguanli:before {
+  content: "\e7a2";
+}
+
+.menu-zuzhijiagou:before {
+  content: "\e7a3";
+}
+
+.menu-xitongpeizhi:before {
+  content: "\e7a4";
+}
+
