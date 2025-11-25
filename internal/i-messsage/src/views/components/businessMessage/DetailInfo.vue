@@ -102,13 +102,13 @@
     height: 100%;
     .msg-adm {
       width: 100%;
-      height: 69px;
       border-bottom: 1px solid #ddd;
       background-color: #f7f7f7;
       position: relative;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      padding: 0 10px;
       .msg-adm-head {
         width: 50px;
         height: 50px;

@@ -47,6 +47,7 @@
       height: 59px;
       padding: 0 10px;
       font-size: 14px;
+      overflow: hidden;
       .title {
         line-height: 30px;
         padding-top: 5px;

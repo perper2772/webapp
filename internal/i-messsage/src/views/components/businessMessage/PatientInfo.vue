@@ -81,6 +81,7 @@
     .basic-info {
       margin-left: 10px;
       white-space: nowrap;
+      padding: 8px 0;
       .ip-info {
         font-size: 14px;
         display: flex;
