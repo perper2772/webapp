@@ -21,7 +21,7 @@
         </template>
       </el-table-column>
       <el-table-column prop="viewDesc" label="说明" show-overflow-tooltip></el-table-column>
-      <el-table-column label="操作" fixed="right" width="90">
+      <el-table-column label="操作" fixed="right" width="100">
         <template #default="scope">
           <el-button @click="onEdit(scope.row)" link type="primary">编辑</el-button>
           <el-button @click="onDel(scope.row)" link type="danger">删除</el-button>

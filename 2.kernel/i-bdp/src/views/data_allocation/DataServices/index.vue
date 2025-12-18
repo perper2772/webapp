@@ -40,7 +40,7 @@
           <el-tag type="success" v-if="scope.row.status">启用</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="操作" width="90" fixed="right">
+      <el-table-column label="操作" width="100" fixed="right">
         <template #default="scope">
           <el-button @click="edit(scope.row)" link type="primary">修改</el-button>
           <el-button @click="handleDelete(scope.row)" link type="danger">删除</el-button>

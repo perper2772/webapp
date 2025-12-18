@@ -80,7 +80,7 @@
       <div class="headers-right-box">
         <el-button text @click="state.requestHeaderVisible = true">
           <v-icon value="main-iconfont#main-qingqiutoupeizhi" />
-          <span class="headers-right-box-msg" style="padding-right: 13px">请求头配置</span>
+          <span class="headers-right-box-msg">请求头配置</span>
         </el-button>
       </div>
       <!-- 用户锁屏 -->
@@ -102,12 +102,12 @@
         </el-button>
       </div>
       <!-- 计算器 -->
-      <!-- <div class="headers-right-box">
+      <div class="headers-right-box">
         <el-button text @click="state.calcVisible = true">
           <v-icon value="main-iconfont#main-jisuanqi" />
-          <span class="headers-right-box-msg" style="padding-right: 13px">计算器</span>
+          <span class="headers-right-box-msg">计算器</span>
         </el-button>
-      </div> -->
+      </div>
       <!-- 退出系统 -->
       <div class="headers-right-box">
         <el-button text @click="logout">
@@ -290,7 +290,7 @@
     z-index: 999;
     background: #fff;
     border-radius: 2px;
-    width: 95px;
+    // width: 95px;
     flex-direction: column;
     transition: all 0.2s;
 
@@ -337,7 +337,7 @@
     z-index: 999;
     background: #fff;
     border-radius: 2px;
-    width: 95px;
+    // width: 95px;
     flex-direction: column;
     transition: all 0.2s;
 
