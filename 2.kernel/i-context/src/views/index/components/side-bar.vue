@@ -377,7 +377,7 @@
     width: 100%;
     .search-icon {
       position: absolute;
-      left: 25px;
+      left: 16px;
       color: var(--theme-color);
       font-size: 16px;
     }
@@ -385,7 +385,7 @@
 
   .menu-query input {
     width: 100%;
-    padding: 12px 15px 12px 50px;
+    padding: 12px 15px 12px 40px;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(29, 42, 62, 0.2);
     border-radius: 8px;
