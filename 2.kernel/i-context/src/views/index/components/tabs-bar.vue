@@ -15,12 +15,11 @@
             <v-icon :value="tab.meta.icon" :color="calIconColor(tab)" />
           </span> -->
           <span class="flex-row tabs-view-item-label"> {{ tab.meta.title }} </span>
-          <span class="tabs-view-item-action">
+          <span class="tabs-view-item-action" v-if="tab.meta.canclose">
             <!-- v-if="tab.meta.canclose && state.Curtab && state.Curtab.path === tab.path" -->
             <v-icon
               value="main-iconfont#main-guanbi"
               size="12px"
-              v-if="tab.meta.canclose"
               @click.prevent.stop="closeSelectedtab(tab)"
             />
           </span>
@@ -261,11 +260,11 @@
         flex-direction: row;
         justify-content: flex-start;
         align-items: center;
-        height: 100%;
+        height: 85%;
         color: var(--theme-color);
         // background: var(--theme-color);
         color: #fff;
-        padding: 0 15px;
+        padding: 0 12px;
         font-size: 14px;
         border-radius: 4px;
         .tabs-view-item-icon {
@@ -285,16 +284,17 @@
         .tabs-view-item-action {
           margin-left: 0.25rem;
           min-width: 1.2rem;
+          display: none;
           .v-icon {
-            color: #c0c4cc;
-            margin-left: 5px;
+            color: #ffffff;
             vertical-align: middle;
-            &:hover {
-              color: red;
-            }
           }
         }
-
+        &:hover {
+          .tabs-view-item-action {
+            display: inline-block;
+          }
+        }
         // &:hover .v-icon {
         // font-size: 1.4rem;
         // }
@@ -302,6 +302,12 @@
       .active {
         color: var(--theme-color);
         background: #fff;
+        .v-icon {
+          color: var(--theme-color) !important;
+        }
+        .tabs-view-item-action {
+          display: inline-block;
+        }
       }
     }
     .contextmenu {
@@ -345,13 +351,22 @@
       rgba(0, 0, 0, 0.04) 0px 0.8px 0.8px,
       rgba(0, 0, 0, 0.03) 0px 2.3px 2px;
     position: relative;
-    .tabs-view-item {
-      color: #000 !important;
-      border-radius: 4px;
-    }
-    .active {
-      color: #fff !important;
-      background: var(--theme-color) !important;
+    .tabs-view-wrapper{
+      .tabs-view-item {
+        color: #000 !important;
+        border-radius: 4px;
+        .v-icon {
+          color: #000 !important;
+          vertical-align: middle;
+        }
+      }
+      .active {
+        color: #fff !important;
+        background: var(--theme-color) !important;
+        .v-icon {
+          color: #fff !important;
+        }
+      }
     }
   }
 </style>

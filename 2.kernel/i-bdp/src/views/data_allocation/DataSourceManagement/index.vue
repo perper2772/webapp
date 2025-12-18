@@ -43,7 +43,7 @@
           </template>
         </el-table-column>
         <el-table-column prop="createTime" label="创建时间" show-overflow-tooltip></el-table-column>
-        <el-table-column label="操作" width="180">
+        <el-table-column label="操作" width="210">
           <template #default="{ row }">
             <el-button type="primary" link @click="handleDetail(row)">详情</el-button>
             <el-button type="primary" link @click="openModal(row)">编辑</el-button>

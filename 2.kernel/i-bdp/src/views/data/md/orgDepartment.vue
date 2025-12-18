@@ -68,7 +68,7 @@
         :formatter="formatter_noActivateDate"
         :show-overflow-tooltip="true"
       ></el-table-column>
-      <el-table-column align="center" label="操作" fixed="right" width="90" :show-overflow-tooltip="true">
+      <el-table-column align="center" label="操作" fixed="right" width="100" :show-overflow-tooltip="true">
         <template #default="scope">
           <el-button @click="onEdit(scope.row)" link type="primary">编辑</el-button>
           <el-button :loading="state.deptRemoveLoading" @click="onDelete(scope.row)" link type="danger">删除 </el-button>

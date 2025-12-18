@@ -203,15 +203,15 @@
   }
   .settings-layout {
     .setting-side-dark {
-      width: 52px;
-      height: 36px;
+      width: 70px;
+      height: 55px;
       line-height: 1;
       font-size: 16px;
       margin: 0 18px 18px 0;
       padding: 14px 0 0 24px;
       background: #fff;
-      box-shadow: 0 1px 4px #0003;
-      border-radius: 5px;
+      // box-shadow: 0 1px 4px #0003;
+      border-radius: 2px;
       transition: background-color 0.2s;
       box-sizing: border-box;
       display: inline-block;
@@ -219,6 +219,10 @@
       position: relative;
       overflow: hidden;
       cursor: pointer;
+      border: 6px solid #f5f5f5;
+      .el-icon {
+        font-size: 20px;
+      }
     }
     .setting-layout-top {
       &::after {
@@ -249,7 +253,7 @@
   .setting-colors {
     display: flex;
     .setting-color-item {
-      width: 20px;
+      width: 40px;
       height: 20px;
       line-height: 20px;
       border-radius: var(--el-border-radius-small);
@@ -267,8 +271,8 @@
   .segment-control {
     display: flex;
     background: #ecf0f1;
-    border-radius: 8px;
-    padding: 4px;
+    border-radius: 4px;
+    padding: 2px;
     margin-bottom: 20px;
     .segment-btn {
       flex: 1;
@@ -276,14 +280,14 @@
       text-align: center;
       background: transparent;
       border: none;
-      border-radius: 6px;
+      border-radius: 4px;
       cursor: pointer;
       color: #303133;
       transition: all 0.2s ease;
     }
     .active {
       background: white;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      // box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     }
   }
 

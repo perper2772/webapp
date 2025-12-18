@@ -118,7 +118,7 @@
         <el-tooltip content="计算器" placement="left-start">
           <el-button text @click="state.calcVisible = true" :style="{ color: theme.color, padding: '0' }">
             <v-icon value="el#Tickets" :size="'18px'" :color="theme.color" />
-            <span class="headers-right-box-msg" style="padding-right: 13px">计算器</span>
+            <span class="headers-right-box-msg">计算器</span>
           </el-button>
         </el-tooltip>
       </div>
@@ -136,7 +136,6 @@
 
     <!-- 应用设置窗口 -->
     <el-drawer :with-header="false" v-model="state.drawer_change_theme" direction="rtl" size="400px">
-      666 333333333333333333
       <AppSetting></AppSetting>
     </el-drawer>
 

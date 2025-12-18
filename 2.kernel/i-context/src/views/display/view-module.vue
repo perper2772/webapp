@@ -28,7 +28,7 @@
               <span :style="{ color: scope.row['appState'] === 'Y' ? '#000' : '#F56C6C' }">{{ scope.row['appName'] }}</span>
             </template>
           </el-table-column>
-          <el-table-column label="操作" fixed="right" width="90">
+          <el-table-column label="操作" fixed="right" width="100">
             <template #default="scope">
               <el-button @click="onDelApp(scope.row)" link type="danger">删除</el-button>
               <el-button @click="onEditApp(scope.row)" link type="primary">编辑</el-button>
@@ -66,7 +66,7 @@
           <el-table-column prop="modCode" label="组件编码" width="200" show-overflow-tooltip></el-table-column>
           <el-table-column prop="modType" label="组件类型" width="80"></el-table-column>
           <el-table-column prop="modPath" label="组件路径" show-overflow-tooltip> </el-table-column>
-          <el-table-column label="操作" fixed="right" width="90">
+          <el-table-column label="操作" fixed="right" width="100">
             <template #default="scope">
               <el-button @click="onDelModule(scope.row)" link type="danger">删除</el-button>
               <el-button @click="onEditModule(scope.row)" link type="primary">编辑</el-button>

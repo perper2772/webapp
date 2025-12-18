@@ -22,7 +22,7 @@
           </el-table-column>
           <!--<el-table-column prop="wfState" label="状态" width="100"></el-table-column>-->
           <el-table-column prop="wfDesc" label="描述" show-overflow-tooltip></el-table-column>
-          <el-table-column label="操作" fixed="right" width="90">
+          <el-table-column label="操作" fixed="right" width="100">
             <template #default="scope">
               <el-button @click="onEdit(scope.row)" link type="primary"> 编辑</el-button>
               <el-button @click="onDelete(scope.row)" link type="danger">删除 </el-button>
@@ -72,7 +72,7 @@
               <v-icon :value="scope.row['menuIcon']" size="16px" />
             </template>
           </el-table-column>
-          <el-table-column label="操作" fixed="right" width="90">
+          <el-table-column label="操作" fixed="right" width="100">
             <template #default="scope">
               <el-button @click="onEditM(scope.row)" link type="primary">编辑</el-button>
               <el-button @click="onDelM(scope.row)" link type="danger">删除</el-button>

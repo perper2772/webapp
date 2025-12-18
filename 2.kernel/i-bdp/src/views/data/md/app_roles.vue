@@ -100,7 +100,7 @@
                     state.curNode && node.data.menuCode == state.curNode.menuCode && node.data.menuCode != state.CurRole['home']
                   "
                   @click="SetHome(node.data)"
-                  style="display: inline-block; color: #409eff; margin-left: 2px"
+                  class="set-home"
                   >设为首页</span
                 >
               </div>
@@ -534,7 +534,7 @@
     height: 100%;
     gap: 10px;
     .left-panel {
-      width: 40%;
+      width: 60%;
       display: flex;
       flex-direction: column;
     }
@@ -547,6 +547,9 @@
         flex: 1;
         height: 0;
         overflow-y: auto;
+        border: 1px solid #ebeef5;
+        border-radius: 4px;
+
         .tree-node {
           display: flex;
           align-items: center;
@@ -578,6 +581,11 @@
             justify-content: flex-start;
             align-items: center;
             padding-right: 10px;
+            .set-home {
+              font-weight: bold;
+              display: inline-block;
+              color: var(--theme-color);
+            }
           }
         }
       }
