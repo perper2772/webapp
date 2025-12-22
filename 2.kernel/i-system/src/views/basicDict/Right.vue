@@ -1,5 +1,5 @@
 <template>
-  <v-title class="mb-8" :text="'字典-' + knowName + '：字典子类列表'" size="12" icon="el#Tickets" />
+  <v-title class="mb-8" :text="'字典-' + knowName + '：字典子类列表'" icon="el#Tickets" />
   <v-main>
     <template #header>
       <el-form :model="formData" ref="formDataRef" inline class="formData">
