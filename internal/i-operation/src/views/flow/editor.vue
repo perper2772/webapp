@@ -3,7 +3,7 @@
     <Tools :flowGraph="state.flowGraph" :flowDnd="state.flowDnd" />
 
     <div class="flex-column" style="width: calc(100% - 300px); height: 100%">
-      <v-title text="流程编辑" size="12" icon="el#Menu" style="height: 32px"></v-title>
+      <v-title text="流程编辑"  icon="el#Menu" style="height: 32px"></v-title>
       <div class="graph-context flex-row" style="width: 100%; height: calc(100% - 32px)">
         <div ref="container" id="graph-container"></div>
         <TeleportContainer />

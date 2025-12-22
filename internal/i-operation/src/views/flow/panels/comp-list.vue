@@ -1,6 +1,6 @@
 <template>
   <div class="flex-column comp-content">
-    <v-title text="组件列表" size="12" icon="el#Menu" style="height: 32px"></v-title>
+    <v-title text="组件列表"  icon="el#Menu" style="height: 32px"></v-title>
     <div class="comp-list">
       <el-collapse v-model="state.activeNames" @change="handleChange" style="width: 100%; flex: none">
         <el-collapse-item v-for="(item, index) in state.compAry" :name="item.key" :key="index">

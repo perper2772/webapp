@@ -1,7 +1,7 @@
 <template>
   <div class="content flex-column" style="height: 100%; width: 100%">
     <div style="padding: 2px">
-      <v-title text="组件列表" size="12" icon="el#Menu" style="height: 32px">
+      <v-title text="组件列表"  icon="el#Menu" style="height: 32px">
         <template #right> </template>
       </v-title>
       <div class="border-bottom flex-row" style="width: 100%">
