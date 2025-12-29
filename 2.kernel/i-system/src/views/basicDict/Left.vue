@@ -37,8 +37,8 @@
       >
         <el-table-column label="序号" type="index" align="center" width="55" />
         <el-table-column label="字典编码" prop="code" show-overflow-tooltip />
-        <el-table-column label="字典名称" prop="name" show-overflow-tooltip width="100" />
-        <el-table-column label="状态" prop="status" width="60">
+        <el-table-column label="字典名称" prop="name" show-overflow-tooltip width="120" />
+        <el-table-column label="状态" prop="status" width="70">
           <template v-slot="scope">
             <el-tag :type="scope.row.status == 1 ? 'success' : 'info'">{{ scope.row.status == 1 ? '已生效' : '未生效' }}</el-tag>
           </template>

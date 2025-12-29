@@ -27,7 +27,7 @@
         <el-table-column label="字典项名称" prop="name" show-overflow-tooltip />
         <el-table-column label="标准码" prop="standardCode" show-overflow-tooltip />
         <el-table-column label="三方编码" prop="tripSysCode" show-overflow-tooltip />
-        <el-table-column label="状态" prop="status" width="60">
+        <el-table-column label="状态" prop="status" width="70">
           <template v-slot="scope">
             <el-tag :type="scope.row.status == 1 ? 'success' : 'info'">{{ scope.row.status == 1 ? '已生效' : '未生效' }}</el-tag>
           </template>
