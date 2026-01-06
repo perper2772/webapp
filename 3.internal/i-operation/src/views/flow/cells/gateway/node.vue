@@ -3,10 +3,10 @@
     <!-- 组件标题 -->
     <div class="node-title flex-row" @click.stop="handleHeaderClick">
       <div class="node-icon flex-row flex-center">
-        <el-image :style="{ width: state.size, height: state.size }" :src="state.data.icon" fit="fill" />
+        <el-image :style="{ width: state.size, height: state.size }" :src="state.icon" fit="fill" />
       </div>
       <div class="node-type flex-row">
-        {{ state.data.type }}
+        {{ state.type }}
       </div>
     </div>
     <!-- 浮动到DIV之外的按钮区 -->
@@ -15,13 +15,13 @@
       <el-button icon="Delete" link @click="onRomve()" style="font-size: 14px; color: #fff" />
     </div>
     <!-- 显示区 -->
-    <div class="node-desc flex-row">
+    <div class="node-view flex-row no-drag" @mousedown="onContentMouseDown" @contextmenu="onContentContextMenu">
       <v-form>
         <v-form-item label="地址" width="100%" label-width="40px">
-          {{ state.data.node.data.path }}
+          {{ state.data.path }}
         </v-form-item>
         <v-form-item label="超时" width="100%" label-width="40px">
-          {{ state.data.node.data.timeout }}
+          {{ state.data.timeout }}
         </v-form-item>
       </v-form>
     </div>
@@ -36,12 +36,12 @@
       append-to-body
       width="40%"
     >
-      <el-form :model="state.data.node.data" label-width="80px" @submit.prevent>
+      <el-form :model="state.data" label-width="80px" @submit.prevent>
         <el-form-item label="请求地址">
-          <el-input v-model="state.data.node.data.path" />
+          <el-input v-model="state.data.path" />
         </el-form-item>
         <el-form-item label="超时设置">
-          <el-input v-model="state.data.node.data.timeout" />
+          <el-input v-model="state.data.timeout" />
         </el-form-item>
       </el-form>
       <template #footer>
@@ -56,19 +56,21 @@
 <script setup>
   import { ref, reactive, watch, nextTick, onMounted, inject, readonly } from 'vue'
   import { VWindow, VIcon, VTitle, VCard, VForm, VFormItem } from '@e-hit/shared--modules'
-  import { default as gateway } from './config'
-  const { type, label, icon, option, node } = gateway
+  import { default as config } from './config'
+  const { type, label, icon, option, node } = JSON.parse(JSON.stringify(config))
 
   const myDialog = ref(null)
 
   const state = reactive({
     id: '',
+    type: type,
+    label: label,
+    icon: icon,
+    node: node,
+    option: option,
     data: {
-      type: type,
-      label: label,
-      icon: icon,
-      node: node,
-      option: option,
+      path: '',
+      timeout: '',
     },
     FormVisible: false,
     size: '18px',
@@ -98,6 +100,10 @@
     //state.readonly = true
   }
   const handleHeaderClick = () => {}
+  const onContentMouseDown = (e) => {
+    e.stopPropagation()
+  }
+  const onContentContextMenu = (e) => {}
   const onEdit = () => {
     state.FormVisible = true
 
@@ -110,10 +116,20 @@
     state.FormVisible = false
     //更新@antv/x6 node数据
     if (_node) {
-      _node.setData(state.data.node.data)
+      _node.setData(state.data)
     }
   }
-
+  const updateNodeSize = () => {
+    nextTick(() => {
+      // 计算新高度
+      const minWidth = 260
+      const minHeight = 90
+      _node.setProp('size', {
+        width: minWidth,
+        height: minHeight,
+      })
+    })
+  }
   onMounted(() => {
     //删除节点
     _node = getNode()
@@ -122,8 +138,8 @@
     initEvent()
     //获取节点数据更新
     //state.data = _node.getData()
-    state.data.node.data = _node.getData()
-    //console.log(_node.getData())
+    state.data = _node.getData()
+    updateNodeSize()
   })
 </script>
 <style lang="scss" scoped>

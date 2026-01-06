@@ -1,33 +1,66 @@
-import { NODE_HEIGHT, NODE_WIDTH, ports } from '../constant'
+import { NODE_HEIGHT, NODE_WIDTH } from '../constant'
 import icon from '../../assets/common-icon.svg'
 import { Graph } from '@antv/x6'
 import { FlowNode } from '../index'
 import { register } from '@antv/x6-vue-shape'
 import NodeView from './/node.vue'
 import { h } from 'vue'
-
+const ports = {
+  groups: {
+    in: {
+      position: 'left',
+      attrs: {
+        circle: {
+          r: 5,
+          magnet: true,
+          stroke: '#409EFF',
+          strokeWidth: 1,
+          fill: '#fff',
+          style: {
+            visibility: 'hidden',
+          },
+        },
+      },
+    },
+    out: {
+      position: {
+        name: 'absolute',
+        args: { x: '100%', y: '50%' },
+      },
+      attrs: {
+        circle: {
+          r: 5,
+          magnet: true,
+          stroke: '#67C23A',
+          strokeWidth: 1,
+          fill: '#fff',
+          style: {
+            visibility: 'hidden',
+          },
+        },
+      },
+    },
+  },
+  items: [
+    {
+      group: 'in',
+    },
+    {
+      group: 'out',
+    },
+  ],
+}
 const config: FlowNode = {
   label: 'groovy脚本',
   type: 'groovy',
   icon: icon,
-  option: {
-    disabled: false,
-    resizable: false,
-  },
   node: {
     shape: 'groovy',
     ports: {
       ...ports,
-      items: [
-        {
-          group: 'left',
-        },
-        {
-          group: 'right',
-        },
-      ],
     },
     data: {
+      label: '',
       script: '',
     },
   },
@@ -40,11 +73,7 @@ const config: FlowNode = {
       inherit: 'vue-shape',
       width: NODE_WIDTH,
       height: NODE_HEIGHT,
-      component: {
-        render: function () {
-          return h(NodeView, { data: cell })
-        },
-      },
+      component: NodeView,
       ...node,
     })
   },

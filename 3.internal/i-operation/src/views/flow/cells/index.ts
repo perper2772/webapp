@@ -2,10 +2,11 @@ import { Graph, Node } from '@antv/x6'
 import '@antv/x6-vue-shape'
 /** AntV X6自定义节点 */
 import { default as gateway } from './gateway/config'
-import { default as process } from './process/config'
+import { default as flow } from './flow/config'
 import { default as groovy } from './groovy/config'
 import { default as dispatch } from './dispatch/config'
-import { default as route } from './route/config'
+import { default as switchNode } from './switch/config'
+import { default as ifNode } from './if/config'
 import { default as http } from './http/config'
 
 /*
@@ -19,13 +20,12 @@ import { default as http } from './http/config'
 --http出站(单向)、http出站(双向)
 */
 
-export { gateway, process, groovy, dispatch, route, http }
+export { gateway, flow, groovy, dispatch, switchNode, ifNode, http }
 
 export interface FlowNode {
   type: string
   label: string
   icon: string
-  option?: any
   node?: any
   register?: (graph: Graph, node: FlowNode) => void
 }
@@ -41,17 +41,17 @@ export interface NodeStore extends Array<NodeGroup> {}
 export const g_gateway: NodeGroup = {
   key: 'gateway',
   name: '接口组件',
-  cellTypes: [{ ...gateway }, { ...process }],
+  cellTypes: [{ ...gateway }, { ...flow }],
 }
 export const g_message: NodeGroup = {
   key: 'message',
   name: '消息处理',
-  cellTypes: [{ ...groovy }, { ...dispatch }, { ...route }, { ...http }],
+  cellTypes: [{ ...groovy }, { ...dispatch }, { ...switchNode }, { ...ifNode }, { ...http }],
 }
 export const NodeStore: NodeStore = [g_gateway, g_message]
 
 export const registerNode = (graph: Graph) => {
-  ;[gateway, process, groovy, dispatch, route, http].forEach((cell: FlowNode) => {
+  ;[gateway, flow, groovy, dispatch, switchNode, ifNode, http].forEach((cell: FlowNode) => {
     // 注册AntV X6节点
     cell.register && cell.register(graph, cell)
   })

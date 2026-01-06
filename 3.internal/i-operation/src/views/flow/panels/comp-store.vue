@@ -22,7 +22,7 @@
             <div class="flex-row" style="width: 100%; height: auto">
               <div v-for="cell in item.cellTypes" :key="cell.type">
                 <div style="width: 140px; height: 64px; margin-left: 4px; margin-top: 4px">
-                  <node-view :data="cell" v-show="!cell.option.disabled" @mousedown="startDrag($event, cell)"></node-view>
+                  <node-view :data="cell" @mousedown="startDrag($event, cell)"></node-view>
                 </div>
               </div>
             </div>
@@ -81,9 +81,14 @@
       console.warn('flowGraph or flowDnd is not initialized')
       return
     }
+
     //补充节点数据
     //将创建节点的配置全部放到data中
+    //const options = JSON.parse(JSON.stringify(data.node))
     const node = state.flowGraph.createNode(data.node)
+
+    //console.log(node)
+
     /*
     const node = state.flowGraph.createNode({
         shape: data.shape, // 必须与注册的 shape 一致

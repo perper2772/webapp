@@ -86,13 +86,7 @@
       </div>
     </div>
 
-    <v-window
-      v-if="state.Flow_FormVisible"
-      v-model="state.Flow_FormVisible"
-      modal
-      :init-height="state.wheight2"
-      :init-width="state.wwidth2"
-    >
+    <v-window v-model="state.Flow_FormVisible" modal :init-height="state.wheight2" :init-width="state.wwidth2">
       <template #head>
         <div>流程编辑</div>
       </template>

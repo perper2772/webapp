@@ -29,9 +29,10 @@
           class="flex-row"
           style="width: 100%; height: 100%; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; align-items: center"
         >
-          <el-button v-if="!props.readOnly" type="primary" @click="onSave" icon="UploadFilled" style="margin-left: 4px"
-            >保存</el-button
-          >
+          <template v-if="!props.readOnly">
+            <el-button type="primary" @click="onPreview" icon="Document" style="margin-left: 4px">预览</el-button>
+            <el-button type="primary" @click="onSave" icon="UploadFilled" style="margin-left: 4px">保存</el-button>
+          </template>
         </div>
       </template>
     </v-title>
@@ -40,12 +41,33 @@
       <TeleportContainer />
       <!-- 必须添加 -->
     </div>
+
+    <el-dialog
+      ref="myDialog"
+      header-class="custom-dialog-header"
+      body-class="custom-dialog-body"
+      v-model="state.FormVisible"
+      draggable
+      :show-close="false"
+      append-to-body
+      width="80%"
+    >
+      <!-- 代码编辑器 -->
+      <div :style="{ width: '100%', height: state.wheight }">
+        <v-code-mirror v-model:code="state.previewXML" dark :codeStyle="{ width: '100%', height: '100%', fontSize: '16px' }" />
+      </div>
+      <template #footer>
+        <span class="dialog-footer">
+          <el-button @click="state.FormVisible = false">关闭</el-button>
+        </span>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
 <script setup>
   import { defineComponent, ref, reactive, onMounted, onUnmounted, nextTick, provide } from 'vue'
-  import { VTitle, VForm, VFormItem, VIcon } from '@e-hit/shared--modules'
+  import { VTitle, VForm, VFormItem, VIcon, VCodeMirror } from '@e-hit/shared--modules'
   import { http, tool } from '@e-hit/shared--utils'
   import { Graph, Shape } from '@antv/x6'
   import { Dnd } from '@antv/x6-plugin-dnd'
@@ -62,6 +84,7 @@
   import NodeView from '../components/node-view.vue'
   import { registerNode } from '../cells'
   import useTheme from '@e-hit/shared--hooks/src/use-theme'
+
   const { theme } = useTheme()
 
   const TeleportContainer = defineComponent(getTeleport())
@@ -78,6 +101,9 @@
   const state = reactive({
     canRedo: false,
     canUndo: false,
+    FormVisible: false,
+    wheight: '600px',
+    wwidth: '100%',
   })
 
   const emit = defineEmits(['targetIcon', 'update:modelValue'])
@@ -114,6 +140,16 @@
       }
     })
   }
+  const onPreview = function () {
+    state.FormVisible = true
+    const url = APP_GLOBAL.API['BASIS']['flow-repo-preview-xml']
+    const params = {
+      jsonText: tool.EncryptDES(JSON.stringify(flowGraph.value.toJSON().cells), '01234567'),
+    }
+    http.request('post', url, params).then((response) => {
+      state.previewXML = response
+    })
+  }
   const onSave = function () {
     if (props.readOnly) {
       return
@@ -134,9 +170,10 @@
       return
     }
     updateValue()
+
     //保存数据
     if (!props.flowName) {
-      const url = APP_GLOBAL.API['BASIS']['flow-repo-create-json']
+      const url = APP_GLOBAL.API['BASIS']['flow-repo-create-flow']
       const params = {
         flowName: gatewayNode.data.path,
         jsonText: tool.EncryptDES(JSON.stringify(flowGraph.value.toJSON().cells), '01234567'),
@@ -149,7 +186,7 @@
         }
       })
     } else {
-      const url = APP_GLOBAL.API['BASIS']['flow-repo-update-json']
+      const url = APP_GLOBAL.API['BASIS']['flow-repo-update-flow']
       const params = {
         flowId: props.flowName,
         flowName: gatewayNode.data.path,
@@ -174,6 +211,7 @@
       autoResize: true,
       panning: true,
       mousewheel: true,
+      interacting: true, // 确保画布整体可交互
       background: {
         color: '#FAFCFF',
       },
@@ -215,6 +253,9 @@
         anchor: 'center',
         connectionPoint: 'anchor',
         allowBlank: false,
+        allowLoop: false,
+        allowEdge: false,
+        allowMulti: false,
         snap: {
           radius: 20, //自动吸附半径
         },
@@ -366,11 +407,13 @@
       }
     })
 
-    graph.on('node:contextmenu', ({ cell, x, y, e }) => {
-      e.preventDefault() // 防止其他默认行为干扰
-      const node = cell
-      //showContextMenu(node, { x, y });
-    })
+    /*
+      graph.on('node:contextmenu', ({ cell, x, y, e }) => {
+        e.preventDefault(); // 防止其他默认行为干扰
+        const node = cell;
+        //showContextMenu(node, { x, y });
+      });
+      */
 
     graph
       .use(
@@ -397,7 +440,7 @@
           rubberband: false, // 启用框选
           movable: true, // 允许拖动被选中的节点
           // 排除节点内的按钮元素，使其不触发框选和拖拽
-          filter: 'button, input, .no-drag,resize-trigger',
+          filter: 'button, input,.no-drag,.resize-trigger,.node-view,.cm-editor',
           // 让选择框不拦截事件，确保节点内元素可交互
           pointerEvents: 'none',
         })
@@ -573,7 +616,7 @@
       animation: false, // 禁用动画
       decorator: null, // 禁用默认装饰器
       getDragNode: (node) => {
-        return node.clone({ keepId: true }).attr({ body: { opacity: 1 } })
+        return node.clone({ keepId: false }).attr({ body: { opacity: 1 } })
       }, // 克隆拖拽节点
       getDropNode: (node) => {
         // 创建放置节点
@@ -598,6 +641,8 @@
 
   const resize = () => {
     // 添加具体的resize逻辑
+    //state.wheight = window.innerHeight * 0.8 + 'px'
+    //state.wwidth = window.innerWidth * 0.8 + 'px'
   }
 
   const initializer = () => {
@@ -663,5 +708,8 @@
   .comp-panel {
     width: 300px;
     height: 100%;
+  }
+  .custom-dialog-body {
+    height: 400px;
   }
 </style>

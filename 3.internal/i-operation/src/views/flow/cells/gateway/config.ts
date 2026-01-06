@@ -1,4 +1,4 @@
-import { NODE_HEIGHT, NODE_WIDTH, ports } from '../constant'
+import { NODE_HEIGHT, NODE_WIDTH } from '../constant'
 import icon from '../../assets/common-icon.svg'
 import { Graph } from '@antv/x6'
 import { FlowNode } from '../index'
@@ -6,32 +6,61 @@ import { register } from '@antv/x6-vue-shape'
 import NodeView from './node.vue'
 import { h } from 'vue'
 
+const ports = {
+  groups: {
+    in: {
+      position: 'right',
+      attrs: {
+        circle: {
+          r: 5,
+          magnet: true,
+          stroke: '#409EFF',
+          strokeWidth: 1,
+          fill: '#fff',
+          style: {
+            visibility: 'hidden',
+          },
+        },
+      },
+    },
+    out: {
+      position: 'left',
+      attrs: {
+        circle: {
+          r: 5,
+          magnet: true,
+          stroke: '#67C23A',
+          strokeWidth: 1,
+          fill: '#fff',
+          style: {
+            visibility: 'hidden',
+          },
+        },
+      },
+    },
+  },
+  items: [
+    {
+      group: 'in',
+    },
+    {
+      group: 'out',
+    },
+  ],
+}
+
 const config: FlowNode = {
   label: '流程网关',
   type: 'gateway',
   icon: icon,
-  option: {
-    disabled: false,
-    resizable: false,
-    width: NODE_WIDTH,
-    height: NODE_HEIGHT,
-  },
   node: {
     shape: 'gateway',
     ports: {
       ...ports,
-      items: [
-        {
-          group: 'left',
-        },
-        {
-          group: 'right',
-        },
-      ],
     },
     data: {
       path: '',
-      timeout: '',
+      timeout: 6000,
     },
   },
   register: (graph: Graph, cell: FlowNode) => {
@@ -41,13 +70,9 @@ const config: FlowNode = {
     register({
       shape: cell.node.shape,
       inherit: 'vue-shape',
-      width: cell.option.width,
-      height: cell.option.height,
-      component: {
-        render: function () {
-          return h(NodeView, { data: cell })
-        },
-      },
+      width: NODE_WIDTH,
+      height: NODE_HEIGHT,
+      component: NodeView,
       ...node,
     })
   },

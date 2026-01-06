@@ -8,7 +8,7 @@
         {{ state.data.type }}
       </div>
     </div>
-    <div class="node-desc flex-row">
+    <div class="node-view flex-row no-drag" @mousedown="onContentMouseDown" @contextmenu="onContentContextMenu">
       <!-- 根据节点类型动态显示 -->
       {{ state.data.label }}
     </div>
@@ -35,17 +35,11 @@
 
   const handleHeaderClick = () => {
     //const node = getNode();
-    /*
-    // 手动触发节点选中
-    
-    const graph = node.model.graph;
-    //根据node获取graph
-    if(graph!=null){
-      graph.select(node.id);
-    }
-    */
   }
-
+  const onContentMouseDown = (e) => {
+    e.stopPropagation()
+  }
+  const onContentContextMenu = (e) => {}
   watch(
     () => props,
     (newVal) => {
