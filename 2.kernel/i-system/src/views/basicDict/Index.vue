@@ -26,10 +26,10 @@
     display: flex;
     flex-direction: row;
     justify-content: space-between;
+    gap: 10px;
     .left {
       width: 480px;
       height: 100%;
-      margin-right: 5px;
     }
     .right {
       flex: 1;
