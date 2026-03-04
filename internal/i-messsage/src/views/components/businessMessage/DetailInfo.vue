@@ -150,6 +150,7 @@
       font-size: 14px;
       flex: 1;
       height: 0;
+      color: gray;
     }
     .msg-footer {
       display: flex;

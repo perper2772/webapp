@@ -49,6 +49,7 @@
       font-size: 14px;
       overflow: hidden;
       .title {
+        color: gray;
         line-height: 30px;
         padding-top: 5px;
         span {
@@ -72,6 +73,7 @@
       word-break: break-all;
       padding: 10px;
       font-size: 14px;
+      color: gray;
     }
   }
 </style>
